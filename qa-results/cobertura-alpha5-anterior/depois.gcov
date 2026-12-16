@@ -1,0 +1,5394 @@
+        -:    0:Source:/mnt/data/akade-alpha5/akadec.cpp
+        -:    0:Graph:/tmp/tmp.TylOgIpSCN/akadec.gcno
+        -:    0:Data:/tmp/tmp.TylOgIpSCN/akadec.gcda
+        -:    0:Runs:1694
+        -:    1:// Akade 0.1-alpha.5 -- standalone x86-64 Linux machine-code compiler.
+        -:    2:#include <algorithm>
+        -:    3:#include <cmath>
+        -:    4:#include <limits>
+        -:    5:#include <cstdint>
+        -:    6:#include "runtime_blob.h"
+        -:    7:#include <cctype>
+        -:    8:#include <cstdint>
+        -:    9:#include <cstring>
+        -:   10:#include <elf.h>
+        -:   11:#include <fstream>
+        -:   12:#include <iostream>
+        -:   13:#include <iterator>
+        -:   14:#include <map>
+        -:   15:#include <stdexcept>
+        -:   16:#include <string>
+        -:   17:#include <sys/stat.h>
+        -:   18:#include <vector>
+        -:   19:using namespace std;
+        -:   20:struct Token { string s; int line; bool literal=false; };
+function _Z3lexRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 1694 returned 100% blocks executed 74%
+     1694:   21:vector<Token> lex(const string& src) {
+     1694:   22: vector<Token> t; size_t i=0; int line=1;
+call    0 returned 1694
+   137262:   23: while(i<src.size()) { char c=src[i]; if(isspace((unsigned char)c)){if(c=='\n')line++;i++;continue;}
+call    0 returned 135574
+branch  1 taken 30626 (fallthrough)
+branch  2 taken 104948
+branch  3 taken 8571 (fallthrough)
+branch  4 taken 22055
+call    5 returned 137262
+branch  6 taken 135574
+branch  7 taken 1688 (fallthrough)
+   105034:   24:  if(src.compare(i,2,"//")==0){while(i<src.size()&&src[i]!='\n')i++;continue;}
+call    0 returned 104948
+branch  1 taken 104948 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 2 (fallthrough)
+branch  4 taken 104946
+call    5 returned 88
+branch  6 taken 88 (fallthrough)
+branch  7 taken 0
+call    8 returned 88
+branch  9 taken 86 (fallthrough)
+branch 10 taken 2
+branch 11 taken 86
+branch 12 taken 2 (fallthrough)
+  106515*:   25:  if(c=='"'){int l=line; string s; i++; bool done=false; while(i<src.size()){c=src[i++];if(c=='"'){done=true;break;}if(c=='\n')throw runtime_error("linha "+to_string(l)+": string sem fechamento");if(c=='\\'){if(i>=src.size())break;char d=src[i++];if(d=='n'||d=='L')s+='\n';else if(d=='t')s+='\t';else if(d=='"'||d=='\\')s+=d;else throw runtime_error("escape de string invalido");}else s+=c;}if(!done)throw runtime_error("string sem fechamento");t.push_back({s,l,true});continue;}
+branch  0 taken 169 (fallthrough)
+branch  1 taken 104777
+call    2 returned 169
+call    3 returned 1571
+branch  4 taken 167 (fallthrough)
+branch  5 taken 1404
+branch  6 taken 1 (fallthrough)
+branch  7 taken 1403
+call    8 returned 1
+call    9 returned 1
+call   10 returned 1
+branch 11 taken 1 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 1
+branch 14 taken 1 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 1
+branch 17 taken 1 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 1
+call   20 returned 1
+call   21 returned 1
+call   22 returned 1
+branch 23 taken 9 (fallthrough)
+branch 24 taken 1394
+call   25 returned 9
+branch 26 taken 0 (fallthrough)
+branch 27 taken 9
+call   28 returned 9
+branch 29 taken 5 (fallthrough)
+branch 30 taken 4
+branch 31 taken 0 (fallthrough)
+branch 32 taken 5
+call   33 returned 4
+branch 34 taken 4 (fallthrough)
+branch 35 taken 0 (throw)
+branch 36 taken 2 (fallthrough)
+branch 37 taken 3
+call   38 returned 2
+branch 39 taken 2 (fallthrough)
+branch 40 taken 0 (throw)
+branch 41 taken 2 (fallthrough)
+branch 42 taken 1
+branch 43 taken 1 (fallthrough)
+branch 44 taken 1
+call   45 returned 2
+branch 46 taken 2 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 1
+call   49 returned 1
+branch 50 taken 1 (fallthrough)
+branch 51 taken 0 (throw)
+call   52 returned 1
+call   53 returned 1394
+branch 54 taken 1394 (fallthrough)
+branch 55 taken 0 (throw)
+call   56 returned 1571
+branch 57 taken 1571
+branch 58 taken 0 (fallthrough)
+branch 59 taken 0 (fallthrough)
+branch 60 taken 167
+call   61 never executed
+call   62 never executed
+branch 63 never executed (fallthrough)
+branch 64 never executed (throw)
+call   65 never executed
+call   66 returned 167
+call   67 returned 167
+call   68 never executed
+call   69 never executed
+call   70 never executed
+call   71 never executed
+call   72 never executed
+call   73 never executed
+call   74 never executed
+call   75 returned 2
+   177690:   26:  if(isdigit((unsigned char)c)||(c=='.'&&i+1<src.size()&&isdigit((unsigned char)src[i+1]))){size_t j=i;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;if(i<src.size()&&src[i]=='.'){i++;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;}if(i<src.size()&&(src[i]=='e'||src[i]=='E')){i++;if(i<src.size()&&(src[i]=='+'||src[i]=='-'))i++;size_t k=i;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;if(k==i)throw runtime_error("expoente decimal invalido");}t.push_back({src.substr(j,i-j),line});continue;}
+branch  0 taken 82644 (fallthrough)
+branch  1 taken 22133
+branch  2 taken 2 (fallthrough)
+branch  3 taken 82642
+call    4 returned 2
+branch  5 taken 2 (fallthrough)
+branch  6 taken 0
+call    7 returned 2
+branch  8 taken 2 (fallthrough)
+branch  9 taken 0
+branch 10 taken 22135 (fallthrough)
+branch 11 taken 82642
+call   12 returned 60051
+branch 13 taken 60049 (fallthrough)
+branch 14 taken 2
+call   15 returned 60049
+branch 16 taken 37916 (fallthrough)
+branch 17 taken 22133
+branch 18 taken 37916
+branch 19 taken 22135 (fallthrough)
+call   20 returned 22135
+branch 21 taken 22133 (fallthrough)
+branch 22 taken 2
+call   23 returned 22133
+branch 24 taken 1002 (fallthrough)
+branch 25 taken 21131
+branch 26 taken 1002 (fallthrough)
+branch 27 taken 21133
+call   28 returned 13631
+branch 29 taken 13631 (fallthrough)
+branch 30 taken 0
+call   31 returned 13631
+branch 32 taken 12629 (fallthrough)
+branch 33 taken 1002
+branch 34 taken 12629
+branch 35 taken 1002 (fallthrough)
+call   36 returned 22135
+branch 37 taken 22133 (fallthrough)
+branch 38 taken 2
+call   39 returned 22133
+branch 40 taken 22023 (fallthrough)
+branch 41 taken 110
+call   42 returned 22023
+branch 43 taken 0 (fallthrough)
+branch 44 taken 22023
+branch 45 taken 110 (fallthrough)
+branch 46 taken 22025
+call   47 returned 110
+branch 48 taken 110 (fallthrough)
+branch 49 taken 0
+call   50 returned 110
+branch 51 taken 98 (fallthrough)
+branch 52 taken 12
+call   53 returned 98
+branch 54 taken 91 (fallthrough)
+branch 55 taken 7
+branch 56 taken 103 (fallthrough)
+branch 57 taken 7
+call   58 returned 344
+branch 59 taken 344 (fallthrough)
+branch 60 taken 0
+call   61 returned 344
+branch 62 taken 234 (fallthrough)
+branch 63 taken 110
+branch 64 taken 234
+branch 65 taken 110 (fallthrough)
+branch 66 taken 1 (fallthrough)
+branch 67 taken 109
+call   68 returned 1
+call   69 returned 1
+branch 70 taken 1 (fallthrough)
+branch 71 taken 0 (throw)
+call   72 returned 1
+call   73 returned 22134
+call   74 never executed
+call   75 never executed
+   194380:   27:  if(isalpha((unsigned char)c)||c=='_'||c=='$'){size_t j=i++;while(i<src.size()&&(isalnum((unsigned char)src[i])||src[i]=='_'||src[i]=='$'))i++;t.push_back({src.substr(j,i-j),line});continue;}
+branch  0 taken 67116 (fallthrough)
+branch  1 taken 15526
+branch  2 taken 67116 (fallthrough)
+branch  3 taken 0
+branch  4 taken 4978 (fallthrough)
+branch  5 taken 62138
+call    6 returned 111738
+branch  7 taken 111704 (fallthrough)
+branch  8 taken 34
+call    9 returned 111704
+branch 10 taken 30337 (fallthrough)
+branch 11 taken 81367
+call   12 returned 30337
+branch 13 taken 20470 (fallthrough)
+branch 14 taken 9867
+call   15 returned 20470
+branch 16 taken 0 (fallthrough)
+branch 17 taken 20470
+branch 18 taken 91234
+branch 19 taken 20504 (fallthrough)
+call   20 returned 20504
+call   21 never executed
+    69622:   28:  string two=src.substr(i,2);if(two=="::"||two==">>"||two=="<<"||two=="=="||two=="!="||two=="<="||two==">="||two=="++"||two=="--"||two=="&&"||two=="||"||two=="\\L"){t.push_back({two,line});i+=2;continue;}
+call    0 returned 62138
+branch  1 taken 62138 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 62138
+branch  4 taken 62138 (fallthrough)
+branch  5 taken 0 (throw)
+branch  6 taken 58345 (fallthrough)
+branch  7 taken 3793
+call    8 returned 58345
+branch  9 taken 58345 (fallthrough)
+branch 10 taken 0 (throw)
+branch 11 taken 56562 (fallthrough)
+branch 12 taken 1783
+call   13 returned 56562
+branch 14 taken 56562 (fallthrough)
+branch 15 taken 0 (throw)
+branch 16 taken 56533 (fallthrough)
+branch 17 taken 29
+call   18 returned 56533
+branch 19 taken 56533 (fallthrough)
+branch 20 taken 0 (throw)
+branch 21 taken 56502 (fallthrough)
+branch 22 taken 31
+call   23 returned 56502
+branch 24 taken 56502 (fallthrough)
+branch 25 taken 0 (throw)
+branch 26 taken 56492 (fallthrough)
+branch 27 taken 10
+call   28 returned 56492
+branch 29 taken 56492 (fallthrough)
+branch 30 taken 0 (throw)
+branch 31 taken 56480 (fallthrough)
+branch 32 taken 12
+call   33 returned 56480
+branch 34 taken 56480 (fallthrough)
+branch 35 taken 0 (throw)
+branch 36 taken 56471 (fallthrough)
+branch 37 taken 9
+call   38 returned 56471
+branch 39 taken 56471 (fallthrough)
+branch 40 taken 0 (throw)
+branch 41 taken 56313 (fallthrough)
+branch 42 taken 158
+call   43 returned 56313
+branch 44 taken 56313 (fallthrough)
+branch 45 taken 0 (throw)
+branch 46 taken 56312 (fallthrough)
+branch 47 taken 1
+call   48 returned 56312
+branch 49 taken 56312 (fallthrough)
+branch 50 taken 0 (throw)
+branch 51 taken 56304 (fallthrough)
+branch 52 taken 8
+call   53 returned 56304
+branch 54 taken 56304 (fallthrough)
+branch 55 taken 0 (throw)
+branch 56 taken 56295 (fallthrough)
+branch 57 taken 9
+call   58 returned 56295
+branch 59 taken 56295 (fallthrough)
+branch 60 taken 0 (throw)
+branch 61 taken 1641 (fallthrough)
+branch 62 taken 54654
+branch 63 taken 7484 (fallthrough)
+branch 64 taken 54654
+call   65 returned 7484
+call   66 never executed
+   218610:   29:  if(string(";(),=+-*/%<>!^[]{}").find(c)!=string::npos){t.push_back({string(1,c),line});i++;continue;}
+call    0 returned 54654
+branch  1 taken 54654 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 54654
+call    4 returned 54654
+branch  5 taken 54651 (fallthrough)
+branch  6 taken 3
+call    7 returned 54651
+call    8 never executed
+        3:   30:  throw runtime_error("linha "+to_string(line)+": caractere nao reconhecido: "+c);
+call    0 returned 3
+call    1 returned 3
+call    2 returned 3
+branch  3 taken 3 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 3
+branch  6 taken 3 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 3
+branch  9 taken 3 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 3
+branch 12 taken 3 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 3
+call   15 returned 3
+call   16 returned 3
+call   17 returned 3
+call   18 returned 3
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+    65514:   31: } t.push_back({"<EOF>",line});return t;
+call    0 returned 62135
+call    1 returned 1688
+call    2 returned 3
+call    3 never executed
+   162973:   32:}
+call    0 returned 167
+branch  1 taken 167 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 167
+branch  4 taken 167 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 22134
+branch  7 taken 22134 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 22134
+branch 10 taken 22134 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 20504
+branch 13 taken 20504 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 20504
+branch 16 taken 20504 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 7484
+branch 19 taken 7484 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 7484
+branch 22 taken 7484 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 54651
+branch 25 taken 54651 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 54651
+branch 28 taken 54651 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 1688
+branch 31 taken 1688 (fallthrough)
+branch 32 taken 0 (throw)
+call   33 returned 1688
+branch 34 taken 1688 (fallthrough)
+branch 35 taken 0 (throw)
+branch 36 never executed (fallthrough)
+branch 37 never executed
+call   38 never executed
+branch 39 never executed (fallthrough)
+branch 40 never executed
+call   41 never executed
+branch 42 never executed (fallthrough)
+branch 43 never executed
+call   44 never executed
+branch 45 never executed (fallthrough)
+branch 46 never executed
+call   47 never executed
+branch 48 never executed (fallthrough)
+branch 49 never executed
+call   50 never executed
+branch 51 never executed (fallthrough)
+branch 52 never executed
+call   53 never executed
+call   54 returned 6
+        -:   33:struct Asm {
+        -:   34: vector<uint8_t> b; vector<int> labels; struct Fix{int at,id;};vector<Fix> fix;vector<pair<int,string>> data;
+function _ZN3Asm4emitESt16initializer_listIiE called 314446 returned 100% blocks executed 100%
+  1985014:   35: void emit(initializer_list<int> x){for(int v:x)b.push_back(v);}
+call    0 returned 314446
+call    1 returned 314446
+call    2 returned 1670568
+branch  3 taken 1670568 (fallthrough)
+branch  4 taken 0 (throw)
+branch  5 taken 1670568
+branch  6 taken 314446 (fallthrough)
+  1455683:   36: void u32(uint32_t x){for(int i=0;i<4;i++)b.push_back(x>>(8*i));} void u64(uint64_t x){for(int i=0;i<8;i++)b.push_back(x>>(8*i));}
+------------------
+_ZN3Asm3u32Ej:
+function _ZN3Asm3u32Ej called 29134 returned 100% blocks executed 100%
+   145670:   36: void u32(uint32_t x){for(int i=0;i<4;i++)b.push_back(x>>(8*i));} void u64(uint64_t x){for(int i=0;i<8;i++)b.push_back(x>>(8*i));}
+call    0 returned 116536
+branch  1 taken 116536 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 116536
+branch  4 taken 29134 (fallthrough)
+------------------
+_ZN3Asm3u64Em:
+function _ZN3Asm3u64Em called 145557 returned 100% blocks executed 100%
+  1310013:   36: void u32(uint32_t x){for(int i=0;i<4;i++)b.push_back(x>>(8*i));} void u64(uint64_t x){for(int i=0;i<8;i++)b.push_back(x>>(8*i));}
+call    0 returned 1164456
+branch  1 taken 1164456 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 1164456
+branch  4 taken 145557 (fallthrough)
+------------------
+    8317*:   37: int label(){labels.push_back(-1);return labels.size()-1;} void mark(int l){if(labels[l]!=-1)throw runtime_error("rotulo duplicado");labels[l]=b.size();}
+------------------
+_ZN3Asm5labelEv:
+function _ZN3Asm5labelEv called 4178 returned 100% blocks executed 100%
+     4178:   37: int label(){labels.push_back(-1);return labels.size()-1;} void mark(int l){if(labels[l]!=-1)throw runtime_error("rotulo duplicado");labels[l]=b.size();}
+call    0 returned 4178
+branch  1 taken 4178 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 4178
+------------------
+_ZN3Asm4markEi:
+function _ZN3Asm4markEi called 4139 returned 100% blocks executed 60%
+    4139*:   37: int label(){labels.push_back(-1);return labels.size()-1;} void mark(int l){if(labels[l]!=-1)throw runtime_error("rotulo duplicado");labels[l]=b.size();}
+call    0 returned 4139
+branch  1 taken 0 (fallthrough)
+branch  2 taken 4139
+call    3 never executed
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed (throw)
+call    7 never executed
+call    8 returned 4139
+call    9 returned 4139
+call   10 never executed
+------------------
+function _ZN3Asm5patchEii called 7307 returned 100% blocks executed 100%
+    36535:   38: void patch(int p,int32_t x){for(int i=0;i<4;i++)b[p+i]=uint32_t(x)>>(i*8);}
+call    0 returned 29228
+branch  1 taken 29228
+branch  2 taken 7307 (fallthrough)
+     6514:   39: void rel(int l){fix.push_back({(int)b.size(),l});u32(0);} void jmp(int l){emit({0xe9});rel(l);}void jz(int l){emit({0x0f,0x84});rel(l);}void jnz(int l){emit({0x0f,0x85});rel(l);}void call(int l){emit({0xe8});rel(l);}
+------------------
+_ZN3Asm3relEi:
+function _ZN3Asm3relEi called 4145 returned 100% blocks executed 100%
+     4145:   39: void rel(int l){fix.push_back({(int)b.size(),l});u32(0);} void jmp(int l){emit({0xe9});rel(l);}void jz(int l){emit({0x0f,0x84});rel(l);}void jnz(int l){emit({0x0f,0x85});rel(l);}void call(int l){emit({0xe8});rel(l);}
+call    0 returned 4145
+call    1 returned 4145
+branch  2 taken 4145 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 4145
+------------------
+_ZN3Asm3jmpEi:
+function _ZN3Asm3jmpEi called 2125 returned 100% blocks executed 100%
+     2125:   39: void rel(int l){fix.push_back({(int)b.size(),l});u32(0);} void jmp(int l){emit({0xe9});rel(l);}void jz(int l){emit({0x0f,0x84});rel(l);}void jnz(int l){emit({0x0f,0x85});rel(l);}void call(int l){emit({0xe8});rel(l);}
+call    0 returned 2125
+branch  1 taken 2125 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2125
+------------------
+_ZN3Asm2jzEi:
+function _ZN3Asm2jzEi called 203 returned 100% blocks executed 100%
+      203:   39: void rel(int l){fix.push_back({(int)b.size(),l});u32(0);} void jmp(int l){emit({0xe9});rel(l);}void jz(int l){emit({0x0f,0x84});rel(l);}void jnz(int l){emit({0x0f,0x85});rel(l);}void call(int l){emit({0xe8});rel(l);}
+call    0 returned 203
+call    1 returned 203
+------------------
+_ZN3Asm4callEi:
+function _ZN3Asm4callEi called 41 returned 100% blocks executed 100%
+       41:   39: void rel(int l){fix.push_back({(int)b.size(),l});u32(0);} void jmp(int l){emit({0xe9});rel(l);}void jz(int l){emit({0x0f,0x84});rel(l);}void jnz(int l){emit({0x0f,0x85});rel(l);}void call(int l){emit({0xe8});rel(l);}
+call    0 returned 41
+branch  1 taken 41 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 41
+------------------
+    40404:   40: void imm(int64_t x){emit({0x48,0xb8});u64(x);}void load(int d){emit({0x48,0x8b,0x85});u32(d);}void store(int d){emit({0x48,0x89,0x85});u32(d);}
+------------------
+_ZN3Asm3immEl:
+function _ZN3Asm3immEl called 22168 returned 100% blocks executed 100%
+    22168:   40: void imm(int64_t x){emit({0x48,0xb8});u64(x);}void load(int d){emit({0x48,0x8b,0x85});u32(d);}void store(int d){emit({0x48,0x89,0x85});u32(d);}
+call    0 returned 22168
+call    1 returned 22168
+------------------
+_ZN3Asm4loadEi:
+function _ZN3Asm4loadEi called 16725 returned 100% blocks executed 100%
+    16725:   40: void imm(int64_t x){emit({0x48,0xb8});u64(x);}void load(int d){emit({0x48,0x8b,0x85});u32(d);}void store(int d){emit({0x48,0x89,0x85});u32(d);}
+call    0 returned 16725
+call    1 returned 16725
+------------------
+_ZN3Asm5storeEi:
+function _ZN3Asm5storeEi called 1511 returned 100% blocks executed 100%
+     1511:   40: void imm(int64_t x){emit({0x48,0xb8});u64(x);}void load(int d){emit({0x48,0x8b,0x85});u32(d);}void store(int d){emit({0x48,0x89,0x85});u32(d);}
+call    0 returned 1511
+call    1 returned 1511
+------------------
+      469:   41: void test(){emit({0x48,0x85,0xc0});}void boolean(int cc){emit({0x0f,cc,0xc0,0x48,0x0f,0xb6,0xc0});}
+------------------
+_ZN3Asm4testEv:
+function _ZN3Asm4testEv called 224 returned 100% blocks executed 100%
+      224:   41: void test(){emit({0x48,0x85,0xc0});}void boolean(int cc){emit({0x0f,cc,0xc0,0x48,0x0f,0xb6,0xc0});}
+call    0 returned 224
+------------------
+_ZN3Asm7booleanEi:
+function _ZN3Asm7booleanEi called 245 returned 100% blocks executed 100%
+      245:   41: void test(){emit({0x48,0x85,0xc0});}void boolean(int cc){emit({0x0f,cc,0xc0,0x48,0x0f,0xb6,0xc0});}
+call    0 returned 245
+branch  1 taken 245 (fallthrough)
+branch  2 taken 0 (throw)
+------------------
+        -:   42: void write(const string& s){if(s.empty())return;int l=label();data.push_back({l,s});emit({0xb8,1,0,0,0,0xbf,1,0,0,0,0x48,0x8d,0x35});rel(l);emit({0xba});u32(s.size());emit({0x0f,0x05});}
+function _ZN3Asm6finishEv called 1592 returned 100% blocks executed 75%
+    7445*:   43: void finish(){for(auto& d:data){mark(d.first);b.insert(b.end(),d.second.begin(),d.second.end());}for(auto f:fix){if(labels[f.id]<0)throw runtime_error("rotulo nao resolvido");patch(f.at,labels[f.id]-f.at-4);}}
+call    0 returned 1592
+call    1 returned 1592
+call    2 returned 1772
+call    3 returned 1772
+branch  4 taken 1772 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1772
+call    7 returned 1772
+call    8 returned 1772
+call    9 returned 1772
+call   10 returned 1772
+branch 11 taken 1772 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 1772
+call   14 returned 3364
+branch 15 taken 1772
+branch 16 taken 1592 (fallthrough)
+call   17 returned 1592
+call   18 returned 1592
+call   19 returned 4081
+call   20 returned 4081
+branch 21 taken 0 (fallthrough)
+branch 22 taken 4081
+call   23 never executed
+call   24 never executed
+branch 25 never executed (fallthrough)
+branch 26 never executed (throw)
+call   27 never executed
+call   28 returned 4081
+call   29 returned 4081
+call   30 returned 4081
+call   31 returned 5673
+branch 32 taken 4081
+branch 33 taken 1592 (fallthrough)
+call   34 never executed
+        -:   44:};
+        -:   45:struct Compiler {
+        -:   46: enum Ty{I,F,D,S,H,N,M,V}; struct Var{int off;Ty ty;int count=0;};struct Func{int label;Ty ty;vector<Ty> args;bool defined=false;};
+        -:   47: vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;bool math=false,files=false,trix=false,statlib=false,randlib=false,problib=false;
+function _ZN8CompilerC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 1694 returned 100% blocks executed 45%
+   138422:   48: Compiler(string s):t(lex(s)){}
+call    0 returned 1688
+call    1 returned 1688
+call    2 returned 1688
+call    3 returned 1688
+call    4 returned 1688
+branch  5 taken 1688 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 1688
+call    8 returned 1688
+branch  9 taken 1688 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 1688
+branch 12 taken 1688 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 1688
+call   15 returned 1688
+branch 16 taken 1688 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 1688
+branch 19 taken 1688 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 1688
+call   22 returned 1688
+branch 23 taken 1688 (fallthrough)
+branch 24 taken 0 (throw)
+call   25 returned 1688
+branch 26 taken 1688 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 1688
+call   29 returned 1688
+branch 30 taken 1688 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 1688
+branch 33 taken 1688 (fallthrough)
+branch 34 taken 0 (throw)
+call   35 returned 1688
+call   36 returned 1688
+branch 37 taken 1688 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 1688
+branch 40 taken 1688 (fallthrough)
+branch 41 taken 0 (throw)
+call   42 returned 1688
+call   43 returned 1688
+branch 44 taken 1688 (fallthrough)
+branch 45 taken 0 (throw)
+call   46 returned 1688
+branch 47 taken 1688 (fallthrough)
+branch 48 taken 0 (throw)
+call   49 returned 1688
+call   50 returned 1688
+branch 51 taken 1688 (fallthrough)
+branch 52 taken 0 (throw)
+call   53 returned 1688
+branch 54 taken 1688 (fallthrough)
+branch 55 taken 0 (throw)
+call   56 returned 1688
+call   57 returned 1688
+branch 58 taken 1688 (fallthrough)
+branch 59 taken 0 (throw)
+call   60 returned 1688
+branch 61 taken 1688 (fallthrough)
+branch 62 taken 0 (throw)
+call   63 returned 1688
+call   64 returned 1688
+branch 65 taken 1688 (fallthrough)
+branch 66 taken 0 (throw)
+call   67 returned 1688
+branch 68 taken 1688 (fallthrough)
+branch 69 taken 0 (throw)
+call   70 returned 1688
+call   71 returned 1688
+branch 72 taken 1688 (fallthrough)
+branch 73 taken 0 (throw)
+call   74 returned 1688
+branch 75 taken 1688 (fallthrough)
+branch 76 taken 0 (throw)
+call   77 returned 1688
+call   78 returned 1688
+branch 79 taken 1688 (fallthrough)
+branch 80 taken 0 (throw)
+call   81 returned 1688
+branch 82 taken 1688 (fallthrough)
+branch 83 taken 0 (throw)
+call   84 returned 1688
+call   85 returned 1688
+branch 86 taken 1688 (fallthrough)
+branch 87 taken 0 (throw)
+call   88 returned 1688
+branch 89 taken 1688 (fallthrough)
+branch 90 taken 0 (throw)
+call   91 returned 1688
+call   92 returned 1688
+branch 93 taken 1688 (fallthrough)
+branch 94 taken 0 (throw)
+call   95 returned 1688
+branch 96 taken 1688 (fallthrough)
+branch 97 taken 0 (throw)
+call   98 returned 1688
+call   99 returned 1688
+branch 100 taken 1688 (fallthrough)
+branch 101 taken 0 (throw)
+call   102 returned 1688
+branch 103 taken 1688 (fallthrough)
+branch 104 taken 0 (throw)
+branch 105 taken 23632 (fallthrough)
+branch 106 taken 1688
+call   107 returned 23632
+call   108 returned 1688
+call   109 returned 1688
+call   110 returned 1688
+call   111 returned 1688
+call   112 returned 1688
+call   113 returned 1688
+call   114 returned 1688
+call   115 returned 1688
+call   116 returned 1688
+call   117 returned 1688
+call   118 returned 1688
+call   119 returned 1688
+call   120 returned 1688
+call   121 returned 1688
+call   122 returned 1688
+branch 123 taken 1688 (fallthrough)
+branch 124 taken 0 (throw)
+call   125 returned 1688
+branch 126 taken 1688 (fallthrough)
+branch 127 taken 0 (throw)
+call   128 returned 1688
+branch 129 taken 1688 (fallthrough)
+branch 130 taken 0 (throw)
+call   131 returned 1688
+branch 132 taken 1688 (fallthrough)
+branch 133 taken 0 (throw)
+call   134 returned 1688
+branch 135 taken 1688 (fallthrough)
+branch 136 taken 0 (throw)
+call   137 returned 1688
+branch 138 taken 1688 (fallthrough)
+branch 139 taken 0 (throw)
+call   140 returned 1688
+branch 141 taken 1688 (fallthrough)
+branch 142 taken 0 (throw)
+call   143 returned 1688
+branch 144 taken 1688 (fallthrough)
+branch 145 taken 0 (throw)
+call   146 returned 1688
+branch 147 taken 1688 (fallthrough)
+branch 148 taken 0 (throw)
+call   149 returned 1688
+branch 150 taken 1688 (fallthrough)
+branch 151 taken 0 (throw)
+call   152 returned 1688
+branch 153 taken 1688 (fallthrough)
+branch 154 taken 0 (throw)
+call   155 returned 1688
+branch 156 taken 1688 (fallthrough)
+branch 157 taken 0 (throw)
+call   158 returned 1688
+branch 159 taken 1688 (fallthrough)
+branch 160 taken 0 (throw)
+call   161 returned 1688
+branch 162 taken 1688 (fallthrough)
+branch 163 taken 0 (throw)
+call   164 returned 1688
+branch 165 taken 1688 (fallthrough)
+branch 166 taken 0 (throw)
+call   167 returned 1688
+branch 168 taken 1688 (fallthrough)
+branch 169 taken 0 (throw)
+call   170 returned 1688
+branch 171 taken 1688 (fallthrough)
+branch 172 taken 0 (throw)
+call   173 returned 1688
+branch 174 taken 1688 (fallthrough)
+branch 175 taken 0 (throw)
+call   176 returned 1688
+branch 177 taken 1688 (fallthrough)
+branch 178 taken 0 (throw)
+call   179 returned 1688
+branch 180 taken 1688 (fallthrough)
+branch 181 taken 0 (throw)
+call   182 returned 1688
+branch 183 taken 1688 (fallthrough)
+branch 184 taken 0 (throw)
+call   185 returned 1688
+branch 186 taken 1688 (fallthrough)
+branch 187 taken 0 (throw)
+call   188 returned 1688
+branch 189 taken 1688 (fallthrough)
+branch 190 taken 0 (throw)
+call   191 returned 1688
+branch 192 taken 1688 (fallthrough)
+branch 193 taken 0 (throw)
+call   194 returned 1688
+branch 195 taken 1688 (fallthrough)
+branch 196 taken 0 (throw)
+call   197 returned 1688
+branch 198 taken 1688 (fallthrough)
+branch 199 taken 0 (throw)
+call   200 returned 1688
+branch 201 taken 1688 (fallthrough)
+branch 202 taken 0 (throw)
+call   203 returned 1688
+branch 204 taken 1688 (fallthrough)
+branch 205 taken 0 (throw)
+call   206 returned 1688
+branch 207 taken 1688 (fallthrough)
+branch 208 taken 0 (throw)
+branch 209 taken 11816 (fallthrough)
+branch 210 taken 1688
+call   211 returned 11816
+call   212 returned 1688
+call   213 returned 1688
+call   214 returned 1688
+call   215 returned 1688
+call   216 returned 1688
+call   217 returned 1688
+call   218 returned 1688
+call   219 returned 1688
+call   220 returned 1688
+call   221 returned 1688
+call   222 returned 1688
+call   223 returned 1688
+call   224 returned 1688
+call   225 returned 1688
+call   226 returned 1688
+call   227 returned 1688
+call   228 returned 1688
+call   229 returned 1688
+call   230 returned 1688
+call   231 returned 1688
+call   232 returned 1688
+call   233 returned 1688
+branch 234 taken 1688 (fallthrough)
+branch 235 taken 0 (throw)
+call   236 returned 1688
+branch 237 taken 1688 (fallthrough)
+branch 238 taken 0 (throw)
+call   239 returned 1688
+branch 240 taken 1688 (fallthrough)
+branch 241 taken 0 (throw)
+call   242 returned 1688
+branch 243 taken 1688 (fallthrough)
+branch 244 taken 0 (throw)
+call   245 returned 1688
+branch 246 taken 1688 (fallthrough)
+branch 247 taken 0 (throw)
+call   248 returned 1688
+branch 249 taken 1688 (fallthrough)
+branch 250 taken 0 (throw)
+call   251 returned 1688
+branch 252 taken 1688 (fallthrough)
+branch 253 taken 0 (throw)
+call   254 returned 1688
+branch 255 taken 1688 (fallthrough)
+branch 256 taken 0 (throw)
+call   257 returned 1688
+branch 258 taken 1688 (fallthrough)
+branch 259 taken 0 (throw)
+call   260 returned 1688
+branch 261 taken 1688 (fallthrough)
+branch 262 taken 0 (throw)
+call   263 returned 1688
+branch 264 taken 1688 (fallthrough)
+branch 265 taken 0 (throw)
+call   266 returned 1688
+branch 267 taken 1688 (fallthrough)
+branch 268 taken 0 (throw)
+call   269 returned 1688
+branch 270 taken 1688 (fallthrough)
+branch 271 taken 0 (throw)
+call   272 returned 1688
+branch 273 taken 1688 (fallthrough)
+branch 274 taken 0 (throw)
+call   275 returned 1688
+branch 276 taken 1688 (fallthrough)
+branch 277 taken 0 (throw)
+call   278 returned 1688
+branch 279 taken 1688 (fallthrough)
+branch 280 taken 0 (throw)
+call   281 returned 1688
+branch 282 taken 1688 (fallthrough)
+branch 283 taken 0 (throw)
+call   284 returned 1688
+branch 285 taken 1688 (fallthrough)
+branch 286 taken 0 (throw)
+call   287 returned 1688
+branch 288 taken 1688 (fallthrough)
+branch 289 taken 0 (throw)
+call   290 returned 1688
+branch 291 taken 1688 (fallthrough)
+branch 292 taken 0 (throw)
+call   293 returned 1688
+branch 294 taken 1688 (fallthrough)
+branch 295 taken 0 (throw)
+call   296 returned 1688
+branch 297 taken 1688 (fallthrough)
+branch 298 taken 0 (throw)
+call   299 returned 1688
+branch 300 taken 1688 (fallthrough)
+branch 301 taken 0 (throw)
+call   302 returned 1688
+branch 303 taken 1688 (fallthrough)
+branch 304 taken 0 (throw)
+call   305 returned 1688
+branch 306 taken 1688 (fallthrough)
+branch 307 taken 0 (throw)
+call   308 returned 1688
+branch 309 taken 1688 (fallthrough)
+branch 310 taken 0 (throw)
+call   311 returned 1688
+branch 312 taken 1688 (fallthrough)
+branch 313 taken 0 (throw)
+call   314 returned 1688
+branch 315 taken 1688 (fallthrough)
+branch 316 taken 0 (throw)
+call   317 returned 1688
+branch 318 taken 1688 (fallthrough)
+branch 319 taken 0 (throw)
+call   320 returned 1688
+branch 321 taken 1688 (fallthrough)
+branch 322 taken 0 (throw)
+call   323 returned 1688
+branch 324 taken 1688 (fallthrough)
+branch 325 taken 0 (throw)
+call   326 returned 1688
+branch 327 taken 1688 (fallthrough)
+branch 328 taken 0 (throw)
+call   329 returned 1688
+branch 330 taken 1688 (fallthrough)
+branch 331 taken 0 (throw)
+call   332 returned 1688
+branch 333 taken 1688 (fallthrough)
+branch 334 taken 0 (throw)
+call   335 returned 1688
+branch 336 taken 1688 (fallthrough)
+branch 337 taken 0 (throw)
+call   338 returned 1688
+branch 339 taken 1688 (fallthrough)
+branch 340 taken 0 (throw)
+call   341 returned 1688
+branch 342 taken 1688 (fallthrough)
+branch 343 taken 0 (throw)
+call   344 returned 1688
+branch 345 taken 1688 (fallthrough)
+branch 346 taken 0 (throw)
+call   347 returned 1688
+branch 348 taken 1688 (fallthrough)
+branch 349 taken 0 (throw)
+call   350 returned 1688
+branch 351 taken 1688 (fallthrough)
+branch 352 taken 0 (throw)
+call   353 returned 1688
+branch 354 taken 1688 (fallthrough)
+branch 355 taken 0 (throw)
+call   356 returned 1688
+branch 357 taken 1688 (fallthrough)
+branch 358 taken 0 (throw)
+call   359 returned 1688
+branch 360 taken 1688 (fallthrough)
+branch 361 taken 0 (throw)
+call   362 returned 1688
+branch 363 taken 1688 (fallthrough)
+branch 364 taken 0 (throw)
+call   365 returned 1688
+branch 366 taken 1688 (fallthrough)
+branch 367 taken 0 (throw)
+call   368 returned 1688
+branch 369 taken 1688 (fallthrough)
+branch 370 taken 0 (throw)
+branch 371 taken 25320 (fallthrough)
+branch 372 taken 1688
+call   373 returned 25320
+call   374 returned 1688
+call   375 returned 1688
+call   376 returned 1688
+call   377 returned 1688
+call   378 returned 1688
+call   379 returned 1688
+call   380 returned 1688
+call   381 returned 1688
+call   382 returned 1688
+call   383 returned 1688
+call   384 returned 1688
+call   385 returned 1688
+call   386 returned 1688
+call   387 returned 1688
+call   388 returned 1688
+call   389 returned 1688
+call   390 returned 1688
+call   391 returned 1688
+call   392 returned 1688
+call   393 returned 1688
+call   394 returned 1688
+call   395 returned 1688
+call   396 returned 1688
+call   397 returned 1688
+call   398 returned 1688
+call   399 returned 1688
+call   400 returned 1688
+call   401 returned 1688
+call   402 returned 1688
+call   403 returned 1688
+call   404 returned 1688
+branch 405 taken 1688 (fallthrough)
+branch 406 taken 0 (throw)
+call   407 returned 1688
+branch 408 taken 1688 (fallthrough)
+branch 409 taken 0 (throw)
+call   410 returned 1688
+branch 411 taken 1688 (fallthrough)
+branch 412 taken 0 (throw)
+call   413 returned 1688
+branch 414 taken 1688 (fallthrough)
+branch 415 taken 0 (throw)
+call   416 returned 1688
+branch 417 taken 1688 (fallthrough)
+branch 418 taken 0 (throw)
+call   419 returned 1688
+branch 420 taken 1688 (fallthrough)
+branch 421 taken 0 (throw)
+call   422 returned 1688
+branch 423 taken 1688 (fallthrough)
+branch 424 taken 0 (throw)
+call   425 returned 1688
+branch 426 taken 1688 (fallthrough)
+branch 427 taken 0 (throw)
+call   428 returned 1688
+branch 429 taken 1688 (fallthrough)
+branch 430 taken 0 (throw)
+call   431 returned 1688
+branch 432 taken 1688 (fallthrough)
+branch 433 taken 0 (throw)
+call   434 returned 1688
+branch 435 taken 1688 (fallthrough)
+branch 436 taken 0 (throw)
+call   437 returned 1688
+branch 438 taken 1688 (fallthrough)
+branch 439 taken 0 (throw)
+call   440 returned 1688
+branch 441 taken 1688 (fallthrough)
+branch 442 taken 0 (throw)
+call   443 returned 1688
+branch 444 taken 1688 (fallthrough)
+branch 445 taken 0 (throw)
+call   446 returned 1688
+branch 447 taken 1688 (fallthrough)
+branch 448 taken 0 (throw)
+call   449 returned 1688
+branch 450 taken 1688 (fallthrough)
+branch 451 taken 0 (throw)
+call   452 returned 1688
+branch 453 taken 1688 (fallthrough)
+branch 454 taken 0 (throw)
+call   455 returned 1688
+branch 456 taken 1688 (fallthrough)
+branch 457 taken 0 (throw)
+call   458 returned 1688
+branch 459 taken 1688 (fallthrough)
+branch 460 taken 0 (throw)
+call   461 returned 1688
+branch 462 taken 1688 (fallthrough)
+branch 463 taken 0 (throw)
+call   464 returned 1688
+branch 465 taken 1688 (fallthrough)
+branch 466 taken 0 (throw)
+call   467 returned 1688
+branch 468 taken 1688 (fallthrough)
+branch 469 taken 0 (throw)
+call   470 returned 1688
+branch 471 taken 1688 (fallthrough)
+branch 472 taken 0 (throw)
+call   473 returned 1688
+branch 474 taken 1688 (fallthrough)
+branch 475 taken 0 (throw)
+call   476 returned 1688
+branch 477 taken 1688 (fallthrough)
+branch 478 taken 0 (throw)
+call   479 returned 1688
+branch 480 taken 1688 (fallthrough)
+branch 481 taken 0 (throw)
+call   482 returned 1688
+branch 483 taken 1688 (fallthrough)
+branch 484 taken 0 (throw)
+call   485 returned 1688
+branch 486 taken 1688 (fallthrough)
+branch 487 taken 0 (throw)
+call   488 returned 1688
+branch 489 taken 1688 (fallthrough)
+branch 490 taken 0 (throw)
+call   491 returned 1688
+branch 492 taken 1688 (fallthrough)
+branch 493 taken 0 (throw)
+call   494 returned 1688
+branch 495 taken 1688 (fallthrough)
+branch 496 taken 0 (throw)
+call   497 returned 1688
+branch 498 taken 1688 (fallthrough)
+branch 499 taken 0 (throw)
+call   500 returned 1688
+branch 501 taken 1688 (fallthrough)
+branch 502 taken 0 (throw)
+call   503 returned 1688
+branch 504 taken 1688 (fallthrough)
+branch 505 taken 0 (throw)
+call   506 returned 1688
+branch 507 taken 1688 (fallthrough)
+branch 508 taken 0 (throw)
+call   509 returned 1688
+branch 510 taken 1688 (fallthrough)
+branch 511 taken 0 (throw)
+call   512 returned 1688
+branch 513 taken 1688 (fallthrough)
+branch 514 taken 0 (throw)
+call   515 returned 1688
+branch 516 taken 1688 (fallthrough)
+branch 517 taken 0 (throw)
+call   518 returned 1688
+branch 519 taken 1688 (fallthrough)
+branch 520 taken 0 (throw)
+call   521 returned 1688
+branch 522 taken 1688 (fallthrough)
+branch 523 taken 0 (throw)
+call   524 returned 1688
+branch 525 taken 1688 (fallthrough)
+branch 526 taken 0 (throw)
+call   527 returned 1688
+branch 528 taken 1688 (fallthrough)
+branch 529 taken 0 (throw)
+call   530 returned 1688
+branch 531 taken 1688 (fallthrough)
+branch 532 taken 0 (throw)
+call   533 returned 1688
+branch 534 taken 1688 (fallthrough)
+branch 535 taken 0 (throw)
+call   536 returned 1688
+branch 537 taken 1688 (fallthrough)
+branch 538 taken 0 (throw)
+call   539 returned 1688
+branch 540 taken 1688 (fallthrough)
+branch 541 taken 0 (throw)
+call   542 returned 1688
+branch 543 taken 1688 (fallthrough)
+branch 544 taken 0 (throw)
+call   545 returned 1688
+branch 546 taken 1688 (fallthrough)
+branch 547 taken 0 (throw)
+call   548 returned 1688
+branch 549 taken 1688 (fallthrough)
+branch 550 taken 0 (throw)
+call   551 returned 1688
+branch 552 taken 1688 (fallthrough)
+branch 553 taken 0 (throw)
+call   554 returned 1688
+branch 555 taken 1688 (fallthrough)
+branch 556 taken 0 (throw)
+call   557 returned 1688
+branch 558 taken 1688 (fallthrough)
+branch 559 taken 0 (throw)
+call   560 returned 1688
+branch 561 taken 1688 (fallthrough)
+branch 562 taken 0 (throw)
+call   563 returned 1688
+branch 564 taken 1688 (fallthrough)
+branch 565 taken 0 (throw)
+call   566 returned 1688
+branch 567 taken 1688 (fallthrough)
+branch 568 taken 0 (throw)
+call   569 returned 1688
+call   570 returned 1688
+branch 571 taken 1688 (fallthrough)
+branch 572 taken 0 (throw)
+call   573 returned 1688
+branch 574 taken 1688 (fallthrough)
+branch 575 taken 0 (throw)
+call   576 returned 1688
+branch 577 taken 1688 (fallthrough)
+branch 578 taken 0 (throw)
+call   579 returned 1688
+branch 580 taken 1688 (fallthrough)
+branch 581 taken 0 (throw)
+call   582 returned 1688
+branch 583 taken 1688 (fallthrough)
+branch 584 taken 0 (throw)
+call   585 returned 1688
+branch 586 taken 1688 (fallthrough)
+branch 587 taken 0 (throw)
+call   588 returned 1688
+branch 589 taken 1688 (fallthrough)
+branch 590 taken 0 (throw)
+call   591 returned 1688
+branch 592 taken 1688 (fallthrough)
+branch 593 taken 0 (throw)
+call   594 returned 1688
+branch 595 taken 1688 (fallthrough)
+branch 596 taken 0 (throw)
+call   597 returned 1688
+branch 598 taken 1688 (fallthrough)
+branch 599 taken 0 (throw)
+call   600 returned 1688
+branch 601 taken 1688 (fallthrough)
+branch 602 taken 0 (throw)
+call   603 returned 1688
+branch 604 taken 1688 (fallthrough)
+branch 605 taken 0 (throw)
+call   606 returned 1688
+branch 607 taken 1688 (fallthrough)
+branch 608 taken 0 (throw)
+call   609 returned 1688
+branch 610 taken 1688 (fallthrough)
+branch 611 taken 0 (throw)
+call   612 returned 1688
+branch 613 taken 1688 (fallthrough)
+branch 614 taken 0 (throw)
+call   615 returned 1688
+branch 616 taken 1688 (fallthrough)
+branch 617 taken 0 (throw)
+call   618 returned 1688
+branch 619 taken 1688 (fallthrough)
+branch 620 taken 0 (throw)
+call   621 returned 1688
+branch 622 taken 1688 (fallthrough)
+branch 623 taken 0 (throw)
+call   624 returned 1688
+branch 625 taken 1688 (fallthrough)
+branch 626 taken 0 (throw)
+call   627 returned 1688
+branch 628 taken 1688 (fallthrough)
+branch 629 taken 0 (throw)
+call   630 returned 1688
+branch 631 taken 1688 (fallthrough)
+branch 632 taken 0 (throw)
+call   633 returned 1688
+branch 634 taken 1688 (fallthrough)
+branch 635 taken 0 (throw)
+call   636 returned 1688
+branch 637 taken 1688 (fallthrough)
+branch 638 taken 0 (throw)
+call   639 returned 1688
+branch 640 taken 1688 (fallthrough)
+branch 641 taken 0 (throw)
+call   642 returned 1688
+branch 643 taken 1688 (fallthrough)
+branch 644 taken 0 (throw)
+call   645 returned 1688
+branch 646 taken 1688 (fallthrough)
+branch 647 taken 0 (throw)
+call   648 returned 1688
+branch 649 taken 1688 (fallthrough)
+branch 650 taken 0 (throw)
+call   651 returned 1688
+branch 652 taken 1688 (fallthrough)
+branch 653 taken 0 (throw)
+call   654 returned 1688
+branch 655 taken 1688 (fallthrough)
+branch 656 taken 0 (throw)
+call   657 returned 1688
+branch 658 taken 1688 (fallthrough)
+branch 659 taken 0 (throw)
+call   660 returned 1688
+branch 661 taken 1688 (fallthrough)
+branch 662 taken 0 (throw)
+call   663 returned 1688
+branch 664 taken 1688 (fallthrough)
+branch 665 taken 0 (throw)
+branch 666 taken 48952 (fallthrough)
+branch 667 taken 1688
+call   668 returned 48952
+call   669 returned 1688
+call   670 returned 1688
+call   671 returned 1688
+call   672 returned 1688
+call   673 returned 1688
+call   674 returned 1688
+call   675 returned 1688
+call   676 returned 1688
+call   677 returned 1688
+call   678 returned 1688
+call   679 returned 1688
+call   680 returned 1688
+call   681 returned 1688
+call   682 returned 1688
+call   683 returned 1688
+call   684 returned 1688
+call   685 returned 1688
+call   686 returned 1688
+call   687 returned 1688
+call   688 returned 1688
+call   689 returned 1688
+call   690 returned 1688
+call   691 returned 1688
+call   692 returned 1688
+call   693 returned 1688
+call   694 returned 1688
+call   695 returned 1688
+call   696 returned 1688
+call   697 returned 1688
+call   698 returned 1688
+call   699 returned 1688
+call   700 returned 1688
+call   701 returned 1688
+call   702 returned 1688
+call   703 returned 1688
+call   704 returned 1688
+call   705 returned 1688
+call   706 returned 1688
+call   707 returned 1688
+call   708 returned 1688
+call   709 returned 1688
+call   710 returned 1688
+call   711 returned 1688
+call   712 returned 1688
+call   713 returned 1688
+call   714 returned 1688
+call   715 returned 1688
+call   716 returned 1688
+call   717 returned 1688
+call   718 returned 1688
+call   719 returned 1688
+call   720 returned 1688
+call   721 returned 1688
+call   722 returned 1688
+call   723 returned 1688
+call   724 returned 1688
+call   725 returned 1688
+call   726 returned 1688
+branch 727 never executed (fallthrough)
+branch 728 never executed
+call   729 never executed
+call   730 never executed
+call   731 never executed
+call   732 never executed
+call   733 never executed
+call   734 never executed
+call   735 never executed
+call   736 never executed
+call   737 never executed
+call   738 never executed
+call   739 never executed
+call   740 never executed
+call   741 never executed
+call   742 never executed
+call   743 never executed
+branch 744 never executed (fallthrough)
+branch 745 never executed
+branch 746 never executed (fallthrough)
+branch 747 never executed
+call   748 never executed
+branch 749 never executed (fallthrough)
+branch 750 never executed
+call   751 never executed
+call   752 never executed
+call   753 never executed
+call   754 never executed
+call   755 never executed
+call   756 never executed
+call   757 never executed
+call   758 never executed
+call   759 never executed
+call   760 never executed
+call   761 never executed
+call   762 never executed
+call   763 never executed
+call   764 never executed
+call   765 never executed
+call   766 never executed
+call   767 never executed
+call   768 never executed
+call   769 never executed
+call   770 never executed
+call   771 never executed
+call   772 never executed
+branch 773 never executed (fallthrough)
+branch 774 never executed
+branch 775 never executed (fallthrough)
+branch 776 never executed
+call   777 never executed
+branch 778 never executed (fallthrough)
+branch 779 never executed
+call   780 never executed
+call   781 never executed
+call   782 never executed
+call   783 never executed
+call   784 never executed
+call   785 never executed
+call   786 never executed
+call   787 never executed
+call   788 never executed
+call   789 never executed
+call   790 never executed
+call   791 never executed
+call   792 never executed
+call   793 never executed
+call   794 never executed
+call   795 never executed
+call   796 never executed
+call   797 never executed
+call   798 never executed
+call   799 never executed
+call   800 never executed
+call   801 never executed
+call   802 never executed
+call   803 never executed
+call   804 never executed
+call   805 never executed
+call   806 never executed
+call   807 never executed
+call   808 never executed
+call   809 never executed
+call   810 never executed
+branch 811 never executed (fallthrough)
+branch 812 never executed
+branch 813 never executed (fallthrough)
+branch 814 never executed
+call   815 never executed
+branch 816 never executed (fallthrough)
+branch 817 never executed
+call   818 never executed
+call   819 never executed
+call   820 never executed
+call   821 never executed
+call   822 never executed
+call   823 never executed
+call   824 never executed
+call   825 never executed
+call   826 never executed
+call   827 never executed
+call   828 never executed
+call   829 never executed
+call   830 never executed
+call   831 never executed
+call   832 never executed
+call   833 never executed
+call   834 never executed
+call   835 never executed
+call   836 never executed
+call   837 never executed
+call   838 never executed
+call   839 never executed
+call   840 never executed
+call   841 never executed
+call   842 never executed
+call   843 never executed
+call   844 never executed
+call   845 never executed
+call   846 never executed
+call   847 never executed
+call   848 never executed
+call   849 never executed
+call   850 never executed
+call   851 never executed
+call   852 never executed
+call   853 never executed
+call   854 never executed
+call   855 never executed
+call   856 never executed
+call   857 never executed
+call   858 never executed
+call   859 never executed
+call   860 never executed
+call   861 never executed
+call   862 never executed
+call   863 never executed
+call   864 never executed
+call   865 never executed
+call   866 never executed
+call   867 never executed
+call   868 never executed
+call   869 never executed
+call   870 never executed
+call   871 never executed
+call   872 never executed
+call   873 never executed
+call   874 never executed
+call   875 never executed
+call   876 never executed
+branch 877 never executed (fallthrough)
+branch 878 never executed
+branch 879 never executed (fallthrough)
+branch 880 never executed
+call   881 never executed
+call   882 never executed
+call   883 never executed
+call   884 never executed
+call   885 never executed
+call   886 never executed
+call   887 never executed
+call   888 never executed
+  1313054:   49: bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
+------------------
+_ZN8Compiler2isENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi:
+function _ZN8Compiler2isENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi called 923149 returned 100% blocks executed 100%
+   923149:   49: bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
+call    0 returned 923149
+branch  1 taken 923149 (fallthrough)
+branch  2 taken 0
+call    3 returned 923149
+branch  4 taken 922226 (fallthrough)
+branch  5 taken 923
+call    6 returned 922226
+call    7 returned 922226
+branch  8 taken 99873 (fallthrough)
+branch  9 taken 822353
+------------------
+_ZN8Compiler4takeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE:
+function _ZN8Compiler4takeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 389905 returned 100% blocks executed 100%
+   389905:   49: bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
+call    0 returned 389905
+branch  1 taken 389905 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 389905
+call    4 returned 389905
+branch  5 taken 82724 (fallthrough)
+branch  6 taken 307181
+------------------
+function _ZN8Compiler3errENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 96 returned 0% blocks executed 48%
+       96:   50: [[noreturn]] void err(string s){throw runtime_error("linha "+to_string(t.at(p).line)+": "+s+" (encontrado: "+t.at(p).s+")");}
+call    0 returned 96
+call    1 returned 96
+branch  2 taken 96 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 96
+branch  5 taken 96 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 96
+call    8 returned 96
+branch  9 taken 96 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 96
+branch 12 taken 96 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 96
+branch 15 taken 96 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 96
+branch 18 taken 96 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 96
+branch 21 taken 96 (fallthrough)
+branch 22 taken 0 (throw)
+call   23 returned 96
+branch 24 taken 96 (fallthrough)
+branch 25 taken 0 (throw)
+call   26 returned 96
+branch 27 taken 96 (fallthrough)
+branch 28 taken 0 (throw)
+call   29 returned 96
+call   30 returned 96
+call   31 returned 96
+call   32 returned 96
+call   33 returned 96
+call   34 returned 96
+call   35 returned 96
+call   36 returned 0
+call   37 never executed
+call   38 never executed
+call   39 never executed
+call   40 never executed
+call   41 never executed
+call   42 never executed
+call   43 never executed
+call   44 never executed
+   81686*:   51: void need(string s){if(!take(s))err("esperado '"+s+"'");}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size())err("identificador esperado: "+prefix);string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')err("identificador invalido");return s;}
+------------------
+_ZN8Compiler4needENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE:
+function _ZN8Compiler4needENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 41340 returned 100% blocks executed 82%
+    41408:   51: void need(string s){if(!take(s))err("esperado '"+s+"'");}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size())err("identificador esperado: "+prefix);string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')err("identificador invalido");return s;}
+call    0 returned 41340
+branch  1 taken 41340 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 41340
+branch  4 taken 41340 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 41340
+branch  7 taken 34 (fallthrough)
+branch  8 taken 41306
+call    9 returned 34
+branch 10 taken 34 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 34
+branch 13 taken 34 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 34
+call   16 never executed
+call   17 never executed
+call   18 returned 34
+call   19 returned 34
+------------------
+_ZN8Compiler5identENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE:
+function _ZN8Compiler5identENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 10053 returned 100% blocks executed 68%
+   40278*:   51: void need(string s){if(!take(s))err("esperado '"+s+"'");}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size())err("identificador esperado: "+prefix);string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')err("identificador invalido");return s;}
+call    0 returned 10053
+branch  1 taken 10053 (fallthrough)
+branch  2 taken 0
+call    3 returned 10053
+call    4 returned 10053
+branch  5 taken 10042 (fallthrough)
+branch  6 taken 11
+call    7 returned 10042
+call    8 returned 10042
+call    9 returned 10042
+branch 10 taken 0 (fallthrough)
+branch 11 taken 10042
+branch 12 taken 11 (fallthrough)
+branch 13 taken 10042
+call   14 returned 11
+branch 15 taken 11 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 11
+call   18 returned 10042
+call   19 returned 10042
+call   20 returned 10042
+call   21 returned 10042
+branch 22 taken 10042 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 10042
+call   25 returned 10042
+call   26 returned 30214
+branch 27 taken 0 (fallthrough)
+branch 28 taken 30214
+branch 29 never executed (fallthrough)
+branch 30 never executed
+call   31 never executed
+branch 32 never executed (fallthrough)
+branch 33 never executed (throw)
+call   34 never executed
+call   35 returned 30214
+call   36 returned 40256
+branch 37 taken 30214
+branch 38 taken 10042 (fallthrough)
+call   39 returned 10042
+call   40 returned 11
+call   41 returned 0
+call   42 never executed
+call   43 never executed
+call   44 never executed
+------------------
+    90616:   52: bool isType(){return is("Int")||is("Float")||is("Double")||is("Str")||is("File")||is("Matrix")||is("Vector");}Ty type(){if(take("Int"))return I;if(take("Float"))return F;if(take("Double"))return D;if(take("Str"))return S;if(take("File"))return H;if(take("Matrix"))return M;if(take("Vector"))return V;err("tipo esperado");}
+------------------
+_ZN8Compiler6isTypeEv:
+function _ZN8Compiler6isTypeEv called 4511 returned 100% blocks executed 55%
+    56873:   52: bool isType(){return is("Int")||is("Float")||is("Double")||is("Str")||is("File")||is("Matrix")||is("Vector");}Ty type(){if(take("Int"))return I;if(take("Float"))return F;if(take("Double"))return D;if(take("Str"))return S;if(take("File"))return H;if(take("Matrix"))return M;if(take("Vector"))return V;err("tipo esperado");}
+call    0 returned 4511
+branch  1 taken 4511 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 4511
+branch  4 taken 4025 (fallthrough)
+branch  5 taken 486
+call    6 returned 4025
+branch  7 taken 4025 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 4025
+branch 10 taken 3989 (fallthrough)
+branch 11 taken 36
+call   12 returned 3989
+branch 13 taken 3989 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 3989
+branch 16 taken 3731 (fallthrough)
+branch 17 taken 258
+call   18 returned 3731
+branch 19 taken 3731 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 3731
+branch 22 taken 3673 (fallthrough)
+branch 23 taken 58
+call   24 returned 3673
+branch 25 taken 3673 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 3673
+branch 28 taken 3635 (fallthrough)
+branch 29 taken 38
+call   30 returned 3635
+branch 31 taken 3635 (fallthrough)
+branch 32 taken 0 (throw)
+call   33 returned 3635
+branch 34 taken 2617 (fallthrough)
+branch 35 taken 1018
+call   36 returned 2617
+branch 37 taken 2617 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 2617
+branch 40 taken 1912 (fallthrough)
+branch 41 taken 705
+branch 42 taken 2617 (fallthrough)
+branch 43 taken 1894
+call   44 returned 2617
+branch 45 taken 2617 (fallthrough)
+branch 46 taken 1894
+branch 47 taken 3635 (fallthrough)
+branch 48 taken 876
+call   49 returned 3635
+branch 50 taken 3635 (fallthrough)
+branch 51 taken 876
+branch 52 taken 3673 (fallthrough)
+branch 53 taken 838
+call   54 returned 3673
+branch 55 taken 3673 (fallthrough)
+branch 56 taken 838
+branch 57 taken 3731 (fallthrough)
+branch 58 taken 780
+call   59 returned 3731
+branch 60 taken 3731 (fallthrough)
+branch 61 taken 780
+branch 62 taken 3989 (fallthrough)
+branch 63 taken 522
+call   64 returned 3989
+branch 65 taken 3989 (fallthrough)
+branch 66 taken 522
+branch 67 taken 4025 (fallthrough)
+branch 68 taken 486
+call   69 returned 4025
+branch 70 taken 4025 (fallthrough)
+branch 71 taken 486
+branch 72 taken 4511 (fallthrough)
+branch 73 taken 0
+call   74 returned 4511
+branch 75 taken 4511 (fallthrough)
+branch 76 taken 0
+branch 77 never executed (fallthrough)
+branch 78 never executed
+call   79 never executed
+branch 80 never executed (fallthrough)
+branch 81 never executed
+branch 82 never executed (fallthrough)
+branch 83 never executed
+call   84 never executed
+branch 85 never executed (fallthrough)
+branch 86 never executed
+branch 87 never executed (fallthrough)
+branch 88 never executed
+call   89 never executed
+branch 90 never executed (fallthrough)
+branch 91 never executed
+branch 92 never executed (fallthrough)
+branch 93 never executed
+call   94 never executed
+branch 95 never executed (fallthrough)
+branch 96 never executed
+branch 97 never executed (fallthrough)
+branch 98 never executed
+call   99 never executed
+branch 100 never executed (fallthrough)
+branch 101 never executed
+branch 102 never executed (fallthrough)
+branch 103 never executed
+call   104 never executed
+branch 105 never executed (fallthrough)
+branch 106 never executed
+branch 107 never executed (fallthrough)
+branch 108 never executed
+call   109 never executed
+branch 110 never executed (fallthrough)
+branch 111 never executed
+------------------
+_ZN8Compiler4typeEv:
+function _ZN8Compiler4typeEv called 5347 returned 100% blocks executed 61%
+    33743:   52: bool isType(){return is("Int")||is("Float")||is("Double")||is("Str")||is("File")||is("Matrix")||is("Vector");}Ty type(){if(take("Int"))return I;if(take("Float"))return F;if(take("Double"))return D;if(take("Str"))return S;if(take("File"))return H;if(take("Matrix"))return M;if(take("Vector"))return V;err("tipo esperado");}
+call    0 returned 5347
+branch  1 taken 5347 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 5347
+branch  4 taken 5347 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 5347
+branch  7 taken 3643 (fallthrough)
+branch  8 taken 1704
+call    9 returned 1704
+branch 10 taken 1704 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 1704
+branch 13 taken 1704 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 1704
+branch 16 taken 20 (fallthrough)
+branch 17 taken 1684
+call   18 returned 1684
+branch 19 taken 1684 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 1684
+branch 22 taken 1684 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 1684
+branch 25 taken 155 (fallthrough)
+branch 26 taken 1529
+call   27 returned 1529
+branch 28 taken 1529 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 1529
+branch 31 taken 1529 (fallthrough)
+branch 32 taken 0 (throw)
+call   33 returned 1529
+branch 34 taken 35 (fallthrough)
+branch 35 taken 1494
+call   36 returned 1494
+branch 37 taken 1494 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 1494
+branch 40 taken 1494 (fallthrough)
+branch 41 taken 0 (throw)
+call   42 returned 1494
+branch 43 taken 19 (fallthrough)
+branch 44 taken 1475
+call   45 returned 1475
+branch 46 taken 1475 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 1475
+branch 49 taken 1475 (fallthrough)
+branch 50 taken 0 (throw)
+call   51 returned 1475
+branch 52 taken 512 (fallthrough)
+branch 53 taken 963
+call   54 returned 963
+branch 55 taken 963 (fallthrough)
+branch 56 taken 0 (throw)
+call   57 returned 963
+branch 58 taken 963 (fallthrough)
+branch 59 taken 0 (throw)
+call   60 returned 963
+branch 61 taken 961 (fallthrough)
+branch 62 taken 2
+call   63 returned 2
+branch 64 taken 2 (fallthrough)
+branch 65 taken 0 (throw)
+call   66 returned 2
+call   67 never executed
+call   68 never executed
+call   69 never executed
+call   70 never executed
+call   71 never executed
+call   72 never executed
+call   73 never executed
+call   74 never executed
+call   75 never executed
+call   76 never executed
+call   77 never executed
+call   78 never executed
+call   79 never executed
+call   80 never executed
+call   81 returned 2
+------------------
+function _ZN8Compiler8variableENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 2997 returned 100% blocks executed 100%
+     5994:   53: Var variable(string s){auto i=vars.find(s);if(i==vars.end())err("variavel nao declarada: "+s);return i->second;}
+call    0 returned 2997
+branch  1 taken 2997 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2997
+call    4 returned 2997
+branch  5 taken 2 (fallthrough)
+branch  6 taken 2995
+call    7 returned 2
+branch  8 taken 2 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 2
+call   11 returned 2995
+call   12 returned 2
+function _ZN8Compiler7declareENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_2TyEi called 1913 returned 100% blocks executed 100%
+     1916:   54: Var declare(string s,Ty ty,int count=0){if(vars.count(s))err("variavel duplicada: "+s);if(slots+max(1,count)>16384)err("limite de memoria local excedido");slots+=max(1,count);return vars[s]={-8*slots,ty,count};}
+call    0 returned 1913
+branch  1 taken 1 (fallthrough)
+branch  2 taken 1912
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+call    7 returned 1912
+branch  8 taken 1 (fallthrough)
+branch  9 taken 1911
+call   10 returned 1
+branch 11 taken 1 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 1
+call   14 returned 1911
+call   15 returned 1911
+call   16 returned 1
+call   17 returned 0
+call   18 returned 1
+function _ZN8Compiler7numericENS_2TyE called 41991 returned 100% blocks executed 100%
+    41991:   55: bool numeric(Ty t){return t<=D;}
+function _ZN8Compiler9aggregateENS_2TyE called 9110 returned 100% blocks executed 100%
+     9110:   56: bool aggregate(Ty ty){return ty==M||ty==V;}
+branch  0 taken 7301 (fallthrough)
+branch  1 taken 1809
+branch  2 taken 3042 (fallthrough)
+branch  3 taken 4259
+function _ZN8Compiler8varTokenEv called 4475 returned 100% blocks executed 100%
+     4475:   57: bool varToken(){return !t[p].literal&&(t[p].s.rfind("$VR_",0)==0||t[p].s.rfind("$VT_",0)==0);}
+call    0 returned 4475
+branch  1 taken 4475 (fallthrough)
+branch  2 taken 0
+call    3 returned 4475
+call    4 returned 4475
+branch  5 taken 3400 (fallthrough)
+branch  6 taken 1075
+call    7 returned 3400
+call    8 returned 3400
+branch  9 taken 1592 (fallthrough)
+branch 10 taken 1808
+function _ZN8Compiler8varIdentB5cxx11Ev called 2988 returned 100% blocks executed 75%
+     8964:   58: string varIdent(){return ident(t[p].s.rfind("$VT_",0)==0?"$VT_":"$VR_");}
+call    0 returned 2988
+call    1 returned 2988
+branch  2 taken 2988 (fallthrough)
+branch  3 taken 0 (throw)
+branch  4 taken 1594 (fallthrough)
+branch  5 taken 1394
+call    6 returned 2988
+branch  7 taken 2988 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 2988
+branch 10 taken 2988 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 2988
+call   13 never executed
+function _ZN8Compiler10typedIdentB5cxx11ENS_2TyE called 1961 returned 99% blocks executed 100%
+     7777:   59: string typedIdent(Ty ty){if(!aggregate(ty))return ident("$VR_");string s=ident("$VT_");for(char c:s.substr(4))if(c>='a'&&c<='z')err("identificador $VT_ deve usar maiusculas");return s;}
+call    0 returned 1961
+branch  1 taken 490 (fallthrough)
+branch  2 taken 1471
+call    3 returned 490
+branch  4 taken 490 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 490
+branch  7 taken 486 (fallthrough)
+branch  8 taken 4 (throw)
+call    9 returned 486
+call   10 returned 1471
+branch 11 taken 1471 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 1471
+branch 14 taken 1465 (fallthrough)
+branch 15 taken 6 (throw)
+call   16 returned 1465
+call   17 returned 1465
+branch 18 taken 1465 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 1465
+call   21 returned 1465
+call   22 returned 1890
+branch 23 taken 2 (fallthrough)
+branch 24 taken 1888
+branch 25 taken 2 (fallthrough)
+branch 26 taken 0
+call   27 returned 2
+branch 28 taken 2 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 2
+call   31 returned 1888
+call   32 returned 3353
+branch 33 taken 1890
+branch 34 taken 1463 (fallthrough)
+call   35 returned 1463
+call   36 returned 1463
+call   37 returned 1463
+call   38 returned 4
+call   39 returned 6
+call   40 returned 2
+call   41 returned 2
+call   42 returned 2
+function _ZN8Compiler7addressENS_3VarE called 3510 returned 100% blocks executed 72%
+   15010*:   60: Ty address(Var v){if(aggregate(v.ty)&&is("[")){a.load(v.off);a.emit({0x50});need("[");if(expr()!=I)err("indice deve ser Int");need("]");if(v.ty==M){a.emit({0x50});need("[");if(expr()!=I)err("indice deve ser Int");need("]");a.emit({0x48,0x89,0xc2,0x5e,0x5f});}else{rsi();a.emit({0x5f});arg(2,0);}rt(AK_MATADDR);return D;}if(v.count){need("[");Ty t=expr();if(t!=I)err("indice deve ser Int");need("]");rdi();arg(6,v.count);rt(AK_INDEX);a.emit({0x48,0x8d,0x84,0xc5});a.u32(v.off);}else{if(is("["))err("variavel nao e array");a.emit({0x48,0x8d,0x85});a.u32(v.off);}return v.ty;}
+call    0 returned 3510
+branch  1 taken 1732 (fallthrough)
+branch  2 taken 1778
+call    3 returned 1732
+branch  4 taken 1732 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1732
+branch  7 taken 238 (fallthrough)
+branch  8 taken 1494
+branch  9 taken 1732 (fallthrough)
+branch 10 taken 1778
+call   11 returned 1732
+branch 12 taken 1732 (fallthrough)
+branch 13 taken 1778
+branch 14 taken 238 (fallthrough)
+branch 15 taken 3272
+call   16 returned 238
+call   17 returned 238
+branch 18 taken 238 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 238
+branch 21 taken 238 (fallthrough)
+branch 22 taken 0 (throw)
+call   23 returned 238
+branch 24 taken 238 (fallthrough)
+branch 25 taken 0 (throw)
+call   26 returned 238
+call   27 returned 238
+branch 28 taken 0 (fallthrough)
+branch 29 taken 238
+call   30 never executed
+branch 31 never executed (fallthrough)
+branch 32 never executed (throw)
+call   33 never executed
+call   34 returned 238
+branch 35 taken 238 (fallthrough)
+branch 36 taken 0 (throw)
+call   37 returned 238
+branch 38 taken 238 (fallthrough)
+branch 39 taken 0 (throw)
+call   40 returned 238
+branch 41 taken 94 (fallthrough)
+branch 42 taken 144
+call   43 returned 94
+branch 44 taken 94 (fallthrough)
+branch 45 taken 0 (throw)
+call   46 returned 94
+branch 47 taken 94 (fallthrough)
+branch 48 taken 0 (throw)
+call   49 returned 94
+branch 50 taken 93 (fallthrough)
+branch 51 taken 1 (throw)
+call   52 returned 93
+call   53 returned 93
+branch 54 taken 1 (fallthrough)
+branch 55 taken 92
+call   56 returned 1
+branch 57 taken 1 (fallthrough)
+branch 58 taken 0 (throw)
+call   59 returned 1
+call   60 returned 92
+branch 61 taken 92 (fallthrough)
+branch 62 taken 0 (throw)
+call   63 returned 92
+branch 64 taken 92 (fallthrough)
+branch 65 taken 0 (throw)
+call   66 returned 92
+call   67 returned 92
+call   68 returned 144
+call   69 returned 144
+branch 70 taken 144 (fallthrough)
+branch 71 taken 0 (throw)
+call   72 returned 144
+call   73 returned 236
+branch 74 taken 84 (fallthrough)
+branch 75 taken 3188
+call   76 returned 84
+branch 77 taken 84 (fallthrough)
+branch 78 taken 0 (throw)
+call   79 returned 84
+branch 80 taken 82 (fallthrough)
+branch 81 taken 2 (throw)
+call   82 returned 82
+call   83 returned 82
+branch 84 taken 2 (fallthrough)
+branch 85 taken 80
+call   86 returned 2
+branch 87 taken 2 (fallthrough)
+branch 88 taken 0 (throw)
+call   89 returned 2
+call   90 returned 80
+branch 91 taken 80 (fallthrough)
+branch 92 taken 0 (throw)
+call   93 returned 80
+branch 94 taken 80 (fallthrough)
+branch 95 taken 0 (throw)
+call   96 returned 80
+call   97 returned 80
+call   98 returned 80
+call   99 returned 80
+call   100 returned 80
+call   101 returned 80
+call   102 returned 3188
+branch 103 taken 3188 (fallthrough)
+branch 104 taken 0 (throw)
+call   105 returned 3188
+call   106 returned 3188
+branch 107 taken 1 (fallthrough)
+branch 108 taken 3187
+call   109 returned 1
+branch 110 taken 1 (fallthrough)
+branch 111 taken 0 (throw)
+call   112 returned 1
+call   113 returned 3187
+call   114 returned 3187
+branch 115 never executed (fallthrough)
+branch 116 never executed
+call   117 never executed
+branch 118 never executed (fallthrough)
+branch 119 never executed
+call   120 never executed
+call   121 never executed
+call   122 never executed
+call   123 never executed
+call   124 never executed
+call   125 never executed
+call   126 never executed
+call   127 never executed
+call   128 never executed
+call   129 returned 1
+call   130 returned 0
+call   131 returned 1
+call   132 returned 0
+call   133 never executed
+call   134 never executed
+call   135 never executed
+call   136 returned 2
+call   137 returned 0
+call   138 returned 2
+call   139 returned 0
+call   140 never executed
+call   141 never executed
+call   142 never executed
+call   143 returned 1
+function _ZN8Compiler5derefEv called 2660 returned 100% blocks executed 100%
+     2660:   61: void deref(){a.emit({0x48,0x8b,0x00});}
+call    0 returned 2660
+function _ZN8Compiler8storeptrEv called 17449 returned 100% blocks executed 100%
+    17449:   62: void storeptr(){a.emit({0x59,0x48,0x89,0x01});}
+call    0 returned 17449
+function _ZN8Compiler6strlitERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 166 returned 100% blocks executed 44%
+     498*:   63: void strlit(const string& s){if(s.find('\0')!=string::npos)err("Str nao aceita byte NUL");int l=a.label();a.data.push_back({l,s+string(1,'\0')});a.emit({0x48,0x8d,0x05});a.rel(l);}
+call    0 returned 166
+branch  1 taken 0 (fallthrough)
+branch  2 taken 166
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed (throw)
+call    6 never executed
+call    7 returned 166
+branch  8 taken 166 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 166
+branch 11 taken 166 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 166
+branch 14 taken 166 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 166
+call   17 returned 166
+branch 18 taken 166 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 166
+call   21 returned 166
+call   22 returned 166
+call   23 returned 166
+branch 24 taken 166 (fallthrough)
+branch 25 taken 0 (throw)
+call   26 returned 166
+branch 27 taken 166 (fallthrough)
+branch 28 taken 0 (throw)
+call   29 never executed
+call   30 never executed
+call   31 never executed
+call   32 never executed
+        -:   64:
+function _ZN8Compiler4bitsEd called 1114 returned 100% blocks executed 100%
+     1114:   65: static uint64_t bits(double x){uint64_t b;memcpy(&b,&x,8);return b;}
+function _ZN8Compiler3argEim called 76055 returned 100% blocks executed 100%
+    76055:   66: void arg(int reg,uint64_t v){a.emit({0x48,0xb8+reg});a.u64(v);} // rdi=7, rsi=6, rdx=2, rcx=1
+call    0 returned 76055
+branch  1 taken 76055 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 76055
+    43053:   67: void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
+------------------
+_ZN8Compiler3rdiEv:
+function _ZN8Compiler3rdiEv called 42303 returned 100% blocks executed 100%
+    42303:   67: void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
+call    0 returned 42303
+------------------
+_ZN8Compiler3rsiEv:
+function _ZN8Compiler3rsiEv called 750 returned 100% blocks executed 100%
+      750:   67: void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
+call    0 returned 750
+------------------
+function _ZN8Compiler2rtEm called 47004 returned 100% blocks executed 100%
+    47004:   68: void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
+    47004:   69:  a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.u64(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
+call    0 returned 47004
+call    1 returned 47004
+call    2 returned 47004
+function _ZN8Compiler7convertENS_2TyES0_ called 22046 returned 100% blocks executed 100%
+    22058:   70: void convert(Ty from,Ty to){if(from==to|| (from==N&&to==H))return;if(!numeric(from)||!numeric(to))err("tipos incompativeis");rdi();arg(6,from);arg(2,to);rt(AK_CONVERT);}
+branch  0 taken 16157 (fallthrough)
+branch  1 taken 5889
+branch  2 taken 3 (fallthrough)
+branch  3 taken 16154
+branch  4 taken 2 (fallthrough)
+branch  5 taken 1
+call    6 returned 16155
+branch  7 taken 16152 (fallthrough)
+branch  8 taken 3
+call    9 returned 16152
+branch 10 taken 3 (fallthrough)
+branch 11 taken 16149
+branch 12 taken 6 (fallthrough)
+branch 13 taken 16149
+call   14 returned 6
+branch 15 taken 6 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 6
+call   18 returned 16149
+call   19 returned 16149
+call   20 returned 16149
+call   21 returned 16149
+call   22 returned 6
+function _ZN8Compiler5truthENS_2TyE called 225 returned 100% blocks executed 100%
+      227:   71: void truth(Ty ty){if(!numeric(ty))err("condicao numerica esperada");if(ty!=I){rdi();arg(6,ty);rt(AK_TRUTH);}a.test();}
+call    0 returned 225
+branch  1 taken 1 (fallthrough)
+branch  2 taken 224
+call    3 returned 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1
+branch  7 taken 3 (fallthrough)
+branch  8 taken 221
+call    9 returned 3
+call   10 returned 3
+call   11 returned 3
+call   12 returned 224
+call   13 returned 1
+function _ZN8Compiler7textoutERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 1610 returned 100% blocks executed 74%
+    1610*:   72: void textout(const string&s){if(s.empty())return;int l=a.label();a.data.push_back({l,s});a.emit({0x48,0x8d,0x3d});a.rel(l);arg(6,s.size());rt(AK_TEXT);}
+call    0 returned 1610
+branch  1 taken 0 (fallthrough)
+branch  2 taken 1610
+call    3 returned 1610
+branch  4 taken 1610 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1610
+branch  7 taken 1610 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 1610
+branch 10 taken 1610 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 1610
+call   13 returned 1610
+branch 14 taken 1610 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 1610
+branch 17 taken 1610 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 1610
+call   20 returned 1610
+branch 21 taken 1610 (fallthrough)
+branch 22 taken 0 (throw)
+call   23 returned 1610
+branch 24 taken 1610 (fallthrough)
+branch 25 taken 0 (throw)
+call   26 never executed
+        -:   73: const map<string,pair<int,int>> built={{"Fcc_SQRT",{0,1}},{"Fcc_SIN",{1,1}},{"Fcc_COS",{2,1}},{"Fcc_TAN",{3,1}},{"Fcc_LN",{4,1}},{"Fcc_LOG",{5,1}},{"Fcc_LOG10",{5,1}},{"Fcc_EXP",{6,1}},{"Fcc_ABS",{7,1}},{"Fcc_POW",{8,2}},{"Fcc_FLOOR",{9,1}},{"Fcc_CEIL",{10,1}},{"Fcc_ISFINITE",{11,1}},{"Fcc_ISNAN",{12,1}}};
+        -:   74: const map<string,pair<int,vector<Ty>>> fb={{"Fcc_OPEN",{0,{S,S}}},{"Fcc_CLOSE",{1,{H}}},{"Fcc_READ",{2,{H}}},{"Fcc_WRITE",{3,{H,S}}},{"Fcc_EOF",{4,{H}}},{"Fcc_DELETE",{5,{S}}},{"Fcc_EXISTS",{6,{S}}}};
+        -:   75: struct MatFn{int op;Ty ret;vector<Ty> args;};
+        -:   76: const map<string,MatFn> mb={{"Fcc_MATMUL",{0,M,{M,M}}},{"Fcc_MATADD",{1,M,{M,M}}},{"Fcc_MATSUB",{2,M,{M,M}}},{"Fcc_DET",{3,D,{M}}},{"Fcc_INV",{4,M,{M}}},{"Fcc_TRANSPOSE",{5,M,{M}}},{"Fcc_IDENTITY",{6,M,{I}}},{"Fcc_TRACE",{7,D,{M}}},{"Fcc_SOLVE",{8,V,{M,V}}},{"Fcc_DOT",{9,D,{V,V}}},{"Fcc_CROSS",{10,V,{V,V}}},{"Fcc_NORM",{11,D,{V}}},{"Fcc_ROWS",{12,I,{M}}},{"Fcc_COLS",{13,I,{M}}},{"Fcc_LEN",{14,I,{V}}}};
+        -:   77: const map<string,MatFn> sb={{"Fcc_MEAN",{0,D,{V}}},{"Fcc_MEDIAN",{1,D,{V}}},{"Fcc_MODE",{2,D,{V}}},{"Fcc_VARIANCE",{3,D,{V}}},{"Fcc_STDDEV",{4,D,{V}}},{"Fcc_MIN",{5,D,{V}}},{"Fcc_MAX",{6,D,{V}}},{"Fcc_SUM",{7,D,{V}}},{"Fcc_PERCENTILE",{8,D,{V,D}}},{"Fcc_COVARIANCE",{9,D,{V,V}}},{"Fcc_CORRELATION",{10,D,{V,V}}},{"Fcc_REGRESSION",{11,V,{V,V}}},{"Fcc_GEOMEAN",{12,D,{V}}},{"Fcc_HARMEAN",{13,D,{V}}},{"Fcc_QUARTILE",{14,D,{V,I}}},{"Fcc_SAMPLEVAR",{15,D,{V}}},{"Fcc_SAMPLESTD",{16,D,{V}}},{"Fcc_SEED",{32,I,{I}}},{"Fcc_RANDOM",{33,D,{}}},{"Fcc_RANDINT",{34,I,{I,I}}},{"Fcc_UNIFORM",{35,D,{D,D}}},{"Fcc_NORMAL",{36,D,{D,D}}},{"Fcc_SHUFFLE",{37,V,{V}}},{"Fcc_FACTORIAL",{64,I,{I}}},{"Fcc_COMBINATION",{65,I,{I,I}}},{"Fcc_PERMUTATION",{66,I,{I,I}}},{"Fcc_BINOMIAL",{67,D,{I,I,D}}},{"Fcc_POISSON",{68,D,{D,I}}},{"Fcc_GAUSSIAN",{69,D,{D,D,D}}}};
+function _ZN8Compiler10sciEnabledERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 2835 returned 100% blocks executed 100%
+     2835:   78: bool sciEnabled(const string& s){auto it=sb.find(s);if(it==sb.end())return false;int op=it->second.op;return op<32?statlib:op<64?randlib:problib;}
+call    0 returned 2835
+branch  1 taken 2835 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2835
+call    4 returned 2835
+branch  5 taken 1922 (fallthrough)
+branch  6 taken 913
+call    7 returned 913
+branch  8 taken 520 (fallthrough)
+branch  9 taken 393
+branch 10 taken 166 (fallthrough)
+branch 11 taken 227
+function _ZN8Compiler7primaryEv called 26482 returned 100% blocks executed 70%
+   233102:   79: Ty primary(){if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");return x;}if(take("TRUE")){a.imm(1);return I;}if(take("FALSE")){a.imm(0);return I;}
+call    0 returned 26482
+branch  1 taken 166 (fallthrough)
+branch  2 taken 26316
+call    3 returned 166
+call    4 returned 166
+call    5 returned 26316
+branch  6 taken 26316 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 26316
+branch  9 taken 26316 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 26316
+branch 12 taken 7 (fallthrough)
+branch 13 taken 26309
+call   14 returned 7
+call   15 returned 26309
+branch 16 taken 26309 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 26309
+branch 19 taken 26309 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 26309
+branch 22 taken 1911 (fallthrough)
+branch 23 taken 24398
+call   24 returned 1891
+call   25 returned 1891
+branch 26 taken 1891 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 1891
+branch 29 taken 1891 (fallthrough)
+branch 30 taken 0 (throw)
+call   31 returned 1891
+call   32 returned 24398
+branch 33 taken 24398 (fallthrough)
+branch 34 taken 0 (throw)
+call   35 returned 24398
+branch 36 taken 24398 (fallthrough)
+branch 37 taken 0 (throw)
+call   38 returned 24398
+branch 39 taken 2 (fallthrough)
+branch 40 taken 24396
+call   41 returned 2
+call   42 returned 24396
+branch 43 taken 24396 (fallthrough)
+branch 44 taken 0 (throw)
+call   45 returned 24396
+branch 46 taken 24396 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 24396
+branch 49 taken 2 (fallthrough)
+branch 50 taken 24394
+call   51 returned 2
+call   52 never executed
+call   53 never executed
+call   54 never executed
+call   55 never executed
+call   56 never executed
+call   57 never executed
+call   58 never executed
+call   59 never executed
+call   60 never executed
+call   61 never executed
+    41598:   80:  if(math&&(is("PI")||is("E"))){bool pi=take("PI");if(!pi)need("E");a.imm(bits(pi?3.14159265358979323846:2.71828182845904523536));return D;}
+branch  0 taken 4300 (fallthrough)
+branch  1 taken 20094
+call    2 returned 4300
+branch  3 taken 4300 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 4300
+branch  6 taken 4296 (fallthrough)
+branch  7 taken 4
+call    8 returned 4296
+branch  9 taken 4296 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 4296
+branch 12 taken 1 (fallthrough)
+branch 13 taken 4295
+branch 14 taken 4296 (fallthrough)
+branch 15 taken 20098
+call   16 returned 4296
+branch 17 taken 4296 (fallthrough)
+branch 18 taken 20098
+branch 19 taken 4300 (fallthrough)
+branch 20 taken 20094
+call   21 returned 4300
+branch 22 taken 4300 (fallthrough)
+branch 23 taken 20094
+branch 24 taken 5 (fallthrough)
+branch 25 taken 24389
+call   26 returned 5
+branch 27 taken 5 (fallthrough)
+branch 28 taken 0 (throw)
+call   29 returned 5
+branch 30 taken 5 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 5
+branch 33 taken 1 (fallthrough)
+branch 34 taken 4
+call   35 returned 1
+branch 36 taken 1 (fallthrough)
+branch 37 taken 0 (throw)
+call   38 returned 1
+branch 39 taken 1 (fallthrough)
+branch 40 taken 0 (throw)
+call   41 returned 1
+branch 42 taken 4 (fallthrough)
+branch 43 taken 1
+call   44 returned 5
+call   45 returned 5
+branch 46 never executed (fallthrough)
+branch 47 never executed
+call   48 never executed
+branch 49 never executed (fallthrough)
+branch 50 never executed
+branch 51 never executed (fallthrough)
+branch 52 never executed
+call   53 never executed
+branch 54 never executed (fallthrough)
+branch 55 never executed
+call   56 never executed
+call   57 never executed
+call   58 never executed
+call   59 never executed
+call   60 never executed
+   24395*:   81:  if(!t[p].literal&&!t[p].s.empty()&&(isdigit((unsigned char)t[p].s[0])||t[p].s[0]=='.')){string s=t[p++].s;size_t n=0;if(s.find_first_of(".eE")!=string::npos){double x;try{x=stod(s,&n);}catch(...){err("decimal fora do intervalo");}if(n!=s.size()||!isfinite(x))err("decimal invalido");a.imm(bits(x));return D;}long long x;try{x=stoll(s,&n);}catch(...){err("inteiro fora do intervalo");}if(n!=s.size())err("inteiro invalido");a.imm(x);return I;}
+call    0 returned 24389
+branch  1 taken 24389 (fallthrough)
+branch  2 taken 0
+call    3 returned 24389
+call    4 returned 24389
+branch  5 taken 24389 (fallthrough)
+branch  6 taken 0
+call    7 returned 24389
+call    8 returned 24389
+branch  9 taken 4222 (fallthrough)
+branch 10 taken 20167
+call   11 returned 4222
+call   12 returned 4222
+branch 13 taken 2 (fallthrough)
+branch 14 taken 4220
+branch 15 taken 20169 (fallthrough)
+branch 16 taken 4220
+call   17 returned 20169
+call   18 returned 20169
+branch 19 taken 20169 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 20169
+branch 22 taken 1110 (fallthrough)
+branch 23 taken 19059
+call   24 returned 1110
+branch 25 taken 1109 (fallthrough)
+branch 26 taken 1 (throw)
+call   27 returned 1109
+branch 28 taken 1109 (fallthrough)
+branch 29 taken 0
+call   30 returned 1109
+branch 31 taken 0 (fallthrough)
+branch 32 taken 1109
+branch 33 taken 0 (fallthrough)
+branch 34 taken 1109
+call   35 never executed
+branch 36 never executed (fallthrough)
+branch 37 never executed (throw)
+call   38 never executed
+call   39 returned 1109
+call   40 returned 1109
+branch 41 taken 1109 (fallthrough)
+branch 42 taken 0 (throw)
+call   43 returned 19059
+branch 44 taken 19058 (fallthrough)
+branch 45 taken 1 (throw)
+call   46 returned 19058
+branch 47 taken 0 (fallthrough)
+branch 48 taken 19058
+call   49 never executed
+branch 50 never executed (fallthrough)
+branch 51 never executed (throw)
+call   52 never executed
+call   53 returned 19058
+branch 54 taken 19058 (fallthrough)
+branch 55 taken 0 (throw)
+call   56 returned 20167
+call   57 returned 1
+call   58 returned 1
+branch 59 taken 1 (fallthrough)
+branch 60 taken 0 (throw)
+call   61 returned 1
+call   62 returned 1
+call   63 returned 1
+call   64 never executed
+call   65 returned 1
+call   66 returned 1
+branch 67 taken 1 (fallthrough)
+branch 68 taken 0 (throw)
+call   69 returned 1
+call   70 returned 1
+call   71 returned 1
+call   72 never executed
+call   73 returned 2
+     4222:   82:  if(varToken()){auto v=variable(varIdent());Ty ty=address(v);deref();return ty;}
+call    0 returned 4220
+branch  1 taken 2509 (fallthrough)
+branch  2 taken 1711
+call    3 returned 2509
+branch  4 taken 2509 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 2509
+branch  7 taken 2507 (fallthrough)
+branch  8 taken 2 (throw)
+call    9 returned 2507
+call   10 returned 2507
+branch 11 taken 2501 (fallthrough)
+branch 12 taken 6 (throw)
+call   13 returned 2501
+branch 14 taken 2501 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 2
+    8609*:   83:  if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){string s=ident("Fcc_");need("(");if(files&&s=="Fcc_READLINE"){Ty h=expr();convert(h,H);a.emit({0x50});need(",");auto v=variable(ident("$VR_"));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
+call    0 returned 1711
+branch  1 taken 1711 (fallthrough)
+branch  2 taken 0
+call    3 returned 1711
+call    4 returned 1711
+branch  5 taken 1711 (fallthrough)
+branch  6 taken 0
+branch  7 taken 1711 (fallthrough)
+branch  8 taken 0
+call    9 returned 1711
+branch 10 taken 1711 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 1711
+branch 13 taken 1711 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 1711
+call   16 returned 1711
+branch 17 taken 1711 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 1711
+branch 20 taken 1711 (fallthrough)
+branch 21 taken 0 (throw)
+call   22 returned 1711
+branch 23 taken 75 (fallthrough)
+branch 24 taken 1636
+call   25 returned 75
+branch 26 taken 75 (fallthrough)
+branch 27 taken 0 (throw)
+branch 28 taken 9 (fallthrough)
+branch 29 taken 66
+branch 30 taken 9 (fallthrough)
+branch 31 taken 1702
+call   32 returned 9
+branch 33 taken 9 (fallthrough)
+branch 34 taken 0 (throw)
+call   35 returned 9
+branch 36 taken 9 (fallthrough)
+branch 37 taken 0 (throw)
+call   38 returned 9
+branch 39 taken 9 (fallthrough)
+branch 40 taken 0 (throw)
+call   41 returned 9
+branch 42 taken 9 (fallthrough)
+branch 43 taken 0 (throw)
+call   44 returned 9
+branch 45 taken 9 (fallthrough)
+branch 46 taken 0 (throw)
+call   47 returned 9
+call   48 returned 9
+branch 49 taken 9 (fallthrough)
+branch 50 taken 0 (throw)
+call   51 returned 9
+branch 52 taken 9 (fallthrough)
+branch 53 taken 0 (throw)
+call   54 returned 9
+branch 55 taken 9 (fallthrough)
+branch 56 taken 0 (throw)
+call   57 returned 9
+call   58 returned 9
+branch 59 taken 8 (fallthrough)
+branch 60 taken 1
+branch 61 taken 0 (fallthrough)
+branch 62 taken 8
+call   63 returned 1
+branch 64 taken 1 (fallthrough)
+branch 65 taken 0 (throw)
+call   66 returned 1
+call   67 returned 8
+branch 68 taken 8 (fallthrough)
+branch 69 taken 0 (throw)
+call   70 returned 8
+branch 71 taken 8 (fallthrough)
+branch 72 taken 0 (throw)
+call   73 returned 8
+branch 74 taken 8 (fallthrough)
+branch 75 taken 0 (throw)
+call   76 returned 8
+call   77 returned 8
+branch 78 taken 8 (fallthrough)
+branch 79 taken 0 (throw)
+call   80 returned 8
+branch 81 taken 8 (fallthrough)
+branch 82 taken 0 (throw)
+call   83 returned 8
+branch 84 taken 8 (fallthrough)
+branch 85 taken 0 (throw)
+call   86 never executed
+call   87 never executed
+call   88 never executed
+call   89 never executed
+call   90 never executed
+call   91 returned 1
+call   92 never executed
+     1872:   84:   if(files&&fb.count(s)){auto [op,args]=fb.at(s);Ty x=expr();convert(x,args[0]);if(args.size()==2){a.emit({0x50});need(",");Ty y=expr();convert(y,args[1]);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,op);rt(AK_FILE);return op==0?H:op==2?S:I;}
+branch  0 taken 66 (fallthrough)
+branch  1 taken 1636
+call    2 returned 66
+branch  3 taken 66 (fallthrough)
+branch  4 taken 0 (throw)
+branch  5 taken 61 (fallthrough)
+branch  6 taken 5
+branch  7 taken 61 (fallthrough)
+branch  8 taken 1641
+call    9 returned 61
+branch 10 taken 61 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 61
+branch 13 taken 61 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 61
+call   16 returned 61
+call   17 returned 61
+branch 18 taken 61 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 61
+call   21 returned 61
+branch 22 taken 61 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 61
+branch 25 taken 24 (fallthrough)
+branch 26 taken 37
+call   27 returned 24
+branch 28 taken 24 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 24
+branch 31 taken 24 (fallthrough)
+branch 32 taken 0 (throw)
+call   33 returned 24
+branch 34 taken 24 (fallthrough)
+branch 35 taken 0 (throw)
+call   36 returned 24
+call   37 returned 24
+branch 38 taken 24 (fallthrough)
+branch 39 taken 0 (throw)
+call   40 returned 24
+call   41 returned 24
+branch 42 taken 24 (fallthrough)
+branch 43 taken 0 (throw)
+call   44 returned 24
+branch 45 taken 24 (fallthrough)
+branch 46 taken 0 (throw)
+call   47 returned 24
+branch 48 taken 24 (fallthrough)
+branch 49 taken 0 (throw)
+call   50 returned 37
+branch 51 taken 37 (fallthrough)
+branch 52 taken 0 (throw)
+call   53 returned 37
+branch 54 taken 37 (fallthrough)
+branch 55 taken 0 (throw)
+call   56 returned 61
+branch 57 taken 61 (fallthrough)
+branch 58 taken 0 (throw)
+call   59 returned 61
+branch 60 taken 61 (fallthrough)
+branch 61 taken 0 (throw)
+call   62 returned 61
+call   63 returned 61
+branch 64 taken 61 (fallthrough)
+branch 65 taken 0 (throw)
+call   66 returned 61
+branch 67 taken 61 (fallthrough)
+branch 68 taken 0 (throw)
+branch 69 taken 42 (fallthrough)
+branch 70 taken 19
+branch 71 taken 5 (fallthrough)
+branch 72 taken 37
+call   73 returned 61
+call   74 never executed
+call   75 never executed
+call   76 never executed
+     3107:   85:   if(trix&&mb.count(s)){const auto& f=mb.at(s);Ty x=expr();convert(x,f.args[0]);if(f.args.size()==2){a.emit({0x50});need(",");Ty y=expr();convert(y,f.args[1]);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,f.op);rt(AK_MATOP);return f.ret;}
+branch  0 taken 604 (fallthrough)
+branch  1 taken 1037
+call    2 returned 604
+branch  3 taken 604 (fallthrough)
+branch  4 taken 0 (throw)
+branch  5 taken 516 (fallthrough)
+branch  6 taken 88
+branch  7 taken 516 (fallthrough)
+branch  8 taken 1125
+call    9 returned 516
+branch 10 taken 516 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 516
+branch 13 taken 516 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 516
+call   16 returned 516
+branch 17 taken 515 (fallthrough)
+branch 18 taken 1 (throw)
+call   19 returned 515
+branch 20 taken 218 (fallthrough)
+branch 21 taken 297
+call   22 returned 218
+branch 23 taken 218 (fallthrough)
+branch 24 taken 0 (throw)
+call   25 returned 218
+branch 26 taken 218 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 218
+branch 29 taken 218 (fallthrough)
+branch 30 taken 0 (throw)
+call   31 returned 218
+call   32 returned 218
+branch 33 taken 218 (fallthrough)
+branch 34 taken 0 (throw)
+call   35 returned 218
+call   36 returned 218
+branch 37 taken 218 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 218
+branch 40 taken 218 (fallthrough)
+branch 41 taken 0 (throw)
+call   42 returned 218
+branch 43 taken 218 (fallthrough)
+branch 44 taken 0 (throw)
+call   45 returned 297
+branch 46 taken 297 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 297
+branch 49 taken 297 (fallthrough)
+branch 50 taken 0 (throw)
+call   51 returned 515
+branch 52 taken 515 (fallthrough)
+branch 53 taken 0 (throw)
+call   54 returned 515
+branch 55 taken 515 (fallthrough)
+branch 56 taken 0 (throw)
+call   57 returned 515
+call   58 returned 515
+branch 59 taken 515 (fallthrough)
+branch 60 taken 0 (throw)
+call   61 returned 515
+branch 62 taken 515 (fallthrough)
+branch 63 taken 0 (throw)
+call   64 never executed
+call   65 never executed
+     4790:   86:   if(sciEnabled(s)){const auto& f=sb.at(s);for(size_t i=0;i<f.args.size();i++){if(i)need(",");Ty x=expr();convert(x,f.args[i]);a.emit({0x50});}need(")");if(f.args.size()==3)a.emit({0x5a});else arg(2,0);if(f.args.size()>=2)a.emit({0x5e});else arg(6,0);if(f.args.size()>=1)a.emit({0x5f});else arg(7,0);arg(1,f.op);rt(AK_SCI);return f.ret;}
+call    0 returned 1125
+branch  1 taken 1125 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 909 (fallthrough)
+branch  4 taken 216
+call    5 returned 909
+branch  6 taken 909 (fallthrough)
+branch  7 taken 0 (throw)
+branch  8 taken 485 (fallthrough)
+branch  9 taken 881
+call   10 returned 485
+branch 11 taken 485 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 485
+branch 14 taken 485 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 485
+call   17 returned 1366
+branch 18 taken 1366 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 1366
+call   21 returned 1366
+branch 22 taken 1364 (fallthrough)
+branch 23 taken 2 (throw)
+call   24 returned 1364
+branch 25 taken 1364 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 2273
+branch 28 taken 1366
+branch 29 taken 907 (fallthrough)
+call   30 returned 907
+branch 31 taken 907 (fallthrough)
+branch 32 taken 0 (throw)
+call   33 returned 907
+branch 34 taken 905 (fallthrough)
+branch 35 taken 2 (throw)
+call   36 returned 905
+call   37 returned 905
+branch 38 taken 85 (fallthrough)
+branch 39 taken 820
+call   40 returned 85
+branch 41 taken 85 (fallthrough)
+branch 42 taken 0 (throw)
+call   43 returned 820
+branch 44 taken 820 (fallthrough)
+branch 45 taken 0 (throw)
+call   46 returned 905
+branch 47 taken 398 (fallthrough)
+branch 48 taken 507
+call   49 returned 398
+branch 50 taken 398 (fallthrough)
+branch 51 taken 0 (throw)
+call   52 returned 507
+branch 53 taken 507 (fallthrough)
+branch 54 taken 0 (throw)
+call   55 returned 905
+branch 56 taken 878 (fallthrough)
+branch 57 taken 27
+call   58 returned 878
+branch 59 taken 878 (fallthrough)
+branch 60 taken 0 (throw)
+call   61 returned 27
+branch 62 taken 27 (fallthrough)
+branch 63 taken 0 (throw)
+call   64 returned 905
+branch 65 taken 905 (fallthrough)
+branch 66 taken 0 (throw)
+call   67 returned 905
+branch 68 taken 905 (fallthrough)
+branch 69 taken 0 (throw)
+call   70 never executed
+call   71 returned 2
+      564:   87:   if(math&&built.count(s)){auto [op,n]=built.at(s);Ty x=expr();if(op==7&&x==I){need(")");rdi();rt(AK_IABS);return I;}convert(x,D);if(n==2){a.emit({0x50});need(",");Ty y=expr();convert(y,D);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,op);rt(AK_MATH);return op>=11?I:D;}
+branch  0 taken 178 (fallthrough)
+branch  1 taken 38
+call    2 returned 178
+branch  3 taken 178 (fallthrough)
+branch  4 taken 0 (throw)
+branch  5 taken 168 (fallthrough)
+branch  6 taken 10
+branch  7 taken 168 (fallthrough)
+branch  8 taken 48
+call    9 returned 168
+branch 10 taken 168 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 168
+call   13 returned 168
+call   14 returned 168
+branch 15 taken 168 (fallthrough)
+branch 16 taken 0 (throw)
+branch 17 taken 93 (fallthrough)
+branch 18 taken 75
+branch 19 taken 3 (fallthrough)
+branch 20 taken 90
+call   21 returned 3
+branch 22 taken 3 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 3
+branch 25 taken 3 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 3
+call   28 returned 3
+branch 29 taken 3 (fallthrough)
+branch 30 taken 0 (throw)
+call   31 returned 3
+branch 32 taken 3 (fallthrough)
+branch 33 taken 0 (throw)
+call   34 returned 165
+branch 35 taken 165 (fallthrough)
+branch 36 taken 0 (throw)
+branch 37 taken 6 (fallthrough)
+branch 38 taken 159
+call   39 returned 6
+branch 40 taken 6 (fallthrough)
+branch 41 taken 0 (throw)
+call   42 returned 6
+branch 43 taken 6 (fallthrough)
+branch 44 taken 0 (throw)
+call   45 returned 6
+branch 46 taken 6 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 6
+call   49 returned 6
+branch 50 taken 6 (fallthrough)
+branch 51 taken 0 (throw)
+call   52 returned 6
+branch 53 taken 6 (fallthrough)
+branch 54 taken 0 (throw)
+call   55 returned 6
+branch 56 taken 6 (fallthrough)
+branch 57 taken 0 (throw)
+call   58 returned 6
+branch 59 taken 6 (fallthrough)
+branch 60 taken 0 (throw)
+call   61 returned 159
+branch 62 taken 159 (fallthrough)
+branch 63 taken 0 (throw)
+call   64 returned 159
+branch 65 taken 159 (fallthrough)
+branch 66 taken 0 (throw)
+call   67 returned 165
+branch 68 taken 165 (fallthrough)
+branch 69 taken 0 (throw)
+call   70 returned 165
+branch 71 taken 165 (fallthrough)
+branch 72 taken 0 (throw)
+call   73 returned 165
+call   74 returned 165
+branch 75 taken 165 (fallthrough)
+branch 76 taken 0 (throw)
+call   77 returned 165
+branch 78 taken 165 (fallthrough)
+branch 79 taken 0 (throw)
+branch 80 taken 6 (fallthrough)
+branch 81 taken 159
+call   82 never executed
+call   83 never executed
+call   84 never executed
+    1858*:   88:   auto it=funcs.find(s);if(it==funcs.end())err("funcao inexistente: "+s);auto &f=it->second;for(size_t i=0;i<f.args.size();i++){if(i)need(",");Ty x=expr();convert(x,f.args[i]);a.emit({0x50});}need(")");a.call(f.label);if(!f.args.empty()){a.emit({0x48,0x81,0xc4});a.u32(8*f.args.size());}return f.ty;}err("expressao numerica esperada");}
+call    0 returned 48
+branch  1 taken 48 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 48
+call    4 returned 48
+branch  5 taken 7 (fallthrough)
+branch  6 taken 41
+call    7 returned 7
+branch  8 taken 7 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 7
+call   11 returned 41
+branch 12 taken 9 (fallthrough)
+branch 13 taken 40
+call   14 returned 9
+branch 15 taken 9 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 9
+branch 18 taken 9 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 9
+call   21 returned 49
+branch 22 taken 49 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 49
+call   25 returned 49
+branch 26 taken 49 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 49
+branch 29 taken 49 (fallthrough)
+branch 30 taken 0 (throw)
+call   31 returned 90
+branch 32 taken 49
+branch 33 taken 41 (fallthrough)
+call   34 returned 41
+branch 35 taken 41 (fallthrough)
+branch 36 taken 0 (throw)
+call   37 returned 41
+branch 38 taken 41 (fallthrough)
+branch 39 taken 0 (throw)
+call   40 returned 41
+call   41 returned 41
+branch 42 taken 41 (fallthrough)
+branch 43 taken 0 (throw)
+call   44 returned 41
+branch 45 taken 40 (fallthrough)
+branch 46 taken 1
+call   47 returned 40
+branch 48 taken 40 (fallthrough)
+branch 49 taken 0 (throw)
+call   50 returned 40
+call   51 returned 40
+branch 52 taken 40 (fallthrough)
+branch 53 taken 0 (throw)
+call   54 returned 1698
+call   55 never executed
+branch 56 never executed (fallthrough)
+branch 57 never executed (throw)
+call   58 never executed
+call   59 returned 7
+call   60 never executed
+call   61 never executed
+call   62 returned 13
+call   63 never executed
+function _ZN8Compiler5powerEv called 26385 returned 100% blocks executed 64%
+    79105:   89: Ty power(){Ty x=primary();if(take("^")){a.emit({0x50});Ty y=unary();return binary("^",x,y);}return x;}
+call    0 returned 26343
+call    1 returned 26343
+branch  2 taken 26343 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 26343
+branch  5 taken 26343 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 26343
+branch  8 taken 17 (fallthrough)
+branch  9 taken 26326
+call   10 returned 17
+branch 11 taken 17 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 17
+call   14 returned 17
+branch 15 taken 17 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 17
+branch 18 taken 17 (fallthrough)
+branch 19 taken 0 (throw)
+call   20 returned 17
+call   21 never executed
+call   22 never executed
+call   23 never executed
+call   24 never executed
+function _ZN8Compiler5unaryEv called 33708 returned 100% blocks executed 49%
+  206680*:   90: Ty unary(){if(take("-")){Ty x=unary();if(!numeric(x))err("operador unario requer numero");if(x==I){rdi();rt(AK_INEG);}else{a.emit({0x48,0xb9});a.u64(1ULL<<63);a.emit({0x48,0x31,0xc8});}return x;}if(take("+")){Ty x=unary();if(!numeric(x))err("operador unario requer numero");return x;}if(take("!")){Ty x=unary();truth(x);a.boolean(0x94);return I;}return power();}
+call    0 returned 33708
+branch  1 taken 33708 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 33708
+branch  4 taken 33708 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 33708
+branch  7 taken 7319 (fallthrough)
+branch  8 taken 26389
+call    9 returned 7319
+call   10 returned 7319
+branch 11 taken 0 (fallthrough)
+branch 12 taken 7319
+call   13 never executed
+branch 14 never executed (fallthrough)
+branch 15 never executed (throw)
+call   16 never executed
+branch 17 taken 6989 (fallthrough)
+branch 18 taken 330
+call   19 returned 6989
+call   20 returned 6989
+call   21 returned 330
+call   22 returned 330
+call   23 returned 330
+call   24 returned 26389
+branch 25 taken 26389 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 26389
+branch 28 taken 26389 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 26389
+branch 31 taken 0 (fallthrough)
+branch 32 taken 26389
+call   33 never executed
+call   34 never executed
+branch 35 never executed (fallthrough)
+branch 36 never executed
+call   37 never executed
+branch 38 never executed (fallthrough)
+branch 39 never executed (throw)
+call   40 never executed
+call   41 returned 26389
+branch 42 taken 26389 (fallthrough)
+branch 43 taken 0 (throw)
+call   44 returned 26389
+branch 45 taken 26389 (fallthrough)
+branch 46 taken 0 (throw)
+call   47 returned 26389
+branch 48 taken 4 (fallthrough)
+branch 49 taken 26385
+call   50 returned 4
+call   51 returned 4
+call   52 returned 4
+call   53 returned 26343
+call   54 never executed
+call   55 never executed
+call   56 never executed
+call   57 never executed
+call   58 never executed
+call   59 never executed
+call   60 never executed
+call   61 never executed
+call   62 never executed
+function _ZN8Compiler6binaryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_2TyES8_ called 958 returned 100% blocks executed 97%
+      958:   91: Ty binary(const string& op,Ty l,Ty r){Ty ty=max(l,r);bool cmp=op=="=="||op=="!="||op=="<"||op=="<="||op==">"||op==">=";
+call    0 returned 958
+call    1 returned 958
+branch  2 taken 927 (fallthrough)
+branch  3 taken 31
+call    4 returned 927
+branch  5 taken 917 (fallthrough)
+branch  6 taken 10
+call    7 returned 917
+branch  8 taken 663 (fallthrough)
+branch  9 taken 254
+call   10 returned 663
+branch 11 taken 651 (fallthrough)
+branch 12 taken 12
+call   13 returned 651
+branch 14 taken 636 (fallthrough)
+branch 15 taken 15
+call   16 returned 636
+branch 17 taken 9 (fallthrough)
+branch 18 taken 627
+      958:   92:  if(!numeric(l)||!numeric(r)){
+call    0 returned 958
+branch  1 taken 938 (fallthrough)
+branch  2 taken 20
+call    3 returned 938
+branch  4 taken 0 (fallthrough)
+branch  5 taken 938
+branch  6 taken 20 (fallthrough)
+branch  7 taken 938
+       20:   93:   if(l==S&&r==S&&(op=="+"||op=="=="||op=="!=")){rsi();a.emit({0x5f});arg(2,op=="+"?0:op=="=="?1:2);rt(AK_STRING);return op=="+"?S:I;}
+branch  0 taken 15 (fallthrough)
+branch  1 taken 5
+branch  2 taken 15 (fallthrough)
+branch  3 taken 0
+call    4 returned 15
+branch  5 taken 6 (fallthrough)
+branch  6 taken 9
+call    7 returned 6
+branch  8 taken 3 (fallthrough)
+branch  9 taken 3
+call   10 returned 3
+branch 11 taken 2 (fallthrough)
+branch 12 taken 1
+branch 13 taken 14 (fallthrough)
+branch 14 taken 6
+call   15 returned 14
+call   16 returned 14
+branch 17 taken 14 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 14
+branch 20 taken 9 (fallthrough)
+branch 21 taken 5
+call   22 returned 5
+branch 23 taken 3 (fallthrough)
+branch 24 taken 2
+call   25 returned 14
+call   26 returned 14
+call   27 returned 14
+branch 28 taken 9 (fallthrough)
+branch 29 taken 5
+call   30 never executed
+       6*:   94:   if((l==H||l==N)&&(r==H||r==N)&&(op=="=="||op=="!=")){a.emit({0x48,0x89,0xc1,0x58,0x48,0x39,0xc8});a.boolean(op=="=="?0x94:0x95);return I;}
+branch  0 taken 2 (fallthrough)
+branch  1 taken 4
+branch  2 taken 0 (fallthrough)
+branch  3 taken 2
+branch  4 taken 4 (fallthrough)
+branch  5 taken 0
+branch  6 taken 4 (fallthrough)
+branch  7 taken 0
+call    8 returned 4
+branch  9 taken 0 (fallthrough)
+branch 10 taken 4
+call   11 never executed
+branch 12 never executed (fallthrough)
+branch 13 never executed
+branch 14 taken 4 (fallthrough)
+branch 15 taken 2
+call   16 returned 4
+call   17 returned 4
+branch 18 taken 4 (fallthrough)
+branch 19 taken 0
+call   20 returned 4
+        4:   95:   err("operador incompativel com tipos");}
+call    0 returned 2
+branch  1 taken 2 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 2
+call    4 returned 2
+call    5 returned 0
+     940*:   96:  if(ty!=I){if(op=="%")err("operador % requer Int");convert(r,ty);a.emit({0x50,0x48,0x8b,0x44,0x24,8});convert(l,ty);rdi();a.emit({0x5e,0x48,0x83,0xc4,8});int n=op=="+"?0:op=="-"?1:op=="*"?2:op=="/"?3:op=="^"?4:op=="=="?5:op=="!="?6:op=="<"?7:op=="<="?8:op==">"?9:10;arg(2,n);arg(1,ty);rt(AK_BINARY);return cmp?I:ty;}
+branch  0 taken 382 (fallthrough)
+branch  1 taken 556
+call    2 returned 382
+branch  3 taken 1 (fallthrough)
+branch  4 taken 381
+call    5 returned 1
+branch  6 taken 1 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 1
+call    9 returned 381
+call   10 returned 381
+call   11 returned 381
+call   12 returned 381
+call   13 returned 381
+call   14 returned 381
+branch 15 taken 110 (fallthrough)
+branch 16 taken 271
+call   17 returned 271
+branch 18 taken 103 (fallthrough)
+branch 19 taken 168
+call   20 returned 168
+branch 21 taken 24 (fallthrough)
+branch 22 taken 144
+call   23 returned 144
+branch 24 taken 36 (fallthrough)
+branch 25 taken 108
+call   26 returned 108
+branch 27 taken 6 (fallthrough)
+branch 28 taken 102
+call   29 returned 102
+branch 30 taken 5 (fallthrough)
+branch 31 taken 97
+call   32 returned 97
+branch 33 taken 3 (fallthrough)
+branch 34 taken 94
+call   35 returned 94
+branch 36 taken 90 (fallthrough)
+branch 37 taken 4
+call   38 returned 4
+branch 39 taken 0 (fallthrough)
+branch 40 taken 4
+call   41 returned 4
+branch 42 taken 3 (fallthrough)
+branch 43 taken 1
+call   44 returned 381
+call   45 returned 381
+call   46 returned 381
+branch 47 taken 102 (fallthrough)
+branch 48 taken 279
+call   49 returned 1
+call   50 returned 0
+      556:   97:  if(op=="^"){rsi();a.emit({0x5f});rt(AK_IPOW);return I;}
+call    0 returned 556
+branch  1 taken 11 (fallthrough)
+branch  2 taken 545
+call    3 returned 11
+call    4 returned 11
+branch  5 taken 11 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 11
+call    8 never executed
+      545:   98:  if(!cmp){rsi();a.emit({0x5f});arg(2,op=="+"?0:op=="-"?1:op=="*"?2:op=="/"?3:4);rt(AK_INTOP);return I;}
+branch  0 taken 325 (fallthrough)
+branch  1 taken 220
+call    2 returned 325
+call    3 returned 325
+branch  4 taken 325 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 325
+branch  7 taken 211 (fallthrough)
+branch  8 taken 114
+call    9 returned 114
+branch 10 taken 40 (fallthrough)
+branch 11 taken 74
+call   12 returned 74
+branch 13 taken 40 (fallthrough)
+branch 14 taken 34
+call   15 returned 34
+branch 16 taken 20 (fallthrough)
+branch 17 taken 14
+call   18 returned 325
+call   19 returned 325
+      220:   99:  a.emit({0x48,0x89,0xc1,0x58});{a.emit({0x48,0x39,0xc8});int cc=op=="=="?0x94:op=="!="?0x95:op=="<"?0x9c:op=="<="?0x9e:op==">"?0x9f:0x9d;a.boolean(cc);}return I;}
+call    0 returned 220
+call    1 returned 220
+call    2 returned 220
+branch  3 taken 19 (fallthrough)
+branch  4 taken 201
+call    5 returned 201
+branch  6 taken 5 (fallthrough)
+branch  7 taken 196
+call    8 returned 196
+branch  9 taken 164 (fallthrough)
+branch 10 taken 32
+call   11 returned 32
+branch 12 taken 12 (fallthrough)
+branch 13 taken 20
+call   14 returned 20
+branch 15 taken 12 (fallthrough)
+branch 16 taken 8
+call   17 returned 220
+function _ZN8Compiler3mulEv called 26232 returned 100% blocks executed 64%
+   183938:  100: Ty mul(){Ty x=unary();while(is("*")||is("/")||is("%")){string op=t[p++].s;a.emit({0x50});Ty y=unary();x=binary(op,x,y);}return x;}
+call    0 returned 26190
+call    1 returned 136
+call    2 returned 136
+branch  3 taken 136 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 136
+branch  6 taken 136 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 136
+branch  9 taken 136 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 136
+branch 12 taken 134 (fallthrough)
+branch 13 taken 2 (throw)
+call   14 returned 134
+call   15 returned 26324
+branch 16 taken 26324 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 26324
+branch 19 taken 26259 (fallthrough)
+branch 20 taken 65
+call   21 returned 26259
+branch 22 taken 26259 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 26259
+branch 25 taken 26203 (fallthrough)
+branch 26 taken 56
+call   27 returned 26203
+branch 28 taken 26203 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 26203
+branch 31 taken 15 (fallthrough)
+branch 32 taken 26188
+branch 33 taken 26203 (fallthrough)
+branch 34 taken 121
+call   35 returned 26203
+branch 36 taken 26203 (fallthrough)
+branch 37 taken 121
+branch 38 taken 26259 (fallthrough)
+branch 39 taken 65
+call   40 returned 26259
+branch 41 taken 26259 (fallthrough)
+branch 42 taken 65
+branch 43 taken 26324 (fallthrough)
+branch 44 taken 0
+call   45 returned 26324
+branch 46 taken 26324 (fallthrough)
+branch 47 taken 0
+branch 48 taken 136
+branch 49 taken 26188 (fallthrough)
+call   50 returned 2
+branch 51 never executed (fallthrough)
+branch 52 never executed
+call   53 never executed
+branch 54 never executed (fallthrough)
+branch 55 never executed
+branch 56 never executed (fallthrough)
+branch 57 never executed
+call   58 never executed
+branch 59 never executed (fallthrough)
+branch 60 never executed
+branch 61 never executed (fallthrough)
+branch 62 never executed
+call   63 never executed
+branch 64 never executed (fallthrough)
+branch 65 never executed
+function _ZN8Compiler3addEv called 25917 returned 100% blocks executed 68%
+   130633:  101: Ty add(){Ty x=mul();while(is("+")||is("-")){string op=t[p++].s;a.emit({0x50});Ty y=mul();x=binary(op,x,y);}return x;}
+call    0 returned 25873
+call    1 returned 315
+call    2 returned 315
+branch  3 taken 315 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 315
+branch  6 taken 315 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 315
+branch  9 taken 315 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 315
+branch 12 taken 314 (fallthrough)
+branch 13 taken 1 (throw)
+call   14 returned 314
+call   15 returned 26187
+branch 16 taken 26187 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 26187
+branch 19 taken 26014 (fallthrough)
+branch 20 taken 173
+call   21 returned 26014
+branch 22 taken 26014 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 26014
+branch 25 taken 142 (fallthrough)
+branch 26 taken 25872
+branch 27 taken 26014 (fallthrough)
+branch 28 taken 173
+call   29 returned 26014
+branch 30 taken 26014 (fallthrough)
+branch 31 taken 173
+branch 32 taken 26187 (fallthrough)
+branch 33 taken 0
+call   34 returned 26187
+branch 35 taken 26187 (fallthrough)
+branch 36 taken 0
+branch 37 taken 315
+branch 38 taken 25872 (fallthrough)
+call   39 returned 1
+branch 40 never executed (fallthrough)
+branch 41 never executed
+call   42 never executed
+branch 43 never executed (fallthrough)
+branch 44 never executed
+branch 45 never executed (fallthrough)
+branch 46 never executed
+call   47 never executed
+branch 48 never executed (fallthrough)
+branch 49 never executed
+function _ZN8Compiler3cmpEv called 25627 returned 100% blocks executed 59%
+   231291:  102: Ty cmp(){Ty x=add();while(is("<")||is("<=")||is(">")||is(">=")){string op=t[p++].s;a.emit({0x50});Ty y=add();x=binary(op,x,y);}return x;}
+call    0 returned 25582
+call    1 returned 290
+call    2 returned 290
+branch  3 taken 290 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 290
+branch  6 taken 290 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 290
+branch  9 taken 290 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 290
+branch 12 taken 290 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 290
+call   15 returned 25872
+branch 16 taken 25872 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 25872
+branch 19 taken 25618 (fallthrough)
+branch 20 taken 254
+call   21 returned 25618
+branch 22 taken 25618 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 25618
+branch 25 taken 25606 (fallthrough)
+branch 26 taken 12
+call   27 returned 25606
+branch 28 taken 25606 (fallthrough)
+branch 29 taken 0 (throw)
+call   30 returned 25606
+branch 31 taken 25591 (fallthrough)
+branch 32 taken 15
+call   33 returned 25591
+branch 34 taken 25591 (fallthrough)
+branch 35 taken 0 (throw)
+call   36 returned 25591
+branch 37 taken 9 (fallthrough)
+branch 38 taken 25582
+branch 39 taken 25591 (fallthrough)
+branch 40 taken 281
+call   41 returned 25591
+branch 42 taken 25591 (fallthrough)
+branch 43 taken 281
+branch 44 taken 25606 (fallthrough)
+branch 45 taken 266
+call   46 returned 25606
+branch 47 taken 25606 (fallthrough)
+branch 48 taken 266
+branch 49 taken 25618 (fallthrough)
+branch 50 taken 254
+call   51 returned 25618
+branch 52 taken 25618 (fallthrough)
+branch 53 taken 254
+branch 54 taken 25872 (fallthrough)
+branch 55 taken 0
+call   56 returned 25872
+branch 57 taken 25872 (fallthrough)
+branch 58 taken 0
+branch 59 taken 290
+branch 60 taken 25582 (fallthrough)
+call   61 never executed
+branch 62 never executed (fallthrough)
+branch 63 never executed
+call   64 never executed
+branch 65 never executed (fallthrough)
+branch 66 never executed
+branch 67 never executed (fallthrough)
+branch 68 never executed
+call   69 never executed
+branch 70 never executed (fallthrough)
+branch 71 never executed
+branch 72 never executed (fallthrough)
+branch 73 never executed
+call   74 never executed
+branch 75 never executed (fallthrough)
+branch 76 never executed
+branch 77 never executed (fallthrough)
+branch 78 never executed
+call   79 never executed
+branch 80 never executed (fallthrough)
+branch 81 never executed
+function _ZN8Compiler2eqEv called 25586 returned 100% blocks executed 62%
+   127893:  103: Ty eq(){Ty x=cmp();while(is("==")||is("!=")){string op=t[p++].s;a.emit({0x50});Ty y=cmp();x=binary(op,x,y);}return x;}
+call    0 returned 25541
+call    1 returned 41
+call    2 returned 41
+branch  3 taken 41 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 41
+branch  6 taken 41 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 41
+branch  9 taken 41 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 41
+branch 12 taken 41 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 41
+call   15 returned 25582
+branch 16 taken 25582 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 25582
+branch 19 taken 25551 (fallthrough)
+branch 20 taken 31
+call   21 returned 25551
+branch 22 taken 25551 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 25551
+branch 25 taken 10 (fallthrough)
+branch 26 taken 25541
+branch 27 taken 25551 (fallthrough)
+branch 28 taken 31
+call   29 returned 25551
+branch 30 taken 25551 (fallthrough)
+branch 31 taken 31
+branch 32 taken 25582 (fallthrough)
+branch 33 taken 0
+call   34 returned 25582
+branch 35 taken 25582 (fallthrough)
+branch 36 taken 0
+branch 37 taken 41
+branch 38 taken 25541 (fallthrough)
+call   39 never executed
+branch 40 never executed (fallthrough)
+branch 41 never executed
+call   42 never executed
+branch 43 never executed (fallthrough)
+branch 44 never executed
+branch 45 never executed (fallthrough)
+branch 46 never executed
+call   47 never executed
+branch 48 never executed (fallthrough)
+branch 49 never executed
+function _ZN8Compiler4landEv called 25578 returned 100% blocks executed 83%
+    76660:  104: Ty land(){Ty x=eq();while(take("&&")){int no=a.label(),end=a.label();truth(x);a.jz(no);Ty y=eq();truth(y);a.boolean(0x95);a.jmp(end);a.mark(no);a.imm(0);a.mark(end);x=I;}return x;}
+call    0 returned 25533
+call    1 returned 8
+call    2 returned 8
+call    3 returned 8
+call    4 returned 8
+call    5 returned 8
+call    6 returned 8
+call    7 returned 8
+call    8 returned 8
+call    9 returned 8
+call   10 returned 8
+call   11 returned 8
+call   12 returned 25541
+branch 13 taken 25541 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 25541
+branch 16 taken 25541 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 25541
+branch 19 taken 8
+branch 20 taken 25533 (fallthrough)
+call   21 never executed
+function _ZN8Compiler4exprEv called 25569 returned 100% blocks executed 83%
+    76635:  105: Ty expr(){Ty x=land();while(take("||")){int rhs=a.label(),end=a.label();truth(x);a.jz(rhs);a.imm(1);a.jmp(end);a.mark(rhs);Ty y=land();truth(y);a.boolean(0x95);a.mark(end);x=I;}return x;}
+call    0 returned 25524
+call    1 returned 9
+call    2 returned 9
+call    3 returned 9
+call    4 returned 9
+call    5 returned 9
+call    6 returned 9
+call    7 returned 9
+call    8 returned 9
+call    9 returned 9
+call   10 returned 9
+call   11 returned 9
+call   12 returned 25533
+branch 13 taken 25533 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 25533
+branch 16 taken 25533 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 25533
+branch 19 taken 9
+branch 20 taken 25524 (fallthrough)
+call   21 never executed
+function _ZN8Compiler9dimensionEv called 1781 returned 100% blocks executed 69%
+    7123*:  106: int dimension(){string n=t[p].s;if(t[p].literal||n.empty()||n.find_first_not_of("0123456789")!=string::npos||n.size()>5)err("dimensao deve ser inteiro constante");int k=stoi(n);if(k<1||k>8192)err("dimensao entre 1 e 8192");p++;need("]");return k;}
+call    0 returned 1781
+call    1 returned 1781
+branch  2 taken 1781 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 1781
+branch  5 taken 1781 (fallthrough)
+branch  6 taken 0
+call    7 returned 1781
+branch  8 taken 1781 (fallthrough)
+branch  9 taken 0
+call   10 returned 1781
+branch 11 taken 1781 (fallthrough)
+branch 12 taken 0
+call   13 returned 1781
+branch 14 taken 0 (fallthrough)
+branch 15 taken 1781
+branch 16 taken 0 (fallthrough)
+branch 17 taken 1781
+call   18 never executed
+branch 19 never executed (fallthrough)
+branch 20 never executed (throw)
+call   21 never executed
+call   22 returned 1781
+branch 23 taken 1781 (fallthrough)
+branch 24 taken 0 (throw)
+branch 25 taken 1780 (fallthrough)
+branch 26 taken 1
+branch 27 taken 0 (fallthrough)
+branch 28 taken 1780
+call   29 returned 1
+branch 30 taken 1 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 1
+call   33 returned 1780
+branch 34 taken 1780 (fallthrough)
+branch 35 taken 0 (throw)
+call   36 returned 1780
+branch 37 taken 1780 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 1780
+call   40 returned 1780
+call   41 never executed
+call   42 returned 1
+call   43 never executed
+call   44 returned 1
+function _ZN8Compiler7matinitENS_3VarEii called 1317 returned 100% blocks executed 66%
+     1317:  107: void matinit(Var v,int r,int c){arg(7,r);arg(6,c);rt(AK_MATNEW);a.store(v.off);
+call    0 returned 1317
+branch  1 taken 1317 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1317
+branch  4 taken 1317 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1317
+branch  7 taken 1317 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 1317
+branch 10 taken 1317 (fallthrough)
+branch 11 taken 0 (throw)
+     3922:  108:  if(!take("="))return;need("{");int row=0,col=0;
+call    0 returned 1317
+branch  1 taken 1317 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1317
+branch  4 taken 1317 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1317
+branch  7 taken 29 (fallthrough)
+branch  8 taken 1288
+call    9 returned 1288
+branch 10 taken 1288 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 1288
+branch 13 taken 1288 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 1288
+call   16 never executed
+call   17 never executed
+function _ZZN8Compiler7matinitENS_3VarEiiENKUliiE_clEii called 16460 returned 100% blocks executed 100%
+    16460:  109:  auto element=[&](int i,int j){a.load(v.off);rdi();arg(6,i);arg(2,j);rt(AK_MATADDR);a.emit({0x50});Ty x=expr();convert(x,D);storeptr();};
+call    0 returned 16460
+call    1 returned 16460
+call    2 returned 16460
+call    3 returned 16460
+call    4 returned 16460
+call    5 returned 16460
+branch  6 taken 16460 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 16460
+call    9 returned 16460
+call   10 returned 16460
+    21856:  110:  if(v.ty==V){if(!is("}")){do{if(row>=r)err("inicializadores excedem dimensao");element(row++,0);}while(take(","));}}
+branch  0 taken 848 (fallthrough)
+branch  1 taken 440
+call    2 returned 848
+branch  3 taken 848 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 848
+call    6 returned 848
+branch  7 taken 848 (fallthrough)
+branch  8 taken 0
+branch  9 taken 1 (fallthrough)
+branch 10 taken 9435
+call   11 returned 1
+branch 12 taken 1 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 1
+call   15 returned 9435
+branch 16 taken 9435 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 9435
+branch 19 taken 9435 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 9435
+branch 22 taken 9435 (fallthrough)
+branch 23 taken 0 (throw)
+call   24 returned 9435
+branch 25 taken 8588
+branch 26 taken 847
+call   27 returned 1
+call   28 never executed
+    31260:  111:  else if(!is("}")){do{if(row>=r)err("inicializadores excedem linhas");need("{");col=0;if(!is("}")){do{if(col>=c)err("inicializadores excedem colunas");element(row,col++);}while(take(","));}need("}");row++;}while(take(","));}need("}");}
+call    0 returned 440
+branch  1 taken 440 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 440
+call    4 returned 440
+branch  5 taken 440 (fallthrough)
+branch  6 taken 0
+branch  7 taken 1 (fallthrough)
+branch  8 taken 1720
+call    9 returned 1
+branch 10 taken 1 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 1
+call   13 returned 1720
+branch 14 taken 1720 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 1720
+branch 17 taken 1720 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 1720
+call   20 returned 1720
+branch 21 taken 1720 (fallthrough)
+branch 22 taken 0 (throw)
+call   23 returned 1720
+call   24 returned 1720
+branch 25 taken 1720 (fallthrough)
+branch 26 taken 0
+branch 27 taken 1 (fallthrough)
+branch 28 taken 7025
+call   29 returned 1
+branch 30 taken 1 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 1
+call   33 returned 7025
+branch 34 taken 7025 (fallthrough)
+branch 35 taken 0 (throw)
+call   36 returned 7025
+branch 37 taken 7025 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 7025
+branch 40 taken 7025 (fallthrough)
+branch 41 taken 0 (throw)
+call   42 returned 7025
+branch 43 taken 5306
+branch 44 taken 1719 (fallthrough)
+call   45 returned 1719
+branch 46 taken 1719 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 1719
+branch 49 taken 1719 (fallthrough)
+branch 50 taken 0 (throw)
+call   51 returned 1719
+call   52 returned 1719
+branch 53 taken 1719 (fallthrough)
+branch 54 taken 0 (throw)
+call   55 returned 1719
+branch 56 taken 1719 (fallthrough)
+branch 57 taken 0 (throw)
+call   58 returned 1719
+branch 59 taken 1281
+branch 60 taken 438 (fallthrough)
+call   61 returned 1285
+branch 62 taken 1285 (fallthrough)
+branch 63 taken 0 (throw)
+call   64 returned 1285
+branch 65 taken 1285 (fallthrough)
+branch 66 taken 0 (throw)
+call   67 returned 1285
+call   68 returned 1
+call   69 never executed
+call   70 returned 1
+call   71 never executed
+call   72 never executed
+call   73 never executed
+call   74 never executed
+function _ZN8Compiler10assignmentEv called 2353 returned 99% blocks executed 69%
+     2353:  112: void assignment(){bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
+call    0 returned 2353
+branch  1 taken 2353 (fallthrough)
+branch  2 taken 0 (throw)
+branch  3 taken 1903 (fallthrough)
+branch  4 taken 450
+call    5 returned 1903
+branch  6 taken 1903 (fallthrough)
+branch  7 taken 0 (throw)
+branch  8 taken 1903 (fallthrough)
+branch  9 taken 450
+call   10 returned 1903
+branch 11 taken 1894 (fallthrough)
+branch 12 taken 9 (throw)
+call   13 returned 450
+branch 14 taken 450 (fallthrough)
+branch 15 taken 0 (throw)
+     6188:  113:  if(decl&&aggregate(ty)&&take("[")){int r=dimension(),c=1;if(ty==M){need("[");c=dimension();}if(r*c>8192)err("limite de 8192 elementos Matrix/Vector");Var v=declare(s,ty);matinit(v,r,c);return;}
+branch  0 taken 1894 (fallthrough)
+branch  1 taken 450
+call    2 returned 1894
+branch  3 taken 1459 (fallthrough)
+branch  4 taken 435
+call    5 returned 1459
+branch  6 taken 1459 (fallthrough)
+branch  7 taken 0 (throw)
+call    8 returned 1459
+branch  9 taken 1459 (fallthrough)
+branch 10 taken 0 (throw)
+branch 11 taken 1320 (fallthrough)
+branch 12 taken 139
+branch 13 taken 1459 (fallthrough)
+branch 14 taken 885
+call   15 returned 1459
+branch 16 taken 1459 (fallthrough)
+branch 17 taken 885
+branch 18 taken 1320 (fallthrough)
+branch 19 taken 1024
+call   20 returned 1320
+branch 21 taken 1319 (fallthrough)
+branch 22 taken 1 (throw)
+branch 23 taken 462 (fallthrough)
+branch 24 taken 857
+call   25 returned 462
+branch 26 taken 462 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 462
+branch 29 taken 461 (fallthrough)
+branch 30 taken 1 (throw)
+call   31 returned 461
+call   32 returned 461
+branch 33 taken 461 (fallthrough)
+branch 34 taken 0 (throw)
+branch 35 taken 1 (fallthrough)
+branch 36 taken 1317
+call   37 returned 1
+branch 38 taken 1 (fallthrough)
+branch 39 taken 0 (throw)
+call   40 returned 1
+call   41 returned 1317
+branch 42 taken 1317 (fallthrough)
+branch 43 taken 0 (throw)
+call   44 returned 1317
+branch 45 taken 1317 (fallthrough)
+branch 46 taken 0 (throw)
+call   47 returned 1317
+call   48 returned 1317
+branch 49 taken 1314 (fallthrough)
+branch 50 taken 3 (throw)
+branch 51 never executed (fallthrough)
+branch 52 never executed
+call   53 never executed
+branch 54 never executed (fallthrough)
+branch 55 never executed
+call   56 returned 1
+call   57 returned 1
+call   58 never executed
+    2284*:  114:  if(decl&&take("[")){if(!numeric(ty))err("array deve ter tipo numerico");string n=t[p].s;if(t[p].literal||n.empty()||n.find_first_not_of("0123456789")!=string::npos||n.size()>5)err("tamanho de array deve ser inteiro constante");int count=stoi(n);if(count<1||count>8192)err("tamanho de array entre 1 e 8192");p++;need("]");Var v=declare(s,ty,count);
+branch  0 taken 574 (fallthrough)
+branch  1 taken 450
+call    2 returned 574
+branch  3 taken 574 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 574
+branch  6 taken 574 (fallthrough)
+branch  7 taken 0 (throw)
+branch  8 taken 56 (fallthrough)
+branch  9 taken 518
+branch 10 taken 574 (fallthrough)
+branch 11 taken 450
+call   12 returned 574
+branch 13 taken 574 (fallthrough)
+branch 14 taken 450
+branch 15 taken 56 (fallthrough)
+branch 16 taken 968
+call   17 returned 56
+branch 18 taken 1 (fallthrough)
+branch 19 taken 55
+call   20 returned 1
+branch 21 taken 1 (fallthrough)
+branch 22 taken 0 (throw)
+call   23 returned 1
+call   24 returned 55
+call   25 returned 55
+branch 26 taken 55 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 55
+branch 29 taken 55 (fallthrough)
+branch 30 taken 0
+call   31 returned 55
+branch 32 taken 55 (fallthrough)
+branch 33 taken 0
+call   34 returned 55
+branch 35 taken 55 (fallthrough)
+branch 36 taken 0
+call   37 returned 55
+branch 38 taken 0 (fallthrough)
+branch 39 taken 55
+branch 40 taken 0 (fallthrough)
+branch 41 taken 55
+call   42 never executed
+branch 43 never executed (fallthrough)
+branch 44 never executed (throw)
+call   45 never executed
+call   46 returned 55
+branch 47 taken 55 (fallthrough)
+branch 48 taken 0 (throw)
+branch 49 taken 53 (fallthrough)
+branch 50 taken 2
+branch 51 taken 1 (fallthrough)
+branch 52 taken 52
+call   53 returned 3
+branch 54 taken 3 (fallthrough)
+branch 55 taken 0 (throw)
+call   56 returned 3
+call   57 returned 52
+branch 58 taken 52 (fallthrough)
+branch 59 taken 0 (throw)
+call   60 returned 52
+branch 61 taken 51 (fallthrough)
+branch 62 taken 1 (throw)
+call   63 returned 51
+call   64 returned 51
+branch 65 taken 51 (fallthrough)
+branch 66 taken 0 (throw)
+call   67 returned 51
+branch 68 taken 51 (fallthrough)
+branch 69 taken 0 (throw)
+call   70 returned 51
+branch 71 never executed (fallthrough)
+branch 72 never executed
+call   73 never executed
+branch 74 never executed (fallthrough)
+branch 75 never executed
+call   76 returned 1
+call   77 never executed
+call   78 returned 3
+call   79 returned 1
+call   80 never executed
+       51:  115:   a.emit({0x48,0x8d,0xbd});a.u32(v.off);a.emit({0x31,0xc0,0xb9});a.u32(count);a.emit({0xf3,0x48,0xab});
+call    0 returned 51
+branch  1 taken 51 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 51
+branch  4 taken 51 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 51
+branch  7 taken 51 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 51
+branch 10 taken 51 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 51
+branch 13 taken 51 (fallthrough)
+branch 14 taken 0 (throw)
+      530:  116:   if(take("=")){need("{");int i=0;if(!is("}")){do{if(i>=count)err("inicializadores excedem tamanho do array");Ty x=expr();convert(x,ty);a.store(v.off+8*i++);}while(take(","));}need("}");}return;}
+call    0 returned 51
+branch  1 taken 51 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 51
+branch  4 taken 51 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 51
+branch  7 taken 15 (fallthrough)
+branch  8 taken 36
+call    9 returned 15
+branch 10 taken 15 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 15
+branch 13 taken 15 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 15
+call   16 returned 15
+branch 17 taken 15 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 15
+call   20 returned 15
+branch 21 taken 15 (fallthrough)
+branch 22 taken 0
+branch 23 taken 1 (fallthrough)
+branch 24 taken 167
+call   25 returned 1
+branch 26 taken 1 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 1
+call   29 returned 167
+branch 30 taken 167 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 167
+branch 33 taken 167 (fallthrough)
+branch 34 taken 0 (throw)
+call   35 returned 167
+branch 36 taken 167 (fallthrough)
+branch 37 taken 0 (throw)
+call   38 returned 167
+branch 39 taken 167 (fallthrough)
+branch 40 taken 0 (throw)
+call   41 returned 167
+branch 42 taken 167 (fallthrough)
+branch 43 taken 0 (throw)
+call   44 returned 167
+branch 45 taken 153
+branch 46 taken 14 (fallthrough)
+call   47 returned 14
+branch 48 taken 14 (fallthrough)
+branch 49 taken 0 (throw)
+call   50 returned 14
+branch 51 taken 14 (fallthrough)
+branch 52 taken 0 (throw)
+call   53 returned 14
+call   54 returned 50
+call   55 never executed
+call   56 never executed
+call   57 returned 1
+call   58 never executed
+call   59 never executed
+call   60 returned 5
+    5075*:  117:  Var v=decl?declare(s,ty):variable(s);v.ty=address(v);a.emit({0x50});if(take("=")){Ty x=expr();convert(x,v.ty);storeptr();}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;deref();a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);storeptr();}else if(decl){a.imm(0);storeptr();}else err("atribuicao esperada");}
+branch  0 taken 518 (fallthrough)
+branch  1 taken 450
+call    2 returned 518
+branch  3 taken 518 (fallthrough)
+branch  4 taken 0 (throw)
+call    5 returned 518
+branch  6 taken 516 (fallthrough)
+branch  7 taken 2 (throw)
+call    8 returned 450
+branch  9 taken 450 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 450
+branch 12 taken 450 (fallthrough)
+branch 13 taken 0 (throw)
+branch 14 taken 450 (fallthrough)
+branch 15 taken 516
+call   16 returned 450
+branch 17 taken 516 (fallthrough)
+branch 18 taken 450
+call   19 returned 516
+call   20 returned 966
+branch 21 taken 965 (fallthrough)
+branch 22 taken 1 (throw)
+call   23 returned 965
+branch 24 taken 965 (fallthrough)
+branch 25 taken 0 (throw)
+call   26 returned 965
+branch 27 taken 965 (fallthrough)
+branch 28 taken 0 (throw)
+call   29 returned 965
+branch 30 taken 965 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 965
+branch 33 taken 610 (fallthrough)
+branch 34 taken 355
+call   35 returned 610
+branch 36 taken 610 (fallthrough)
+branch 37 taken 0 (throw)
+call   38 returned 610
+branch 39 taken 607 (fallthrough)
+branch 40 taken 3 (throw)
+call   41 returned 607
+branch 42 taken 607 (fallthrough)
+branch 43 taken 0 (throw)
+branch 44 taken 159 (fallthrough)
+branch 45 taken 196
+call   46 returned 159
+branch 47 taken 159 (fallthrough)
+branch 48 taken 0 (throw)
+call   49 returned 159
+branch 50 taken 1 (fallthrough)
+branch 51 taken 158
+call   52 returned 1
+branch 53 taken 1 (fallthrough)
+branch 54 taken 0 (throw)
+call   55 returned 1
+branch 56 taken 1 (fallthrough)
+branch 57 taken 0
+branch 58 taken 1 (fallthrough)
+branch 59 taken 354
+call   60 returned 1
+branch 61 taken 1 (fallthrough)
+branch 62 taken 354
+branch 63 taken 159 (fallthrough)
+branch 64 taken 196
+call   65 returned 159
+branch 66 taken 159 (fallthrough)
+branch 67 taken 196
+branch 68 taken 159 (fallthrough)
+branch 69 taken 196
+call   70 returned 159
+branch 71 taken 0 (fallthrough)
+branch 72 taken 159
+call   73 never executed
+branch 74 never executed (fallthrough)
+branch 75 never executed (throw)
+call   76 never executed
+call   77 returned 159
+call   78 returned 159
+branch 79 taken 159 (fallthrough)
+branch 80 taken 0 (throw)
+call   81 returned 159
+branch 82 taken 159 (fallthrough)
+branch 83 taken 0 (throw)
+call   84 returned 159
+branch 85 taken 159 (fallthrough)
+branch 86 taken 0 (throw)
+call   87 returned 159
+branch 88 taken 159 (fallthrough)
+branch 89 taken 0 (throw)
+call   90 returned 159
+branch 91 taken 159 (fallthrough)
+branch 92 taken 0 (throw)
+branch 93 taken 158 (fallthrough)
+branch 94 taken 1
+call   95 returned 159
+branch 96 taken 159 (fallthrough)
+branch 97 taken 0 (throw)
+call   98 returned 159
+branch 99 taken 159 (fallthrough)
+branch 100 taken 0 (throw)
+call   101 returned 159
+call   102 returned 159
+branch 103 taken 159 (fallthrough)
+branch 104 taken 0 (throw)
+call   105 returned 159
+branch 106 taken 196 (fallthrough)
+branch 107 taken 0
+call   108 returned 196
+branch 109 taken 196 (fallthrough)
+branch 110 taken 0 (throw)
+call   111 returned 196
+branch 112 taken 196 (fallthrough)
+branch 113 taken 0 (throw)
+call   114 never executed
+branch 115 never executed (fallthrough)
+branch 116 never executed (throw)
+call   117 never executed
+call   118 returned 2326
+branch 119 taken 962 (fallthrough)
+branch 120 taken 1364
+branch 121 taken 0 (fallthrough)
+branch 122 taken 2
+call   123 never executed
+branch 124 taken 2 (fallthrough)
+branch 125 taken 0
+call   126 returned 2
+call   127 never executed
+branch 128 never executed (fallthrough)
+branch 129 never executed
+call   130 never executed
+branch 131 never executed (fallthrough)
+branch 132 never executed
+branch 133 never executed (fallthrough)
+branch 134 never executed
+call   135 never executed
+branch 136 never executed (fallthrough)
+branch 137 never executed
+call   138 never executed
+call   139 never executed
+call   140 never executed
+call   141 never executed
+call   142 returned 18
+function _ZN8Compiler5blockENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE called 1836 returned 97% blocks executed 58%
+    31404:  118: void block(string end){while(!is("::")&&!is("<EOF>"))stmt();need("::");need(end);}
+call    0 returned 5556
+call    1 returned 7392
+branch  2 taken 7392 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 7392
+branch  5 taken 5615 (fallthrough)
+branch  6 taken 1777
+call    7 returned 5615
+branch  8 taken 5615 (fallthrough)
+branch  9 taken 0 (throw)
+call   10 returned 5615
+branch 11 taken 5615 (fallthrough)
+branch 12 taken 0
+branch 13 taken 5615 (fallthrough)
+branch 14 taken 1777
+call   15 returned 5615
+branch 16 taken 5615 (fallthrough)
+branch 17 taken 1777
+branch 18 taken 7392 (fallthrough)
+branch 19 taken 0
+call   20 returned 7392
+branch 21 taken 7392 (fallthrough)
+branch 22 taken 0
+branch 23 taken 5615
+branch 24 taken 1777 (fallthrough)
+call   25 returned 1777
+branch 26 taken 1777 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 1777
+branch 29 taken 1777 (fallthrough)
+branch 30 taken 0 (throw)
+call   31 returned 1777
+call   32 returned 1777
+branch 33 taken 1777 (fallthrough)
+branch 34 taken 0 (throw)
+call   35 returned 1777
+branch 36 taken 1777 (fallthrough)
+branch 37 taken 0 (throw)
+call   38 returned 1777
+branch 39 never executed (fallthrough)
+branch 40 never executed
+call   41 never executed
+branch 42 never executed (fallthrough)
+branch 43 never executed
+branch 44 never executed (fallthrough)
+branch 45 never executed
+call   46 never executed
+branch 47 never executed (fallthrough)
+branch 48 never executed
+call   49 never executed
+call   50 never executed
+call   51 never executed
+call   52 never executed
+function _ZN8Compiler6ifbodyEi called 26 returned 92% blocks executed 60%
+      464:  119: void ifbody(int end){Ty x=expr();need("::");int next=a.label();truth(x);a.jz(next);while(!is("::")&&!is("ELSE")&&!is("<EOF>"))stmt();if(take("ELSE")){a.jmp(end);a.mark(next);if(take("IF")){ifbody(end);}else{need("::");block("EIF");}}else{need("::");need("EIF");a.mark(next);}}
+call    0 returned 26
+call    1 returned 26
+branch  2 taken 26 (fallthrough)
+branch  3 taken 0 (throw)
+call    4 returned 26
+branch  5 taken 26 (fallthrough)
+branch  6 taken 0 (throw)
+call    7 returned 26
+call    8 returned 26
+call    9 returned 25
+call   10 returned 25
+call   11 returned 29
+call   12 returned 54
+branch 13 taken 54 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 54
+branch 16 taken 33 (fallthrough)
+branch 17 taken 21
+call   18 returned 33
+branch 19 taken 33 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 33
+branch 22 taken 29 (fallthrough)
+branch 23 taken 4
+call   24 returned 29
+branch 25 taken 29 (fallthrough)
+branch 26 taken 0 (throw)
+call   27 returned 29
+branch 28 taken 29 (fallthrough)
+branch 29 taken 0
+branch 30 taken 29 (fallthrough)
+branch 31 taken 25
+call   32 returned 29
+branch 33 taken 29 (fallthrough)
+branch 34 taken 25
+branch 35 taken 33 (fallthrough)
+branch 36 taken 21
+call   37 returned 33
+branch 38 taken 33 (fallthrough)
+branch 39 taken 21
+branch 40 taken 54 (fallthrough)
+branch 41 taken 0
+call   42 returned 54
+branch 43 taken 54 (fallthrough)
+branch 44 taken 0
+branch 45 taken 29
+branch 46 taken 25 (fallthrough)
+call   47 returned 25
+branch 48 taken 25 (fallthrough)
+branch 49 taken 0 (throw)
+call   50 returned 25
+branch 51 taken 25 (fallthrough)
+branch 52 taken 0 (throw)
+call   53 returned 25
+branch 54 taken 4 (fallthrough)
+branch 55 taken 21
+call   56 returned 4
+call   57 returned 4
+call   58 returned 4
+branch 59 taken 4 (fallthrough)
+branch 60 taken 0 (throw)
+call   61 returned 4
+branch 62 taken 4 (fallthrough)
+branch 63 taken 0 (throw)
+call   64 returned 4
+branch 65 taken 1 (fallthrough)
+branch 66 taken 3
+call   67 returned 1
+call   68 returned 3
+branch 69 taken 3 (fallthrough)
+branch 70 taken 0 (throw)
+call   71 returned 3
+branch 72 taken 3 (fallthrough)
+branch 73 taken 0 (throw)
+call   74 returned 3
+call   75 returned 3
+branch 76 taken 3 (fallthrough)
+branch 77 taken 0 (throw)
+call   78 returned 3
+branch 79 taken 3 (fallthrough)
+branch 80 taken 0 (throw)
+call   81 returned 3
+call   82 returned 21
+branch 83 taken 21 (fallthrough)
+branch 84 taken 0 (throw)
+call   85 returned 21
+branch 86 taken 21 (fallthrough)
+branch 87 taken 0 (throw)
+call   88 returned 21
+call   89 returned 21
+branch 90 taken 21 (fallthrough)
+branch 91 taken 0 (throw)
+call   92 returned 21
+branch 93 taken 20 (fallthrough)
+branch 94 taken 1 (throw)
+call   95 returned 20
+call   96 returned 20
+call   97 never executed
+call   98 never executed
+branch 99 never executed (fallthrough)
+branch 100 never executed
+call   101 never executed
+branch 102 never executed (fallthrough)
+branch 103 never executed
+branch 104 never executed (fallthrough)
+branch 105 never executed
+call   106 never executed
+branch 107 never executed (fallthrough)
+branch 108 never executed
+branch 109 never executed (fallthrough)
+branch 110 never executed
+call   111 never executed
+branch 112 never executed (fallthrough)
+branch 113 never executed
+call   114 never executed
+call   115 never executed
+call   116 never executed
+call   117 never executed
+call   118 never executed
+call   119 never executed
+call   120 never executed
+call   121 never executed
+call   122 never executed
+call   123 never executed
+call   124 never executed
+call   125 returned 1
+function _ZN8Compiler4stmtEv called 5644 returned 99% blocks executed 61%
+    16932:  120: void stmt(){if(take("IF")){int end=a.label();ifbody(end);a.mark(end);return;}
+call    0 returned 5644
+branch  1 taken 5644 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 5644
+branch  4 taken 5644 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 5644
+branch  7 taken 25 (fallthrough)
+branch  8 taken 5619
+call    9 returned 25
+call   10 returned 23
+call   11 returned 23
+call   12 never executed
+call   13 never executed
+    11298:  121:  if(take("WHILE")){int start=a.label(),end=a.label();a.mark(start);Ty x=expr();need("::");truth(x);a.jz(end);block("EWHILE");a.jmp(start);a.mark(end);return;}
+call    0 returned 5619
+branch  1 taken 5619 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 5619
+branch  4 taken 5619 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 5619
+branch  7 taken 15 (fallthrough)
+branch  8 taken 5604
+call    9 returned 15
+call   10 returned 15
+call   11 returned 15
+call   12 returned 15
+call   13 returned 15
+branch 14 taken 15 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 15
+branch 17 taken 15 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 15
+call   20 returned 15
+call   21 returned 15
+call   22 returned 15
+branch 23 taken 15 (fallthrough)
+branch 24 taken 0 (throw)
+call   25 returned 15
+branch 26 taken 15 (fallthrough)
+branch 27 taken 0 (throw)
+call   28 returned 15
+call   29 returned 15
+call   30 returned 15
+call   31 never executed
+call   32 never executed
+call   33 never executed
+call   34 never executed
+call   35 never executed
+call   36 never executed
+    12376:  122:  if(take("FOR")){assignment();need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);Ty x=expr();need(";");truth(x);a.jz(end);a.jmp(body);a.mark(inc);assignment();a.jmp(test);need("::");a.mark(body);block("EFOR");a.jmp(inc);a.mark(end);return;}
+call    0 returned 5604
+branch  1 taken 5604 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 5604
+branch  4 taken 5604 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 5604
+branch  7 taken 146 (fallthrough)
+branch  8 taken 5458
+call    9 returned 146
+call   10 returned 146
+branch 11 taken 146 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 146
+branch 14 taken 146 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 146
+call   17 returned 146
+call   18 returned 146
+call   19 returned 146
+call   20 returned 146
+call   21 returned 146
+call   22 returned 146
+call   23 returned 146
+branch 24 taken 146 (fallthrough)
+branch 25 taken 0 (throw)
+call   26 returned 146
+branch 27 taken 146 (fallthrough)
+branch 28 taken 0 (throw)
+call   29 returned 146
+call   30 returned 146
+call   31 returned 146
+call   32 returned 146
+call   33 returned 146
+call   34 returned 146
+call   35 returned 146
+call   36 returned 146
+branch 37 taken 146 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 146
+branch 40 taken 146 (fallthrough)
+branch 41 taken 0 (throw)
+call   42 returned 146
+call   43 returned 146
+call   44 returned 146
+branch 45 taken 146 (fallthrough)
+branch 46 taken 0 (throw)
+call   47 returned 146
+branch 48 taken 146 (fallthrough)
+branch 49 taken 0 (throw)
+call   50 returned 146
+call   51 returned 146
+call   52 returned 146
+call   53 never executed
+call   54 never executed
+call   55 never executed
+call   56 never executed
+call   57 never executed
+call   58 never executed
+call   59 never executed
+call   60 never executed
+call   61 never executed
+call   62 never executed
+   30906*:  123:  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=expr();if(x==H||x==N)err("Psh nao imprime File ou NULL");rdi();arg(6,x);rt(aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return;}
+call    0 returned 5458
+branch  1 taken 5458 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 5458
+branch  4 taken 5458 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 5458
+branch  7 taken 1640 (fallthrough)
+branch  8 taken 3818
+call    9 returned 1640
+branch 10 taken 1640 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 1640
+branch 13 taken 1640 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 1640
+call   16 returned 1771
+branch 17 taken 1771 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 1771
+branch 20 taken 1771 (fallthrough)
+branch 21 taken 0 (throw)
+call   22 returned 1771
+branch 23 taken 0 (fallthrough)
+branch 24 taken 1771
+call   25 never executed
+branch 26 never executed (fallthrough)
+branch 27 never executed (throw)
+call   28 never executed
+branch 29 never executed (fallthrough)
+branch 30 never executed (throw)
+call   31 never executed
+call   32 returned 1746
+branch 33 taken 1745 (fallthrough)
+branch 34 taken 1
+branch 35 taken 0 (fallthrough)
+branch 36 taken 1745
+call   37 returned 1
+branch 38 taken 1 (fallthrough)
+branch 39 taken 0 (throw)
+call   40 returned 1
+call   41 returned 1745
+call   42 returned 1745
+call   43 returned 1745
+branch 44 taken 189 (fallthrough)
+branch 45 taken 1556
+call   46 returned 1745
+call   47 returned 1745
+branch 48 taken 1745 (fallthrough)
+branch 49 taken 0 (throw)
+call   50 returned 1745
+branch 51 taken 1745 (fallthrough)
+branch 52 taken 0 (throw)
+call   53 returned 1745
+branch 54 taken 131
+branch 55 taken 1614 (fallthrough)
+call   56 returned 1614
+branch 57 taken 1614 (fallthrough)
+branch 58 taken 0 (throw)
+call   59 returned 1614
+branch 60 taken 1614 (fallthrough)
+branch 61 taken 0 (throw)
+call   62 returned 1614
+branch 63 taken 1610 (fallthrough)
+branch 64 taken 4
+call   65 returned 1610
+branch 66 taken 1610 (fallthrough)
+branch 67 taken 0 (throw)
+call   68 returned 1610
+branch 69 taken 1610 (fallthrough)
+branch 70 taken 0 (throw)
+call   71 returned 1610
+call   72 returned 1614
+branch 73 taken 1614 (fallthrough)
+branch 74 taken 0 (throw)
+call   75 returned 1614
+branch 76 taken 1614 (fallthrough)
+branch 77 taken 0 (throw)
+call   78 returned 1614
+call   79 never executed
+call   80 never executed
+call   81 never executed
+call   82 never executed
+call   83 never executed
+call   84 never executed
+call   85 never executed
+call   86 never executed
+call   87 returned 1
+call   88 returned 0
+call   89 never executed
+call   90 never executed
+call   91 never executed
+call   92 never executed
+call   93 never executed
+call   94 never executed
+call   95 never executed
+call   96 never executed
+     7798:  124:  if(take("Scn")){need("<<");do{auto v=variable(varIdent());v.ty=address(v);if(!numeric(v.ty))err("Scn requer variavel numerica");a.emit({0x50});arg(7,v.ty);rt(AK_INPUT);storeptr();}while(take("<<"));need(";");return;}
+call    0 returned 3818
+branch  1 taken 3818 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 3818
+branch  4 taken 3818 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 3818
+branch  7 taken 27 (fallthrough)
+branch  8 taken 3791
+call    9 returned 27
+branch 10 taken 27 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 27
+branch 13 taken 27 (fallthrough)
+branch 14 taken 0 (throw)
+call   15 returned 27
+call   16 returned 29
+branch 17 taken 29 (fallthrough)
+branch 18 taken 0 (throw)
+call   19 returned 29
+branch 20 taken 29 (fallthrough)
+branch 21 taken 0 (throw)
+call   22 returned 29
+call   23 returned 29
+branch 24 taken 29 (fallthrough)
+branch 25 taken 0 (throw)
+call   26 returned 29
+branch 27 taken 2 (fallthrough)
+branch 28 taken 27
+call   29 returned 2
+branch 30 taken 2 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 2
+call   33 returned 27
+branch 34 taken 27 (fallthrough)
+branch 35 taken 0 (throw)
+call   36 returned 27
+branch 37 taken 27 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 27
+branch 40 taken 27 (fallthrough)
+branch 41 taken 0 (throw)
+call   42 returned 27
+branch 43 taken 27 (fallthrough)
+branch 44 taken 0 (throw)
+call   45 returned 27
+branch 46 taken 27 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 27
+branch 49 taken 27 (fallthrough)
+branch 50 taken 0 (throw)
+call   51 returned 27
+branch 52 taken 2
+branch 53 taken 25 (fallthrough)
+call   54 returned 25
+branch 55 taken 25 (fallthrough)
+branch 56 taken 0 (throw)
+call   57 returned 25
+branch 58 taken 25 (fallthrough)
+branch 59 taken 0 (throw)
+call   60 returned 25
+call   61 never executed
+call   62 never executed
+call   63 never executed
+call   64 never executed
+call   65 never executed
+call   66 returned 2
+call   67 never executed
+call   68 never executed
+call   69 never executed
+call   70 never executed
+    10848:  125:  if(take("ret")){Ty x=expr();convert(x,retTy);need(";");a.emit({0xc9,0xc3});return;}
+call    0 returned 3791
+branch  1 taken 3791 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 3791
+branch  4 taken 3791 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 3791
+branch  7 taken 1633 (fallthrough)
+branch  8 taken 2158
+call    9 returned 1633
+call   10 returned 1633
+call   11 returned 1633
+branch 12 taken 1633 (fallthrough)
+branch 13 taken 0 (throw)
+call   14 returned 1633
+branch 15 taken 1633 (fallthrough)
+branch 16 taken 0 (throw)
+call   17 returned 1633
+call   18 returned 1633
+call   19 never executed
+call   20 never executed
+call   21 never executed
+call   22 never executed
+     6226:  126:  if(isType()||varToken()){assignment();need(";");return;}
+call    0 returned 2158
+branch  1 taken 255 (fallthrough)
+branch  2 taken 1903
+call    3 returned 255
+branch  4 taken 158 (fallthrough)
+branch  5 taken 97
+branch  6 taken 2061 (fallthrough)
+branch  7 taken 97
+call    8 returned 2034
+call    9 returned 2034
+branch 10 taken 2034 (fallthrough)
+branch 11 taken 0 (throw)
+call   12 returned 2034
+branch 13 taken 2033 (fallthrough)
+branch 14 taken 1 (throw)
+call   15 returned 2033
+call   16 returned 1
+call   17 returned 0
+     289*:  127:  if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){primary();need(";");return;}err("instrucao nao suportada");}
+call    0 returned 97
+branch  1 taken 97 (fallthrough)
+branch  2 taken 0
+call    3 returned 97
+call    4 returned 97
+branch  5 taken 97 (fallthrough)
+branch  6 taken 0
+branch  7 taken 97 (fallthrough)
+branch  8 taken 0
+call    9 returned 96
+call   10 returned 96
+branch 11 taken 96 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 96
+branch 14 taken 96 (fallthrough)
+branch 15 taken 0 (throw)
+call   16 returned 96
+call   17 never executed
+branch 18 never executed (fallthrough)
+branch 19 never executed (throw)
+call   20 never executed
+call   21 never executed
+call   22 never executed
+call   23 never executed
+function _ZN8Compiler10signaturesEv called 1687 returned 98% blocks executed 74%
+   397200:  128: void signatures(){size_t start=p;while(!is("<EOF>")){Ty ty=type();string s=ident("Fcc_");if(funcs.count(s)||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||(trix&&mb.count(s))||sciEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;need("(");if(!is(")")){do{Ty argTy=type();args.push_back(argTy);typedIdent(argTy);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
+call    0 returned 1713
+branch  1 taken 1712 (fallthrough)
+branch  2 taken 1 (throw)
+call    3 returned 1712
+branch  4 taken 1712 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1712
+branch  7 taken 1711 (fallthrough)
+branch  8 taken 1 (throw)
+call    9 returned 1711
+call   10 returned 1711
+branch 11 taken 1711 (fallthrough)
+branch 12 taken 0 (throw)
+branch 13 taken 1710 (fallthrough)
+branch 14 taken 1
+branch 15 taken 176 (fallthrough)
+branch 16 taken 1534
+call   17 returned 176
+branch 18 taken 176 (fallthrough)
+branch 19 taken 0 (throw)
+branch 20 taken 176 (fallthrough)
+branch 21 taken 0
+branch 22 taken 39 (fallthrough)
+branch 23 taken 1671
+call   24 returned 39
+branch 25 taken 39 (fallthrough)
+branch 26 taken 0 (throw)
+branch 27 taken 39 (fallthrough)
+branch 28 taken 0
+call   29 returned 39
+branch 30 taken 39 (fallthrough)
+branch 31 taken 0 (throw)
+branch 32 taken 39 (fallthrough)
+branch 33 taken 0
+branch 34 taken 426 (fallthrough)
+branch 35 taken 1284
+call   36 returned 426
+branch 37 taken 426 (fallthrough)
+branch 38 taken 0 (throw)
+branch 39 taken 426 (fallthrough)
+branch 40 taken 0
+call   41 returned 1710
+branch 42 taken 1710 (fallthrough)
+branch 43 taken 0 (throw)
+branch 44 taken 1 (fallthrough)
+branch 45 taken 1709
+branch 46 taken 2 (fallthrough)
+branch 47 taken 1709
+call   48 returned 2
+branch 49 taken 2 (fallthrough)
+branch 50 taken 0 (throw)
+call   51 returned 2
+call   52 returned 1709
+call   53 returned 1709
+branch 54 taken 1709 (fallthrough)
+branch 55 taken 0 (throw)
+call   56 returned 1709
+branch 57 taken 1708 (fallthrough)
+branch 58 taken 1 (throw)
+call   59 returned 1708
+call   60 returned 1708
+branch 61 taken 1708 (fallthrough)
+branch 62 taken 0 (throw)
+call   63 returned 1708
+call   64 returned 1708
+branch 65 taken 25 (fallthrough)
+branch 66 taken 1683
+call   67 returned 32
+branch 68 taken 31 (fallthrough)
+branch 69 taken 1 (throw)
+call   70 returned 31
+branch 71 taken 31 (fallthrough)
+branch 72 taken 0 (throw)
+call   73 returned 31
+branch 74 taken 28 (fallthrough)
+branch 75 taken 3 (throw)
+call   76 returned 28
+call   77 returned 28
+branch 78 taken 28 (fallthrough)
+branch 79 taken 0 (throw)
+call   80 returned 28
+branch 81 taken 28 (fallthrough)
+branch 82 taken 0 (throw)
+call   83 returned 28
+branch 84 taken 7
+branch 85 taken 21 (fallthrough)
+call   86 returned 1704
+branch 87 taken 1704 (fallthrough)
+branch 88 taken 0 (throw)
+call   89 returned 1704
+branch 90 taken 1704 (fallthrough)
+branch 91 taken 0 (throw)
+call   92 returned 1704
+call   93 returned 1704
+branch 94 taken 1704 (fallthrough)
+branch 95 taken 0 (throw)
+call   96 returned 1704
+branch 97 taken 1703 (fallthrough)
+branch 98 taken 1 (throw)
+call   99 returned 1703
+call   100 returned 1703
+branch 101 taken 1703 (fallthrough)
+branch 102 taken 0 (throw)
+call   103 returned 1703
+branch 104 taken 1703 (fallthrough)
+branch 105 taken 0 (throw)
+call   106 returned 1703
+branch 107 taken 1703 (fallthrough)
+branch 108 taken 0 (throw)
+call   109 returned 1703
+call   110 returned 90187
+branch 111 taken 90187 (fallthrough)
+branch 112 taken 0 (throw)
+call   113 returned 90187
+branch 114 taken 90164 (fallthrough)
+branch 115 taken 23
+call   116 returned 90164
+branch 117 taken 90164 (fallthrough)
+branch 118 taken 0 (throw)
+call   119 returned 90164
+branch 120 taken 2072 (fallthrough)
+branch 121 taken 88092
+call   122 returned 2072
+branch 123 taken 2072 (fallthrough)
+branch 124 taken 0 (throw)
+call   125 returned 2072
+branch 126 taken 392 (fallthrough)
+branch 127 taken 1680
+branch 128 taken 2072 (fallthrough)
+branch 129 taken 88115
+call   130 returned 2072
+branch 131 taken 2072 (fallthrough)
+branch 132 taken 88115
+branch 133 taken 90164 (fallthrough)
+branch 134 taken 23
+call   135 returned 90164
+branch 136 taken 90164 (fallthrough)
+branch 137 taken 23
+branch 138 taken 90187 (fallthrough)
+branch 139 taken 0
+call   140 returned 90187
+branch 141 taken 90187 (fallthrough)
+branch 142 taken 0
+branch 143 taken 88484
+branch 144 taken 1703 (fallthrough)
+call   145 returned 1703
+branch 146 taken 1703 (fallthrough)
+branch 147 taken 0 (throw)
+call   148 returned 1703
+branch 149 taken 1680 (fallthrough)
+branch 150 taken 23 (throw)
+call   151 returned 1680
+call   152 returned 1680
+branch 153 taken 1680 (fallthrough)
+branch 154 taken 0 (throw)
+call   155 returned 1680
+branch 156 taken 1680 (fallthrough)
+branch 157 taken 0 (throw)
+call   158 returned 1680
+call   159 returned 1680
+call   160 returned 1680
+call   161 returned 3367
+branch 162 taken 3367 (fallthrough)
+branch 163 taken 0 (throw)
+call   164 returned 3367
+call   165 returned 3367
+branch 166 taken 1713
+branch 167 taken 1654 (fallthrough)
+call   168 returned 1
+call   169 returned 2
+call   170 returned 1
+call   171 never executed
+call   172 never executed
+call   173 returned 1
+call   174 never executed
+branch 175 never executed (fallthrough)
+branch 176 never executed
+call   177 never executed
+branch 178 never executed (fallthrough)
+branch 179 never executed
+call   180 never executed
+branch 181 never executed (fallthrough)
+branch 182 never executed
+branch 183 never executed (fallthrough)
+branch 184 never executed
+call   185 never executed
+branch 186 never executed (fallthrough)
+branch 187 never executed
+branch 188 never executed (fallthrough)
+branch 189 never executed
+call   190 never executed
+branch 191 never executed (fallthrough)
+branch 192 never executed
+call   193 returned 23
+call   194 never executed
+call   195 returned 29
+call   196 returned 31
+function _ZN8Compiler8functionEv called 1672 returned 96% blocks executed 70%
+    21876:  129: void function(){retTy=type();string s=ident("Fcc_");auto& f=funcs.at(s);f.defined=true;vars.clear();slots=0;vector<Var> params;need("(");if(!is(")")){do{Ty ty=type();params.push_back(declare(typedIdent(ty),ty));}while(take(","));}need(")");need("::");a.mark(f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(size_t i=0;i<params.size();i++){a.load(16+8*(params.size()-1-i));a.store(params[i].off);}block("EFcc");a.imm(0);a.emit({0xc9,0xc3});int bytes=(slots*8+15)&~15;a.patch(frame,bytes);a.patch(zeroCount,bytes/8);}
+call    0 returned 1672
+branch  1 taken 1672 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1672
+branch  4 taken 1672 (fallthrough)
+branch  5 taken 0 (throw)
+call    6 returned 1672
+branch  7 taken 1672 (fallthrough)
+branch  8 taken 0 (throw)
+call    9 returned 1672
+call   10 returned 1672
+branch 11 taken 1672 (fallthrough)
+branch 12 taken 0 (throw)
+call   13 returned 1672
+call   14 returned 1672
+call   15 returned 1672
+branch 16 taken 1672 (fallthrough)
+branch 17 taken 0 (throw)
+call   18 returned 1672
+branch 19 taken 1672 (fallthrough)
+branch 20 taken 0 (throw)
+call   21 returned 1672
+call   22 returned 1672
+branch 23 taken 1672 (fallthrough)
+branch 24 taken 0 (throw)
+call   25 returned 1672
+call   26 returned 1672
+branch 27 taken 20 (fallthrough)
+branch 28 taken 1652
+call   29 returned 27
+branch 30 taken 27 (fallthrough)
+branch 31 taken 0 (throw)
+call   32 returned 27
+branch 33 taken 27 (fallthrough)
+branch 34 taken 0 (throw)
+call   35 returned 27
+branch 36 taken 27 (fallthrough)
+branch 37 taken 0 (throw)
+call   38 returned 27
+branch 39 taken 27 (fallthrough)
+branch 40 taken 0 (throw)
+call   41 returned 27
+call   42 returned 27
+branch 43 taken 27 (fallthrough)
+branch 44 taken 0 (throw)
+call   45 returned 27
+branch 46 taken 27 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 27
+branch 49 taken 7
+branch 50 taken 20 (fallthrough)
+call   51 returned 1672
+branch 52 taken 1672 (fallthrough)
+branch 53 taken 0 (throw)
+call   54 returned 1672
+branch 55 taken 1672 (fallthrough)
+branch 56 taken 0 (throw)
+call   57 returned 1672
+call   58 returned 1672
+branch 59 taken 1672 (fallthrough)
+branch 60 taken 0 (throw)
+call   61 returned 1672
+branch 62 taken 1672 (fallthrough)
+branch 63 taken 0 (throw)
+call   64 returned 1672
+call   65 returned 1672
+branch 66 taken 1672 (fallthrough)
+branch 67 taken 0 (throw)
+call   68 returned 1672
+branch 69 taken 1672 (fallthrough)
+branch 70 taken 0 (throw)
+call   71 returned 1672
+call   72 returned 1672
+branch 73 taken 1672 (fallthrough)
+branch 74 taken 0 (throw)
+call   75 returned 1672
+branch 76 taken 1672 (fallthrough)
+branch 77 taken 0 (throw)
+call   78 returned 1672
+call   79 returned 1672
+branch 80 taken 1672 (fallthrough)
+branch 81 taken 0 (throw)
+call   82 returned 1672
+branch 83 taken 1672 (fallthrough)
+branch 84 taken 0 (throw)
+call   85 returned 27
+call   86 returned 27
+branch 87 taken 27 (fallthrough)
+branch 88 taken 0 (throw)
+call   89 returned 27
+call   90 returned 27
+branch 91 taken 27 (fallthrough)
+branch 92 taken 0 (throw)
+call   93 returned 1699
+branch 94 taken 27
+branch 95 taken 1672 (fallthrough)
+call   96 returned 1672
+branch 97 taken 1672 (fallthrough)
+branch 98 taken 0 (throw)
+call   99 returned 1672
+branch 100 taken 1613 (fallthrough)
+branch 101 taken 59 (throw)
+call   102 returned 1613
+call   103 returned 1613
+branch 104 taken 1613 (fallthrough)
+branch 105 taken 0 (throw)
+call   106 returned 1613
+branch 107 taken 1613 (fallthrough)
+branch 108 taken 0 (throw)
+call   109 returned 1613
+call   110 returned 1613
+call   111 returned 1613
+call   112 returned 1613
+call   113 never executed
+call   114 never executed
+call   115 never executed
+call   116 never executed
+call   117 never executed
+call   118 never executed
+call   119 returned 59
+call   120 returned 59
+call   121 returned 59
+function _ZN8Compiler7compileEv called 1688 returned 94% blocks executed 61%
+    46678:  130: vector<uint8_t> compile(){while(take("CALL_LIB")){if(take("MATH")||take("AKMATH"))math=true;else if(take("FILE")||take("AKFILE"))files=true;else if(take("AKTRIX"))trix=true;else if(take("AKSTAT"))statlib=true;else if(take("AKRAND"))randlib=true;else if(take("AKPROB"))problib=true;else err("biblioteca desconhecida");need(";");}signatures();if(!funcs.count("Fcc_MAIN")||funcs.at("Fcc_MAIN").ty!=I||!funcs.at("Fcc_MAIN").args.empty())err("Int Fcc_MAIN sem argumentos obrigatoria");a.jmp(funcs.at("Fcc_MAIN").label);while(!is("<EOF>"))function();a.finish();return a.b;}
+call    0 returned 1463
+branch  1 taken 1463 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1463
+branch  4 taken 1463 (fallthrough)
+branch  5 taken 0 (throw)
+branch  6 taken 1378 (fallthrough)
+branch  7 taken 85
+call    8 returned 1378
+branch  9 taken 1378 (fallthrough)
+branch 10 taken 0 (throw)
+call   11 returned 1378
+branch 12 taken 1378 (fallthrough)
+branch 13 taken 0 (throw)
+branch 14 taken 87 (fallthrough)
+branch 15 taken 1291
+branch 16 taken 1378 (fallthrough)
+branch 17 taken 85
+call   18 returned 1378
+branch 19 taken 1378 (fallthrough)
+branch 20 taken 85
+branch 21 taken 1463 (fallthrough)
+branch 22 taken 0
+call   23 returned 1463
+branch 24 taken 1463 (fallthrough)
+branch 25 taken 0
+branch 26 taken 172 (fallthrough)
+branch 27 taken 1291
+call   28 returned 1291
+branch 29 taken 1291 (fallthrough)
+branch 30 taken 0 (throw)
+call   31 returned 1291
+branch 32 taken 1291 (fallthrough)
+branch 33 taken 0 (throw)
+branch 34 taken 1253 (fallthrough)
+branch 35 taken 38
+call   36 returned 1253
+branch 37 taken 1253 (fallthrough)
+branch 38 taken 0 (throw)
+call   39 returned 1253
+branch 40 taken 1253 (fallthrough)
+branch 41 taken 0 (throw)
+branch 42 taken 2 (fallthrough)
+branch 43 taken 1251
+branch 44 taken 1253 (fallthrough)
+branch 45 taken 38
+call   46 returned 1253
+branch 47 taken 1253 (fallthrough)
+branch 48 taken 38
+branch 49 taken 1291 (fallthrough)
+branch 50 taken 0
+call   51 returned 1291
+branch 52 taken 1291 (fallthrough)
+branch 53 taken 0
+branch 54 taken 40 (fallthrough)
+branch 55 taken 1251
+call   56 returned 1251
+branch 57 taken 1251 (fallthrough)
+branch 58 taken 0 (throw)
+call   59 returned 1251
+branch 60 taken 1251 (fallthrough)
+branch 61 taken 0 (throw)
+call   62 returned 1251
+branch 63 taken 420 (fallthrough)
+branch 64 taken 831
+call   65 returned 831
+branch 66 taken 831 (fallthrough)
+branch 67 taken 0 (throw)
+call   68 returned 831
+branch 69 taken 831 (fallthrough)
+branch 70 taken 0 (throw)
+call   71 returned 831
+branch 72 taken 519 (fallthrough)
+branch 73 taken 312
+call   74 returned 312
+branch 75 taken 312 (fallthrough)
+branch 76 taken 0 (throw)
+call   77 returned 312
+branch 78 taken 312 (fallthrough)
+branch 79 taken 0 (throw)
+call   80 returned 312
+branch 81 taken 86 (fallthrough)
+branch 82 taken 226
+call   83 returned 226
+branch 84 taken 226 (fallthrough)
+branch 85 taken 0 (throw)
+call   86 returned 226
+branch 87 taken 226 (fallthrough)
+branch 88 taken 0 (throw)
+call   89 returned 226
+branch 90 taken 225 (fallthrough)
+branch 91 taken 1
+call   92 returned 1
+branch 93 taken 1 (fallthrough)
+branch 94 taken 0 (throw)
+call   95 returned 1
+call   96 returned 1462
+branch 97 taken 1462 (fallthrough)
+branch 98 taken 0 (throw)
+call   99 returned 1462
+branch 100 taken 1462 (fallthrough)
+branch 101 taken 0 (throw)
+call   102 returned 1462
+call   103 returned 3150
+branch 104 taken 3150 (fallthrough)
+branch 105 taken 0 (throw)
+call   106 returned 3150
+branch 107 taken 3150 (fallthrough)
+branch 108 taken 0 (throw)
+call   109 returned 3150
+branch 110 taken 1463
+branch 111 taken 1687 (fallthrough)
+call   112 returned 1654
+call   113 returned 1654
+branch 114 taken 1654 (fallthrough)
+branch 115 taken 0 (throw)
+call   116 returned 1654
+branch 117 taken 1654 (fallthrough)
+branch 118 taken 0 (throw)
+branch 119 taken 1653 (fallthrough)
+branch 120 taken 1
+call   121 returned 1653
+branch 122 taken 1653 (fallthrough)
+branch 123 taken 0 (throw)
+call   124 returned 1653
+branch 125 taken 1653 (fallthrough)
+branch 126 taken 0 (throw)
+branch 127 taken 1652 (fallthrough)
+branch 128 taken 1
+call   129 returned 1652
+branch 130 taken 1652 (fallthrough)
+branch 131 taken 0 (throw)
+call   132 returned 1652
+branch 133 taken 1652 (fallthrough)
+branch 134 taken 0 (throw)
+call   135 returned 1652
+branch 136 taken 1 (fallthrough)
+branch 137 taken 1651
+branch 138 taken 1652 (fallthrough)
+branch 139 taken 2
+call   140 returned 1652
+branch 141 taken 1652 (fallthrough)
+branch 142 taken 2
+branch 143 taken 1653 (fallthrough)
+branch 144 taken 1
+call   145 returned 1653
+branch 146 taken 1653 (fallthrough)
+branch 147 taken 1
+branch 148 taken 1654 (fallthrough)
+branch 149 taken 0
+call   150 returned 1654
+branch 151 taken 1654 (fallthrough)
+branch 152 taken 0
+branch 153 taken 3 (fallthrough)
+branch 154 taken 1651
+call   155 returned 3
+branch 156 taken 3 (fallthrough)
+branch 157 taken 0 (throw)
+call   158 returned 3
+call   159 returned 1651
+branch 160 taken 1651 (fallthrough)
+branch 161 taken 0 (throw)
+call   162 returned 1651
+branch 163 taken 1651 (fallthrough)
+branch 164 taken 0 (throw)
+call   165 returned 1651
+branch 166 taken 1651 (fallthrough)
+branch 167 taken 0 (throw)
+call   168 returned 1651
+call   169 returned 1613
+call   170 returned 3264
+branch 171 taken 3264 (fallthrough)
+branch 172 taken 0 (throw)
+call   173 returned 3264
+call   174 returned 3264
+branch 175 taken 1672
+branch 176 taken 1592 (fallthrough)
+call   177 returned 1592
+call   178 returned 1592
+branch 179 never executed (fallthrough)
+branch 180 never executed
+call   181 never executed
+branch 182 never executed (fallthrough)
+branch 183 never executed
+branch 184 never executed (fallthrough)
+branch 185 never executed
+call   186 never executed
+branch 187 never executed (fallthrough)
+branch 188 never executed
+call   189 never executed
+branch 190 never executed (fallthrough)
+branch 191 never executed
+call   192 never executed
+branch 193 never executed (fallthrough)
+branch 194 never executed
+branch 195 never executed (fallthrough)
+branch 196 never executed
+call   197 never executed
+branch 198 never executed (fallthrough)
+branch 199 never executed
+call   200 never executed
+call   201 never executed
+call   202 never executed
+call   203 never executed
+call   204 never executed
+call   205 never executed
+call   206 never executed
+call   207 never executed
+call   208 never executed
+call   209 returned 1
+call   210 returned 0
+call   211 never executed
+call   212 never executed
+call   213 never executed
+call   214 never executed
+branch 215 never executed (fallthrough)
+branch 216 never executed
+call   217 never executed
+branch 218 never executed (fallthrough)
+branch 219 never executed
+branch 220 never executed (fallthrough)
+branch 221 never executed
+call   222 never executed
+branch 223 never executed (fallthrough)
+branch 224 never executed
+branch 225 never executed (fallthrough)
+branch 226 never executed
+call   227 never executed
+branch 228 never executed (fallthrough)
+branch 229 never executed
+call   230 never executed
+call   231 returned 3
+call   232 returned 0
+call   233 never executed
+call   234 never executed
+        -:  131:};
+function _Z3elfRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIhSaIhEE called 1592 returned 100% blocks executed 62%
+   11144*:  132:void elf(const string& out,const vector<uint8_t>& code){vector<uint8_t> b(runtime_blob,runtime_blob+sizeof(runtime_blob));Elf64_Ehdr h;memcpy(&h,b.data(),sizeof h);size_t off=(b.size()+4095)&~size_t(4095);bool found=false;for(int i=0;i<h.e_phnum;i++){size_t pos=h.e_phoff+i*h.e_phentsize;Elf64_Phdr ph;memcpy(&ph,b.data()+pos,sizeof ph);if(ph.p_type==PT_NOTE){ph={};ph.p_type=PT_LOAD;ph.p_flags=PF_R|PF_X;ph.p_offset=off;ph.p_vaddr=ph.p_paddr=0x10000000;ph.p_filesz=ph.p_memsz=code.size();ph.p_align=4096;memcpy(b.data()+pos,&ph,sizeof ph);found=true;break;}}if(!found)throw runtime_error("runtime ELF sem segmento disponivel");b.resize(off);b.insert(b.end(),code.begin(),code.end());ofstream f(out,ios::binary|ios::trunc);if(!f)throw runtime_error("nao foi possivel criar executavel");f.write((const char*)b.data(),b.size());f.close();if(!f||chmod(out.c_str(),0755))throw runtime_error("falha ao gravar ou tornar executavel");}
+call    0 returned 1592
+branch  1 taken 1592 (fallthrough)
+branch  2 taken 0 (throw)
+call    3 returned 1592
+call    4 returned 1592
+call    5 returned 7960
+branch  6 taken 1592 (fallthrough)
+branch  7 taken 6368
+call    8 returned 1592
+call    9 returned 1592
+branch 10 taken 7960
+branch 11 taken 0 (fallthrough)
+branch 12 taken 0 (fallthrough)
+branch 13 taken 1592
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed (throw)
+call   18 never executed
+call   19 returned 1592
+branch 20 taken 1592 (fallthrough)
+branch 21 taken 0 (throw)
+call   22 returned 1592
+call   23 returned 1592
+call   24 returned 1592
+call   25 returned 1592
+call   26 returned 1592
+branch 27 taken 1592 (fallthrough)
+branch 28 taken 0 (throw)
+call   29 returned 1592
+call   30 returned 1592
+branch 31 taken 1592 (fallthrough)
+branch 32 taken 0 (throw)
+call   33 returned 1592
+branch 34 taken 1592 (fallthrough)
+branch 35 taken 0 (throw)
+branch 36 taken 0 (fallthrough)
+branch 37 taken 1592
+call   38 never executed
+call   39 never executed
+branch 40 never executed (fallthrough)
+branch 41 never executed (throw)
+call   42 never executed
+call   43 returned 1592
+call   44 returned 1592
+call   45 returned 1592
+branch 46 taken 1592 (fallthrough)
+branch 47 taken 0 (throw)
+call   48 returned 1592
+branch 49 taken 1592 (fallthrough)
+branch 50 taken 0 (throw)
+call   51 returned 1592
+branch 52 taken 1592 (fallthrough)
+branch 53 taken 0 (throw)
+branch 54 taken 1592 (fallthrough)
+branch 55 taken 0
+call   56 returned 1592
+call   57 returned 1592
+branch 58 taken 0 (fallthrough)
+branch 59 taken 1592
+branch 60 taken 0 (fallthrough)
+branch 61 taken 1592
+call   62 never executed
+call   63 never executed
+branch 64 never executed (fallthrough)
+branch 65 never executed (throw)
+call   66 never executed
+call   67 returned 1592
+call   68 returned 1592
+call   69 never executed
+call   70 never executed
+call   71 never executed
+call   72 never executed
+call   73 never executed
+function main called 1694 returned 100% blocks executed 54%
+   13654*:  133:int main(int argc,char**argv){try{if(argc==2&&string(argv[1])=="--version"){cout<<"akadec 0.1-alpha.5 (Linux x86-64, AKTRIX AKSTAT AKRAND AKPROB)\n";return 0;}if(argc!=4||string(argv[2])!="-o"){cerr<<"Uso: akadec arquivo.akd -o executavel\n";return 2;}ifstream f(argv[1],ios::binary);if(!f)throw runtime_error("nao foi possivel abrir arquivo fonte");string s((istreambuf_iterator<char>(f)),{});if(string(argv[1])==argv[3])throw runtime_error("saida igual ao fonte");Compiler c(s);auto code=c.compile();elf(argv[3],code);cout<<"Akade: compilado para "<<argv[3]<<"\n";return 0;}catch(const exception& e){cerr<<"Akade: erro: "<<e.what()<<"\n";return 1;}}
+branch  0 taken 0 (fallthrough)
+branch  1 taken 1694
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed (throw)
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed (throw)
+branch  8 never executed (fallthrough)
+branch  9 never executed
+branch 10 taken 0 (fallthrough)
+branch 11 taken 1694
+call   12 never executed
+branch 13 taken 0 (fallthrough)
+branch 14 taken 1694
+branch 15 taken 0 (fallthrough)
+branch 16 taken 1694
+call   17 never executed
+branch 18 never executed (fallthrough)
+branch 19 never executed (throw)
+branch 20 taken 1694 (fallthrough)
+branch 21 taken 0
+call   22 returned 1694
+branch 23 taken 1694 (fallthrough)
+branch 24 taken 0 (throw)
+call   25 returned 1694
+branch 26 taken 1694 (fallthrough)
+branch 27 taken 0 (throw)
+branch 28 taken 0 (fallthrough)
+branch 29 taken 1694
+branch 30 taken 1694 (fallthrough)
+branch 31 taken 0
+call   32 returned 1694
+branch 33 taken 1694 (fallthrough)
+branch 34 taken 0
+branch 35 taken 0 (fallthrough)
+branch 36 taken 1694
+call   37 never executed
+branch 38 never executed (fallthrough)
+branch 39 never executed (throw)
+call   40 returned 1694
+branch 41 taken 1694 (fallthrough)
+branch 42 taken 0 (throw)
+call   43 returned 1694
+branch 44 taken 1694 (fallthrough)
+branch 45 taken 0 (throw)
+branch 46 taken 0 (fallthrough)
+branch 47 taken 1694
+call   48 never executed
+call   49 never executed
+branch 50 never executed (fallthrough)
+branch 51 never executed (throw)
+call   52 never executed
+call   53 returned 1694
+call   54 returned 1694
+call   55 returned 1694
+branch 56 taken 1694 (fallthrough)
+branch 57 taken 0 (throw)
+call   58 returned 1694
+call   59 returned 1694
+branch 60 taken 1694 (fallthrough)
+branch 61 taken 0 (throw)
+call   62 returned 1694
+branch 63 taken 1694 (fallthrough)
+branch 64 taken 0 (throw)
+call   65 returned 1694
+branch 66 taken 0 (fallthrough)
+branch 67 taken 1694
+call   68 never executed
+call   69 never executed
+branch 70 never executed (fallthrough)
+branch 71 never executed (throw)
+call   72 never executed
+call   73 returned 1694
+branch 74 taken 1694 (fallthrough)
+branch 75 taken 0 (throw)
+call   76 returned 1694
+branch 77 taken 1688 (fallthrough)
+branch 78 taken 6 (throw)
+call   79 returned 1688
+call   80 returned 1688
+branch 81 taken 1592 (fallthrough)
+branch 82 taken 96 (throw)
+call   83 returned 1592
+branch 84 taken 1592 (fallthrough)
+branch 85 taken 0 (throw)
+call   86 returned 1592
+branch 87 taken 1592 (fallthrough)
+branch 88 taken 0 (throw)
+call   89 returned 1592
+call   90 returned 1592
+branch 91 taken 1592 (fallthrough)
+branch 92 taken 0 (throw)
+call   93 returned 1592
+branch 94 taken 1592 (fallthrough)
+branch 95 taken 0 (throw)
+call   96 returned 1592
+branch 97 taken 1592 (fallthrough)
+branch 98 taken 0 (throw)
+call   99 returned 1592
+call   100 returned 1592
+call   101 returned 1592
+call   102 returned 1592
+branch 103 never executed (fallthrough)
+branch 104 never executed
+call   105 never executed
+branch 106 never executed (fallthrough)
+branch 107 never executed
+branch 108 never executed (fallthrough)
+branch 109 never executed
+call   110 never executed
+branch 111 never executed (fallthrough)
+branch 112 never executed
+call   113 never executed
+call   114 never executed
+call   115 never executed
+call   116 returned 6
+call   117 never executed
+call   118 never executed
+call   119 returned 96
+call   120 returned 102
+call   121 returned 102
+branch 122 taken 0 (fallthrough)
+branch 123 taken 102
+call   124 returned 102
+call   125 returned 102
+branch 126 taken 102 (fallthrough)
+branch 127 taken 0 (throw)
+call   128 returned 102
+call   129 returned 102
+branch 130 taken 102 (fallthrough)
+branch 131 taken 0 (throw)
+call   132 returned 102
+branch 133 taken 102 (fallthrough)
+branch 134 taken 0 (throw)
+call   135 returned 102
+call   136 never executed

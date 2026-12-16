@@ -1,0 +1,13 @@
+CALL_LIB AKSTAT;
+Int Fcc_DUPLICAR(Int $VR_X) ::
+    ret $VR_X * 2;
+::EFcc
+Int Fcc_MAIN () ::
+    Vector $VT_DADOS[3] = {10, 20, 30};
+    Double $VR_MEDIA = Fcc_MEAN($VT_DADOS);
+    Int $VR_N = 5;
+    $VR_N = Fcc_DUPLICAR($VR_N);
+    Psh >> "Media: " >> $VR_MEDIA \L;
+    Psh >> "N: " >> $VR_N \L;
+    ret 0;
+::EFcc

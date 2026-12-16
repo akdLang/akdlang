@@ -1,0 +1,5 @@
+negativo
+zero
+um
+dois
+1

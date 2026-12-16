@@ -1,0 +1,21 @@
+Int Fcc_MAIN () ::
+    Int $VR_A[4] = {2, 3};
+    Float $VR_B[2] = {1.25, 2.5};
+    Int $VR_I = 1;
+    $VR_A[$VR_I]++;
+    $VR_A[2] = $VR_A[0] * $VR_A[1];
+    Scn << $VR_A[3];
+    Psh >> $VR_A[1] >> " " >> $VR_A[2] >> " " >> $VR_A[3] >> " " >> $VR_B[1] \L;
+    Psh >> Fcc_REC(4) \L;
+    FOR $VR_I = 0; $VR_I < 2; $VR_I++ ::
+        Int $VR_LOCAL[1];
+        Psh >> $VR_LOCAL[0] \L;
+        $VR_LOCAL[0] = 9;
+    ::EFOR
+    ret 0;
+::EFcc
+Int Fcc_REC(Int $VR_N) ::
+    Int $VR_A[2] = {$VR_N, 1};
+    IF $VR_N == 0 :: ret $VR_A[1]; ::EIF
+    ret $VR_A[0] * Fcc_REC($VR_N - 1);
+::EFcc

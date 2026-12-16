@@ -1,0 +1,71 @@
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/primos
+PASS: primos
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/calculo
+PASS: calculo
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/fatorial
+PASS: fatorial
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/controle
+PASS: controle
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/decimal
+PASS: decimal
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/ramificacao
+PASS: ramificacao
+PASS: rejeicao invalido
+PASS: rejeicao erro_modulo
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/entrada
+PASS: entrada numerica
+PASS: entrada invalida
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/erro_conversao
+PASS: erro_conversao
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/erro_expoente
+PASS: erro_expoente
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/geometria
+PASS: geometria
+13 grupos de regressao passaram.
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/arrays
+PASS: arrays
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/strings
+PASS: strings
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/array_ops
+PASS: array_ops
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/file_ops
+PASS: file_ops
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/leitura
+PASS: leitura
+PASS: rejeicao array_index_type
+PASS: rejeicao array_count
+PASS: rejeicao array_initializer
+PASS: rejeicao array_bare
+PASS: rejeicao array_as_scalar
+PASS: rejeicao str_type
+PASS: rejeicao str_operator
+PASS: rejeicao file_wrong_ref
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/array_neg
+PASS: array_neg
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/array_high
+PASS: array_high
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/array_input_bounds
+PASS: array_input_bounds
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/int_overflow
+PASS: int_overflow
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/int_mul_overflow
+PASS: int_mul_overflow
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/int_pow_overflow
+PASS: int_pow_overflow
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/int_neg_overflow
+PASS: int_neg_overflow
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/int_div_zero
+PASS: int_div_zero
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/int_div_overflow
+PASS: int_div_overflow
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/int_abs_overflow
+PASS: int_abs_overflow
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/file_closed
+PASS: file_closed
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/file_null
+PASS: file_null
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/math_nonfinite
+PASS: math_nonfinite
+Akade: compilado para /tmp/tmp.x0qNBL7Q4A/integral
+PASS: integral
+40/40 testes passaram.

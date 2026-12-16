@@ -1,0 +1,59 @@
+CALL_LIB MATH;
+
+// Funcao que sera integrada: e^(-x^2)
+Double Fcc_FUNCAO(Double $VR_X) ::
+    ret Fcc_EXP(-($VR_X ^ 2));
+::EFcc
+
+// Integracao numerica pela regra de Simpson 1/3
+Double Fcc_SIMPSON(Double $VR_A, Double $VR_B, Int $VR_N) ::
+    Double $VR_H = ($VR_B - $VR_A) / $VR_N;
+    Double $VR_SOMA = Fcc_FUNCAO($VR_A) + Fcc_FUNCAO($VR_B);
+    Double $VR_X;
+    Int $VR_I = 1;
+
+    WHILE $VR_I < $VR_N ::
+        $VR_X = $VR_A + $VR_I * $VR_H;
+
+        IF $VR_I % 2 == 0 ::
+            $VR_SOMA = $VR_SOMA + 2.0 * Fcc_FUNCAO($VR_X);
+        ELSE ::
+            $VR_SOMA = $VR_SOMA + 4.0 * Fcc_FUNCAO($VR_X);
+        ::EIF
+
+        $VR_I++;
+    ::EWHILE
+
+    ret ($VR_H / 3.0) * $VR_SOMA;
+::EFcc
+
+Int Fcc_MAIN () ::
+    Double $VR_A;
+    Double $VR_B;
+    Double $VR_R1;
+    Double $VR_R2;
+    Double $VR_ERRO;
+    Int $VR_N;
+
+    Psh >> "Limite inferior: ";
+    Scn << $VR_A;
+    Psh >> "Limite superior: ";
+    Scn << $VR_B;
+    Psh >> "Numero de intervalos (par, 2 a 1000000): ";
+    Scn << $VR_N;
+
+    IF $VR_N < 2 || $VR_N > 1000000 || $VR_N % 2 != 0 ::
+        Psh >> "Numero de intervalos invalido." \L;
+        ret 1;
+    ::EIF
+
+    $VR_R1 = Fcc_SIMPSON($VR_A, $VR_B, $VR_N);
+    $VR_R2 = Fcc_SIMPSON($VR_A, $VR_B, 2 * $VR_N);
+    $VR_ERRO = Fcc_ABS($VR_R2 - $VR_R1) / 15.0;
+
+    Psh >> "Integral (N): " >> $VR_R1 \L;
+    Psh >> "Integral (2N): " >> $VR_R2 \L;
+    Psh >> "Erro estimado (2N): " >> $VR_ERRO \L;
+
+    ret 0;
+::EFcc

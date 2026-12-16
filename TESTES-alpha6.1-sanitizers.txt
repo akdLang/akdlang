@@ -1,0 +1,5 @@
+PASS interior pointer retained
+PASS string alias retained
+PASS GMP limbs reclaimed during repeated collection
+PASS complete unreachable reclamation
+PASS normal exit cleanup

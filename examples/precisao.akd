@@ -1,0 +1,11 @@
+CALL_LIB AKMAG;
+Int Fcc_MAIN () ::
+    BigInt $VR_A = Fcc_BIGPOW(Fcc_BIGINT("2"), 256);
+    BigRat $VR_B = Fcc_BIGRAT("0.1");
+    BigRat $VR_C = Fcc_BIGRAT("0.2");
+    BigRat $VR_SOMA = Fcc_RATADD($VR_B, $VR_C);
+    Psh >> "2^256: " >> $VR_A \L;
+    Psh >> "0.1 + 0.2: " >> Fcc_BIGDECIMAL($VR_SOMA, 40) \L;
+    Psh >> "1/7: " >> Fcc_BIGDECIMAL(Fcc_BIGRAT("1/7"), 80) \L;
+    ret 0;
+::EFcc

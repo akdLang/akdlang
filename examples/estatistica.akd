@@ -1,0 +1,23 @@
+CALL_LIB AKSTAT;
+CALL_LIB AKRAND;
+CALL_LIB AKPROB;
+
+Int Fcc_MAIN () ::
+
+    Vector $VT_DADOS[5] = {10, 20, 30, 40, 50};
+    Vector $VT_TEMPO[5] = {1, 2, 3, 4, 5};
+    Vector $VT_MODELO = Fcc_REGRESSION($VT_TEMPO, $VT_DADOS);
+
+    Psh >> "Media: " >> Fcc_MEAN($VT_DADOS) \L;
+    Psh >> "Mediana: " >> Fcc_MEDIAN($VT_DADOS) \L;
+    Psh >> "Variancia: " >> Fcc_VARIANCE($VT_DADOS) \L;
+    Psh >> "Desvio padrao: " >> Fcc_STDDEV($VT_DADOS) \L;
+    Psh >> "Regressao [inclinacao, intercepto]: " >> $VT_MODELO \L;
+    Psh >> "P(5 caras em 10 lancamentos): " >> Fcc_BINOMIAL(10, 5, 0.5) \L;
+
+    Fcc_SEED(42);
+    Psh >> "Aleatorio: " >> Fcc_RANDOM() \L;
+
+    ret 0;
+
+::EFcc

@@ -1,0 +1,4 @@
+Soma: 150
+Media: 30
+Variancia populacional: 200
+Desvio padrao: 14.142135623730951

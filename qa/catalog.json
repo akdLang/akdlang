@@ -1,0 +1,962 @@
+[
+  {
+    "name": "Fcc_SQRT",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Raiz quadrada"
+  },
+  {
+    "name": "Fcc_SIN",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Trigonometria em radianos"
+  },
+  {
+    "name": "Fcc_COS",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Trigonometria em radianos"
+  },
+  {
+    "name": "Fcc_TAN",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Trigonometria em radianos"
+  },
+  {
+    "name": "Fcc_LN",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Logaritmo natural"
+  },
+  {
+    "name": "Fcc_LOG",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Logaritmo base 10"
+  },
+  {
+    "name": "Fcc_LOG10",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Logaritmo base 10"
+  },
+  {
+    "name": "Fcc_EXP",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Exponencial natural"
+  },
+  {
+    "name": "Fcc_ABS",
+    "lib": "AKMATH",
+    "ret": "Int/Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Valor absoluto (Int preservado; outros retornam Double)"
+  },
+  {
+    "name": "Fcc_POW",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number",
+      "Number"
+    ],
+    "description": "Potência Double"
+  },
+  {
+    "name": "Fcc_FLOOR",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Arredondamento para baixo/cima (Double)"
+  },
+  {
+    "name": "Fcc_CEIL",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Number"
+    ],
+    "description": "Arredondamento para baixo/cima (Double)"
+  },
+  {
+    "name": "Fcc_ISFINITE",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Number"
+    ]
+  },
+  {
+    "name": "Fcc_ISNAN",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Number"
+    ]
+  },
+  {
+    "name": "Fcc_OPEN",
+    "lib": "AKFILE",
+    "ret": "File",
+    "args": [
+      "Str",
+      "Str"
+    ],
+    "description": "File; NULL se falhar; modos r (ler), w (truncar/escrever), a (acrescentar)"
+  },
+  {
+    "name": "Fcc_CLOSE",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File"
+    ],
+    "description": "Int 1 se fechou com sucesso, 0 se erro de fechamento"
+  },
+  {
+    "name": "Fcc_READ",
+    "lib": "AKFILE",
+    "ret": "Str",
+    "args": [
+      "File"
+    ],
+    "description": "Str com texto restante, preserva quebras de linha"
+  },
+  {
+    "name": "Fcc_WRITE",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File",
+      "Str"
+    ],
+    "description": "Int número de bytes escritos, não acrescenta nova linha automaticamente"
+  },
+  {
+    "name": "Fcc_EOF",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File"
+    ],
+    "description": "Int 1 no fim, 0 caso contrário (consulta por leitura antecipada)"
+  },
+  {
+    "name": "Fcc_DELETE",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "Str"
+    ],
+    "description": "Int 1 se removeu arquivo, 0 se falhou; não remove diretórios"
+  },
+  {
+    "name": "Fcc_EXISTS",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "Str"
+    ],
+    "description": "Int 1 se arquivo regular existe, 0 caso contrário"
+  },
+  {
+    "name": "Fcc_READLINE",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File",
+      "Str (variável)"
+    ],
+    "description": "Int 1 se leu uma linha (inclusive vazia), 0 no EOF; atualiza a variável Str; remove LF e CR final"
+  },
+  {
+    "name": "Fcc_MATMUL",
+    "lib": "AKTRIX",
+    "ret": "Matrix",
+    "args": [
+      "Matrix",
+      "Matrix"
+    ],
+    "description": "Produto matricial: Matrix"
+  },
+  {
+    "name": "Fcc_MATADD",
+    "lib": "AKTRIX",
+    "ret": "Matrix",
+    "args": [
+      "Matrix",
+      "Matrix"
+    ],
+    "description": "Soma: Matrix"
+  },
+  {
+    "name": "Fcc_MATSUB",
+    "lib": "AKTRIX",
+    "ret": "Matrix",
+    "args": [
+      "Matrix",
+      "Matrix"
+    ],
+    "description": "Subtração: Matrix"
+  },
+  {
+    "name": "Fcc_DET",
+    "lib": "AKTRIX",
+    "ret": "Double",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Determinante de matriz quadrada: Double"
+  },
+  {
+    "name": "Fcc_INV",
+    "lib": "AKTRIX",
+    "ret": "Matrix",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Inversa de matriz quadrada não singular: Matrix"
+  },
+  {
+    "name": "Fcc_TRANSPOSE",
+    "lib": "AKTRIX",
+    "ret": "Matrix",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Transposta: Matrix"
+  },
+  {
+    "name": "Fcc_IDENTITY",
+    "lib": "AKTRIX",
+    "ret": "Matrix",
+    "args": [
+      "Int"
+    ],
+    "description": "Identidade n × n: Matrix"
+  },
+  {
+    "name": "Fcc_TRACE",
+    "lib": "AKTRIX",
+    "ret": "Double",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Traço de matriz quadrada: Double"
+  },
+  {
+    "name": "Fcc_SOLVE",
+    "lib": "AKTRIX",
+    "ret": "Vector",
+    "args": [
+      "Matrix",
+      "Vector"
+    ],
+    "description": "Solução de Ax=b com A quadrada: Vector"
+  },
+  {
+    "name": "Fcc_DOT",
+    "lib": "AKTRIX",
+    "ret": "Double",
+    "args": [
+      "Vector",
+      "Vector"
+    ],
+    "description": "Produto escalar de vetores de mesmo tamanho: Double"
+  },
+  {
+    "name": "Fcc_CROSS",
+    "lib": "AKTRIX",
+    "ret": "Vector",
+    "args": [
+      "Vector",
+      "Vector"
+    ],
+    "description": "Produto vetorial de dois vetores de 3 elementos: Vector"
+  },
+  {
+    "name": "Fcc_NORM",
+    "lib": "AKTRIX",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Norma euclidiana: Double"
+  },
+  {
+    "name": "Fcc_ROWS",
+    "lib": "AKTRIX",
+    "ret": "Int",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Dimensões: Int"
+  },
+  {
+    "name": "Fcc_COLS",
+    "lib": "AKTRIX",
+    "ret": "Int",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Dimensões: Int"
+  },
+  {
+    "name": "Fcc_LEN",
+    "lib": "AKTRIX",
+    "ret": "Int",
+    "args": [
+      "Vector"
+    ],
+    "description": "Tamanho: Int"
+  },
+  {
+    "name": "Fcc_MEAN",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Média aritmética: Double"
+  },
+  {
+    "name": "Fcc_MEDIAN",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Mediana: Double"
+  },
+  {
+    "name": "Fcc_MODE",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Moda: Double; em empate, menor valor (mesmo se todos únicos)"
+  },
+  {
+    "name": "Fcc_VARIANCE",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Variância populacional (divisor n): Double"
+  },
+  {
+    "name": "Fcc_STDDEV",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Desvio padrão populacional: Double"
+  },
+  {
+    "name": "Fcc_MIN",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Extremos: Double"
+  },
+  {
+    "name": "Fcc_MAX",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Extremos: Double"
+  },
+  {
+    "name": "Fcc_SUM",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Soma compensada: Double"
+  },
+  {
+    "name": "Fcc_PERCENTILE",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector",
+      "Double"
+    ],
+    "description": "Percentil p entre 0 e 100; interpolação linear h=(n-1)p/100"
+  },
+  {
+    "name": "Fcc_COVARIANCE",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector",
+      "Vector"
+    ],
+    "description": "Covariância populacional: Double"
+  },
+  {
+    "name": "Fcc_CORRELATION",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector",
+      "Vector"
+    ],
+    "description": "Correlação de Pearson: Double; ambos não constantes"
+  },
+  {
+    "name": "Fcc_REGRESSION",
+    "lib": "AKSTAT",
+    "ret": "Vector",
+    "args": [
+      "Vector",
+      "Vector"
+    ],
+    "description": "Regressão linear y=a*x+b; retorna Vector [a,b]; x não constante"
+  },
+  {
+    "name": "Fcc_GEOMEAN",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Médias geométrica e harmônica; valores estritamente positivos"
+  },
+  {
+    "name": "Fcc_HARMEAN",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Médias geométrica e harmônica; valores estritamente positivos"
+  },
+  {
+    "name": "Fcc_QUARTILE",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector",
+      "Int"
+    ],
+    "description": "Quartil 0 a 4, equivalente ao percentil 25q"
+  },
+  {
+    "name": "Fcc_SAMPLEVAR",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Variância amostral (n-1): Double; n>=2"
+  },
+  {
+    "name": "Fcc_SAMPLESTD",
+    "lib": "AKSTAT",
+    "ret": "Double",
+    "args": [
+      "Vector"
+    ],
+    "description": "Desvio padrão amostral: Double; n>=2"
+  },
+  {
+    "name": "Fcc_SEED",
+    "lib": "AKRAND",
+    "ret": "Int",
+    "args": [
+      "Int"
+    ],
+    "description": "Define semente; retorna Int 0"
+  },
+  {
+    "name": "Fcc_RANDOM",
+    "lib": "AKRAND",
+    "ret": "Double",
+    "args": [],
+    "description": "Double uniforme em [0,1)"
+  },
+  {
+    "name": "Fcc_RANDINT",
+    "lib": "AKRAND",
+    "ret": "Int",
+    "args": [
+      "Int",
+      "Int"
+    ],
+    "description": "Int uniforme em [a,b], inclusivo, inclusive todo Int64"
+  },
+  {
+    "name": "Fcc_UNIFORM",
+    "lib": "AKRAND",
+    "ret": "Double",
+    "args": [
+      "Double",
+      "Double"
+    ],
+    "description": "Double em [a,b); se iguais, retorna a"
+  },
+  {
+    "name": "Fcc_NORMAL",
+    "lib": "AKRAND",
+    "ret": "Double",
+    "args": [
+      "Double",
+      "Double"
+    ],
+    "description": "Amostra normal; desvio >=0, se zero retorna média"
+  },
+  {
+    "name": "Fcc_SHUFFLE",
+    "lib": "AKRAND",
+    "ret": "Vector",
+    "args": [
+      "Vector"
+    ],
+    "description": "Novo vetor embaralhado, sem alterar original"
+  },
+  {
+    "name": "Fcc_FACTORIAL",
+    "lib": "AKPROB",
+    "ret": "Int",
+    "args": [
+      "Int"
+    ],
+    "description": "Fatorial exato Int64; 0<=n<=20"
+  },
+  {
+    "name": "Fcc_COMBINATION",
+    "lib": "AKPROB",
+    "ret": "Int",
+    "args": [
+      "Int",
+      "Int"
+    ],
+    "description": "C(n,k) exato Int64, 0<=k<=n; overflow rejeitado"
+  },
+  {
+    "name": "Fcc_PERMUTATION",
+    "lib": "AKPROB",
+    "ret": "Int",
+    "args": [
+      "Int",
+      "Int"
+    ],
+    "description": "P(n,k) exato Int64, 0<=k<=n; overflow rejeitado"
+  },
+  {
+    "name": "Fcc_BINOMIAL",
+    "lib": "AKPROB",
+    "ret": "Double",
+    "args": [
+      "Int",
+      "Int",
+      "Double"
+    ],
+    "description": "P(X=k), 0<=n<=1000000, 0<=k<=n, 0<=p<=1"
+  },
+  {
+    "name": "Fcc_POISSON",
+    "lib": "AKPROB",
+    "ret": "Double",
+    "args": [
+      "Double",
+      "Int"
+    ],
+    "description": "P(X=k), lambda>=0, 0<=k<=1000000"
+  },
+  {
+    "name": "Fcc_GAUSSIAN",
+    "lib": "AKPROB",
+    "ret": "Double",
+    "args": [
+      "Double",
+      "Double",
+      "Double"
+    ],
+    "description": "Densidade normal (não CDF), desvio>0"
+  },
+  {
+    "name": "Fcc_COMPLEX",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Double",
+      "Double"
+    ],
+    "description": "Cria numero complexo"
+  },
+  {
+    "name": "Fcc_REAL",
+    "lib": "AKCOMPLEX",
+    "ret": "Double",
+    "args": [
+      "Complex"
+    ],
+    "description": "Parte real"
+  },
+  {
+    "name": "Fcc_IMAG",
+    "lib": "AKCOMPLEX",
+    "ret": "Double",
+    "args": [
+      "Complex"
+    ],
+    "description": "Parte imaginaria"
+  },
+  {
+    "name": "Fcc_CABS",
+    "lib": "AKCOMPLEX",
+    "ret": "Double",
+    "args": [
+      "Complex"
+    ],
+    "description": "Modulo complexo"
+  },
+  {
+    "name": "Fcc_CARG",
+    "lib": "AKCOMPLEX",
+    "ret": "Double",
+    "args": [
+      "Complex"
+    ],
+    "description": "Argumento em radianos"
+  },
+  {
+    "name": "Fcc_CONJ",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex"
+    ],
+    "description": "Conjugado"
+  },
+  {
+    "name": "Fcc_CADD",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex",
+      "Complex"
+    ],
+    "description": "Soma complexa"
+  },
+  {
+    "name": "Fcc_CSUB",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex",
+      "Complex"
+    ],
+    "description": "Subtracao complexa"
+  },
+  {
+    "name": "Fcc_CMUL",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex",
+      "Complex"
+    ],
+    "description": "Multiplicacao complexa"
+  },
+  {
+    "name": "Fcc_CDIV",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex",
+      "Complex"
+    ],
+    "description": "Divisao complexa"
+  },
+  {
+    "name": "Fcc_CSQRT",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex"
+    ],
+    "description": "Raiz complexa principal"
+  },
+  {
+    "name": "Fcc_CEXP",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex"
+    ],
+    "description": "Exponencial complexa"
+  },
+  {
+    "name": "Fcc_CLOG",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex"
+    ],
+    "description": "Logaritmo complexo principal"
+  },
+  {
+    "name": "Fcc_CSIN",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex"
+    ],
+    "description": "Seno complexo"
+  },
+  {
+    "name": "Fcc_CCOS",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex"
+    ],
+    "description": "Cosseno complexo"
+  },
+  {
+    "name": "Fcc_CPOW",
+    "lib": "AKCOMPLEX",
+    "ret": "Complex",
+    "args": [
+      "Complex",
+      "Complex"
+    ],
+    "description": "Potencia complexa"
+  },
+  {
+    "name": "Fcc_BIGINT",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "Str"
+    ],
+    "description": "Inteiro exato a partir de texto"
+  },
+  {
+    "name": "Fcc_BIGADD",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt",
+      "BigInt"
+    ],
+    "description": "Soma inteira exata"
+  },
+  {
+    "name": "Fcc_BIGSUB",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt",
+      "BigInt"
+    ],
+    "description": "Subtracao inteira exata"
+  },
+  {
+    "name": "Fcc_BIGMUL",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt",
+      "BigInt"
+    ],
+    "description": "Multiplicacao inteira exata"
+  },
+  {
+    "name": "Fcc_BIGQUOT",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt",
+      "BigInt"
+    ],
+    "description": "Quociente inteiro truncado"
+  },
+  {
+    "name": "Fcc_BIGMOD",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt",
+      "BigInt"
+    ],
+    "description": "Resto inteiro"
+  },
+  {
+    "name": "Fcc_BIGPOW",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt",
+      "Int"
+    ],
+    "description": "Potencia inteira nao negativa"
+  },
+  {
+    "name": "Fcc_BIGGCD",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt",
+      "BigInt"
+    ],
+    "description": "Maximo divisor comum"
+  },
+  {
+    "name": "Fcc_BIGCMP",
+    "lib": "AKMAG",
+    "ret": "Int",
+    "args": [
+      "BigInt",
+      "BigInt"
+    ],
+    "description": "Comparacao inteira -1, 0, 1"
+  },
+  {
+    "name": "Fcc_BIGFACT",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "Int"
+    ],
+    "description": "Fatorial exato"
+  },
+  {
+    "name": "Fcc_BIGRAT",
+    "lib": "AKMAG",
+    "ret": "BigRat",
+    "args": [
+      "Str"
+    ],
+    "description": "Racional exato a partir de decimal ou fracao textual"
+  },
+  {
+    "name": "Fcc_RATFROM",
+    "lib": "AKMAG",
+    "ret": "BigRat",
+    "args": [
+      "BigInt",
+      "BigInt"
+    ],
+    "description": "Racional a partir de dois BigInt"
+  },
+  {
+    "name": "Fcc_RATADD",
+    "lib": "AKMAG",
+    "ret": "BigRat",
+    "args": [
+      "BigRat",
+      "BigRat"
+    ],
+    "description": "Soma racional exata"
+  },
+  {
+    "name": "Fcc_RATSUB",
+    "lib": "AKMAG",
+    "ret": "BigRat",
+    "args": [
+      "BigRat",
+      "BigRat"
+    ],
+    "description": "Subtracao racional exata"
+  },
+  {
+    "name": "Fcc_RATMUL",
+    "lib": "AKMAG",
+    "ret": "BigRat",
+    "args": [
+      "BigRat",
+      "BigRat"
+    ],
+    "description": "Multiplicacao racional exata"
+  },
+  {
+    "name": "Fcc_RATDIV",
+    "lib": "AKMAG",
+    "ret": "BigRat",
+    "args": [
+      "BigRat",
+      "BigRat"
+    ],
+    "description": "Divisao racional exata"
+  },
+  {
+    "name": "Fcc_RATCMP",
+    "lib": "AKMAG",
+    "ret": "Int",
+    "args": [
+      "BigRat",
+      "BigRat"
+    ],
+    "description": "Comparacao racional -1, 0, 1"
+  },
+  {
+    "name": "Fcc_BIGDECIMAL",
+    "lib": "AKMAG",
+    "ret": "Str",
+    "args": [
+      "BigRat",
+      "Int"
+    ],
+    "description": "Decimal com casas explicitas, arredondamento meio para par"
+  },
+  {
+    "name": "Fcc_RATNUM",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigRat"
+    ],
+    "description": "Numerador reduzido"
+  },
+  {
+    "name": "Fcc_RATDEN",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigRat"
+    ],
+    "description": "Denominador positivo reduzido"
+  }
+]

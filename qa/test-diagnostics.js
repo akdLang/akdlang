@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {validate,parseError,sourceOffsets,explain,suggestedFix}=require('./diagnostics');
+const compiler=path.resolve(process.argv[2]||'./akadec');
+const program=body=>`Int Fcc_MAIN () ::\n    ${body}\n    ret 0;\n::EFcc\n`;
+const cases=[
+ ['valid',program('Psh >> 5 \\L;'),null],
+ ['Psh operator',program('Psh > 5;'),'AKD201','>','>>'],
+ ['Scn operator',program('Int $VR_X; Scn < $VR_X;'),'AKD201','<','<<'],
+ ['end delimiter',program('Psh >> 5;').replace('::EFcc',':EFcc'),'AKD101',':','::'],
+ ['missing semicolon',program('Psh >> 5'),'AKD201','',';'],
+ ['missing import',program('Psh >> Fcc_SQRT(4);'),'AKD303','Fcc_SQRT','CALL_LIB AKMATH;\n'],
+ ['missing AKSTAT',program('Vector $VT_A[2] = {1,2}; Psh >> Fcc_MEAN($VT_A);'),'AKD303','Fcc_MEAN','CALL_LIB AKSTAT;\n'],
+ ['missing AKFILE',program('File $VR_F = Fcc_OPEN("abc", "r");'),'AKD303','Fcc_OPEN','CALL_LIB AKFILE;\n'],
+ ['type assignment',program('Int $VR_X = "abc";'),'AKD304','"abc"'],
+ ['type argument','CALL_LIB AKSTAT;\n'+program('Psh >> Fcc_MEAN(4);'),'AKD304','4'],
+ ['undeclared variable',program('Psh >> $VR_UNKNOWN;'),'AKD301','$VR_UNKNOWN'],
+ ['wrong prefix',program('Matrix $VR_A[2][2];'),'AKD202','$VR_A'],
+ ['lowercase vector',program('Vector $VT_lower[2];'),'AKD202','$VT_lower'],
+ ['bad dimension',program('Vector $VT_A[0];'),'AKD305','0'],
+ ['bad library','CALL_LIB AKWRONG;\n'+program('Psh >> 1;'),'AKD306','AKWRONG'],
+ ['unterminated string',program('Psh >> "abc;'),'AKD102','"abc;'],
+ ['invalid escape',program('Psh >> "abc\\q";'),'AKD103','\\q'],
+ ['invalid exponent',program('Psh >> 1e+;'),'AKD104','1e+'],
+ ['accent before token',program('Psh >> "ação 😀" >> $VR_FALTA;'),'AKD301','$VR_FALTA'],
+ ['CRLF',program('Psh > 1;').replace(/\n/g,'\r\n'),'AKD201','>','>>'],
+ ['duplicate token',program('Int $VR_X=1; Psh >> $VR_X >> $VR_Z;'),'AKD301','$VR_Z'],
+ ['missing terminator',program('Psh >> 1;').replace('::EFcc\n',''),'AKD201',''],
+ ['unknown function',program('Psh >> Fcc_UNKNOWN(1);'),'AKD303','Fcc_UNKNOWN'],
+ ['non-ASCII unexpected',program('Psh >> 1; é'),'AKD101','é']
+];
+(async()=>{let passed=0;for(const [name,src,code,fragment,replacement] of cases){try{const r=await validate(compiler,src);if(!code){assert.equal(r.error,null);}else{assert.equal(r.error.code,1);const d=r.diagnostic;assert.ok(d&&d.structured);assert.equal(explain(d).code,code);const range=sourceOffsets(src,d);assert.ok(range);assert.equal(src.slice(...range),fragment);if(replacement!==undefined){const f=suggestedFix(src,d);assert.ok(f);assert.equal(f.replacement,replacement);const fixed=src.slice(0,f.start)+f.replacement+src.slice(f.end);const check=await validate(compiler,fixed);assert.equal(check.error,null,check.stderr);}else assert.equal(suggestedFix(src,d),null);}console.log('PASS:',name);passed++;}catch(e){console.error('FAIL:',name,e);process.exitCode=1;}}
+try{const d=parseError('Akade: erro: linha 3: esperado \'>>\' (encontrado: >)\n');assert.equal(d.line,2);assert.equal(d.token,'>');assert.equal(d.structured,false);assert.equal(sourceOffsets('abc',d),null);console.log('PASS: legacy parser');passed++;}catch(e){console.error(e);process.exitCode=1;}
+if(process.argv[3]){try{const r=await validate(path.resolve(process.argv[3]),program('Psh > 1;'));assert.equal(r.error.code,1);assert.equal(r.diagnostic.structured,false);assert.equal(explain(r.diagnostic).code,'AKD201');console.log('PASS: previous compiler fallback');passed++;}catch(e){console.error(e);process.exitCode=1;}}
+console.log(`${passed}/${cases.length+1+(process.argv[3]?1:0)} diagnostic tests passed`);})();

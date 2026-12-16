@@ -1,0 +1,49 @@
+#!/bin/sh
+# Instrument compiler and embedded runtime; uses separate test binaries.
+set -eu
+cd "$(dirname "$0")"
+root=$(pwd)
+for tool in cc c++ nm gcov python3; do command -v "$tool" >/dev/null || { echo "Ferramenta ausente: $tool" >&2; exit 2; }; done
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+mkdir -p qa-results/cobertura
+cc -std=c11 -O0 -g --coverage -fno-pie -c "$root/runtime.c" -o "$tmp/runtime.o"
+cc --coverage -static -fno-pie -no-pie "$tmp/runtime.o" -lgmp -lm -o "$tmp/runtime"
+python3 - "$tmp/runtime" > "$tmp/runtime_blob.h" <<'PY'
+import sys,subprocess
+p=sys.argv[1]
+for s in subprocess.check_output(['nm','--defined-only',p],text=True).splitlines():
+    v=s.split()
+    if len(v)==3 and v[2].startswith('ak_'): print(f'constexpr uint64_t {v[2].upper()} = 0x{int(v[0],16):x}ULL;')
+b=open(p,'rb').read();print('static const unsigned char runtime_blob[] = {')
+for i in range(0,len(b),32): print(','.join(map(str,b[i:i+32]))+',')
+print('};')
+PY
+c++ -std=c++17 -O0 -g --coverage -I"$tmp" -c "$root/akadec.cpp" -o "$tmp/akadec.o"
+c++ --coverage "$tmp/akadec.o" -o "$tmp/akadec-cov"
+# Both measurements use identical compiler instrumentation and cumulative counters.
+AKADE_COMPILER="$tmp/akadec-cov" ./testar-regressao.sh > qa-results/cobertura/regressao.log 2>&1
+(cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > baseline.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/antes.gcov"; cp baseline.log "$root/qa-results/cobertura/antes.log")
+status=0
+python3 qa/suite.py --compiler "$tmp/akadec-cov" --report qa-results/cobertura/execucao > qa-results/cobertura/ampliado.log || status=1
+python3 qa/test-memory.py --compiler "$tmp/akadec-cov" > qa-results/cobertura/memoria.log || status=1
+(cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
+(cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
+python3 - <<'PY'
+from pathlib import Path
+import re,json
+p=Path('qa-results/cobertura'); result={}
+for tag in ['antes','depois']:
+    s=(p/(tag+'.log')).read_text()
+    block=re.search(r"File '[^']*akadec\.cpp'\n(.*?)(?:\n\n|\Z)",s,re.S)
+    if not block: raise SystemExit('Relatorio do compilador nao localizado')
+    print(tag.upper()+' — akadec.cpp\n'+block.group(1))
+    result[tag]=block.group(1)
+s=(p/'runtime.log').read_text()
+block=re.search(r"File '[^']*runtime\.c'\n(.*?)(?:\n\n|\Z)",s,re.S)
+if not block: raise SystemExit('Relatorio runtime nao localizado')
+print('RUNTIME — runtime.c\n'+block.group(1))
+result['runtime']=block.group(1)
+(p/'resumo.json').write_text(json.dumps(result,indent=2))
+PY
+exit "$status"

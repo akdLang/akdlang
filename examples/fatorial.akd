@@ -1,0 +1,15 @@
+Int Fcc_FAT(Int $VR_N) ::
+    IF $VR_N <= 1 ::
+        ret 1;
+    ::EIF
+    ret $VR_N * Fcc_FAT($VR_N - 1);
+::EFcc
+
+Int Fcc_MAIN () ::
+    Int $VR_N = 0;
+    WHILE $VR_N <= 10 ::
+        Psh >> $VR_N >> "! = " >> Fcc_FAT($VR_N) \L;
+        $VR_N++;
+    ::EWHILE
+    ret 0;
+::EFcc

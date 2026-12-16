@@ -1,0 +1,22 @@
+Int Fcc_MAIN () ::
+    Int $VR_I;
+    Double $VR_D = 0.0;
+    FOR $VR_I = -1; $VR_I <= 2; $VR_I++ ::
+        IF $VR_I < 0 ::
+            Psh >> "negativo" \L;
+        ELSE IF $VR_I == 0 ::
+            Psh >> "zero" \L;
+        ELSE ::
+            IF $VR_I == 1 ::
+                Psh >> "um" \L;
+            ELSE ::
+                Psh >> "dois" \L;
+            ::EIF
+        ::EIF
+    ::EFOR
+    WHILE $VR_D < 1.0 ::
+        $VR_D = $VR_D + 0.25;
+    ::EWHILE
+    Psh >> $VR_D \L;
+    ret 0;
+::EFcc

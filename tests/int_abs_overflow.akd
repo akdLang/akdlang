@@ -1,0 +1,6 @@
+CALL_LIB MATH;
+CALL_LIB FILE;
+Int Fcc_MAIN() ::
+    Int $VR_A = -9223372036854775807 - 1; Psh >> Fcc_ABS($VR_A) \L;
+    ret 0;
+::EFcc

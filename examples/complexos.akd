@@ -1,0 +1,10 @@
+CALL_LIB AKCOMPLEX;
+Int Fcc_MAIN () ::
+    Complex $VR_Z = Fcc_COMPLEX(3, 4);
+    Complex $VR_I = Fcc_CSQRT(Fcc_COMPLEX(-1, 0));
+    Psh >> "Z: " >> $VR_Z \L;
+    Psh >> "Modulo: " >> Fcc_CABS($VR_Z) \L;
+    Psh >> "Raiz de -1: " >> $VR_I \L;
+    Psh >> "i^2: " >> Fcc_CMUL($VR_I, $VR_I) \L;
+    ret 0;
+::EFcc

@@ -1,0 +1,17 @@
+CALL_LIB MATH;
+
+Int Fcc_QUADRADO(Int $VR_X) ::
+    ret $VR_X * $VR_X;
+::EFcc
+
+Int Fcc_MAIN () ::
+    Int $VR_A = 12;
+    Int $VR_B = 5;
+    Psh >> "Soma: " >> $VR_A + $VR_B \L;
+    Psh >> "Produto: " >> $VR_A * $VR_B \L;
+    Psh >> "Divisao inteira: " >> $VR_A / $VR_B \L;
+    Psh >> "Resto: " >> $VR_A % $VR_B \L;
+    Psh >> "Quadrado: " >> Fcc_QUADRADO($VR_A) \L;
+    Psh >> "Valor absoluto: " >> Fcc_ABS(-42) \L;
+    ret 0;
+::EFcc

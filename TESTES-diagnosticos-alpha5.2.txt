@@ -1,0 +1,27 @@
+PASS: valid
+PASS: Psh operator
+PASS: Scn operator
+PASS: end delimiter
+PASS: missing semicolon
+PASS: missing import
+PASS: missing AKSTAT
+PASS: missing AKFILE
+PASS: type assignment
+PASS: type argument
+PASS: undeclared variable
+PASS: wrong prefix
+PASS: lowercase vector
+PASS: bad dimension
+PASS: bad library
+PASS: unterminated string
+PASS: invalid escape
+PASS: invalid exponent
+PASS: accent before token
+PASS: CRLF
+PASS: duplicate token
+PASS: missing terminator
+PASS: unknown function
+PASS: non-ASCII unexpected
+PASS: legacy parser
+PASS: previous compiler fallback
+26/26 diagnostic tests passed

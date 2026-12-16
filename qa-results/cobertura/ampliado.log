@@ -1,0 +1,2218 @@
+PASS: inteiros diferenciais/int_000
+PASS: inteiros diferenciais/int_001
+PASS: inteiros diferenciais/int_002
+PASS: inteiros diferenciais/int_003
+PASS: inteiros diferenciais/int_004
+PASS: inteiros diferenciais/int_005
+PASS: inteiros diferenciais/int_006
+PASS: inteiros diferenciais/int_007
+PASS: inteiros diferenciais/int_008
+PASS: inteiros diferenciais/int_009
+PASS: inteiros diferenciais/int_010
+PASS: inteiros diferenciais/int_011
+PASS: inteiros diferenciais/int_012
+PASS: inteiros diferenciais/int_013
+PASS: inteiros diferenciais/int_014
+PASS: inteiros diferenciais/int_015
+PASS: inteiros diferenciais/int_016
+PASS: inteiros diferenciais/int_017
+PASS: inteiros diferenciais/int_018
+PASS: inteiros diferenciais/int_019
+PASS: inteiros diferenciais/int_020
+PASS: inteiros diferenciais/int_021
+PASS: inteiros diferenciais/int_022
+PASS: inteiros diferenciais/int_023
+PASS: inteiros diferenciais/int_024
+PASS: inteiros diferenciais/int_025
+PASS: inteiros diferenciais/int_026
+PASS: inteiros diferenciais/int_027
+PASS: inteiros diferenciais/int_028
+PASS: inteiros diferenciais/int_029
+PASS: inteiros diferenciais/int_030
+PASS: inteiros diferenciais/int_031
+PASS: inteiros diferenciais/int_032
+PASS: inteiros diferenciais/int_033
+PASS: inteiros diferenciais/int_034
+PASS: inteiros diferenciais/int_035
+PASS: inteiros diferenciais/int_036
+PASS: inteiros diferenciais/int_037
+PASS: inteiros diferenciais/int_038
+PASS: inteiros diferenciais/int_039
+PASS: inteiros diferenciais/int_040
+PASS: inteiros diferenciais/int_041
+PASS: inteiros diferenciais/int_042
+PASS: inteiros diferenciais/int_043
+PASS: inteiros diferenciais/int_044
+PASS: inteiros diferenciais/int_045
+PASS: inteiros diferenciais/int_046
+PASS: inteiros diferenciais/int_047
+PASS: inteiros diferenciais/int_048
+PASS: inteiros diferenciais/int_049
+PASS: inteiros diferenciais/int_050
+PASS: inteiros diferenciais/int_051
+PASS: inteiros diferenciais/int_052
+PASS: inteiros diferenciais/int_053
+PASS: inteiros diferenciais/int_054
+PASS: inteiros diferenciais/int_055
+PASS: inteiros diferenciais/int_056
+PASS: inteiros diferenciais/int_057
+PASS: inteiros diferenciais/int_058
+PASS: inteiros diferenciais/int_059
+PASS: inteiros diferenciais/int_060
+PASS: inteiros diferenciais/int_061
+PASS: inteiros diferenciais/int_062
+PASS: inteiros diferenciais/int_063
+PASS: inteiros diferenciais/int_064
+PASS: inteiros diferenciais/int_065
+PASS: inteiros diferenciais/int_066
+PASS: inteiros diferenciais/int_067
+PASS: inteiros diferenciais/int_068
+PASS: inteiros diferenciais/int_069
+PASS: inteiros diferenciais/int_070
+PASS: inteiros diferenciais/int_071
+PASS: inteiros diferenciais/int_072
+PASS: inteiros diferenciais/int_073
+PASS: inteiros diferenciais/int_074
+PASS: inteiros diferenciais/int_075
+PASS: inteiros diferenciais/int_076
+PASS: inteiros diferenciais/int_077
+PASS: inteiros diferenciais/int_078
+PASS: inteiros diferenciais/int_079
+PASS: precedencia/preced_00
+PASS: precedencia/preced_01
+PASS: precedencia/preced_02
+PASS: precedencia/preced_03
+PASS: precedencia/preced_04
+PASS: precedencia/preced_05
+PASS: precedencia/preced_06
+PASS: precedencia/preced_07
+PASS: precedencia/preced_08
+PASS: precedencia/preced_09
+PASS: precedencia/preced_10
+PASS: precedencia/preced_11
+PASS: precedencia/preced_12
+PASS: precedencia/preced_13
+PASS: precedencia/preced_14
+PASS: precedencia/preced_15
+PASS: precedencia/preced_16
+PASS: precedencia/preced_17
+PASS: precedencia/preced_18
+PASS: precedencia/preced_19
+PASS: precedencia/preced_20
+PASS: precedencia/preced_21
+PASS: precedencia/preced_22
+PASS: precedencia/preced_23
+PASS: precedencia/preced_24
+PASS: fronteiras inteiras/pot_assoc
+PASS: fronteiras inteiras/pot_sinal
+PASS: fronteiras inteiras/pot_parenteses
+PASS: fronteiras inteiras/pot_zero
+PASS: fronteiras inteiras/int_max
+PASS: fronteiras inteiras/int_min
+PASS: fronteiras inteiras/mod_neg
+PASS: fronteiras inteiras/div_neg
+PASS: fronteiras inteiras/and_curto
+PASS: fronteiras inteiras/or_curto
+PASS: fronteiras inteiras/not_zero
+PASS: fronteiras inteiras/not_neg
+PASS: fronteiras inteiras/bool
+PASS: erros inteiros/add_max
+PASS: erros inteiros/sub_min
+PASS: erros inteiros/mul_max
+PASS: erros inteiros/neg_min
+PASS: erros inteiros/div_min
+PASS: erros inteiros/mod_min
+PASS: erros inteiros/pow_max
+PASS: erros inteiros/zero_div
+PASS: erros inteiros/zero_mod
+PASS: erros inteiros/inc_max
+PASS: erros inteiros/dec_min
+PASS: double diferencial/double_00
+PASS: double diferencial/double_01
+PASS: double diferencial/double_02
+PASS: double diferencial/double_03
+PASS: double diferencial/double_04
+PASS: double diferencial/double_05
+PASS: double diferencial/double_06
+PASS: double diferencial/double_07
+PASS: double diferencial/double_08
+PASS: double diferencial/double_09
+PASS: double diferencial/double_10
+PASS: double diferencial/double_11
+PASS: double diferencial/double_12
+PASS: double diferencial/double_13
+PASS: double diferencial/double_14
+PASS: double diferencial/double_15
+PASS: double diferencial/double_16
+PASS: double diferencial/double_17
+PASS: double diferencial/double_18
+PASS: double diferencial/double_19
+PASS: double diferencial/double_20
+PASS: double diferencial/double_21
+PASS: double diferencial/double_22
+PASS: double diferencial/double_23
+PASS: double diferencial/double_24
+PASS: double diferencial/double_25
+PASS: double diferencial/double_26
+PASS: double diferencial/double_27
+PASS: double diferencial/double_28
+PASS: double diferencial/double_29
+PASS: double diferencial/double_30
+PASS: double diferencial/double_31
+PASS: double diferencial/double_32
+PASS: double diferencial/double_33
+PASS: double diferencial/double_34
+PASS: double diferencial/double_35
+PASS: double diferencial/double_36
+PASS: double diferencial/double_37
+PASS: double diferencial/double_38
+PASS: double diferencial/double_39
+PASS: double diferencial/double_40
+PASS: double diferencial/double_41
+PASS: double diferencial/double_42
+PASS: double diferencial/double_43
+PASS: double diferencial/double_44
+PASS: double diferencial/double_45
+PASS: double diferencial/double_46
+PASS: double diferencial/double_47
+PASS: double diferencial/double_48
+PASS: double diferencial/double_49
+PASS: biblioteca MATH/SQRT_0
+PASS: biblioteca MATH/SQRT_1
+PASS: biblioteca MATH/SQRT_2
+PASS: biblioteca MATH/SQRT_3
+PASS: biblioteca MATH/SQRT_4
+PASS: biblioteca MATH/SIN_0
+PASS: biblioteca MATH/SIN_1
+PASS: biblioteca MATH/SIN_2
+PASS: biblioteca MATH/SIN_3
+PASS: biblioteca MATH/SIN_4
+PASS: biblioteca MATH/SIN_5
+PASS: biblioteca MATH/COS_0
+PASS: biblioteca MATH/COS_1
+PASS: biblioteca MATH/COS_2
+PASS: biblioteca MATH/COS_3
+PASS: biblioteca MATH/COS_4
+PASS: biblioteca MATH/TAN_0
+PASS: biblioteca MATH/TAN_1
+PASS: biblioteca MATH/TAN_2
+PASS: biblioteca MATH/TAN_3
+PASS: biblioteca MATH/LN_0
+PASS: biblioteca MATH/LN_1
+PASS: biblioteca MATH/LN_2
+PASS: biblioteca MATH/LN_3
+PASS: biblioteca MATH/LOG_0
+PASS: biblioteca MATH/LOG_1
+PASS: biblioteca MATH/LOG_2
+PASS: biblioteca MATH/LOG_3
+PASS: biblioteca MATH/LOG10_0
+PASS: biblioteca MATH/LOG10_1
+PASS: biblioteca MATH/EXP_0
+PASS: biblioteca MATH/EXP_1
+PASS: biblioteca MATH/EXP_2
+PASS: biblioteca MATH/EXP_3
+PASS: biblioteca MATH/EXP_4
+PASS: biblioteca MATH/FLOOR_0
+PASS: biblioteca MATH/FLOOR_1
+PASS: biblioteca MATH/FLOOR_2
+PASS: biblioteca MATH/FLOOR_3
+PASS: biblioteca MATH/CEIL_0
+PASS: biblioteca MATH/CEIL_1
+PASS: biblioteca MATH/CEIL_2
+PASS: biblioteca MATH/CEIL_3
+PASS: biblioteca MATH/ABS_0
+PASS: biblioteca MATH/ABS_1
+PASS: biblioteca MATH/ABS_2
+PASS: biblioteca MATH/pow_0
+PASS: biblioteca MATH/pow_1
+PASS: biblioteca MATH/pow_2
+PASS: biblioteca MATH/pow_3
+PASS: biblioteca MATH/pow_4
+PASS: biblioteca MATH/pi
+PASS: biblioteca MATH/e
+PASS: biblioteca MATH/nan
+PASS: biblioteca MATH/inf
+PASS: biblioteca MATH/finite
+PASS: biblioteca MATH/nan_cmp
+PASS: biblioteca MATH/nan_neq
+PASS: conversoes/float_0
+PASS: conversoes/float_1
+PASS: conversoes/float_2
+PASS: conversoes/float_3
+PASS: conversoes/float_4
+PASS: conversoes/float_5
+PASS: conversoes/float_6
+PASS: conversoes/trunc_0
+PASS: conversoes/trunc_1
+PASS: conversoes/trunc_2
+PASS: conversoes/trunc_3
+PASS: conversoes/trunc_4
+PASS: conversoes/trunc_5
+PASS: conversoes/bad_int_0
+PASS: conversoes/bad_int_1
+PASS: conversoes/bad_int_2
+PASS: conversoes/bad_int_3
+PASS: arrays/Int_1
+PASS: arrays/Int_2
+PASS: arrays/Int_17
+PASS: arrays/Int_8192
+PASS: arrays/Int_bad_-1
+PASS: arrays/Int_bad_3
+PASS: arrays/Int_bad_9223372036854775807
+PASS: arrays/Int_bad_-9223372036854775807
+PASS: arrays/Float_1
+PASS: arrays/Float_2
+PASS: arrays/Float_17
+PASS: arrays/Float_8192
+PASS: arrays/Float_bad_-1
+PASS: arrays/Float_bad_3
+PASS: arrays/Float_bad_9223372036854775807
+PASS: arrays/Float_bad_-9223372036854775807
+PASS: arrays/Double_1
+PASS: arrays/Double_2
+PASS: arrays/Double_17
+PASS: arrays/Double_8192
+PASS: arrays/Double_bad_-1
+PASS: arrays/Double_bad_3
+PASS: arrays/Double_bad_9223372036854775807
+PASS: arrays/Double_bad_-9223372036854775807
+PASS: arrays/soma_0
+PASS: arrays/soma_1
+PASS: arrays/soma_2
+PASS: arrays/soma_3
+PASS: arrays/soma_4
+PASS: arrays/soma_5
+PASS: arrays/soma_6
+PASS: arrays/soma_7
+PASS: arrays/soma_8
+PASS: arrays/soma_9
+PASS: arrays/limite_slots
+PASS: funcoes/fib_0
+PASS: funcoes/fib_1
+PASS: funcoes/fib_2
+PASS: funcoes/fib_5
+PASS: funcoes/fib_10
+PASS: funcoes/fib_20
+PASS: funcoes/args_ordem
+PASS: funcoes/mutua
+PASS: controle/for_vazio
+PASS: controle/while_vazio
+PASS: controle/for_aninhado
+PASS: strings/concat_0
+PASS: strings/concat_1
+PASS: strings/concat_2
+PASS: strings/concat_3
+PASS: strings/concat_4
+PASS: strings/concat_5
+PASS: strings/escape
+PASS: strings/alias
+PASS: strings/comparacao
+PASS: FILE/linhas_0
+PASS: FILE/linhas_1
+PASS: FILE/linhas_2
+PASS: FILE/linhas_3
+PASS: FILE/linhas_4
+PASS: FILE/linhas_5
+PASS: FILE/modo_w
+PASS: FILE/modo_a
+PASS: FILE/eof_sem_consumir
+PASS: FILE/modo_invalido
+PASS: FILE/delete_ausente
+PASS: FILE/unicode_bytes
+PASS: FILE/nul
+PASS: FILE/alias_fechado
+PASS: entrada/int_bad_0
+PASS: entrada/int_bad_1
+PASS: entrada/int_bad_2
+PASS: entrada/int_bad_3
+PASS: entrada/int_bad_4
+PASS: entrada/int_bad_5
+PASS: entrada/int_bad_6
+PASS: entrada/double_bad_0
+PASS: entrada/double_bad_1
+PASS: entrada/double_bad_2
+PASS: entrada/double_bad_3
+PASS: entrada/double_bad_4
+PASS: entrada/double_bad_5
+PASS: entrada/int_ok_0
+PASS: entrada/int_ok_1
+PASS: entrada/int_ok_2
+PASS: entrada/int_ok_3
+PASS: compilacao negativa/dup_var
+PASS: compilacao negativa/bad_prefix
+PASS: compilacao negativa/bad_char
+PASS: compilacao negativa/missing_semicolon
+PASS: compilacao negativa/unterminated_str
+PASS: compilacao negativa/bad_escape
+PASS: compilacao negativa/bad_decimal
+PASS: compilacao negativa/big_int
+PASS: compilacao negativa/big_double
+PASS: compilacao negativa/unknown_fn
+PASS: compilacao negativa/math_no_import
+PASS: compilacao negativa/file_no_import
+PASS: compilacao negativa/array_zero
+PASS: compilacao negativa/array_max
+PASS: compilacao negativa/array_expr
+PASS: compilacao negativa/array_str
+PASS: compilacao negativa/array_slots
+PASS: compilacao negativa/array_wrong_index
+PASS: compilacao negativa/str_cond
+PASS: compilacao negativa/str_scan
+PASS: compilacao negativa/file_print
+PASS: compilacao negativa/null_int
+PASS: compilacao negativa/array_whole
+PASS: compilacao negativa/no_main
+PASS: compilacao negativa/main_double
+PASS: compilacao negativa/main_args
+PASS: compilacao negativa/unknown_lib
+PASS: compilacao negativa/dup_fn
+PASS: compilacao negativa/wrong_end
+PASS: fuzz truncamento/prefix_00
+PASS: fuzz truncamento/prefix_01
+PASS: fuzz truncamento/prefix_02
+PASS: fuzz truncamento/prefix_03
+PASS: fuzz truncamento/prefix_04
+PASS: fuzz truncamento/prefix_05
+PASS: fuzz truncamento/prefix_06
+PASS: fuzz truncamento/prefix_07
+PASS: fuzz truncamento/prefix_08
+PASS: fuzz truncamento/prefix_09
+PASS: fuzz truncamento/prefix_10
+PASS: fuzz truncamento/prefix_11
+PASS: fuzz truncamento/prefix_12
+PASS: fuzz truncamento/prefix_13
+PASS: fuzz truncamento/prefix_14
+PASS: fuzz truncamento/prefix_15
+PASS: fuzz truncamento/prefix_16
+PASS: fuzz truncamento/prefix_17
+PASS: fuzz truncamento/prefix_18
+PASS: fuzz truncamento/prefix_19
+PASS: fuzz truncamento/prefix_20
+PASS: fuzz truncamento/prefix_21
+PASS: fuzz truncamento/prefix_22
+PASS: fuzz truncamento/prefix_23
+PASS: fuzz truncamento/prefix_24
+PASS: fuzz truncamento/prefix_25
+PASS: fuzz truncamento/prefix_26
+PASS: fuzz truncamento/prefix_27
+PASS: fuzz truncamento/prefix_28
+PASS: fuzz truncamento/prefix_29
+PASS: AKTRIX produto/mm_000
+PASS: AKTRIX produto/mm_001
+PASS: AKTRIX produto/mm_002
+PASS: AKTRIX produto/mm_003
+PASS: AKTRIX produto/mm_004
+PASS: AKTRIX produto/mm_005
+PASS: AKTRIX produto/mm_006
+PASS: AKTRIX produto/mm_007
+PASS: AKTRIX produto/mm_008
+PASS: AKTRIX produto/mm_009
+PASS: AKTRIX produto/mm_010
+PASS: AKTRIX produto/mm_011
+PASS: AKTRIX produto/mm_012
+PASS: AKTRIX produto/mm_013
+PASS: AKTRIX produto/mm_014
+PASS: AKTRIX produto/mm_015
+PASS: AKTRIX produto/mm_016
+PASS: AKTRIX produto/mm_017
+PASS: AKTRIX produto/mm_018
+PASS: AKTRIX produto/mm_019
+PASS: AKTRIX produto/mm_020
+PASS: AKTRIX produto/mm_021
+PASS: AKTRIX produto/mm_022
+PASS: AKTRIX produto/mm_023
+PASS: AKTRIX produto/mm_024
+PASS: AKTRIX produto/mm_025
+PASS: AKTRIX produto/mm_026
+PASS: AKTRIX produto/mm_027
+PASS: AKTRIX produto/mm_028
+PASS: AKTRIX produto/mm_029
+PASS: AKTRIX produto/mm_030
+PASS: AKTRIX produto/mm_031
+PASS: AKTRIX produto/mm_032
+PASS: AKTRIX produto/mm_033
+PASS: AKTRIX produto/mm_034
+PASS: AKTRIX produto/mm_035
+PASS: AKTRIX produto/mm_036
+PASS: AKTRIX produto/mm_037
+PASS: AKTRIX produto/mm_038
+PASS: AKTRIX produto/mm_039
+PASS: AKTRIX produto/mm_040
+PASS: AKTRIX produto/mm_041
+PASS: AKTRIX produto/mm_042
+PASS: AKTRIX produto/mm_043
+PASS: AKTRIX produto/mm_044
+PASS: AKTRIX produto/mm_045
+PASS: AKTRIX produto/mm_046
+PASS: AKTRIX produto/mm_047
+PASS: AKTRIX produto/mm_048
+PASS: AKTRIX produto/mm_049
+PASS: AKTRIX produto/mm_050
+PASS: AKTRIX produto/mm_051
+PASS: AKTRIX produto/mm_052
+PASS: AKTRIX produto/mm_053
+PASS: AKTRIX produto/mm_054
+PASS: AKTRIX produto/mm_055
+PASS: AKTRIX produto/mm_056
+PASS: AKTRIX produto/mm_057
+PASS: AKTRIX produto/mm_058
+PASS: AKTRIX produto/mm_059
+PASS: AKTRIX soma subtracao/madd_000
+PASS: AKTRIX soma subtracao/madd_001
+PASS: AKTRIX soma subtracao/madd_002
+PASS: AKTRIX soma subtracao/madd_003
+PASS: AKTRIX soma subtracao/madd_004
+PASS: AKTRIX soma subtracao/madd_005
+PASS: AKTRIX soma subtracao/madd_006
+PASS: AKTRIX soma subtracao/madd_007
+PASS: AKTRIX soma subtracao/madd_008
+PASS: AKTRIX soma subtracao/madd_009
+PASS: AKTRIX soma subtracao/madd_010
+PASS: AKTRIX soma subtracao/madd_011
+PASS: AKTRIX soma subtracao/madd_012
+PASS: AKTRIX soma subtracao/madd_013
+PASS: AKTRIX soma subtracao/madd_014
+PASS: AKTRIX soma subtracao/madd_015
+PASS: AKTRIX soma subtracao/madd_016
+PASS: AKTRIX soma subtracao/madd_017
+PASS: AKTRIX soma subtracao/madd_018
+PASS: AKTRIX soma subtracao/madd_019
+PASS: AKTRIX soma subtracao/madd_020
+PASS: AKTRIX soma subtracao/madd_021
+PASS: AKTRIX soma subtracao/madd_022
+PASS: AKTRIX soma subtracao/madd_023
+PASS: AKTRIX soma subtracao/madd_024
+PASS: AKTRIX soma subtracao/madd_025
+PASS: AKTRIX soma subtracao/madd_026
+PASS: AKTRIX soma subtracao/madd_027
+PASS: AKTRIX soma subtracao/madd_028
+PASS: AKTRIX soma subtracao/madd_029
+PASS: AKTRIX soma subtracao/madd_030
+PASS: AKTRIX soma subtracao/madd_031
+PASS: AKTRIX soma subtracao/madd_032
+PASS: AKTRIX soma subtracao/madd_033
+PASS: AKTRIX soma subtracao/madd_034
+PASS: AKTRIX soma subtracao/madd_035
+PASS: AKTRIX soma subtracao/madd_036
+PASS: AKTRIX soma subtracao/madd_037
+PASS: AKTRIX soma subtracao/madd_038
+PASS: AKTRIX soma subtracao/madd_039
+PASS: AKTRIX soma subtracao/madd_040
+PASS: AKTRIX soma subtracao/madd_041
+PASS: AKTRIX soma subtracao/madd_042
+PASS: AKTRIX soma subtracao/madd_043
+PASS: AKTRIX soma subtracao/madd_044
+PASS: AKTRIX soma subtracao/madd_045
+PASS: AKTRIX soma subtracao/madd_046
+PASS: AKTRIX soma subtracao/madd_047
+PASS: AKTRIX soma subtracao/madd_048
+PASS: AKTRIX soma subtracao/madd_049
+PASS: AKTRIX transposta/trans_000
+PASS: AKTRIX transposta/trans_001
+PASS: AKTRIX transposta/trans_002
+PASS: AKTRIX transposta/trans_003
+PASS: AKTRIX transposta/trans_004
+PASS: AKTRIX transposta/trans_005
+PASS: AKTRIX transposta/trans_006
+PASS: AKTRIX transposta/trans_007
+PASS: AKTRIX transposta/trans_008
+PASS: AKTRIX transposta/trans_009
+PASS: AKTRIX transposta/trans_010
+PASS: AKTRIX transposta/trans_011
+PASS: AKTRIX transposta/trans_012
+PASS: AKTRIX transposta/trans_013
+PASS: AKTRIX transposta/trans_014
+PASS: AKTRIX transposta/trans_015
+PASS: AKTRIX transposta/trans_016
+PASS: AKTRIX transposta/trans_017
+PASS: AKTRIX transposta/trans_018
+PASS: AKTRIX transposta/trans_019
+PASS: AKTRIX transposta/trans_020
+PASS: AKTRIX transposta/trans_021
+PASS: AKTRIX transposta/trans_022
+PASS: AKTRIX transposta/trans_023
+PASS: AKTRIX transposta/trans_024
+PASS: AKTRIX transposta/trans_025
+PASS: AKTRIX transposta/trans_026
+PASS: AKTRIX transposta/trans_027
+PASS: AKTRIX transposta/trans_028
+PASS: AKTRIX transposta/trans_029
+PASS: AKTRIX transposta/trans_030
+PASS: AKTRIX transposta/trans_031
+PASS: AKTRIX transposta/trans_032
+PASS: AKTRIX transposta/trans_033
+PASS: AKTRIX transposta/trans_034
+PASS: AKTRIX determinante/det_000
+PASS: AKTRIX determinante/det_001
+PASS: AKTRIX determinante/det_002
+PASS: AKTRIX determinante/det_003
+PASS: AKTRIX determinante/det_004
+PASS: AKTRIX determinante/det_005
+PASS: AKTRIX determinante/det_006
+PASS: AKTRIX determinante/det_007
+PASS: AKTRIX determinante/det_008
+PASS: AKTRIX determinante/det_009
+PASS: AKTRIX determinante/det_010
+PASS: AKTRIX determinante/det_011
+PASS: AKTRIX determinante/det_012
+PASS: AKTRIX determinante/det_013
+PASS: AKTRIX determinante/det_014
+PASS: AKTRIX determinante/det_015
+PASS: AKTRIX determinante/det_016
+PASS: AKTRIX determinante/det_017
+PASS: AKTRIX determinante/det_018
+PASS: AKTRIX determinante/det_019
+PASS: AKTRIX determinante/det_020
+PASS: AKTRIX determinante/det_021
+PASS: AKTRIX determinante/det_022
+PASS: AKTRIX determinante/det_023
+PASS: AKTRIX determinante/det_024
+PASS: AKTRIX determinante/det_025
+PASS: AKTRIX determinante/det_026
+PASS: AKTRIX determinante/det_027
+PASS: AKTRIX determinante/det_028
+PASS: AKTRIX determinante/det_029
+PASS: AKTRIX determinante/det_030
+PASS: AKTRIX determinante/det_031
+PASS: AKTRIX determinante/det_032
+PASS: AKTRIX determinante/det_033
+PASS: AKTRIX determinante/det_034
+PASS: AKTRIX determinante/det_035
+PASS: AKTRIX determinante/det_036
+PASS: AKTRIX determinante/det_037
+PASS: AKTRIX determinante/det_038
+PASS: AKTRIX determinante/det_039
+PASS: AKTRIX determinante/det_040
+PASS: AKTRIX determinante/det_041
+PASS: AKTRIX determinante/det_042
+PASS: AKTRIX determinante/det_043
+PASS: AKTRIX determinante/det_044
+PASS: AKTRIX sistemas/solve_000
+PASS: AKTRIX sistemas/solve_001
+PASS: AKTRIX sistemas/solve_002
+PASS: AKTRIX sistemas/solve_003
+PASS: AKTRIX sistemas/solve_004
+PASS: AKTRIX sistemas/solve_005
+PASS: AKTRIX sistemas/solve_006
+PASS: AKTRIX sistemas/solve_007
+PASS: AKTRIX sistemas/solve_008
+PASS: AKTRIX sistemas/solve_009
+PASS: AKTRIX sistemas/solve_010
+PASS: AKTRIX sistemas/solve_011
+PASS: AKTRIX sistemas/solve_012
+PASS: AKTRIX sistemas/solve_013
+PASS: AKTRIX sistemas/solve_014
+PASS: AKTRIX sistemas/solve_015
+PASS: AKTRIX sistemas/solve_016
+PASS: AKTRIX sistemas/solve_017
+PASS: AKTRIX sistemas/solve_018
+PASS: AKTRIX sistemas/solve_019
+PASS: AKTRIX sistemas/solve_020
+PASS: AKTRIX sistemas/solve_021
+PASS: AKTRIX sistemas/solve_022
+PASS: AKTRIX sistemas/solve_023
+PASS: AKTRIX sistemas/solve_024
+PASS: AKTRIX sistemas/solve_025
+PASS: AKTRIX sistemas/solve_026
+PASS: AKTRIX sistemas/solve_027
+PASS: AKTRIX sistemas/solve_028
+PASS: AKTRIX sistemas/solve_029
+PASS: AKTRIX sistemas/solve_030
+PASS: AKTRIX sistemas/solve_031
+PASS: AKTRIX sistemas/solve_032
+PASS: AKTRIX sistemas/solve_033
+PASS: AKTRIX sistemas/solve_034
+PASS: AKTRIX sistemas/solve_035
+PASS: AKTRIX sistemas/solve_036
+PASS: AKTRIX sistemas/solve_037
+PASS: AKTRIX sistemas/solve_038
+PASS: AKTRIX sistemas/solve_039
+PASS: AKTRIX sistemas/solve_040
+PASS: AKTRIX sistemas/solve_041
+PASS: AKTRIX sistemas/solve_042
+PASS: AKTRIX sistemas/solve_043
+PASS: AKTRIX sistemas/solve_044
+PASS: AKTRIX inversa/inv_000
+PASS: AKTRIX inversa/inv_001
+PASS: AKTRIX inversa/inv_002
+PASS: AKTRIX inversa/inv_003
+PASS: AKTRIX inversa/inv_004
+PASS: AKTRIX inversa/inv_005
+PASS: AKTRIX inversa/inv_006
+PASS: AKTRIX inversa/inv_007
+PASS: AKTRIX inversa/inv_008
+PASS: AKTRIX inversa/inv_009
+PASS: AKTRIX inversa/inv_010
+PASS: AKTRIX inversa/inv_011
+PASS: AKTRIX inversa/inv_012
+PASS: AKTRIX inversa/inv_013
+PASS: AKTRIX inversa/inv_014
+PASS: AKTRIX inversa/inv_015
+PASS: AKTRIX inversa/inv_016
+PASS: AKTRIX inversa/inv_017
+PASS: AKTRIX inversa/inv_018
+PASS: AKTRIX inversa/inv_019
+PASS: AKTRIX inversa/inv_020
+PASS: AKTRIX inversa/inv_021
+PASS: AKTRIX inversa/inv_022
+PASS: AKTRIX inversa/inv_023
+PASS: AKTRIX inversa/inv_024
+PASS: AKTRIX inversa/inv_025
+PASS: AKTRIX inversa/inv_026
+PASS: AKTRIX inversa/inv_027
+PASS: AKTRIX inversa/inv_028
+PASS: AKTRIX inversa/inv_029
+PASS: AKTRIX inversa/inv_030
+PASS: AKTRIX inversa/inv_031
+PASS: AKTRIX inversa/inv_032
+PASS: AKTRIX inversa/inv_033
+PASS: AKTRIX inversa/inv_034
+PASS: AKTRIX inversa/inv_035
+PASS: AKTRIX inversa/inv_036
+PASS: AKTRIX inversa/inv_037
+PASS: AKTRIX inversa/inv_038
+PASS: AKTRIX inversa/inv_039
+PASS: AKTRIX vetores/dot_000
+PASS: AKTRIX vetores/dot_001
+PASS: AKTRIX vetores/dot_002
+PASS: AKTRIX vetores/dot_003
+PASS: AKTRIX vetores/dot_004
+PASS: AKTRIX vetores/dot_005
+PASS: AKTRIX vetores/dot_006
+PASS: AKTRIX vetores/dot_007
+PASS: AKTRIX vetores/dot_008
+PASS: AKTRIX vetores/dot_009
+PASS: AKTRIX vetores/dot_010
+PASS: AKTRIX vetores/dot_011
+PASS: AKTRIX vetores/dot_012
+PASS: AKTRIX vetores/dot_013
+PASS: AKTRIX vetores/dot_014
+PASS: AKTRIX vetores/dot_015
+PASS: AKTRIX vetores/dot_016
+PASS: AKTRIX vetores/dot_017
+PASS: AKTRIX vetores/dot_018
+PASS: AKTRIX vetores/dot_019
+PASS: AKTRIX vetores/dot_020
+PASS: AKTRIX vetores/dot_021
+PASS: AKTRIX vetores/dot_022
+PASS: AKTRIX vetores/dot_023
+PASS: AKTRIX vetores/dot_024
+PASS: AKTRIX vetores/dot_025
+PASS: AKTRIX vetores/dot_026
+PASS: AKTRIX vetores/dot_027
+PASS: AKTRIX vetores/dot_028
+PASS: AKTRIX vetores/dot_029
+PASS: AKTRIX vetores/cross_000
+PASS: AKTRIX vetores/cross_001
+PASS: AKTRIX vetores/cross_002
+PASS: AKTRIX vetores/cross_003
+PASS: AKTRIX vetores/cross_004
+PASS: AKTRIX vetores/cross_005
+PASS: AKTRIX vetores/cross_006
+PASS: AKTRIX vetores/cross_007
+PASS: AKTRIX vetores/cross_008
+PASS: AKTRIX vetores/cross_009
+PASS: AKTRIX vetores/cross_010
+PASS: AKTRIX vetores/cross_011
+PASS: AKTRIX vetores/cross_012
+PASS: AKTRIX vetores/cross_013
+PASS: AKTRIX vetores/cross_014
+PASS: AKTRIX vetores/cross_015
+PASS: AKTRIX vetores/cross_016
+PASS: AKTRIX vetores/cross_017
+PASS: AKTRIX vetores/cross_018
+PASS: AKTRIX vetores/cross_019
+PASS: AKTRIX vetores/cross_020
+PASS: AKTRIX vetores/cross_021
+PASS: AKTRIX vetores/cross_022
+PASS: AKTRIX vetores/cross_023
+PASS: AKTRIX vetores/cross_024
+PASS: AKTRIX vetores/norm_000
+PASS: AKTRIX vetores/norm_001
+PASS: AKTRIX vetores/norm_002
+PASS: AKTRIX vetores/norm_003
+PASS: AKTRIX vetores/norm_004
+PASS: AKTRIX vetores/norm_005
+PASS: AKTRIX vetores/norm_006
+PASS: AKTRIX vetores/norm_007
+PASS: AKTRIX vetores/norm_008
+PASS: AKTRIX vetores/norm_009
+PASS: AKTRIX vetores/norm_010
+PASS: AKTRIX vetores/norm_011
+PASS: AKTRIX vetores/norm_012
+PASS: AKTRIX vetores/norm_013
+PASS: AKTRIX vetores/norm_014
+PASS: AKTRIX vetores/norm_015
+PASS: AKTRIX vetores/norm_016
+PASS: AKTRIX vetores/norm_017
+PASS: AKTRIX vetores/norm_018
+PASS: AKTRIX vetores/norm_019
+PASS: AKTRIX vetores/norm_020
+PASS: AKTRIX vetores/norm_021
+PASS: AKTRIX vetores/norm_022
+PASS: AKTRIX vetores/norm_023
+PASS: AKTRIX vetores/norm_024
+PASS: AKTRIX dimensoes/identity_1
+PASS: AKTRIX dimensoes/trace_1
+PASS: AKTRIX dimensoes/identity_2
+PASS: AKTRIX dimensoes/trace_2
+PASS: AKTRIX dimensoes/identity_3
+PASS: AKTRIX dimensoes/trace_3
+PASS: AKTRIX dimensoes/identity_5
+PASS: AKTRIX dimensoes/trace_5
+PASS: AKTRIX dimensoes/identity_10
+PASS: AKTRIX dimensoes/trace_10
+PASS: AKTRIX integracao/index
+PASS: AKTRIX integracao/vector_index
+PASS: AKTRIX integracao/alias
+PASS: AKTRIX integracao/dimensions
+PASS: AKTRIX integracao/pivot
+PASS: AKTRIX integracao/singular_det
+PASS: AKTRIX integracao/max_shape
+PASS: AKTRIX integracao/norm_large
+PASS: AKTRIX integracao/norm_zero
+PASS: AKTRIX integracao/rebind
+PASS: AKTRIX integracao/input
+PASS: AKTRIX integracao/functions
+PASS: AKTRIX compilacao negativa/mat_zero
+PASS: AKTRIX compilacao negativa/mat_huge
+PASS: AKTRIX compilacao negativa/mat_one_dim
+PASS: AKTRIX compilacao negativa/mat_too_rows
+PASS: AKTRIX compilacao negativa/mat_too_cols
+PASS: AKTRIX compilacao negativa/vec_too_many
+PASS: AKTRIX compilacao negativa/index_decimal
+PASS: AKTRIX compilacao negativa/wrong_kind
+PASS: AKTRIX compilacao negativa/wrong_assign
+PASS: AKTRIX compilacao negativa/wrong_input
+PASS: AKTRIX compilacao negativa/operator
+PASS: AKTRIX compilacao negativa/missing_index
+PASS: AKTRIX runtime negativo/row_negative
+PASS: AKTRIX runtime negativo/col_high
+PASS: AKTRIX runtime negativo/vec_high
+PASS: AKTRIX runtime negativo/uninit
+PASS: AKTRIX runtime negativo/add_shape
+PASS: AKTRIX runtime negativo/mul_shape
+PASS: AKTRIX runtime negativo/det_rect
+PASS: AKTRIX runtime negativo/inv_singular
+PASS: AKTRIX runtime negativo/solve_singular
+PASS: AKTRIX runtime negativo/solve_shape
+PASS: AKTRIX runtime negativo/cross_shape
+PASS: AKTRIX runtime negativo/dot_shape
+PASS: AKTRIX runtime negativo/identity_neg
+PASS: AKTRIX runtime negativo/identity_large
+PASS: AKTRIX runtime negativo/det_nan
+PASS: AKTRIX runtime negativo/result_too_large
+PASS: AKTRIX GC/memory_reuse
+PASS: aliases alpha4/akmath
+PASS: aliases alpha4/akfile
+PASS: aliases alpha4/double_import
+PASS: aliases alpha4/file_double_import
+PASS: AKTRIX compilacao negativa/no_import
+PASS: conformidade sintatica/matrix_vr
+PASS: conformidade sintatica/vector_vr
+PASS: conformidade sintatica/matrix_vr_result
+PASS: conformidade sintatica/vector_vr_result
+PASS: conformidade sintatica/scalar_vt
+PASS: conformidade sintatica/str_vt
+PASS: conformidade sintatica/matrix_lower
+PASS: conformidade sintatica/vector_lower
+PASS: conformidade sintatica/matrix_param_vr
+PASS: conformidade sintatica/vector_param_vr
+PASS: conformidade sintatica/scalar_param_vt
+PASS: conformidade sintatica/unknown_vt
+PASS: conformidade sintatica/mixed_prefix
+PASS: conformidade sintatica/matrix_param
+PASS: AKSTAT diferencial/MEAN_0
+PASS: AKSTAT diferencial/MEDIAN_0
+PASS: AKSTAT diferencial/MODE_0
+PASS: AKSTAT diferencial/VARIANCE_0
+PASS: AKSTAT diferencial/STDDEV_0
+PASS: AKSTAT diferencial/SAMPLEVAR_0
+PASS: AKSTAT diferencial/SAMPLESTD_0
+PASS: AKSTAT diferencial/MIN_0
+PASS: AKSTAT diferencial/MAX_0
+PASS: AKSTAT diferencial/SUM_0
+PASS: AKSTAT diferencial/percentile_0
+PASS: AKSTAT diferencial/geomean_0
+PASS: AKSTAT diferencial/harmean_0
+PASS: AKSTAT diferencial/MEAN_1
+PASS: AKSTAT diferencial/MEDIAN_1
+PASS: AKSTAT diferencial/MODE_1
+PASS: AKSTAT diferencial/VARIANCE_1
+PASS: AKSTAT diferencial/STDDEV_1
+PASS: AKSTAT diferencial/SAMPLEVAR_1
+PASS: AKSTAT diferencial/SAMPLESTD_1
+PASS: AKSTAT diferencial/MIN_1
+PASS: AKSTAT diferencial/MAX_1
+PASS: AKSTAT diferencial/SUM_1
+PASS: AKSTAT diferencial/percentile_1
+PASS: AKSTAT diferencial/geomean_1
+PASS: AKSTAT diferencial/harmean_1
+PASS: AKSTAT diferencial/MEAN_2
+PASS: AKSTAT diferencial/MEDIAN_2
+PASS: AKSTAT diferencial/MODE_2
+PASS: AKSTAT diferencial/VARIANCE_2
+PASS: AKSTAT diferencial/STDDEV_2
+PASS: AKSTAT diferencial/SAMPLEVAR_2
+PASS: AKSTAT diferencial/SAMPLESTD_2
+PASS: AKSTAT diferencial/MIN_2
+PASS: AKSTAT diferencial/MAX_2
+PASS: AKSTAT diferencial/SUM_2
+PASS: AKSTAT diferencial/percentile_2
+PASS: AKSTAT diferencial/geomean_2
+PASS: AKSTAT diferencial/harmean_2
+PASS: AKSTAT diferencial/MEAN_3
+PASS: AKSTAT diferencial/MEDIAN_3
+PASS: AKSTAT diferencial/MODE_3
+PASS: AKSTAT diferencial/VARIANCE_3
+PASS: AKSTAT diferencial/STDDEV_3
+PASS: AKSTAT diferencial/SAMPLEVAR_3
+PASS: AKSTAT diferencial/SAMPLESTD_3
+PASS: AKSTAT diferencial/MIN_3
+PASS: AKSTAT diferencial/MAX_3
+PASS: AKSTAT diferencial/SUM_3
+PASS: AKSTAT diferencial/percentile_3
+PASS: AKSTAT diferencial/geomean_3
+PASS: AKSTAT diferencial/harmean_3
+PASS: AKSTAT diferencial/MEAN_4
+PASS: AKSTAT diferencial/MEDIAN_4
+PASS: AKSTAT diferencial/MODE_4
+PASS: AKSTAT diferencial/VARIANCE_4
+PASS: AKSTAT diferencial/STDDEV_4
+PASS: AKSTAT diferencial/SAMPLEVAR_4
+PASS: AKSTAT diferencial/SAMPLESTD_4
+PASS: AKSTAT diferencial/MIN_4
+PASS: AKSTAT diferencial/MAX_4
+PASS: AKSTAT diferencial/SUM_4
+PASS: AKSTAT diferencial/percentile_4
+PASS: AKSTAT diferencial/geomean_4
+PASS: AKSTAT diferencial/harmean_4
+PASS: AKSTAT diferencial/MEAN_5
+PASS: AKSTAT diferencial/MEDIAN_5
+PASS: AKSTAT diferencial/MODE_5
+PASS: AKSTAT diferencial/VARIANCE_5
+PASS: AKSTAT diferencial/STDDEV_5
+PASS: AKSTAT diferencial/SAMPLEVAR_5
+PASS: AKSTAT diferencial/SAMPLESTD_5
+PASS: AKSTAT diferencial/MIN_5
+PASS: AKSTAT diferencial/MAX_5
+PASS: AKSTAT diferencial/SUM_5
+PASS: AKSTAT diferencial/percentile_5
+PASS: AKSTAT diferencial/geomean_5
+PASS: AKSTAT diferencial/harmean_5
+PASS: AKSTAT diferencial/MEAN_6
+PASS: AKSTAT diferencial/MEDIAN_6
+PASS: AKSTAT diferencial/MODE_6
+PASS: AKSTAT diferencial/VARIANCE_6
+PASS: AKSTAT diferencial/STDDEV_6
+PASS: AKSTAT diferencial/SAMPLEVAR_6
+PASS: AKSTAT diferencial/SAMPLESTD_6
+PASS: AKSTAT diferencial/MIN_6
+PASS: AKSTAT diferencial/MAX_6
+PASS: AKSTAT diferencial/SUM_6
+PASS: AKSTAT diferencial/percentile_6
+PASS: AKSTAT diferencial/geomean_6
+PASS: AKSTAT diferencial/harmean_6
+PASS: AKSTAT diferencial/MEAN_7
+PASS: AKSTAT diferencial/MEDIAN_7
+PASS: AKSTAT diferencial/MODE_7
+PASS: AKSTAT diferencial/VARIANCE_7
+PASS: AKSTAT diferencial/STDDEV_7
+PASS: AKSTAT diferencial/SAMPLEVAR_7
+PASS: AKSTAT diferencial/SAMPLESTD_7
+PASS: AKSTAT diferencial/MIN_7
+PASS: AKSTAT diferencial/MAX_7
+PASS: AKSTAT diferencial/SUM_7
+PASS: AKSTAT diferencial/percentile_7
+PASS: AKSTAT diferencial/geomean_7
+PASS: AKSTAT diferencial/harmean_7
+PASS: AKSTAT diferencial/MEAN_8
+PASS: AKSTAT diferencial/MEDIAN_8
+PASS: AKSTAT diferencial/MODE_8
+PASS: AKSTAT diferencial/VARIANCE_8
+PASS: AKSTAT diferencial/STDDEV_8
+PASS: AKSTAT diferencial/SAMPLEVAR_8
+PASS: AKSTAT diferencial/SAMPLESTD_8
+PASS: AKSTAT diferencial/MIN_8
+PASS: AKSTAT diferencial/MAX_8
+PASS: AKSTAT diferencial/SUM_8
+PASS: AKSTAT diferencial/percentile_8
+PASS: AKSTAT diferencial/geomean_8
+PASS: AKSTAT diferencial/harmean_8
+PASS: AKSTAT diferencial/MEAN_9
+PASS: AKSTAT diferencial/MEDIAN_9
+PASS: AKSTAT diferencial/MODE_9
+PASS: AKSTAT diferencial/VARIANCE_9
+PASS: AKSTAT diferencial/STDDEV_9
+PASS: AKSTAT diferencial/SAMPLEVAR_9
+PASS: AKSTAT diferencial/SAMPLESTD_9
+PASS: AKSTAT diferencial/MIN_9
+PASS: AKSTAT diferencial/MAX_9
+PASS: AKSTAT diferencial/SUM_9
+PASS: AKSTAT diferencial/percentile_9
+PASS: AKSTAT diferencial/geomean_9
+PASS: AKSTAT diferencial/harmean_9
+PASS: AKSTAT diferencial/MEAN_10
+PASS: AKSTAT diferencial/MEDIAN_10
+PASS: AKSTAT diferencial/MODE_10
+PASS: AKSTAT diferencial/VARIANCE_10
+PASS: AKSTAT diferencial/STDDEV_10
+PASS: AKSTAT diferencial/SAMPLEVAR_10
+PASS: AKSTAT diferencial/SAMPLESTD_10
+PASS: AKSTAT diferencial/MIN_10
+PASS: AKSTAT diferencial/MAX_10
+PASS: AKSTAT diferencial/SUM_10
+PASS: AKSTAT diferencial/percentile_10
+PASS: AKSTAT diferencial/geomean_10
+PASS: AKSTAT diferencial/harmean_10
+PASS: AKSTAT diferencial/MEAN_11
+PASS: AKSTAT diferencial/MEDIAN_11
+PASS: AKSTAT diferencial/MODE_11
+PASS: AKSTAT diferencial/VARIANCE_11
+PASS: AKSTAT diferencial/STDDEV_11
+PASS: AKSTAT diferencial/SAMPLEVAR_11
+PASS: AKSTAT diferencial/SAMPLESTD_11
+PASS: AKSTAT diferencial/MIN_11
+PASS: AKSTAT diferencial/MAX_11
+PASS: AKSTAT diferencial/SUM_11
+PASS: AKSTAT diferencial/percentile_11
+PASS: AKSTAT diferencial/geomean_11
+PASS: AKSTAT diferencial/harmean_11
+PASS: AKSTAT diferencial/MEAN_12
+PASS: AKSTAT diferencial/MEDIAN_12
+PASS: AKSTAT diferencial/MODE_12
+PASS: AKSTAT diferencial/VARIANCE_12
+PASS: AKSTAT diferencial/STDDEV_12
+PASS: AKSTAT diferencial/SAMPLEVAR_12
+PASS: AKSTAT diferencial/SAMPLESTD_12
+PASS: AKSTAT diferencial/MIN_12
+PASS: AKSTAT diferencial/MAX_12
+PASS: AKSTAT diferencial/SUM_12
+PASS: AKSTAT diferencial/percentile_12
+PASS: AKSTAT diferencial/geomean_12
+PASS: AKSTAT diferencial/harmean_12
+PASS: AKSTAT diferencial/MEAN_13
+PASS: AKSTAT diferencial/MEDIAN_13
+PASS: AKSTAT diferencial/MODE_13
+PASS: AKSTAT diferencial/VARIANCE_13
+PASS: AKSTAT diferencial/STDDEV_13
+PASS: AKSTAT diferencial/SAMPLEVAR_13
+PASS: AKSTAT diferencial/SAMPLESTD_13
+PASS: AKSTAT diferencial/MIN_13
+PASS: AKSTAT diferencial/MAX_13
+PASS: AKSTAT diferencial/SUM_13
+PASS: AKSTAT diferencial/percentile_13
+PASS: AKSTAT diferencial/geomean_13
+PASS: AKSTAT diferencial/harmean_13
+PASS: AKSTAT diferencial/MEAN_14
+PASS: AKSTAT diferencial/MEDIAN_14
+PASS: AKSTAT diferencial/MODE_14
+PASS: AKSTAT diferencial/VARIANCE_14
+PASS: AKSTAT diferencial/STDDEV_14
+PASS: AKSTAT diferencial/SAMPLEVAR_14
+PASS: AKSTAT diferencial/SAMPLESTD_14
+PASS: AKSTAT diferencial/MIN_14
+PASS: AKSTAT diferencial/MAX_14
+PASS: AKSTAT diferencial/SUM_14
+PASS: AKSTAT diferencial/percentile_14
+PASS: AKSTAT diferencial/geomean_14
+PASS: AKSTAT diferencial/harmean_14
+PASS: AKSTAT diferencial/MEAN_15
+PASS: AKSTAT diferencial/MEDIAN_15
+PASS: AKSTAT diferencial/MODE_15
+PASS: AKSTAT diferencial/VARIANCE_15
+PASS: AKSTAT diferencial/STDDEV_15
+PASS: AKSTAT diferencial/SAMPLEVAR_15
+PASS: AKSTAT diferencial/SAMPLESTD_15
+PASS: AKSTAT diferencial/MIN_15
+PASS: AKSTAT diferencial/MAX_15
+PASS: AKSTAT diferencial/SUM_15
+PASS: AKSTAT diferencial/percentile_15
+PASS: AKSTAT diferencial/geomean_15
+PASS: AKSTAT diferencial/harmean_15
+PASS: AKSTAT diferencial/MEAN_16
+PASS: AKSTAT diferencial/MEDIAN_16
+PASS: AKSTAT diferencial/MODE_16
+PASS: AKSTAT diferencial/VARIANCE_16
+PASS: AKSTAT diferencial/STDDEV_16
+PASS: AKSTAT diferencial/SAMPLEVAR_16
+PASS: AKSTAT diferencial/SAMPLESTD_16
+PASS: AKSTAT diferencial/MIN_16
+PASS: AKSTAT diferencial/MAX_16
+PASS: AKSTAT diferencial/SUM_16
+PASS: AKSTAT diferencial/percentile_16
+PASS: AKSTAT diferencial/geomean_16
+PASS: AKSTAT diferencial/harmean_16
+PASS: AKSTAT diferencial/MEAN_17
+PASS: AKSTAT diferencial/MEDIAN_17
+PASS: AKSTAT diferencial/MODE_17
+PASS: AKSTAT diferencial/VARIANCE_17
+PASS: AKSTAT diferencial/STDDEV_17
+PASS: AKSTAT diferencial/SAMPLEVAR_17
+PASS: AKSTAT diferencial/SAMPLESTD_17
+PASS: AKSTAT diferencial/MIN_17
+PASS: AKSTAT diferencial/MAX_17
+PASS: AKSTAT diferencial/SUM_17
+PASS: AKSTAT diferencial/percentile_17
+PASS: AKSTAT diferencial/geomean_17
+PASS: AKSTAT diferencial/harmean_17
+PASS: AKSTAT diferencial/MEAN_18
+PASS: AKSTAT diferencial/MEDIAN_18
+PASS: AKSTAT diferencial/MODE_18
+PASS: AKSTAT diferencial/VARIANCE_18
+PASS: AKSTAT diferencial/STDDEV_18
+PASS: AKSTAT diferencial/SAMPLEVAR_18
+PASS: AKSTAT diferencial/SAMPLESTD_18
+PASS: AKSTAT diferencial/MIN_18
+PASS: AKSTAT diferencial/MAX_18
+PASS: AKSTAT diferencial/SUM_18
+PASS: AKSTAT diferencial/percentile_18
+PASS: AKSTAT diferencial/geomean_18
+PASS: AKSTAT diferencial/harmean_18
+PASS: AKSTAT diferencial/MEAN_19
+PASS: AKSTAT diferencial/MEDIAN_19
+PASS: AKSTAT diferencial/MODE_19
+PASS: AKSTAT diferencial/VARIANCE_19
+PASS: AKSTAT diferencial/STDDEV_19
+PASS: AKSTAT diferencial/SAMPLEVAR_19
+PASS: AKSTAT diferencial/SAMPLESTD_19
+PASS: AKSTAT diferencial/MIN_19
+PASS: AKSTAT diferencial/MAX_19
+PASS: AKSTAT diferencial/SUM_19
+PASS: AKSTAT diferencial/percentile_19
+PASS: AKSTAT diferencial/geomean_19
+PASS: AKSTAT diferencial/harmean_19
+PASS: AKSTAT diferencial/MEAN_20
+PASS: AKSTAT diferencial/MEDIAN_20
+PASS: AKSTAT diferencial/MODE_20
+PASS: AKSTAT diferencial/VARIANCE_20
+PASS: AKSTAT diferencial/STDDEV_20
+PASS: AKSTAT diferencial/SAMPLEVAR_20
+PASS: AKSTAT diferencial/SAMPLESTD_20
+PASS: AKSTAT diferencial/MIN_20
+PASS: AKSTAT diferencial/MAX_20
+PASS: AKSTAT diferencial/SUM_20
+PASS: AKSTAT diferencial/percentile_20
+PASS: AKSTAT diferencial/geomean_20
+PASS: AKSTAT diferencial/harmean_20
+PASS: AKSTAT diferencial/MEAN_21
+PASS: AKSTAT diferencial/MEDIAN_21
+PASS: AKSTAT diferencial/MODE_21
+PASS: AKSTAT diferencial/VARIANCE_21
+PASS: AKSTAT diferencial/STDDEV_21
+PASS: AKSTAT diferencial/SAMPLEVAR_21
+PASS: AKSTAT diferencial/SAMPLESTD_21
+PASS: AKSTAT diferencial/MIN_21
+PASS: AKSTAT diferencial/MAX_21
+PASS: AKSTAT diferencial/SUM_21
+PASS: AKSTAT diferencial/percentile_21
+PASS: AKSTAT diferencial/geomean_21
+PASS: AKSTAT diferencial/harmean_21
+PASS: AKSTAT diferencial/MEAN_22
+PASS: AKSTAT diferencial/MEDIAN_22
+PASS: AKSTAT diferencial/MODE_22
+PASS: AKSTAT diferencial/VARIANCE_22
+PASS: AKSTAT diferencial/STDDEV_22
+PASS: AKSTAT diferencial/SAMPLEVAR_22
+PASS: AKSTAT diferencial/SAMPLESTD_22
+PASS: AKSTAT diferencial/MIN_22
+PASS: AKSTAT diferencial/MAX_22
+PASS: AKSTAT diferencial/SUM_22
+PASS: AKSTAT diferencial/percentile_22
+PASS: AKSTAT diferencial/geomean_22
+PASS: AKSTAT diferencial/harmean_22
+PASS: AKSTAT diferencial/MEAN_23
+PASS: AKSTAT diferencial/MEDIAN_23
+PASS: AKSTAT diferencial/MODE_23
+PASS: AKSTAT diferencial/VARIANCE_23
+PASS: AKSTAT diferencial/STDDEV_23
+PASS: AKSTAT diferencial/SAMPLEVAR_23
+PASS: AKSTAT diferencial/SAMPLESTD_23
+PASS: AKSTAT diferencial/MIN_23
+PASS: AKSTAT diferencial/MAX_23
+PASS: AKSTAT diferencial/SUM_23
+PASS: AKSTAT diferencial/percentile_23
+PASS: AKSTAT diferencial/geomean_23
+PASS: AKSTAT diferencial/harmean_23
+PASS: AKSTAT diferencial/MEAN_24
+PASS: AKSTAT diferencial/MEDIAN_24
+PASS: AKSTAT diferencial/MODE_24
+PASS: AKSTAT diferencial/VARIANCE_24
+PASS: AKSTAT diferencial/STDDEV_24
+PASS: AKSTAT diferencial/SAMPLEVAR_24
+PASS: AKSTAT diferencial/SAMPLESTD_24
+PASS: AKSTAT diferencial/MIN_24
+PASS: AKSTAT diferencial/MAX_24
+PASS: AKSTAT diferencial/SUM_24
+PASS: AKSTAT diferencial/percentile_24
+PASS: AKSTAT diferencial/geomean_24
+PASS: AKSTAT diferencial/harmean_24
+PASS: AKSTAT diferencial/MEAN_25
+PASS: AKSTAT diferencial/MEDIAN_25
+PASS: AKSTAT diferencial/MODE_25
+PASS: AKSTAT diferencial/VARIANCE_25
+PASS: AKSTAT diferencial/STDDEV_25
+PASS: AKSTAT diferencial/SAMPLEVAR_25
+PASS: AKSTAT diferencial/SAMPLESTD_25
+PASS: AKSTAT diferencial/MIN_25
+PASS: AKSTAT diferencial/MAX_25
+PASS: AKSTAT diferencial/SUM_25
+PASS: AKSTAT diferencial/percentile_25
+PASS: AKSTAT diferencial/geomean_25
+PASS: AKSTAT diferencial/harmean_25
+PASS: AKSTAT diferencial/MEAN_26
+PASS: AKSTAT diferencial/MEDIAN_26
+PASS: AKSTAT diferencial/MODE_26
+PASS: AKSTAT diferencial/VARIANCE_26
+PASS: AKSTAT diferencial/STDDEV_26
+PASS: AKSTAT diferencial/SAMPLEVAR_26
+PASS: AKSTAT diferencial/SAMPLESTD_26
+PASS: AKSTAT diferencial/MIN_26
+PASS: AKSTAT diferencial/MAX_26
+PASS: AKSTAT diferencial/SUM_26
+PASS: AKSTAT diferencial/percentile_26
+PASS: AKSTAT diferencial/geomean_26
+PASS: AKSTAT diferencial/harmean_26
+PASS: AKSTAT diferencial/MEAN_27
+PASS: AKSTAT diferencial/MEDIAN_27
+PASS: AKSTAT diferencial/MODE_27
+PASS: AKSTAT diferencial/VARIANCE_27
+PASS: AKSTAT diferencial/STDDEV_27
+PASS: AKSTAT diferencial/SAMPLEVAR_27
+PASS: AKSTAT diferencial/SAMPLESTD_27
+PASS: AKSTAT diferencial/MIN_27
+PASS: AKSTAT diferencial/MAX_27
+PASS: AKSTAT diferencial/SUM_27
+PASS: AKSTAT diferencial/percentile_27
+PASS: AKSTAT diferencial/geomean_27
+PASS: AKSTAT diferencial/harmean_27
+PASS: AKSTAT diferencial/MEAN_28
+PASS: AKSTAT diferencial/MEDIAN_28
+PASS: AKSTAT diferencial/MODE_28
+PASS: AKSTAT diferencial/VARIANCE_28
+PASS: AKSTAT diferencial/STDDEV_28
+PASS: AKSTAT diferencial/SAMPLEVAR_28
+PASS: AKSTAT diferencial/SAMPLESTD_28
+PASS: AKSTAT diferencial/MIN_28
+PASS: AKSTAT diferencial/MAX_28
+PASS: AKSTAT diferencial/SUM_28
+PASS: AKSTAT diferencial/percentile_28
+PASS: AKSTAT diferencial/geomean_28
+PASS: AKSTAT diferencial/harmean_28
+PASS: AKSTAT diferencial/MEAN_29
+PASS: AKSTAT diferencial/MEDIAN_29
+PASS: AKSTAT diferencial/MODE_29
+PASS: AKSTAT diferencial/VARIANCE_29
+PASS: AKSTAT diferencial/STDDEV_29
+PASS: AKSTAT diferencial/SAMPLEVAR_29
+PASS: AKSTAT diferencial/SAMPLESTD_29
+PASS: AKSTAT diferencial/MIN_29
+PASS: AKSTAT diferencial/MAX_29
+PASS: AKSTAT diferencial/SUM_29
+PASS: AKSTAT diferencial/percentile_29
+PASS: AKSTAT diferencial/geomean_29
+PASS: AKSTAT diferencial/harmean_29
+PASS: AKSTAT bivariada/cov_0
+PASS: AKSTAT bivariada/corr_0
+PASS: AKSTAT bivariada/regression_0_0
+PASS: AKSTAT bivariada/regression_0_1
+PASS: AKSTAT bivariada/cov_1
+PASS: AKSTAT bivariada/corr_1
+PASS: AKSTAT bivariada/regression_1_0
+PASS: AKSTAT bivariada/regression_1_1
+PASS: AKSTAT bivariada/cov_2
+PASS: AKSTAT bivariada/corr_2
+PASS: AKSTAT bivariada/regression_2_0
+PASS: AKSTAT bivariada/regression_2_1
+PASS: AKSTAT bivariada/cov_3
+PASS: AKSTAT bivariada/corr_3
+PASS: AKSTAT bivariada/regression_3_0
+PASS: AKSTAT bivariada/regression_3_1
+PASS: AKSTAT bivariada/cov_4
+PASS: AKSTAT bivariada/corr_4
+PASS: AKSTAT bivariada/regression_4_0
+PASS: AKSTAT bivariada/regression_4_1
+PASS: AKSTAT bivariada/cov_5
+PASS: AKSTAT bivariada/corr_5
+PASS: AKSTAT bivariada/regression_5_0
+PASS: AKSTAT bivariada/regression_5_1
+PASS: AKSTAT bivariada/cov_6
+PASS: AKSTAT bivariada/corr_6
+PASS: AKSTAT bivariada/regression_6_0
+PASS: AKSTAT bivariada/regression_6_1
+PASS: AKSTAT bivariada/cov_7
+PASS: AKSTAT bivariada/corr_7
+PASS: AKSTAT bivariada/regression_7_0
+PASS: AKSTAT bivariada/regression_7_1
+PASS: AKSTAT bivariada/cov_8
+PASS: AKSTAT bivariada/corr_8
+PASS: AKSTAT bivariada/regression_8_0
+PASS: AKSTAT bivariada/regression_8_1
+PASS: AKSTAT bivariada/cov_9
+PASS: AKSTAT bivariada/corr_9
+PASS: AKSTAT bivariada/regression_9_0
+PASS: AKSTAT bivariada/regression_9_1
+PASS: AKSTAT bivariada/cov_10
+PASS: AKSTAT bivariada/corr_10
+PASS: AKSTAT bivariada/regression_10_0
+PASS: AKSTAT bivariada/regression_10_1
+PASS: AKSTAT bivariada/cov_11
+PASS: AKSTAT bivariada/corr_11
+PASS: AKSTAT bivariada/regression_11_0
+PASS: AKSTAT bivariada/regression_11_1
+PASS: AKSTAT bivariada/cov_12
+PASS: AKSTAT bivariada/corr_12
+PASS: AKSTAT bivariada/regression_12_0
+PASS: AKSTAT bivariada/regression_12_1
+PASS: AKSTAT bivariada/cov_13
+PASS: AKSTAT bivariada/corr_13
+PASS: AKSTAT bivariada/regression_13_0
+PASS: AKSTAT bivariada/regression_13_1
+PASS: AKSTAT bivariada/cov_14
+PASS: AKSTAT bivariada/corr_14
+PASS: AKSTAT bivariada/regression_14_0
+PASS: AKSTAT bivariada/regression_14_1
+PASS: AKSTAT bivariada/cov_15
+PASS: AKSTAT bivariada/corr_15
+PASS: AKSTAT bivariada/regression_15_0
+PASS: AKSTAT bivariada/regression_15_1
+PASS: AKSTAT bivariada/cov_16
+PASS: AKSTAT bivariada/corr_16
+PASS: AKSTAT bivariada/regression_16_0
+PASS: AKSTAT bivariada/regression_16_1
+PASS: AKSTAT bivariada/cov_17
+PASS: AKSTAT bivariada/corr_17
+PASS: AKSTAT bivariada/regression_17_0
+PASS: AKSTAT bivariada/regression_17_1
+PASS: AKSTAT bivariada/cov_18
+PASS: AKSTAT bivariada/corr_18
+PASS: AKSTAT bivariada/regression_18_0
+PASS: AKSTAT bivariada/regression_18_1
+PASS: AKSTAT bivariada/cov_19
+PASS: AKSTAT bivariada/corr_19
+PASS: AKSTAT bivariada/regression_19_0
+PASS: AKSTAT bivariada/regression_19_1
+PASS: AKSTAT bivariada/cov_20
+PASS: AKSTAT bivariada/corr_20
+PASS: AKSTAT bivariada/regression_20_0
+PASS: AKSTAT bivariada/regression_20_1
+PASS: AKSTAT bivariada/cov_21
+PASS: AKSTAT bivariada/corr_21
+PASS: AKSTAT bivariada/regression_21_0
+PASS: AKSTAT bivariada/regression_21_1
+PASS: AKSTAT bivariada/cov_22
+PASS: AKSTAT bivariada/corr_22
+PASS: AKSTAT bivariada/regression_22_0
+PASS: AKSTAT bivariada/regression_22_1
+PASS: AKSTAT bivariada/cov_23
+PASS: AKSTAT bivariada/corr_23
+PASS: AKSTAT bivariada/regression_23_0
+PASS: AKSTAT bivariada/regression_23_1
+PASS: AKSTAT diferencial/quartile_0
+PASS: AKSTAT diferencial/quartile_1
+PASS: AKSTAT diferencial/quartile_2
+PASS: AKSTAT diferencial/quartile_3
+PASS: AKSTAT diferencial/quartile_4
+PASS: AKSTAT diferencial/singleton
+PASS: AKSTAT diferencial/constant
+PASS: AKSTAT diferencial/ties
+PASS: AKSTAT diferencial/unique
+PASS: AKSTAT diferencial/large_mean
+PASS: AKSTAT diferencial/cancel
+PASS: AKSTAT diferencial/large_std
+PASS: AKSTAT diferencial/large_median
+PASS: AKSTAT diferencial/tiny_harmonic
+PASS: AKPROB combinatoria/fact_0
+PASS: AKPROB combinatoria/fact_1
+PASS: AKPROB combinatoria/fact_2
+PASS: AKPROB combinatoria/fact_3
+PASS: AKPROB combinatoria/fact_4
+PASS: AKPROB combinatoria/fact_5
+PASS: AKPROB combinatoria/fact_6
+PASS: AKPROB combinatoria/fact_7
+PASS: AKPROB combinatoria/fact_8
+PASS: AKPROB combinatoria/fact_9
+PASS: AKPROB combinatoria/fact_10
+PASS: AKPROB combinatoria/fact_11
+PASS: AKPROB combinatoria/fact_12
+PASS: AKPROB combinatoria/fact_13
+PASS: AKPROB combinatoria/fact_14
+PASS: AKPROB combinatoria/fact_15
+PASS: AKPROB combinatoria/fact_16
+PASS: AKPROB combinatoria/fact_17
+PASS: AKPROB combinatoria/fact_18
+PASS: AKPROB combinatoria/fact_19
+PASS: AKPROB combinatoria/fact_20
+PASS: AKPROB combinatoria/comb_0
+PASS: AKPROB combinatoria/perm_0
+PASS: AKPROB combinatoria/comb_1
+PASS: AKPROB combinatoria/perm_1
+PASS: AKPROB combinatoria/comb_2
+PASS: AKPROB combinatoria/perm_2
+PASS: AKPROB combinatoria/comb_3
+PASS: AKPROB combinatoria/perm_3
+PASS: AKPROB combinatoria/comb_4
+PASS: AKPROB combinatoria/perm_4
+PASS: AKPROB combinatoria/comb_5
+PASS: AKPROB combinatoria/perm_5
+PASS: AKPROB combinatoria/comb_6
+PASS: AKPROB combinatoria/perm_6
+PASS: AKPROB combinatoria/comb_7
+PASS: AKPROB combinatoria/perm_7
+PASS: AKPROB combinatoria/comb_8
+PASS: AKPROB combinatoria/perm_8
+PASS: AKPROB combinatoria/comb_9
+PASS: AKPROB combinatoria/perm_9
+PASS: AKPROB combinatoria/comb_10
+PASS: AKPROB combinatoria/perm_10
+PASS: AKPROB combinatoria/comb_11
+PASS: AKPROB combinatoria/perm_11
+PASS: AKPROB combinatoria/comb_12
+PASS: AKPROB combinatoria/perm_12
+PASS: AKPROB combinatoria/comb_13
+PASS: AKPROB combinatoria/perm_13
+PASS: AKPROB combinatoria/comb_14
+PASS: AKPROB combinatoria/perm_14
+PASS: AKPROB combinatoria/comb_15
+PASS: AKPROB combinatoria/perm_15
+PASS: AKPROB combinatoria/comb_16
+PASS: AKPROB combinatoria/perm_16
+PASS: AKPROB combinatoria/comb_17
+PASS: AKPROB combinatoria/perm_17
+PASS: AKPROB combinatoria/comb_18
+PASS: AKPROB combinatoria/perm_18
+PASS: AKPROB combinatoria/comb_19
+PASS: AKPROB combinatoria/perm_19
+PASS: AKPROB combinatoria/comb_20
+PASS: AKPROB combinatoria/perm_20
+PASS: AKPROB combinatoria/comb_21
+PASS: AKPROB combinatoria/perm_21
+PASS: AKPROB combinatoria/comb_22
+PASS: AKPROB combinatoria/perm_22
+PASS: AKPROB combinatoria/comb_23
+PASS: AKPROB combinatoria/perm_23
+PASS: AKPROB combinatoria/comb_24
+PASS: AKPROB combinatoria/perm_24
+PASS: AKPROB combinatoria/comb_25
+PASS: AKPROB combinatoria/perm_25
+PASS: AKPROB combinatoria/comb_26
+PASS: AKPROB combinatoria/perm_26
+PASS: AKPROB combinatoria/comb_27
+PASS: AKPROB combinatoria/perm_27
+PASS: AKPROB combinatoria/comb_28
+PASS: AKPROB combinatoria/perm_28
+PASS: AKPROB combinatoria/comb_29
+PASS: AKPROB combinatoria/perm_29
+PASS: AKPROB combinatoria/comb_30
+PASS: AKPROB combinatoria/perm_30
+PASS: AKPROB combinatoria/comb_31
+PASS: AKPROB combinatoria/perm_31
+PASS: AKPROB combinatoria/comb_32
+PASS: AKPROB combinatoria/perm_32
+PASS: AKPROB combinatoria/comb_33
+PASS: AKPROB combinatoria/perm_33
+PASS: AKPROB combinatoria/comb_34
+PASS: AKPROB combinatoria/perm_34
+PASS: AKPROB distribuicoes/binom_0
+PASS: AKPROB distribuicoes/poisson_0
+PASS: AKPROB distribuicoes/gauss_0
+PASS: AKPROB distribuicoes/binom_1
+PASS: AKPROB distribuicoes/poisson_1
+PASS: AKPROB distribuicoes/gauss_1
+PASS: AKPROB distribuicoes/binom_2
+PASS: AKPROB distribuicoes/poisson_2
+PASS: AKPROB distribuicoes/gauss_2
+PASS: AKPROB distribuicoes/binom_3
+PASS: AKPROB distribuicoes/poisson_3
+PASS: AKPROB distribuicoes/gauss_3
+PASS: AKPROB distribuicoes/binom_4
+PASS: AKPROB distribuicoes/poisson_4
+PASS: AKPROB distribuicoes/gauss_4
+PASS: AKPROB distribuicoes/binom_5
+PASS: AKPROB distribuicoes/poisson_5
+PASS: AKPROB distribuicoes/gauss_5
+PASS: AKPROB distribuicoes/binom_6
+PASS: AKPROB distribuicoes/poisson_6
+PASS: AKPROB distribuicoes/gauss_6
+PASS: AKPROB distribuicoes/binom_7
+PASS: AKPROB distribuicoes/poisson_7
+PASS: AKPROB distribuicoes/gauss_7
+PASS: AKPROB distribuicoes/binom_8
+PASS: AKPROB distribuicoes/poisson_8
+PASS: AKPROB distribuicoes/gauss_8
+PASS: AKPROB distribuicoes/binom_9
+PASS: AKPROB distribuicoes/poisson_9
+PASS: AKPROB distribuicoes/gauss_9
+PASS: AKPROB distribuicoes/binom_10
+PASS: AKPROB distribuicoes/poisson_10
+PASS: AKPROB distribuicoes/gauss_10
+PASS: AKPROB distribuicoes/binom_11
+PASS: AKPROB distribuicoes/poisson_11
+PASS: AKPROB distribuicoes/gauss_11
+PASS: AKPROB distribuicoes/binom_12
+PASS: AKPROB distribuicoes/poisson_12
+PASS: AKPROB distribuicoes/gauss_12
+PASS: AKPROB distribuicoes/binom_13
+PASS: AKPROB distribuicoes/poisson_13
+PASS: AKPROB distribuicoes/gauss_13
+PASS: AKPROB distribuicoes/binom_14
+PASS: AKPROB distribuicoes/poisson_14
+PASS: AKPROB distribuicoes/gauss_14
+PASS: AKPROB distribuicoes/binom_15
+PASS: AKPROB distribuicoes/poisson_15
+PASS: AKPROB distribuicoes/gauss_15
+PASS: AKPROB distribuicoes/binom_16
+PASS: AKPROB distribuicoes/poisson_16
+PASS: AKPROB distribuicoes/gauss_16
+PASS: AKPROB distribuicoes/binom_17
+PASS: AKPROB distribuicoes/poisson_17
+PASS: AKPROB distribuicoes/gauss_17
+PASS: AKPROB distribuicoes/binom_18
+PASS: AKPROB distribuicoes/poisson_18
+PASS: AKPROB distribuicoes/gauss_18
+PASS: AKPROB distribuicoes/binom_19
+PASS: AKPROB distribuicoes/poisson_19
+PASS: AKPROB distribuicoes/gauss_19
+PASS: AKPROB distribuicoes/binom_20
+PASS: AKPROB distribuicoes/poisson_20
+PASS: AKPROB distribuicoes/gauss_20
+PASS: AKPROB distribuicoes/binom_21
+PASS: AKPROB distribuicoes/poisson_21
+PASS: AKPROB distribuicoes/gauss_21
+PASS: AKPROB distribuicoes/binom_22
+PASS: AKPROB distribuicoes/poisson_22
+PASS: AKPROB distribuicoes/gauss_22
+PASS: AKPROB distribuicoes/binom_23
+PASS: AKPROB distribuicoes/poisson_23
+PASS: AKPROB distribuicoes/gauss_23
+PASS: AKPROB distribuicoes/binom_24
+PASS: AKPROB distribuicoes/poisson_24
+PASS: AKPROB distribuicoes/gauss_24
+PASS: AKPROB distribuicoes/binom_25
+PASS: AKPROB distribuicoes/poisson_25
+PASS: AKPROB distribuicoes/gauss_25
+PASS: AKPROB distribuicoes/binom_26
+PASS: AKPROB distribuicoes/poisson_26
+PASS: AKPROB distribuicoes/gauss_26
+PASS: AKPROB distribuicoes/binom_27
+PASS: AKPROB distribuicoes/poisson_27
+PASS: AKPROB distribuicoes/gauss_27
+PASS: AKPROB distribuicoes/binom_28
+PASS: AKPROB distribuicoes/poisson_28
+PASS: AKPROB distribuicoes/gauss_28
+PASS: AKPROB distribuicoes/binom_29
+PASS: AKPROB distribuicoes/poisson_29
+PASS: AKPROB distribuicoes/gauss_29
+PASS: AKPROB distribuicoes/binom_30
+PASS: AKPROB distribuicoes/poisson_30
+PASS: AKPROB distribuicoes/gauss_30
+PASS: AKPROB distribuicoes/binom_31
+PASS: AKPROB distribuicoes/poisson_31
+PASS: AKPROB distribuicoes/gauss_31
+PASS: AKPROB distribuicoes/binom_32
+PASS: AKPROB distribuicoes/poisson_32
+PASS: AKPROB distribuicoes/gauss_32
+PASS: AKPROB distribuicoes/binom_33
+PASS: AKPROB distribuicoes/poisson_33
+PASS: AKPROB distribuicoes/gauss_33
+PASS: AKPROB distribuicoes/binom_34
+PASS: AKPROB distribuicoes/poisson_34
+PASS: AKPROB distribuicoes/gauss_34
+PASS: AKPROB distribuicoes/binom_35
+PASS: AKPROB distribuicoes/poisson_35
+PASS: AKPROB distribuicoes/gauss_35
+PASS: AKPROB distribuicoes/binom_36
+PASS: AKPROB distribuicoes/poisson_36
+PASS: AKPROB distribuicoes/gauss_36
+PASS: AKPROB distribuicoes/binom_37
+PASS: AKPROB distribuicoes/poisson_37
+PASS: AKPROB distribuicoes/gauss_37
+PASS: AKPROB distribuicoes/binom_38
+PASS: AKPROB distribuicoes/poisson_38
+PASS: AKPROB distribuicoes/gauss_38
+PASS: AKPROB distribuicoes/binom_39
+PASS: AKPROB distribuicoes/poisson_39
+PASS: AKPROB distribuicoes/gauss_39
+PASS: AKRAND reproducibilidade/u01_0
+PASS: AKRAND reproducibilidade/int_0
+PASS: AKRAND reproducibilidade/uniform_0
+PASS: AKRAND reproducibilidade/u01_1
+PASS: AKRAND reproducibilidade/int_1
+PASS: AKRAND reproducibilidade/uniform_1
+PASS: AKRAND reproducibilidade/u01_2
+PASS: AKRAND reproducibilidade/int_2
+PASS: AKRAND reproducibilidade/uniform_2
+PASS: AKRAND reproducibilidade/u01_3
+PASS: AKRAND reproducibilidade/int_3
+PASS: AKRAND reproducibilidade/uniform_3
+PASS: AKRAND reproducibilidade/u01_4
+PASS: AKRAND reproducibilidade/int_4
+PASS: AKRAND reproducibilidade/uniform_4
+PASS: AKRAND reproducibilidade/u01_5
+PASS: AKRAND reproducibilidade/int_5
+PASS: AKRAND reproducibilidade/uniform_5
+PASS: AKRAND reproducibilidade/u01_6
+PASS: AKRAND reproducibilidade/int_6
+PASS: AKRAND reproducibilidade/uniform_6
+PASS: AKRAND reproducibilidade/u01_7
+PASS: AKRAND reproducibilidade/int_7
+PASS: AKRAND reproducibilidade/uniform_7
+PASS: AKRAND reproducibilidade/u01_8
+PASS: AKRAND reproducibilidade/int_8
+PASS: AKRAND reproducibilidade/uniform_8
+PASS: AKRAND reproducibilidade/u01_9
+PASS: AKRAND reproducibilidade/int_9
+PASS: AKRAND reproducibilidade/uniform_9
+PASS: AKRAND reproducibilidade/u01_10
+PASS: AKRAND reproducibilidade/int_10
+PASS: AKRAND reproducibilidade/uniform_10
+PASS: AKRAND reproducibilidade/u01_11
+PASS: AKRAND reproducibilidade/int_11
+PASS: AKRAND reproducibilidade/uniform_11
+PASS: AKRAND reproducibilidade/u01_12
+PASS: AKRAND reproducibilidade/int_12
+PASS: AKRAND reproducibilidade/uniform_12
+PASS: AKRAND reproducibilidade/u01_13
+PASS: AKRAND reproducibilidade/int_13
+PASS: AKRAND reproducibilidade/uniform_13
+PASS: AKRAND reproducibilidade/u01_14
+PASS: AKRAND reproducibilidade/int_14
+PASS: AKRAND reproducibilidade/uniform_14
+PASS: AKRAND reproducibilidade/u01_15
+PASS: AKRAND reproducibilidade/int_15
+PASS: AKRAND reproducibilidade/uniform_15
+PASS: AKRAND reproducibilidade/u01_16
+PASS: AKRAND reproducibilidade/int_16
+PASS: AKRAND reproducibilidade/uniform_16
+PASS: AKRAND reproducibilidade/u01_17
+PASS: AKRAND reproducibilidade/int_17
+PASS: AKRAND reproducibilidade/uniform_17
+PASS: AKRAND reproducibilidade/u01_18
+PASS: AKRAND reproducibilidade/int_18
+PASS: AKRAND reproducibilidade/uniform_18
+PASS: AKRAND reproducibilidade/u01_19
+PASS: AKRAND reproducibilidade/int_19
+PASS: AKRAND reproducibilidade/uniform_19
+PASS: AKRAND reproducibilidade/u01_20
+PASS: AKRAND reproducibilidade/int_20
+PASS: AKRAND reproducibilidade/uniform_20
+PASS: AKRAND reproducibilidade/u01_21
+PASS: AKRAND reproducibilidade/int_21
+PASS: AKRAND reproducibilidade/uniform_21
+PASS: AKRAND reproducibilidade/u01_22
+PASS: AKRAND reproducibilidade/int_22
+PASS: AKRAND reproducibilidade/uniform_22
+PASS: AKRAND reproducibilidade/u01_23
+PASS: AKRAND reproducibilidade/int_23
+PASS: AKRAND reproducibilidade/uniform_23
+PASS: AKRAND propriedades/seed_reset
+PASS: AKRAND propriedades/range
+PASS: AKRAND propriedades/full_int64
+PASS: AKRAND propriedades/normal_moments
+PASS: AKRAND propriedades/shuffle
+PASS: AKRAND propriedades/rand_equal
+PASS: AKRAND propriedades/uniform_equal
+PASS: AKRAND propriedades/normal_zero
+PASS: alpha5 erros/nonfinite_stat
+PASS: alpha5 erros/uninit
+PASS: alpha5 erros/sum_overflow
+PASS: alpha5 erros/percentile_low
+PASS: alpha5 erros/percentile_high
+PASS: alpha5 erros/percentile_nan
+PASS: alpha5 erros/quartile_low
+PASS: alpha5 erros/quartile_high
+PASS: alpha5 erros/samplevar
+PASS: alpha5 erros/samplestd
+PASS: alpha5 erros/geomean
+PASS: alpha5 erros/harmean
+PASS: alpha5 erros/cov_shape
+PASS: alpha5 erros/corr_constant
+PASS: alpha5 erros/reg_constant
+PASS: alpha5 erros/fact_neg
+PASS: alpha5 erros/fact_over
+PASS: alpha5 erros/comb_invalid
+PASS: alpha5 erros/comb_over
+PASS: alpha5 erros/perm_neg
+PASS: alpha5 erros/perm_over
+PASS: alpha5 erros/binom_n
+PASS: alpha5 erros/binom_k
+PASS: alpha5 erros/binom_p
+PASS: alpha5 erros/poisson_k
+PASS: alpha5 erros/poisson_lambda
+PASS: alpha5 erros/gauss_sigma
+PASS: alpha5 erros/randint_range
+PASS: alpha5 erros/uniform_range
+PASS: alpha5 erros/normal_sigma
+PASS: alpha5 erros/uniform_inf
+PASS: alpha5 compilacao negativa/stat_import
+PASS: alpha5 compilacao negativa/rand_import
+PASS: alpha5 compilacao negativa/prob_import
+PASS: alpha5 compilacao negativa/stat_type
+PASS: alpha5 compilacao negativa/stat_arity
+PASS: alpha5 compilacao negativa/rand_arity
+PASS: alpha5 compilacao negativa/prob_type
+PASS: alpha5 compilacao negativa/reserved
+PASS: alpha5 integracao/nested_calls
+PASS: AKMAG inteiros/big_0
+PASS: AKMAG inteiros/big_1
+PASS: AKMAG inteiros/big_2
+PASS: AKMAG inteiros/big_3
+PASS: AKMAG inteiros/big_4
+PASS: AKMAG inteiros/big_5
+PASS: AKMAG inteiros/big_6
+PASS: AKMAG inteiros/big_7
+PASS: AKMAG inteiros/big_8
+PASS: AKMAG inteiros/big_9
+PASS: AKMAG inteiros/big_10
+PASS: AKMAG inteiros/big_11
+PASS: AKMAG inteiros/big_12
+PASS: AKMAG inteiros/big_13
+PASS: AKMAG inteiros/big_14
+PASS: AKMAG inteiros/big_15
+PASS: AKMAG inteiros/big_16
+PASS: AKMAG inteiros/big_17
+PASS: AKMAG inteiros/big_18
+PASS: AKMAG inteiros/big_19
+PASS: AKMAG inteiros/big_20
+PASS: AKMAG inteiros/big_21
+PASS: AKMAG inteiros/big_22
+PASS: AKMAG inteiros/big_23
+PASS: AKMAG inteiros/big_24
+PASS: AKMAG inteiros/big_25
+PASS: AKMAG inteiros/big_26
+PASS: AKMAG inteiros/big_27
+PASS: AKMAG inteiros/big_28
+PASS: AKMAG inteiros/big_29
+PASS: AKMAG inteiros/big_30
+PASS: AKMAG inteiros/big_31
+PASS: AKMAG inteiros/big_32
+PASS: AKMAG inteiros/big_33
+PASS: AKMAG inteiros/big_34
+PASS: AKMAG inteiros/big_35
+PASS: AKMAG inteiros/big_36
+PASS: AKMAG inteiros/big_37
+PASS: AKMAG inteiros/big_38
+PASS: AKMAG inteiros/big_39
+PASS: AKMAG inteiros/big_40
+PASS: AKMAG inteiros/big_41
+PASS: AKMAG inteiros/big_42
+PASS: AKMAG inteiros/big_43
+PASS: AKMAG inteiros/big_44
+PASS: AKMAG inteiros/big_45
+PASS: AKMAG inteiros/big_46
+PASS: AKMAG inteiros/big_47
+PASS: AKMAG inteiros/big_48
+PASS: AKMAG inteiros/big_49
+PASS: AKMAG inteiros/big_50
+PASS: AKMAG inteiros/big_51
+PASS: AKMAG inteiros/big_52
+PASS: AKMAG inteiros/big_53
+PASS: AKMAG inteiros/big_54
+PASS: AKMAG inteiros/big_55
+PASS: AKMAG inteiros/big_56
+PASS: AKMAG inteiros/big_57
+PASS: AKMAG inteiros/big_58
+PASS: AKMAG inteiros/big_59
+PASS: AKMAG inteiros/big_60
+PASS: AKMAG inteiros/big_61
+PASS: AKMAG inteiros/big_62
+PASS: AKMAG inteiros/big_63
+PASS: AKMAG inteiros/big_64
+PASS: AKMAG inteiros/big_65
+PASS: AKMAG inteiros/big_66
+PASS: AKMAG inteiros/big_67
+PASS: AKMAG inteiros/big_68
+PASS: AKMAG inteiros/big_69
+PASS: AKMAG inteiros/big_70
+PASS: AKMAG inteiros/big_71
+PASS: AKMAG inteiros/big_72
+PASS: AKMAG inteiros/big_73
+PASS: AKMAG inteiros/big_74
+PASS: AKMAG inteiros/big_75
+PASS: AKMAG inteiros/big_76
+PASS: AKMAG inteiros/big_77
+PASS: AKMAG inteiros/big_78
+PASS: AKMAG inteiros/big_79
+PASS: AKMAG inteiros/big_80
+PASS: AKMAG inteiros/big_81
+PASS: AKMAG inteiros/big_82
+PASS: AKMAG inteiros/big_83
+PASS: AKMAG inteiros/big_84
+PASS: AKMAG inteiros/big_85
+PASS: AKMAG inteiros/big_86
+PASS: AKMAG inteiros/big_87
+PASS: AKMAG inteiros/big_88
+PASS: AKMAG inteiros/big_89
+PASS: AKMAG inteiros/big_90
+PASS: AKMAG inteiros/big_91
+PASS: AKMAG inteiros/big_92
+PASS: AKMAG inteiros/big_93
+PASS: AKMAG inteiros/big_94
+PASS: AKMAG inteiros/big_95
+PASS: AKMAG inteiros/big_96
+PASS: AKMAG inteiros/big_97
+PASS: AKMAG inteiros/big_98
+PASS: AKMAG inteiros/big_99
+PASS: AKMAG inteiros/big_100
+PASS: AKMAG inteiros/big_101
+PASS: AKMAG inteiros/big_102
+PASS: AKMAG inteiros/big_103
+PASS: AKMAG inteiros/big_104
+PASS: AKMAG inteiros/big_105
+PASS: AKMAG inteiros/big_106
+PASS: AKMAG inteiros/big_107
+PASS: AKMAG inteiros/big_108
+PASS: AKMAG inteiros/big_109
+PASS: AKMAG inteiros/big_110
+PASS: AKMAG inteiros/big_111
+PASS: AKMAG inteiros/big_112
+PASS: AKMAG inteiros/big_113
+PASS: AKMAG inteiros/big_114
+PASS: AKMAG inteiros/big_115
+PASS: AKMAG inteiros/big_116
+PASS: AKMAG inteiros/big_117
+PASS: AKMAG inteiros/big_118
+PASS: AKMAG inteiros/big_119
+PASS: AKMAG racionais/rat_0
+PASS: AKMAG racionais/rat_1
+PASS: AKMAG racionais/rat_2
+PASS: AKMAG racionais/rat_3
+PASS: AKMAG racionais/rat_4
+PASS: AKMAG racionais/rat_5
+PASS: AKMAG racionais/rat_6
+PASS: AKMAG racionais/rat_7
+PASS: AKMAG racionais/rat_8
+PASS: AKMAG racionais/rat_9
+PASS: AKMAG racionais/rat_10
+PASS: AKMAG racionais/rat_11
+PASS: AKMAG racionais/rat_12
+PASS: AKMAG racionais/rat_13
+PASS: AKMAG racionais/rat_14
+PASS: AKMAG racionais/rat_15
+PASS: AKMAG racionais/rat_16
+PASS: AKMAG racionais/rat_17
+PASS: AKMAG racionais/rat_18
+PASS: AKMAG racionais/rat_19
+PASS: AKMAG racionais/rat_20
+PASS: AKMAG racionais/rat_21
+PASS: AKMAG racionais/rat_22
+PASS: AKMAG racionais/rat_23
+PASS: AKMAG racionais/rat_24
+PASS: AKMAG racionais/rat_25
+PASS: AKMAG racionais/rat_26
+PASS: AKMAG racionais/rat_27
+PASS: AKMAG racionais/rat_28
+PASS: AKMAG racionais/rat_29
+PASS: AKMAG racionais/rat_30
+PASS: AKMAG racionais/rat_31
+PASS: AKMAG racionais/rat_32
+PASS: AKMAG racionais/rat_33
+PASS: AKMAG racionais/rat_34
+PASS: AKMAG racionais/rat_35
+PASS: AKMAG racionais/rat_36
+PASS: AKMAG racionais/rat_37
+PASS: AKMAG racionais/rat_38
+PASS: AKMAG racionais/rat_39
+PASS: AKMAG racionais/rat_40
+PASS: AKMAG racionais/rat_41
+PASS: AKMAG racionais/rat_42
+PASS: AKMAG racionais/rat_43
+PASS: AKMAG racionais/rat_44
+PASS: AKMAG racionais/rat_45
+PASS: AKMAG racionais/rat_46
+PASS: AKMAG racionais/rat_47
+PASS: AKMAG racionais/rat_48
+PASS: AKMAG racionais/rat_49
+PASS: AKMAG racionais/rat_50
+PASS: AKMAG racionais/rat_51
+PASS: AKMAG racionais/rat_52
+PASS: AKMAG racionais/rat_53
+PASS: AKMAG racionais/rat_54
+PASS: AKMAG racionais/rat_55
+PASS: AKMAG racionais/rat_56
+PASS: AKMAG racionais/rat_57
+PASS: AKMAG racionais/rat_58
+PASS: AKMAG racionais/rat_59
+PASS: AKMAG racionais/rat_60
+PASS: AKMAG racionais/rat_61
+PASS: AKMAG racionais/rat_62
+PASS: AKMAG racionais/rat_63
+PASS: AKMAG racionais/rat_64
+PASS: AKMAG racionais/rat_65
+PASS: AKMAG racionais/rat_66
+PASS: AKMAG racionais/rat_67
+PASS: AKMAG racionais/rat_68
+PASS: AKMAG racionais/rat_69
+PASS: AKMAG racionais/rat_70
+PASS: AKMAG racionais/rat_71
+PASS: AKMAG racionais/rat_72
+PASS: AKMAG racionais/rat_73
+PASS: AKMAG racionais/rat_74
+PASS: AKMAG racionais/rat_75
+PASS: AKMAG racionais/rat_76
+PASS: AKMAG racionais/rat_77
+PASS: AKMAG racionais/rat_78
+PASS: AKMAG racionais/rat_79
+PASS: AKMAG racionais/rat_80
+PASS: AKMAG racionais/rat_81
+PASS: AKMAG racionais/rat_82
+PASS: AKMAG racionais/rat_83
+PASS: AKMAG racionais/rat_84
+PASS: AKMAG racionais/rat_85
+PASS: AKMAG racionais/rat_86
+PASS: AKMAG racionais/rat_87
+PASS: AKMAG racionais/rat_88
+PASS: AKMAG racionais/rat_89
+PASS: AKMAG racionais/rat_90
+PASS: AKMAG racionais/rat_91
+PASS: AKMAG racionais/rat_92
+PASS: AKMAG racionais/rat_93
+PASS: AKMAG racionais/rat_94
+PASS: AKMAG racionais/rat_95
+PASS: AKMAG racionais/rat_96
+PASS: AKMAG racionais/rat_97
+PASS: AKMAG racionais/rat_98
+PASS: AKMAG racionais/rat_99
+PASS: AKMAG decimal/dec_0
+PASS: AKMAG decimal/dec_1
+PASS: AKMAG decimal/dec_2
+PASS: AKMAG decimal/dec_3
+PASS: AKMAG decimal/dec_4
+PASS: AKMAG decimal/dec_5
+PASS: AKMAG decimal/dec_6
+PASS: AKMAG decimal/dec_7
+PASS: AKMAG decimal/dec_8
+PASS: AKMAG decimal/dec_9
+PASS: AKMAG decimal/dec_10
+PASS: AKMAG decimal/dec_11
+PASS: AKMAG decimal/dec_12
+PASS: AKMAG decimal/dec_13
+PASS: AKMAG decimal/dec_14
+PASS: AKMAG decimal/dec_15
+PASS: AKMAG decimal/dec_16
+PASS: AKMAG decimal/dec_17
+PASS: AKMAG decimal/dec_18
+PASS: AKMAG decimal/dec_19
+PASS: AKMAG decimal/dec_20
+PASS: AKMAG decimal/dec_21
+PASS: AKMAG decimal/dec_22
+PASS: AKMAG decimal/dec_23
+PASS: AKMAG decimal/dec_24
+PASS: AKMAG decimal/dec_25
+PASS: AKMAG decimal/dec_26
+PASS: AKMAG decimal/dec_27
+PASS: AKMAG decimal/dec_28
+PASS: AKMAG decimal/dec_29
+PASS: AKMAG decimal/dec_30
+PASS: AKMAG decimal/dec_31
+PASS: AKMAG decimal/dec_32
+PASS: AKMAG decimal/dec_33
+PASS: AKMAG decimal/dec_34
+PASS: AKMAG decimal/dec_35
+PASS: AKMAG decimal/dec_36
+PASS: AKMAG decimal/dec_37
+PASS: AKMAG decimal/dec_38
+PASS: AKMAG decimal/dec_39
+PASS: AKMAG decimal/dec_40
+PASS: AKMAG decimal/dec_41
+PASS: AKMAG decimal/dec_42
+PASS: AKMAG decimal/dec_43
+PASS: AKMAG decimal/dec_44
+PASS: AKMAG decimal/dec_45
+PASS: AKMAG decimal/dec_46
+PASS: AKMAG decimal/dec_47
+PASS: AKMAG decimal/dec_48
+PASS: AKMAG decimal/dec_49
+PASS: AKMAG decimal/dec_50
+PASS: AKMAG decimal/dec_51
+PASS: AKMAG decimal/dec_52
+PASS: AKMAG decimal/dec_53
+PASS: AKMAG decimal/dec_54
+PASS: AKMAG decimal/dec_55
+PASS: AKMAG decimal/dec_56
+PASS: AKMAG decimal/dec_57
+PASS: AKMAG decimal/dec_58
+PASS: AKMAG decimal/dec_59
+PASS: AKMAG decimal/dec_60
+PASS: AKMAG decimal/dec_61
+PASS: AKMAG decimal/dec_62
+PASS: AKMAG decimal/dec_63
+PASS: AKMAG decimal/dec_64
+PASS: AKMAG decimal/dec_65
+PASS: AKMAG decimal/dec_66
+PASS: AKMAG decimal/dec_67
+PASS: AKMAG decimal/dec_68
+PASS: AKMAG decimal/dec_69
+PASS: AKMAG decimal/dec_70
+PASS: AKMAG decimal/dec_71
+PASS: AKMAG decimal/dec_72
+PASS: AKMAG decimal/dec_73
+PASS: AKMAG decimal/dec_74
+PASS: AKMAG decimal/dec_75
+PASS: AKMAG decimal/dec_76
+PASS: AKMAG decimal/dec_77
+PASS: AKMAG decimal/dec_78
+PASS: AKMAG decimal/dec_79
+PASS: AKCOMPLEX diferencial/cx_0_REAL
+PASS: AKCOMPLEX diferencial/cx_0_IMAG
+PASS: AKCOMPLEX diferencial/cx_1_REAL
+PASS: AKCOMPLEX diferencial/cx_1_IMAG
+PASS: AKCOMPLEX diferencial/cx_2_REAL
+PASS: AKCOMPLEX diferencial/cx_2_IMAG
+PASS: AKCOMPLEX diferencial/cx_3_REAL
+PASS: AKCOMPLEX diferencial/cx_3_IMAG
+PASS: AKCOMPLEX diferencial/cx_4_REAL
+PASS: AKCOMPLEX diferencial/cx_4_IMAG
+PASS: AKCOMPLEX diferencial/cx_5_REAL
+PASS: AKCOMPLEX diferencial/cx_5_IMAG
+PASS: AKCOMPLEX diferencial/cx_6_REAL
+PASS: AKCOMPLEX diferencial/cx_6_IMAG
+PASS: AKCOMPLEX diferencial/cx_7_REAL
+PASS: AKCOMPLEX diferencial/cx_7_IMAG
+PASS: AKCOMPLEX diferencial/cx_8_REAL
+PASS: AKCOMPLEX diferencial/cx_8_IMAG
+PASS: AKCOMPLEX diferencial/cx_9_REAL
+PASS: AKCOMPLEX diferencial/cx_9_IMAG
+PASS: AKCOMPLEX diferencial/cx_10_REAL
+PASS: AKCOMPLEX diferencial/cx_10_IMAG
+PASS: AKCOMPLEX diferencial/cx_11_REAL
+PASS: AKCOMPLEX diferencial/cx_11_IMAG
+PASS: AKCOMPLEX diferencial/cx_12_REAL
+PASS: AKCOMPLEX diferencial/cx_12_IMAG
+PASS: AKCOMPLEX diferencial/cx_13_REAL
+PASS: AKCOMPLEX diferencial/cx_13_IMAG
+PASS: AKCOMPLEX diferencial/cx_14_REAL
+PASS: AKCOMPLEX diferencial/cx_14_IMAG
+PASS: AKCOMPLEX diferencial/cx_15_REAL
+PASS: AKCOMPLEX diferencial/cx_15_IMAG
+PASS: AKCOMPLEX diferencial/cx_16_REAL
+PASS: AKCOMPLEX diferencial/cx_16_IMAG
+PASS: AKCOMPLEX diferencial/cx_17_REAL
+PASS: AKCOMPLEX diferencial/cx_17_IMAG
+PASS: AKCOMPLEX diferencial/cx_18_REAL
+PASS: AKCOMPLEX diferencial/cx_18_IMAG
+PASS: AKCOMPLEX diferencial/cx_19_REAL
+PASS: AKCOMPLEX diferencial/cx_19_IMAG
+PASS: AKCOMPLEX diferencial/cx_20_REAL
+PASS: AKCOMPLEX diferencial/cx_20_IMAG
+PASS: AKCOMPLEX diferencial/cx_21_REAL
+PASS: AKCOMPLEX diferencial/cx_21_IMAG
+PASS: AKCOMPLEX diferencial/cx_22_REAL
+PASS: AKCOMPLEX diferencial/cx_22_IMAG
+PASS: AKCOMPLEX diferencial/cx_23_REAL
+PASS: AKCOMPLEX diferencial/cx_23_IMAG
+PASS: AKCOMPLEX diferencial/cx_24_REAL
+PASS: AKCOMPLEX diferencial/cx_24_IMAG
+PASS: AKCOMPLEX diferencial/cx_25_REAL
+PASS: AKCOMPLEX diferencial/cx_25_IMAG
+PASS: AKCOMPLEX diferencial/cx_26_REAL
+PASS: AKCOMPLEX diferencial/cx_26_IMAG
+PASS: AKCOMPLEX diferencial/cx_27_REAL
+PASS: AKCOMPLEX diferencial/cx_27_IMAG
+PASS: AKCOMPLEX diferencial/cx_28_REAL
+PASS: AKCOMPLEX diferencial/cx_28_IMAG
+PASS: AKCOMPLEX diferencial/cx_29_REAL
+PASS: AKCOMPLEX diferencial/cx_29_IMAG
+PASS: AKCOMPLEX diferencial/cx_30_REAL
+PASS: AKCOMPLEX diferencial/cx_30_IMAG
+PASS: AKCOMPLEX diferencial/cx_31_REAL
+PASS: AKCOMPLEX diferencial/cx_31_IMAG
+PASS: AKCOMPLEX diferencial/cx_32_REAL
+PASS: AKCOMPLEX diferencial/cx_32_IMAG
+PASS: AKCOMPLEX diferencial/cx_33_REAL
+PASS: AKCOMPLEX diferencial/cx_33_IMAG
+PASS: AKCOMPLEX diferencial/cx_34_REAL
+PASS: AKCOMPLEX diferencial/cx_34_IMAG
+PASS: AKCOMPLEX diferencial/cx_35_REAL
+PASS: AKCOMPLEX diferencial/cx_35_IMAG
+PASS: AKCOMPLEX diferencial/cx_36_REAL
+PASS: AKCOMPLEX diferencial/cx_36_IMAG
+PASS: AKCOMPLEX diferencial/cx_37_REAL
+PASS: AKCOMPLEX diferencial/cx_37_IMAG
+PASS: AKCOMPLEX diferencial/cx_38_REAL
+PASS: AKCOMPLEX diferencial/cx_38_IMAG
+PASS: AKCOMPLEX diferencial/cx_39_REAL
+PASS: AKCOMPLEX diferencial/cx_39_IMAG
+PASS: AKCOMPLEX diferencial/cx_40_REAL
+PASS: AKCOMPLEX diferencial/cx_40_IMAG
+PASS: AKCOMPLEX diferencial/cx_41_REAL
+PASS: AKCOMPLEX diferencial/cx_41_IMAG
+PASS: AKCOMPLEX diferencial/cx_42_REAL
+PASS: AKCOMPLEX diferencial/cx_42_IMAG
+PASS: AKCOMPLEX diferencial/cx_43_REAL
+PASS: AKCOMPLEX diferencial/cx_43_IMAG
+PASS: AKCOMPLEX diferencial/cx_44_REAL
+PASS: AKCOMPLEX diferencial/cx_44_IMAG
+PASS: AKCOMPLEX diferencial/cx_45_REAL
+PASS: AKCOMPLEX diferencial/cx_45_IMAG
+PASS: AKCOMPLEX diferencial/cx_46_REAL
+PASS: AKCOMPLEX diferencial/cx_46_IMAG
+PASS: AKCOMPLEX diferencial/cx_47_REAL
+PASS: AKCOMPLEX diferencial/cx_47_IMAG
+PASS: AKCOMPLEX diferencial/cx_48_REAL
+PASS: AKCOMPLEX diferencial/cx_48_IMAG
+PASS: AKCOMPLEX diferencial/cx_49_REAL
+PASS: AKCOMPLEX diferencial/cx_49_IMAG
+PASS: AKCOMPLEX diferencial/cx_50_REAL
+PASS: AKCOMPLEX diferencial/cx_50_IMAG
+PASS: AKCOMPLEX diferencial/cx_51_REAL
+PASS: AKCOMPLEX diferencial/cx_51_IMAG
+PASS: AKCOMPLEX diferencial/cx_52_REAL
+PASS: AKCOMPLEX diferencial/cx_52_IMAG
+PASS: AKCOMPLEX diferencial/cx_53_REAL
+PASS: AKCOMPLEX diferencial/cx_53_IMAG
+PASS: AKCOMPLEX diferencial/cx_54_REAL
+PASS: AKCOMPLEX diferencial/cx_54_IMAG
+PASS: AKCOMPLEX diferencial/cx_55_REAL
+PASS: AKCOMPLEX diferencial/cx_55_IMAG
+PASS: AKCOMPLEX diferencial/cx_56_REAL
+PASS: AKCOMPLEX diferencial/cx_56_IMAG
+PASS: AKCOMPLEX diferencial/cx_57_REAL
+PASS: AKCOMPLEX diferencial/cx_57_IMAG
+PASS: AKCOMPLEX diferencial/cx_58_REAL
+PASS: AKCOMPLEX diferencial/cx_58_IMAG
+PASS: AKCOMPLEX diferencial/cx_59_REAL
+PASS: AKCOMPLEX diferencial/cx_59_IMAG
+PASS: AKCOMPLEX diferencial/cx_60_REAL
+PASS: AKCOMPLEX diferencial/cx_60_IMAG
+PASS: AKCOMPLEX diferencial/cx_61_REAL
+PASS: AKCOMPLEX diferencial/cx_61_IMAG
+PASS: AKCOMPLEX diferencial/cx_62_REAL
+PASS: AKCOMPLEX diferencial/cx_62_IMAG
+PASS: AKCOMPLEX diferencial/cx_63_REAL
+PASS: AKCOMPLEX diferencial/cx_63_IMAG
+PASS: AKCOMPLEX diferencial/cx_64_REAL
+PASS: AKCOMPLEX diferencial/cx_64_IMAG
+PASS: AKCOMPLEX diferencial/cx_65_REAL
+PASS: AKCOMPLEX diferencial/cx_65_IMAG
+PASS: AKCOMPLEX diferencial/cx_66_REAL
+PASS: AKCOMPLEX diferencial/cx_66_IMAG
+PASS: AKCOMPLEX diferencial/cx_67_REAL
+PASS: AKCOMPLEX diferencial/cx_67_IMAG
+PASS: AKCOMPLEX diferencial/cx_68_REAL
+PASS: AKCOMPLEX diferencial/cx_68_IMAG
+PASS: AKCOMPLEX diferencial/cx_69_REAL
+PASS: AKCOMPLEX diferencial/cx_69_IMAG
+PASS: AKCOMPLEX diferencial/cx_70_REAL
+PASS: AKCOMPLEX diferencial/cx_70_IMAG
+PASS: AKCOMPLEX diferencial/cx_71_REAL
+PASS: AKCOMPLEX diferencial/cx_71_IMAG
+PASS: AKCOMPLEX diferencial/cx_72_REAL
+PASS: AKCOMPLEX diferencial/cx_72_IMAG
+PASS: AKCOMPLEX diferencial/cx_73_REAL
+PASS: AKCOMPLEX diferencial/cx_73_IMAG
+PASS: AKCOMPLEX diferencial/cx_74_REAL
+PASS: AKCOMPLEX diferencial/cx_74_IMAG
+PASS: AKCOMPLEX diferencial/cx_75_REAL
+PASS: AKCOMPLEX diferencial/cx_75_IMAG
+PASS: AKCOMPLEX diferencial/cx_76_REAL
+PASS: AKCOMPLEX diferencial/cx_76_IMAG
+PASS: AKCOMPLEX diferencial/cx_77_REAL
+PASS: AKCOMPLEX diferencial/cx_77_IMAG
+PASS: AKCOMPLEX diferencial/cx_78_REAL
+PASS: AKCOMPLEX diferencial/cx_78_IMAG
+PASS: AKCOMPLEX diferencial/cx_79_REAL
+PASS: AKCOMPLEX diferencial/cx_79_IMAG
+PASS: AKMAG fronteiras/fac_0
+PASS: AKMAG fronteiras/fac_1
+PASS: AKMAG fronteiras/fac_2
+PASS: AKMAG fronteiras/fac_20
+PASS: AKMAG fronteiras/fac_21
+PASS: AKMAG fronteiras/fac_100
+PASS: AKMAG fronteiras/fac_500
+PASS: AKMAG fronteiras/fac_1000
+PASS: AKMAG fronteiras/pow_0
+PASS: AKMAG fronteiras/pow_1
+PASS: AKMAG fronteiras/pow_63
+PASS: AKMAG fronteiras/pow_256
+PASS: AKMAG fronteiras/pow_1024
+PASS: AKMAG fronteiras/pow_4096
+PASS: AKMAG arredondamento/tie_0
+PASS: AKMAG arredondamento/tie_1
+PASS: AKMAG arredondamento/tie_2
+PASS: AKMAG arredondamento/tie_3
+PASS: AKMAG arredondamento/tie_4
+PASS: AKMAG arredondamento/tie_5
+PASS: AKMAG arredondamento/tie_6
+PASS: AKMAG arredondamento/tie_7
+PASS: AKMAG arredondamento/tie_8
+PASS: AKMAG arredondamento/tie_9
+PASS: alpha6 exatos/exact_0
+PASS: alpha6 exatos/exact_1
+PASS: alpha6 exatos/exact_2
+PASS: alpha6 exatos/exact_3
+PASS: alpha6 exatos/exact_4
+PASS: alpha6 exatos/exact_5
+PASS: AKCOMPLEX fronteiras/arg_i
+PASS: AKMAG GC/advanced_memory_reuse
+PASS: alpha6 runtime/adv_err_0
+PASS: alpha6 runtime/adv_err_1
+PASS: alpha6 runtime/adv_err_2
+PASS: alpha6 runtime/adv_err_3
+PASS: alpha6 runtime/adv_err_4
+PASS: alpha6 runtime/adv_err_5
+PASS: alpha6 runtime/adv_err_6
+PASS: alpha6 runtime/adv_err_7
+PASS: alpha6 runtime/adv_err_8
+PASS: alpha6 runtime/adv_err_9
+PASS: alpha6 runtime/adv_err_10
+PASS: alpha6 runtime/adv_err_11
+PASS: alpha6 runtime/adv_err_12
+PASS: compilacao negativa/adv_bad_0
+PASS: compilacao negativa/adv_bad_1
+PASS: compilacao negativa/adv_bad_2
+PASS: compilacao negativa/adv_bad_3
+PASS: compilacao negativa/adv_bad_4
+PASS: compilacao negativa/adv_bad_5
+PASS: alpha6 funcoes/typed_return
+
+SUMMARY: 2167 / 2167 passed; failures: 0
+inteiros diferenciais: 80/80
+precedencia: 25/25
+fronteiras inteiras: 13/13
+erros inteiros: 11/11
+double diferencial: 50/50
+biblioteca MATH: 58/58
+conversoes: 17/17
+arrays: 35/35
+funcoes: 8/8
+controle: 3/3
+strings: 9/9
+FILE: 14/14
+entrada: 17/17
+compilacao negativa: 35/35
+fuzz truncamento: 30/30
+AKTRIX produto: 60/60
+AKTRIX soma subtracao: 50/50
+AKTRIX transposta: 35/35
+AKTRIX determinante: 45/45
+AKTRIX sistemas: 45/45
+AKTRIX inversa: 40/40
+AKTRIX vetores: 80/80
+AKTRIX dimensoes: 10/10
+AKTRIX integracao: 12/12
+AKTRIX compilacao negativa: 13/13
+AKTRIX runtime negativo: 16/16
+AKTRIX GC: 1/1
+aliases alpha4: 4/4
+conformidade sintatica: 14/14
+AKSTAT diferencial: 404/404
+AKSTAT bivariada: 96/96
+AKPROB combinatoria: 91/91
+AKPROB distribuicoes: 120/120
+AKRAND reproducibilidade: 72/72
+AKRAND propriedades: 8/8
+alpha5 erros: 31/31
+alpha5 compilacao negativa: 8/8
+alpha5 integracao: 1/1
+AKMAG inteiros: 120/120
+AKMAG racionais: 100/100
+AKMAG decimal: 80/80
+AKCOMPLEX diferencial: 160/160
+AKMAG fronteiras: 14/14
+AKMAG arredondamento: 10/10
+alpha6 exatos: 6/6
+AKCOMPLEX fronteiras: 1/1
+AKMAG GC: 1/1
+alpha6 runtime: 13/13
+alpha6 funcoes: 1/1

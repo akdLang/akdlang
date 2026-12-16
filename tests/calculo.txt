@@ -1,0 +1,6 @@
+Soma: 17
+Produto: 60
+Divisao inteira: 2
+Resto: 2
+Quadrado: 144
+Valor absoluto: 42

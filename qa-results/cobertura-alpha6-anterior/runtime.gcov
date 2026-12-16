@@ -1,0 +1,1528 @@
+        -:    0:Source:/tmp/ak6/akade-alpha6/runtime.c
+        -:    0:Graph:/tmp/tmp.EdMKcYza1f/runtime.gcno
+        -:    0:Data:/tmp/tmp.EdMKcYza1f/runtime.gcda
+        -:    0:Runs:2099
+        -:    1:/* Akade statically linked native runtime; built into each output ELF. */
+        -:    2:#define _POSIX_C_SOURCE 200809L
+        -:    3:#include <stdint.h>
+        -:    4:#include <sys/stat.h>
+        -:    5:#include <unistd.h>
+        -:    6:#include <stdio.h>
+        -:    7:#include <stdlib.h>
+        -:    8:#include <math.h>
+        -:    9:#include <complex.h>
+        -:   10:#include <gmp.h>
+        -:   11:#include <string.h>
+        -:   12:#include <errno.h>
+        -:   13:#include <inttypes.h>
+        -:   14:#include <limits.h>
+        -:   15:#define ENTRY 0x10000000UL
+function d called 326568 returned 100% blocks executed 100%
+   326568:   16:static double d(uint64_t x){double v;memcpy(&v,&x,8);return v;}
+function bits called 327639 returned 100% blocks executed 100%
+   327639:   17:static uint64_t bits(double v){uint64_t x;memcpy(&x,&v,8);return x;}
+        -:   18:uint64_t ak_line=0;
+        -:   19:const char* ak_source=NULL;
+function fail called 119 returned 0% blocks executed 100%
+      119:   20:static void fail(const char*s){fprintf(stderr,"Akade runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
+call    0 returned 119
+branch  1 taken 119 (fallthrough)
+branch  2 taken 0
+branch  3 taken 119 (fallthrough)
+branch  4 taken 0
+call    5 returned 119
+        -:   21:typedef struct { size_t r,c; uint64_t v[]; } Mat;
+        -:   22:static void adv_show(FILE*,uint64_t,uint64_t);
+function debug_number called 0 returned 0% blocks executed 0%
+    #####:   23:static void debug_number(FILE* out,uint64_t v,int ty){if(ty==0)fprintf(out,"%" PRId64,(int64_t)v);else fprintf(out,"%.17g",d(v));}
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+call    3 never executed
+call    4 never executed
+        -:   24:/* Native statement-boundary debugger: private pipes 3 (commands), 4 (events). */
+function ak_debug_point called 0 returned 0% blocks executed 0%
+    #####:   25:uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
+        -:   26: static FILE *cmd,*evt; static int init;
+    #####:   27: if(!init){init=1;cmd=fdopen(3,"r");evt=fdopen(4,"w");if(!cmd||!evt)fail("debug requer adaptador Akade no VS Code");}
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+call    3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed
+call    8 never executed
+    #####:   28: fflush(stdout);const char* nl=strchr(desc,'\n');if(!nl)fail("metadados debug invalidos");
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+call    3 never executed
+    #####:   29: fprintf(evt,"STOP\t%" PRIu64 "\t%" PRIuPTR "\t%.*s\n",line,frame,(int)(nl-desc),desc);
+call    0 never executed
+    #####:   30: const char* p=nl+1;while(*p){char name[256];int off,ty,count,n=0;if(sscanf(p,"%255s %d %d %d%n",name,&off,&ty,&count,&n)!=4||n<=0)break;
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed
+branch  5 never executed (fallthrough)
+    #####:   31: uint64_t v=0;memcpy(&v,(const void*)(frame+off),8);fprintf(evt,"VAR\t%s\t%d\t",name,ty);
+call    0 never executed
+    #####:   32: if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed
+call    5 never executed
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed
+branch  9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed (fallthrough)
+branch 12 never executed
+call   13 never executed
+    #####:   33: else if(ty<=2)debug_number(evt,v,ty);
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+    #####:   34: else if(ty==3){const unsigned char* q=(const unsigned char*)(uintptr_t)v;fputc('"',evt);int i=0;if(q)for(;i<80&&q[i];i++){unsigned char c=q[i];if(c=='"'||c=='\\')fprintf(evt,"\\%c",c);else if(c<32||c>=127)fprintf(evt,"\\x%02x",c);else fputc(c,evt);}if(q&&i==80&&q[i])fputs("...",evt);fputc('"',evt);}
+branch  0 never executed (fallthrough)
+branch  1 never executed
+call    2 never executed
+branch  3 never executed (fallthrough)
+branch  4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed
+call    9 never executed
+branch 10 never executed (fallthrough)
+branch 11 never executed
+branch 12 never executed (fallthrough)
+branch 13 never executed
+call   14 never executed
+call   15 never executed
+branch 16 never executed (fallthrough)
+branch 17 never executed
+branch 18 never executed
+branch 19 never executed (fallthrough)
+branch 20 never executed (fallthrough)
+branch 21 never executed
+branch 22 never executed (fallthrough)
+branch 23 never executed
+branch 24 never executed (fallthrough)
+branch 25 never executed
+call   26 never executed
+call   27 never executed
+    #####:   35: else if(v&&(ty==6||ty==7)){const Mat* m=(const Mat*)(uintptr_t)v;size_t n=m->r*m->c;fprintf(evt,"[%zu x %zu] {",m->r,m->c);for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,m->v[i],2);}fputs(n>8?", ...}":"}",evt);}
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+branch  4 never executed (fallthrough)
+branch  5 never executed
+call    6 never executed
+branch  7 never executed (fallthrough)
+branch  8 never executed
+call    9 never executed
+call   10 never executed
+branch 11 never executed (fallthrough)
+branch 12 never executed
+branch 13 never executed
+branch 14 never executed (fallthrough)
+branch 15 never executed (fallthrough)
+branch 16 never executed
+call   17 never executed
+    #####:   36: else if(ty>=8&&ty<=10)adv_show(evt,v,ty);else fprintf(evt,"%s",v?"<referencia>":"<nulo>");fputc('\n',evt);p=strchr(p,'\n');if(!p)break;p++;}
+branch  0 never executed (fallthrough)
+branch  1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed
+call    7 never executed
+call    8 never executed
+branch  9 never executed (fallthrough)
+branch 10 never executed
+    #####:   37: fputs("END\n",evt);if(fflush(evt))exit(2);char buf[64];if(!fgets(buf,sizeof buf,cmd))exit(0);if(strcmp(buf,"go\n"))exit(0);return 0;
+call    0 never executed
+call    1 never executed
+branch  2 never executed (fallthrough)
+branch  3 never executed
+call    4 never executed
+call    5 never executed
+branch  6 never executed (fallthrough)
+branch  7 never executed
+call    8 never executed
+branch  9 never executed (fallthrough)
+branch 10 never executed
+call   11 never executed
+        -:   38:}
+function ak_convert called 116755 returned 100% blocks executed 94%
+  116755*:   39:uint64_t ak_convert(uint64_t x,uint64_t from,uint64_t to){if(from==to)return x; if(to==0){double v=d(x);if(!isfinite(v)||v>=0x1p63||v< -0x1p63)fail("conversao para Int fora do intervalo");return (uint64_t)(int64_t)v;}double v=from==0?(double)(int64_t)x:d(x);return bits(to==1?(double)(float)v:v);}
+branch  0 taken 0 (fallthrough)
+branch  1 taken 116755
+branch  2 taken 12 (fallthrough)
+branch  3 taken 116743
+call    4 returned 12
+branch  5 taken 10 (fallthrough)
+branch  6 taken 2
+branch  7 taken 8 (fallthrough)
+branch  8 taken 2
+branch  9 taken 1 (fallthrough)
+branch 10 taken 7
+call   11 returned 0
+branch 12 taken 116724 (fallthrough)
+branch 13 taken 19
+call   14 returned 19
+branch 15 taken 17 (fallthrough)
+branch 16 taken 116726
+call   17 returned 116743
+function ak_binary called 103158 returned 100% blocks executed 90%
+  103158*:   40:uint64_t ak_binary(uint64_t x,uint64_t y,uint64_t op,uint64_t type){double a=d(x),b=d(y),v=0;switch(op){case 0:v=a+b;break;case 1:v=a-b;break;case 2:v=a*b;break;case 3:v=a/b;break;case 4:v=pow(a,b);break;case 5:return a==b;case 6:return a!=b;case 7:return a<b;case 8:return a<=b;case 9:return a>b;case 10:return a>=b;default:fail("operador invalido");}return bits(type==1?(double)(float)v:v);}
+call    0 returned 103158
+call    1 returned 103158
+branch  2 taken 41331
+branch  3 taken 20725
+branch  4 taken 622
+branch  5 taken 38
+branch  6 taken 20310
+branch  7 taken 29
+branch  8 taken 7
+branch  9 taken 10093
+branch 10 taken 0
+branch 11 taken 3
+branch 12 taken 10000
+branch 13 taken 0
+call   14 never executed
+branch 15 taken 2 (fallthrough)
+branch 16 taken 83024
+call   17 returned 83026
+function ak_intop called 119501 returned 100% blocks executed 95%
+  119501*:   41:uint64_t ak_intop(uint64_t ux,uint64_t uy,uint64_t op){int64_t x=(int64_t)ux,y=(int64_t)uy,r=0;int bad=0;switch(op){case 0:bad=__builtin_add_overflow(x,y,&r);break;case 1:bad=__builtin_sub_overflow(x,y,&r);break;case 2:bad=__builtin_mul_overflow(x,y,&r);break;case 3:case 4:if(!y)fail("divisao Int por zero");if(x==INT64_MIN&&y==-1)fail("overflow Int");r=op==3?x/y:x%y;break;default:fail("operador Int invalido");}if(bad)fail("overflow Int");return (uint64_t)r;}
+branch  0 taken 58302
+branch  1 taken 49161
+branch  2 taken 6426
+branch  3 taken 5612
+branch  4 taken 0
+branch  5 taken 3 (fallthrough)
+branch  6 taken 5609
+call    7 returned 0
+branch  8 taken 3 (fallthrough)
+branch  9 taken 5606
+branch 10 taken 3 (fallthrough)
+branch 11 taken 0
+call   12 returned 0
+branch 13 taken 10 (fallthrough)
+branch 14 taken 5596
+call   15 never executed
+branch 16 taken 12 (fallthrough)
+branch 17 taken 119483
+call   18 returned 0
+function ak_ineg called 26991 returned 100% blocks executed 100%
+    26991:   42:uint64_t ak_ineg(uint64_t x){return ak_intop(0,x,1);}
+call    0 returned 26988
+function ak_iabs called 3 returned 67% blocks executed 80%
+       3*:   43:uint64_t ak_iabs(uint64_t x){return (int64_t)x<0?ak_ineg(x):x;}
+branch  0 taken 3 (fallthrough)
+branch  1 taken 0
+call    2 returned 2
+function ak_ipow called 11 returned 73% blocks executed 100%
+       39:   44:uint64_t ak_ipow(uint64_t x,uint64_t y){if((int64_t)y<0)fail("expoente Int negativo; use Double");uint64_t r=1;while(y){if(y&1)r=ak_intop(r,x,2);y>>=1;if(y)x=ak_intop(x,x,2);}return r;}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 10
+call    2 returned 0
+branch  3 taken 21 (fallthrough)
+branch  4 taken 9
+call    5 returned 19
+branch  6 taken 21 (fallthrough)
+branch  7 taken 7
+call    8 returned 21
+branch  9 taken 30
+branch 10 taken 8 (fallthrough)
+function ak_index called 238 returned 94% blocks executed 100%
+      238:   45:uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de array fora dos limites");return x;}
+branch  0 taken 231 (fallthrough)
+branch  1 taken 7
+branch  2 taken 8 (fallthrough)
+branch  3 taken 223
+call    4 returned 0
+function str called 9045 returned 100% blocks executed 100%
+     9045:   46:static const char* str(uint64_t p){return p?(const char*)(uintptr_t)p:"";}
+branch  0 taken 9044 (fallthrough)
+branch  1 taken 1
+        -:   47:static size_t str_bytes=0;
+        -:   48:#define STR_LIMIT (64UL*1024*1024)
+function str_alloc called 116 returned 100% blocks executed 67%
+     116*:   49:static char* str_alloc(size_t n){if(n>STR_LIMIT-str_bytes)fail("limite de memoria Str excedido");char*p=malloc(n);if(!p)fail("memoria Str insuficiente");str_bytes+=n;return p;}
+branch  0 taken 0 (fallthrough)
+branch  1 taken 116
+call    2 never executed
+branch  3 taken 0 (fallthrough)
+branch  4 taken 116
+call    5 never executed
+function str_copy called 18 returned 94% blocks executed 100%
+       18:   50:static uint64_t str_copy(const char*s,size_t n){if(memchr(s,0,n))fail("FILE contem byte NUL; apenas texto");char*p=str_alloc(n+1);memcpy(p,s,n);p[n]=0;return (uintptr_t)p;}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 17
+call    2 returned 0
+call    3 returned 17
+function ak_string called 14 returned 100% blocks executed 92%
+      14*:   51:uint64_t ak_string(uint64_t x,uint64_t y,uint64_t op){const char*a=str(x),*b=str(y);if(op==1)return strcmp(a,b)==0;if(op==2)return strcmp(a,b)!=0;size_t n=strlen(a),m=strlen(b);if(n>STR_LIMIT||m>STR_LIMIT||n+m>=STR_LIMIT)fail("Str muito longa");char*p=str_alloc(n+m+1);memcpy(p,a,n);memcpy(p+n,b,m+1);return (uintptr_t)p;}
+call    0 returned 14
+call    1 returned 14
+branch  2 taken 3 (fallthrough)
+branch  3 taken 11
+branch  4 taken 2 (fallthrough)
+branch  5 taken 9
+branch  6 taken 9 (fallthrough)
+branch  7 taken 0
+branch  8 taken 9 (fallthrough)
+branch  9 taken 0
+branch 10 taken 0 (fallthrough)
+branch 11 taken 9
+call   12 never executed
+call   13 returned 9
+        -:   52:/* Handles are never reused, even after close. Max 256 open streams. */
+        -:   53:static struct {uint64_t id;FILE*f;} handles[256];static uint64_t next_id=1;
+function handle called 59 returned 95% blocks executed 90%
+     571*:   54:static int handle(uint64_t id){if(id)for(int i=0;i<256;i++)if(handles[i].id==id&&handles[i].f)return i;fail("File nulo ou fechado");return -1;}
+branch  0 taken 58 (fallthrough)
+branch  1 taken 1
+branch  2 taken 56 (fallthrough)
+branch  3 taken 512
+branch  4 taken 56 (fallthrough)
+branch  5 taken 0
+branch  6 taken 568
+branch  7 taken 2 (fallthrough)
+call    8 returned 0
+function ak_file called 61 returned 93% blocks executed 80%
+       61:   55:uint64_t ak_file(uint64_t x,uint64_t y,uint64_t op){FILE*f;int i;const char*s;struct stat st;
+      61*:   56: switch(op){case 0:s=str(y);if(strcmp(s,"r")&&strcmp(s,"w")&&strcmp(s,"a"))return 0;for(i=0;i<256&&handles[i].f;i++);if(i==256)return 0;f=fopen(str(x),s);if(!f)return 0;handles[i].f=f;handles[i].id=next_id++;return handles[i].id;
+branch  0 taken 19
+branch  1 taken 16
+branch  2 taken 5
+branch  3 taken 5
+branch  4 taken 10
+branch  5 taken 2
+branch  6 taken 4
+branch  7 taken 0
+call    8 returned 19
+branch  9 taken 6 (fallthrough)
+branch 10 taken 13
+branch 11 taken 2 (fallthrough)
+branch 12 taken 4
+branch 13 taken 1 (fallthrough)
+branch 14 taken 1
+branch 15 taken 18 (fallthrough)
+branch 16 taken 0
+branch 17 taken 0
+branch 18 taken 18 (fallthrough)
+branch 19 taken 0 (fallthrough)
+branch 20 taken 18
+call   21 returned 18
+call   22 returned 18
+branch 23 taken 1 (fallthrough)
+branch 24 taken 17
+       16:   57: case 1:i=handle(x);f=handles[i].f;handles[i].f=NULL;handles[i].id=0;return fclose(f)==0;
+call    0 returned 16
+call    1 returned 16
+      20*:   58: case 2:{f=handles[handle(x)].f;size_t n=0,cap=4096;char*p=malloc(cap);if(!p)fail("memoria insuficiente");int c;while((c=fgetc(f))!=EOF){if(n==cap){if(cap>=STR_LIMIT){free(p);fail("arquivo excede limite Str");}cap*=2;char*q=realloc(p,cap);if(!q){free(p);fail("memoria insuficiente");}p=q;}p[n++]=(char)c;}if(ferror(f)){free(p);fail("erro de leitura");}uint64_t r=str_copy(p,n);free(p);return r;}
+call    0 returned 3
+branch  1 taken 0 (fallthrough)
+branch  2 taken 3
+call    3 never executed
+branch  4 taken 0 (fallthrough)
+branch  5 taken 15
+branch  6 never executed (fallthrough)
+branch  7 never executed
+call    8 never executed
+branch  9 never executed (fallthrough)
+branch 10 never executed
+call   11 never executed
+call   12 returned 18
+branch 13 taken 15
+branch 14 taken 3 (fallthrough)
+call   15 returned 3
+branch 16 taken 0 (fallthrough)
+branch 17 taken 3
+call   18 never executed
+call   19 returned 2
+       5*:   59: case 3:f=handles[handle(x)].f;s=str(y);{size_t n=strlen(s);if(fwrite(s,1,n,f)!=n||fflush(f))fail("erro de escrita FILE");return n;}
+call    0 returned 4
+call    1 returned 4
+call    2 returned 4
+branch  3 taken 4 (fallthrough)
+branch  4 taken 0
+call    5 returned 4
+branch  6 taken 0 (fallthrough)
+branch  7 taken 4
+call    8 never executed
+      10*:   60: case 4:f=handles[handle(x)].f;{int c=fgetc(f);if(c==EOF){if(ferror(f))fail("erro de leitura");return 1;}if(ungetc(c,f)==EOF)fail("erro de leitura");return 0;}
+call    0 returned 10
+call    1 returned 10
+branch  2 taken 8 (fallthrough)
+branch  3 taken 2
+call    4 returned 8
+branch  5 taken 0 (fallthrough)
+branch  6 taken 8
+call    7 never executed
+call    8 returned 2
+branch  9 taken 0 (fallthrough)
+branch 10 taken 2
+call   11 never executed
+        2:   61: case 5:return unlink(str(x))==0;
+call    0 returned 2
+call    1 returned 2
+        4:   62: case 6:return stat(str(x),&st)==0&&S_ISREG(st.st_mode);
+call    0 returned 4
+call    1 returned 4
+branch  2 taken 3 (fallthrough)
+branch  3 taken 1
+branch  4 taken 3 (fallthrough)
+branch  5 taken 0
+    #####:   63: default:fail("operacao FILE invalida");}return 0;}
+call    0 never executed
+function ak_readline called 23 returned 100% blocks executed 85%
+   10086*:   64:uint64_t ak_readline(uint64_t h,uint64_t* out){FILE*f=handles[handle(h)].f;size_t n=0,cap=256;char*p=malloc(cap);if(!p)fail("memoria insuficiente");int c;while((c=fgetc(f))!=EOF&&c!='\n'){if(n==cap){if(cap>=STR_LIMIT){free(p);fail("linha excede limite Str");}cap*=2;char*q=realloc(p,cap);if(!q){free(p);fail("memoria insuficiente");}p=q;}p[n++]=(char)c;}if(ferror(f)){free(p);fail("erro de leitura");}if(c==EOF&&!n){free(p);*out=0;return 0;}if(n&&p[n-1]=='\r')n--;*out=str_copy(p,n);free(p);return 1;}
+call    0 returned 23
+branch  1 taken 0 (fallthrough)
+branch  2 taken 23
+call    3 never executed
+branch  4 taken 6 (fallthrough)
+branch  5 taken 10057
+branch  6 taken 0 (fallthrough)
+branch  7 taken 6
+call    8 never executed
+branch  9 taken 0 (fallthrough)
+branch 10 taken 6
+call   11 never executed
+call   12 returned 10086
+branch 13 taken 10075 (fallthrough)
+branch 14 taken 11
+branch 15 taken 10063
+branch 16 taken 12 (fallthrough)
+call   17 returned 23
+branch 18 taken 0 (fallthrough)
+branch 19 taken 23
+call   20 never executed
+branch 21 taken 11 (fallthrough)
+branch 22 taken 12
+branch 23 taken 8 (fallthrough)
+branch 24 taken 3
+branch 25 taken 12 (fallthrough)
+branch 26 taken 3
+branch 27 taken 2 (fallthrough)
+branch 28 taken 10
+call   29 returned 15
+        -:   65:
+function ak_truth called 3 returned 100% blocks executed 83%
+       3*:   66:uint64_t ak_truth(uint64_t x,uint64_t type){return type?d(x)!=0.0:x!=0;}
+branch  0 taken 3 (fallthrough)
+branch  1 taken 0
+call    2 returned 3
+function ak_print called 1971 returned 100% blocks executed 100%
+     1971:   67:uint64_t ak_print(uint64_t x,uint64_t type){if(type==3)fputs(str(x),stdout);else if(type==0)printf("%" PRId64,(int64_t)x);else printf(type==1?"%.9g":"%.17g",d(x));return 0;}
+branch  0 taken 223 (fallthrough)
+branch  1 taken 1748
+call    2 returned 223
+call    3 returned 223
+branch  4 taken 640 (fallthrough)
+branch  5 taken 1108
+call    6 returned 640
+call    7 returned 1108
+branch  8 taken 10 (fallthrough)
+branch  9 taken 1098
+call   10 returned 1108
+function ak_text called 2207 returned 100% blocks executed 80%
+    2207*:   68:uint64_t ak_text(const char*s,uint64_t n){if(fwrite(s,1,n,stdout)!=n)fail("erro de escrita");return 0;}
+call    0 returned 2207
+branch  1 taken 0 (fallthrough)
+branch  2 taken 2207
+call    3 never executed
+function ak_input called 27 returned 48% blocks executed 100%
+       27:   69:uint64_t ak_input(uint64_t type){char s[256],*end;fflush(stdout);if(scanf("%255s",s)!=1)fail("entrada ausente");if(strlen(s)==255)fail("entrada muito longa");errno=0;if(type==0){long long x=strtoll(s,&end,10);if(errno||end==s||*end)fail("entrada Int invalida");return (uint64_t)x;}double x=type==1?(double)strtof(s,&end):strtod(s,&end);if(errno||end==s||*end||!isfinite(x))fail("entrada decimal invalida");return bits(x);}
+call    0 returned 27
+call    1 returned 27
+branch  2 taken 2 (fallthrough)
+branch  3 taken 25
+call    4 returned 0
+branch  5 taken 1 (fallthrough)
+branch  6 taken 24
+call    7 returned 0
+branch  8 taken 13 (fallthrough)
+branch  9 taken 11
+call   10 returned 13
+branch 11 taken 11 (fallthrough)
+branch 12 taken 2
+branch 13 taken 9 (fallthrough)
+branch 14 taken 2
+branch 15 taken 2 (fallthrough)
+branch 16 taken 7
+call   17 returned 0
+branch 18 taken 1 (fallthrough)
+branch 19 taken 10
+call   20 returned 1
+call   21 returned 10
+branch 22 taken 10 (fallthrough)
+branch 23 taken 1
+branch 24 taken 9 (fallthrough)
+branch 25 taken 1
+branch 26 taken 8 (fallthrough)
+branch 27 taken 1
+branch 28 taken 2 (fallthrough)
+branch 29 taken 6
+call   30 returned 0
+call   31 returned 6
+function ak_math called 1084 returned 100% blocks executed 95%
+    1084*:   70:uint64_t ak_math(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y),v=0;switch(op){case 0:v=sqrt(a);break;case 1:v=sin(a);break;case 2:v=cos(a);break;case 3:v=tan(a);break;case 4:v=log(a);break;case 5:v=log10(a);break;case 6:v=exp(a);break;case 7:v=fabs(a);break;case 8:v=pow(a,b);break;case 9:v=floor(a);break;case 10:v=ceil(a);break;case 11:return isfinite(a)!=0;case 12:return isnan(a)!=0;default:fail("funcao matematica invalida");}return bits(v);}
+call    0 returned 1084
+call    1 returned 1084
+branch  2 taken 16
+branch  3 taken 7
+branch  4 taken 6
+branch  5 taken 5
+branch  6 taken 5
+branch  7 taken 7
+branch  8 taken 308
+branch  9 taken 708
+branch 10 taken 6
+branch 11 taken 5
+branch 12 taken 5
+branch 13 taken 4
+branch 14 taken 2
+branch 15 taken 0
+call   16 never executed
+call   17 returned 1078
+function main called 2099 returned 94% blocks executed 100%
+     2099:   71:int main(void){int64_t (*entry)(void)=(void*)ENTRY;return (int)entry();}
+call    0 returned 1980
+        -:   72:
+        -:   73:/* AKTRIX: binary64, mutable reference semantics, bounded lifetime allocations. */
+        -:   74:
+        -:   75:static size_t mat_bytes;
+        -:   76:#define MAT_LIMIT (64UL*1024*1024)
+function mat called 20427 returned 100% blocks executed 100%
+    20427:   77:static Mat* mat(uint64_t h){if(!h)fail("Matrix/Vector nao inicializado");return (Mat*)(uintptr_t)h;}
+branch  0 taken 2 (fallthrough)
+branch  1 taken 20425
+call    2 returned 0
+function mat_new called 2655 returned 100% blocks executed 92%
+     2655:   78:static Mat* mat_new(uint64_t r,uint64_t c){
+     2655:   79: if(!r||!c||r>8192||c>8192||r*c>8192)fail("dimensao Matrix/Vector invalida");
+branch  0 taken 2655 (fallthrough)
+branch  1 taken 0
+branch  2 taken 2655 (fallthrough)
+branch  3 taken 0
+branch  4 taken 2654 (fallthrough)
+branch  5 taken 1
+branch  6 taken 2654 (fallthrough)
+branch  7 taken 0
+branch  8 taken 2 (fallthrough)
+branch  9 taken 2652
+call   10 returned 0
+     2652:   80: size_t n=sizeof(Mat)+r*c*sizeof(uint64_t);if(n>MAT_LIMIT-mat_bytes)fail("limite de memoria AKTRIX excedido");
+branch  0 taken 1 (fallthrough)
+branch  1 taken 2651
+call    2 returned 0
+    2651*:   81: Mat*m=calloc(1,n);if(!m)fail("memoria AKTRIX insuficiente");m->r=r;m->c=c;mat_bytes+=n;return m;
+branch  0 taken 0 (fallthrough)
+branch  1 taken 2651
+call    2 never executed
+        -:   82:}
+function mh called 2651 returned 100% blocks executed 100%
+     2651:   83:static uint64_t mh(Mat*m){return (uintptr_t)m;}
+function ak_matnew called 1305 returned 100% blocks executed 100%
+     1305:   84:uint64_t ak_matnew(uint64_t r,uint64_t c){return mh(mat_new(r,c));}
+call    0 returned 1305
+call    1 returned 1305
+function ak_mataddr called 17979 returned 100% blocks executed 100%
+    17979:   85:uint64_t ak_mataddr(uint64_t h,uint64_t i,uint64_t j){Mat*m=mat(h);if(i>=m->r||j>=m->c)fail("indice Matrix/Vector fora dos limites");return (uintptr_t)&m->v[i*m->c+j];}
+call    0 returned 17979
+branch  1 taken 17977 (fallthrough)
+branch  2 taken 2
+branch  3 taken 1 (fallthrough)
+branch  4 taken 17976
+call    5 returned 0
+function mg called 11780 returned 100% blocks executed 100%
+    11780:   86:static double mg(const Mat*m,size_t i,size_t j){return d(m->v[i*m->c+j]);}
+call    0 returned 11780
+function ms called 94234 returned 100% blocks executed 100%
+    94234:   87:static void ms(Mat*m,size_t i,size_t j,double x){m->v[i*m->c+j]=bits(x);}
+call    0 returned 94234
+function shape called 181 returned 98% blocks executed 100%
+      181:   88:static void shape(const Mat*a,const Mat*b){if(a->r!=b->r||a->c!=b->c)fail("dimensoes AKTRIX incompativeis");}
+branch  0 taken 179 (fallthrough)
+branch  1 taken 2
+branch  2 taken 1 (fallthrough)
+branch  3 taken 178
+call    4 returned 0
+function square called 231 returned 100% blocks executed 100%
+      231:   89:static void square(const Mat*a){if(a->r!=a->c)fail("AKTRIX requer matriz quadrada");}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 230
+call    2 returned 0
+function ak_matprint called 179 returned 100% blocks executed 100%
+     3738:   90:uint64_t ak_matprint(uint64_t h,uint64_t ty){Mat*a=mat(h);putchar('[');for(size_t i=0;i<a->r;i++){if(i)fputs(ty==6?", ":", ",stdout);if(ty==6)putchar('[');for(size_t j=0;j<a->c;j++){if(j)fputs(", ",stdout);printf("%.17g",mg(a,i,j));}if(ty==6)putchar(']');}putchar(']');return 0;}
+call    0 returned 179
+call    1 returned 179
+branch  2 taken 557 (fallthrough)
+branch  3 taken 179
+call    4 returned 557
+branch  5 taken 656 (fallthrough)
+branch  6 taken 80
+call    7 returned 656
+branch  8 taken 2087 (fallthrough)
+branch  9 taken 736
+call   10 returned 2087
+call   11 returned 2823
+call   12 returned 2823
+branch 13 taken 2823
+branch 14 taken 736 (fallthrough)
+branch 15 taken 656 (fallthrough)
+branch 16 taken 80
+call   17 returned 656
+branch 18 taken 736
+branch 19 taken 179 (fallthrough)
+call   20 returned 179
+        -:   91:/* Gaussian elimination with partial pivoting; no arbitrary absolute tolerance.
+        -:   92:   Temporary workspace is freed; returned values have process lifetime. */
+function workspace called 281 returned 100% blocks executed 90%
+    3834*:   93:static double* workspace(const Mat*a){size_t n=a->r*a->c;double*p=malloc(n*sizeof(double));if(!p)fail("memoria AKTRIX insuficiente");for(size_t i=0;i<n;i++){p[i]=d(a->v[i]);if(!isfinite(p[i]))fail("AKTRIX requer valores finitos");}return p;}
+branch  0 taken 0 (fallthrough)
+branch  1 taken 281
+call    2 never executed
+call    3 returned 3554
+branch  4 taken 1 (fallthrough)
+branch  5 taken 3553
+call    6 returned 0
+branch  7 taken 3554
+branch  8 taken 280 (fallthrough)
+function swaprow called 16 returned 100% blocks executed 100%
+       51:   94:static void swaprow(double*p,size_t cols,size_t i,size_t j){for(size_t k=0;k<cols;k++){double v=p[i*cols+k];p[i*cols+k]=p[j*cols+k];p[j*cols+k]=v;}}
+branch  0 taken 35
+branch  1 taken 16 (fallthrough)
+function finite_result called 3965 returned 100% blocks executed 75%
+    3965*:   95:static double finite_result(double v){if(!isfinite(v))fail("resultado AKTRIX nao finito");return v;}
+branch  0 taken 0 (fallthrough)
+branch  1 taken 3965
+call    2 never executed
+function eliminate called 137 returned 97% blocks executed 100%
+      137:   96:static double eliminate(const Mat*a,double*b,size_t cols){square(a);size_t n=a->r;double*p=workspace(a);double det=1;int sign=1;
+call    0 returned 136
+call    1 returned 135
+     1337:   97: for(size_t k=0;k<n;k++){size_t pivot=k;for(size_t i=k+1;i<n;i++)if(fabs(p[i*n+k])>fabs(p[pivot*n+k]))pivot=i;
+branch  0 taken 10 (fallthrough)
+branch  1 taken 724
+branch  2 taken 734
+branch  3 taken 471 (fallthrough)
+branch  4 taken 471
+branch  5 taken 132 (fallthrough)
+      471:   98:  if(p[pivot*n+k]==0){free(p);if(b)fail("matriz singular");return 0;}
+branch  0 taken 3 (fallthrough)
+branch  1 taken 468
+branch  2 taken 2 (fallthrough)
+branch  3 taken 1
+call    4 returned 0
+      468:   99:  if(pivot!=k){swaprow(p,n,pivot,k);if(b)swaprow(b,cols,pivot,k);sign=-sign;}
+branch  0 taken 10 (fallthrough)
+branch  1 taken 458
+call    2 returned 10
+branch  3 taken 6 (fallthrough)
+branch  4 taken 4
+call    5 returned 6
+      468:  100:  double div=p[k*n+k];if(!b)det*=div;
+branch  0 taken 153 (fallthrough)
+branch  1 taken 315
+     4416:  101:  for(size_t i=k+1;i<n;i++){double f=p[i*n+k]/div;p[i*n+k]=0;for(size_t j=k+1;j<n;j++)p[i*n+j]=finite_result(p[i*n+j]-f*p[k*n+j]);if(b)for(size_t j=0;j<cols;j++)b[i*cols+j]=finite_result(b[i*cols+j]-f*b[k*cols+j]);}
+call    0 returned 2026
+branch  1 taken 2026
+branch  2 taken 734 (fallthrough)
+branch  3 taken 514 (fallthrough)
+branch  4 taken 220
+call    5 returned 1188
+branch  6 taken 1188
+branch  7 taken 514 (fallthrough)
+branch  8 taken 734
+branch  9 taken 468 (fallthrough)
+        -:  102: }
+     2335:  103: if(b)for(size_t i=n;i-->0;)for(size_t j=0;j<cols;j++){double v=b[i*cols+j];for(size_t k=i+1;k<n;k++)v-=p[i*n+k]*b[k*cols+j];b[i*cols+j]=finite_result(v/p[i*n+i]);}
+branch  0 taken 86 (fallthrough)
+branch  1 taken 46
+branch  2 taken 1185
+branch  3 taken 705 (fallthrough)
+call    4 returned 705
+branch  5 taken 705
+branch  6 taken 313 (fallthrough)
+branch  7 taken 313
+branch  8 taken 86 (fallthrough)
+      132:  104: free(p);return b?0:finite_result(sign*det);
+branch  0 taken 46 (fallthrough)
+branch  1 taken 86
+call    2 returned 46
+        -:  105:}
+function ak_matop called 2479 returned 99% blocks executed 97%
+     2479:  106:uint64_t ak_matop(uint64_t x,uint64_t y,uint64_t op){
+    95652:  107: if(op==6){Mat*m=mat_new(x,x);for(size_t i=0;i<m->r;i++)ms(m,i,i,1);return mh(m);}
+branch  0 taken 1044 (fallthrough)
+branch  1 taken 1435
+call    2 returned 1041
+call    3 returned 93173
+branch  4 taken 93173
+branch  5 taken 1041 (fallthrough)
+call    6 returned 1041
+     1435:  108: Mat*a=mat(x),*b=NULL,*m=NULL;double v=0;
+call    0 returned 1434
+     1434:  109: switch(op){
+branch  0 taken 62
+branch  1 taken 51
+branch  2 taken 49
+branch  3 taken 89
+branch  4 taken 35
+branch  5 taken 5
+branch  6 taken 31
+branch  7 taken 26
+branch  8 taken 28
+branch  9 taken 399
+branch 10 taken 659
+branch 11 taken 0
+     5145:  110: case 0:b=mat(y);if(a->c!=b->r)fail("dimensoes AKTRIX incompativeis");m=mat_new(a->r,b->c);for(size_t i=0;i<m->r;i++)for(size_t j=0;j<m->c;j++){double s=0;for(size_t k=0;k<a->c;k++)s+=mg(a,i,k)*mg(b,k,j);ms(m,i,j,s);}return mh(m);
+call    0 returned 62
+branch  1 taken 1 (fallthrough)
+branch  2 taken 61
+call    3 returned 0
+call    4 returned 60
+call    5 returned 3837
+call    6 returned 3837
+branch  7 taken 3837
+branch  8 taken 986 (fallthrough)
+call    9 returned 986
+branch 10 taken 986
+branch 11 taken 260 (fallthrough)
+branch 12 taken 260
+branch 13 taken 60 (fallthrough)
+call   14 returned 60
+      904:  111: case 1:case 2:b=mat(y);shape(a,b);m=mat_new(a->r,a->c);for(size_t i=0;i<a->r*a->c;i++)m->v[i]=bits(op==1?d(a->v[i])+d(b->v[i]):d(a->v[i])-d(b->v[i]));return mh(m);
+call    0 returned 51
+call    1 returned 50
+call    2 returned 50
+branch  3 taken 436 (fallthrough)
+branch  4 taken 417
+call    5 returned 436
+call    6 returned 436
+call    7 returned 417
+call    8 returned 417
+call    9 returned 853
+branch 10 taken 853
+branch 11 taken 50 (fallthrough)
+call   12 returned 50
+       49:  112: case 3:return bits(eliminate(a,NULL,0));
+call    0 returned 47
+call    1 returned 47
+     929*:  113: case 4:case 8:{square(a);size_t n=a->r,cols=op==4?n:1;if(op==8){b=mat(y);if(b->r!=n)fail("dimensoes AKTRIX incompativeis");}double*q=op==8?workspace(b):calloc(n*cols,sizeof(double));if(!q)fail("memoria AKTRIX insuficiente");if(op==4)for(size_t i=0;i<n;i++)q[i*n+i]=1;eliminate(a,q,cols);m=mat_new(n,cols);for(size_t i=0;i<n*cols;i++)m->v[i]=bits(q[i]);free(q);return mh(m);}
+call    0 returned 89
+branch  1 taken 41 (fallthrough)
+branch  2 taken 48
+branch  3 taken 48 (fallthrough)
+branch  4 taken 41
+call    5 returned 48
+branch  6 taken 1 (fallthrough)
+branch  7 taken 47
+call    8 returned 0
+branch  9 taken 47 (fallthrough)
+branch 10 taken 41
+call   11 returned 47
+branch 12 taken 0 (fallthrough)
+branch 13 taken 88
+call   14 never executed
+branch 15 taken 41 (fallthrough)
+branch 16 taken 47
+branch 17 taken 135
+branch 18 taken 41 (fallthrough)
+call   19 returned 86
+call   20 returned 86
+call   21 returned 705
+branch 22 taken 705
+branch 23 taken 86 (fallthrough)
+call   24 returned 86
+      955:  114: case 5:m=mat_new(a->c,a->r);for(size_t i=0;i<a->r;i++)for(size_t j=0;j<a->c;j++)m->v[j*m->c+i]=a->v[i*a->c+j];return mh(m);
+call    0 returned 35
+branch  1 taken 762
+branch  2 taken 158 (fallthrough)
+branch  3 taken 158
+branch  4 taken 35 (fallthrough)
+call    5 returned 35
+       26:  115: case 7:square(a);for(size_t i=0;i<a->r;i++)v+=mg(a,i,i);return bits(v);
+call    0 returned 5
+call    1 returned 21
+branch  2 taken 21
+branch  3 taken 5 (fallthrough)
+call    4 returned 5
+      337:  116: case 9:b=mat(y);shape(a,b);for(size_t i=0;i<a->r;i++)v+=mg(a,i,0)*mg(b,i,0);return bits(v);
+call    0 returned 31
+call    1 returned 30
+call    2 returned 306
+call    3 returned 306
+branch  4 taken 306
+branch  5 taken 30 (fallthrough)
+call    6 returned 30
+      101:  117: case 10:b=mat(y);if(a->r!=3||b->r!=3)fail("produto vetorial requer 3 elementos");m=mat_new(3,1);for(size_t i=0;i<3;i++){size_t j=(i+1)%3,k=(i+2)%3;ms(m,i,0,mg(a,j,0)*mg(b,k,0)-mg(a,k,0)*mg(b,j,0));}return mh(m);
+call    0 returned 26
+branch  1 taken 25 (fallthrough)
+branch  2 taken 1
+branch  3 taken 0 (fallthrough)
+branch  4 taken 25
+call    5 returned 0
+call    6 returned 25
+call    7 returned 75
+call    8 returned 75
+call    9 returned 75
+call   10 returned 75
+call   11 returned 75
+branch 12 taken 75
+branch 13 taken 25 (fallthrough)
+call   14 returned 25
+      378:  118: case 11:for(size_t i=0;i<a->r;i++)v=hypot(v,mg(a,i,0));return bits(v);
+call    0 returned 350
+branch  1 taken 350
+branch  2 taken 28 (fallthrough)
+call    3 returned 28
+     1058:  119: case 12:case 14:return a->r;case 13:return a->c;
+    #####:  120: default:fail("operacao AKTRIX invalida");}return 0;
+call    0 never executed
+        -:  121:}
+        -:  122:
+        -:  123:/* AKSTAT / AKRAND / AKPROB. All numeric vector inputs must be finite.
+        -:  124:   Long-double intermediates reduce avoidable overflow/cancellation on x86-64. */
+function sci_vec called 616 returned 100% blocks executed 100%
+     8577:  125:static Mat* sci_vec(uint64_t h){Mat*m=mat(h);for(size_t i=0;i<m->r;i++)if(!isfinite(d(m->v[i])))fail("AKSTAT/AKRAND requer valores finitos");return m;}
+call    0 returned 615
+call    1 returned 7962
+branch  2 taken 1 (fallthrough)
+branch  3 taken 7961
+call    4 returned 0
+branch  5 taken 7962
+branch  6 taken 614 (fallthrough)
+function sci_double called 20593 returned 100% blocks executed 100%
+    20593:  126:static uint64_t sci_double(long double x){double y=(double)x;if(!isfinite(y))fail("resultado cientifico nao finito");return bits(y);}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 20592
+call    2 returned 0
+call    3 returned 20592
+function sci_sum called 386 returned 100% blocks executed 100%
+     5370:  127:static long double sci_sum(Mat*m){long double s=0,c=0;for(size_t i=0;i<m->r;i++){long double v=d(m->v[i]),t=s+v;c+=fabsl(s)>=fabsl(v)?(s-t)+v:(v-t)+s;s=t;}return s+c;}
+call    0 returned 4984
+branch  1 taken 3594 (fallthrough)
+branch  2 taken 1390
+branch  3 taken 4984
+branch  4 taken 386 (fallthrough)
+function sci_cmp called 4354 returned 100% blocks executed 100%
+     4354:  128:static int sci_cmp(const void*a,const void*b){double x=*(const double*)a,y=*(const double*)b;return (x>y)-(x<y);}
+function sci_quantile called 66 returned 100% blocks executed 100%
+       66:  129:static long double sci_quantile(const double*a,size_t n,long double p){long double z=p*(n-1);size_t i=(size_t)z;return i==n-1?a[i]:(long double)a[i]+(z-i)*((long double)a[i+1]-a[i]);}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 65
+function sci_stat called 516 returned 97% blocks executed 98%
+      516:  130:static uint64_t sci_stat(uint64_t x,uint64_t y,uint64_t op){
+      516:  131: Mat*a=sci_vec(x),*b=NULL;size_t n=a->r;long double s=0,avg=0,ss=0,bb=0,ab=0,bavg=0;
+call    0 returned 514
+      514:  132: if(op==1||op==2||op==8||op==14){long double p=0.5L;if(op==8){double q=d(y);if(!isfinite(q)||q<0||q>100)fail("percentil fora de 0..100");p=(long double)q/100;}if(op==14){if(y>4)fail("quartil fora de 0..4");p=(long double)y/4;}double*q=workspace(a);qsort(q,n,sizeof(double),sci_cmp);long double v;
+branch  0 taken 483 (fallthrough)
+branch  1 taken 31
+branch  2 taken 451 (fallthrough)
+branch  3 taken 32
+branch  4 taken 418 (fallthrough)
+branch  5 taken 33
+branch  6 taken 7 (fallthrough)
+branch  7 taken 411
+branch  8 taken 33 (fallthrough)
+branch  9 taken 70
+call   10 returned 33
+branch 11 taken 32 (fallthrough)
+branch 12 taken 1
+branch 13 taken 31 (fallthrough)
+branch 14 taken 1
+branch 15 taken 1 (fallthrough)
+branch 16 taken 30
+call   17 returned 0
+branch 18 taken 7 (fallthrough)
+branch 19 taken 93
+branch 20 taken 2 (fallthrough)
+branch 21 taken 5
+call   22 returned 0
+call   23 returned 98
+call   24 returned 98
+      539:  133: if(op==2){size_t best=1,run=1;v=q[0];for(size_t i=1;i<n;i++){run=q[i]==q[i-1]?run+1:1;if(run>best){best=run;v=q[i];}}}else v=sci_quantile(q,n,p);free(q);return sci_double(v);}
+branch  0 taken 32 (fallthrough)
+branch  1 taken 66
+branch  2 taken 5 (fallthrough)
+branch  3 taken 436
+branch  4 taken 4 (fallthrough)
+branch  5 taken 437
+branch  6 taken 441
+branch  7 taken 32
+call    8 returned 66
+call    9 returned 98
+     1283:  134: if(op==5||op==6){double v=d(a->v[0]);for(size_t i=1;i<n;i++)v=op==5?fmin(v,d(a->v[i])):fmax(v,d(a->v[i]));return bits(v);}
+branch  0 taken 381 (fallthrough)
+branch  1 taken 30
+branch  2 taken 30 (fallthrough)
+branch  3 taken 351
+call    4 returned 60
+branch  5 taken 436 (fallthrough)
+branch  6 taken 436
+call    7 returned 436
+call    8 returned 436
+branch  9 taken 872
+branch 10 taken 60 (fallthrough)
+call   11 returned 60
+      951:  135: if(op==12||op==13){for(size_t i=0;i<n;i++){long double v=d(a->v[i]);if(v<=0)fail("media requer valores positivos");s+=op==12?logl(v):1/v;}return sci_double(op==12?expl(s/n):n/s);}
+branch  0 taken 320 (fallthrough)
+branch  1 taken 31
+branch  2 taken 32 (fallthrough)
+branch  3 taken 288
+call    4 returned 602
+branch  5 taken 2 (fallthrough)
+branch  6 taken 600
+call    7 returned 0
+branch  8 taken 299 (fallthrough)
+branch  9 taken 301
+branch 10 taken 602
+branch 11 taken 61 (fallthrough)
+branch 12 taken 30 (fallthrough)
+branch 13 taken 31
+call   14 returned 61
+      288:  136: s=sci_sum(a);avg=s/n;if(op==0)return sci_double(avg);if(op==7)return sci_double(s);
+call    0 returned 288
+branch  1 taken 32 (fallthrough)
+branch  2 taken 256
+call    3 returned 32
+branch  4 taken 32 (fallthrough)
+branch  5 taken 224
+call    6 returned 31
+      224:  137: if(op>=9&&op<=11){b=sci_vec(y);shape(a,b);bavg=sci_sum(b)/n;}
+branch  0 taken 161 (fallthrough)
+branch  1 taken 63
+branch  2 taken 99 (fallthrough)
+branch  3 taken 62
+call    4 returned 99
+call    5 returned 98
+call    6 returned 98
+      223:  138: if((op==15||op==16)&&n<2)fail("amostra requer ao menos 2 valores");
+branch  0 taken 192 (fallthrough)
+branch  1 taken 31
+branch  2 taken 31 (fallthrough)
+branch  3 taken 161
+branch  4 taken 2 (fallthrough)
+branch  5 taken 60
+call    6 returned 0
+     3175:  139: for(size_t i=0;i<n;i++){long double u=(long double)d(a->v[i])-avg;ss+=u*u;if(b){long double v=(long double)d(b->v[i])-bavg;bb+=v*v;ab+=u*v;}}
+call    0 returned 2954
+branch  1 taken 1084 (fallthrough)
+branch  2 taken 1870
+call    3 returned 1084
+branch  4 taken 2954
+branch  5 taken 221 (fallthrough)
+     221*:  140: switch(op){case 3:return sci_double(ss/n);case 4:return sci_double(sqrtl(ss/n));case 15:return sci_double(ss/(n-1));case 16:return sci_double(sqrtl(ss/(n-1)));case 9:return sci_double(ab/n);case 10:if(ss==0||bb==0)fail("correlacao indefinida");return sci_double(fmaxl(-1,fminl(1,ab/sqrtl(ss)/sqrtl(bb))));case 11:{if(ss==0)fail("regressao indefinida");long double slope=ab/ss;Mat*m=mat_new(2,1);m->v[0]=sci_double(slope);m->v[1]=sci_double(bavg-slope*avg);return mh(m);}default:fail("operacao AKSTAT invalida");}return 0;
+branch  0 taken 31
+branch  1 taken 32
+branch  2 taken 30
+branch  3 taken 30
+branch  4 taken 24
+branch  5 taken 25
+branch  6 taken 49
+branch  7 taken 0
+call    8 returned 31
+call    9 returned 32
+call   10 returned 30
+call   11 returned 30
+call   12 returned 24
+branch 13 taken 24 (fallthrough)
+branch 14 taken 1
+branch 15 taken 0 (fallthrough)
+branch 16 taken 24
+call   17 returned 0
+call   18 returned 24
+branch 19 taken 1 (fallthrough)
+branch 20 taken 48
+call   21 returned 0
+call   22 returned 48
+call   23 returned 48
+call   24 returned 48
+call   25 returned 48
+call   26 never executed
+        -:  141:}
+        -:  142:/* SplitMix64: reproducible non-cryptographic stream, explicit seed. */
+        -:  143:static uint64_t rng_state=0;
+function sci_random64 called 60080 returned 100% blocks executed 100%
+    60080:  144:static uint64_t sci_random64(void){uint64_t z=(rng_state+=UINT64_C(0x9e3779b97f4a7c15));z=(z^(z>>30))*UINT64_C(0xbf58476d1ce4e5b9);z=(z^(z>>27))*UINT64_C(0x94d049bb133111eb);return z^(z>>31);}
+function sci_u01 called 50050 returned 100% blocks executed 100%
+    50050:  145:static double sci_u01(void){return (sci_random64()>>11)*0x1p-53;}
+call    0 returned 50050
+function sci_bounded called 10030 returned 100% blocks executed 100%
+    10030:  146:static uint64_t sci_bounded(uint64_t span){if(!span)return sci_random64();uint64_t threshold=(0-span)%span,r;do{r=sci_random64();}while(r<threshold);return r%span;}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 10029
+call    2 returned 1
+call    3 returned 10029
+branch  4 taken 0
+branch  5 taken 10029 (fallthrough)
+function sci_rand called 40161 returned 100% blocks executed 93%
+   40165*:  147:static uint64_t sci_rand(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y);switch(op){case 32:rng_state=x;return 0;case 33:return bits(sci_u01());case 34:if((int64_t)x>(int64_t)y)fail("intervalo aleatorio invalido");return x+sci_bounded(y-x+1);case 35:if(!isfinite(a)||!isfinite(b)||a>b)fail("intervalo aleatorio invalido");if(a==b)return bits(a);{double v=(double)((long double)a+((long double)b-a)*sci_u01());return bits(v>=b?nextafter(b,a):v);}case 36:if(!isfinite(a)||!isfinite(b)||b<0)fail("parametros normais invalidos");if(b==0)return bits(a);{double u;do{u=sci_u01();}while(u==0);return sci_double((long double)a+b*sqrtl(-2*logl(u))*cosl(6.283185307179586476925286766559L*sci_u01()));}case 37:{Mat*v=sci_vec(x),*m=mat_new(v->r,1);memcpy(m->v,v->v,v->r*8);for(size_t i=v->r;i>1;i--){size_t j=sci_bounded(i);uint64_t t=m->v[i-1];m->v[i-1]=m->v[j];m->v[j]=t;}return mh(m);}default:fail("operacao AKRAND invalida");}return 0;}
+call    0 returned 40161
+call    1 returned 40161
+branch  2 taken 78
+branch  3 taken 10026
+branch  4 taken 10027
+branch  5 taken 27
+branch  6 taken 20002
+branch  7 taken 1
+branch  8 taken 0
+call    9 returned 10026
+call   10 returned 10026
+branch 11 taken 1 (fallthrough)
+branch 12 taken 10026
+call   13 returned 0
+call   14 returned 10026
+branch 15 taken 27 (fallthrough)
+branch 16 taken 0
+branch 17 taken 26 (fallthrough)
+branch 18 taken 1
+branch 19 taken 1 (fallthrough)
+branch 20 taken 25
+call   21 returned 0
+branch 22 taken 1 (fallthrough)
+branch 23 taken 24
+call   24 returned 1
+call   25 returned 24
+branch 26 taken 0 (fallthrough)
+branch 27 taken 24
+call   28 returned 24
+branch 29 taken 20002 (fallthrough)
+branch 30 taken 0
+branch 31 taken 20002 (fallthrough)
+branch 32 taken 0
+branch 33 taken 1 (fallthrough)
+branch 34 taken 20001
+call   35 returned 0
+branch 36 taken 1 (fallthrough)
+branch 37 taken 20000
+call   38 returned 1
+call   39 returned 20000
+branch 40 taken 0
+branch 41 taken 20000 (fallthrough)
+call   42 returned 20000
+call   43 returned 20000
+call   44 returned 1
+call   45 returned 1
+call   46 returned 4
+branch 47 taken 4
+branch 48 taken 1 (fallthrough)
+call   49 returned 1
+call   50 never executed
+function sci_prob called 225 returned 95% blocks executed 94%
+      225:  148:static uint64_t sci_prob(uint64_t x,uint64_t y,uint64_t z,uint64_t op){int64_t n=(int64_t)x,k=(int64_t)y;long double p=d(z),lambda=d(x);uint64_t r=1;
+call    0 returned 225
+call    1 returned 225
+      417:  149: switch(op){case 64:if(n<0)fail("fatorial requer n >= 0");if(n>20)fail("overflow Int");for(int64_t i=2;i<=n;i++)r*=i;return r;
+branch  0 taken 24
+branch  1 taken 74
+branch  2 taken 44
+branch  3 taken 42
+branch  4 taken 41
+branch  5 taken 0
+branch  6 taken 1 (fallthrough)
+branch  7 taken 23
+call    8 returned 0
+branch  9 taken 1 (fallthrough)
+branch 10 taken 22
+call   11 returned 0
+branch 12 taken 192
+branch 13 taken 22 (fallthrough)
+      480:  150: case 65:case 66:if(n<0||k<0||k>n)fail("combinatoria requer 0 <= k <= n");if(op==65&&k>n-k)k=n-k;for(int64_t i=0;i<k;i++){unsigned __int128 q=(unsigned __int128)r*(uint64_t)(n-i);if(op==65)q/=i+1;if(q>INT64_MAX)fail("overflow Int");r=(uint64_t)q;}return r;
+branch  0 taken 74 (fallthrough)
+branch  1 taken 0
+branch  2 taken 73 (fallthrough)
+branch  3 taken 1
+branch  4 taken 1 (fallthrough)
+branch  5 taken 72
+call    6 returned 0
+branch  7 taken 36 (fallthrough)
+branch  8 taken 36
+branch  9 taken 14 (fallthrough)
+branch 10 taken 22
+branch 11 taken 163 (fallthrough)
+branch 12 taken 245
+branch 13 taken 2 (fallthrough)
+branch 14 taken 406
+call   15 returned 0
+branch 16 taken 408
+branch 17 taken 70 (fallthrough)
+      44*:  151: case 67:if(n<0||n>1000000||k<0||k>n||!isfinite(p)||p<0||p>1)fail("parametros binomiais invalidos");if(p==0)return bits(k==0);if(p==1)return bits(k==n);return sci_double(expl(lgammal(n+1.L)-lgammal(k+1.L)-lgammal(n-k+1.L)+k*logl(p)+(n-k)*log1pl(-p)));
+branch  0 taken 44 (fallthrough)
+branch  1 taken 0
+branch  2 taken 43 (fallthrough)
+branch  3 taken 1
+branch  4 taken 43 (fallthrough)
+branch  5 taken 0
+branch  6 taken 42 (fallthrough)
+branch  7 taken 1
+branch  8 taken 42 (fallthrough)
+branch  9 taken 0
+branch 10 taken 42 (fallthrough)
+branch 11 taken 0
+branch 12 taken 1 (fallthrough)
+branch 13 taken 41
+call   14 returned 0
+branch 15 taken 7 (fallthrough)
+branch 16 taken 34
+branch 17 taken 0 (fallthrough)
+branch 18 taken 7
+call   19 returned 7
+branch 20 taken 7 (fallthrough)
+branch 21 taken 27
+branch 22 taken 1 (fallthrough)
+branch 23 taken 6
+call   24 returned 7
+call   25 returned 27
+      42*:  152: case 68:if(!isfinite(lambda)||lambda<0||k<0||k>1000000)fail("parametros Poisson invalidos");if(lambda==0)return bits(k==0);return sci_double(expl(k*logl(lambda)-lambda-lgammal(k+1.L)));
+branch  0 taken 42 (fallthrough)
+branch  1 taken 0
+branch  2 taken 41 (fallthrough)
+branch  3 taken 1
+branch  4 taken 40 (fallthrough)
+branch  5 taken 1
+branch  6 taken 0 (fallthrough)
+branch  7 taken 40
+call    8 returned 0
+branch  9 taken 4 (fallthrough)
+branch 10 taken 36
+branch 11 taken 0 (fallthrough)
+branch 12 taken 4
+call   13 returned 4
+call   14 returned 36
+       41:  153: case 69:{long double a=d(x),mu=d(y),sigma=d(z);if(!isfinite(a)||!isfinite(mu)||!isfinite(sigma)||sigma<=0)fail("parametros Gaussianos invalidos");long double v=(a-mu)/sigma;return sci_double(expl(-v*v/2)/(sqrtl(6.283185307179586476925286766559L)*sigma));}
+call    0 returned 41
+call    1 returned 41
+call    2 returned 41
+branch  3 taken 41 (fallthrough)
+branch  4 taken 0
+branch  5 taken 41 (fallthrough)
+branch  6 taken 0
+branch  7 taken 41 (fallthrough)
+branch  8 taken 0
+branch  9 taken 1 (fallthrough)
+branch 10 taken 40
+call   11 returned 0
+call   12 returned 40
+    #####:  154: default:fail("operacao AKPROB invalida");}return 0;
+call    0 never executed
+        -:  155:}
+function ak_sci called 40902 returned 100% blocks executed 100%
+    40902:  156:uint64_t ak_sci(uint64_t x,uint64_t y,uint64_t z,uint64_t op){if(op<32)return sci_stat(x,y,op);if(op<64)return sci_rand(x,y,op);return sci_prob(x,y,z,op);}
+branch  0 taken 516 (fallthrough)
+branch  1 taken 40386
+call    2 returned 501
+branch  3 taken 40161 (fallthrough)
+branch  4 taken 225
+call    5 returned 40157
+call    6 returned 213
+        -:  157:
+        -:  158:/* AKCOMPLEX and AKMAG: immutable handles, capped lifetime allocations. */
+        -:  159:#define BIG_BITS 16384u
+        -:  160:#define ADV_MAX 8192u
+        -:  161:#define DEC_MAX 4096u
+        -:  162:static size_t adv_count;
+        -:  163:typedef struct { double complex z; } AkComplex;
+        -:  164:typedef struct { mpz_t z; } AkBig;
+        -:  165:typedef struct { mpq_t q; } AkRat;
+function adv_alloc called 9359 returned 100% blocks executed 83%
+    9359*:  166:static void* adv_alloc(size_t n){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=calloc(1,n);if(!p)fail("memoria insuficiente AKMAG/AKCOMPLEX");adv_count++;return p;}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 9358
+call    2 returned 0
+branch  3 taken 0 (fallthrough)
+branch  4 taken 9358
+call    5 never executed
+function cx called 387 returned 100% blocks executed 75%
+     387*:  167:static AkComplex* cx(uint64_t h){if(!h)fail("Complex nao inicializado");return (void*)(uintptr_t)h;}
+branch  0 taken 0 (fallthrough)
+branch  1 taken 387
+call    2 never executed
+function big called 373 returned 100% blocks executed 75%
+     373*:  168:static AkBig* big(uint64_t h){if(!h)fail("BigInt nao inicializado");return (void*)(uintptr_t)h;}
+branch  0 taken 0 (fallthrough)
+branch  1 taken 373
+call    2 never executed
+function rat called 401 returned 100% blocks executed 75%
+     401*:  169:static AkRat* rat(uint64_t h){if(!h)fail("BigRat nao inicializado");return (void*)(uintptr_t)h;}
+branch  0 taken 0 (fallthrough)
+branch  1 taken 401
+call    2 never executed
+function cxnew called 388 returned 100% blocks executed 100%
+      388:  170:static uint64_t cxnew(double complex z){if(!isfinite(creal(z))||!isfinite(cimag(z)))fail("resultado Complex nao finito");AkComplex*p=adv_alloc(sizeof *p);p->z=z;return (uintptr_t)p;}
+branch  0 taken 387 (fallthrough)
+branch  1 taken 1
+branch  2 taken 0 (fallthrough)
+branch  3 taken 387
+call    4 returned 0
+call    5 returned 387
+function bnew called 8568 returned 100% blocks executed 100%
+     8568:  171:static AkBig* bnew(void){AkBig*p=adv_alloc(sizeof *p);mpz_init(p->z);return p;}
+call    0 returned 8567
+call    1 returned 8567
+function qnew called 404 returned 100% blocks executed 100%
+      404:  172:static AkRat* qnew(void){AkRat*p=adv_alloc(sizeof *p);mpq_init(p->q);return p;}
+call    0 returned 404
+call    1 returned 404
+function zlimit called 18401 returned 100% blocks executed 100%
+    18401:  173:static void zlimit(mpz_srcptr z){if(mpz_sizeinbase(z,2)>BIG_BITS)fail("limite de precisao AKMAG excedido");}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 18400
+call    2 returned 0
+function bdone called 8564 returned 100% blocks executed 100%
+     8564:  174:static uint64_t bdone(AkBig*p){zlimit(p->z);return (uintptr_t)p;}
+call    0 returned 8564
+function qdone called 402 returned 100% blocks executed 100%
+      402:  175:static uint64_t qdone(AkRat*p){if(!mpz_sgn(mpq_denref(p->q)))fail("divisao AKMAG por zero");mpq_canonicalize(p->q);zlimit(mpq_numref(p->q));zlimit(mpq_denref(p->q));return (uintptr_t)p;}
+branch  0 taken 401 (fallthrough)
+branch  1 taken 1
+branch  2 taken 1 (fallthrough)
+branch  3 taken 400
+call    4 returned 0
+call    5 returned 401
+call    6 returned 401
+call    7 returned 401
+function intsyntax called 9616 returned 100% blocks executed 93%
+   94122*:  176:static int intsyntax(const char*s,size_t n){size_t i=0;if(n&&(s[0]=='-'||s[0]=='+'))i++;if(i==n)return 0;for(;i<n;i++)if(s[i]<'0'||s[i]>'9')return 0;return 1;}
+branch  0 taken 9616 (fallthrough)
+branch  1 taken 0
+branch  2 taken 9330 (fallthrough)
+branch  3 taken 286
+branch  4 taken 0 (fallthrough)
+branch  5 taken 9330
+branch  6 taken 0 (fallthrough)
+branch  7 taken 9616
+branch  8 taken 84507 (fallthrough)
+branch  9 taken 0
+branch 10 taken 1 (fallthrough)
+branch 11 taken 84506
+branch 12 taken 84507
+branch 13 taken 9615 (fallthrough)
+function parsez called 9036 returned 100% blocks executed 91%
+    9036*:  177:static void parsez(mpz_t z,const char*s){size_t n=strlen(s);if(n>5000||!intsyntax(s,n)||mpz_set_str(z,s[0]=='+'?s+1:s,10))fail("literal BigInt invalido ou muito longo");zlimit(z);}
+branch  0 taken 9036 (fallthrough)
+branch  1 taken 0
+call    2 returned 9036
+branch  3 taken 9035 (fallthrough)
+branch  4 taken 1
+branch  5 taken 0 (fallthrough)
+branch  6 taken 9035
+call    7 returned 9035
+branch  8 taken 0 (fallthrough)
+branch  9 taken 9035
+call   10 returned 0
+call   11 returned 9034
+function parseq called 301 returned 100% blocks executed 88%
+     301*:  178:static void parseq(AkRat*p,const char*s){size_t n=strlen(s);if(n>10001||!n)fail("literal BigRat invalido ou muito longo");const char*slash=strchr(s,'/'),*dot=strchr(s,'.');
+branch  0 taken 301 (fallthrough)
+branch  1 taken 0
+branch  2 taken 0 (fallthrough)
+branch  3 taken 301
+call    4 never executed
+     301*:  179: if(slash){if(dot||strchr(slash+1,'/')||!intsyntax(s,slash-s)||!intsyntax(slash+1,strlen(slash+1)))fail("literal BigRat invalido");char *a=strndup(s,slash-s);if(!a)fail("memoria insuficiente");parsez(mpq_numref(p->q),a);free(a);parsez(mpq_denref(p->q),slash+1);}
+branch  0 taken 290 (fallthrough)
+branch  1 taken 11
+branch  2 taken 290 (fallthrough)
+branch  3 taken 0
+branch  4 taken 290 (fallthrough)
+branch  5 taken 0
+call    6 returned 290
+branch  7 taken 290 (fallthrough)
+branch  8 taken 0
+call    9 returned 290
+branch 10 taken 0 (fallthrough)
+branch 11 taken 290
+call   12 never executed
+call   13 returned 290
+branch 14 taken 0 (fallthrough)
+branch 15 taken 290
+call   16 never executed
+call   17 returned 290
+call   18 returned 290
+      43*:  180: else if(dot){if(n>5000||strchr(dot+1,'.'))fail("literal BigRat invalido");char buf[5001];size_t j=0,nd=0;for(size_t i=0;i<n;i++){char c=s[i];if(c=='.')continue;if((c=='-'||c=='+')&&i==0){buf[j++]=c;continue;}if(c<'0'||c>'9')fail("literal BigRat invalido");buf[j++]=c;nd++;}if(!nd)fail("literal BigRat invalido");buf[j]=0;parsez(mpq_numref(p->q),buf);mpz_ui_pow_ui(mpq_denref(p->q),10,strlen(dot+1));}
+branch  0 taken 9 (fallthrough)
+branch  1 taken 2
+branch  2 taken 9 (fallthrough)
+branch  3 taken 0
+branch  4 taken 1 (fallthrough)
+branch  5 taken 8
+call    6 returned 0
+branch  7 taken 8 (fallthrough)
+branch  8 taken 24
+branch  9 taken 22 (fallthrough)
+branch 10 taken 2
+branch 11 taken 0 (fallthrough)
+branch 12 taken 22
+branch 13 taken 2 (fallthrough)
+branch 14 taken 0
+branch 15 taken 22 (fallthrough)
+branch 16 taken 0
+branch 17 taken 0 (fallthrough)
+branch 18 taken 22
+call   19 never executed
+branch 20 taken 32
+branch 21 taken 8 (fallthrough)
+branch 22 taken 0 (fallthrough)
+branch 23 taken 8
+call   24 never executed
+call   25 returned 8
+call   26 returned 8
+        2:  181: else parsez(mpq_numref(p->q),s);
+call    0 returned 2
+      300:  182:}
+        -:  183:/* Explicit fixed decimal rounding, ties to even, including negative values. */
+function decimal called 91 returned 99% blocks executed 100%
+     4373:  184:static uint64_t decimal(AkRat*p,uint64_t digits){if(digits>DEC_MAX)fail("casas decimais AKMAG entre 0 e 4096");mpz_t a,b,q,r,scale;mpz_inits(a,b,q,r,scale,NULL);mpz_ui_pow_ui(scale,10,digits);mpz_abs(a,mpq_numref(p->q));mpz_mul(a,a,scale);mpz_set(b,mpq_denref(p->q));mpz_tdiv_qr(q,r,a,b);mpz_mul_ui(r,r,2);int cmp=mpz_cmp(r,b);if(cmp>0||(cmp==0&&mpz_odd_p(q)))mpz_add_ui(q,q,1);char* raw=mpz_get_str(NULL,10,q);size_t n=strlen(raw),pad=n<=digits?digits+1-n:0;int neg=mpq_sgn(p->q)<0&&mpz_sgn(q)!=0;size_t m=n+pad+neg+(digits?1:0);char*out=str_alloc(m+1);size_t j=0;if(neg)out[j++]='-';for(size_t i=0;i<n+pad;i++){if(digits&&i==n+pad-digits)out[j++]='.';out[j++]=i<pad?'0':raw[i-pad];}out[j]=0;free(raw);mpz_clears(a,b,q,r,scale,NULL);return (uintptr_t)out;}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 90
+call    2 returned 0
+call    3 returned 90
+call    4 returned 90
+call    5 returned 90
+call    6 returned 90
+call    7 returned 90
+call    8 returned 90
+call    9 returned 90
+branch 10 taken 53 (fallthrough)
+branch 11 taken 37
+branch 12 taken 9 (fallthrough)
+branch 13 taken 44
+branch 14 taken 4 (fallthrough)
+branch 15 taken 5
+call   16 returned 41
+call   17 returned 90
+branch 18 taken 82 (fallthrough)
+branch 19 taken 8
+branch 20 taken 46 (fallthrough)
+branch 21 taken 44
+branch 22 taken 46 (fallthrough)
+branch 23 taken 0
+branch 24 taken 43 (fallthrough)
+branch 25 taken 3
+branch 26 taken 86 (fallthrough)
+branch 27 taken 4
+call   28 returned 90
+branch 29 taken 43 (fallthrough)
+branch 30 taken 47
+branch 31 taken 4278 (fallthrough)
+branch 32 taken 4
+branch 33 taken 86 (fallthrough)
+branch 34 taken 4192
+branch 35 taken 3856 (fallthrough)
+branch 36 taken 426
+branch 37 taken 4282
+branch 38 taken 90 (fallthrough)
+call   39 returned 90
+function adv_show called 223 returned 100% blocks executed 69%
+     223*:  185:static void adv_show(FILE*out,uint64_t h,uint64_t ty){if(!h){if(out==stdout)fail("valor AKMAG/AKCOMPLEX nao inicializado");fputs("<nulo>",out);return;}if(ty==8){double complex z=cx(h)->z;fprintf(out,"(%.17g%+.17gi)",creal(z),cimag(z));}else if(ty==9)mpz_out_str(out,10,big(h)->z);else if(ty==10)mpq_out_str(out,10,rat(h)->q);else fail("tipo AKMAG invalido");}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 222
+branch  2 taken 1 (fallthrough)
+branch  3 taken 0
+call    4 returned 0
+call    5 never executed
+branch  6 taken 0 (fallthrough)
+branch  7 taken 222
+call    8 never executed
+call    9 never executed
+branch 10 taken 120 (fallthrough)
+branch 11 taken 102
+call   12 returned 120
+call   13 returned 120
+branch 14 taken 102 (fallthrough)
+branch 15 taken 0
+call   16 returned 102
+call   17 returned 102
+call   18 never executed
+function ak_advprint called 223 returned 100% blocks executed 100%
+      223:  186:uint64_t ak_advprint(uint64_t h,uint64_t ty){adv_show(stdout,h,ty);return 0;}
+call    0 returned 222
+function ak_adv called 9635 returned 100% blocks executed 96%
+     9635:  187:uint64_t ak_adv(uint64_t x,uint64_t y,uint64_t op){
+     9635:  188: if(op<32){if(op==0)return cxnew(CMPLX(d(x),d(y)));double complex a=cx(x)->z,b;double v;
+branch  0 taken 552 (fallthrough)
+branch  1 taken 9083
+branch  2 taken 228 (fallthrough)
+branch  3 taken 324
+call    4 returned 228
+call    5 returned 228
+call    6 returned 227
+call    7 returned 324
+     324*:  189: switch(op){case 1:return bits(creal(a));case 2:return bits(cimag(a));case 3:v=cabs(a);if(!isfinite(v))fail("resultado Complex nao finito");return bits(v);case 4:return bits(carg(a));case 5:return cxnew(conj(a));case 6:return cxnew(a+cx(y)->z);case 7:return cxnew(a-cx(y)->z);case 8:return cxnew(a*cx(y)->z);case 9:b=cx(y)->z;if(creal(b)==0&&cimag(b)==0)fail("divisao Complex por zero");return cxnew(a/b);case 10:return cxnew(csqrt(a));case 11:return cxnew(cexp(a));case 12:if(creal(a)==0&&cimag(a)==0)fail("log Complex de zero");return cxnew(clog(a));case 13:return cxnew(csin(a));case 14:return cxnew(ccos(a));case 15:return cxnew(cpow(a,cx(y)->z));default:fail("operacao AKCOMPLEX invalida");}}
+branch  0 taken 80
+branch  1 taken 80
+branch  2 taken 1
+branch  3 taken 1
+branch  4 taken 10
+branch  5 taken 12
+branch  6 taken 16
+branch  7 taken 12
+branch  8 taken 13
+branch  9 taken 10
+branch 10 taken 28
+branch 11 taken 15
+branch 12 taken 26
+branch 13 taken 10
+branch 14 taken 10
+branch 15 taken 0
+call   16 returned 80
+call   17 returned 80
+branch 18 taken 0 (fallthrough)
+branch 19 taken 1
+call   20 never executed
+call   21 returned 1
+call   22 returned 1
+call   23 returned 10
+call   24 returned 12
+call   25 returned 12
+call   26 returned 16
+call   27 returned 16
+call   28 returned 12
+call   29 returned 12
+call   30 returned 13
+branch 31 taken 1 (fallthrough)
+branch 32 taken 12
+branch 33 taken 1 (fallthrough)
+branch 34 taken 0
+call   35 returned 0
+call   36 returned 12
+call   37 returned 10
+call   38 returned 28
+branch 39 taken 1 (fallthrough)
+branch 40 taken 14
+branch 41 taken 1 (fallthrough)
+branch 42 taken 0
+call   43 returned 0
+call   44 returned 14
+call   45 returned 26
+call   46 returned 10
+call   47 returned 10
+call   48 returned 10
+call   49 never executed
+     9083:  190: if(op==32){AkBig*p=bnew();parsez(p->z,str(x));return bdone(p);}
+branch  0 taken 8447 (fallthrough)
+branch  1 taken 636
+call    2 returned 8446
+call    3 returned 8446
+call    4 returned 8444
+call    5 returned 8444
+      636:  191: if(op==41){if(x>2000)fail("fatorial AKMAG fora do limite 0 a 2000");AkBig*p=bnew();mpz_fac_ui(p->z,x);return bdone(p);}
+branch  0 taken 9 (fallthrough)
+branch  1 taken 627
+branch  2 taken 1 (fallthrough)
+branch  3 taken 8
+call    4 returned 0
+call    5 returned 8
+call    6 returned 8
+call    7 returned 8
+     627*:  192: if(op>=33&&op<=40){AkBig*a=big(x);if(op==38){if(y>BIG_BITS)fail("expoente BigInt fora do limite");size_t n=mpz_sizeinbase(a->z,2);if(n>1&&y*(n-1)>=BIG_BITS)fail("limite de precisao AKMAG excedido");AkBig*p=bnew();mpz_pow_ui(p->z,a->z,y);return bdone(p);}AkBig*b=big(y);if(op==40){int v=mpz_cmp(a->z,b->z);return (uint64_t)(int64_t)((v>0)-(v<0));}AkBig*p=bnew();switch(op){case 33:mpz_add(p->z,a->z,b->z);break;case 34:mpz_sub(p->z,a->z,b->z);break;case 35:mpz_mul(p->z,a->z,b->z);break;case 36:case 37:if(!mpz_sgn(b->z))fail("divisao AKMAG por zero");if(op==36)mpz_tdiv_q(p->z,a->z,b->z);else mpz_tdiv_r(p->z,a->z,b->z);break;case 39:mpz_gcd(p->z,a->z,b->z);break;default:fail("operacao BigInt invalida");}return bdone(p);}
+branch  0 taken 627 (fallthrough)
+branch  1 taken 0
+branch  2 taken 129 (fallthrough)
+branch  3 taken 498
+call    4 returned 129
+branch  5 taken 7 (fallthrough)
+branch  6 taken 122
+branch  7 taken 0 (fallthrough)
+branch  8 taken 7
+call    9 never executed
+branch 10 taken 7 (fallthrough)
+branch 11 taken 0
+branch 12 taken 1 (fallthrough)
+branch 13 taken 6
+call   14 returned 0
+call   15 returned 6
+call   16 returned 6
+call   17 returned 6
+call   18 returned 122
+branch 19 taken 17 (fallthrough)
+branch 20 taken 105
+call   21 returned 105
+branch 22 taken 17
+branch 23 taken 13
+branch 24 taken 27
+branch 25 taken 28
+branch 26 taken 20
+branch 27 taken 0
+call   28 returned 17
+call   29 returned 13
+call   30 returned 27
+branch 31 taken 19 (fallthrough)
+branch 32 taken 9
+branch 33 taken 1 (fallthrough)
+branch 34 taken 18
+call   35 returned 0
+branch 36 taken 14 (fallthrough)
+branch 37 taken 13
+call   38 returned 14
+call   39 returned 13
+call   40 returned 20
+call   41 never executed
+call   42 returned 104
+      498:  193: if(op==48){AkRat*p=qnew();parseq(p,str(x));return qdone(p);}
+branch  0 taken 301 (fallthrough)
+branch  1 taken 197
+call    2 returned 301
+call    3 returned 301
+call    4 returned 300
+call    5 returned 299
+      197:  194: if(op==49){AkRat*p=qnew();mpq_set_num(p->q,big(x)->z);mpq_set_den(p->q,big(y)->z);return qdone(p);}
+branch  0 taken 1 (fallthrough)
+branch  1 taken 196
+call    2 returned 1
+call    3 returned 1
+call    4 returned 1
+call    5 returned 1
+call    6 returned 1
+call    7 returned 1
+     196*:  195: AkRat*a=rat(x);if(op==55)return decimal(a,y);if(op==56||op==57){AkBig*p=bnew();mpz_set(p->z,op==56?mpq_numref(a->q):mpq_denref(a->q));return bdone(p);}AkRat*b=rat(y);if(op==54){int v=mpq_cmp(a->q,b->q);return (uint64_t)(int64_t)((v>0)-(v<0));}AkRat*p=qnew();switch(op){case 50:mpq_add(p->q,a->q,b->q);break;case 51:mpq_sub(p->q,a->q,b->q);break;case 52:mpq_mul(p->q,a->q,b->q);break;case 53:if(!mpq_sgn(b->q))fail("divisao AKMAG por zero");mpq_div(p->q,a->q,b->q);break;default:fail("operacao BigRat invalida");}return qdone(p);
+call    0 returned 196
+branch  1 taken 91 (fallthrough)
+branch  2 taken 105
+call    3 returned 90
+branch  4 taken 104 (fallthrough)
+branch  5 taken 1
+branch  6 taken 1 (fallthrough)
+branch  7 taken 103
+call    8 returned 2
+branch  9 taken 1 (fallthrough)
+branch 10 taken 1
+call   11 returned 2
+call   12 returned 2
+call   13 returned 103
+branch 14 taken 1 (fallthrough)
+branch 15 taken 102
+call   16 returned 102
+branch 17 taken 24
+branch 18 taken 29
+branch 19 taken 28
+branch 20 taken 21
+branch 21 taken 0
+call   22 returned 24
+call   23 returned 29
+call   24 returned 28
+branch 25 taken 21 (fallthrough)
+branch 26 taken 0
+branch 27 taken 1 (fallthrough)
+branch 28 taken 20
+call   29 returned 0
+call   30 returned 20
+call   31 never executed
+call   32 returned 101
+        -:  196:}

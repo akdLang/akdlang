@@ -1,0 +1,20 @@
+CALL_LIB MATH;
+Int Fcc_MAIN () ::
+    Double $VR_VALORES[5] = {10, 20, 30, 40, 50};
+    Double $VR_SOMA = 0;
+    Double $VR_MEDIA;
+    Double $VR_VARIANCIA = 0;
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < 5; $VR_I++ ::
+        $VR_SOMA = $VR_SOMA + $VR_VALORES[$VR_I];
+    ::EFOR
+    $VR_MEDIA = $VR_SOMA / 5;
+    FOR $VR_I = 0; $VR_I < 5; $VR_I++ ::
+        $VR_VARIANCIA = $VR_VARIANCIA + ($VR_VALORES[$VR_I] - $VR_MEDIA) ^ 2;
+    ::EFOR
+    Psh >> "Soma: " >> $VR_SOMA \L;
+    Psh >> "Media: " >> $VR_MEDIA \L;
+    Psh >> "Variancia populacional: " >> $VR_VARIANCIA / 5 \L;
+    Psh >> "Desvio padrao: " >> Fcc_SQRT($VR_VARIANCIA / 5) \L;
+    ret 0;
+::EFcc

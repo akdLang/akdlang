@@ -1,0 +1,6 @@
+CALL_LIB MATH;
+CALL_LIB FILE;
+Int Fcc_MAIN() ::
+    File $VR_H = NULL; Int $VR_N; Fcc_READLINE($VR_H,$VR_N);
+    ret 0;
+::EFcc

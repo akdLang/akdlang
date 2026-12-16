@@ -1,0 +1,6 @@
+CALL_LIB MATH;
+CALL_LIB FILE;
+Int Fcc_MAIN() ::
+    File $VR_H = Fcc_OPEN("akade-test.txt", "w"); Fcc_CLOSE($VR_H); Fcc_WRITE($VR_H,"x");
+    ret 0;
+::EFcc

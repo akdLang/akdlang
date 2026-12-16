@@ -1,0 +1,6 @@
+CALL_LIB MATH;
+CALL_LIB FILE;
+Int Fcc_MAIN() ::
+    Psh >> Fcc_ISFINITE(4.5) >> " " >> Fcc_ISFINITE(1.0 / 0.0) >> " " >> Fcc_ISNAN(Fcc_SQRT(-1)) \L;
+    ret 0;
+::EFcc

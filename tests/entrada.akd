@@ -1,0 +1,8 @@
+Int Fcc_MAIN () ::
+    Int $VR_I;
+    Float $VR_F;
+    Double $VR_D;
+    Scn << $VR_I << $VR_F << $VR_D;
+    Psh >> $VR_I + $VR_F + $VR_D \L;
+    ret 0;
+::EFcc

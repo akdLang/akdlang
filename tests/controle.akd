@@ -1,0 +1,12 @@
+Int Fcc_MAIN() ::
+    Psh >> Fcc_SOMA(4, 5) \L;
+    Psh >> -42 \L;
+    Psh >> 0 \L;
+    Psh >> (-17 % 5) \L;
+    Psh >> (FALSE && (1 / 0)) \L;
+    Psh >> (TRUE || (1 / 0)) \L;
+    ret 0;
+::EFcc
+Int Fcc_SOMA(Int $VR_A, Int $VR_B) ::
+    ret $VR_A + $VR_B;
+::EFcc

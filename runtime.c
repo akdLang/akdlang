@@ -1,0 +1,234 @@
+/* Akade statically linked native runtime; built into each output ELF. */
+#define _POSIX_C_SOURCE 200809L
+#include <stdint.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <complex.h>
+#include <gmp.h>
+#include <string.h>
+#include <errno.h>
+#include <inttypes.h>
+#include <limits.h>
+#define ENTRY 0x10000000UL
+static double d(uint64_t x){double v;memcpy(&v,&x,8);return v;}
+static uint64_t bits(double v){uint64_t x;memcpy(&x,&v,8);return x;}
+uint64_t ak_line=0;
+const char* ak_source=NULL;
+static void fail(const char*s){fprintf(stderr,"Akade runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
+typedef struct { size_t r,c; uint64_t v[]; } Mat;
+/* Non-moving conservative collector for generated Akade frames only.
+   Objects contain no Akade heap references; GMP owns its internal limbs.
+   Interior roots keep a matrix alive during nested indexed assignments. */
+enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT };
+#define STR_LIMIT (64UL*1024*1024)
+#define MAT_LIMIT (64UL*1024*1024)
+#define ADV_MAX 8192u
+static size_t str_bytes,mat_bytes,adv_count;
+typedef struct { uintptr_t base; size_t size; unsigned kind,mark; } GcObject;
+static GcObject *gc_objects;
+static size_t gc_count,gc_cap,gc_debt,gc_new,gc_bytes,gc_peak,gc_allocated,gc_freed,gc_cycles;
+static int gc_stress;
+uintptr_t ak_stack_top;
+uint64_t ak_gc_pending;
+static void gc_destroy(GcObject *o);
+static void *gc_alloc(size_t n,unsigned kind){
+ if(gc_count==gc_cap){size_t cap=gc_cap?gc_cap*2:256;if(cap<gc_cap||cap>SIZE_MAX/sizeof(GcObject))fail("limite de metadados GC");void*p=realloc(gc_objects,cap*sizeof(GcObject));if(!p)fail("memoria GC insuficiente");gc_objects=p;gc_cap=cap;}
+ void*p=calloc(1,n);if(!p)fail("memoria GC insuficiente");
+ gc_objects[gc_count++]=(GcObject){(uintptr_t)p,n,kind,0};
+ gc_bytes+=n;if(gc_bytes>gc_peak)gc_peak=gc_bytes;gc_allocated++;gc_debt+=n;gc_new++;
+ if(gc_stress||gc_new>=256||gc_debt>=1024*1024)ak_gc_pending=1;
+ return p;
+}
+static int gc_compare(const void*a,const void*b){uintptr_t x=((const GcObject*)a)->base,y=((const GcObject*)b)->base;return (x>y)-(x<y);}
+static void gc_mark(uintptr_t v){size_t l=0,r=gc_count;while(l<r){size_t m=l+(r-l)/2;if(gc_objects[m].base<=v)l=m+1;else r=m;}if(l){GcObject*o=&gc_objects[l-1];if(v-o->base<o->size)o->mark=1;}}
+uint64_t ak_gc_point(uintptr_t low){
+ if(!ak_gc_pending)return 0;
+ if(!ak_stack_top||low>ak_stack_top||((low|ak_stack_top)&7))fail("pilha GC invalida");
+ qsort(gc_objects,gc_count,sizeof *gc_objects,gc_compare);
+ /* Scan only active generated frames, including pushed expression operands. */
+ for(uintptr_t p=low;p<ak_stack_top;p+=sizeof(uintptr_t)){uintptr_t v;memcpy(&v,(const void*)p,sizeof v);gc_mark(v);}
+ size_t keep=0;for(size_t i=0;i<gc_count;i++){GcObject*o=&gc_objects[i];if(o->mark){o->mark=0;gc_objects[keep++]=*o;}else gc_destroy(o);}
+ gc_count=keep;gc_cycles++;gc_debt=gc_new=0;ak_gc_pending=0;return 0;
+}
+static void gc_finish(void){
+ const char*stats=getenv("AKADE_GC_STATS");if(stats&&strcmp(stats,"1")==0)
+  fprintf(stderr,"AKD_GC cycles=%zu allocated=%zu reclaimed=%zu live=%zu payload_bytes=%zu peak_payload_bytes=%zu\n",gc_cycles,gc_allocated,gc_freed,gc_count,gc_bytes,gc_peak);
+ for(size_t i=0;i<gc_count;i++)gc_destroy(&gc_objects[i]);free(gc_objects);gc_objects=NULL;gc_count=gc_cap=0;
+}
+static void adv_show(FILE*,uint64_t,uint64_t);
+static void debug_number(FILE* out,uint64_t v,int ty){if(ty==0)fprintf(out,"%" PRId64,(int64_t)v);else fprintf(out,"%.17g",d(v));}
+/* Native statement-boundary debugger: private pipes 3 (commands), 4 (events). */
+uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
+ static FILE *cmd,*evt; static int init;
+ if(!init){init=1;cmd=fdopen(3,"r");evt=fdopen(4,"w");if(!cmd||!evt)fail("debug requer adaptador Akade no VS Code");}
+ fflush(stdout);const char* nl=strchr(desc,'\n');if(!nl)fail("metadados debug invalidos");
+ fprintf(evt,"STOP\t%" PRIu64 "\t%" PRIuPTR "\t%.*s\n",line,frame,(int)(nl-desc),desc);
+ const char* p=nl+1;while(*p){char name[256];int off,ty,count,n=0;if(sscanf(p,"%255s %d %d %d%n",name,&off,&ty,&count,&n)!=4||n<=0)break;
+ uint64_t v=0;memcpy(&v,(const void*)(frame+off),8);fprintf(evt,"VAR\t%s\t%d\t",name,ty);
+ if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
+ else if(ty<=2)debug_number(evt,v,ty);
+ else if(ty==3){const unsigned char* q=(const unsigned char*)(uintptr_t)v;fputc('"',evt);int i=0;if(q)for(;i<80&&q[i];i++){unsigned char c=q[i];if(c=='"'||c=='\\')fprintf(evt,"\\%c",c);else if(c<32||c>=127)fprintf(evt,"\\x%02x",c);else fputc(c,evt);}if(q&&i==80&&q[i])fputs("...",evt);fputc('"',evt);}
+ else if(v&&(ty==6||ty==7)){const Mat* m=(const Mat*)(uintptr_t)v;size_t n=m->r*m->c;fprintf(evt,"[%zu x %zu] {",m->r,m->c);for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,m->v[i],2);}fputs(n>8?", ...}":"}",evt);}
+ else if(ty>=8&&ty<=10)adv_show(evt,v,ty);else fprintf(evt,"%s",v?"<referencia>":"<nulo>");fputc('\n',evt);p=strchr(p,'\n');if(!p)break;p++;}
+ fputs("END\n",evt);if(fflush(evt))exit(2);char buf[64];if(!fgets(buf,sizeof buf,cmd))exit(0);if(strcmp(buf,"go\n"))exit(0);return 0;
+}
+uint64_t ak_convert(uint64_t x,uint64_t from,uint64_t to){if(from==to)return x; if(to==0){double v=d(x);if(!isfinite(v)||v>=0x1p63||v< -0x1p63)fail("conversao para Int fora do intervalo");return (uint64_t)(int64_t)v;}double v=from==0?(double)(int64_t)x:d(x);return bits(to==1?(double)(float)v:v);}
+uint64_t ak_binary(uint64_t x,uint64_t y,uint64_t op,uint64_t type){double a=d(x),b=d(y),v=0;switch(op){case 0:v=a+b;break;case 1:v=a-b;break;case 2:v=a*b;break;case 3:v=a/b;break;case 4:v=pow(a,b);break;case 5:return a==b;case 6:return a!=b;case 7:return a<b;case 8:return a<=b;case 9:return a>b;case 10:return a>=b;default:fail("operador invalido");}return bits(type==1?(double)(float)v:v);}
+uint64_t ak_intop(uint64_t ux,uint64_t uy,uint64_t op){int64_t x=(int64_t)ux,y=(int64_t)uy,r=0;int bad=0;switch(op){case 0:bad=__builtin_add_overflow(x,y,&r);break;case 1:bad=__builtin_sub_overflow(x,y,&r);break;case 2:bad=__builtin_mul_overflow(x,y,&r);break;case 3:case 4:if(!y)fail("divisao Int por zero");if(x==INT64_MIN&&y==-1)fail("overflow Int");r=op==3?x/y:x%y;break;default:fail("operador Int invalido");}if(bad)fail("overflow Int");return (uint64_t)r;}
+uint64_t ak_ineg(uint64_t x){return ak_intop(0,x,1);}
+uint64_t ak_iabs(uint64_t x){return (int64_t)x<0?ak_ineg(x):x;}
+uint64_t ak_ipow(uint64_t x,uint64_t y){if((int64_t)y<0)fail("expoente Int negativo; use Double");uint64_t r=1;while(y){if(y&1)r=ak_intop(r,x,2);y>>=1;if(y)x=ak_intop(x,x,2);}return r;}
+uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de array fora dos limites");return x;}
+static const char* str(uint64_t p){return p?(const char*)(uintptr_t)p:"";}
+static char* str_alloc(size_t n){if(n>STR_LIMIT-str_bytes)fail("limite de memoria Str excedido");char*p=gc_alloc(n,GC_STR);str_bytes+=n;return p;}
+static uint64_t str_copy(const char*s,size_t n){if(memchr(s,0,n))fail("FILE contem byte NUL; apenas texto");char*p=str_alloc(n+1);memcpy(p,s,n);p[n]=0;return (uintptr_t)p;}
+uint64_t ak_string(uint64_t x,uint64_t y,uint64_t op){const char*a=str(x),*b=str(y);if(op==1)return strcmp(a,b)==0;if(op==2)return strcmp(a,b)!=0;size_t n=strlen(a),m=strlen(b);if(n>STR_LIMIT||m>STR_LIMIT||n+m>=STR_LIMIT)fail("Str muito longa");char*p=str_alloc(n+m+1);memcpy(p,a,n);memcpy(p+n,b,m+1);return (uintptr_t)p;}
+/* Handles are never reused, even after close. Max 256 open streams. */
+static struct {uint64_t id;FILE*f;} handles[256];static uint64_t next_id=1;
+static int handle(uint64_t id){if(id)for(int i=0;i<256;i++)if(handles[i].id==id&&handles[i].f)return i;fail("File nulo ou fechado");return -1;}
+uint64_t ak_file(uint64_t x,uint64_t y,uint64_t op){FILE*f;int i;const char*s;struct stat st;
+ switch(op){case 0:s=str(y);if(strcmp(s,"r")&&strcmp(s,"w")&&strcmp(s,"a"))return 0;for(i=0;i<256&&handles[i].f;i++);if(i==256)return 0;f=fopen(str(x),s);if(!f)return 0;handles[i].f=f;handles[i].id=next_id++;return handles[i].id;
+ case 1:i=handle(x);f=handles[i].f;handles[i].f=NULL;handles[i].id=0;return fclose(f)==0;
+ case 2:{f=handles[handle(x)].f;size_t n=0,cap=4096;char*p=malloc(cap);if(!p)fail("memoria insuficiente");int c;while((c=fgetc(f))!=EOF){if(n==cap){if(cap>=STR_LIMIT){free(p);fail("arquivo excede limite Str");}cap*=2;char*q=realloc(p,cap);if(!q){free(p);fail("memoria insuficiente");}p=q;}p[n++]=(char)c;}if(ferror(f)){free(p);fail("erro de leitura");}uint64_t r=str_copy(p,n);free(p);return r;}
+ case 3:f=handles[handle(x)].f;s=str(y);{size_t n=strlen(s);if(fwrite(s,1,n,f)!=n||fflush(f))fail("erro de escrita FILE");return n;}
+ case 4:f=handles[handle(x)].f;{int c=fgetc(f);if(c==EOF){if(ferror(f))fail("erro de leitura");return 1;}if(ungetc(c,f)==EOF)fail("erro de leitura");return 0;}
+ case 5:return unlink(str(x))==0;
+ case 6:return stat(str(x),&st)==0&&S_ISREG(st.st_mode);
+ default:fail("operacao FILE invalida");}return 0;}
+uint64_t ak_readline(uint64_t h,uint64_t* out){FILE*f=handles[handle(h)].f;size_t n=0,cap=256;char*p=malloc(cap);if(!p)fail("memoria insuficiente");int c;while((c=fgetc(f))!=EOF&&c!='\n'){if(n==cap){if(cap>=STR_LIMIT){free(p);fail("linha excede limite Str");}cap*=2;char*q=realloc(p,cap);if(!q){free(p);fail("memoria insuficiente");}p=q;}p[n++]=(char)c;}if(ferror(f)){free(p);fail("erro de leitura");}if(c==EOF&&!n){free(p);*out=0;return 0;}if(n&&p[n-1]=='\r')n--;*out=str_copy(p,n);free(p);return 1;}
+
+uint64_t ak_truth(uint64_t x,uint64_t type){return type?d(x)!=0.0:x!=0;}
+uint64_t ak_print(uint64_t x,uint64_t type){if(type==3)fputs(str(x),stdout);else if(type==0)printf("%" PRId64,(int64_t)x);else printf(type==1?"%.9g":"%.17g",d(x));return 0;}
+uint64_t ak_text(const char*s,uint64_t n){if(fwrite(s,1,n,stdout)!=n)fail("erro de escrita");return 0;}
+uint64_t ak_input(uint64_t type){char s[256],*end;fflush(stdout);if(scanf("%255s",s)!=1)fail("entrada ausente");if(strlen(s)==255)fail("entrada muito longa");errno=0;if(type==0){long long x=strtoll(s,&end,10);if(errno||end==s||*end)fail("entrada Int invalida");return (uint64_t)x;}double x=type==1?(double)strtof(s,&end):strtod(s,&end);if(errno||end==s||*end||!isfinite(x))fail("entrada decimal invalida");return bits(x);}
+uint64_t ak_math(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y),v=0;switch(op){case 0:v=sqrt(a);break;case 1:v=sin(a);break;case 2:v=cos(a);break;case 3:v=tan(a);break;case 4:v=log(a);break;case 5:v=log10(a);break;case 6:v=exp(a);break;case 7:v=fabs(a);break;case 8:v=pow(a,b);break;case 9:v=floor(a);break;case 10:v=ceil(a);break;case 11:return isfinite(a)!=0;case 12:return isnan(a)!=0;default:fail("funcao matematica invalida");}return bits(v);}
+int main(void){const char* stress=getenv("AKADE_GC_STRESS");gc_stress=stress&&strcmp(stress,"1")==0;int64_t (*entry)(void)=(void*)ENTRY;int rc=(int)entry();gc_finish();return rc;}
+
+/* AKTRIX: binary64, mutable reference semantics, garbage-collected allocations. */
+
+static Mat* mat(uint64_t h){if(!h)fail("Matrix/Vector nao inicializado");return (Mat*)(uintptr_t)h;}
+static Mat* mat_new(uint64_t r,uint64_t c){
+ if(!r||!c||r>8192||c>8192||r*c>8192)fail("dimensao Matrix/Vector invalida");
+ size_t n=sizeof(Mat)+r*c*sizeof(uint64_t);if(n>MAT_LIMIT-mat_bytes)fail("limite de memoria AKTRIX excedido");
+ Mat*m=gc_alloc(n,GC_MAT);m->r=r;m->c=c;mat_bytes+=n;return m;
+}
+static uint64_t mh(Mat*m){return (uintptr_t)m;}
+uint64_t ak_matnew(uint64_t r,uint64_t c){return mh(mat_new(r,c));}
+uint64_t ak_mataddr(uint64_t h,uint64_t i,uint64_t j){Mat*m=mat(h);if(i>=m->r||j>=m->c)fail("indice Matrix/Vector fora dos limites");return (uintptr_t)&m->v[i*m->c+j];}
+static double mg(const Mat*m,size_t i,size_t j){return d(m->v[i*m->c+j]);}
+static void ms(Mat*m,size_t i,size_t j,double x){m->v[i*m->c+j]=bits(x);}
+static void shape(const Mat*a,const Mat*b){if(a->r!=b->r||a->c!=b->c)fail("dimensoes AKTRIX incompativeis");}
+static void square(const Mat*a){if(a->r!=a->c)fail("AKTRIX requer matriz quadrada");}
+uint64_t ak_matprint(uint64_t h,uint64_t ty){Mat*a=mat(h);putchar('[');for(size_t i=0;i<a->r;i++){if(i)fputs(ty==6?", ":", ",stdout);if(ty==6)putchar('[');for(size_t j=0;j<a->c;j++){if(j)fputs(", ",stdout);printf("%.17g",mg(a,i,j));}if(ty==6)putchar(']');}putchar(']');return 0;}
+/* Gaussian elimination with partial pivoting; no arbitrary absolute tolerance.
+   Temporary workspace is freed; returned values have process lifetime. */
+static double* workspace(const Mat*a){size_t n=a->r*a->c;double*p=malloc(n*sizeof(double));if(!p)fail("memoria AKTRIX insuficiente");for(size_t i=0;i<n;i++){p[i]=d(a->v[i]);if(!isfinite(p[i]))fail("AKTRIX requer valores finitos");}return p;}
+static void swaprow(double*p,size_t cols,size_t i,size_t j){for(size_t k=0;k<cols;k++){double v=p[i*cols+k];p[i*cols+k]=p[j*cols+k];p[j*cols+k]=v;}}
+static double finite_result(double v){if(!isfinite(v))fail("resultado AKTRIX nao finito");return v;}
+static double eliminate(const Mat*a,double*b,size_t cols){square(a);size_t n=a->r;double*p=workspace(a);double det=1;int sign=1;
+ for(size_t k=0;k<n;k++){size_t pivot=k;for(size_t i=k+1;i<n;i++)if(fabs(p[i*n+k])>fabs(p[pivot*n+k]))pivot=i;
+  if(p[pivot*n+k]==0){free(p);if(b)fail("matriz singular");return 0;}
+  if(pivot!=k){swaprow(p,n,pivot,k);if(b)swaprow(b,cols,pivot,k);sign=-sign;}
+  double div=p[k*n+k];if(!b)det*=div;
+  for(size_t i=k+1;i<n;i++){double f=p[i*n+k]/div;p[i*n+k]=0;for(size_t j=k+1;j<n;j++)p[i*n+j]=finite_result(p[i*n+j]-f*p[k*n+j]);if(b)for(size_t j=0;j<cols;j++)b[i*cols+j]=finite_result(b[i*cols+j]-f*b[k*cols+j]);}
+ }
+ if(b)for(size_t i=n;i-->0;)for(size_t j=0;j<cols;j++){double v=b[i*cols+j];for(size_t k=i+1;k<n;k++)v-=p[i*n+k]*b[k*cols+j];b[i*cols+j]=finite_result(v/p[i*n+i]);}
+ free(p);return b?0:finite_result(sign*det);
+}
+uint64_t ak_matop(uint64_t x,uint64_t y,uint64_t op){
+ if(op==6){Mat*m=mat_new(x,x);for(size_t i=0;i<m->r;i++)ms(m,i,i,1);return mh(m);}
+ Mat*a=mat(x),*b=NULL,*m=NULL;double v=0;
+ switch(op){
+ case 0:b=mat(y);if(a->c!=b->r)fail("dimensoes AKTRIX incompativeis");m=mat_new(a->r,b->c);for(size_t i=0;i<m->r;i++)for(size_t j=0;j<m->c;j++){double s=0;for(size_t k=0;k<a->c;k++)s+=mg(a,i,k)*mg(b,k,j);ms(m,i,j,s);}return mh(m);
+ case 1:case 2:b=mat(y);shape(a,b);m=mat_new(a->r,a->c);for(size_t i=0;i<a->r*a->c;i++)m->v[i]=bits(op==1?d(a->v[i])+d(b->v[i]):d(a->v[i])-d(b->v[i]));return mh(m);
+ case 3:return bits(eliminate(a,NULL,0));
+ case 4:case 8:{square(a);size_t n=a->r,cols=op==4?n:1;if(op==8){b=mat(y);if(b->r!=n)fail("dimensoes AKTRIX incompativeis");}double*q=op==8?workspace(b):calloc(n*cols,sizeof(double));if(!q)fail("memoria AKTRIX insuficiente");if(op==4)for(size_t i=0;i<n;i++)q[i*n+i]=1;eliminate(a,q,cols);m=mat_new(n,cols);for(size_t i=0;i<n*cols;i++)m->v[i]=bits(q[i]);free(q);return mh(m);}
+ case 5:m=mat_new(a->c,a->r);for(size_t i=0;i<a->r;i++)for(size_t j=0;j<a->c;j++)m->v[j*m->c+i]=a->v[i*a->c+j];return mh(m);
+ case 7:square(a);for(size_t i=0;i<a->r;i++)v+=mg(a,i,i);return bits(v);
+ case 9:b=mat(y);shape(a,b);for(size_t i=0;i<a->r;i++)v+=mg(a,i,0)*mg(b,i,0);return bits(v);
+ case 10:b=mat(y);if(a->r!=3||b->r!=3)fail("produto vetorial requer 3 elementos");m=mat_new(3,1);for(size_t i=0;i<3;i++){size_t j=(i+1)%3,k=(i+2)%3;ms(m,i,0,mg(a,j,0)*mg(b,k,0)-mg(a,k,0)*mg(b,j,0));}return mh(m);
+ case 11:for(size_t i=0;i<a->r;i++)v=hypot(v,mg(a,i,0));return bits(v);
+ case 12:case 14:return a->r;case 13:return a->c;
+ default:fail("operacao AKTRIX invalida");}return 0;
+}
+
+/* AKSTAT / AKRAND / AKPROB. All numeric vector inputs must be finite.
+   Long-double intermediates reduce avoidable overflow/cancellation on x86-64. */
+static Mat* sci_vec(uint64_t h){Mat*m=mat(h);for(size_t i=0;i<m->r;i++)if(!isfinite(d(m->v[i])))fail("AKSTAT/AKRAND requer valores finitos");return m;}
+static uint64_t sci_double(long double x){double y=(double)x;if(!isfinite(y))fail("resultado cientifico nao finito");return bits(y);}
+static long double sci_sum(Mat*m){long double s=0,c=0;for(size_t i=0;i<m->r;i++){long double v=d(m->v[i]),t=s+v;c+=fabsl(s)>=fabsl(v)?(s-t)+v:(v-t)+s;s=t;}return s+c;}
+static int sci_cmp(const void*a,const void*b){double x=*(const double*)a,y=*(const double*)b;return (x>y)-(x<y);}
+static long double sci_quantile(const double*a,size_t n,long double p){long double z=p*(n-1);size_t i=(size_t)z;return i==n-1?a[i]:(long double)a[i]+(z-i)*((long double)a[i+1]-a[i]);}
+static uint64_t sci_stat(uint64_t x,uint64_t y,uint64_t op){
+ Mat*a=sci_vec(x),*b=NULL;size_t n=a->r;long double s=0,avg=0,ss=0,bb=0,ab=0,bavg=0;
+ if(op==1||op==2||op==8||op==14){long double p=0.5L;if(op==8){double q=d(y);if(!isfinite(q)||q<0||q>100)fail("percentil fora de 0..100");p=(long double)q/100;}if(op==14){if(y>4)fail("quartil fora de 0..4");p=(long double)y/4;}double*q=workspace(a);qsort(q,n,sizeof(double),sci_cmp);long double v;
+ if(op==2){size_t best=1,run=1;v=q[0];for(size_t i=1;i<n;i++){run=q[i]==q[i-1]?run+1:1;if(run>best){best=run;v=q[i];}}}else v=sci_quantile(q,n,p);free(q);return sci_double(v);}
+ if(op==5||op==6){double v=d(a->v[0]);for(size_t i=1;i<n;i++)v=op==5?fmin(v,d(a->v[i])):fmax(v,d(a->v[i]));return bits(v);}
+ if(op==12||op==13){for(size_t i=0;i<n;i++){long double v=d(a->v[i]);if(v<=0)fail("media requer valores positivos");s+=op==12?logl(v):1/v;}return sci_double(op==12?expl(s/n):n/s);}
+ s=sci_sum(a);avg=s/n;if(op==0)return sci_double(avg);if(op==7)return sci_double(s);
+ if(op>=9&&op<=11){b=sci_vec(y);shape(a,b);bavg=sci_sum(b)/n;}
+ if((op==15||op==16)&&n<2)fail("amostra requer ao menos 2 valores");
+ for(size_t i=0;i<n;i++){long double u=(long double)d(a->v[i])-avg;ss+=u*u;if(b){long double v=(long double)d(b->v[i])-bavg;bb+=v*v;ab+=u*v;}}
+ switch(op){case 3:return sci_double(ss/n);case 4:return sci_double(sqrtl(ss/n));case 15:return sci_double(ss/(n-1));case 16:return sci_double(sqrtl(ss/(n-1)));case 9:return sci_double(ab/n);case 10:if(ss==0||bb==0)fail("correlacao indefinida");return sci_double(fmaxl(-1,fminl(1,ab/sqrtl(ss)/sqrtl(bb))));case 11:{if(ss==0)fail("regressao indefinida");long double slope=ab/ss;Mat*m=mat_new(2,1);m->v[0]=sci_double(slope);m->v[1]=sci_double(bavg-slope*avg);return mh(m);}default:fail("operacao AKSTAT invalida");}return 0;
+}
+/* SplitMix64: reproducible non-cryptographic stream, explicit seed. */
+static uint64_t rng_state=0;
+static uint64_t sci_random64(void){uint64_t z=(rng_state+=UINT64_C(0x9e3779b97f4a7c15));z=(z^(z>>30))*UINT64_C(0xbf58476d1ce4e5b9);z=(z^(z>>27))*UINT64_C(0x94d049bb133111eb);return z^(z>>31);}
+static double sci_u01(void){return (sci_random64()>>11)*0x1p-53;}
+static uint64_t sci_bounded(uint64_t span){if(!span)return sci_random64();uint64_t threshold=(0-span)%span,r;do{r=sci_random64();}while(r<threshold);return r%span;}
+static uint64_t sci_rand(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y);switch(op){case 32:rng_state=x;return 0;case 33:return bits(sci_u01());case 34:if((int64_t)x>(int64_t)y)fail("intervalo aleatorio invalido");return x+sci_bounded(y-x+1);case 35:if(!isfinite(a)||!isfinite(b)||a>b)fail("intervalo aleatorio invalido");if(a==b)return bits(a);{double v=(double)((long double)a+((long double)b-a)*sci_u01());return bits(v>=b?nextafter(b,a):v);}case 36:if(!isfinite(a)||!isfinite(b)||b<0)fail("parametros normais invalidos");if(b==0)return bits(a);{double u;do{u=sci_u01();}while(u==0);return sci_double((long double)a+b*sqrtl(-2*logl(u))*cosl(6.283185307179586476925286766559L*sci_u01()));}case 37:{Mat*v=sci_vec(x),*m=mat_new(v->r,1);memcpy(m->v,v->v,v->r*8);for(size_t i=v->r;i>1;i--){size_t j=sci_bounded(i);uint64_t t=m->v[i-1];m->v[i-1]=m->v[j];m->v[j]=t;}return mh(m);}default:fail("operacao AKRAND invalida");}return 0;}
+static uint64_t sci_prob(uint64_t x,uint64_t y,uint64_t z,uint64_t op){int64_t n=(int64_t)x,k=(int64_t)y;long double p=d(z),lambda=d(x);uint64_t r=1;
+ switch(op){case 64:if(n<0)fail("fatorial requer n >= 0");if(n>20)fail("overflow Int");for(int64_t i=2;i<=n;i++)r*=i;return r;
+ case 65:case 66:if(n<0||k<0||k>n)fail("combinatoria requer 0 <= k <= n");if(op==65&&k>n-k)k=n-k;for(int64_t i=0;i<k;i++){unsigned __int128 q=(unsigned __int128)r*(uint64_t)(n-i);if(op==65)q/=i+1;if(q>INT64_MAX)fail("overflow Int");r=(uint64_t)q;}return r;
+ case 67:if(n<0||n>1000000||k<0||k>n||!isfinite(p)||p<0||p>1)fail("parametros binomiais invalidos");if(p==0)return bits(k==0);if(p==1)return bits(k==n);return sci_double(expl(lgammal(n+1.L)-lgammal(k+1.L)-lgammal(n-k+1.L)+k*logl(p)+(n-k)*log1pl(-p)));
+ case 68:if(!isfinite(lambda)||lambda<0||k<0||k>1000000)fail("parametros Poisson invalidos");if(lambda==0)return bits(k==0);return sci_double(expl(k*logl(lambda)-lambda-lgammal(k+1.L)));
+ case 69:{long double a=d(x),mu=d(y),sigma=d(z);if(!isfinite(a)||!isfinite(mu)||!isfinite(sigma)||sigma<=0)fail("parametros Gaussianos invalidos");long double v=(a-mu)/sigma;return sci_double(expl(-v*v/2)/(sqrtl(6.283185307179586476925286766559L)*sigma));}
+ default:fail("operacao AKPROB invalida");}return 0;
+}
+uint64_t ak_sci(uint64_t x,uint64_t y,uint64_t z,uint64_t op){if(op<32)return sci_stat(x,y,op);if(op<64)return sci_rand(x,y,op);return sci_prob(x,y,z,op);}
+
+/* AKCOMPLEX and AKMAG: immutable handles, bounded live allocations. */
+#define BIG_BITS 16384u
+#define DEC_MAX 4096u
+typedef struct { double complex z; } AkComplex;
+typedef struct { mpz_t z; } AkBig;
+typedef struct { mpq_t q; } AkRat;
+static void gc_destroy(GcObject*o){
+ void*p=(void*)o->base;
+ switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_MAT:mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
+ gc_bytes-=o->size;gc_freed++;free(p);
+}
+static void* adv_alloc(size_t n,unsigned kind){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=gc_alloc(n,kind);adv_count++;return p;}
+static AkComplex* cx(uint64_t h){if(!h)fail("Complex nao inicializado");return (void*)(uintptr_t)h;}
+static AkBig* big(uint64_t h){if(!h)fail("BigInt nao inicializado");return (void*)(uintptr_t)h;}
+static AkRat* rat(uint64_t h){if(!h)fail("BigRat nao inicializado");return (void*)(uintptr_t)h;}
+static uint64_t cxnew(double complex z){if(!isfinite(creal(z))||!isfinite(cimag(z)))fail("resultado Complex nao finito");AkComplex*p=adv_alloc(sizeof *p,GC_COMPLEX);p->z=z;return (uintptr_t)p;}
+static AkBig* bnew(void){AkBig*p=adv_alloc(sizeof *p,GC_BIG);mpz_init(p->z);return p;}
+static AkRat* qnew(void){AkRat*p=adv_alloc(sizeof *p,GC_RAT);mpq_init(p->q);return p;}
+static void zlimit(mpz_srcptr z){if(mpz_sizeinbase(z,2)>BIG_BITS)fail("limite de precisao AKMAG excedido");}
+static uint64_t bdone(AkBig*p){zlimit(p->z);return (uintptr_t)p;}
+static uint64_t qdone(AkRat*p){if(!mpz_sgn(mpq_denref(p->q)))fail("divisao AKMAG por zero");mpq_canonicalize(p->q);zlimit(mpq_numref(p->q));zlimit(mpq_denref(p->q));return (uintptr_t)p;}
+static int intsyntax(const char*s,size_t n){size_t i=0;if(n&&(s[0]=='-'||s[0]=='+'))i++;if(i==n)return 0;for(;i<n;i++)if(s[i]<'0'||s[i]>'9')return 0;return 1;}
+static void parsez(mpz_t z,const char*s){size_t n=strlen(s);if(n>5000||!intsyntax(s,n)||mpz_set_str(z,s[0]=='+'?s+1:s,10))fail("literal BigInt invalido ou muito longo");zlimit(z);}
+static void parseq(AkRat*p,const char*s){size_t n=strlen(s);if(n>10001||!n)fail("literal BigRat invalido ou muito longo");const char*slash=strchr(s,'/'),*dot=strchr(s,'.');
+ if(slash){if(dot||strchr(slash+1,'/')||!intsyntax(s,slash-s)||!intsyntax(slash+1,strlen(slash+1)))fail("literal BigRat invalido");char *a=strndup(s,slash-s);if(!a)fail("memoria insuficiente");parsez(mpq_numref(p->q),a);free(a);parsez(mpq_denref(p->q),slash+1);}
+ else if(dot){if(n>5000||strchr(dot+1,'.'))fail("literal BigRat invalido");char buf[5001];size_t j=0,nd=0;for(size_t i=0;i<n;i++){char c=s[i];if(c=='.')continue;if((c=='-'||c=='+')&&i==0){buf[j++]=c;continue;}if(c<'0'||c>'9')fail("literal BigRat invalido");buf[j++]=c;nd++;}if(!nd)fail("literal BigRat invalido");buf[j]=0;parsez(mpq_numref(p->q),buf);mpz_ui_pow_ui(mpq_denref(p->q),10,strlen(dot+1));}
+ else parsez(mpq_numref(p->q),s);
+}
+/* Explicit fixed decimal rounding, ties to even, including negative values. */
+static uint64_t decimal(AkRat*p,uint64_t digits){if(digits>DEC_MAX)fail("casas decimais AKMAG entre 0 e 4096");mpz_t a,b,q,r,scale;mpz_inits(a,b,q,r,scale,NULL);mpz_ui_pow_ui(scale,10,digits);mpz_abs(a,mpq_numref(p->q));mpz_mul(a,a,scale);mpz_set(b,mpq_denref(p->q));mpz_tdiv_qr(q,r,a,b);mpz_mul_ui(r,r,2);int cmp=mpz_cmp(r,b);if(cmp>0||(cmp==0&&mpz_odd_p(q)))mpz_add_ui(q,q,1);char* raw=mpz_get_str(NULL,10,q);size_t n=strlen(raw),pad=n<=digits?digits+1-n:0;int neg=mpq_sgn(p->q)<0&&mpz_sgn(q)!=0;size_t m=n+pad+neg+(digits?1:0);char*out=str_alloc(m+1);size_t j=0;if(neg)out[j++]='-';for(size_t i=0;i<n+pad;i++){if(digits&&i==n+pad-digits)out[j++]='.';out[j++]=i<pad?'0':raw[i-pad];}out[j]=0;free(raw);mpz_clears(a,b,q,r,scale,NULL);return (uintptr_t)out;}
+static void adv_show(FILE*out,uint64_t h,uint64_t ty){if(!h){if(out==stdout)fail("valor AKMAG/AKCOMPLEX nao inicializado");fputs("<nulo>",out);return;}if(ty==8){double complex z=cx(h)->z;fprintf(out,"(%.17g%+.17gi)",creal(z),cimag(z));}else if(ty==9)mpz_out_str(out,10,big(h)->z);else if(ty==10)mpq_out_str(out,10,rat(h)->q);else fail("tipo AKMAG invalido");}
+uint64_t ak_advprint(uint64_t h,uint64_t ty){adv_show(stdout,h,ty);return 0;}
+uint64_t ak_adv(uint64_t x,uint64_t y,uint64_t op){
+ if(op<32){if(op==0)return cxnew(CMPLX(d(x),d(y)));double complex a=cx(x)->z,b;double v;
+ switch(op){case 1:return bits(creal(a));case 2:return bits(cimag(a));case 3:v=cabs(a);if(!isfinite(v))fail("resultado Complex nao finito");return bits(v);case 4:return bits(carg(a));case 5:return cxnew(conj(a));case 6:return cxnew(a+cx(y)->z);case 7:return cxnew(a-cx(y)->z);case 8:return cxnew(a*cx(y)->z);case 9:b=cx(y)->z;if(creal(b)==0&&cimag(b)==0)fail("divisao Complex por zero");return cxnew(a/b);case 10:return cxnew(csqrt(a));case 11:return cxnew(cexp(a));case 12:if(creal(a)==0&&cimag(a)==0)fail("log Complex de zero");return cxnew(clog(a));case 13:return cxnew(csin(a));case 14:return cxnew(ccos(a));case 15:return cxnew(cpow(a,cx(y)->z));default:fail("operacao AKCOMPLEX invalida");}}
+ if(op==32){AkBig*p=bnew();parsez(p->z,str(x));return bdone(p);}
+ if(op==41){if(x>2000)fail("fatorial AKMAG fora do limite 0 a 2000");AkBig*p=bnew();mpz_fac_ui(p->z,x);return bdone(p);}
+ if(op>=33&&op<=40){AkBig*a=big(x);if(op==38){if(y>BIG_BITS)fail("expoente BigInt fora do limite");size_t n=mpz_sizeinbase(a->z,2);if(n>1&&y*(n-1)>=BIG_BITS)fail("limite de precisao AKMAG excedido");AkBig*p=bnew();mpz_pow_ui(p->z,a->z,y);return bdone(p);}AkBig*b=big(y);if(op==40){int v=mpz_cmp(a->z,b->z);return (uint64_t)(int64_t)((v>0)-(v<0));}AkBig*p=bnew();switch(op){case 33:mpz_add(p->z,a->z,b->z);break;case 34:mpz_sub(p->z,a->z,b->z);break;case 35:mpz_mul(p->z,a->z,b->z);break;case 36:case 37:if(!mpz_sgn(b->z))fail("divisao AKMAG por zero");if(op==36)mpz_tdiv_q(p->z,a->z,b->z);else mpz_tdiv_r(p->z,a->z,b->z);break;case 39:mpz_gcd(p->z,a->z,b->z);break;default:fail("operacao BigInt invalida");}return bdone(p);}
+ if(op==48){AkRat*p=qnew();parseq(p,str(x));return qdone(p);}
+ if(op==49){AkRat*p=qnew();mpq_set_num(p->q,big(x)->z);mpq_set_den(p->q,big(y)->z);return qdone(p);}
+ AkRat*a=rat(x);if(op==55)return decimal(a,y);if(op==56||op==57){AkBig*p=bnew();mpz_set(p->z,op==56?mpq_numref(a->q):mpq_denref(a->q));return bdone(p);}AkRat*b=rat(y);if(op==54){int v=mpq_cmp(a->q,b->q);return (uint64_t)(int64_t)((v>0)-(v<0));}AkRat*p=qnew();switch(op){case 50:mpq_add(p->q,a->q,b->q);break;case 51:mpq_sub(p->q,a->q,b->q);break;case 52:mpq_mul(p->q,a->q,b->q);break;case 53:if(!mpq_sgn(b->q))fail("divisao AKMAG por zero");mpq_div(p->q,a->q,b->q);break;default:fail("operacao BigRat invalida");}return qdone(p);
+}

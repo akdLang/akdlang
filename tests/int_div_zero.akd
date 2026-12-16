@@ -1,0 +1,6 @@
+CALL_LIB MATH;
+CALL_LIB FILE;
+Int Fcc_MAIN() ::
+    Psh >> 10 / 0 \L;
+    ret 0;
+::EFcc

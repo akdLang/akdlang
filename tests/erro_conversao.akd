@@ -1,0 +1,4 @@
+Int Fcc_MAIN () ::
+    Int $VR_X = 1e30;
+    ret 0;
+::EFcc

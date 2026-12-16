@@ -1,0 +1,66 @@
+  normal: AKD_GC cycles=588 allocated=10000 reclaimed=9995 live=5 payload_bytes=324080 peak_payload_bytes=1166688
+PASS matrix_10000 [normal]
+  alpha.6 baseline: limite de memoria AKTRIX (expected)
+  normal: AKD_GC cycles=625 allocated=10000 reclaimed=9999 live=1 payload_bytes=65552 peak_payload_bytes=1114384
+PASS vector_10000 [normal]
+  alpha.6 baseline: limite de memoria AKTRIX (expected)
+  normal: AKD_GC cycles=390 allocated=100002 reclaimed=99838 live=164 payload_bytes=2624 peak_payload_bytes=4128
+PASS bigint_100000 [normal]
+  alpha.6 baseline: limite de objetos (expected)
+  normal: AKD_GC cycles=97 allocated=25002 reclaimed=24830 live=172 payload_bytes=5504 peak_payload_bytes=8256
+PASS rat_25000 [normal]
+  alpha.6 baseline: limite de objetos (expected)
+  normal: AKD_GC cycles=97 allocated=25002 reclaimed=24830 live=172 payload_bytes=2752 peak_payload_bytes=4128
+PASS complex_25000 [normal]
+  alpha.6 baseline: limite de objetos (expected)
+  normal: AKD_GC cycles=390 allocated=100000 reclaimed=99839 live=161 payload_bytes=165186 peak_payload_bytes=263682
+PASS string_100000 [normal]
+  alpha.6 baseline: limite de memoria Str (expected)
+  normal: AKD_GC cycles=273 allocated=70000 reclaimed=69887 live=113 payload_bytes=115825 peak_payload_bytes=263425
+PASS file_70000 [normal]
+  alpha.6 baseline: limite de memoria Str (expected)
+  normal: AKD_GC cycles=0 allocated=2 reclaimed=0 live=2 payload_bytes=136 peak_payload_bytes=136
+PASS matrix_alias [normal]
+  stress: AKD_GC cycles=2 allocated=2 reclaimed=0 live=2 payload_bytes=136 peak_payload_bytes=136
+PASS matrix_alias [stress]
+  normal: AKD_GC cycles=0 allocated=8 reclaimed=0 live=8 payload_bytes=134 peak_payload_bytes=134
+PASS aliases_all [normal]
+  stress: AKD_GC cycles=8 allocated=8 reclaimed=0 live=8 payload_bytes=134 peak_payload_bytes=134
+PASS aliases_all [stress]
+  normal: AKD_GC cycles=0 allocated=3 reclaimed=0 live=3 payload_bytes=11 peak_payload_bytes=11
+PASS temporary_str_argument [normal]
+  stress: AKD_GC cycles=3 allocated=3 reclaimed=3 live=0 payload_bytes=0 peak_payload_bytes=11
+PASS temporary_str_argument [stress]
+  normal: AKD_GC cycles=0 allocated=3 reclaimed=0 live=3 payload_bytes=48 peak_payload_bytes=48
+PASS temporary_big_argument [normal]
+  stress: AKD_GC cycles=3 allocated=3 reclaimed=3 live=0 payload_bytes=0 peak_payload_bytes=48
+PASS temporary_big_argument [stress]
+  normal: AKD_GC cycles=0 allocated=2 reclaimed=0 live=2 payload_bytes=264 peak_payload_bytes=264
+PASS nested_assignment [normal]
+  stress: AKD_GC cycles=2 allocated=2 reclaimed=0 live=2 payload_bytes=264 peak_payload_bytes=264
+PASS nested_assignment [stress]
+  normal: AKD_GC cycles=0 allocated=2 reclaimed=0 live=2 payload_bytes=264 peak_payload_bytes=264
+PASS nested_initializer [normal]
+  stress: AKD_GC cycles=2 allocated=2 reclaimed=0 live=2 payload_bytes=264 peak_payload_bytes=264
+PASS nested_initializer [stress]
+  normal: AKD_GC cycles=2 allocated=1001 reclaimed=1001 live=0 payload_bytes=0 peak_payload_bytes=16016
+PASS recursive_return [normal]
+  stress: AKD_GC cycles=502 allocated=1001 reclaimed=1001 live=0 payload_bytes=0 peak_payload_bytes=16016
+PASS recursive_return [stress]
+  normal: AKD_GC cycles=7 allocated=2001 reclaimed=1792 live=209 payload_bytes=3344 peak_payload_bytes=4112
+PASS loop_for [normal]
+  stress: AKD_GC cycles=1001 allocated=2001 reclaimed=2000 live=1 payload_bytes=16 peak_payload_bytes=48
+PASS loop_for [stress]
+PASS live_matrix_limit [normal]
+PASS live_advanced_limit [normal]
+  normal: AKD_GC cycles=39 allocated=10001 reclaimed=9982 live=19 payload_bytes=1886 peak_payload_bytes=26503
+PASS decimal_temporaries [normal]
+  normal: AKD_GC cycles=195 allocated=50002 reclaimed=49918 live=84 payload_bytes=1344 peak_payload_bytes=4128
+PASS gmp_large_integer_limbs [normal]
+  normal: AKD_GC cycles=195 allocated=50004 reclaimed=49917 live=87 payload_bytes=2752 peak_payload_bytes=8256
+PASS gmp_large_rational_limbs [normal]
+  normal: AKD_GC cycles=0 allocated=0 reclaimed=0 live=0 payload_bytes=0 peak_payload_bytes=0
+PASS no_alloc [normal]
+  stress: AKD_GC cycles=0 allocated=0 reclaimed=0 live=0 payload_bytes=0 peak_payload_bytes=0
+PASS no_alloc [stress]
+Memory: 30 passed, 0 failed; 7 baseline comparisons

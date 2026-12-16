@@ -1,0 +1,326 @@
+#!/usr/bin/env python3
+"""Akade alpha.5 black-box QA. Python is required only for these tests."""
+import argparse, collections, json, math, os, pathlib, random, struct, subprocess, tempfile, time, xml.etree.ElementTree as ET
+if not __debug__:
+    raise SystemExit("Execute sem -O/PYTHONOPTIMIZE: os testes usam assert.")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+P = argparse.ArgumentParser(); P.add_argument('--compiler', default=str(ROOT/'akadec')); P.add_argument('--report',default=str(ROOT/'qa-results')); P.add_argument('--seed',type=int,default=20261215); args=P.parse_args()
+COMPILER=str(pathlib.Path(args.compiler).resolve()); REPORT=pathlib.Path(args.report).resolve(); REPORT.mkdir(parents=True,exist_ok=True)
+rng=random.Random(args.seed); results=[]; cases=[]
+MIN=-(2**63); MAX=2**63-1
+
+def program(body,lib='',extra=''):
+    return lib+'\nInt Fcc_MAIN () ::\n'+body+'\nret 0;\n::EFcc\n'+extra
+
+def expr(e): return 'Psh >> ('+e+') \\L;'
+def case(cat,name,body=None,*,source=None,lib='',extra='',expected=None,number=None,rc=0,err=None,compile_error=False,stdin='',files=None,after=None):
+    cases.append(dict(cat=cat,name=name,source=source if source is not None else program(body,lib,extra),expected=expected,number=number,rc=rc,err=err,compile_error=compile_error,stdin=stdin,files=files or {},after=after or {}))
+
+def exact(cat,name,e,val,lib=''): case(cat,name,expr(e),expected=str(val)+'\n',lib=lib)
+def num(cat,name,e,val,lib='CALL_LIB MATH;'): case(cat,name,expr(e),number=val,lib=lib)
+def reject(name,body,msg=None,**kw): case('compilacao negativa',name,body,compile_error=True,err=msg,**kw)
+def runtime(cat,name,body,msg,**kw): case(cat,name,body,rc=2,err=msg,**kw)
+# Independent Python integer oracles, including C-style signed division/remainder.
+for i in range(80):
+    a=rng.randint(-1000000,1000000); b=rng.choice([x for x in range(-99,100) if x]); op=rng.choice(['+','-','*','/','%','<','<=','>','>=','==','!='])
+    q=abs(a)//abs(b)*(1 if a*b>=0 else -1)
+    v={'/':q,'%':a-q*b}.get(op)
+    if v is None: v=int(eval(f'a {op} b'))  # fixed operators, generated integers only
+    exact('inteiros diferenciais',f'int_{i:03}',f'({a}) {op} ({b})',v)
+for i in range(25):
+    a=rng.randint(-100,100); b=rng.randint(-100,100); c=rng.randint(-100,100)
+    exact('precedencia',f'preced_{i:02}',f'({a}) + ({b}) * ({c})',a+b*c)
+for name,e,v in [('pot_assoc','2 ^ 3 ^ 2',512),('pot_sinal','-2 ^ 2',-4),('pot_parenteses','(-2) ^ 2',4),('pot_zero','0 ^ 0',1),('int_max',str(MAX),MAX),('int_min',f'(-{MAX} - 1)',MIN),('mod_neg','-7 % 3',-1),('div_neg','7 / -3',-2),('and_curto','0 && (1 / 0)',0),('or_curto','1 || (1 / 0)',1),('not_zero','!0',1),('not_neg','!-2',0),('bool','TRUE && !FALSE',1)]: exact('fronteiras inteiras',name,e,v)
+for name,e in [('add_max',f'{MAX}+1'),('sub_min',f'(-{MAX}-1)-1'),('mul_max',f'{MAX}*2'),('neg_min',f'-(-{MAX}-1)'),('div_min',f'(-{MAX}-1)/-1'),('mod_min',f'(-{MAX}-1)%-1'),('pow_max','2^63')]: runtime('erros inteiros',name,expr(e),'overflow Int')
+for op in ['/', '%']: runtime('erros inteiros','zero_'+('div' if op=='/' else 'mod'),expr('10'+op+'0'),'divisao Int por zero')
+runtime('erros inteiros','inc_max',f'Int $VR_A={MAX}; $VR_A++;','overflow Int'); runtime('erros inteiros','dec_min',f'Int $VR_A=-{MAX}-1; $VR_A--;','overflow Int')
+# Numeric comparisons use tight relative/absolute tolerance, not string equality.
+for i in range(50):
+    a=rng.uniform(-20,20); b=rng.uniform(.1,20); op=rng.choice(['+','-','*','/']); v=eval(f'a {op} b')
+    num('double diferencial',f'double_{i:02}',f'({a!r}) {op} ({b!r})',v,'')
+for name,fn,values in [('SQRT',math.sqrt,[0,.25,2,100,1e-200]),('SIN',math.sin,[-3,-.1,0,.5,3,100]),('COS',math.cos,[-3,0,.5,3,100]),('TAN',math.tan,[-1,0,.5,1]),('LN',math.log,[.01,1,2,100]),('LOG',math.log10,[.01,1,2,100]),('LOG10',math.log10,[.5,10]),('EXP',math.exp,[-100,-1,0,1,10]),('FLOOR',math.floor,[-2.9,-.1,0,1.9]),('CEIL',math.ceil,[-2.9,-.1,0,1.9]),('ABS',abs,[-3.5,0.,2.5])]:
+    for i,x in enumerate(values): num('biblioteca MATH',f'{name}_{i}',f'Fcc_{name}({float(x)!r})',fn(x))
+for i,(a,b) in enumerate([(2.,-3.),(.5,2.5),(10.,0.),(-2.,3.),(1.2,10.)]): num('biblioteca MATH',f'pow_{i}',f'Fcc_POW({a},{b})',math.pow(a,b))
+for name,e,v in [('pi','PI',math.pi),('e','E',math.e),('nan','Fcc_ISNAN(Fcc_SQRT(-1.0))',1),('inf','Fcc_ISFINITE(1.0/0.0)',0),('finite','Fcc_ISFINITE(0.0)',1),('nan_cmp','Fcc_SQRT(-1.0)==Fcc_SQRT(-1.0)',0),('nan_neq','Fcc_SQRT(-1.0)!=Fcc_SQRT(-1.0)',1)]: num('biblioteca MATH',name,e,v)
+for i,x in enumerate([0.1,-0.1,16777217.,1.25,-12345.125,1e-30,1e30]):
+    f=struct.unpack('f',struct.pack('f',x))[0]; case('conversoes',f'float_{i}',f'Float $VR_F={x!r}; Double $VR_D=$VR_F; '+expr('$VR_D'),number=f)
+for i,x in enumerate([-2.9,-.1,0.,1.9,1e8,-1e8]): case('conversoes',f'trunc_{i}',f'Int $VR_I={x!r}; '+expr('$VR_I'),expected=str(int(x))+'\n')
+for i,x in enumerate(['1e30','-1e30','1.0/0.0','0.0/0.0']): runtime('conversoes',f'bad_int_{i}',f'Int $VR_I={x};','conversao para Int fora do intervalo')
+# Arrays: fixed size, zero fill, writes, type conversions, limits.
+for ty in ['Int','Float','Double']:
+    for n in [1,2,17,8192]:
+        case('arrays',f'{ty}_{n}',f'{ty} $VR_A[{n}]; $VR_A[{n-1}]=7; Psh >> $VR_A[0] >> " " >> $VR_A[{n-1}] \\L;',expected=('7 7\n' if n==1 else '0 7\n'))
+    for idx in [-1,3,MAX,MIN+1]: runtime('arrays',f'{ty}_bad_{idx}',f'{ty} $VR_A[3]; '+expr(f'$VR_A[{idx}]'),'indice de array fora dos limites')
+for i in range(10):
+    vals=[rng.randint(-100,100) for _ in range(rng.randint(1,30))]; n=len(vals)
+    case('arrays',f'soma_{i}',f'Int $VR_A[{n}]={{'+','.join(map(str,vals))+'}; Int $VR_S=0; Int $VR_I; FOR $VR_I=0; $VR_I<'+str(n)+'; $VR_I++ :: $VR_S=$VR_S+$VR_A[$VR_I]; ::EFOR '+expr('$VR_S'),expected=str(sum(vals))+'\n')
+case('arrays','limite_slots','Int $VR_A[8192]; Int $VR_B[8192]; $VR_A[8191]=9; $VR_B[0]=5; '+expr('$VR_A[8191]+$VR_B[0]'),expected='14\n')
+# Function/control interaction.
+for n in [0,1,2,5,10,20]: case('funcoes',f'fib_{n}',expr(f'Fcc_FIB({n})'),extra='Int Fcc_FIB(Int $VR_N) :: IF $VR_N<2 :: ret $VR_N; ::EIF ret Fcc_FIB($VR_N-1)+Fcc_FIB($VR_N-2); ::EFcc',expected=str(round(((1+math.sqrt(5))/2)**n/math.sqrt(5)))+'\n')
+case('funcoes','args_ordem',expr('Fcc_F(2,3,4)'),extra='Int Fcc_F(Int $VR_A, Int $VR_B, Int $VR_C) :: ret $VR_A*100+$VR_B*10+$VR_C; ::EFcc',expected='234\n')
+case('funcoes','mutua',expr('Fcc_PAR(12)'),extra='Int Fcc_PAR(Int $VR_N) :: IF $VR_N==0 :: ret 1; ::EIF ret Fcc_IMPAR($VR_N-1); ::EFcc Int Fcc_IMPAR(Int $VR_N) :: IF $VR_N==0 :: ret 0; ::EIF ret Fcc_PAR($VR_N-1); ::EFcc',expected='1\n')
+case('controle','for_vazio','Int $VR_I; FOR $VR_I=2; $VR_I<1; $VR_I++ :: ret 9; ::EFOR '+expr('$VR_I'),expected='2\n')
+case('controle','while_vazio','WHILE 0 :: ret 9; ::EWHILE '+expr('7'),expected='7\n')
+case('controle','for_aninhado','Int $VR_I; Int $VR_J; Int $VR_S=0; FOR $VR_I=0; $VR_I<4; $VR_I++ :: FOR $VR_J=0; $VR_J<3; $VR_J++ :: $VR_S=$VR_S+$VR_I*$VR_J; ::EFOR ::EFOR '+expr('$VR_S'),expected='18\n')
+# Strings and I/O: byte-preservation, aliasing, EOF, isolated fixtures.
+for i,(s,t) in enumerate([('',''),('ak','d'),('ação',' matemática'),('a'*300,'b'*300),('IF','::EFcc'),(' ','\t')]):
+    def lit(x): return json.dumps(x,ensure_ascii=False)
+    case('strings',f'concat_{i}',f'Str $VR_A={lit(s)}; Str $VR_B={lit(t)}; '+expr('$VR_A+$VR_B'),expected=s+t+'\n')
+case('strings','escape','Psh >> "a\\n\\t\\\"\\\\b" \\L;',expected='a\n\t"\\b\n')
+case('strings','alias','Str $VR_A="a"; Str $VR_B=$VR_A; $VR_A=$VR_A+"b"; Psh >> $VR_A >> " " >> $VR_B \\L;',expected='ab a\n')
+case('strings','comparacao','Psh >> ("abc"=="ab"+"c") >> " " >> ("a"!="A") \\L;',expected='1 1\n')
+for i,content in enumerate([b'',b'\n',b'a\r\nb\r\n',b'a\n\nlast',b'x'*10000,b'utf8: \xc3\xa7\n']):
+    lines=content.split(b'\n'); lines=lines[:-1] if lines[-1]==b'' else lines
+    out=''.join('['+s.removesuffix(b'\r').decode()+']\n' for s in lines)+'1\n'
+    case('FILE',f'linhas_{i}','File $VR_H=Fcc_OPEN("input.txt","r"); Str $VR_L; WHILE Fcc_READLINE($VR_H,$VR_L) :: Psh >> "[" >> $VR_L >> "]" \\L; ::EWHILE '+expr('Fcc_EOF($VR_H)')+' Fcc_CLOSE($VR_H);',lib='CALL_LIB FILE;',files={'input.txt':content},expected=out)
+for mode,original,expected in [('w',b'old',b'novo'),('a',b'old',b'oldnovo')]: case('FILE','modo_'+mode,f'File $VR_H=Fcc_OPEN("input.txt","{mode}"); '+expr('Fcc_WRITE($VR_H,"novo")')+' Fcc_CLOSE($VR_H);',lib='CALL_LIB FILE;',files={'input.txt':original},after={'input.txt':expected},expected='4\n')
+case('FILE','eof_sem_consumir','File $VR_H=Fcc_OPEN("input.txt","r"); Psh >> Fcc_EOF($VR_H) >> Fcc_EOF($VR_H) >> Fcc_READ($VR_H) >> Fcc_EOF($VR_H) \\L; Fcc_CLOSE($VR_H);',lib='CALL_LIB FILE;',files={'input.txt':b'abc'},expected='00abc1\n')
+case('FILE','modo_invalido',expr('Fcc_OPEN("input.txt","rb")==NULL'),lib='CALL_LIB FILE;',expected='1\n')
+case('FILE','delete_ausente',expr('Fcc_DELETE("absent.txt")'),lib='CALL_LIB FILE;',expected='0\n')
+case('FILE','unicode_bytes','File $VR_H=Fcc_OPEN("input.txt","w"); '+expr('Fcc_WRITE($VR_H,"ação")')+' Fcc_CLOSE($VR_H);',lib='CALL_LIB FILE;',expected='6\n',after={'input.txt':'ação'.encode()})
+runtime('FILE','nul','File $VR_H=Fcc_OPEN("input.txt","r"); '+expr('Fcc_READ($VR_H)'),'byte NUL',lib='CALL_LIB FILE;',files={'input.txt':b'a\x00b'})
+runtime('FILE','alias_fechado','File $VR_H=Fcc_OPEN("input.txt","r"); File $VR_B=$VR_H; Fcc_CLOSE($VR_H); Fcc_READ($VR_B);','File nulo ou fechado',lib='CALL_LIB FILE;',files={'input.txt':b'x'})
+# Input: valid and invalid, error codes and diagnostic text.
+for i,s in enumerate(['', 'abc','1.2','9223372036854775808','-9223372036854775809','1x','1'*255]): runtime('entrada',f'int_bad_{i}','Int $VR_I; Scn << $VR_I;','entrada',stdin=s)
+for i,s in enumerate(['nan','inf','1e999','1,5','abc','']): runtime('entrada',f'double_bad_{i}','Double $VR_D; Scn << $VR_D;','entrada',stdin=s)
+for i,x in enumerate([MIN,MAX,0,-7]): case('entrada',f'int_ok_{i}','Int $VR_I; Scn << $VR_I; '+expr('$VR_I'),stdin=str(x),expected=str(x)+'\n')
+# Negative compiler tests (no executable allowed on failure).
+for name,body,msg in [('dup_var','Int $VR_A; Int $VR_A;','variavel duplicada'),('bad_prefix','Int A;','identificador esperado'),('bad_char','@','caractere nao reconhecido'),('missing_semicolon','Int $VR_A=1','esperado'),('unterminated_str','Psh >> "abc','string sem fechamento'),('bad_escape','Psh >> "\\q";','escape de string invalido'),('bad_decimal','Psh >> 1e+;','expoente decimal invalido'),('big_int',expr(str(MAX+1)),'inteiro fora do intervalo'),('big_double',expr('1e999'),'decimal fora do intervalo'),('unknown_fn',expr('Fcc_X()'),'funcao inexistente'),('math_no_import',expr('Fcc_SQRT(4)'),'funcao inexistente'),('file_no_import',expr('Fcc_EXISTS("x")'),'funcao inexistente'),('array_zero','Int $VR_A[0];','tamanho de array'),('array_max','Int $VR_A[8193];','tamanho de array'),('array_expr','Int $VR_A[1+2];','esperado'),('array_str','Str $VR_A[2];','array deve ter tipo numerico'),('array_slots','Int $VR_A[8192]; Int $VR_B[8192]; Int $VR_C;','limite de memoria local'),('array_wrong_index','Int $VR_A[2]; '+expr('$VR_A[1.0]'),'indice deve ser Int'),('str_cond','IF "a" :: ret 0; ::EIF','condicao numerica esperada'),('str_scan','Str $VR_A; Scn << $VR_A;','Scn requer variavel numerica'),('file_print','File $VR_A; '+expr('$VR_A'),'Psh nao imprime'),('null_int','Int $VR_A=NULL;','tipos incompativeis'),('array_whole','Int $VR_A[2]; '+expr('$VR_A'),'esperado')]: reject(name,body,msg)
+for name,src in [('no_main','Int Fcc_OTHER() :: ret 0; ::EFcc'),('main_double','Double Fcc_MAIN() :: ret 0; ::EFcc'),('main_args','Int Fcc_MAIN(Int $VR_X) :: ret 0; ::EFcc'),('unknown_lib','CALL_LIB UNKNOWN; '+program('')),('dup_fn',program('',extra='Int Fcc_MAIN() :: ret 0; ::EFcc')),('wrong_end','Int Fcc_MAIN() :: IF 1 :: ret 0; ::EFOR ::EFcc')]: case('compilacao negativa',name,source=src,compile_error=True)
+# Deterministic truncation fuzzing: prefixes of a valid program, excluding full program.
+base=program('Int $VR_A=3; IF $VR_A>1 :: Psh >> $VR_A \\L; ::EIF')
+for i,k in enumerate(rng.sample(range(base.index('Int'),len(base.rstrip())-5),30)):
+    case('fuzz truncamento',f'prefix_{i:02}',source=base[:k],compile_error=True)
+# Alpha.4: independent reference results for linear algebra.
+import fractions
+TRIX='CALL_LIB AKTRIX;'
+def ml(a): return '{'+','.join('{'+','.join(map(str,row))+'}' for row in a)+'}'
+def vl(a): return '{'+','.join(map(str,a))+'}'
+def md(name,a): return f'Matrix $VT_{name}[{len(a)}][{len(a[0])}]={ml(a)}; '
+def vd(name,a): return f'Vector $VT_{name}[{len(a)}]={vl(a)}; '
+def printmat(a): return str(a)+'\n'
+def randmat(r,c): return [[rng.randint(-9,9) for _ in range(c)] for _ in range(r)]
+def mm(a,b): return [[sum(x*y for x,y in zip(row,col)) for col in zip(*b)] for row in a]
+def det(a):
+    if len(a)==1: return a[0][0]
+    return sum((-1)**i*x*det([row[:i]+row[i+1:] for row in a[1:]]) for i,x in enumerate(a[0]))
+def dref(a): # well conditioned, invertible; row pivoting exercised separately
+    for i,row in enumerate(a): row[i]=sum(abs(x) for j,x in enumerate(row) if j!=i)+rng.randint(2,6)
+    return a
+# structured matrix results use exact integer outputs, generated in Python
+for i in range(60):
+    r,k,c=[rng.randint(1,7) for _ in range(3)]; a=randmat(r,k); b=randmat(k,c)
+    case('AKTRIX produto',f'mm_{i:03}',md('A',a)+md('B',b)+expr('Fcc_MATMUL($VT_A,$VT_B)'),lib=TRIX,expected=printmat(mm(a,b)))
+for i in range(50):
+    r,c=rng.randint(1,8),rng.randint(1,8); a=randmat(r,c); b=randmat(r,c); op='MATADD' if i%2==0 else 'MATSUB'; sign=1 if i%2==0 else -1
+    want=[[x+sign*y for x,y in zip(ar,br)] for ar,br in zip(a,b)]
+    case('AKTRIX soma subtracao',f'madd_{i:03}',md('A',a)+md('B',b)+expr(f'Fcc_{op}($VT_A,$VT_B)'),lib=TRIX,expected=printmat(want))
+for i in range(35):
+    r,c=rng.randint(1,9),rng.randint(1,9); a=randmat(r,c)
+    case('AKTRIX transposta',f'trans_{i:03}',md('A',a)+expr('Fcc_TRANSPOSE($VT_A)'),lib=TRIX,expected=printmat([list(col) for col in zip(*a)]))
+for i in range(45):
+    n=rng.randint(1,5); a=dref(randmat(n,n)); want=det(a)
+    case('AKTRIX determinante',f'det_{i:03}',md('A',a)+expr('Fcc_DET($VT_A)'),lib=TRIX,number=want)
+for i in range(45):
+    n=rng.randint(1,6); a=dref(randmat(n,n)); x=[rng.randint(-9,9) for _ in range(n)]; b=[sum(v*w for v,w in zip(row,x)) for row in a]
+    # Test norm of error from independently chosen exact solution.
+    body=md('A',a)+vd('B',b)+vd('EXPECT',x)+'Vector $VT_X=Fcc_SOLVE($VT_A,$VT_B); Double $VR_ERR=0; Int $VR_I; FOR $VR_I=0; $VR_I<Fcc_LEN($VT_X); $VR_I++ :: $VR_ERR=$VR_ERR+Fcc_ABS($VT_X[$VR_I]-$VT_EXPECT[$VR_I]); ::EFOR '+expr('$VR_ERR<1e-10')
+    case('AKTRIX sistemas',f'solve_{i:03}',body,lib=TRIX+' CALL_LIB AKMATH;',expected='1\n')
+for i in range(40):
+    n=rng.randint(1,5); a=dref(randmat(n,n));
+    # Exact inverse oracle via cofactors, then compare using rational reference.
+    divisor=det(a); inv=[[fractions.Fraction((-1)**(r+c)*det([row[:r]+row[r+1:] for j,row in enumerate(a) if j!=c]),divisor) if n>1 else fractions.Fraction(1,a[0][0]) for c in range(n)] for r in range(n)]
+    want=[[float(x) for x in row] for row in inv]
+    body=md('A',a)+md('EXPECT',want)+'Matrix $VT_X=Fcc_INV($VT_A); Double $VR_ERR=0; Int $VR_I; Int $VR_J; FOR $VR_I=0; $VR_I<Fcc_ROWS($VT_X); $VR_I++ :: FOR $VR_J=0; $VR_J<Fcc_COLS($VT_X); $VR_J++ :: $VR_ERR=$VR_ERR+Fcc_ABS($VT_X[$VR_I][$VR_J]-$VT_EXPECT[$VR_I][$VR_J]); ::EFOR ::EFOR '+expr('$VR_ERR<1e-10')
+    case('AKTRIX inversa',f'inv_{i:03}',body,lib=TRIX+' CALL_LIB AKMATH;',expected='1\n')
+for i in range(30):
+    n=rng.randint(1,20); a=[rng.randint(-99,99) for _ in range(n)]; b=[rng.randint(-99,99) for _ in range(n)]
+    case('AKTRIX vetores',f'dot_{i:03}',vd('A',a)+vd('B',b)+expr('Fcc_DOT($VT_A,$VT_B)'),lib=TRIX,number=sum(x*y for x,y in zip(a,b)))
+for i in range(25):
+    a=[rng.randint(-20,20) for _ in range(3)]; b=[rng.randint(-20,20) for _ in range(3)]; want=[a[(j+1)%3]*b[(j+2)%3]-a[(j+2)%3]*b[(j+1)%3] for j in range(3)]
+    case('AKTRIX vetores',f'cross_{i:03}',vd('A',a)+vd('B',b)+expr('Fcc_CROSS($VT_A,$VT_B)'),lib=TRIX,expected=str(want)+'\n')
+for i in range(25):
+    a=[rng.randint(-100,100) for _ in range(rng.randint(1,30))]
+    case('AKTRIX vetores',f'norm_{i:03}',vd('A',a)+expr('Fcc_NORM($VT_A)'),lib=TRIX,number=math.sqrt(sum(x*x for x in a)))
+for n in [1,2,3,5,10]:
+    case('AKTRIX dimensoes',f'identity_{n}',expr(f'Fcc_IDENTITY({n})'),lib=TRIX,expected=printmat([[int(i==j) for j in range(n)] for i in range(n)]))
+    a=randmat(n,n); case('AKTRIX dimensoes',f'trace_{n}',md('A',a)+expr('Fcc_TRACE($VT_A)'),lib=TRIX,number=sum(a[i][i] for i in range(n)))
+for name,body,out in [
+ ('index','Matrix $VT_A[2][3]={{1,2},{3}}; $VT_A[1][2]=7; Psh >> $VT_A[0][2] >> " " >> $VT_A[1][2] \\L;','0 7\n'),
+ ('vector_index','Vector $VT_A[3]={1}; $VT_A[1]++; $VT_A[2]=2.5; '+expr('$VT_A'),'[1, 1, 2.5]\n'),
+ ('alias','Matrix $VT_A[1][1]={{2}}; Matrix $VT_B=$VT_A; $VT_B[0][0]=4; '+expr('$VT_A'),'[[4]]\n'),
+ ('dimensions','Matrix $VT_A[3][2]; Vector $VT_B[7]; Psh >> Fcc_ROWS($VT_A) >> Fcc_COLS($VT_A) >> Fcc_LEN($VT_B) \\L;','327\n'),
+ ('pivot','Matrix $VT_A[2][2]={{0,2},{1,3}}; Vector $VT_B[2]={4,7}; Psh >> Fcc_DET($VT_A) >> " " >> Fcc_SOLVE($VT_A,$VT_B) \\L;','-2 [1, 2]\n'),
+ ('singular_det','Matrix $VT_A[2][2]={{1,2},{2,4}}; '+expr('Fcc_DET($VT_A)'),'0\n'),
+ ('max_shape','Matrix $VT_A[128][64]; $VT_A[127][63]=42; '+expr('$VT_A[127][63]'),'42\n'),
+ ('norm_large','Vector $VT_A[2]={3e200,4e200}; '+expr('Fcc_NORM($VT_A)/1e200'),'5\n'),
+ ('norm_zero','Vector $VT_A[3]; '+expr('Fcc_NORM($VT_A)'),'0\n'),
+ ('rebind','Matrix $VT_A[1][1]; $VT_A=Fcc_IDENTITY(2); '+expr('Fcc_ROWS($VT_A)'),'2\n')]:
+    case('AKTRIX integracao',name,body,lib=TRIX,expected=out)
+case('AKTRIX integracao','input','Matrix $VT_A[1][2]; Scn << $VT_A[0][1]; '+expr('$VT_A'),lib=TRIX,stdin='2.25',expected='[[0, 2.25]]\n')
+case('AKTRIX integracao','functions','Vector $VT_V=Fcc_F(); '+expr('Fcc_G($VT_V)'),lib=TRIX,extra='Vector Fcc_F() :: Vector $VT_V[2]={3,4}; ret $VT_V; ::EFcc Double Fcc_G(Vector $VT_X) :: ret Fcc_NORM($VT_X); ::EFcc',expected='5\n')
+for name,body,msg in [
+ ('mat_zero','Matrix $VT_A[0][2];','dimensao'),('mat_huge','Matrix $VT_A[100][100];','limite de 8192'),('mat_one_dim','Matrix $VT_A[2];','esperado'),('mat_too_rows','Matrix $VT_A[1][1]={{1},{2}};','excedem linhas'),('mat_too_cols','Matrix $VT_A[1][1]={{1,2}};','excedem colunas'),('vec_too_many','Vector $VT_A[1]={1,2};','excedem dimensao'),('index_decimal','Matrix $VT_A[2][2]; '+expr('$VT_A[0][1.5]'),'indice deve ser Int'),('wrong_kind','Vector $VT_A[2]; '+expr('Fcc_DET($VT_A)'),'tipos incompativeis'),('wrong_assign','Matrix $VT_A[2][2]; $VT_A=3;','tipos incompativeis'),('wrong_input','Matrix $VT_A[2][2]; Scn << $VT_A;','Scn requer variavel numerica'),('operator','Vector $VT_A[2]; '+expr('$VT_A+$VT_A'),'operador incompativel'),('missing_index','Matrix $VT_A[2][2]; '+expr('$VT_A[1]'),'esperado')]:
+    case('AKTRIX compilacao negativa',name,body,lib=TRIX,compile_error=True,err=msg)
+for name,body,msg in [
+ ('row_negative','Matrix $VT_A[2][2]; '+expr('$VT_A[-1][0]'),'indice Matrix/Vector'),('col_high','Matrix $VT_A[2][2]; '+expr('$VT_A[0][2]'),'indice Matrix/Vector'),('vec_high','Vector $VT_A[2]; '+expr('$VT_A[2]'),'indice Matrix/Vector'),('uninit','Matrix $VT_A; '+expr('Fcc_ROWS($VT_A)'),'nao inicializado'),('add_shape','Matrix $VT_A[2][2]; Matrix $VT_B[2][3]; '+expr('Fcc_MATADD($VT_A,$VT_B)'),'dimensoes'),('mul_shape','Matrix $VT_A[2][3]; Matrix $VT_B[2][2]; '+expr('Fcc_MATMUL($VT_A,$VT_B)'),'dimensoes'),('det_rect','Matrix $VT_A[2][3]; '+expr('Fcc_DET($VT_A)'),'quadrada'),('inv_singular','Matrix $VT_A[2][2]={{1,2},{2,4}}; '+expr('Fcc_INV($VT_A)'),'singular'),('solve_singular','Matrix $VT_A[2][2]={{1,2},{2,4}}; Vector $VT_B[2]={1,2}; '+expr('Fcc_SOLVE($VT_A,$VT_B)'),'singular'),('solve_shape','Matrix $VT_A[2][2]; Vector $VT_B[3]; '+expr('Fcc_SOLVE($VT_A,$VT_B)'),'dimensoes'),('cross_shape','Vector $VT_A[2]; '+expr('Fcc_CROSS($VT_A,$VT_A)'),'3 elementos'),('dot_shape','Vector $VT_A[2]; Vector $VT_B[3]; '+expr('Fcc_DOT($VT_A,$VT_B)'),'dimensoes'),('identity_neg',expr('Fcc_IDENTITY(-1)'),'dimensao'),('identity_large',expr('Fcc_IDENTITY(91)'),'dimensao'),('det_nan','Matrix $VT_A[1][1]={{0.0/0.0}}; '+expr('Fcc_DET($VT_A)'),'valores finitos'),('result_too_large','Matrix $VT_A[128][1]; Matrix $VT_B[1][128]; '+expr('Fcc_MATMUL($VT_A,$VT_B)'),'dimensao')]:
+    case('AKTRIX runtime negativo',name,body,lib=TRIX,rc=2,err=msg)
+case('AKTRIX GC','memory_reuse','Matrix $VT_A; Int $VR_I=0; WHILE $VR_I<1100 :: $VT_A=Fcc_IDENTITY(90); $VR_I++; ::EWHILE '+expr('$VT_A[0][0]'),lib=TRIX,expected='1\n')
+case('aliases alpha4','akmath',expr('Fcc_SQRT(144)'),lib='CALL_LIB AKMATH;',expected='12\n')
+case('aliases alpha4','akfile',expr('Fcc_EXISTS("input.txt")'),lib='CALL_LIB AKFILE;',files={'input.txt':b'a'},expected='1\n')
+case('aliases alpha4','double_import',expr('Fcc_ABS(-9)'),lib='CALL_LIB AKMATH; CALL_LIB MATH;',expected='9\n')
+case('aliases alpha4','file_double_import',expr('Fcc_EXISTS("input.txt")'),lib='CALL_LIB AKFILE; CALL_LIB FILE;',files={'input.txt':b'a'},expected='1\n')
+case('AKTRIX compilacao negativa','no_import','Matrix $VT_A[1][1]; '+expr('Fcc_DET($VT_A)'),compile_error=True,err='funcao inexistente')
+
+# Syntax contract: typed prefixes, including parameters and indexed assignment.
+for name,body,extra,msg in [
+ ('matrix_vr','Matrix $VR_A[2][2];','','identificador esperado: $VT_'),
+ ('vector_vr','Vector $VR_A[2];','','identificador esperado: $VT_'),
+ ('matrix_vr_result','Matrix $VR_A=Fcc_IDENTITY(2);','','identificador esperado: $VT_'),
+ ('vector_vr_result','Vector $VR_A;','','identificador esperado: $VT_'),
+ ('scalar_vt','Double $VT_A=1;','','identificador esperado: $VR_'),
+ ('str_vt','Str $VT_A;','','identificador esperado: $VR_'),
+ ('matrix_lower','Matrix $VT_a[1][1];','','deve usar maiusculas'),
+ ('vector_lower','Vector $VT_a[1];','','deve usar maiusculas'),
+ ('matrix_param_vr','', 'Double Fcc_F(Matrix $VR_A) :: ret 0; ::EFcc','identificador esperado: $VT_'),
+ ('vector_param_vr','', 'Double Fcc_F(Vector $VR_A) :: ret 0; ::EFcc','identificador esperado: $VT_'),
+ ('scalar_param_vt','', 'Double Fcc_F(Double $VT_A) :: ret 0; ::EFcc','identificador esperado: $VR_'),
+ ('unknown_vt',expr('$VT_A'),'','variavel nao declarada')]:
+    case('conformidade sintatica',name,body,extra=extra,lib=TRIX,compile_error=True,err=msg)
+case('conformidade sintatica','mixed_prefix','Matrix $VT_A[2][2]; Int $VR_I=1; $VT_A[$VR_I][0]=9; '+expr('$VT_A[$VR_I][0]'),lib=TRIX,expected='9\n')
+case('conformidade sintatica','matrix_param','Matrix $VT_A[1][1]={{7}}; '+expr('Fcc_F($VT_A)'),extra='Double Fcc_F(Matrix $VT_X) :: ret $VT_X[0][0]; ::EFcc',lib=TRIX,expected='7\n')
+
+# Alpha.5 scientific libraries: independently calculated oracles, domain errors,
+# deterministic streams, integration and statistical properties.
+import statistics, fractions
+STAT='CALL_LIB AKSTAT;'; RAND='CALL_LIB AKRAND;'; PROB='CALL_LIB AKPROB;'
+def vec(name,values):
+    return f'Vector $VT_{name}[{len(values)}] = {{'+','.join(map(str,values))+'}; '
+def statcase(name,values,func,want,tail=''):
+    case('AKSTAT diferencial',name,vec('A',values)+expr(f'Fcc_{func}($VT_A{tail})'),lib=STAT,number=want)
+for i in range(30):
+    xs=[rng.randrange(-1000,1001) for _ in range(rng.randrange(2,31))]
+    for f,ref in [('MEAN',statistics.mean),('MEDIAN',statistics.median),('MODE',lambda a:min(statistics.multimode(a))),('VARIANCE',statistics.pvariance),('STDDEV',statistics.pstdev),('SAMPLEVAR',statistics.variance),('SAMPLESTD',statistics.stdev),('MIN',min),('MAX',max),('SUM',sum)]: statcase(f'{f}_{i}',xs,f,ref(xs))
+    p=rng.randrange(101); a=sorted(xs); q=fractions.Fraction(p*(len(a)-1),100); j=int(q); v=a[j] if j==len(a)-1 else a[j]+(q-j)*(a[j+1]-a[j]);statcase(f'percentile_{i}',xs,'PERCENTILE',float(v),f',{p}')
+    ys=[rng.randrange(1,100) for _ in range(rng.randrange(2,20))]
+    statcase(f'geomean_{i}',ys,'GEOMEAN',statistics.geometric_mean(ys));statcase(f'harmean_{i}',ys,'HARMEAN',statistics.harmonic_mean(ys))
+for i in range(24):
+    xs=list(range(1,rng.randrange(4,20))); ys=[rng.randrange(-100,101) for _ in xs]; n=len(xs)
+    xbar=fractions.Fraction(sum(xs),n);ybar=fractions.Fraction(sum(ys),n)
+    sxy=sum((x-xbar)*(y-ybar) for x,y in zip(xs,ys));sxx=sum((x-xbar)**2 for x in xs);syy=sum((y-ybar)**2 for y in ys)
+    body=vec('A',xs)+vec('B',ys)
+    case('AKSTAT bivariada',f'cov_{i}',body+expr('Fcc_COVARIANCE($VT_A,$VT_B)'),lib=STAT,number=float(sxy/n))
+    case('AKSTAT bivariada',f'corr_{i}',body+expr('Fcc_CORRELATION($VT_A,$VT_B)'),lib=STAT,number=float(sxy)/math.sqrt(float(sxx*syy)))
+    slope=sxy/sxx;intercept=ybar-slope*xbar
+    for j,v in enumerate([slope,intercept]):case('AKSTAT bivariada',f'regression_{i}_{j}',body+'Vector $VT_R=Fcc_REGRESSION($VT_A,$VT_B); '+expr(f'$VT_R[{j}]'),lib=STAT,number=float(v))
+for q in range(5):statcase(f'quartile_{q}',[4,1,3,2,5],'QUARTILE',q+1,f',{q}')
+for name,x,f,v in [('singleton',[7],'VARIANCE',0),('constant',[3,3,3],'STDDEV',0),('ties',[3,2,3,2],'MODE',2),('unique',[5,2,8],'MODE',2),('large_mean',[1e308,1e308],'MEAN',1e308),('cancel',[1e100,1,-1e100],'SUM',1),('large_std',[1e308,-1e308],'STDDEV',1e308),('large_median',[1e308,1e308],'MEDIAN',1e308),('tiny_harmonic',[1e-300,1e-300],'HARMEAN',1e-300)]:statcase(name,x,f,v)
+for i in range(21):exact('AKPROB combinatoria',f'fact_{i}',f'Fcc_FACTORIAL({i})',math.factorial(i),PROB)
+for i in range(35):
+    n=rng.randrange(0,40);k=rng.randrange(n+1); exact('AKPROB combinatoria',f'comb_{i}',f'Fcc_COMBINATION({n},{k})',math.comb(n,k),PROB)
+    n=rng.randrange(0,21);k=rng.randrange(n+1); exact('AKPROB combinatoria',f'perm_{i}',f'Fcc_PERMUTATION({n},{k})',math.perm(n,k),PROB)
+for i in range(40):
+    n=rng.randrange(0,80);k=rng.randrange(n+1);p=rng.choice([0.,.01,.1,.25,.5,.75,.9,.99,1.]);num('AKPROB distribuicoes',f'binom_{i}',f'Fcc_BINOMIAL({n},{k},{p})',math.comb(n,k)*p**k*(1-p)**(n-k),PROB)
+    lam=rng.choice([0.,.1,.5,1.,5.,10.,30.]);k=rng.randrange(30);num('AKPROB distribuicoes',f'poisson_{i}',f'Fcc_POISSON({lam},{k})',math.exp(-lam)*lam**k/math.factorial(k),PROB)
+    x=rng.uniform(-10,10);mu=rng.uniform(-5,5);sigma=rng.uniform(.5,5);num('AKPROB distribuicoes',f'gauss_{i}',f'Fcc_GAUSSIAN({x!r},{mu!r},{sigma!r})',statistics.NormalDist(mu,sigma).pdf(x),PROB)
+# Reproducibility and unbiased-range contract; independent Python bit-level oracle.
+MASK=(1<<64)-1
+def splitmix(s):
+    s=(s+0x9e3779b97f4a7c15)&MASK; z=s;z=((z^(z>>30))*0xbf58476d1ce4e5b9)&MASK;z=((z^(z>>27))*0x94d049bb133111eb)&MASK;return s,z^(z>>31)
+for i in range(24):
+    seed=rng.randrange(-1000000,1000000);s,z=splitmix(seed&MASK);u=(z>>11)/2**53
+    case('AKRAND reproducibilidade',f'u01_{i}',f'Fcc_SEED({seed}); '+expr('Fcc_RANDOM()'),lib=RAND,number=u)
+    low=rng.randrange(-10000,0);high=rng.randrange(0,10000);span=high-low+1;threshold=(1<<64)%span
+    while z<threshold:s,z=splitmix(s)
+    case('AKRAND reproducibilidade',f'int_{i}',f'Fcc_SEED({seed}); '+expr(f'Fcc_RANDINT({low},{high})'),lib=RAND,expected=str(low+z%span)+'\n')
+    case('AKRAND reproducibilidade',f'uniform_{i}',f'Fcc_SEED({seed}); '+expr('Fcc_UNIFORM(-3.0,7.0)'),lib=RAND,number=-3+10*u)
+case('AKRAND propriedades','seed_reset','Fcc_SEED(42); Double $VR_A=Fcc_RANDOM(); Fcc_SEED(42); '+expr('$VR_A==Fcc_RANDOM()'),lib=RAND,expected='1\n')
+case('AKRAND propriedades','range','Int $VR_I=0; Double $VR_X; Int $VR_Y; WHILE $VR_I<10000 :: $VR_X=Fcc_RANDOM(); $VR_Y=Fcc_RANDINT(-7,7); IF $VR_X<0 || $VR_X>=1 || $VR_Y < -7 || $VR_Y>7 :: ret 1; ::EIF $VR_I++; ::EWHILE',lib=RAND,expected='')
+case('AKRAND propriedades','full_int64','Fcc_SEED(0); '+expr(f'Fcc_RANDINT(-{MAX}-1,{MAX})'),lib=RAND,expected=str(((splitmix(0)[1]+(1<<63))&MASK)-(1<<64) if ((splitmix(0)[1]+(1<<63))&MASK)>=1<<63 else ((splitmix(0)[1]+(1<<63))&MASK))+'\n')
+case('AKRAND propriedades','normal_moments','Fcc_SEED(123); Int $VR_I=0; Double $VR_S=0; Double $VR_Q=0; Double $VR_X; WHILE $VR_I<20000 :: $VR_X=Fcc_NORMAL(4,2); $VR_S=$VR_S+$VR_X; $VR_Q=$VR_Q+($VR_X-4)^2; $VR_I++; ::EWHILE '+expr('$VR_S/20000>3.9 && $VR_S/20000<4.1 && $VR_Q/20000>3.8 && $VR_Q/20000<4.2'),lib=RAND,expected='1\n')
+case('AKRAND propriedades','shuffle',vec('A',[1,2,3,4,5])+'Fcc_SEED(7); Vector $VT_B=Fcc_SHUFFLE($VT_A); Int $VR_I; Int $VR_J; Int $VR_HITS; FOR $VR_I=0;$VR_I<5;$VR_I++ :: $VR_HITS=0; FOR $VR_J=0;$VR_J<5;$VR_J++ :: IF $VT_A[$VR_I]==$VT_B[$VR_J] :: $VR_HITS++; ::EIF ::EFOR IF $VR_HITS!=1 || $VT_A[$VR_I]!=$VR_I+1 :: ret 1; ::EIF ::EFOR',lib=RAND,expected='')
+for name,e,v in [('rand_equal','Fcc_RANDINT(7,7)',7),('uniform_equal','Fcc_UNIFORM(2,2)',2),('normal_zero','Fcc_NORMAL(3,0)',3)]:num('AKRAND propriedades',name,e,v,RAND)
+for name,body,lib,msg in [
+ ('nonfinite_stat',vec('A',['0.0/0.0']),STAT,'valores finitos'),('uninit','Vector $VT_A;',STAT,'nao inicializado'),('sum_overflow',vec('A',[1e308,1e308]),STAT,'resultado cientifico nao finito')]:
+    f='SUM' if name=='sum_overflow' else 'MEAN';runtime('alpha5 erros',name,body+expr(f'Fcc_{f}($VT_A)'),msg,lib=lib)
+for name,f,arg,msg in [('percentile_low','PERCENTILE',',-1','percentil'),('percentile_high','PERCENTILE',',101','percentil'),('percentile_nan','PERCENTILE',',0.0/0.0','percentil'),('quartile_low','QUARTILE',',-1','quartil'),('quartile_high','QUARTILE',',5','quartil'),('samplevar','SAMPLEVAR','','amostra'),('samplestd','SAMPLESTD','','amostra'),('geomean','GEOMEAN','','positivos'),('harmean','HARMEAN','','positivos')]:runtime('alpha5 erros',name,vec('A',[0])+expr(f'Fcc_{f}($VT_A{arg})'),msg,lib=STAT)
+for name,f,ys,msg in [('cov_shape','COVARIANCE',[1],'dimensoes'),('corr_constant','CORRELATION',[3,3],'correlacao indefinida'),('reg_constant','REGRESSION',[1,2],'regressao indefinida')]:runtime('alpha5 erros',name,vec('A',[2,2])+vec('B',ys)+expr(f'Fcc_{f}($VT_A,$VT_B)'),msg,lib=STAT)
+for name,e,msg,lib in [('fact_neg','Fcc_FACTORIAL(-1)','fatorial',PROB),('fact_over','Fcc_FACTORIAL(21)','overflow',PROB),('comb_invalid','Fcc_COMBINATION(2,3)','combinatoria',PROB),('comb_over','Fcc_COMBINATION(67,33)','overflow',PROB),('perm_neg','Fcc_PERMUTATION(4,-1)','combinatoria',PROB),('perm_over','Fcc_PERMUTATION(30,20)','overflow',PROB),('binom_n','Fcc_BINOMIAL(1000001,1,.5)','binomiais',PROB),('binom_k','Fcc_BINOMIAL(5,6,.5)','binomiais',PROB),('binom_p','Fcc_BINOMIAL(5,2,1.1)','binomiais',PROB),('poisson_k','Fcc_POISSON(2,-1)','Poisson',PROB),('poisson_lambda','Fcc_POISSON(-1,2)','Poisson',PROB),('gauss_sigma','Fcc_GAUSSIAN(1,0,0)','Gaussianos',PROB),('randint_range','Fcc_RANDINT(2,1)','intervalo',RAND),('uniform_range','Fcc_UNIFORM(2,1)','intervalo',RAND),('normal_sigma','Fcc_NORMAL(0,-1)','normais',RAND),('uniform_inf','Fcc_UNIFORM(0,1.0/0.0)','intervalo',RAND)]:runtime('alpha5 erros',name,expr(e),msg,lib=lib)
+for name,body,lib,msg in [('stat_import',vec('A',[1])+expr('Fcc_MEAN($VT_A)'),'','funcao inexistente'),('rand_import',expr('Fcc_RANDOM()'),'','funcao inexistente'),('prob_import',expr('Fcc_FACTORIAL(2)'),'','funcao inexistente'),('stat_type',expr('Fcc_MEAN(1)'),STAT,'tipos incompativeis'),('stat_arity',vec('A',[1])+expr('Fcc_MEAN($VT_A,2)'),STAT,'esperado'),('rand_arity',expr('Fcc_RANDOM(1)'),RAND,'esperado'),('prob_type',expr('Fcc_BINOMIAL(1,1,"x")'),PROB,'tipos incompativeis')]:case('alpha5 compilacao negativa',name,body,lib=lib,compile_error=True,err=msg)
+case('alpha5 compilacao negativa','reserved','',lib=STAT,extra='Double Fcc_MEAN(Vector $VT_A) :: ret 0; ::EFcc',compile_error=True,err='reservada')
+case('alpha5 integracao','nested_calls',vec('A',[1,2,3])+'Fcc_SEED(0); '+expr('Fcc_BINOMIAL(Fcc_FACTORIAL(3),2,Fcc_MEAN($VT_A)/4)'),lib=STAT+RAND+PROB,number=math.comb(6,2)*.5**6)
+
+# Runner: independent temp directory, no shell, timeout, continue on failure.
+# Alpha.6: integer, Fraction, Decimal and cmath reference oracles.
+import fractions, decimal, cmath
+MAG='CALL_LIB AKMAG;'; CX='CALL_LIB AKCOMPLEX;'
+def bi(x):return f'Fcc_BIGINT("{x}")'
+def br(x):return f'Fcc_BIGRAT("{x}")'
+def cx(z):return f'Fcc_COMPLEX({z.real:.17e}, {z.imag:.17e})'
+for i in range(120):
+    a=rng.randint(-10**180,10**180);b=rng.randint(-10**100,10**100) or 1
+    q=abs(a)//abs(b)*(1 if a*b>=0 else -1)
+    op,v=rng.choice([('BIGADD',a+b),('BIGSUB',a-b),('BIGMUL',a*b),('BIGQUOT',q),('BIGMOD',a-q*b),('BIGGCD',math.gcd(a,b)),('BIGCMP',(a>b)-(a<b))])
+    exact('AKMAG inteiros',f'big_{i}',f'Fcc_{op}({bi(a)}, {bi(b)})',v,MAG)
+for i in range(100):
+    a=fractions.Fraction(rng.randint(-10**35,10**35),rng.randint(1,10**30));b=fractions.Fraction(rng.randint(1,10**35),rng.randint(1,10**30))
+    op,v=rng.choice([('RATADD',a+b),('RATSUB',a-b),('RATMUL',a*b),('RATDIV',a/b)])
+    exact('AKMAG racionais',f'rat_{i}',f'Fcc_{op}({br(a)}, {br(b)})',str(v),MAG)
+for i in range(80):
+    a=fractions.Fraction(rng.randint(-10**35,10**35),rng.randint(1,10**40));n=rng.randrange(0,100)
+    with decimal.localcontext() as c:
+        c.prec=220; v=(decimal.Decimal(a.numerator)/decimal.Decimal(a.denominator)).quantize(decimal.Decimal(1).scaleb(-n),rounding=decimal.ROUND_HALF_EVEN)
+    if not v:v=abs(v)
+    exact('AKMAG decimal',f'dec_{i}',f'Fcc_BIGDECIMAL({br(a)}, {n})',format(v,'f'),MAG)
+for i in range(80):
+    a=complex(rng.uniform(-3,3),rng.uniform(-3,3));b=complex(rng.uniform(-3,3),rng.uniform(-3,3));op,v=rng.choice([('CADD',a+b),('CSUB',a-b),('CMUL',a*b),('CDIV',a/b),('CSQRT',cmath.sqrt(a)),('CEXP',cmath.exp(a)),('CLOG',cmath.log(a)),('CSIN',cmath.sin(a)),('CCOS',cmath.cos(a)),('CPOW',a**b),('CONJ',a.conjugate())]);call=f'Fcc_{op}({cx(a)}'+(f', {cx(b)}' if op in ('CADD','CSUB','CMUL','CDIV','CPOW') else '')+')'
+    for component,val in [('REAL',v.real),('IMAG',v.imag)]:num('AKCOMPLEX diferencial',f'cx_{i}_{component}',f'Fcc_{component}({call})',val,CX)
+for n in [0,1,2,20,21,100,500,1000]:exact('AKMAG fronteiras',f'fac_{n}',f'Fcc_BIGFACT({n})',math.factorial(n),MAG)
+for n in [0,1,63,256,1024,4096]:exact('AKMAG fronteiras',f'pow_{n}',f'Fcc_BIGPOW({bi(2)}, {n})',2**n,MAG)
+for i,(a,n,v) in enumerate([('1/2',0,'0'),('3/2',0,'2'),('-3/2',0,'-2'),('5/2',0,'2'),('1.25',1,'1.2'),('1.35',1,'1.4'),('-1.25',1,'-1.2'),('9.995',2,'10.00'),('-.005',2,'0.00'),('0.1',4,'0.1000')]):exact('AKMAG arredondamento',f'tie_{i}',f'Fcc_BIGDECIMAL({br(a)}, {n})',v,MAG)
+for i,(e,v) in enumerate([(f'Fcc_RATNUM({br("-6/8")})',-3),(f'Fcc_RATDEN({br("-6/8")})',4),(f'Fcc_RATCMP({br("2/4")},{br("1/2")})',0),(f'Fcc_RATFROM({bi(6)},{bi(-8)})','-3/4'),(f'Fcc_RATADD({br("0.1")},{br("0.2")})','3/10'),('Fcc_CABS(Fcc_COMPLEX(3,4))',5)]):exact('alpha6 exatos',f'exact_{i}',e,v,CX+'\n'+MAG)
+num('AKCOMPLEX fronteiras','arg_i','Fcc_CARG(Fcc_COMPLEX(0,1))',math.pi/2,CX)
+case('AKMAG GC','advanced_memory_reuse','BigInt $VR_X; Int $VR_I=0; WHILE $VR_I<8193 :: $VR_X=Fcc_BIGINT("1"); $VR_I++; ::EWHILE '+expr('$VR_X'),lib=MAG,expected='1\n')
+for i,(body,msg,lib) in enumerate([(expr('Fcc_BIGINT("1e5")'),'literal BigInt',MAG),(expr('Fcc_BIGRAT("1/0")'),'divisao AKMAG por zero',MAG),(expr('Fcc_BIGRAT("1..2")'),'literal BigRat',MAG),(expr('Fcc_BIGQUOT(Fcc_BIGINT("1"),Fcc_BIGINT("0"))'),'divisao AKMAG por zero',MAG),(expr('Fcc_RATDIV(Fcc_BIGRAT("1"),Fcc_BIGRAT("0"))'),'divisao AKMAG por zero',MAG),(expr('Fcc_BIGDECIMAL(Fcc_BIGRAT("1/3"),4097)'),'casas decimais',MAG),(expr('Fcc_BIGPOW(Fcc_BIGINT("2"),16384)'),'limite de precisao',MAG),(expr('Fcc_BIGFACT(-1)'),'fatorial AKMAG',MAG),('BigInt $VR_X;\n'+expr('$VR_X'),'nao inicializado',MAG),(expr('Fcc_CDIV(Fcc_COMPLEX(1,2),Fcc_COMPLEX(0,0))'),'divisao Complex por zero',CX),(expr('Fcc_CLOG(Fcc_COMPLEX(0,0))'),'log Complex de zero',CX),(expr('Fcc_COMPLEX(1e308*1e308,0)'),'nao finito',CX),(expr('Fcc_BIGINT("'+('9'*4934)+'")'),'limite de precisao',MAG)]):runtime('alpha6 runtime',f'adv_err_{i}',body,msg,lib=lib)
+for i,(body,msg,lib) in enumerate([('BigInt $VR_X = Fcc_BIGINT("2");','importe CALL_LIB AKMAG',''),('Complex $VR_X = Fcc_COMPLEX(1,2);','importe CALL_LIB AKCOMPLEX',''),('BigInt $VR_X = 2;','tipos incompativeis',MAG),('BigRat $VR_X = Fcc_BIGINT("2");','tipos incompativeis',MAG),('Complex $VT_X = Fcc_COMPLEX(1,2);','identificador esperado',CX),('BigInt $VR_A[2];','array deve ter tipo numerico',MAG)]):reject(f'adv_bad_{i}',body,msg,lib=lib)
+case('alpha6 funcoes','typed_return','BigInt $VR_X = Fcc_DUP(Fcc_BIGINT("12345678901234567890"));\n'+expr('$VR_X'),lib=MAG,extra='BigInt Fcc_DUP(BigInt $VR_X) :: ret Fcc_BIGADD($VR_X,$VR_X); ::EFcc',expected='24691357802469135780\n')
+
+def run(c):
+    start=time.monotonic(); ok=False; detail=''; phase='compile'
+    with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
+        d=pathlib.Path(td); src=d/'case.akd'; exe=d/'case'; src.write_text(c['source'],encoding='utf-8')
+        for name,data in c['files'].items(): (d/name).write_bytes(data)
+        try:
+            p=subprocess.run([COMPILER,str(src),'-o',str(exe)],cwd=d,capture_output=True,timeout=8)
+            stderr=p.stderr.decode(errors='replace')
+            if c['compile_error']:
+                assert p.returncode==1 and not exe.exists() and 'Akade: erro:' in stderr, f'expected compiler rejection rc=1 and no binary, got rc={p.returncode}, binary={exe.exists()}, stderr={stderr!r}'
+                if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
+            else:
+                assert p.returncode==0 and exe.is_file(), f'compile rc={p.returncode}: {stderr}'
+                phase='runtime'; p=subprocess.run([str(exe)],cwd=d,input=c['stdin'].encode(),capture_output=True,timeout=8)
+                stderr=p.stderr.decode(errors='replace'); out=p.stdout.decode(errors='replace')
+                assert p.returncode==c['rc'], f'rc {p.returncode}, expected {c["rc"]}; stderr={stderr!r}, stdout={out[:200]!r}'
+                if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
+                elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
+                if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
+                if c['number'] is not None:
+                    got=float(out.strip()); want=c['number']; assert math.isclose(got,want,rel_tol=2e-14,abs_tol=1e-300), f'numeric {got!r} expected {want!r}'
+                for name,data in c['after'].items(): assert (d/name).read_bytes()==data, f'file mismatch: {name}'
+            ok=True
+        except (AssertionError,ValueError,OSError,subprocess.TimeoutExpired) as e: detail=f'{phase}: {e}'
+    r=dict(category=c['cat'],name=c['name'],passed=ok,detail=detail,seconds=round(time.monotonic()-start,5)); results.append(r)
+    if not ok:
+        fail=REPORT/'failures'; fail.mkdir(exist_ok=True); (fail/(c['name']+'.akd')).write_text(c['source']); (fail/(c['name']+'.json')).write_text(json.dumps({**r,'stdin':c['stdin'],'fixtures_hex':{k:v.hex() for k,v in c['files'].items()}},ensure_ascii=False,indent=2))
+    print(('PASS' if ok else 'FAIL')+': '+c['cat']+'/'+c['name']+(' — '+detail if detail else ''),flush=True)
+for c in cases: run(c)
+counts=collections.Counter(r['category'] for r in results); passed=collections.Counter(r['category'] for r in results if r['passed']); fails=sum(not r['passed'] for r in results)
+summary={'seed':args.seed,'total':len(results),'passed':len(results)-fails,'failed':fails,'categories':{k:{'total':v,'passed':passed[k]} for k,v in counts.items()},'results':results}; (REPORT/'results.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+root=ET.Element('testsuite',name='akade-alpha6-extended',tests=str(len(results)),failures=str(fails),time=str(sum(r['seconds'] for r in results)))
+for r in results:
+    el=ET.SubElement(root,'testcase',classname=r['category'],name=r['name'],time=str(r['seconds']))
+    if not r['passed']: ET.SubElement(el,'failure',message=r['detail']).text=r['detail']
+ET.ElementTree(root).write(REPORT/'junit.xml',encoding='utf-8',xml_declaration=True)
+print('\nSUMMARY:',len(results)-fails,'/',len(results),'passed; failures:',fails)
+for k,v in counts.items(): print(f'{k}: {passed[k]}/{v}')
+raise SystemExit(bool(fails))

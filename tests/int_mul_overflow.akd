@@ -1,0 +1,6 @@
+CALL_LIB MATH;
+CALL_LIB FILE;
+Int Fcc_MAIN() ::
+    Psh >> 9223372036854775807 * 2 \L;
+    ret 0;
+::EFcc

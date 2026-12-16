@@ -1,0 +1,5 @@
+{
+  "antes": "Lines executed:94.17% of 120\nBranches executed:77.24% of 2856\nTaken at least once:47.93% of 2856\nCalls executed:64.24% of 2262\nCreating 'akadec.cpp.gcov'",
+  "depois": "Lines executed:100.00% of 120\nBranches executed:90.62% of 2856\nTaken at least once:59.49% of 2856\nCalls executed:77.98% of 2262\nCreating 'akadec.cpp.gcov'",
+  "runtime": "Lines executed:96.94% of 98\nBranches executed:99.26% of 542\nTaken at least once:87.82% of 542\nCalls executed:89.73% of 263\nCreating 'runtime.c.gcov'"
+}

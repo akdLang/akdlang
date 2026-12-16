@@ -1,0 +1,21 @@
+CALL_LIB FILE;
+Int Fcc_MAIN () ::
+    File $VR_H = Fcc_OPEN("akade-test.txt", "w");
+    IF $VR_H == NULL :: ret 1; ::EIF
+    Psh >> Fcc_WRITE($VR_H, "a\n\nb\nlast") \L;
+    Psh >> Fcc_CLOSE($VR_H) >> " " >> Fcc_EXISTS("akade-test.txt") \L;
+    $VR_H = Fcc_OPEN("akade-test.txt", "r");
+    Str $VR_LINE;
+    WHILE Fcc_READLINE($VR_H, $VR_LINE) ::
+        Psh >> "[" >> $VR_LINE >> "]" \L;
+    ::EWHILE
+    Psh >> Fcc_EOF($VR_H) \L;
+    Fcc_CLOSE($VR_H);
+    $VR_H = Fcc_OPEN("akade-test.txt", "r");
+    Psh >> Fcc_READ($VR_H) \L;
+    Fcc_CLOSE($VR_H);
+    Psh >> Fcc_DELETE("akade-test.txt") >> " " >> Fcc_EXISTS("akade-test.txt") \L;
+    $VR_H = Fcc_OPEN("akade-test.txt", "r");
+    Psh >> ($VR_H == NULL) \L;
+    ret 0;
+::EFcc

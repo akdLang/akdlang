@@ -1,0 +1,16 @@
+CALL_LIB AKMATH;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN () ::
+    Matrix $VT_A[2][2] = {{1, 2}, {3, 4}};
+    Matrix $VT_B[2][2] = {{5, 6}, {7, 8}};
+    Matrix $VT_C = Fcc_MATMUL($VT_A, $VT_B);
+    Vector $VT_Y[2] = {5, 11};
+    Vector $VT_X = Fcc_SOLVE($VT_A, $VT_Y);
+
+    Psh >> "Produto: " >> $VT_C \L;
+    Psh >> "Determinante: " >> Fcc_DET($VT_A) \L;
+    Psh >> "Solucao: " >> $VT_X \L;
+    Psh >> "Norma: " >> Fcc_NORM($VT_X) \L;
+    ret 0;
+::EFcc

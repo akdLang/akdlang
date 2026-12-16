@@ -1,0 +1,6 @@
+CALL_LIB MATH;
+CALL_LIB FILE;
+Int Fcc_MAIN() ::
+    Str $VR_A = 123;
+    ret 0;
+::EFcc

@@ -1,0 +1,36 @@
+/* Direct runtime harness, independent of generated ELF stack integration. */
+#define main akade_runtime_entry_unused
+#include "../runtime.c"
+#undef main
+#include <assert.h>
+int main(void){
+ uintptr_t roots[8]={0};ak_stack_top=(uintptr_t)(roots+8);gc_stress=1;
+ roots[0]=ak_matnew(2,2);
+ roots[0]=ak_mataddr(roots[0],1,1); /* only interior pointer survives */
+ *(uint64_t*)roots[0]=bits(42);
+ ak_gc_point((uintptr_t)roots);assert(gc_count==1&&mat_bytes>0&&d(*(uint64_t*)roots[0])==42);
+ puts("PASS interior pointer retained");
+ roots[1]=ak_string((uintptr_t)"a",(uintptr_t)"b",0);roots[2]=roots[1];
+ roots[1]=ak_string((uintptr_t)"x",(uintptr_t)"y",0);
+ ak_gc_point((uintptr_t)roots);assert(!strcmp((char*)roots[2],"ab"));
+ puts("PASS string alias retained");
+ roots[3]=ak_adv((uintptr_t)"2",0,32);
+ roots[4]=ak_adv((uintptr_t)"1/3",0,48);
+ roots[5]=ak_adv(bits(3),bits(4),0);
+ ak_gc_point((uintptr_t)roots);
+ for(int i=0;i<20000;i++){
+  roots[6]=ak_adv(roots[3],8192,38);
+  roots[7]=ak_adv(roots[4],roots[4],52);
+  ak_gc_point((uintptr_t)roots);
+  assert(mpz_sizeinbase(big(roots[6])->z,2)==8193);
+  assert(mpq_cmp_ui(rat(roots[7])->q,1,9)==0);
+  assert(gc_count==8);
+ }
+ puts("PASS GMP limbs reclaimed during repeated collection");
+ memset(roots,0,sizeof roots);(void)ak_matnew(1,1);
+ ak_gc_point((uintptr_t)roots);assert(!gc_count&&!gc_bytes&&!mat_bytes&&!str_bytes&&!adv_count);
+ puts("PASS complete unreachable reclamation");
+ (void)ak_adv((uintptr_t)"123",0,32);(void)ak_adv((uintptr_t)"2/7",0,48);
+ gc_finish();assert(!gc_count&&!gc_cap&&!gc_bytes&&!adv_count&&gc_allocated==gc_freed);
+ puts("PASS normal exit cleanup");return 0;
+}

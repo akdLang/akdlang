@@ -1,0 +1,32 @@
+CALL_LIB AKRAND;
+
+Int Fcc_MAIN () ::
+
+    Int $VR_N;
+    Int $VR_I;
+    Int $VR_DENTRO = 0;
+    Double $VR_X;
+    Double $VR_Y;
+
+    Psh >> "Quantidade de amostras (1 a 10000000): ";
+    Scn << $VR_N;
+
+    IF $VR_N < 1 || $VR_N > 10000000 ::
+        Psh >> "Quantidade invalida." \L;
+        ret 1;
+    ::EIF
+
+    Fcc_SEED(42);
+
+    FOR $VR_I = 0; $VR_I < $VR_N; $VR_I++ ::
+        $VR_X = Fcc_RANDOM();
+        $VR_Y = Fcc_RANDOM();
+        IF $VR_X * $VR_X + $VR_Y * $VR_Y <= 1 ::
+            $VR_DENTRO++;
+        ::EIF
+    ::EFOR
+
+    Psh >> "Estimativa de PI: " >> 4.0 * $VR_DENTRO / $VR_N \L;
+    ret 0;
+
+::EFcc

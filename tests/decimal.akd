@@ -1,0 +1,27 @@
+CALL_LIB MATH;
+Int Fcc_MAIN () ::
+    Double $VR_X = 5.5;
+    Float $VR_F = 16777216;
+    Int $VR_I = -3.9;
+    Psh >> $VR_X + 2 >> " " >> 2 + $VR_X >> " " >> $VR_X * 2 >> " " >> 2.0 / 4 \L;
+    Psh >> $VR_F + 1 >> " " >> $VR_I >> " " >> 1e-3 \L;
+    Psh >> 2 ^ 3 ^ 2 >> " " >> -2 ^ 2 >> " " >> 4.0 ^ -1 >> " " >> Fcc_POW(9, 0.5) \L;
+    Psh >> Fcc_SQRT(81) >> " " >> Fcc_SIN(PI / 2) >> " " >> Fcc_COS(0) >> " " >> Fcc_TAN(0) \L;
+    Psh >> Fcc_LOG(100) >> " " >> Fcc_LN(1) >> " " >> Fcc_EXP(0) >> " " >> Fcc_ABS(-2.5) \L;
+    Psh >> Fcc_FLOOR(-2.1) >> " " >> Fcc_CEIL(-2.1) \L;
+    Psh >> Fcc_MIX(2, 3.5) >> " " >> Fcc_RECUR(4) \L;
+    Psh >> ($VR_X > 5) >> " " >> ($VR_X == 5.5) >> " " >> (-0.0 && (1 / 0)) >> " " >> (0.5 || (1 / 0)) \L;
+    Psh >> (Fcc_SQRT(-1) == 0.0) >> " " >> (Fcc_SQRT(-1) != 0.0) >> " " >> !(-0.0) \L;
+    $VR_X++;
+    Psh >> $VR_X \L;
+    ret 0;
+::EFcc
+Double Fcc_MIX(Double $VR_A, Float $VR_B) ::
+    ret $VR_A * $VR_B;
+::EFcc
+Double Fcc_RECUR(Int $VR_N) ::
+    IF $VR_N == 0 ::
+        ret 0.5;
+    ::EIF
+    ret 2.0 * Fcc_RECUR($VR_N - 1);
+::EFcc

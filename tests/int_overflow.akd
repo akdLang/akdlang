@@ -1,0 +1,6 @@
+CALL_LIB MATH;
+CALL_LIB FILE;
+Int Fcc_MAIN() ::
+    Int $VR_A = 9223372036854775807; $VR_A++;
+    ret 0;
+::EFcc

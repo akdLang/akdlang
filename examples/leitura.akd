@@ -1,0 +1,15 @@
+CALL_LIB FILE;
+Int Fcc_MAIN () ::
+    File $VR_ARQ;
+    Str $VR_LINHA;
+    $VR_ARQ = Fcc_OPEN("dados.txt", "r");
+    IF $VR_ARQ == NULL ::
+        Psh >> "Erro ao abrir dados.txt" \L;
+        ret 1;
+    ::EIF
+    WHILE Fcc_READLINE($VR_ARQ, $VR_LINHA) ::
+        Psh >> $VR_LINHA \L;
+    ::EWHILE
+    Fcc_CLOSE($VR_ARQ);
+    ret 0;
+::EFcc

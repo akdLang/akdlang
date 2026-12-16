@@ -1,0 +1,4 @@
+Int Fcc_MAIN() ::
+    Psh >> $VR_INEXISTENTE \L;
+    ret 0;
+::EFcc

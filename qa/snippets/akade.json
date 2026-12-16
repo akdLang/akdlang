@@ -1,0 +1,167 @@
+{
+  "Akade main": {
+    "prefix": "main",
+    "body": [
+      "Int Fcc_MAIN () ::",
+      "    $0",
+      "    ret 0;",
+      "::EFcc"
+    ],
+    "description": "Main function"
+  },
+  "Akade output": {
+    "prefix": "psh",
+    "body": [
+      "Psh >> ${1:\"Texto\"} \\\\L;"
+    ],
+    "description": "Print with newline"
+  },
+  "Akade while": {
+    "prefix": [
+      "while",
+      "WHILE"
+    ],
+    "body": [
+      "WHILE ${1:TRUE} ::",
+      "    $0",
+      "::EWHILE"
+    ],
+    "description": "While loop"
+  },
+  "Akade math": {
+    "prefix": "math",
+    "body": [
+      "CALL_LIB AKMATH;"
+    ],
+    "description": "Import AKMATH"
+  },
+  "Akade input": {
+    "prefix": "scn",
+    "body": [
+      "Scn << \\$VR_${1:VALOR};"
+    ],
+    "description": "Read a numeric variable"
+  },
+  "Akade array": {
+    "prefix": "akdarray",
+    "body": [
+      "Double \\$VR_${1:VALORES}[${2:3}] = {${3:1, 2, 3}};"
+    ],
+    "description": "Numeric array (alpha.3)"
+  },
+  "Akade file reading": {
+    "prefix": "akdfile",
+    "body": [
+      "File \\$VR_ARQ = Fcc_OPEN(\"${1:dados.txt}\", \"r\");",
+      "Str \\$VR_LINHA;",
+      "IF \\$VR_ARQ == NULL ::",
+      "    ret 1;",
+      "::EIF",
+      "WHILE Fcc_READLINE(\\$VR_ARQ, \\$VR_LINHA) ::",
+      "    Psh >> \\$VR_LINHA \\\\L;",
+      "::EWHILE",
+      "Fcc_CLOSE(\\$VR_ARQ);"
+    ],
+    "description": "Read text file (add CALL_LIB AKFILE;)"
+  },
+  "Akade matrix": {
+    "prefix": [
+      "akdmatrix",
+      "matrix"
+    ],
+    "body": [
+      "Matrix \\$VT_${1:A}[2][2] = {{1, 2}, {3, 4}};"
+    ],
+    "description": "Matrix declaration (alpha.4.1)"
+  },
+  "Akade vector": {
+    "prefix": [
+      "akdvector",
+      "vector"
+    ],
+    "body": [
+      "Vector \\$VT_${1:V}[3] = {1, 2, 3};"
+    ],
+    "description": "Vector declaration (alpha.4.1)"
+  },
+  "Akade linear algebra": {
+    "prefix": "akdtrix",
+    "body": [
+      "CALL_LIB AKTRIX;"
+    ],
+    "description": "Import AKTRIX"
+  },
+  "Akade statistics": {
+    "prefix": "akstat",
+    "body": [
+      "CALL_LIB AKSTAT;",
+      "",
+      "Int Fcc_MAIN () ::",
+      "    Vector \\$VT_DADOS[3] = {1, 2, 3};",
+      "    Psh >> Fcc_MEAN(\\$VT_DADOS) \\\\L;",
+      "    ret 0;",
+      "::EFcc"
+    ],
+    "description": "AKSTAT: arithmetic mean"
+  },
+  "Akade if": {
+    "prefix": [
+      "if",
+      "IF"
+    ],
+    "body": [
+      "IF ${1:TRUE} ::",
+      "    $0",
+      "::EIF"
+    ],
+    "description": "Condição"
+  },
+  "Akade if else": {
+    "prefix": "ifelse",
+    "body": [
+      "IF ${1:TRUE} ::",
+      "    ${2:// verdadeiro}",
+      "ELSE ::",
+      "    $0",
+      "::EIF"
+    ],
+    "description": "Condição com alternativa"
+  },
+  "Akade for": {
+    "prefix": [
+      "for",
+      "FOR"
+    ],
+    "body": [
+      "Int \\$VR_${1:I} = 0;",
+      "FOR \\$VR_${1:I} = 0; \\$VR_${1:I} < ${2:10}; \\$VR_${1:I}++ ::",
+      "    $0",
+      "::EFOR"
+    ],
+    "description": "Laço com contador declarado"
+  },
+  "Akade function": {
+    "prefix": [
+      "fcc",
+      "func"
+    ],
+    "body": [
+      "${1:Int} Fcc_${2:CALCULAR} (${3:Int \\$VR_X}) ::",
+      "    $0",
+      "    ret ${4:0};",
+      "::EFcc"
+    ],
+    "description": "Função com retorno"
+  },
+  "Akade import": {
+    "prefix": [
+      "lib",
+      "call_lib"
+    ],
+    "body": [
+      "CALL_LIB ${1|AKMATH,AKFILE,AKTRIX,AKSTAT,AKRAND,AKPROB|};",
+      "$0"
+    ],
+    "description": "Importar biblioteca implementada"
+  }
+}

@@ -1,0 +1,13 @@
+CALL_LIB MATH;
+Int Fcc_MAIN () ::
+    Double $VR_RAIO;
+    Psh >> "Informe o raio: ";
+    Scn << $VR_RAIO;
+    IF $VR_RAIO < 0 ::
+        Psh >> "Raio invalido" \L;
+        ret 1;
+    ::EIF
+    Psh >> "Area: " >> PI * $VR_RAIO ^ 2 \L;
+    Psh >> "Volume: " >> (4.0 / 3.0) * PI * $VR_RAIO ^ 3 \L;
+    ret 0;
+::EFcc

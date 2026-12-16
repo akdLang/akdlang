@@ -1,0 +1,22 @@
+PASS: 3 independent compile diagnostics
+PASS: missing semicolon recovery
+PASS: multiple lexical errors with original offsets
+PASS: valid source no diagnostics
+PASS: scope and native function catalog
+PASS: comments and imports
+PASS: completion and hover providers
+PASS: definition and signature providers
+PASS: library completion provider
+PASS: runtime error source line
+PASS: runtime error inside called function
+PASS: breakpoint validation
+PASS: debug stop on entry
+PASS: step and inspect local
+PASS: step into native function
+PASS: step out and breakpoint
+PASS: continue native execution and termination
+PASS: debugger program input separate from debug commands
+PASS: debug runtime linked error location
+PASS: array vector matrix and string previews
+PASS: step over native call
+21/21 tooling integration tests passed

@@ -1,0 +1,71 @@
+Akade: compilado para /tmp/tmp.zIoduccu3M/primos
+PASS: primos
+Akade: compilado para /tmp/tmp.zIoduccu3M/calculo
+PASS: calculo
+Akade: compilado para /tmp/tmp.zIoduccu3M/fatorial
+PASS: fatorial
+Akade: compilado para /tmp/tmp.zIoduccu3M/controle
+PASS: controle
+Akade: compilado para /tmp/tmp.zIoduccu3M/decimal
+PASS: decimal
+Akade: compilado para /tmp/tmp.zIoduccu3M/ramificacao
+PASS: ramificacao
+PASS: rejeicao invalido
+PASS: rejeicao erro_modulo
+Akade: compilado para /tmp/tmp.zIoduccu3M/entrada
+PASS: entrada numerica
+PASS: entrada invalida
+Akade: compilado para /tmp/tmp.zIoduccu3M/erro_conversao
+PASS: erro_conversao
+Akade: compilado para /tmp/tmp.zIoduccu3M/erro_expoente
+PASS: erro_expoente
+Akade: compilado para /tmp/tmp.zIoduccu3M/geometria
+PASS: geometria
+13 grupos de regressao passaram.
+Akade: compilado para /tmp/tmp.zIoduccu3M/arrays
+PASS: arrays
+Akade: compilado para /tmp/tmp.zIoduccu3M/strings
+PASS: strings
+Akade: compilado para /tmp/tmp.zIoduccu3M/array_ops
+PASS: array_ops
+Akade: compilado para /tmp/tmp.zIoduccu3M/file_ops
+PASS: file_ops
+Akade: compilado para /tmp/tmp.zIoduccu3M/leitura
+PASS: leitura
+PASS: rejeicao array_index_type
+PASS: rejeicao array_count
+PASS: rejeicao array_initializer
+PASS: rejeicao array_bare
+PASS: rejeicao array_as_scalar
+PASS: rejeicao str_type
+PASS: rejeicao str_operator
+PASS: rejeicao file_wrong_ref
+Akade: compilado para /tmp/tmp.zIoduccu3M/array_neg
+PASS: array_neg
+Akade: compilado para /tmp/tmp.zIoduccu3M/array_high
+PASS: array_high
+Akade: compilado para /tmp/tmp.zIoduccu3M/array_input_bounds
+PASS: array_input_bounds
+Akade: compilado para /tmp/tmp.zIoduccu3M/int_overflow
+PASS: int_overflow
+Akade: compilado para /tmp/tmp.zIoduccu3M/int_mul_overflow
+PASS: int_mul_overflow
+Akade: compilado para /tmp/tmp.zIoduccu3M/int_pow_overflow
+PASS: int_pow_overflow
+Akade: compilado para /tmp/tmp.zIoduccu3M/int_neg_overflow
+PASS: int_neg_overflow
+Akade: compilado para /tmp/tmp.zIoduccu3M/int_div_zero
+PASS: int_div_zero
+Akade: compilado para /tmp/tmp.zIoduccu3M/int_div_overflow
+PASS: int_div_overflow
+Akade: compilado para /tmp/tmp.zIoduccu3M/int_abs_overflow
+PASS: int_abs_overflow
+Akade: compilado para /tmp/tmp.zIoduccu3M/file_closed
+PASS: file_closed
+Akade: compilado para /tmp/tmp.zIoduccu3M/file_null
+PASS: file_null
+Akade: compilado para /tmp/tmp.zIoduccu3M/math_nonfinite
+PASS: math_nonfinite
+Akade: compilado para /tmp/tmp.zIoduccu3M/integral
+PASS: integral
+40/40 testes passaram.

@@ -1,0 +1,10 @@
+Int Fcc_MAIN () ::
+    Str $VR_A = "aka";
+    Str $VR_B = Fcc_JOIN($VR_A, "de");
+    Str $VR_VAZIA;
+    Psh >> $VR_B >> " " >> ($VR_B == "akade") >> " " >> ($VR_A != $VR_B) >> " " >> ($VR_VAZIA == "") \L;
+    ret 0;
+::EFcc
+Str Fcc_JOIN(Str $VR_X, Str $VR_Y) ::
+    ret $VR_X + $VR_Y;
+::EFcc

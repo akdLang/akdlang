@@ -1,0 +1,6 @@
+CALL_LIB MATH;
+CALL_LIB FILE;
+Int Fcc_MAIN() ::
+    Int $VR_A[2]; Scn << $VR_A[2];
+    ret 0;
+::EFcc

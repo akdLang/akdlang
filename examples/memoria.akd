@@ -1,0 +1,15 @@
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN () ::
+    BigInt $VR_TOTAL = Fcc_BIGINT("0");
+    BigInt $VR_UM = Fcc_BIGINT("1");
+    Int $VR_I = 0;
+
+    WHILE $VR_I < 100000 ::
+        $VR_TOTAL = Fcc_BIGADD($VR_TOTAL, $VR_UM);
+        $VR_I++;
+    ::EWHILE
+
+    Psh >> "Total: " >> $VR_TOTAL \L;
+    ret 0;
+::EFcc
