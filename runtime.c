@@ -362,7 +362,7 @@ static void solve_checked(const Mat*a,long double*b){
 
 static void check_solution(const Mat*a,const Mat*b,long double*x){
  size_t n=a->r;
- for(size_t j=0;j<n;j++){
+ for(size_t j=0;j<a->c;j++){
   if(!isfinite(x[j]) || fabsl(x[j])>DBL_MAX || (x[j]!=0 && (double)x[j]==0)){
    free(x);fail("AKSOLVER: solucao fora do intervalo Double");
   }
@@ -371,16 +371,98 @@ static void check_solution(const Mat*a,const Mat*b,long double*x){
  // Check the rounded result, not the higher precision temporary solution.
  for(size_t i=0;i<n;i++){
   long double residual=-mg(b,i,0),scale=fabsl(residual);
-  for(size_t j=0;j<n;j++){
+  for(size_t j=0;j<a->c;j++){
    long double term=mg(a,i,j)*x[j];
    residual+=term;
    scale+=fabsl(term);
   }
-  if(fabsl(residual)>32*n*DBL_EPSILON*scale){
+  if(fabsl(residual)>32*(n>a->c?n:a->c)*DBL_EPSILON*scale){
    free(x);fail("AKSOLVER: residuo excessivo");
   }
  }
 }
+// Gauss-Jordan works on private copies. Only coefficients select pivots.
+// A missing pivot leaves a free column; later columns can still increase rank.
+static uint64_t jordan(const Mat*a,const Mat*b,int op){
+ size_t rows=a->r,cols=a->c,rank=0,first_free=cols;
+ if(b && (b->r!=rows || b->c!=1))fail("AKSOLVER: dimensoes incompativeis");
+ long double *p=elimination_workspace(a);
+ long double *rhs=b?elimination_workspace(b):NULL;
+ long double scale[rows];
+ if(b)for(size_t i=0;i<rows;i++)scale[i]=fabsl(rhs[i]);
+ size_t dim=rows>cols?rows:cols;
+ for(size_t k=0;k<cols && rank<rows;k++){
+  size_t pivot=rank;
+  long double norm=0;
+  for(size_t i=0;i<rows;i++){
+   norm=fmaxl(norm,fabsl(mg(a,i,k)));
+   if(i>=rank && fabsl(p[i*cols+k])>fabsl(p[pivot*cols+k]))pivot=i;
+  }
+  long double div=p[pivot*cols+k];
+  if(fabsl(div)<=8*dim*DBL_EPSILON*norm){
+   if(first_free==cols)first_free=k;
+   for(size_t i=rank;i<rows;i++)p[i*cols+k]=0;
+   continue;
+  }
+  long double *row=p+rank*cols;
+  for(size_t j=k;j<cols;j++){
+   long double v=p[pivot*cols+j];
+   p[pivot*cols+j]=row[j];
+   row[j]=v/div;
+   if(!isfinite(row[j]) || (v!=0 && row[j]==0))goto range;
+  }
+  if(b){
+   long double v=rhs[pivot],s=scale[pivot];
+   rhs[pivot]=rhs[rank];scale[pivot]=scale[rank];
+   rhs[rank]=v/div;scale[rank]=s/fabsl(div);
+   if(!isfinite(rhs[rank]) || !isfinite(scale[rank]) || (v!=0 && rhs[rank]==0))goto range;
+  }
+  for(size_t i=0;i<rows;i++){
+   if(i==rank)continue;
+   long double *dst=p+i*cols,f=dst[k];
+   if(f==0)continue;
+   dst[k]=0;
+   for(size_t j=k+1;j<cols;j++){
+    dst[j]-=f*row[j];
+    if(!isfinite(dst[j]))goto range;
+   }
+   if(b){
+    rhs[i]-=f*rhs[rank];scale[i]+=fabsl(f)*scale[rank];
+    if(!isfinite(rhs[i]) || !isfinite(scale[i]))goto range;
+   }
+  }
+  rank++;
+ }
+ if(op==18){free(p);return rank;}
+ if(!b){
+  Mat*m=mat_new(rows,cols);
+  for(size_t j=0;j<rows*cols;j++){
+   if(fabsl(p[j])>DBL_MAX || (p[j]!=0 && (double)p[j]==0))goto range;
+   m->v[j]=bits((double)p[j]);
+  }
+  free(p);return mh(m);
+ }
+ free(p);
+ for(size_t i=rank;i<rows;i++){
+  if(fabsl(rhs[i])>8*dim*DBL_EPSILON*scale[i]){
+   free(rhs);fail("AKSOLVER: sistema numericamente incompativel");
+  }
+ }
+ if(rank<cols){
+  char msg[128];
+  snprintf(msg,sizeof msg,"AKSOLVER: sistema numericamente indeterminado, variavel livre [%zu]",
+           first_free<cols?first_free:rank);
+  free(rhs);fail(msg);
+ }
+ check_solution(a,b,rhs);
+ Mat*m=mat_new(cols,1);
+ for(size_t i=0;i<cols;i++)m->v[i]=bits((double)rhs[i]);
+ free(rhs);return mh(m);
+range:
+ free(rhs);free(p);fail("AKSOLVER: Gauss-Jordan fora do intervalo numerico");
+ return 0;
+}
+
 uint64_t ak_matop(uint64_t x,uint64_t y,uint64_t op){
  if(op==6){Mat*m=mat_new(x,x);for(size_t i=0;i<m->r;i++)ms(m,i,i,1);return mh(m);}
  Mat*a=mat(x),*b=NULL,*m=NULL;double v=0;
@@ -389,6 +471,7 @@ uint64_t ak_matop(uint64_t x,uint64_t y,uint64_t op){
  case 1:case 2:b=mat(y);shape(a,b);m=mat_new(a->r,a->c);for(size_t i=0;i<a->r*a->c;i++)m->v[i]=bits(op==1?d(a->v[i])+d(b->v[i]):d(a->v[i])-d(b->v[i]));return mh(m);
  case 3:return bits(eliminate(a,NULL,0));
  case 4:case 8:{square(a);size_t n=a->r,cols=op==4?n:1;if(op==8){b=mat(y);if(b->r!=n)fail("dimensoes AKTRIX incompativeis");}double*q=op==8?workspace(b):calloc(n*cols,sizeof(double));if(!q)fail("memoria AKTRIX insuficiente");if(op==4)for(size_t i=0;i<n;i++)q[i*n+i]=1;eliminate(a,q,cols);m=mat_new(n,cols);for(size_t i=0;i<n*cols;i++)m->v[i]=bits(q[i]);free(q);return mh(m);}
+ case 16:case 17:case 18:return jordan(a,op==16?mat(y):NULL,op);
  case 15:{
   square(a);
   b=mat(y);

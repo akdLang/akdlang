@@ -275,6 +275,34 @@
     "description": "Traço de matriz quadrada: Double"
   },
   {
+    "name": "Fcc_RANK",
+    "lib": "AKSOLVER",
+    "ret": "Int",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Posto numérico com corte relativo por coluna."
+  },
+  {
+    "name": "Fcc_RREF",
+    "lib": "AKSOLVER",
+    "ret": "Matrix",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Forma escalonada reduzida de matriz quadrada ou retangular."
+  },
+  {
+    "name": "Fcc_GAUSSJORDAN",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Matrix",
+      "Vector"
+    ],
+    "description": "Resolve Ax=b por Gauss-Jordan com pivoteamento parcial e solução única."
+  },
+  {
     "name": "Fcc_SOLVE",
     "lib": "AKTRIX",
     "ret": "Vector",
