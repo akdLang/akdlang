@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <float.h>
 #include <complex.h>
 #include <gmp.h>
 #include <string.h>
@@ -48,7 +49,7 @@ uint64_t ak_gc_point(uintptr_t low){
  if(!ak_gc_pending)return 0;
  if(!ak_stack_top||low>ak_stack_top||((low|ak_stack_top)&7))fail("pilha GC invalida");
  qsort(gc_objects,gc_count,sizeof *gc_objects,gc_compare);
- /* Scan only active generated frames, including pushed expression operands. */
+ /* Scan active frames (including native AKFLUX bridges), including pushed expression operands. */
  for(uintptr_t p=low;p<ak_stack_top;p+=sizeof(uintptr_t)){uintptr_t v;memcpy(&v,(const void*)p,sizeof v);gc_mark(v);}
  size_t keep=0;for(size_t i=0;i<gc_count;i++){GcObject*o=&gc_objects[i];if(o->mark){o->mark=0;gc_objects[keep++]=*o;}else gc_destroy(o);}
  gc_count=keep;gc_cycles++;gc_debt=gc_new=0;ak_gc_pending=0;return 0;
@@ -104,6 +105,55 @@ uint64_t ak_truth(uint64_t x,uint64_t type){return type?d(x)!=0.0:x!=0;}
 uint64_t ak_print(uint64_t x,uint64_t type){if(type==3)fputs(str(x),stdout);else if(type==0)printf("%" PRId64,(int64_t)x);else printf(type==1?"%.9g":"%.17g",d(x));return 0;}
 uint64_t ak_text(const char*s,uint64_t n){if(fwrite(s,1,n,stdout)!=n)fail("erro de escrita");return 0;}
 uint64_t ak_input(uint64_t type){char s[256],*end;fflush(stdout);if(scanf("%255s",s)!=1)fail("entrada ausente");if(strlen(s)==255)fail("entrada muito longa");errno=0;if(type==0){long long x=strtoll(s,&end,10);if(errno||end==s||*end)fail("entrada Int invalida");return (uint64_t)x;}double x=type==1?(double)strtof(s,&end):strtod(s,&end);if(errno||end==s||*end||!isfinite(x))fail("entrada decimal invalida");return bits(x);}
+typedef uint64_t (*FluxFn)(uint64_t);
+static unsigned flux_depth;
+static int flux_budget;
+
+static long double flux_sample(FluxFn fn,double x){
+ if(--flux_budget<0)fail("AKFLUX: limite de avaliacoes");
+ uint64_t line=ak_line;
+ double y=d(fn(bits(x)));
+ ak_line=line;
+ if(!isfinite(y))fail("AKFLUX: amostra nao finita");
+ return y;
+}
+
+uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
+ double a=d(left),b=d(right);
+ if(!isfinite(a)||!isfinite(b))fail("AKFLUX: parametro nao finito");
+ if(!flux_depth)flux_budget=1000001;
+ if(++flux_depth>32)fail("AKFLUX: profundidade excedida");
+ long double result=0;
+ if(op==0){
+  double lo=a-b,hi=a+b;
+  if(!(b>0 && isfinite(lo) && isfinite(hi) && lo<a && a<hi))
+   fail("AKFLUX: passo invalido");
+  long double yl=flux_sample(fn,lo);
+  result=(flux_sample(fn,hi)-yl)/((long double)hi-lo);
+ }else{
+  if(n<1||n>1000000||(op==1 && n%2))fail("AKFLUX: subdivisoes invalidas");
+  if(a!=b){
+   long double h=((long double)b-a)/n,sum=0,correction=0;
+   double prev=a;
+   for(int64_t i=0;i<=n;i++){
+    double x=i==n?b:(double)(a+i*h);
+    if(i && (a<b?x<=prev:x>=prev))fail("AKFLUX: malha sem resolucao");
+    prev=x;
+    int weight=(i==0||i==n)?1:(op==1 && i%2?4:2);
+    // Neumaier compensated summation, including cancellation near zero.
+    long double term=weight*flux_sample(fn,x),next=sum+term;
+    correction+=fabsl(sum)>=fabsl(term)?(sum-next)+term:(term-next)+sum;
+    sum=next;
+   }
+   result=(sum+correction)*h/(op==1?3:2);
+  }
+ }
+ --flux_depth;
+ if(fabsl(result)>DBL_MAX || (result!=0 && (double)result==0))
+  fail("AKFLUX: resultado fora do intervalo");
+ return bits((double)result);
+}
+
 uint64_t ak_math(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y),v=0;switch(op){case 0:v=sqrt(a);break;case 1:v=sin(a);break;case 2:v=cos(a);break;case 3:v=tan(a);break;case 4:v=log(a);break;case 5:v=log10(a);break;case 6:v=exp(a);break;case 7:v=fabs(a);break;case 8:v=pow(a,b);break;case 9:v=floor(a);break;case 10:v=ceil(a);break;case 11:return isfinite(a)!=0;case 12:return isnan(a)!=0;default:fail("funcao matematica invalida");}return bits(v);}
 int main(void){const char* stress=getenv("AKADE_GC_STRESS");gc_stress=stress&&strcmp(stress,"1")==0;int64_t (*entry)(void)=(void*)ENTRY;int rc=(int)entry();gc_finish();return rc;}
 

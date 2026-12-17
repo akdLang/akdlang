@@ -1,0 +1,10 @@
+CALL_LIB AKFLUX;
+Int Fcc_MAIN () ::
+    Psh >> Fcc_DERIV("Fcc_QUAD", 2, 0.125) \L;
+    Psh >> Fcc_SIMPSON("Fcc_QUAD", 0, 1, 100) \L;
+    Psh >> Fcc_TRAPEZOID("Fcc_QUAD", 0, 1, 1000) \L;
+    ret 0;
+::EFcc
+Double Fcc_QUAD(Double $VR_X) ::
+    ret $VR_X * $VR_X;
+::EFcc

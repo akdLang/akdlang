@@ -28,6 +28,11 @@ add('decimal_temporaries','BigRat $VR_A=Fcc_BIGRAT("1/3"); Str $VR_S; Int $VR_I=
 add('gmp_large_integer_limbs','BigInt $VR_TWO=Fcc_BIGINT("2"); BigInt $VR_A; Int $VR_I=0; WHILE $VR_I<50000 :: $VR_A=Fcc_BIGPOW($VR_TWO,8192); $VR_I++; ::EWHILE Psh >> Fcc_BIGCMP($VR_A,Fcc_BIGPOW($VR_TWO,8192)) \\L;', '0\n',limit=32,reclaimed=49000)
 add('gmp_large_rational_limbs','BigInt $VR_ONE=Fcc_BIGINT("1"); BigInt $VR_DEN=Fcc_BIGPOW(Fcc_BIGINT("2"),8192); BigRat $VR_A; Int $VR_I=0; WHILE $VR_I<50000 :: $VR_A=Fcc_RATFROM($VR_ONE,$VR_DEN); $VR_I++; ::EWHILE Psh >> Fcc_RATCMP($VR_A,Fcc_RATFROM($VR_ONE,$VR_DEN)) \\L;', '0\n',limit=32,reclaimed=49000)
 add('no_alloc','Int $VR_A=42; Psh >> $VR_A \\L;', '42\n', noalloc=True)
+libs+='CALL_LIB AKFLUX;\n'
+add('flux_roots',
+    'Matrix $VT_M=Fcc_IDENTITY(2); Psh >> Fcc_SIMPSON("Fcc_F",0,1,2000) >> $VT_M[0][0] \\L;',
+    '11\n','Double Fcc_F(Double $VR_X) :: Matrix $VT_A=Fcc_IDENTITY(2); ret $VT_A[1][1]; ::EFcc',
+    reclaimed=1000)
 passed=0; failed=0; comparisons=0
 with tempfile.TemporaryDirectory() as tmp:
     d=pathlib.Path(tmp); (d/'input.txt').write_bytes((b'x'*1024+b'\n')*70000)

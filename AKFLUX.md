@@ -1,0 +1,61 @@
+# AKFLUX — Alpha 7 em desenvolvimento
+
+Issue #1 · Linux x86-64 · versão oficial preservada.
+
+Importe `CALL_LIB AKFLUX;`. O [exemplo completo](examples/akflux.akd) calcula a derivada e duas aproximações da integral do quadrado.
+
+```sh
+./akadec examples/akflux.akd -o /tmp/akflux-demo
+/tmp/akflux-demo
+```
+
+| Chamada com retorno Double | Contrato |
+|---|---|
+| `Fcc_DERIV("Fcc_QUAD", x, h)` | Diferença central com h positivo. Divide pela distância efetivamente representada entre x−h e x+h. |
+| `Fcc_SIMPSON("Fcc_QUAD", a, b, n)` | Simpson 1/3 composto, n par entre 2 e 1.000.000. |
+| `Fcc_TRAPEZOID("Fcc_QUAD", a, b, n)` | Trapézios compostos, n entre 1 e 1.000.000. |
+
+O primeiro argumento é uma string literal com o nome de uma função Akade declarada no programa com assinatura Double(Double). Para usar AKMATH, escreva uma função Akade que chame a operação desejada. Os pontos aceitam conversão numérica para Double. A quantidade de subdivisões exige Int. Intervalos invertidos trocam o sinal. Limites iguais retornam zero sem avaliar a função após validar n.
+
+## Implementação e limites
+
+A tabela de assinaturas resolve inclusive declarações posteriores. A ponte gerada recebe os bits em RDI pela ABI SysV, empilha um argumento, chama o rótulo Akade e devolve os bits em RAX. A chamada de entrada no runtime reutiliza o alinhamento de 16 bytes. Nenhum endereço é fornecido pelo programa fonte. Durante a coleta conservadora, quadros C intermediários também podem reter objetos temporariamente. O runtime é single-thread.
+
+A quadratura usa soma compensada de Neumaier em long double e avalia n+1 pontos em ordem. O custo adicional é linear em n e o espaço é constante por chamada. O limite compartilhado é de 1.000.001 avaliações e 32 chamadas AKFLUX simultâneas. Isso não limita laços, recursão comum ou alocações dentro da função fornecida.
+
+Erros de assinatura, importação e tipos impedem a compilação. O runtime encerra com código 2 para parâmetros ou amostras não finitos, passos inválidos, malha sem resolução, limites excedidos e resultado fora da faixa ou arredondado de não zero para zero. Subnormais representáveis são permitidos. Underflow ocorrido dentro da função pode já produzir zero.
+
+Para funções suficientemente suaves, os erros de truncamento são de ordem h² na diferença central e nos trapézios e h⁴ em Simpson, com h igual à largura do subintervalo na integração. Reduzir demais o passo da derivada amplifica o arredondamento. Compare refinamentos sucessivos. Não há controle adaptativo nem garantia de convergência. Uma singularidade entre amostras pode passar despercebida. A diferença central de abs em zero retornou zero embora a derivada não exista.
+
+## Validação local
+
+Base c753296 e implementação medidas com medir-cobertura.sh em cópias isoladas. Branches correspondem a “Taken at least once” do gcov. A referência histórica do compilador (94,74% e 53,12%) variou nesta medição. A causa da diferença não foi isolada.
+
+| Cobertura | Base | AKFLUX |
+|---|---:|---:|
+| Linhas do compilador | 94,81% | 95,45% |
+| Branches do compilador | 53,08% | 53,31% |
+| Linhas do runtime | 90,36% | 92,08% |
+| Branches do runtime | 78,27% | 79,28% |
+
+| Grupos aprovados | Base | AKFLUX |
+|---|---:|---:|
+| Regressão | 40 | 40 |
+| Suíte ampliada | 2167 | 2245 |
+| Diagnósticos, ferramentas e snippets | 69 | 69 |
+| Memória normal e sob estresse | 30 | 32 |
+| Harness C com ASan, UBSan e LeakSanitizer | 5 | 6 |
+| Total | 2311 | 2392 |
+
+Zero falhas e zero casos ignorados nas campanhas concluídas. Repetições não entram na soma. A suíte ampliada inclui 50 casos pseudoaleatórios de funções afins com oráculo analítico, semente padrão 20261215, e testes de limites, descontinuidade, tipos e chamadas aninhadas. O binário otimizado passou também em regressão, suíte ampliada e ferramentas com AKADE_GC_STRESS=1. O teste de raízes durante callbacks recuperou 2.000 de 2.002 objetos em estresse e preservou a matriz do chamador. Os sanitizers cobrem o harness C direto, sem instrumentar o código de máquina gerado ou GMP. O editor foi validado pelos testes Node com APIs simuladas, sem sessão real de VS Code.
+
+A suíte usa tolerância relativa 2e−14 e absoluta 1e−300 em casos exatos ou com discretização suficientemente fina. Para trapézios grosseiros compara a regra discreta. Medições adicionais no binário otimizado incluem os seguintes erros absolutos aproximados.
+
+| Caso | Erro |
+|---|---:|
+| Derivada de exp em 1, h=1e−5 | 5,59e−11 (tolerância 1e−9) |
+| Simpson de seno em [0,π], n=4096 | 4,0e−15 |
+| Simpson de exp em [0,1], n=2048 | 6,7e−16 |
+| Trapézios de x² em [0,1], n=1000 | 1,67e−7 (erro teórico 1/(6n²)) |
+
+A mediana de 11 execuções do exemplo com 1.000.000 de trapézios foi 22,5 ms, incluindo inicialização, saída, derivada e Simpson. É uma medição local. A amostra NaN foi rejeitada com código 2. Durante a preparação foi corrigida uma colisão do nome square no harness com uma função interna de AKTRIX. A sandbox bloqueou Node e LeakSanitizer inicialmente. Ambos passaram na reexecução externa.

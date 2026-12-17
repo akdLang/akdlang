@@ -285,6 +285,48 @@ for i,(body,msg,lib) in enumerate([(expr('Fcc_BIGINT("1e5")'),'literal BigInt',M
 for i,(body,msg,lib) in enumerate([('BigInt $VR_X = Fcc_BIGINT("2");','importe CALL_LIB AKMAG',''),('Complex $VR_X = Fcc_COMPLEX(1,2);','importe CALL_LIB AKCOMPLEX',''),('BigInt $VR_X = 2;','tipos incompativeis',MAG),('BigRat $VR_X = Fcc_BIGINT("2");','tipos incompativeis',MAG),('Complex $VT_X = Fcc_COMPLEX(1,2);','identificador esperado',CX),('BigInt $VR_A[2];','array deve ter tipo numerico',MAG)]):reject(f'adv_bad_{i}',body,msg,lib=lib)
 case('alpha6 funcoes','typed_return','BigInt $VR_X = Fcc_DUP(Fcc_BIGINT("12345678901234567890"));\n'+expr('$VR_X'),lib=MAG,extra='BigInt Fcc_DUP(BigInt $VR_X) :: ret Fcc_BIGADD($VR_X,$VR_X); ::EFcc',expected='24691357802469135780\n')
 
+flux='CALL_LIB AKFLUX; CALL_LIB AKMATH;'
+def callback(body):
+    return 'Double Fcc_F(Double $VR_X) :: ret '+body+'; ::EFcc'
+square=callback('$VR_X*$VR_X')
+for name,call,body,want in [
+    ('constant','DERIV("Fcc_F",5,0.25)','7',0),
+    ('central','DERIV("Fcc_F",2,0.125)','$VR_X*$VR_X',4),
+    ('sin','SIMPSON("Fcc_F",0,PI,4096)','Fcc_SIN($VR_X)',2),
+    ('exp','SIMPSON("Fcc_F",0,1,2048)','Fcc_EXP($VR_X)',math.e-1),
+    ('reverse','SIMPSON("Fcc_F",1,0,2)','$VR_X^3',-0.25),
+    ('zero','TRAPEZOID("Fcc_F",1,1,1)','1/0',0),
+    ('trap','TRAPEZOID("Fcc_F",0,1,1)','$VR_X*$VR_X',0.5),
+    ('step','TRAPEZOID("Fcc_F",-1,1,3)','$VR_X>0',1),
+    ('limit','TRAPEZOID("Fcc_F",1,-1,1000000)','2',-4),
+    ('wide','SIMPSON("Fcc_F",-1e308,1e308,2)','1e-307',20)]:
+    case('AKFLUX',name,expr('Fcc_'+call),lib=flux,extra=callback(body),number=want)
+for i,(call,msg) in enumerate([
+    ('DERIV("Fcc_F",0,0)','passo'),('DERIV("Fcc_F",1e30,1)','passo'),
+    ('DERIV("Fcc_F",1e308*1e308,1)','parametro'),
+    ('SIMPSON("Fcc_F",0,1,3)','subdivisoes'),
+    ('TRAPEZOID("Fcc_F",0,1,-1)','subdivisoes'),
+    ('TRAPEZOID("Fcc_F",0,1,1000001)','subdivisoes'),
+    ('TRAPEZOID("Fcc_F",1,1.0000000000000002,4)','malha'),
+    ('SIMPSON("Fcc_F",0,1e200,2)','amostra'),
+    ('TRAPEZOID("Fcc_F",0,1e110,1)','resultado'),
+    ('TRAPEZOID("Fcc_F",0,1e-110,1)','resultado')]):
+    runtime('AKFLUX',f'invalid_{i}',expr('Fcc_'+call),msg,lib=flux,extra=square)
+for i,call in enumerate(['DERIV("Fcc_MAIN",1,1)','DERIV("Fcc_UNKNOWN",1,1)',
+                         'DERIV(42,1,1)','DERIV("Fcc_F",1)','SIMPSON("Fcc_F",0,1,2.5)']):
+    reject(f'flux_{i}',expr('Fcc_'+call),lib=flux,extra=square)
+reject('flux_import',expr('Fcc_DERIV("Fcc_F",0,1)'),'importe CALL_LIB AKFLUX',extra=square)
+runtime('AKFLUX','depth',expr('Fcc_DERIV("Fcc_F",0,1)'),'profundidade',
+        lib=flux,extra=callback('Fcc_DERIV("Fcc_F",0,1)'))
+runtime('AKFLUX','budget',expr('Fcc_TRAPEZOID("Fcc_F",0,1,1000)'),'limite de avaliacoes',
+        lib=flux,extra=callback('Fcc_SIMPSON("Fcc_G",0,1,1000)')+' Double Fcc_G(Double $VR_X) :: ret 1; ::EFcc')
+fuzzer=random.Random(args.seed)
+for i in range(50):
+    a,b,m,k=[fuzzer.randint(-100,100) for _ in range(4)]
+    n=fuzzer.randint(1,200)
+    case('AKFLUX fuzz',f'linear_{i}',expr(f'Fcc_TRAPEZOID("Fcc_F",{a},{b},{n})'),
+         lib=flux,extra=callback(f'{m}*$VR_X + ({k})'),number=(b-a)*(m*(a+b)/2+k))
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:

@@ -958,5 +958,40 @@
       "BigRat"
     ],
     "description": "Denominador positivo reduzido"
+  },
+  {
+    "name": "Fcc_DERIV",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number"
+    ],
+    "description": "Derivada central com nome literal de função Double(Double)"
+  },
+  {
+    "name": "Fcc_SIMPSON",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Simpson composto com nome literal de função Double(Double)"
+  },
+  {
+    "name": "Fcc_TRAPEZOID",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Trapézios compostos com nome literal de função Double(Double)"
   }
 ]
