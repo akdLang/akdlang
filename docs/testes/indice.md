@@ -2489,3 +2489,42 @@
 | [CT-2484](cenarios/CEN-137.md#ct-2484) | CEN-137 | Sanitizers | GMP limbs reclaimed during repeated collection |
 | [CT-2485](cenarios/CEN-137.md#ct-2485) | CEN-137 | Sanitizers | complete unreachable reclamation |
 | [CT-2486](cenarios/CEN-137.md#ct-2486) | CEN-137 | Sanitizers | normal exit cleanup |
+| [CT-2487](cenarios/CEN-138.md#ct-2487) | CEN-138 | ampliada | scalar |
+| [CT-2488](cenarios/CEN-138.md#ct-2488) | CEN-138 | ampliada | third |
+| [CT-2489](cenarios/CEN-138.md#ct-2489) | CEN-138 | ampliada | identity |
+| [CT-2490](cenarios/CEN-138.md#ct-2490) | CEN-138 | ampliada | diagonal |
+| [CT-2491](cenarios/CEN-138.md#ct-2491) | CEN-138 | ampliada | upper |
+| [CT-2492](cenarios/CEN-138.md#ct-2492) | CEN-138 | ampliada | lower |
+| [CT-2493](cenarios/CEN-138.md#ct-2493) | CEN-138 | ampliada | swap_first |
+| [CT-2494](cenarios/CEN-138.md#ct-2494) | CEN-138 | ampliada | swap_later |
+| [CT-2495](cenarios/CEN-138.md#ct-2495) | CEN-138 | ampliada | fractional |
+| [CT-2496](cenarios/CEN-138.md#ct-2496) | CEN-138 | ampliada | order_six |
+| [CT-2497](cenarios/CEN-138.md#ct-2497) | CEN-138 | ampliada | small_pivot |
+| [CT-2498](cenarios/CEN-138.md#ct-2498) | CEN-138 | ampliada | small_scale |
+| [CT-2499](cenarios/CEN-138.md#ct-2499) | CEN-138 | ampliada | mixed_scale |
+| [CT-2500](cenarios/CEN-138.md#ct-2500) | CEN-138 | ampliada | large_growth |
+| [CT-2501](cenarios/CEN-138.md#ct-2501) | CEN-138 | ampliada | near_resolvable |
+| [CT-2502](cenarios/CEN-138.md#ct-2502) | CEN-138 | ampliada | both_imports |
+| [CT-2503](cenarios/CEN-138.md#ct-2503) | CEN-138 | ampliada | legacy_import |
+| [CT-2504](cenarios/CEN-139.md#ct-2504) | CEN-139 | ampliada | inconsistent |
+| [CT-2505](cenarios/CEN-139.md#ct-2505) | CEN-139 | ampliada | infinite |
+| [CT-2506](cenarios/CEN-139.md#ct-2506) | CEN-139 | ampliada | free_first |
+| [CT-2507](cenarios/CEN-139.md#ct-2507) | CEN-139 | ampliada | free_first_bad |
+| [CT-2508](cenarios/CEN-139.md#ct-2508) | CEN-139 | ampliada | null_row |
+| [CT-2509](cenarios/CEN-139.md#ct-2509) | CEN-139 | ampliada | null_row_bad |
+| [CT-2510](cenarios/CEN-139.md#ct-2510) | CEN-139 | ampliada | near_reject |
+| [CT-2511](cenarios/CEN-139.md#ct-2511) | CEN-139 | ampliada | rectangular |
+| [CT-2512](cenarios/CEN-139.md#ct-2512) | CEN-139 | ampliada | wrong_rhs |
+| [CT-2513](cenarios/CEN-139.md#ct-2513) | CEN-139 | ampliada | nan_a |
+| [CT-2514](cenarios/CEN-139.md#ct-2514) | CEN-139 | ampliada | inf_b |
+| [CT-2515](cenarios/CEN-139.md#ct-2515) | CEN-139 | ampliada | overflow |
+| [CT-2516](cenarios/CEN-139.md#ct-2516) | CEN-139 | ampliada | underflow |
+| [CT-2517](cenarios/CEN-139.md#ct-2517) | CEN-139 | ampliada | rounded_subnormal |
+| [CT-2518](cenarios/CEN-140.md#ct-2518) | CEN-140 | ampliada | empty_matrix |
+| [CT-2519](cenarios/CEN-140.md#ct-2519) | CEN-140 | ampliada | empty_vector |
+| [CT-2520](cenarios/CEN-140.md#ct-2520) | CEN-140 | ampliada | non_vector |
+| [CT-2521](cenarios/CEN-140.md#ct-2521) | CEN-140 | ampliada | non_matrix |
+| [CT-2522](cenarios/CEN-140.md#ct-2522) | CEN-140 | ampliada | other_trix |
+| [CT-2523](cenarios/CEN-141.md#ct-2523) | CEN-141 | ampliada | reuse_inputs |
+| [CT-2524](cenarios/CEN-141.md#ct-2524) | CEN-141 | ampliada | order_90 |
+| [CT-2525](cenarios/CEN-142.md#ct-2525) | CEN-142 | sanitizers | Gauss pivot and GC |

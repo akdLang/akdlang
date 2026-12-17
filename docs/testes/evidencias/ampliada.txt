@@ -2383,3 +2383,43 @@ AKFLUX: 22/22
 AKFLUX fuzz: 50/50
 AKSOLVER: 51/51
 AKSOLVER secant: 25/25
+
+Campanha Gauss 34482f49fbc5253c7f2c385f749bc1e0a7bf14bb (somente novos casos)
+PASS: Gauss solucao/scalar
+PASS: Gauss solucao/third
+PASS: Gauss solucao/identity
+PASS: Gauss solucao/diagonal
+PASS: Gauss solucao/upper
+PASS: Gauss solucao/lower
+PASS: Gauss solucao/swap_first
+PASS: Gauss solucao/swap_later
+PASS: Gauss solucao/fractional
+PASS: Gauss solucao/order_six
+PASS: Gauss solucao/small_pivot
+PASS: Gauss solucao/small_scale
+PASS: Gauss solucao/mixed_scale
+PASS: Gauss solucao/large_growth
+PASS: Gauss solucao/near_resolvable
+PASS: Gauss solucao/both_imports
+PASS: Gauss solucao/legacy_import
+PASS: Gauss diagnostico/inconsistent
+PASS: Gauss diagnostico/infinite
+PASS: Gauss diagnostico/free_first
+PASS: Gauss diagnostico/free_first_bad
+PASS: Gauss diagnostico/null_row
+PASS: Gauss diagnostico/null_row_bad
+PASS: Gauss diagnostico/near_reject
+PASS: Gauss diagnostico/rectangular
+PASS: Gauss diagnostico/wrong_rhs
+PASS: Gauss diagnostico/nan_a
+PASS: Gauss diagnostico/inf_b
+PASS: Gauss diagnostico/overflow
+PASS: Gauss diagnostico/underflow
+PASS: Gauss diagnostico/rounded_subnormal
+PASS: Gauss compilacao/empty_matrix
+PASS: Gauss compilacao/empty_vector
+PASS: Gauss compilacao/non_vector
+PASS: Gauss compilacao/non_matrix
+PASS: Gauss compilacao/other_trix
+PASS: Gauss memoria/reuse_inputs
+PASS: Gauss memoria/order_90
