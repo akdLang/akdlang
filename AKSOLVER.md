@@ -166,3 +166,53 @@ O vetor b acompanha as operações sem participar da seleção de pivôs. As esc
 A solução em Double precisa satisfazer o limite de resíduo de Gauss com d no lugar de n. Entradas não finitas, intermediários não finitos e resultados fora do intervalo ou arredondados de não zero para zero são rejeitados. Subnormais representáveis podem perder precisão. A precisão estendida depende da plataforma. O posto estimado pode mudar com a escala e o arredondamento, especialmente em matrizes mal condicionadas. O corte pode descartar pivôs matematicamente não nulos. A RREF numérica pode perder idempotência perto desse limite.
 
 Veja [referências e medições](docs/testes/gauss-jordan.md).
+
+## Decomposição LU
+
+Importe `CALL_LIB AKSOLVER;`. Quando A é fixa e apenas b muda, guarde o resultado da primeira chamada.
+
+| Assinatura | Contrato |
+|---|---|
+| `Fcc_LU(Matrix A) -> Matrix` | Para uma matriz quadrada não singular de ordem n, calcula PA = LU com pivotamento parcial e retorna uma Matrix de n linhas e n+1 colunas. |
+| `Fcc_LUSOLVE(Matrix F, Vector b) -> Vector` | Usa a permutação e os fatores já calculados para resolver Ly = Pb e Ux = y. Devolve um vetor novo de tamanho n. |
+| `Fcc_LUDET(Matrix F) -> Double` | Combina a paridade das trocas com o produto da diagonal de U. |
+
+```akade
+CALL_LIB AKSOLVER;
+Int Fcc_MAIN () ::
+    Matrix $VT_A[3][3] = {{4,2,1},{2,1,3},{1,3,1}};
+    Vector $VT_B1[3] = {3,9,-2};
+    Vector $VT_B2[3] = {7,6,5};
+    Matrix $VT_LU = Fcc_LU($VT_A);
+    Psh >> $VT_LU \L;
+    Psh >> Fcc_LUSOLVE($VT_LU,$VT_B1) \L;
+    Psh >> Fcc_LUSOLVE($VT_LU,$VT_B2) \L;
+    Psh >> Fcc_LUDET($VT_LU) \L;
+    ret 0;
+::EFcc
+```
+
+Execute `./akadec examples/lu.akd -o /tmp/lu-demo && /tmp/lu-demo`. Saída do exemplo
+
+```text
+[[4, 2, 1, 0], [0.25, 2.5, 0.75, 2], [0.5, 0, 2.5, 1]]
+[1, -2, 3]
+[1, 1, 1]
+-25
+```
+
+Em F, os valores estritamente abaixo da diagonal são os multiplicadores de L. A diagonal de L é implicitamente 1. A diagonal e o triângulo superior formam U. A última coluna é a permutação p com índices desde zero, de modo que a linha i de PA é a linha p[i] de A. No exemplo, a troca das linhas 1 e 2 move também os multiplicadores 0,5 e 0,25. O sinal negativo decorre de uma troca e o produto dos pivôs é 25.
+
+### Reutilização e integridade
+
+Atribuir F a outra variável compartilha a referência. Uma escrita por qualquer alias altera os dados visíveis. Antes de resolver ou calcular o determinante, o runtime verifica a origem do bloco no GC e compara todos os elementos com a representação privada arredondada para Double. Qualquer divergência atual causa erro. Transpor, somar ou copiar os elementos produz dados matriciais comuns sem a identidade da fatoração. Para alterar A, faça uma nova fatoração. A anterior mantém uma cópia independente da matriz original.
+
+O cálculo inicial e a verificação de PA ≈ LU custam O(n³). Cada solução usa O(n²), inclusive validação e resíduo. O produto diagonal custa O(n), mas a validação de integridade mantém a consulta completa em O(n²), além da busca do bloco no GC. Não há refatoração em nenhuma consulta. O limite de 8192 elementos admite ordem 90 (8190 células públicas). O bloco inteiro, inclusive metadados, alinhamento, fatores em long double e cópia da matriz, conta para os 64 MiB de matrizes. Na plataforma testada uma fatoração de ordem 90 ocupa 260688 bytes.
+
+### Singularidade e faixa numérica
+
+A cada coluna k, escolhemos o maior pivô em módulo entre as linhas ativas. **Pivô zero interrompe Fcc_LU com erro de matriz singular.** Se o módulo for não nulo mas não exceder `8 n DBL_EPSILON maxᵢ |Aᵢₖ|`, a operação sinaliza singularidade numérica. Esse critério pode rejeitar matrizes invertíveis. Não existe fator válido para passar a Fcc_LUDET nesses dois casos. Para obter o determinante de uma matriz com pivô exatamente nulo, a operação histórica `Fcc_DET` de AKTRIX continua disponível.
+
+O runtime exige entradas finitas e rejeita fatores públicos não representáveis ou que perdem um valor não nulo para zero. Por elemento, a reconstrução dos fatores públicos exige `|PA−LU| ≤ 32 n DBL_EPSILON (|PA| + |L||U|)` com produto matricial dos módulos. A solução usa os fatores privados e passa pelo mesmo teste de resíduo de Gauss sobre a cópia original. Um resíduo pequeno não garante erro pequeno em sistemas mal condicionados. A precisão estendida depende da plataforma.
+
+O determinante acumula mantissa e expoente binário separadamente. Um resultado final além de Double ou arredondado a zero é rejeitado. Subnormais representáveis podem perder precisão. Veja o [relatório de desempenho e segurança](docs/testes/lu.md).

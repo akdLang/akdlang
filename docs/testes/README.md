@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**150 cenários e 2.587 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. Use o commit indicado em cada ficha.
+**158 cenários e 2.650 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 2.587 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 2.650 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -229,3 +229,16 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-148](cenarios/CEN-148.md) | Compilação e importações | 7 |
 | [CEN-149](cenarios/CEN-149.md) | Capacidade matricial | 2 |
 | [CEN-150](cenarios/CEN-150.md) | Coleta e sanitizers | 1 |
+
+## Decomposição LU
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-151](cenarios/CEN-151.md) | Fatoração e reconstrução | 14 |
+| [CEN-152](cenarios/CEN-152.md) | Determinante e expoentes | 6 |
+| [CEN-153](cenarios/CEN-153.md) | Reutilização e operações | 7 |
+| [CEN-154](cenarios/CEN-154.md) | Erros numéricos e dimensões | 18 |
+| [CEN-155](cenarios/CEN-155.md) | Identidade e área privada | 7 |
+| [CEN-156](cenarios/CEN-156.md) | Diagnósticos do compilador | 9 |
+| [CEN-157](cenarios/CEN-157.md) | Limite de memória | 1 |
+| [CEN-158](cenarios/CEN-158.md) | GC e instrumentação | 1 |

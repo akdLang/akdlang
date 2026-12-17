@@ -13,3 +13,6 @@ PASS Gauss pivot and GC
 
 Gauss-Jordan b5a23f2a8d5b7399e2c4fdb06b871c1599346112 (novos casos)
 PASS Jordan pivot RREF rank and GC
+
+Decomposição LU f9d9db3d4ec7588b28872ad57daedc39da58477d (novos casos)
+PASS LU reuse identity alignment and GC

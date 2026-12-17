@@ -1,3 +1,7 @@
+# Decomposição LU
+
+CT-2588 a CT-2650 · [f9d9db3](https://github.com/thiagoalanjs/akade-lang/commit/f9d9db3). Os últimos blocos de ampliada.txt e sanitizers.txt contêm os novos PASS. [lu.txt](lu.txt) registra os casos e fluxos hexadecimais de qa/suite.py via .github/qa/capturar.py, semente 20261215. O último registro contém o PASS das asserções C. [lu-editor.txt](lu-editor.txt) cobre o CT-2438 atualizado. Consulte o [relatório](../lu.md) para as medições.
+
 # Gauss-Jordan
 
 CT-2544 a CT-2587 · [b5a23f2](https://github.com/thiagoalanjs/akade-lang/commit/b5a23f2). Os últimos blocos de ampliada.txt e sanitizers.txt registram os novos PASS. [jordan.txt](jordan.txt) contém as capturas de `.github/qa/capturar.py` para qa/suite.py com semente 20261215 e fluxos hexadecimais. O último registro é a linha emitida pelo harness C após as asserções. [Benchmark](benchmark-jordan.txt) e [metodologia](../gauss-jordan.md).
