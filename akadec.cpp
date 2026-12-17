@@ -102,7 +102,7 @@ struct Compiler {
  bool advEnabled(const string& s){auto it=ab.find(s);return it!=ab.end()&&(it->second.op<32?complexlib:maglib);}
  bool sciEnabled(const string& s){auto it=sb.find(s);if(it==sb.end())return false;int op=it->second.op;return op<32?statlib:op<64?randlib:problib;}
  const map<string,int> fluxOps={{"Fcc_DERIV",0},{"Fcc_SIMPSON",1},{"Fcc_TRAPEZOID",2}};
- const map<string,int> solverOps={{"Fcc_NEWTON",0},{"Fcc_BISECTION",1}};
+ const map<string,int> solverOps={{"Fcc_NEWTON",0},{"Fcc_BISECTION",1},{"Fcc_SECANT",2}};
  Ty numericalCall(int op,bool solving){
   bool third=solving && op;
   // Resolve a string literal at compile time. No runtime symbol lookup.

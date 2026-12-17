@@ -337,7 +337,7 @@ for name,formula,start,interval,root in [
     ('exp','Fcc_EXP($VR_X)-2','1','0,1',math.log(2)),
     ('log','Fcc_LN($VR_X)-1','2','1,4',math.e),
     ('descending','2-$VR_X','1','0,4',2)]:
-    for method,initial in [('NEWTON',start),('BISECTION',interval)]:
+    for method,initial in [('NEWTON',start),('BISECTION',interval),('SECANT',interval)]:
         case('AKSOLVER',method+name,solver_call(method,initial+',1e-14,100'),
              lib=solver_lib,extra=callback(formula),number=root)
 for name,method,formula,params,root in [
@@ -387,6 +387,42 @@ for i,call in enumerate(['Fcc_NEWTON("Fcc_MAIN",0,1,1)','Fcc_NEWTON("Fcc_F",0,1,
                          'Fcc_BISECTION("Fcc_F",0,1,2)','Fcc_NEWTON("Fcc_F","x",1,1)']):
     reject(f'solver_type_{i}',expr(call),lib=solver_lib,extra=square)
 reject('solver_import',solver_call('NEWTON','0,1,1'),'importe CALL_LIB AKSOLVER',extra=square)
+
+for name,formula,params,root in [
+    ('first','$VR_X','0,1,1e-12,1',0),
+    ('second','$VR_X','1,0,1e-12,1',0),
+    ('reverse','2*$VR_X-1','5,2,1e-14,1',0.5),
+    ('same_sign','Fcc_EXP($VR_X)-2','1,2,1e-14,100',math.log(2)),
+    ('tiny','1e-200*$VR_X','-1,1,1e-14,100000',0),
+    ('wide','$VR_X','-1e308,1e308,1e-14,1',0),
+    ('multiple','($VR_X-1)*($VR_X-1)','2,3,1e-14,100',1)]:
+    case('AKSOLVER secant',name,solver_call('SECANT',params),
+         lib=solver_lib,extra=callback(formula),number=root)
+for i,(formula,params,msg) in enumerate([
+    ('1','0,1,1e-12,10','denominador'),
+    ('$VR_X*$VR_X','-1,1,1e-12,10','denominador'),
+    ('1+1e-15*$VR_X','0,1,1e-12,10','denominador'),
+    ('$VR_X','0,0,1e-12,10','estimativas iguais'),
+    ('$VR_X','1,0.0/0.0,1e-12,10','parametro'),
+    ('$VR_X','1e308*1e308,1,1e-12,10','parametro'),
+    ('$VR_X','0,1,0,10','tolerancia'),
+    ('$VR_X','0,1,1e-12,0','iteracoes'),
+    ('$VR_X','0,1,1e-12,100001','iteracoes'),
+    ('Fcc_LN($VR_X)','-1,2,1e-12,100','amostra'),
+    ('1/$VR_X','-1,1,1e-12,100','amostra'),
+    ('$VR_X*1e300+1e-100','1e-300,0,1e-12,10','underflow no passo'),
+    ('1/$VR_X','1e308,1.5e308,1e-12,10','overflow'),
+    ('Fcc_EXP($VR_X)','-1000,0,1e-12,10','underflow'),
+    ('$VR_X*$VR_X-2','0,2,1e-12,1','sem convergencia'),
+    ('($VR_X-1e16)+0.1','0,1e16,1e-12,10','estagnacao'),
+    ('($VR_X-1e16)+0.1','1e16,0,1e-12,10','divergencia ciclica'),
+    ('Fcc_SECANT("Fcc_F",0,1,1e-8,10)','0,1,1e-8,10','profundidade')]):
+    runtime('AKSOLVER secant',f'invalid_{i}',solver_call('SECANT',params),
+            msg,lib=solver_lib,extra=callback(formula))
+reject('secant_import',solver_call('SECANT','0,1,1e-8,10'),'importe CALL_LIB AKSOLVER',extra=square)
+reject('secant_limit',solver_call('SECANT','0,1,1e-8,2.5'),'requer Int',lib=solver_lib,extra=square)
+reject('secant_arity',solver_call('SECANT','0,1,1e-8'),lib=solver_lib,extra=square)
+reject('secant_callback',expr('Fcc_SECANT("Fcc_MAIN",0,1,1e-8,10)'),'Double(Double)',lib=solver_lib)
 
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'

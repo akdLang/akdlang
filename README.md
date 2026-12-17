@@ -2,7 +2,8 @@
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.md).
-Veja também [AKSOLVER — Newton-Raphson e bisseção](AKSOLVER.md).
+Veja também [AKSOLVER — Newton-Raphson, bisseção e secante](AKSOLVER.md).
+Use `Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100)` com duas estimativas distintas. Veja o [exemplo executável](examples/secant.akd).
 
 
 ## Uso
