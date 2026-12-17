@@ -509,6 +509,34 @@ case('Gauss memoria','order_90',
      'Vector $VT_X=Fcc_SOLVE($VT_A,$VT_B); '+expr('$VT_X[89]'),
      lib=GAUSS,expected='89\n')
 
+# A nonzero pivot in AKTRIX remains usable even below AKSOLVER's cutoff.
+# Programs importing both libraries already resolved Fcc_SOLVE via AKTRIX.
+for mode, imports in [('trix', TRIX), ('solver', GAUSS),
+                      ('both', TRIX+' '+GAUSS), ('reverse', GAUSS+' '+TRIX)]:
+    for tag, delta in [('ulp',2**-52), ('cut',2**-48), ('above',2**-47), ('tiny',None)]:
+        a = [[1,1],[1,1+delta]] if delta else [[1e-300,0],[0,1e-300]]
+        b = [0,-delta] if delta else [1e-300,-1e-300]
+        name = mode+'_'+tag
+        if mode == 'solver' and tag in ('ulp','cut'):
+            runtime('Gauss compat', name, linear_body(a,b), 'pivo proximo de zero', lib=imports)
+        else:
+            case('Gauss compat', name, linear_body(a,b), lib=imports)
+            cases[-1]['linear'] = (a,b,[1,-1])
+
+# Reverse the rows of 91 I + J (J all ones). The row sum contribution
+# of J to A*[1,...,90] is 4095. Every coefficient is nonzero.
+for mode, imports in [('trix', TRIX), ('solver', GAUSS)]:
+    dense = """Matrix $VT_A[90][90]; Vector $VT_B[90]; Int $VR_I; Int $VR_J;
+FOR $VR_I=0; $VR_I<90; $VR_I++ ::
+    FOR $VR_J=0; $VR_J<90; $VR_J++ :: $VT_A[$VR_I][$VR_J]=1; ::EFOR
+    $VT_A[$VR_I][89-$VR_I]=92;
+    $VT_B[$VR_I]=4095+91*(90-$VR_I);
+::EFOR
+"""
+    case('Gauss densa', mode+'_dense90', dense+expr('Fcc_SOLVE($VT_A,$VT_B)'), lib=imports)
+    cases[-1]['linear'] = ([[92 if i+j==89 else 1 for j in range(90)] for i in range(90)],
+                           [4095+91*(90-i) for i in range(90)], list(range(1,91)))
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
