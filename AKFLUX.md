@@ -59,3 +59,17 @@ A suíte usa tolerância relativa 2e−14 e absoluta 1e−300 em casos exatos ou
 | Trapézios de x² em [0,1], n=1000 | 1,67e−7 (erro teórico 1/(6n²)) |
 
 A mediana de 11 execuções do exemplo com 1.000.000 de trapézios foi 22,5 ms, incluindo inicialização, saída, derivada e Simpson. É uma medição local. A amostra NaN foi rejeitada com código 2. Durante a preparação foi corrigida uma colisão do nome square no harness com uma função interna de AKTRIX. A sandbox bloqueou Node e LeakSanitizer inicialmente. Ambos passaram na reexecução externa.
+
+## Benchmark por método
+
+Execute `python3 qa/benchmark-akflux.py > /tmp/akflux.csv`. A [amostra registrada](qa-results/akflux-benchmark.csv) usou o binário de 518a196 em AMD Ryzen 7 5825U. Cada cenário teve dois aquecimentos e 15 medições em ordem intercalada pseudoaleatória. O tempo de parede inclui criação do processo, laço, soma e saída. Compilação e validação ficam fora do cronômetro. O CSV inclui tempos brutos, mediana e quartis.
+
+Cada lote calcula 500.000 derivadas em x=1 com h=0,125 (n=0 no CSV) ou 1.000.000/n integrais em [0,1]. A taxa conta duas avaliações por derivada e n+1 por integral. O custo por chamada é amortizado. Todas as 238 execuções produziram somas compatíveis com as fórmulas discretas, com tolerância relativa de 1e−10 para acomodar a soma repetida. Essa verificação não mede erro de discretização.
+
+| Mediana por chamada | x² | exp(x) |
+|---|---:|---:|
+| Derivada | 38,25 ns | 45,08 ns |
+| Simpson, n=1.000.000 | 20,243 ms | 22,649 ms |
+| Trapézios, n=1.000.000 | 20,283 ms | 22,668 ms |
+
+Os intervalos interquartis dos dois integradores se sobrepõem para um milhão de subdivisões em ambas as funções. A diferença observada não permite apontar um vencedor em velocidade.
