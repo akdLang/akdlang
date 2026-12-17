@@ -1,3 +1,7 @@
+# Gauss-Jordan
+
+CT-2544 a CT-2587 · [b5a23f2](https://github.com/thiagoalanjs/akade-lang/commit/b5a23f2). Os últimos blocos de ampliada.txt e sanitizers.txt registram os novos PASS. [jordan.txt](jordan.txt) contém as capturas de `.github/qa/capturar.py` para qa/suite.py com semente 20261215 e fluxos hexadecimais. O último registro é a linha emitida pelo harness C após as asserções. [Benchmark](benchmark-jordan.txt) e [metodologia](../gauss-jordan.md).
+
 # Compatibilidade da AKTRIX
 
 CT-2526 a CT-2543 registram [96fb1c2](https://github.com/thiagoalanjs/akade-lang/commit/96fb1c2). O último bloco de ampliada.txt contém os 18 PASS. [compatibilidade.txt](compatibilidade.txt) registra os parâmetros e as saídas hexadecimais de cada programa. A [auditoria](../gauss-compatibilidade.md) explica as duas medições e a mudança da operação interna do teste C.

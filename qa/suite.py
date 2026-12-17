@@ -537,6 +537,98 @@ FOR $VR_I=0; $VR_I<90; $VR_I++ ::
     cases[-1]['linear'] = ([[92 if i+j==89 else 1 for j in range(90)] for i in range(90)],
                            [4095+91*(90-i) for i in range(90)], list(range(1,91)))
 
+# Hand-derived canonical forms. Verify the pivot columns independently,
+# then compare both the first reduction and the reduction of that result.
+def check_reduced(reference, output):
+    rank, want, original = reference
+    actual_rank, first, second, unchanged = map(json.loads, output.splitlines())
+    assert actual_rank == rank and unchanged == original
+    for matrix in (first, second):
+        assert len(matrix) == len(want)
+        pivots = []
+        for i, (row, target) in enumerate(zip(matrix, want)):
+            assert len(row) == len(target)
+            assert all(math.isclose(x,y,abs_tol=1e-14,rel_tol=1e-12) for x,y in zip(row,target))
+            if any(row):
+                k = next(j for j,x in enumerate(row) if x)
+                assert len(pivots)==i and (not pivots or k>pivots[-1])
+                assert all(r[k]==int(j==i) for j,r in enumerate(matrix))
+                pivots.append(k)
+        assert len(pivots)==rank
+
+for name,a,want in [
+    ('zero', [[0,0,0],[0,0,0]], [[0,0,0],[0,0,0]]),
+    ('dependent', [[1,2,3],[2,4,6]], [[1,2,3],[0,0,0]]),
+    ('free', [[0,0,2,4],[0,3,6,9]], [[0,1,0,-1],[0,0,1,2]]),
+    ('tall', [[0,2],[1,1],[2,4]], [[1,0],[0,1],[0,0]]),
+    ('third', [[3,1]], [[1,1/3]]),
+    ('near', [[1,1],[1,1+2**-52]], [[1,1],[0,0]]),
+    ('resolved', [[1,1],[1,1+2**-30]], [[1,0],[0,1]]),
+    ('mixed', [[1e-300,0],[0,1e300]], [[1,0],[0,1]]),
+]:
+    case('Jordan RREF',name,md('A',a)+'Matrix $VT_R=Fcc_RREF($VT_A); '+
+         expr('Fcc_RANK($VT_A)')+expr('$VT_R')+expr('Fcc_RREF($VT_R)')+expr('$VT_A'),lib=GAUSS)
+    cases[-1]['reduced'] = (sum(any(row) for row in want),want,a)
+
+for name,a,x in [
+    ('scalar', [[3]], [1/3]),
+    ('identity', [[1,0],[0,1]], [2,-3]),
+    ('diagonal', [[1e-300,0],[0,-1e300]], [-1,1]),
+    ('upper', [[2,1,3],[0,2,-1],[0,0,4]], [0,3,-1]),
+    ('swaps', [[0,0,2],[1,0,0],[0,-3,0]], [1,2,3]),
+    ('fractions', [[0.25,-1.5],[2.5,0.5]], [-0.75,1.25]),
+    ('overdetermined', [[1,2],[0,1],[2,4]], [3,-2]),
+    ('ill_conditioned', [[1,1],[1,1+2**-30]], [1,-1]),
+    ('growth', [[1e308,1e308],[1e308,-1e308]], [0.5,0.5]),
+]:
+    b=[float(sum(fractions.Fraction(c)*fractions.Fraction(v) for c,v in zip(row,x))) for row in a]
+    case('Jordan solucao',name,md('A',a)+vd('B',b)+expr('Fcc_GAUSSJORDAN($VT_A,$VT_B)'),lib=GAUSS)
+    cases[-1]['linear']=(a,b,x)
+
+case('Jordan solucao','dense90',dense+expr('Fcc_GAUSSJORDAN($VT_A,$VT_B)'),lib=GAUSS)
+cases[-1]['linear']=([[92 if i+j==89 else 1 for j in range(90)] for i in range(90)],
+                     [4095+91*(90-i) for i in range(90)],list(range(1,91)))
+case('Jordan solucao','compare',md('A',[[0,2],[1,3]])+vd('B',[4,7])+
+     expr('Fcc_GAUSSJORDAN($VT_A,$VT_B)')+expr('Fcc_SOLVE($VT_A,$VT_B)')+expr('$VT_A')+expr('$VT_B'),
+     lib=GAUSS,expected='[1, 2]\n[1, 2]\n[[0, 2], [1, 3]]\n[4, 7]\n')
+
+for name,a,b,msg in [
+    ('singular',[[1,2],[2,4]],[1,2],'indeterminado, variavel livre [1]'),
+    ('inconsistent',[[1,2],[2,4]],[1,3],'incompativel'),
+    ('wide',[[0,1,2],[0,0,1]],[1,2],'variavel livre [0]'),
+    ('wide_last',[[1,2]],[3],'variavel livre [1]'),
+    ('tall_bad',[[1],[1]],[1,2],'incompativel'),
+    ('near_cut',[[1,1],[1,1+2**-52]],[2,2],'indeterminado'),
+    ('length',[[1]],[1,2],'dimensoes'),
+    ('inf',[[1]],['1.0/0.0'],'valores finitos'),
+    ('overflow',[[1e-300]],[1e300],'fora do intervalo'),
+    ('underflow',[[1e300]],[1e-300],'fora do intervalo'),
+    ('residual',[[3e23]],[1e-300],'residuo excessivo'),
+]:
+    runtime('Jordan erro',name,md('A',a)+vd('B',b)+expr('Fcc_GAUSSJORDAN($VT_A,$VT_B)'),msg,lib=GAUSS)
+for name,a,fn,msg in [
+    ('nan',[['0.0/0.0']],'RANK','valores finitos'),
+    ('inf_matrix',[['1.0/0.0']],'RREF','valores finitos'),
+    ('rref_over',[[1e-300,1e300]],'RREF','fora do intervalo'),
+    ('rref_under',[[1e300,1e-300]],'RREF','fora do intervalo'),
+]:
+    runtime('Jordan erro',name,md('A',a)+expr('Fcc_'+fn+'($VT_A)'),msg,lib=GAUSS)
+
+for name,body,lib,msg in [
+    ('no_import',md('A',[[1]])+expr('Fcc_RREF($VT_A)'),'','importe CALL_LIB AKSOLVER'),
+    ('trix_only',md('A',[[1]])+expr('Fcc_RANK($VT_A)'),TRIX,'importe CALL_LIB AKSOLVER'),
+    ('type',vd('B',[1])+expr('Fcc_RANK($VT_B)'),GAUSS,'tipos incompativeis'),
+    ('rhs_type',md('A',[[1]])+expr('Fcc_GAUSSJORDAN($VT_A,$VT_A)'),GAUSS,'tipos incompativeis'),
+    ('missing',md('A',[[1]])+expr('Fcc_GAUSSJORDAN($VT_A)'),GAUSS,"esperado ','"),
+    ('extra',md('A',[[1]])+expr('Fcc_RREF($VT_A,$VT_A)'),GAUSS,"esperado ')'"),
+    ('empty','Matrix $VT_A[0][1];'+expr('Fcc_RANK($VT_A)'),GAUSS,'dimensao entre'),
+]:
+    case('Jordan compilacao',name,body,lib=lib,compile_error=True,err=msg)
+case('Jordan limite','oversize','Matrix $VT_A[91][91];'+expr('Fcc_RREF($VT_A)'),
+     lib=GAUSS,compile_error=True,err='limite de 8192 elementos')
+case('Jordan limite','maximum','Matrix $VT_A[1][8192]; $VT_A[0][8191]=2; '+
+     'Matrix $VT_R=Fcc_RREF($VT_A); '+expr('$VT_R[0][8191]'),lib=GAUSS,expected='1\n')
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -556,6 +648,7 @@ def run(c):
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
+                if "reduced" in c: check_reduced(c["reduced"],out)
                 if "linear" in c: check_linear(c["linear"],out)
                 if c['number'] is not None:
                     got=float(out.strip()); want=c['number']; assert math.isclose(got,want,rel_tol=2e-14,abs_tol=1e-300), f'numeric {got!r} expected {want!r}'

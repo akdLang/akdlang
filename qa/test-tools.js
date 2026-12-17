@@ -7,7 +7,7 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  r=await validate(compiler,'Int Fcc_MAIN () ::\n Psh >> 1\n Psh > 2;\n ret 0;\n::EFcc\n');assert.equal(r.diagnostics.length,2);pass('missing semicolon recovery');
  r=await validate(compiler,'Int Fcc_MAIN () ::\n @;\n Psh >> \"abc;\n ret 0;\n:EFcc\n');assert.equal(r.error.code,1);assert.deepEqual(r.diagnostics.map(d=>d.line),[1,2,4]);pass('multiple lexical errors with original offsets');
  r=await validate(compiler,text);assert.equal(r.error,null);pass('valid source no diagnostics');
- const s=symbols(text,text.indexOf('Psh'));assert.deepEqual(s.variables.map(v=>v.name),['$VR_X']);assert.deepEqual(s.functions.map(f=>f.name),['Fcc_DOUBLE','Fcc_MAIN']);assert.equal(catalog.length,108);assert.ok(catalog.some(f=>f.name==='Fcc_SECANT'&&f.lib==='AKSOLVER'));pass('scope and native function catalog');
+ const s=symbols(text,text.indexOf('Psh'));assert.deepEqual(s.variables.map(v=>v.name),['$VR_X']);assert.deepEqual(s.functions.map(f=>f.name),['Fcc_DOUBLE','Fcc_MAIN']);checkJordanCatalog();assert.ok(catalog.some(f=>f.name==='Fcc_SECANT'&&f.lib==='AKSOLVER'));pass('scope and native function catalog');
  const t='CALL_LIB AKSTAT;\n// Int $VR_FAKE;\n'+text;assert.deepEqual(symbols(t,t.indexOf('Psh')).imports,['AKSTAT']);assert.ok(!symbols(t,t.indexOf('Psh')).variables.some(v=>v.name==='$VR_FAKE'));pass('comments and imports');
  const providers={};class Range{constructor(start,end){this.start=start;this.end=end;}}class Md{constructor(){this.value='';}appendCodeblock(t){this.value+=t;}appendText(t){this.value+=t;}}const mock={Range,CompletionItem:class{constructor(label,kind){this.label=label;this.kind=kind;}},CompletionItemKind:{Module:1,Function:2,Variable:3,Keyword:4,TypeParameter:5},MarkdownString:Md,Hover:class{constructor(contents){this.contents=contents;}},Location:class{constructor(uri,position){this.uri=uri;this.position=position;}},SignatureInformation:class{constructor(label){this.label=label;}},ParameterInformation:class{constructor(label){this.label=label;}},SignatureHelp:class{},languages:{registerCompletionItemProvider:(_,p)=>{providers.completion=p;},registerHoverProvider:(_,p)=>{providers.hover=p;},registerDefinitionProvider:(_,p)=>{providers.definition=p;},registerSignatureHelpProvider:(_,p)=>{providers.signature=p;}}};require('./intellisense').register(mock,{subscriptions:[]});
  function document(str){const lines=str.split('\n');const pos=o=>{let line=0;while(line<lines.length-1&&o>lines[line].length){o-=lines[line++].length+1;}return {line,character:o};};const off=p=>lines.slice(0,p.line).reduce((n,l)=>n+l.length+1,0)+p.character;return {uri:{},getText:r=>r?str.slice(off(r.start),off(r.end)):str,positionAt:pos,offsetAt:off,lineAt:i=>({text:lines[i]}),getWordRangeAtPosition(p,re){for(const m of str.matchAll(new RegExp(re.source,'g'))){if(off(p)>=m.index&&off(p)<=m.index+m[0].length)return new Range(pos(m.index),pos(m.index+m[0].length));}}};}
@@ -38,3 +38,20 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  init();await req('launch',{program:advanced,stopOnEntry:false});await req('setBreakpoints',{source:{path:advanced},breakpoints:[{line:7}]});i=messages.length;await req('configurationDone');await stoppedAfter(i);vars=await req('variables',{variablesReference:1});assert.equal(vars.variables.find(v=>v.name==='$VR_Z').value,'(3+4i)');assert.equal(vars.variables.find(v=>v.name==='$VR_B').value,'12345678901234567890');assert.equal(vars.variables.find(v=>v.name==='$VR_Q').value,'1/3');assert.equal(vars.variables.find(v=>v.name==='$VR_Q').type,'BigRat');pass('debugger complex and exact number previews');await req('disconnect');adapter.dispose();
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
+
+function checkJordanCatalog() {
+ const expected = new Map([
+  ['Fcc_GAUSSJORDAN', ['Vector', ['Matrix','Vector']]],
+  ['Fcc_RREF', ['Matrix', ['Matrix']]],
+  ['Fcc_RANK', ['Int', ['Matrix']]]
+ ]);
+ assert.equal(catalog.length,111);
+ assert.equal(catalog.filter(f=>!expected.has(f.name)).length,108);
+ for (const [name,[ret,args]] of expected) {
+  const matches = catalog.filter(f=>f.name===name);
+  assert.equal(matches.length,1);
+  assert.equal(matches[0].lib,'AKSOLVER');
+  assert.equal(matches[0].ret,ret);
+  assert.deepEqual(matches[0].args,args);
+ }
+}

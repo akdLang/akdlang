@@ -60,4 +60,18 @@ int main(void){
  }
  gc_finish();assert(gc_allocated==gc_freed && !mat_bytes);
  puts("PASS Gauss pivot and GC");
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);
+ a=mat(roots[0]);b=mat(roots[1]);
+ ms(a,0,1,2);ms(a,1,0,1);ms(a,1,1,3);ms(b,0,0,4);ms(b,1,0,7);
+ for(int i=0;i<1000;i++){
+  roots[2]=ak_matop(roots[0],roots[1],16);
+  roots[3]=ak_matop(roots[0],0,17);
+  assert(ak_matop(roots[0],0,18)==2);
+  ak_gc_point((uintptr_t)roots);
+  Mat *x=mat(roots[2]),*r=mat(roots[3]);
+  assert(mg(x,0,0)==1 && mg(x,1,0)==2 && gc_count==4);
+  assert(mg(r,0,0)==1 && mg(r,1,1)==1 && mg(r,0,1)==0 && mg(r,1,0)==0);
+ }
+ gc_finish();assert(gc_allocated==gc_freed && !mat_bytes);
+ puts("PASS Jordan pivot RREF rank and GC");
 }
