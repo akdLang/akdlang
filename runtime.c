@@ -24,7 +24,7 @@ typedef struct { size_t r,c; uint64_t v[]; } Mat;
 /* Non-moving conservative collector for generated Akade frames only.
    Objects contain no Akade heap references; GMP owns its internal limbs.
    Interior roots keep a matrix alive during nested indexed assignments. */
-enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT };
+enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU };
 #define STR_LIMIT (64UL*1024*1024)
 #define MAT_LIMIT (64UL*1024*1024)
 #define ADV_MAX 8192u
@@ -535,7 +535,7 @@ typedef struct { mpz_t z; } AkBig;
 typedef struct { mpq_t q; } AkRat;
 static void gc_destroy(GcObject*o){
  void*p=(void*)o->base;
- switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_MAT:mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
+ switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LU:case GC_MAT:mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
  gc_bytes-=o->size;gc_freed++;free(p);
 }
 static void* adv_alloc(size_t n,unsigned kind){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=gc_alloc(n,kind);adv_count++;return p;}
@@ -568,4 +568,172 @@ uint64_t ak_adv(uint64_t x,uint64_t y,uint64_t op){
  if(op==48){AkRat*p=qnew();parseq(p,str(x));return qdone(p);}
  if(op==49){AkRat*p=qnew();mpq_set_num(p->q,big(x)->z);mpq_set_den(p->q,big(y)->z);return qdone(p);}
  AkRat*a=rat(x);if(op==55)return decimal(a,y);if(op==56||op==57){AkBig*p=bnew();mpz_set(p->z,op==56?mpq_numref(a->q):mpq_denref(a->q));return bdone(p);}AkRat*b=rat(y);if(op==54){int v=mpq_cmp(a->q,b->q);return (uint64_t)(int64_t)((v>0)-(v<0));}AkRat*p=qnew();switch(op){case 50:mpq_add(p->q,a->q,b->q);break;case 51:mpq_sub(p->q,a->q,b->q);break;case 52:mpq_mul(p->q,a->q,b->q);break;case 53:if(!mpq_sgn(b->q))fail("divisao AKMAG por zero");mpq_div(p->q,a->q,b->q);break;default:fail("operacao BigRat invalida");}return qdone(p);
+}
+
+// One GC allocation: public Matrix, original Matrix, permutation + parity,
+// alignment padding, then the extended-precision packed factors.
+typedef struct {
+ Mat *original;
+ uint64_t *perm,*odd;
+ long double *f;
+} LuView;
+
+static size_t lu_size(size_t n){
+ // The public shape bound also bounds every intermediate size calculation.
+ if(!n || n>90 || n*(n+1)>8192)fail("AKSOLVER: dimensao LU invalida");
+ size_t prefix=2*sizeof(Mat)+(n*(n+1)+n*n+n+1)*sizeof(uint64_t);
+ size_t align=_Alignof(long double);
+ return (prefix+align-1)/align*align+n*n*sizeof(long double);
+}
+static LuView lu_view(Mat*m,size_t bytes){
+ size_t n=m->r;
+ if(bytes!=lu_size(n) || m->c!=n+1)fail("AKSOLVER: tamanho LU invalido");
+ unsigned char*base=(unsigned char*)m;
+ Mat*a=(Mat*)(base+sizeof(Mat)+n*(n+1)*sizeof(uint64_t));
+ uint64_t*perm=(uint64_t*)((unsigned char*)a+sizeof(Mat)+n*n*sizeof(uint64_t));
+ long double*f=(long double*)(base+bytes-n*n*sizeof(long double));
+ if((uintptr_t)f%_Alignof(long double) || (uintptr_t)a%_Alignof(Mat) ||
+    (unsigned char*)(perm+n+1)>(unsigned char*)f)fail("AKSOLVER: alinhamento LU invalido");
+ return (LuView){a,perm,perm+n,f};
+}
+static double lu_double(long double x){
+ if(!isfinite(x) || fabsl(x)>DBL_MAX || (x!=0 && (double)x==0))
+  fail("AKSOLVER: LU fora do intervalo Double");
+ return (double)x;
+}
+// Do not infer provenance from user-writable cells or inspect a private tail
+// until the collector confirms an exact allocation base, kind and extent.
+static LuView lu_checked(Mat*m){
+ // Survivors are sorted by gc_mark's collection pass. Only allocations
+ // since the last collection can be out of order.
+ size_t sorted=gc_count>gc_new?gc_count-gc_new:0;
+ GcObject *o=NULL;
+ for(size_t i=gc_count;i>sorted;i--){
+  if(gc_objects[i-1].base==(uintptr_t)m){o=&gc_objects[i-1];break;}
+ }
+ if(!o && sorted){
+  GcObject key={.base=(uintptr_t)m};
+  o=bsearch(&key,gc_objects,sorted,sizeof *gc_objects,gc_compare);
+ }
+ if(!o || o->kind!=GC_LU || o->size<sizeof(Mat))
+  fail("AKSOLVER: fatoracao LU invalida");
+ LuView v=lu_view(m,o->size);
+ size_t n=m->r;
+ for(size_t i=0;i<n;i++){
+  if(v.perm[i]>=n || m->v[i*(n+1)+n]!=bits((double)v.perm[i]))
+   fail("AKSOLVER: permutacao LU alterada");
+  for(size_t j=0;j<n;j++)
+   if(m->v[i*(n+1)+j]!=bits(lu_double(v.f[i*n+j])))
+    fail("AKSOLVER: fatores LU alterados");
+ }
+ return v;
+}
+
+#ifdef AK_LU_TEST
+static size_t lu_factorizations;
+#endif
+static Mat* lu_factor(const Mat*a){
+ square(a);
+ size_t n=a->r,bytes=lu_size(n);
+ if(bytes>MAT_LIMIT-mat_bytes)fail("limite de memoria AKTRIX excedido");
+ Mat*m=gc_alloc(bytes,GC_LU);
+ mat_bytes+=bytes;
+ m->r=n;m->c=n+1;
+ LuView v=lu_view(m,bytes);
+ memcpy(v.original,a,sizeof(Mat)+n*n*sizeof(uint64_t));
+ long double*f=v.f;
+#ifdef AK_LU_TEST
+ lu_factorizations++;
+#endif
+ for(size_t i=0;i<n;i++){
+  v.perm[i]=i;
+  for(size_t j=0;j<n;j++){
+   double x=mg(a,i,j);
+   if(!isfinite(x))fail("AKSOLVER: LU requer valores finitos");
+   f[i*n+j]=x;
+  }
+ }
+ for(size_t k=0;k<n;k++){
+  size_t p=k;
+  long double scale=0;
+  for(size_t i=0;i<n;i++){
+   scale=fmaxl(scale,fabsl(mg(a,i,k)));
+   if(i>=k && fabsl(f[i*n+k])>fabsl(f[p*n+k]))p=i;
+  }
+  long double pivot=f[p*n+k];
+  if(pivot==0)fail("AKSOLVER: matriz singular em LU");
+  if(fabsl(pivot)<=8*n*DBL_EPSILON*scale)
+   fail("AKSOLVER: matriz numericamente singular em LU");
+  if(p!=k){
+   // Earlier L columns must follow the swap as well.
+   for(size_t j=0;j<n;j++){
+    long double t=f[p*n+j];f[p*n+j]=f[k*n+j];f[k*n+j]=t;
+   }
+   uint64_t t=v.perm[k];v.perm[k]=v.perm[p];v.perm[p]=t;
+   *v.odd^=1;
+  }
+  for(size_t i=k+1;i<n;i++){
+   long double mult=(f[i*n+k]/=pivot);
+   if(mult!=0)for(size_t j=k+1;j<n;j++)f[i*n+j]-=mult*f[k*n+j];
+  }
+ }
+ for(size_t i=0;i<n;i++){
+  for(size_t j=0;j<n;j++)ms(m,i,j,lu_double(f[i*n+j]));
+  ms(m,i,n,(double)v.perm[i]);
+ }
+ // Validate the rounded public factors once, never on each solve.
+ for(size_t i=0;i<n;i++)for(size_t j=0;j<n;j++){
+  long double diff=-mg(a,v.perm[i],j),scale=fabsl(diff);
+  for(size_t k=0;k<=i && k<=j;k++){
+   long double term=(i==k?1.L:(long double)mg(m,i,k))*mg(m,k,j);
+   diff+=term;scale+=fabsl(term);
+  }
+  if(!isfinite(diff) || !isfinite(scale) || fabsl(diff)>32*n*DBL_EPSILON*scale)
+   fail("AKSOLVER: reconstrucao LU imprecisa");
+ }
+ return m;
+}
+
+static Mat* lu_solve(Mat*m,const Mat*b){
+ LuView v=lu_checked(m);
+ size_t n=m->r;
+ if(b->r!=n || b->c!=1)fail("AKSOLVER: dimensoes LU incompativeis");
+ long double*x=elimination_workspace(b);
+ for(size_t i=0;i<n;i++){
+  x[i]=mg(b,v.perm[i],0);
+  for(size_t j=0;j<i;j++)x[i]-=v.f[i*n+j]*x[j];
+ }
+ for(size_t i=n;i-->0;){
+  for(size_t j=i+1;j<n;j++)x[i]-=v.f[i*n+j]*x[j];
+  x[i]/=v.f[i*n+i];
+ }
+ check_solution(v.original,b,x);
+ Mat*out=mat_new(n,1);
+ for(size_t i=0;i<n;i++)ms(out,i,0,(double)x[i]);
+ free(x);return out;
+}
+
+static double lu_det(Mat*m){
+ LuView v=lu_checked(m);
+ long double mant=*v.odd?-1:1;
+ int exponent=0;
+ for(size_t i=0;i<m->r;i++){
+  int e,shift;
+  mant*=frexpl(v.f[i*m->r+i],&e);
+  mant=frexpl(mant,&shift);
+  exponent+=e+shift;
+ }
+ if(exponent>DBL_MAX_EXP || exponent<DBL_MIN_EXP-DBL_MANT_DIG)
+  fail("AKSOLVER: determinante fora do intervalo Double");
+ return lu_double(ldexpl(mant,exponent));
+}
+
+uint64_t ak_luop(uint64_t x,uint64_t y,uint64_t op){
+ Mat*a=mat(x);
+ switch(op){
+ case 19:return mh(lu_factor(a));
+ case 20:return mh(lu_solve(a,mat(y)));
+ case 21:return bits(lu_det(a));
+ default:fail("AKSOLVER: operacao LU invalida");return 0;
+ }
 }

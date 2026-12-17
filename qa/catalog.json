@@ -275,6 +275,34 @@
     "description": "Traço de matriz quadrada: Double"
   },
   {
+    "name": "Fcc_LUDET",
+    "lib": "AKSOLVER",
+    "ret": "Double",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Calcula o determinante a partir de Fcc_LU, incluindo o sinal das permutações."
+  },
+  {
+    "name": "Fcc_LUSOLVE",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Matrix",
+      "Vector"
+    ],
+    "description": "Resolve Ax=b reutilizando a matriz de fatores retornada por Fcc_LU."
+  },
+  {
+    "name": "Fcc_LU",
+    "lib": "AKSOLVER",
+    "ret": "Matrix",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Fatora PA=LU com pivotamento parcial. A última coluna guarda a permutação."
+  },
+  {
     "name": "Fcc_RANK",
     "lib": "AKSOLVER",
     "ret": "Int",
