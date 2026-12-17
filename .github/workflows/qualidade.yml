@@ -1,0 +1,47 @@
+name: Qualidade da Akade
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+permissions:
+  contents: read
+concurrency:
+  group: qualidade-develop-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  regressao:
+    name: Akade QA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      LC_ALL: C
+      PYTHONUTF8: '1'
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Obter a revisão de integração
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Preparar dependências
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils libgmp-dev python3
+          node --version
+      - name: Executar a campanha e comparar com a base
+        run: bash .github/qa/executar.sh "$BASE_SHA" "$RUNNER_TEMP/evidencias"
+      - name: Calcular integridade
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/evidencias"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - name: Preservar evidências mesmo em caso de falha
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: akade-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidencias/
+          if-no-files-found: error
+          retention-days: 90

@@ -5,6 +5,8 @@ Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.
 Veja também [AKSOLVER — Newton-Raphson, bisseção e secante](AKSOLVER.md).
 Use `Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100)` com duas estimativas distintas. Veja o [exemplo executável](examples/secant.akd).
 
+[Política de contribuição e garantia de qualidade](CONTRIBUTING.md)
+
 [Catálogo de testes por cenário](docs/testes/README.md) · [Critérios de aceite para novas funcionalidades](docs/testes/aceite.md)
 
 ## Uso
