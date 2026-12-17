@@ -184,6 +184,41 @@ static double bisect(FluxFn fn,double a,double b,double tol,int limit,int *itera
  return 0;
 }
 
+// Keep the two latest samples. Anchor interpolation at the smaller residual
+// to avoid subtracting nearly equal large coordinates unnecessarily.
+static double secant(FluxFn fn,double a,double b,double tol,int limit,int *iterations){
+ if(a==b)fail("AKSOLVER: estimativas iguais");
+ long double fa=numerical_sample(fn,a,1);
+ if(fa==0)return a;
+ long double fb=numerical_sample(fn,b,1);
+ if(fb==0)return b;
+ int growing=0;
+ for(int i=1;i<=limit;i++){
+  *iterations=i;
+  long double delta=fb-fa;
+  if(fabsl(delta)<=8*DBL_EPSILON*fmaxl(fabsl(fa),fabsl(fb)))
+   fail("AKSOLVER: denominador da secante nulo ou mal condicionado");
+  long double scale=((long double)b-a)/delta;
+  long double candidate=fabsl(fa)<fabsl(fb)?a-fa*scale:b-fb*scale;
+  if(!isfinite(candidate)||fabsl(candidate)>DBL_MAX)
+   fail("AKSOLVER: divergencia por overflow");
+  double next=(double)candidate;
+  if(candidate!=0 && next==0)fail("AKSOLVER: underflow no passo");
+  if(next==b){
+   if(fabsl(fb)<=tol && fabsl(fb*scale)<=tol)return b;
+   fail("AKSOLVER: estagnacao da secante");
+  }
+  if(next==a)fail("AKSOLVER: divergencia ciclica");
+  long double value=numerical_sample(fn,next,1);
+  if(value==0 || (fabsl(value)<=tol && fabsl(fb*scale)<=tol))return next;
+  growing=fabsl(value)>fabsl(fb)?growing+1:0;
+  if(growing>=8)fail("AKSOLVER: divergencia do residuo");
+  a=b;fa=fb;b=next;fb=value;
+ }
+ fail("AKSOLVER: sem convergencia");
+ return 0;
+}
+
 // SysV arguments: callback, x0/a, tolerance/b, iteration cap, method, extra tolerance.
 uint64_t ak_solver(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op,uint64_t extra){
  double a=d(left),b=d(right),tol=op?d(extra):b;
@@ -192,7 +227,10 @@ uint64_t ak_solver(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op,
  if(n<1||n>100000)fail("AKSOLVER: limite de iteracoes invalido");
  numerical_enter(1);
  int before=flux_budget,iterations=0;
- double root=op?bisect(fn,a,b,tol,(int)n,&iterations):newton(fn,a,tol,(int)n,&iterations);
+ double root;
+ if(op==0)root=newton(fn,a,tol,(int)n,&iterations);
+ else if(op==1)root=bisect(fn,a,b,tol,(int)n,&iterations);
+ else root=secant(fn,a,b,tol,(int)n,&iterations);
  const char *stats=getenv("AKADE_SOLVER_STATS");
  if(--flux_depth==0 && stats && strcmp(stats,"1")==0)
   fprintf(stderr,"AKSOLVER iterations=%d evaluations=%d\n",iterations,before-flux_budget);

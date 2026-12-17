@@ -1018,5 +1018,18 @@
       "Int"
     ],
     "description": "Bisseção com função Double(Double), tolerância e limite de iterações"
+  },
+  {
+    "name": "Fcc_SECANT",
+    "lib": "AKSOLVER",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Secante com função Double(Double), duas estimativas, tolerância e limite de iterações"
   }
 ]

@@ -47,7 +47,7 @@ def main(folder):
     jobs, metrics, samples = {}, {}, {}
     env = dict(os.environ, AKADE_SOLVER_STATS='0', AKADE_GC_STRESS='0')
     for name, formula, start, interval, exact, f in CASES:
-        for method, initial in [('NEWTON', start), ('BISECTION', interval)]:
+        for method, initial in [('NEWTON', start), ('BISECTION', interval), ('SECANT', interval)]:
             key = name, method
             probe = compile_case(folder, name, formula, method, initial, 1)
             result = subprocess.run([probe], capture_output=True, text=True, check=True,

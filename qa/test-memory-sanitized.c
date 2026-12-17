@@ -6,6 +6,9 @@
 static uint64_t flux_square(uint64_t x){return bits(d(x)*d(x));}
 static uint64_t solver_poly(uint64_t x){return bits(d(x)*d(x)-2);}
 int main(void){
+ double sec=d(ak_solver(solver_poly,bits(0),bits(2),100,2,bits(1e-12)));
+ assert(fabs(sec-sqrt(2))<1e-12 && fabs(sec*sec-2)<1e-12 && !flux_depth);
+ puts("PASS AKSOLVER secant");
  for(unsigned op=0;op<2;op++){
   double root=d(ak_solver(solver_poly,bits(1),bits(op?2:1e-12),100,op,bits(1e-12)));
   assert(fabs(root-sqrt(2))<1e-12 && fabs(root*root-2)<1e-12);
