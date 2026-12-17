@@ -3,7 +3,12 @@
 #include "../runtime.c"
 #undef main
 #include <assert.h>
+static uint64_t flux_square(uint64_t x){return bits(d(x)*d(x));}
 int main(void){
+ assert(d(ak_flux(flux_square,bits(2),bits(0.125),0,0))==4);
+ assert(d(ak_flux(flux_square,bits(0),bits(1),2,1))==1.0/3);
+ assert(d(ak_flux(flux_square,bits(0),bits(1),1,2))==0.5);
+ puts("PASS AKFLUX numerical kernels");
  uintptr_t roots[8]={0};ak_stack_top=(uintptr_t)(roots+8);gc_stress=1;
  roots[0]=ak_matnew(2,2);
  roots[0]=ak_mataddr(roots[0],1,1); /* only interior pointer survives */
