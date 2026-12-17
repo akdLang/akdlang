@@ -1,0 +1,34 @@
+# Evidências da campanha de f1d559d
+
+[Catálogo](../README.md) · [Tabela de rastreabilidade](rastreabilidade.tsv) · [Revisão executada](https://github.com/thiagoalanjs/akade-lang/commit/f1d559dfd6da08997be9591f62eabd07331f6bee)
+
+Cada linha da tabela identifica o cenário, o caso, a ficha, o arquivo automatizado e as linhas das evidências. A ficha é relativa a `docs/testes/`. O código é relativo à raiz da revisão executada. Os arquivos de log e captura são relativos a esta pasta.
+
+## Como conferir um caso
+
+Abra [CT-2288](../cenarios/CEN-092.md#ct-2288). A [declaração do caso parametrizado](https://github.com/thiagoalanjs/akade-lang/blob/f1d559dfd6da08997be9591f62eabd07331f6bee/qa/suite.py#L341) usa o valor calculado na tabela de funções. A [comparação do teste](https://github.com/thiagoalanjs/akade-lang/blob/f1d559dfd6da08997be9591f62eabd07331f6bee/qa/suite.py#L447) usa math.isclose. Compare a [saída capturada](execucao-ampliada-6.txt#L248) com a [linha de aprovação](ampliada.txt#L2248). A tolerância recebida pela secante e as margens de verificação do teste são independentes.
+
+## Origem dos registros
+
+| Suíte | Casos | Log de confirmação | Detalhe por caso |
+|---|---:|---|---|
+| Regressão | 40 | [Script original](regressao.txt) | [Execução individual dos programas e rejeições](execucao-regressao.txt) |
+| Ampliada | 2.330 | [Semente 20261215](ampliada.txt) | [1–400](execucao-ampliada-1.txt), [401–800](execucao-ampliada-2.txt), [801–1200](execucao-ampliada-3.txt), [1201–1600](execucao-ampliada-4.txt), [1601–2000](execucao-ampliada-5.txt), [2001–2330](execucao-ampliada-6.txt) |
+| Memória | 38 | [Normal e estresse](memoria.txt) | [Código de saída, stdout, stderr e modo](execucao-memoria.txt) |
+| Diagnósticos, ferramentas e snippets | 69 | [Node.js](editor.txt) | [Valores das asserções](assercoes-editor.txt) |
+| Sanitizers | 9 | [Harness C](sanitizers.txt) | Um PASS por grupo de asserções |
+
+Os logs de confirmação são os registros das suítes originais. As capturas complementares de stdout, stderr e das asserções vêm de execuções separadas da mesma revisão. Os arquivos de detalhe trazem um objeto JSON por linha, identificado pelo CT. Os nomes de diretórios temporários e os contadores do GC podem variar entre execuções. Os dados do caso e as mensagens de saída estão preservados nas fichas. Os arquivos em hexadecimal representam os bytes das entradas e dos arquivos comparados.
+
+O editor registra individualmente 65 resultados e agrega os quatro eventos finais na contagem de 20 snippets e eventos. CT-2474 a CT-2477 têm capturas individuais do contador de consultas. Para CT-2477, o teste também exige pelo menos quatro exclusões de diagnósticos. O log confirma a aprovação, sem informar a contagem exata. Em testes booleanos, a captura registra o valor da condição. No harness C, o PASS registra a aprovação do grupo, sem imprimir cada valor intermediário. A tabela repete o endereço do log na coluna de captura nesses nove casos.
+
+## Integridade
+
+Para verificar os arquivos de evidência após o download, execute na raiz da documentação versionada do repositório.
+
+```sh
+cd docs/testes/evidencias
+sha256sum -c SHA256SUMS
+```
+
+Os hashes cobrem os logs, as capturas e a tabela de rastreabilidade. Servem para conferir a integridade dos arquivos desta revisão.
