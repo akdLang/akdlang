@@ -2,7 +2,7 @@
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.md).
-Veja também [AKSOLVER — Newton-Raphson, bisseção e secante](AKSOLVER.md).
+Veja também [AKSOLVER — Newton-Raphson, bisseção, secante e eliminação de Gauss](AKSOLVER.md).
 Use `Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100)` com duas estimativas distintas. Veja o [exemplo executável](examples/secant.akd).
 
 [Política de contribuição e garantia de qualidade](CONTRIBUTING.md)
@@ -331,7 +331,7 @@ Saída: `[[19, 22], [43, 50]]` e `[1, 2]`.
 | Fcc_ROWS(Matrix), Fcc_COLS(Matrix) | Dimensões: Int |
 | Fcc_LEN(Vector) | Tamanho: Int |
 
-Determinante, inversa e resolução usam eliminação gaussiana com pivotamento parcial e exigem entradas finitas. Um pivô exatamente zero é tratado como singular. Matrizes mal condicionadas podem apresentar resultados imprecisos; não há estimativa de condicionamento ou precisão garantida. Determinantes podem sofrer underflow/overflow intermediário; resultados não finitos da eliminação são rejeitados. As demais operações usam Double/IEEE 754, sem rejeição geral de NaN/Inf. Multiplicação é cúbica no caso quadrado, sem BLAS, SIMD ou paralelização. `AKGEOMATH`, `AKPHYS` e `AKPIXEL` continuam planejadas.
+Determinante, inversa e resolução usam eliminação gaussiana com pivotamento parcial e exigem entradas finitas. Fcc_SOLVE usa a política histórica de pivô nulo quando AKTRIX está importada. Com AKSOLVER sem AKTRIX, distingue sistemas incompatíveis, indeterminados e pivôs numericamente inseguros. Veja o [exemplo](examples/gauss.akd) e os [critérios numéricos](AKSOLVER.md#sistemas-lineares). Matrizes mal condicionadas podem apresentar resultados imprecisos; não há estimativa de condicionamento ou precisão garantida. Determinantes podem sofrer underflow/overflow intermediário; resultados não finitos da eliminação são rejeitados. As demais operações usam Double/IEEE 754, sem rejeição geral de NaN/Inf. Multiplicação é cúbica no caso quadrado, sem BLAS, SIMD ou paralelização. `AKGEOMATH`, `AKPHYS` e `AKPIXEL` continuam planejadas.
 
 ## AKSTAT, AKRAND e AKPROB (alpha.5)
 

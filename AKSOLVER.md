@@ -1,6 +1,6 @@
-# AKSOLVER — equações não lineares
+# AKSOLVER — raízes reais e sistemas lineares
 
-Biblioteca da Alpha 7 em desenvolvimento para encontrar zeros reais de uma função de uma variável. Use uma função determinística, contínua na região pesquisada e, para Newton, diferenciável perto da raiz.
+A biblioteca resolve [sistemas lineares](#sistemas-lineares) e encontra zeros reais de uma função de uma variável. Use uma função determinística, contínua na região pesquisada e, para Newton, diferenciável perto da raiz.
 
 ## Uso
 
@@ -106,3 +106,30 @@ Cada cenário usa tol=1e−12 e 100 iterações máximas. Estimativas e interval
 Os erros usam referências Double de Python math para √2, π, ln(2) e e. Zero indica igualdade na precisão usada. O resíduo é recalculado em Python. Os resultados dependem da função, da estimativa e do ambiente.
 
 Nestes quatro cenários a secante usou de 7 a 10 avaliações por raiz, contra 12 a 19 de Newton e 42 a 44 da bisseção. A menor mediana observada em cada caso não garante vantagem para outras estimativas ou funções.
+
+## Sistemas lineares
+
+`Fcc_SOLVE(Matrix A, Vector b) -> Vector` resolve Ax = b. Use somente `CALL_LIB AKSOLVER;` para aplicar as verificações de posto, intervalo e resíduo descritas abaixo. **Se AKTRIX estiver importada, prevalece a implementação histórica em Double**, inclusive quando as duas bibliotecas aparecem em qualquer ordem. Esse comportamento preserva os programas que já usavam ambas na develop. AKTRIX testa pivôs exatamente nulos, pode retornar soluções imprecisas e não distingue as causas de singularidade. Veja a [comparação e os benchmarks](docs/testes/gauss-compatibilidade.md). O resultado é independente das entradas, que permanecem intactas. Não há tolerância configurável.
+
+```akade
+CALL_LIB AKSOLVER;
+Int Fcc_MAIN () ::
+    Matrix $VT_A[3][3] = {{4,2,1},{2,1,3},{1,3,1}};
+    Vector $VT_B[3] = {3,9,-2};
+    Vector $VT_X = Fcc_SOLVE($VT_A, $VT_B);
+    Psh >> $VT_X \L;
+    ret 0;
+::EFcc
+```
+
+Execute `./akadec examples/gauss.akd -o /tmp/gauss-demo && /tmp/gauss-demo`. A segunda coluna exige uma troca de linhas. O resultado é `[1, -2, 3]`, pois os produtos das linhas por esse vetor são 3, 9 e −2.
+
+### Algoritmo e limites
+
+- A deve ser quadrada, de ordem 1 a 90 pelo limite de 8192 elementos. b deve ter a mesma ordem. Dimensões vazias e tipos incorretos são rejeitados na compilação. O runtime valida formato e finitude.
+- Em cada coluna, a linha ativa de maior módulo fornece o pivô. A troca inclui o termo independente. A eliminação seguida de substituição regressiva custa O(n³) em tempo e O(n²) em memória. Cópias temporárias em `long double` reduzem o risco de estouro intermediário. A precisão extra depende da plataforma.
+- Uma coluna ativa nula indica variável livre. A eliminação continua para estimar o posto. Nas linhas restantes, um termo independente acima de `8 n LDBL_EPSILON S` em módulo indica incompatibilidade. S começa em |b| e acumula os módulos das contribuições de cada eliminação. Caso contrário o sistema de posto incompleto é classificado como indeterminado.
+- Um pivô não nulo de módulo até `8 n DBL_EPSILON maxᵢ |Aᵢₖ|` indica singularidade numérica. A escala original de cada coluna evita um corte absoluto que descartaria sistemas pequenos. A classificação é aproximada e pode recusar uma matriz invertível.
+- A solução deve caber em Double sem arredondar um componente não nulo para zero. Após conversão, cada linha precisa satisfazer `|Ax−b|ᵢ ≤ 32 n DBL_EPSILON (|bᵢ| + Σⱼ |Aᵢⱼ xⱼ|)`. Resíduo excessivo gera erro. Mesmo um resíduo pequeno pode acompanhar erro grande na solução de sistemas mal condicionados. Não há estimativa de condicionamento.
+
+O [catálogo](docs/testes/README.md#aksolver--gauss) inclui as referências matemáticas, os diagnósticos e o teste do coletor.

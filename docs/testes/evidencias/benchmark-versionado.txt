@@ -1,0 +1,27 @@
+zero 1 base 2 Akade runtime: matriz singular
+zero 1 pr 2 Akade runtime: AKSOLVER: matriz singular, sistema indeterminado (infinitas solucoes)
+zero 1 final 2 Akade runtime: matriz singular
+zero 1 solver 2 Akade runtime: AKSOLVER: matriz singular, sistema indeterminado (infinitas solucoes)
+ulp 1.0000000000000002 base 0 [1, -1]
+ulp 1.0000000000000002 pr 2 Akade runtime: AKSOLVER: matriz numericamente singular (pivo proximo de zero)
+ulp 1.0000000000000002 final 0 [1, -1]
+ulp 1.0000000000000002 solver 2 Akade runtime: AKSOLVER: matriz numericamente singular (pivo proximo de zero)
+below 1.0000000000000036 base 0 [1, -1]
+below 1.0000000000000036 pr 2 Akade runtime: AKSOLVER: matriz numericamente singular (pivo proximo de zero)
+below 1.0000000000000036 final 0 [1, -1]
+below 1.0000000000000036 solver 2 Akade runtime: AKSOLVER: matriz numericamente singular (pivo proximo de zero)
+above 1.000000000000007 base 0 [1, -1]
+above 1.000000000000007 pr 0 [1, -1]
+above 1.000000000000007 final 0 [1, -1]
+above 1.000000000000007 solver 0 [1, -1]
+safe 1.0000000009313226 base 0 [1, -1]
+safe 1.0000000009313226 pr 0 [1, -1]
+safe 1.0000000009313226 final 0 [1, -1]
+safe 1.0000000009313226 solver 0 [1, -1]
+tiny 1e-300 base 0 [1, -1]
+tiny 1e-300 pr 0 [1, -1]
+tiny 1e-300 final 0 [1, -1]
+tiny 1e-300 solver 0 [1, -1]
+DET {"base": [166.492, 162.728, 164.916, 158.827, 163.398, 160.62, 166.369, 166.878, 163.599, 159.646, 159.166], "pr": [1009.992, 1008.389, 1010.844, 1006.228, 1007.347, 1004.876, 1023.367, 1007.538, 1006.067, 1001.798, 1010.794], "final": [185.758, 194.948, 187.546, 194.801, 184.273, 188.265, 186.582, 187.052, 187.63, 187.035, 185.167]} {'base': 163.398, 'pr': 1007.538, 'final': 187.052}
+INV {"base": [568.389, 569.394, 572.701, 571.837, 567.745, 569.751, 572.61, 568.193, 567.414, 576.497, 570.751], "pr": [4630.202, 4605.845, 4606.73, 4601.033, 4623.485, 4603.253, 4637.21, 4597.794, 4598.026, 4623.108, 4640.669], "final": [578.885, 590.781, 583.486, 575.736, 591.491, 586.516, 583.661, 576.172, 579.259, 586.258, 590.257]} {'base': 569.751, 'pr': 4606.73, 'final': 583.661}
+SOLVE {"base": [173.113, 170.536, 166.527, 169.503, 165.556, 176.697, 170.923, 170.035, 169.668, 170.029, 167.823], "pr": [867.765, 870.07, 868.113, 871.071, 867.338, 868.561, 872.677, 872.33, 871.093, 871.367, 874.174], "final": [195.757, 193.489, 193.013, 194.364, 193.874, 194.649, 193.674, 195.185, 191.766, 193.212, 197.202], "solver": [858.029, 862.844, 862.428, 861.479, 861.594, 863.063, 857.183, 861.495, 864.703, 862.697, 860.766]} {'base': 170.029, 'pr': 871.071, 'final': 193.874, 'solver': 861.594}

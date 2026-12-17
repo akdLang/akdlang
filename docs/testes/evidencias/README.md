@@ -1,3 +1,11 @@
+# Compatibilidade da AKTRIX
+
+CT-2526 a CT-2543 registram [96fb1c2](https://github.com/thiagoalanjs/akade-lang/commit/96fb1c2). O último bloco de ampliada.txt contém os 18 PASS. [compatibilidade.txt](compatibilidade.txt) registra os parâmetros e as saídas hexadecimais de cada programa. A [auditoria](../gauss-compatibilidade.md) explica as duas medições e a mudança da operação interna do teste C.
+
+# Evidências de Gauss
+
+CT-2487 a CT-2525 correspondem a [34482f4](https://github.com/thiagoalanjs/akade-lang/commit/34482f49fbc5253c7f2c385f749bc1e0a7bf14bb). Os blocos finais de ampliada.txt e sanitizers.txt contêm somente os novos PASS. [gauss.txt](gauss.txt) contém as capturas JSON por caso, com stdout e stderr em hexadecimal para os programas Akade. O teste C só emite PASS após as asserções. As capturas foram feitas com o binário versionado, via `python3 .github/qa/capturar.py qa/suite.py /tmp/ga-proof --report /tmp/ga-proof/res` e `./testar-memoria-sanitizada.sh`.
+
 # Evidências da campanha de f1d559d
 
 [Catálogo](../README.md) · [Tabela de rastreabilidade](rastreabilidade.tsv) · [Revisão executada](https://github.com/thiagoalanjs/akade-lang/commit/f1d559dfd6da08997be9591f62eabd07331f6bee)

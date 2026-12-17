@@ -287,9 +287,8 @@ static void ms(Mat*m,size_t i,size_t j,double x){m->v[i*m->c+j]=bits(x);}
 static void shape(const Mat*a,const Mat*b){if(a->r!=b->r||a->c!=b->c)fail("dimensoes AKTRIX incompativeis");}
 static void square(const Mat*a){if(a->r!=a->c)fail("AKTRIX requer matriz quadrada");}
 uint64_t ak_matprint(uint64_t h,uint64_t ty){Mat*a=mat(h);putchar('[');for(size_t i=0;i<a->r;i++){if(i)fputs(ty==6?", ":", ",stdout);if(ty==6)putchar('[');for(size_t j=0;j<a->c;j++){if(j)fputs(", ",stdout);printf("%.17g",mg(a,i,j));}if(ty==6)putchar(']');}putchar(']');return 0;}
-/* Gaussian elimination with partial pivoting; no arbitrary absolute tolerance.
-   Temporary workspace is freed; returned values have process lifetime. */
 static double* workspace(const Mat*a){size_t n=a->r*a->c;double*p=malloc(n*sizeof(double));if(!p)fail("memoria AKTRIX insuficiente");for(size_t i=0;i<n;i++){p[i]=d(a->v[i]);if(!isfinite(p[i]))fail("AKTRIX requer valores finitos");}return p;}
+
 static void swaprow(double*p,size_t cols,size_t i,size_t j){for(size_t k=0;k<cols;k++){double v=p[i*cols+k];p[i*cols+k]=p[j*cols+k];p[j*cols+k]=v;}}
 static double finite_result(double v){if(!isfinite(v))fail("resultado AKTRIX nao finito");return v;}
 static double eliminate(const Mat*a,double*b,size_t cols){square(a);size_t n=a->r;double*p=workspace(a);double det=1;int sign=1;
@@ -302,6 +301,86 @@ static double eliminate(const Mat*a,double*b,size_t cols){square(a);size_t n=a->
  if(b)for(size_t i=n;i-->0;)for(size_t j=0;j<cols;j++){double v=b[i*cols+j];for(size_t k=i+1;k<n;k++)v-=p[i*n+k]*b[k*cols+j];b[i*cols+j]=finite_result(v/p[i*n+i]);}
  free(p);return b?0:finite_result(sign*det);
 }
+
+// AKSOLVER uses extended precision and a separate rank policy.
+static long double* elimination_workspace(const Mat*a){
+ size_t count=a->r*a->c;
+ for(size_t i=0;i<count;i++)if(!isfinite(d(a->v[i])))fail("AKTRIX requer valores finitos");
+ long double*p=malloc(count*sizeof *p);
+ if(!p)fail("memoria AKTRIX insuficiente");
+ for(size_t i=0;i<count;i++)p[i]=d(a->v[i]);
+ return p;
+}
+static void solve_checked(const Mat*a,long double*b){
+ size_t n=a->r,rank=0;
+ long double*p=elimination_workspace(a);
+ // Propagate the magnitudes of the RHS terms through the same row operations.
+ long double rhs_scale[n];
+ for(size_t i=0;i<n;i++)rhs_scale[i]=fabsl(b[i]);
+ for(size_t k=0;k<n;k++){
+  size_t pivot=rank;
+  for(size_t i=rank+1;i<n;i++)
+   if(fabsl(p[i*n+k])>fabsl(p[pivot*n+k]))pivot=i;
+  long double div=p[pivot*n+k];
+  if(div==0)continue; // Free variable. Later columns may still have pivots.
+  long double scale=0;
+  for(size_t i=0;i<n;i++)scale=fmaxl(scale,fabsl(mg(a,i,k)));
+  if(fabsl(div)<=8*n*DBL_EPSILON*scale){
+   free(p);free(b);
+   fail("AKSOLVER: matriz numericamente singular (pivo proximo de zero)");
+  }
+  if(pivot!=rank){
+   for(size_t j=k;j<n;j++){
+    long double v=p[pivot*n+j];p[pivot*n+j]=p[rank*n+j];p[rank*n+j]=v;
+   }
+   long double v=b[pivot];b[pivot]=b[rank];b[rank]=v;
+   v=rhs_scale[pivot];rhs_scale[pivot]=rhs_scale[rank];rhs_scale[rank]=v;
+  }
+  for(size_t i=rank+1;i<n;i++){
+   long double f=p[i*n+k]/div;
+   for(size_t j=k+1;j<n;j++)p[i*n+j]-=f*p[rank*n+j];
+   b[i]-=f*b[rank];
+   rhs_scale[i]+=fabsl(f)*rhs_scale[rank];
+  }
+  rank++;
+ }
+ if(rank<n){
+  int inconsistent=0;
+  for(size_t i=rank;i<n;i++)
+   if(fabsl(b[i])>8*n*LDBL_EPSILON*rhs_scale[i])inconsistent=1;
+  free(p);free(b);
+  fail(inconsistent?"AKSOLVER: matriz singular, sistema incompativel":
+                    "AKSOLVER: matriz singular, sistema indeterminado (infinitas solucoes)");
+ }
+ for(size_t i=n;i-->0;){
+  long double v=b[i];
+  for(size_t k=i+1;k<n;k++)v-=p[i*n+k]*b[k];
+  b[i]=v/p[i*n+i];
+ }
+ free(p);
+}
+
+static void check_solution(const Mat*a,const Mat*b,long double*x){
+ size_t n=a->r;
+ for(size_t j=0;j<n;j++){
+  if(!isfinite(x[j]) || fabsl(x[j])>DBL_MAX || (x[j]!=0 && (double)x[j]==0)){
+   free(x);fail("AKSOLVER: solucao fora do intervalo Double");
+  }
+  x[j]=(double)x[j];
+ }
+ // Check the rounded result, not the higher precision temporary solution.
+ for(size_t i=0;i<n;i++){
+  long double residual=-mg(b,i,0),scale=fabsl(residual);
+  for(size_t j=0;j<n;j++){
+   long double term=mg(a,i,j)*x[j];
+   residual+=term;
+   scale+=fabsl(term);
+  }
+  if(fabsl(residual)>32*n*DBL_EPSILON*scale){
+   free(x);fail("AKSOLVER: residuo excessivo");
+  }
+ }
+}
 uint64_t ak_matop(uint64_t x,uint64_t y,uint64_t op){
  if(op==6){Mat*m=mat_new(x,x);for(size_t i=0;i<m->r;i++)ms(m,i,i,1);return mh(m);}
  Mat*a=mat(x),*b=NULL,*m=NULL;double v=0;
@@ -310,6 +389,17 @@ uint64_t ak_matop(uint64_t x,uint64_t y,uint64_t op){
  case 1:case 2:b=mat(y);shape(a,b);m=mat_new(a->r,a->c);for(size_t i=0;i<a->r*a->c;i++)m->v[i]=bits(op==1?d(a->v[i])+d(b->v[i]):d(a->v[i])-d(b->v[i]));return mh(m);
  case 3:return bits(eliminate(a,NULL,0));
  case 4:case 8:{square(a);size_t n=a->r,cols=op==4?n:1;if(op==8){b=mat(y);if(b->r!=n)fail("dimensoes AKTRIX incompativeis");}double*q=op==8?workspace(b):calloc(n*cols,sizeof(double));if(!q)fail("memoria AKTRIX insuficiente");if(op==4)for(size_t i=0;i<n;i++)q[i*n+i]=1;eliminate(a,q,cols);m=mat_new(n,cols);for(size_t i=0;i<n*cols;i++)m->v[i]=bits(q[i]);free(q);return mh(m);}
+ case 15:{
+  square(a);
+  b=mat(y);
+  if(b->r!=a->r || b->c!=1)fail("dimensoes AKTRIX incompativeis");
+  long double*q=elimination_workspace(b);
+  solve_checked(a,q);
+  check_solution(a,b,q);
+  m=mat_new(a->r,1);
+  for(size_t i=0;i<a->r;i++)m->v[i]=bits((double)q[i]);
+  free(q);return mh(m);
+ }
  case 5:m=mat_new(a->c,a->r);for(size_t i=0;i<a->r;i++)for(size_t j=0;j<a->c;j++)m->v[j*m->c+i]=a->v[i*a->c+j];return mh(m);
  case 7:square(a);for(size_t i=0;i<a->r;i++)v+=mg(a,i,i);return bits(v);
  case 9:b=mat(y);shape(a,b);for(size_t i=0;i<a->r;i++)v+=mg(a,i,0)*mg(b,i,0);return bits(v);

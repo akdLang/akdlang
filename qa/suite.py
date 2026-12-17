@@ -424,6 +424,119 @@ reject('secant_limit',solver_call('SECANT','0,1,1e-8,2.5'),'requer Int',lib=solv
 reject('secant_arity',solver_call('SECANT','0,1,1e-8'),lib=solver_lib,extra=square)
 reject('secant_callback',expr('Fcc_SECANT("Fcc_MAIN",0,1,1e-8,10)'),'Double(Double)',lib=solver_lib)
 
+# Linear systems: prescribe x, construct b independently with rational arithmetic.
+# Re-evaluate Ax-b on the printed Double vector, without calling any Akade matrix op.
+GAUSS = 'CALL_LIB AKSOLVER;'
+
+def check_linear(data, output):
+    a, b, solution = data
+    got = json.loads(output)
+    assert isinstance(got, list) and len(got) == len(solution), output
+    assert all(math.isfinite(v) and math.isclose(v, x, rel_tol=1e-12, abs_tol=1e-14)
+               for v, x in zip(got, solution)), (got, solution)
+    for row, rhs in zip(a, b):
+        terms = [fractions.Fraction(c)*fractions.Fraction(v) for c, v in zip(row, got)]
+        residual = abs(sum(terms)-fractions.Fraction(rhs))
+        scale = sum(map(abs, terms))+abs(fractions.Fraction(rhs))
+        assert residual <= fractions.Fraction(1, 10**12)*scale, (residual, scale)
+
+def linear_body(a, b):
+    return md('A', a)+vd('B', b)+expr('Fcc_SOLVE($VT_A,$VT_B)')
+
+for name, a, solution in [
+    ('scalar', [[-4]], [-0.5]),
+    ('third', [[3]], [1/3]),
+    ('identity', [[1,0],[0,1]], [-7,3]),
+    ('diagonal', [[2,0,0],[0,-4,0],[0,0,0.5]], [1,-2,3]),
+    ('upper', [[2,1,3],[0,2,-1],[0,0,4]], [0,3,-1]),
+    ('lower', [[2,0,0],[-3,1,0],[4,2,5]], [1,0,2]),
+    ('swap_first', [[0,2],[1,3]], [1,2]),
+    ('swap_later', [[4,2,1],[2,1,3],[1,3,1]], [1,-2,3]),
+    ('fractional', [[0.25,-1.5],[2.5,0.5]], [-0.75,1.25]),
+    ('order_six', [[5 if i==j else -1 if abs(i-j)==1 else 0 for j in range(6)]
+                   for i in range(6)], [3,-1,2,4,-2,5]),
+    ('small_pivot', [[1e-200,1],[1,1]], [1,2]),
+    ('small_scale', [[1e-300,0],[0,-1e-300]], [1,-1]),
+    ('mixed_scale', [[1e-300,0],[0,1e300]], [1,1]),
+    ('large_growth', [[1e308,1e308],[1e308,-1e308]], [0.5,0.5]),
+    ('near_resolvable', [[1,1],[1,1+2**-30]], [1,-1]),
+    ('both_imports', [[2,1],[1,3]], [4,-1]),
+    ('legacy_import', [[0,1],[1,0]], [-2,3]),
+]:
+    assert det([[fractions.Fraction(c) for c in row] for row in a]) != 0
+    b = [float(sum(fractions.Fraction(c)*fractions.Fraction(x)
+                   for c,x in zip(row, solution))) for row in a]
+    imports = {'both_imports': GAUSS+' CALL_LIB AKTRIX;',
+               'legacy_import': 'CALL_LIB AKTRIX;'}.get(name, GAUSS)
+    case('Gauss solucao',name,linear_body(a,b),lib=imports)
+    cases[-1]['linear'] = (a,b,solution)
+
+for name,a,b,msg in [
+    ('inconsistent', [[1,2],[2,4]], [1,3], 'sistema incompativel'),
+    ('infinite', [[1,2],[2,4]], [1,2], 'sistema indeterminado'),
+    ('free_first', [[0,1],[0,2]], [3,6], 'sistema indeterminado'),
+    ('free_first_bad', [[0,1],[0,2]], [3,7], 'sistema incompativel'),
+    ('null_row', [[0]], [0], 'infinitas solucoes'),
+    ('null_row_bad', [[0]], [1e-300], 'sistema incompativel'),
+    ('near_reject', [[1,1],[1,1.0000000000000002]], [2,2], 'pivo proximo de zero'),
+    ('rectangular', [[1,2,3],[4,5,6]], [1,2], 'quadrada'),
+    ('wrong_rhs', [[1,0],[0,1]], [1], 'dimensoes'),
+    ('nan_a', [['0.0/0.0']], [1], 'valores finitos'),
+    ('inf_b', [[1]], ['1.0/0.0'], 'valores finitos'),
+    ('overflow', [[1e-300]], [1e300], 'fora do intervalo'),
+    ('underflow', [[1e300]], [1e-300], 'fora do intervalo'),
+    ('rounded_subnormal', [[3e23]], [1e-300], 'residuo excessivo'),
+]:
+    runtime('Gauss diagnostico',name,linear_body(a,b),msg,lib=GAUSS)
+
+for name,body,msg in [
+    ('empty_matrix','Matrix $VT_A[0][0];','dimensao entre'),
+    ('empty_vector','Vector $VT_B[0];','dimensao entre'),
+    ('non_vector','Matrix $VT_A[1][1]; '+expr('Fcc_SOLVE($VT_A,$VT_A)'),'tipos incompativeis'),
+    ('non_matrix','Vector $VT_B[1]; '+expr('Fcc_SOLVE($VT_B,$VT_B)'),'tipos incompativeis'),
+    ('other_trix',expr('Fcc_IDENTITY(1)'),'importe CALL_LIB AKTRIX'),
+]:
+    case('Gauss compilacao',name,body,lib=GAUSS,compile_error=True,err=msg)
+
+case('Gauss memoria','reuse_inputs',
+     md('A',[[0,2],[1,3]])+vd('B',[4,7])+
+     'Vector $VT_X=Fcc_SOLVE($VT_A,$VT_B); $VT_X[0]=99; '+
+     'Psh >> $VT_A >> $VT_B >> Fcc_SOLVE($VT_A,$VT_B) \\L;',
+     lib=GAUSS,expected='[[0, 2], [1, 3]][4, 7][1, 2]\n')
+case('Gauss memoria','order_90',
+     'Matrix $VT_A[90][90]; Vector $VT_B[90]; Int $VR_I; '
+     'FOR $VR_I=0; $VR_I<90; $VR_I++ :: $VT_A[$VR_I][$VR_I]=1; $VT_B[$VR_I]=$VR_I; ::EFOR '
+     'Vector $VT_X=Fcc_SOLVE($VT_A,$VT_B); '+expr('$VT_X[89]'),
+     lib=GAUSS,expected='89\n')
+
+# A nonzero pivot in AKTRIX remains usable even below AKSOLVER's cutoff.
+# Programs importing both libraries already resolved Fcc_SOLVE via AKTRIX.
+for mode, imports in [('trix', TRIX), ('solver', GAUSS),
+                      ('both', TRIX+' '+GAUSS), ('reverse', GAUSS+' '+TRIX)]:
+    for tag, delta in [('ulp',2**-52), ('cut',2**-48), ('above',2**-47), ('tiny',None)]:
+        a = [[1,1],[1,1+delta]] if delta else [[1e-300,0],[0,1e-300]]
+        b = [0,-delta] if delta else [1e-300,-1e-300]
+        name = mode+'_'+tag
+        if mode == 'solver' and tag in ('ulp','cut'):
+            runtime('Gauss compat', name, linear_body(a,b), 'pivo proximo de zero', lib=imports)
+        else:
+            case('Gauss compat', name, linear_body(a,b), lib=imports)
+            cases[-1]['linear'] = (a,b,[1,-1])
+
+# Reverse the rows of 91 I + J (J all ones). The row sum contribution
+# of J to A*[1,...,90] is 4095. Every coefficient is nonzero.
+for mode, imports in [('trix', TRIX), ('solver', GAUSS)]:
+    dense = """Matrix $VT_A[90][90]; Vector $VT_B[90]; Int $VR_I; Int $VR_J;
+FOR $VR_I=0; $VR_I<90; $VR_I++ ::
+    FOR $VR_J=0; $VR_J<90; $VR_J++ :: $VT_A[$VR_I][$VR_J]=1; ::EFOR
+    $VT_A[$VR_I][89-$VR_I]=92;
+    $VT_B[$VR_I]=4095+91*(90-$VR_I);
+::EFOR
+"""
+    case('Gauss densa', mode+'_dense90', dense+expr('Fcc_SOLVE($VT_A,$VT_B)'), lib=imports)
+    cases[-1]['linear'] = ([[92 if i+j==89 else 1 for j in range(90)] for i in range(90)],
+                           [4095+91*(90-i) for i in range(90)], list(range(1,91)))
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -443,6 +556,7 @@ def run(c):
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
+                if "linear" in c: check_linear(c["linear"],out)
                 if c['number'] is not None:
                     got=float(out.strip()); want=c['number']; assert math.isclose(got,want,rel_tol=2e-14,abs_tol=1e-300), f'numeric {got!r} expected {want!r}'
                 for name,data in c['after'].items(): assert (d/name).read_bytes()==data, f'file mismatch: {name}'

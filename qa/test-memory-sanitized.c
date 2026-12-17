@@ -47,5 +47,17 @@ int main(void){
  puts("PASS complete unreachable reclamation");
  (void)ak_adv((uintptr_t)"123",0,32);(void)ak_adv((uintptr_t)"2/7",0,48);
  gc_finish();assert(!gc_count&&!gc_cap&&!gc_bytes&&!adv_count&&gc_allocated==gc_freed);
- puts("PASS normal exit cleanup");return 0;
+ puts("PASS normal exit cleanup");
+ // Keep both operands rooted while repeatedly allocating solution vectors.
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);
+ Mat *a=mat(roots[0]),*b=mat(roots[1]);
+ ms(a,0,1,2);ms(a,1,0,1);ms(a,1,1,3);ms(b,0,0,4);ms(b,1,0,7);
+ for(int i=0;i<1000;i++){
+  roots[2]=ak_matop(roots[0],roots[1],15);
+  ak_gc_point((uintptr_t)roots);
+  Mat *x=mat(roots[2]);
+  assert(mg(x,0,0)==1 && mg(x,1,0)==2 && gc_count==3);
+ }
+ gc_finish();assert(gc_allocated==gc_freed && !mat_bytes);
+ puts("PASS Gauss pivot and GC");
 }

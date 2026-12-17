@@ -282,7 +282,8 @@
       "Matrix",
       "Vector"
     ],
-    "description": "Solução de Ax=b com A quadrada: Vector"
+    "also": "AKSOLVER",
+    "description": "Solução de Ax=b por Gauss com pivotamento parcial. Disponível em AKTRIX ou AKSOLVER."
   },
   {
     "name": "Fcc_DOT",

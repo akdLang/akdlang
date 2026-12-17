@@ -7,3 +7,6 @@ PASS string alias retained
 PASS GMP limbs reclaimed during repeated collection
 PASS complete unreachable reclamation
 PASS normal exit cleanup
+
+Campanha Gauss 34482f49fbc5253c7f2c385f749bc1e0a7bf14bb (somente novos casos)
+PASS Gauss pivot and GC
