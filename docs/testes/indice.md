@@ -1,7 +1,7 @@
 # Índice dos casos
 [Catálogo](README.md)
 
-| Caso | Cenário | Suíte | Nome automatizado |
+| Caso | Cenário | Suíte | Caso de teste |
 |---|---|---|---|
 | [CT-0001](cenarios/CEN-001.md#ct-0001) | CEN-001 | Regressão | primos |
 | [CT-0002](cenarios/CEN-001.md#ct-0002) | CEN-001 | Regressão | calculo |
@@ -275,7 +275,7 @@
 | [CT-0270](cenarios/CEN-008.md#ct-0270) | CEN-008 | Ampliada | pow_4 |
 | [CT-0271](cenarios/CEN-008.md#ct-0271) | CEN-008 | Ampliada | pi |
 | [CT-0272](cenarios/CEN-008.md#ct-0272) | CEN-008 | Ampliada | e |
-| [CT-0273](cenarios/CEN-008.md#ct-0273) | CEN-008 | Ampliada | nan |
+| [CT-0273](cenarios/CEN-008.md#ct-0273) | CEN-008 | Ampliada | Detecção de NaN na raiz quadrada de −1 (`nan`) |
 | [CT-0274](cenarios/CEN-008.md#ct-0274) | CEN-008 | Ampliada | inf |
 | [CT-0275](cenarios/CEN-008.md#ct-0275) | CEN-008 | Ampliada | finite |
 | [CT-0276](cenarios/CEN-008.md#ct-0276) | CEN-008 | Ampliada | nan_cmp |

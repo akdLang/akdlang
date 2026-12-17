@@ -14,6 +14,12 @@
 2. Abra o cenário e procure o ID do caso. Execute o comando indicado na ficha. Ele roda a suíte que contém o caso, inclusive a geração dos parâmetros na ordem original. Os scripts não oferecem um seletor universal por CT. Para o editor, mantenha a sequência dos eventos. Para o GC, o próprio script configura os modos e limites.
 3. Procure o nome ou a asserção indicada e compare o valor da execução com o critério registrado. O estado de aprovação está separado do conteúdo da saída. Um erro de compilação ou execução previsto conta como aprovação.
 
+### Nomes e dados de entrada
+
+O [CT-0273](cenarios/CEN-008.md#ct-0273) tem o nome descritivo **Detecção de NaN na raiz quadrada de −1**. O identificador automatizado `biblioteca MATH/nan` permanece no log e na referência de reprodução. Na importação de dados, alguns leitores interpretam o texto isolado `nan` como um campo ausente.
+
+As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definidos no programa. As expressões são as fornecidas ao teste, inclusive em casos negativos. `stdin = ""` indica uma entrada padrão vazia. Uma chamada pode ter argumentos mesmo assim. A anotação `[omitido na chamada]` preserva erros intencionais de aridade. Valores como PI e expressões de divisão por zero permanecem na forma usada no código. As referências internas de matrizes são dados da comparação, não argumentos do método.
+
 ### Origem das evidências
 
 - A regressão compara os programas e arquivos de referência de `testar-regressao.sh`. Para expor as saídas, cada programa também foi executado separadamente. Os arquivos temporários variam entre execuções.
