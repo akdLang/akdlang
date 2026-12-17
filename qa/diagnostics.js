@@ -47,7 +47,7 @@ function explain(d) {
     else if(m.includes('funcao inexistente')){code='AKD303';category='Semantica';hint=m.includes('importe CALL_LIB')?'Importe a biblioteca indicada no inicio do arquivo.':'Verifique o nome da funcao, sua declaracao ou a biblioteca necessaria.';}
     else if(m.includes('tipos incompativeis')||m.includes('operador incompativel')||m.includes('requer Int')||m.includes('requer numero')||m.includes('requer variavel')||m.includes('indice deve ser Int')){code='AKD304';category='Tipos';hint='Confira os tipos dos operandos, parametros e destino da expressao.';}
     else if(m.includes('dimensao')||m.includes('tamanho de array')||m.includes('inicializadores excedem')||m.includes('8192 elementos')){code='AKD305';category='Dimensoes';hint='Use dimensoes inteiras positivas, ate 8192 elementos, e confira a quantidade de inicializadores.';}
-    else if(m.includes('biblioteca desconhecida')){code='AKD306';category='Biblioteca';hint='Disponiveis: AKMATH, AKFILE, AKTRIX, AKSTAT, AKRAND, AKPROB, AKFLUX, AKCOMPLEX, AKMAG (MATH e FILE sao aliases).';}
+    else if(m.includes('biblioteca desconhecida')){code='AKD306';category='Biblioteca';hint='Disponiveis: AKMATH, AKFILE, AKTRIX, AKSTAT, AKRAND, AKPROB, AKFLUX, AKSOLVER, AKCOMPLEX, AKMAG (MATH e FILE sao aliases).';}
     else if(m.includes('Fcc_MAIN')){code='AKD307';category='Semantica';hint='Declare Int Fcc_MAIN () :: ... ::EFcc, sem parametros.';}
     else if(m.includes('fora do intervalo')||m.includes('decimal invalido')){code='AKD308';category='Numerico';hint='Confira o intervalo representavel pelo tipo numerico.';}
     return {code,category,hint};
@@ -59,7 +59,7 @@ function suggestedFix(text,d) {
     if(d.message.startsWith('caractere nao reconhecido')&&actual===':'&&/^E(?:Fcc|IF|FOR|WHILE)\b/.test(text.slice(end)))return {start,end,replacement:'::',title:'Corrigir delimitador para ::'};
     if(d.message==="esperado '>>'"&&actual==='>')return {start,end,replacement:'>>',title:'Corrigir operador Psh >>'};
     if(d.message==="esperado '<<'"&&actual==='<')return {start,end,replacement:'<<',title:'Corrigir operador Scn <<'};
-    const lib=d.message.match(/; importe CALL_LIB (AKMATH|AKFILE|AKTRIX|AKSTAT|AKRAND|AKPROB|AKFLUX|AKCOMPLEX|AKMAG);$/);
+    const lib=d.message.match(/; importe CALL_LIB (AKMATH|AKFILE|AKTRIX|AKSTAT|AKRAND|AKPROB|AKFLUX|AKSOLVER|AKCOMPLEX|AKMAG);$/);
     if(lib&&!new RegExp('^\\s*CALL_LIB\\s+'+lib[1]+'\\s*;','m').test(text))return {start:text.charCodeAt(0)===0xfeff?1:0,end:text.charCodeAt(0)===0xfeff?1:0,replacement:'CALL_LIB '+lib[1]+';'+(text.includes('\r\n')?'\r\n':'\n'),title:'Importar '+lib[1]};
     return null;
 }

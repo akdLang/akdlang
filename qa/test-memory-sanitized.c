@@ -4,7 +4,14 @@
 #undef main
 #include <assert.h>
 static uint64_t flux_square(uint64_t x){return bits(d(x)*d(x));}
+static uint64_t solver_poly(uint64_t x){return bits(d(x)*d(x)-2);}
 int main(void){
+ for(unsigned op=0;op<2;op++){
+  double root=d(ak_solver(solver_poly,bits(1),bits(op?2:1e-12),100,op,bits(1e-12)));
+  assert(fabs(root-sqrt(2))<1e-12 && fabs(root*root-2)<1e-12);
+  assert(!flux_depth);
+  puts(op?"PASS AKSOLVER bisection":"PASS AKSOLVER Newton");
+ }
  assert(d(ak_flux(flux_square,bits(2),bits(0.125),0,0))==4);
  assert(d(ak_flux(flux_square,bits(0),bits(1),2,1))==1.0/3);
  assert(d(ak_flux(flux_square,bits(0),bits(1),1,2))==0.5);

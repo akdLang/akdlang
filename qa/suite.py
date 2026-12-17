@@ -327,6 +327,67 @@ for i in range(50):
     case('AKFLUX fuzz',f'linear_{i}',expr(f'Fcc_TRAPEZOID("Fcc_F",{a},{b},{n})'),
          lib=flux,extra=callback(f'{m}*$VR_X + ({k})'),number=(b-a)*(m*(a+b)/2+k))
 
+solver_lib='CALL_LIB AKSOLVER; CALL_LIB AKMATH; CALL_LIB AKFLUX;'
+def solver_call(method,params):
+    return expr(f'Fcc_{method}("Fcc_F",{params})')
+
+for name,formula,start,interval,root in [
+    ('square','$VR_X*$VR_X-2','1','0,2',math.sqrt(2)),
+    ('sin','Fcc_SIN($VR_X)','3','3,4',math.pi),
+    ('exp','Fcc_EXP($VR_X)-2','1','0,1',math.log(2)),
+    ('log','Fcc_LN($VR_X)-1','2','1,4',math.e),
+    ('descending','2-$VR_X','1','0,4',2)]:
+    for method,initial in [('NEWTON',start),('BISECTION',interval)]:
+        case('AKSOLVER',method+name,solver_call(method,initial+',1e-14,100'),
+             lib=solver_lib,extra=callback(formula),number=root)
+for name,method,formula,params,root in [
+    ('left','BISECTION','$VR_X','0,10,1e-12,1',0),
+    ('right','BISECTION','$VR_X-2','0,2,1e-12,1',2),
+    ('initial','NEWTON','0','1,1e-12,1',1),
+    ('double','NEWTON','($VR_X-1)*($VR_X-1)','2,1e-14,100',1),
+    ('huge','BISECTION','$VR_X','-1e308,1e308,1e-14,1',0),
+    ('tiny','BISECTION','1e-200*$VR_X','-1,1,1e-14,1',0),
+    ('max','NEWTON','$VR_X','0,1e-12,100000',0)]:
+    case('AKSOLVER',name,solver_call(method,params),extra=callback(formula),lib=solver_lib,number=root)
+
+for i,(method,formula,params,msg) in enumerate([
+    ('NEWTON','1','0,1e-8,100','derivada'),
+    ('NEWTON','Fcc_ABS($VR_X)^0.25','1,1e-9,100','divergencia do residuo'),
+    ('NEWTON','($VR_X-1e16)+0.1','1e16,1e-30,100','estagnacao'),
+    ('NEWTON','1+$VR_X*1e-12','0,1e-8,100','derivada'),
+    ('NEWTON','$VR_X*$VR_X+1','0,1e-9,10','derivada'),
+    ('NEWTON','Fcc_EXP($VR_X)','-1000,1e-9,10','underflow'),
+    ('NEWTON','1.0/0.0','0,1e-8,10','amostra'),
+    ('NEWTON','0.0/0.0','0,1e-8,10','amostra'),
+    ('NEWTON','1','1e308*1e308,1e-9,1','parametro'),
+    ('NEWTON','$VR_X','1.7976931348623157e308,1e-8,10','passo'),
+    ('NEWTON','$VR_X','1,0,1','tolerancia'),
+    ('NEWTON','$VR_X','1,0.0/0.0,1','tolerancia'),
+    ('NEWTON','$VR_X','1,1e-12,0','iteracoes'),
+    ('NEWTON','$VR_X*$VR_X-2','1,1e-12,1','sem convergencia'),
+    ('NEWTON','$VR_X*$VR_X-2','1,1e-30,100','divergencia ciclica'),
+    ('NEWTON','1/$VR_X','1e308,1e-10,100','overflow'),
+    ('NEWTON','Fcc_EXP($VR_X)-100','0,1e-8,5','sem convergencia'),
+    ('NEWTON','Fcc_NEWTON("Fcc_F",1,1e-8,10)','1,1e-8,10','profundidade'),
+    ('BISECTION','1','1,1,1e-12,10','intervalo invalido'),
+    ('BISECTION','1','2,1,1e-12,10','intervalo invalido'),
+    ('BISECTION','$VR_X*$VR_X+1','-1,1,1e-8,10','troca de sinal'),
+    ('BISECTION','1/$VR_X','-1,1,1e-8,10','amostra'),
+    ('BISECTION','2*($VR_X>0)-1','-1,1,1e-6,100','sem convergencia'),
+    ('BISECTION','$VR_X*$VR_X-2','0,2,1e-30,100','estagnacao'),
+    ('BISECTION','$VR_X','0,1,-1,10','tolerancia'),
+    ('BISECTION','$VR_X','0,1,1e308*1e308,10','tolerancia'),
+    ('BISECTION','$VR_X','0,1,1e-8,100001','iteracoes'),
+    ('BISECTION','$VR_X','0,1,1e-8,-1','iteracoes')]):
+    runtime('AKSOLVER',f'bad_{i}',solver_call(method,params),msg,lib=solver_lib,extra=callback(formula))
+runtime('AKSOLVER','budget',solver_call('NEWTON','1,1e-9,10'),'limite de avaliacoes',
+        lib=solver_lib,extra=callback('Fcc_TRAPEZOID("Fcc_G",0,1,1000000)')+
+        ' Double Fcc_G(Double $VR_X) :: ret 1; ::EFcc')
+for i,call in enumerate(['Fcc_NEWTON("Fcc_MAIN",0,1,1)','Fcc_NEWTON("Fcc_F",0,1,2.5)',
+                         'Fcc_BISECTION("Fcc_F",0,1,2)','Fcc_NEWTON("Fcc_F","x",1,1)']):
+    reject(f'solver_type_{i}',expr(call),lib=solver_lib,extra=square)
+reject('solver_import',solver_call('NEWTON','0,1,1'),'importe CALL_LIB AKSOLVER',extra=square)
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:

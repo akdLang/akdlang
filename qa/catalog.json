@@ -993,5 +993,30 @@
       "Int"
     ],
     "description": "Trapézios compostos com nome literal de função Double(Double)"
+  },
+  {
+    "name": "Fcc_NEWTON",
+    "lib": "AKSOLVER",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Newton-Raphson com função Double(Double), tolerância e limite de iterações"
+  },
+  {
+    "name": "Fcc_BISECTION",
+    "lib": "AKSOLVER",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Bisseção com função Double(Double), tolerância e limite de iterações"
   }
 ]
