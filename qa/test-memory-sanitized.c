@@ -1,4 +1,4 @@
-/* Direct runtime harness, independent of generated ELF stack integration. */
+#define AK_LU_TEST /* Count actual LU factorizations in this direct harness only. */
 #define main akade_runtime_entry_unused
 #include "../runtime.c"
 #undef main
@@ -74,4 +74,35 @@ int main(void){
  }
  gc_finish();assert(gc_allocated==gc_freed && !mat_bytes);
  puts("PASS Jordan pivot RREF rank and GC");
+ // LU: one factorization for a thousand solves with changing right-hand sides.
+ memset(roots,0,sizeof roots);
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);
+ a=mat(roots[0]);b=mat(roots[1]);
+ ms(a,0,1,2);ms(a,1,0,1);ms(a,1,1,3);
+ roots[2]=ak_luop(roots[0],0,19);
+ assert(lu_factorizations==1 && gc_objects[gc_count-1].kind==GC_LU);
+ assert(gc_objects[gc_count-1].size==lu_size(2));
+ assert(mat_bytes==gc_bytes && mat_bytes==lu_size(2)+2*sizeof(Mat)+6*sizeof(uint64_t));
+ LuView view=lu_checked(mat(roots[2]));
+ assert((uintptr_t)view.f%_Alignof(long double)==0 && *view.odd==1);
+ roots[0]=0;
+ for(int i=0;i<1000;i++){
+  ms(b,0,0,4);ms(b,1,0,i+6);
+  roots[3]=ak_luop(roots[2],roots[1],20);
+  ak_gc_point((uintptr_t)roots);
+  assert(gc_count==3 && mg(mat(roots[3]),0,0)==i && mg(mat(roots[3]),1,0)==2);
+  assert(d(ak_luop(roots[2],0,21))==-2 && lu_factorizations==1);
+ }
+ roots[3]=roots[2];roots[2]=0;
+ for(int i=0;i<1000;i++){
+  roots[0]=ak_matop(2,0,6);
+  roots[2]=ak_luop(roots[0],0,19);
+  ak_gc_point((uintptr_t)roots);
+  assert(d(ak_luop(roots[2],0,21))==1 && d(ak_luop(roots[3],0,21))==-2);
+ }
+ assert(lu_factorizations==1001);
+ memset(roots,0,sizeof roots);ak_gc_pending=1;ak_gc_point((uintptr_t)roots);
+ assert(!gc_count && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ gc_finish();
+ puts("PASS LU reuse identity alignment and GC");
 }

@@ -629,6 +629,143 @@ case('Jordan limite','oversize','Matrix $VT_A[91][91];'+expr('Fcc_RREF($VT_A)'),
 case('Jordan limite','maximum','Matrix $VT_A[1][8192]; $VT_A[0][8191]=2; '+
      'Matrix $VT_R=Fcc_RREF($VT_A); '+expr('$VT_R[0][8191]'),lib=GAUSS,expected='1\n')
 
+# PA=LU is checked from the printed public matrix, independently of the
+# runtime's pivot search. The expected permutation is specified per fixture.
+def check_lu(data,output):
+    a,perm,want_det,b,x=data
+    packed,det_value,got,preserved,rhs=map(json.loads,output.splitlines())
+    n=len(a)
+    assert preserved==a and rhs==b
+    assert len(packed)==n and all(len(row)==n+1 and all(map(math.isfinite,row)) for row in packed)
+    assert [row[n] for row in packed]==perm and sorted(perm)==list(range(n))
+    lower=[[int(i==j) if j>=i else packed[i][j] for j in range(n)] for i in range(n)]
+    upper=[[0 if i>j else packed[i][j] for j in range(n)] for i in range(n)]
+    for i in range(n):
+        assert lower[i][i]==1 and upper[i][i]!=0
+        for j in range(n):
+            terms=[lower[i][k]*upper[k][j] for k in range(min(i,j)+1)]
+            ref=a[perm[i]][j]
+            assert abs(math.fsum(terms)-ref)<=1e-12*(abs(ref)+sum(map(abs,terms)))
+    assert math.isclose(det_value,want_det,rel_tol=1e-12,abs_tol=0)
+    check_linear((a,b,x),json.dumps(got))
+
+def diagonal(values):
+    return [[x if i==j else 0 for j in range(len(values))] for i,x in enumerate(values)]
+
+factor='Matrix $VT_F=Fcc_LU($VT_A); '
+solve='Fcc_LUSOLVE($VT_F,$VT_B)'
+ludet='Fcc_LUDET($VT_F)'
+lu_output=factor+expr('$VT_F')+expr(ludet)+expr(solve)+expr('$VT_A')+expr('$VT_B')
+sample=[[4,2,1],[2,1,3],[1,3,1]]
+for name,a,perm,x in [
+    ('scalar',[[-3]],[0],[1/3]),
+    ('identity',diagonal([1,1,1]),[0,1,2],[1,0,-2]),
+    ('diagonal',diagonal([-2,3,0.5,4]),[0,1,2,3],[2,1,-4,3]),
+    ('lower',[[4,0,0],[1,3,0],[2,-1,5]],[0,1,2],[1,2,3]),
+    ('upper',[[2,1,3],[0,2,-1],[0,0,4]],[0,1,2],[0,3,-1]),
+    ('swap',[[0,2],[1,3]],[1,0],[1,2]),
+    ('later',sample,[0,2,1],[1,-2,3]),
+    ('even',[[0,0,2],[1,0,0],[0,-3,0]],[1,2,0],[1,2,3]),
+    ('fractions',[[0.25,-1.5],[2.5,0.5]],[1,0],[-0.75,1.25]),
+    ('mixed',diagonal([1e-300,-1e300]),[0,1],[1,-1]),
+    ('ill',[[1,1],[1,1+2**-30]],[0,1],[1,-1]),
+    ('above',[[1,1],[1,1+2**-47]],[0,1],[1,-1]),
+    ('hilbert',[[1/(i+j+1) for j in range(4)] for i in range(4)],[0,2,1,3],[1,1,1,1]),
+]:
+    b=[float(sum(fractions.Fraction(c)*fractions.Fraction(t) for c,t in zip(row,x))) for row in a]
+    want=float(det([[fractions.Fraction(v) for v in row] for row in a]))
+    case('LU fatores',name,md('A',a)+vd('B',b)+lu_output,lib=GAUSS)
+    cases[-1]['lu']=(a,perm,want,b,x)
+case('LU fatores','dense90',dense+lu_output,lib=GAUSS)
+cases[-1]['lu']=([[92 if i+j==89 else 1 for j in range(90)] for i in range(90)],
+                  list(reversed(range(90))),float(-181*91**89),
+                  [4095+91*(90-i) for i in range(90)],list(range(1,91)))
+
+# Exact powers of two make the partial products exceed even x87's exponent range.
+for name,values,want in [
+    ('intermediate_over',[2.0**1000]*18+[2.0**-1000]*18,1),
+    ('intermediate_under',[2.0**-1000]*18+[2.0**1000]*18,1),
+    ('smallest',['2.2250738585072014e-308/4503599627370496.0'],5e-324),
+    ('largest',[1.7976931348623157e308],1.7976931348623157e308),
+]:
+    case('LU determinante',name,md('A',diagonal(values))+factor+expr(ludet),lib=GAUSS)
+    cases[-1]['lu_det']=want
+case('LU determinante','compare',md('A',sample)+factor+expr(ludet)+expr('Fcc_DET($VT_A)'),
+     lib=GAUSS+TRIX,expected='-25\n-25\n')
+case('LU determinante','zero_legacy',md('A',[[1,2],[2,4]])+expr('Fcc_DET($VT_A)'),
+     lib=GAUSS+TRIX,expected='0\n')
+
+prefix=md('A',sample)+vd('B',[3,9,-2])+factor
+alias='Matrix $VT_G=$VT_F; '
+copy='Matrix $VT_Z[3][4]; Matrix $VT_C=Fcc_MATADD($VT_F,$VT_Z); '
+for name,body,expected in [
+    ('reuse',vd('C',[7,6,5])+expr(solve)+expr('Fcc_LUSOLVE($VT_F,$VT_C)')+expr(ludet)+expr(solve),
+     '[1, -2, 3]\n[1, 1, 1]\n-25\n[1, -2, 3]\n'),
+    ('compare',expr(solve)+expr('Fcc_SOLVE($VT_A,$VT_B)')+expr('Fcc_GAUSSJORDAN($VT_A,$VT_B)'),
+     '[1, -2, 3]\n'*3),
+    ('alias',alias+'$VT_F=Fcc_LU(Fcc_IDENTITY(3)); '+expr('Fcc_LUDET($VT_G)')+expr(ludet),'-25\n1\n'),
+    ('snapshot','$VT_A[0][0]=99; Vector $VT_X='+solve+'; $VT_X[0]=42; '+expr(solve)+expr('$VT_B'),
+     '[1, -2, 3]\n[3, 9, -2]\n'),
+    ('copy',copy+'$VT_C[0][0]=0; '+expr('$VT_F[0][0]')+expr(ludet),'4\n-25\n'),
+    ('operations','Matrix $VT_T=Fcc_TRANSPOSE($VT_F); '+expr('Fcc_ROWS($VT_T)')+
+     expr('Fcc_COLS($VT_T)')+expr('$VT_T[3][1]')+expr(solve),'4\n3\n2\n[1, -2, 3]\n'),
+    ('repeat','Vector $VT_X; Int $VR_I; FOR $VR_I=0; $VR_I<1000; $VR_I++ :: $VT_X='+solve+
+     '; ::EFOR '+expr('$VT_X')+expr(ludet),'[1, -2, 3]\n-25\n'),
+]:
+    case('LU reuso',name,prefix+body,lib=GAUSS if name=='compare' else GAUSS+TRIX,expected=expected)
+
+for name,a,msg in [
+    ('singular',[[1,2],[2,4]],'matriz singular em LU'),
+    ('zero',[[0]],'matriz singular em LU'),
+    ('cut',[[1,1],[1,1+2**-48]],'numericamente singular'),
+    ('below',[[1,1],[1,1+2**-52]],'numericamente singular'),
+    ('rect',[[1,2]],'quadrada'),
+    ('nan',[['0.0/0.0']],'valores finitos'),
+    ('inf',[['1.0/0.0']],'valores finitos'),
+    ('public_over',[[1e308,1e308],[1e308,-1e308]],'fora do intervalo'),
+    ('public_under',[[1e300,0],[1e-300,1]],'fora do intervalo'),
+    ('reconstruction',[[3e23,0],[1e-300,1]],'reconstrucao LU imprecisa'),
+    ('det_over',diagonal([1e300,1e300]),'fora do intervalo'),
+    ('det_under',diagonal([1e-300,1e-300]),'fora do intervalo'),
+]:
+    runtime('LU numerico',name,md('A',a)+factor+expr(ludet),msg,lib=GAUSS)
+for name,a,b,msg in [
+    ('rhs_size',[[1]],[1,2],'dimensoes LU'),
+    ('rhs_nan',[[1]],['0.0/0.0'],'valores finitos'),
+    ('rhs_inf',[[1]],['1.0/0.0'],'valores finitos'),
+    ('solve_over',[[1e-300]],[1e300],'fora do intervalo'),
+    ('solve_under',[[1e300]],[1e-300],'fora do intervalo'),
+    ('residual',[[3e23]],[1e-300],'residuo excessivo'),
+]:
+    runtime('LU numerico',name,md('A',a)+vd('B',b)+factor+expr(solve),msg,lib=GAUSS)
+for name,body,msg in [
+    ('forged',md('C',[[4,2,1,0],[0.25,2.5,0.75,2],[0.5,0,2.5,1]])+expr('Fcc_LUDET($VT_C)'),'fatoracao LU invalida'),
+    ('copy_rejected',copy+expr('Fcc_LUSOLVE($VT_C,$VT_B)'),'fatoracao LU invalida'),
+    ('mutated_alias',alias+'$VT_G[1][0]=0; '+expr(solve),'fatores LU alterados'),
+    ('permutation','$VT_F[1][3]=0; '+expr(ludet),'permutacao LU alterada'),
+    ('nan_factor','$VT_F[0][1]=0.0/0.0; '+expr(ludet),'fatores LU alterados'),
+    ('private_read',expr('$VT_F[3][0]'),'fora dos limites'),
+    ('private_write','$VT_F[2][4]=0;','fora dos limites'),
+]:
+    runtime('LU integridade',name,prefix+body,msg,lib=GAUSS+TRIX)
+
+for name,body,lib,msg in [
+    ('no_import',md('A',[[1]])+factor,'','importe CALL_LIB AKSOLVER'),
+    ('literal_subnormal',md('A',[[5e-324]])+factor,GAUSS,'decimal fora do intervalo'),
+    ('trix',md('A',[[1]])+factor,TRIX,'importe CALL_LIB AKSOLVER'),
+    ('type',vd('B',[1])+expr('Fcc_LU($VT_B)'),GAUSS,'tipos incompativeis'),
+    ('rhs_type',md('A',[[1]])+expr('Fcc_LUSOLVE($VT_A,$VT_A)'),GAUSS,'tipos incompativeis'),
+    ('missing',md('A',[[1]])+expr('Fcc_LUSOLVE($VT_A)'),GAUSS,"esperado ','"),
+    ('extra',md('A',[[1]])+expr('Fcc_LUDET($VT_A,$VT_A)'),GAUSS,"esperado ')'"),
+    ('empty','Matrix $VT_A[0][0];'+factor,GAUSS,'dimensao entre'),
+    ('oversize','Matrix $VT_A[91][91];'+factor,GAUSS,'limite de 8192 elementos'),
+]:
+    case('LU compilacao',name,body,lib=lib,compile_error=True,err=msg)
+
+runtime('LU memoria','limit','Psh >> Fcc_REC(300);','limite de memoria AKTRIX',
+        lib=GAUSS+TRIX,extra='Int Fcc_REC(Int $VR_N) :: Matrix $VT_F=Fcc_LU(Fcc_IDENTITY(90)); '
+        'IF $VR_N==0 :: ret 0; ::EIF ret Fcc_REC($VR_N-1)+$VT_F[0][0]; ::EFcc')
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -648,6 +785,8 @@ def run(c):
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
+                if 'lu' in c: check_lu(c['lu'],out)
+                if 'lu_det' in c: assert float(out)==c['lu_det'], out
                 if "reduced" in c: check_reduced(c["reduced"],out)
                 if "linear" in c: check_linear(c["linear"],out)
                 if c['number'] is not None:
