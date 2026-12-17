@@ -109,7 +109,7 @@ Nestes quatro cenários a secante usou de 7 a 10 avaliações por raiz, contra 1
 
 ## Sistemas lineares
 
-`Fcc_SOLVE(Matrix A, Vector b) -> Vector` resolve Ax = b. Importe AKSOLVER, AKTRIX ou ambas. A operação já existia em AKTRIX. O compilador encaminha as duas importações à mesma operação do runtime, sem habilitar as demais funções de AKTRIX via AKSOLVER. O resultado é independente das entradas, que permanecem intactas. Não há tolerância configurável.
+`Fcc_SOLVE(Matrix A, Vector b) -> Vector` resolve Ax = b. Use somente `CALL_LIB AKSOLVER;` para aplicar as verificações de posto, intervalo e resíduo descritas abaixo. **Se AKTRIX estiver importada, prevalece a implementação histórica em Double**, inclusive quando as duas bibliotecas aparecem em qualquer ordem. Esse comportamento preserva os programas que já usavam ambas na develop. AKTRIX testa pivôs exatamente nulos, pode retornar soluções imprecisas e não distingue as causas de singularidade. Veja a [comparação e os benchmarks](docs/testes/gauss-compatibilidade.md). O resultado é independente das entradas, que permanecem intactas. Não há tolerância configurável.
 
 ```akade
 CALL_LIB AKSOLVER;

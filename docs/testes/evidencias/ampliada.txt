@@ -2423,3 +2423,23 @@ PASS: Gauss compilacao/non_matrix
 PASS: Gauss compilacao/other_trix
 PASS: Gauss memoria/reuse_inputs
 PASS: Gauss memoria/order_90
+
+Compatibilidade e densidade 96fb1c2fa50ff77f81762549373cb2375c7ad245 (novos casos)
+PASS: Gauss compat/trix_ulp
+PASS: Gauss compat/trix_cut
+PASS: Gauss compat/trix_above
+PASS: Gauss compat/trix_tiny
+PASS: Gauss compat/solver_ulp
+PASS: Gauss compat/solver_cut
+PASS: Gauss compat/solver_above
+PASS: Gauss compat/solver_tiny
+PASS: Gauss compat/both_ulp
+PASS: Gauss compat/both_cut
+PASS: Gauss compat/both_above
+PASS: Gauss compat/both_tiny
+PASS: Gauss compat/reverse_ulp
+PASS: Gauss compat/reverse_cut
+PASS: Gauss compat/reverse_above
+PASS: Gauss compat/reverse_tiny
+PASS: Gauss densa/trix_dense90
+PASS: Gauss densa/solver_dense90

@@ -2528,3 +2528,21 @@
 | [CT-2523](cenarios/CEN-141.md#ct-2523) | CEN-141 | ampliada | reuse_inputs |
 | [CT-2524](cenarios/CEN-141.md#ct-2524) | CEN-141 | ampliada | order_90 |
 | [CT-2525](cenarios/CEN-142.md#ct-2525) | CEN-142 | sanitizers | Gauss pivot and GC |
+| [CT-2526](cenarios/CEN-143.md#ct-2526) | CEN-143 | Ampliada | trix_ulp |
+| [CT-2527](cenarios/CEN-143.md#ct-2527) | CEN-143 | Ampliada | trix_cut |
+| [CT-2528](cenarios/CEN-143.md#ct-2528) | CEN-143 | Ampliada | trix_above |
+| [CT-2529](cenarios/CEN-143.md#ct-2529) | CEN-143 | Ampliada | trix_tiny |
+| [CT-2530](cenarios/CEN-143.md#ct-2530) | CEN-143 | Ampliada | solver_ulp |
+| [CT-2531](cenarios/CEN-143.md#ct-2531) | CEN-143 | Ampliada | solver_cut |
+| [CT-2532](cenarios/CEN-143.md#ct-2532) | CEN-143 | Ampliada | solver_above |
+| [CT-2533](cenarios/CEN-143.md#ct-2533) | CEN-143 | Ampliada | solver_tiny |
+| [CT-2534](cenarios/CEN-143.md#ct-2534) | CEN-143 | Ampliada | both_ulp |
+| [CT-2535](cenarios/CEN-143.md#ct-2535) | CEN-143 | Ampliada | both_cut |
+| [CT-2536](cenarios/CEN-143.md#ct-2536) | CEN-143 | Ampliada | both_above |
+| [CT-2537](cenarios/CEN-143.md#ct-2537) | CEN-143 | Ampliada | both_tiny |
+| [CT-2538](cenarios/CEN-143.md#ct-2538) | CEN-143 | Ampliada | reverse_ulp |
+| [CT-2539](cenarios/CEN-143.md#ct-2539) | CEN-143 | Ampliada | reverse_cut |
+| [CT-2540](cenarios/CEN-143.md#ct-2540) | CEN-143 | Ampliada | reverse_above |
+| [CT-2541](cenarios/CEN-143.md#ct-2541) | CEN-143 | Ampliada | reverse_tiny |
+| [CT-2542](cenarios/CEN-144.md#ct-2542) | CEN-144 | Ampliada | trix_dense90 |
+| [CT-2543](cenarios/CEN-144.md#ct-2543) | CEN-144 | Ampliada | solver_dense90 |

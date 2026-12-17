@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**142 cenários e 2.525 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. Use o commit indicado em cada ficha.
+**144 cenários e 2.543 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 2.525 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 2.543 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -216,3 +216,5 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-140](cenarios/CEN-140.md) | Tipos, dimensões e importações | 5 |
 | [CEN-141](cenarios/CEN-141.md) | Reuso e capacidade | 2 |
 | [CEN-142](cenarios/CEN-142.md) | GC com sanitizers | 1 |
+| [CEN-143](cenarios/CEN-143.md) | Compatibilidade e corte relativo | 16 |
+| [CEN-144](cenarios/CEN-144.md) | Matriz densa 90×90 | 2 |
