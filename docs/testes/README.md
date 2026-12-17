@@ -1,0 +1,196 @@
+# Catálogo de testes da Akade
+
+[Commit executado · f1d559d](https://github.com/thiagoalanjs/akade-lang/commit/f1d559dfd6da08997be9591f62eabd07331f6bee) · Linux x86-64 · 17/12/2026
+
+**2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
+
+[37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
+
+## Como ler e reproduzir
+
+1. Na raiz de uma cópia limpa de `f1d559d`, use o executável `./akadec` do commit. A execução de referência usou Python 3.12.3, Node.js 18.19.1 e GCC 13.3.0. As suítes usam diretórios temporários. Os scripts de regressão e a suíte ampliada podem escrever relatórios.
+2. Abra o cenário e procure o ID do caso. Execute o comando indicado na ficha. Ele roda a suíte que contém o caso, inclusive a geração dos parâmetros na ordem original. Os scripts não oferecem um seletor universal por CT. Para o editor, mantenha a sequência dos eventos. Para o GC, o próprio script configura os modos e limites.
+3. Procure o nome ou a asserção indicada e compare o valor da execução com o critério registrado. O estado de aprovação está separado do conteúdo da saída. Um erro de compilação ou execução previsto conta como aprovação.
+
+### Origem das evidências
+
+- A regressão compara os programas e arquivos de referência de `testar-regressao.sh`. Para expor as saídas, cada programa também foi executado separadamente. Os arquivos temporários variam entre execuções.
+- A suíte ampliada e a de memória têm capturas de parâmetros e saídas de uma reexecução em cópia temporária. As combinações da ampliada foram conferidas por categoria, nome e ordem contra os 2.330 resultados do commit. Dados binários aparecem em hexadecimal. As aspas e sequências como `\n` em stdout, stderr e stdin usam a representação JSON.
+- As saídas mostram a fase verificada. Nos casos de compilação negativa, são as mensagens do compilador. Nos casos executáveis, são os resultados do programa. Os valores numéricos esperados vêm do oráculo do teste. A tolerância de `math.isclose` é independente de qualquer argumento de tolerância que apareça no código Akade. A verificação usa a maior das margens absoluta e relativa.
+- No editor, os valores numerados correspondem às asserções na ordem registrada. `equal` e `deepEqual` verificam igualdade. `ok` mostra o resultado booleano da condição. `null` pode representar ausência de erro ou de sugestão. Os quatro eventos finais dos snippets usam consultas acumuladas do mesmo documento. O editor é simulado.
+- Os sanitizers registram o PASS de cada grupo no harness C. As asserções de um grupo estão descritas em conjunto, sem inventar medições intermediárias. Os métodos do laço Newton/bisseção têm fichas próprias. O código de máquina emitido pela Akade, GMP e libc não foram instrumentados diretamente.
+- As suítes originais foram reconfirmadas sem alteração de seus fontes. A contagem inclui as verificações executadas na campanha padrão. Opções que exigem um compilador anterior, benchmarks e medições de cobertura ficam fora desse total. Este registro descreve a execução existente e não constitui auditoria de cobertura funcional.
+
+## Cenários
+
+### Regressão · 40
+
+| ID | Cenário | Casos |
+|---|---|---:|
+| [CEN-001](cenarios/CEN-001.md) | Execução | 30 |
+| [CEN-002](cenarios/CEN-002.md) | Compilação | 10 |
+
+### Ampliada · 2330
+
+| ID | Cenário | Casos |
+|---|---|---:|
+| [CEN-003](cenarios/CEN-003.md) | inteiros diferenciais | 80 |
+| [CEN-004](cenarios/CEN-004.md) | precedencia | 25 |
+| [CEN-005](cenarios/CEN-005.md) | fronteiras inteiras | 13 |
+| [CEN-006](cenarios/CEN-006.md) | erros inteiros | 11 |
+| [CEN-007](cenarios/CEN-007.md) | double diferencial | 50 |
+| [CEN-008](cenarios/CEN-008.md) | biblioteca MATH | 58 |
+| [CEN-009](cenarios/CEN-009.md) | conversoes | 17 |
+| [CEN-010](cenarios/CEN-010.md) | arrays | 35 |
+| [CEN-011](cenarios/CEN-011.md) | funcoes | 8 |
+| [CEN-012](cenarios/CEN-012.md) | controle | 3 |
+| [CEN-013](cenarios/CEN-013.md) | strings | 9 |
+| [CEN-014](cenarios/CEN-014.md) | FILE | 14 |
+| [CEN-015](cenarios/CEN-015.md) | entrada | 17 |
+| [CEN-016](cenarios/CEN-016.md) | compilacao negativa | 50 |
+| [CEN-017](cenarios/CEN-017.md) | fuzz truncamento | 30 |
+| [CEN-018](cenarios/CEN-018.md) | AKTRIX produto | 60 |
+| [CEN-019](cenarios/CEN-019.md) | AKTRIX soma subtracao | 50 |
+| [CEN-020](cenarios/CEN-020.md) | AKTRIX transposta | 35 |
+| [CEN-021](cenarios/CEN-021.md) | AKTRIX determinante | 45 |
+| [CEN-022](cenarios/CEN-022.md) | AKTRIX sistemas | 45 |
+| [CEN-023](cenarios/CEN-023.md) | AKTRIX inversa | 40 |
+| [CEN-024](cenarios/CEN-024.md) | AKTRIX vetores | 80 |
+| [CEN-025](cenarios/CEN-025.md) | AKTRIX dimensoes | 10 |
+| [CEN-026](cenarios/CEN-026.md) | AKTRIX integracao | 12 |
+| [CEN-027](cenarios/CEN-027.md) | AKTRIX compilacao negativa | 13 |
+| [CEN-028](cenarios/CEN-028.md) | AKTRIX runtime negativo | 16 |
+| [CEN-029](cenarios/CEN-029.md) | AKTRIX GC | 1 |
+| [CEN-030](cenarios/CEN-030.md) | aliases alpha4 | 4 |
+| [CEN-031](cenarios/CEN-031.md) | conformidade sintatica | 14 |
+| [CEN-032](cenarios/CEN-032.md) | AKSTAT diferencial · Fcc_MEAN | 31 |
+| [CEN-033](cenarios/CEN-033.md) | AKSTAT diferencial · Fcc_MEDIAN | 31 |
+| [CEN-034](cenarios/CEN-034.md) | AKSTAT diferencial · Fcc_MODE | 32 |
+| [CEN-035](cenarios/CEN-035.md) | AKSTAT diferencial · Fcc_VARIANCE | 31 |
+| [CEN-036](cenarios/CEN-036.md) | AKSTAT diferencial · Fcc_STDDEV | 32 |
+| [CEN-037](cenarios/CEN-037.md) | AKSTAT diferencial · Fcc_SAMPLEVAR | 30 |
+| [CEN-038](cenarios/CEN-038.md) | AKSTAT diferencial · Fcc_SAMPLESTD | 30 |
+| [CEN-039](cenarios/CEN-039.md) | AKSTAT diferencial · Fcc_MIN | 30 |
+| [CEN-040](cenarios/CEN-040.md) | AKSTAT diferencial · Fcc_MAX | 30 |
+| [CEN-041](cenarios/CEN-041.md) | AKSTAT diferencial · Fcc_SUM | 31 |
+| [CEN-042](cenarios/CEN-042.md) | AKSTAT diferencial · Fcc_PERCENTILE | 30 |
+| [CEN-043](cenarios/CEN-043.md) | AKSTAT diferencial · Fcc_GEOMEAN | 30 |
+| [CEN-044](cenarios/CEN-044.md) | AKSTAT diferencial · Fcc_HARMEAN | 31 |
+| [CEN-045](cenarios/CEN-045.md) | AKSTAT bivariada · Fcc_COVARIANCE | 24 |
+| [CEN-046](cenarios/CEN-046.md) | AKSTAT bivariada · Fcc_CORRELATION | 24 |
+| [CEN-047](cenarios/CEN-047.md) | AKSTAT bivariada · Fcc_REGRESSION | 48 |
+| [CEN-048](cenarios/CEN-048.md) | AKSTAT diferencial · Fcc_QUARTILE | 5 |
+| [CEN-049](cenarios/CEN-049.md) | AKPROB combinatoria | 91 |
+| [CEN-050](cenarios/CEN-050.md) | AKPROB distribuicoes · Fcc_BINOMIAL | 40 |
+| [CEN-051](cenarios/CEN-051.md) | AKPROB distribuicoes · Fcc_POISSON | 40 |
+| [CEN-052](cenarios/CEN-052.md) | AKPROB distribuicoes · Fcc_GAUSSIAN | 40 |
+| [CEN-053](cenarios/CEN-053.md) | AKRAND reproducibilidade | 72 |
+| [CEN-054](cenarios/CEN-054.md) | AKRAND propriedades | 8 |
+| [CEN-055](cenarios/CEN-055.md) | alpha5 erros | 31 |
+| [CEN-056](cenarios/CEN-056.md) | alpha5 compilacao negativa | 8 |
+| [CEN-057](cenarios/CEN-057.md) | alpha5 integracao | 1 |
+| [CEN-058](cenarios/CEN-058.md) | AKMAG inteiros · Fcc_BIGMUL | 27 |
+| [CEN-059](cenarios/CEN-059.md) | AKMAG inteiros · Fcc_BIGSUB | 13 |
+| [CEN-060](cenarios/CEN-060.md) | AKMAG inteiros · Fcc_BIGADD | 16 |
+| [CEN-061](cenarios/CEN-061.md) | AKMAG inteiros · Fcc_BIGGCD | 20 |
+| [CEN-062](cenarios/CEN-062.md) | AKMAG inteiros · Fcc_BIGQUOT | 14 |
+| [CEN-063](cenarios/CEN-063.md) | AKMAG inteiros · Fcc_BIGMOD | 13 |
+| [CEN-064](cenarios/CEN-064.md) | AKMAG inteiros · Fcc_BIGCMP | 17 |
+| [CEN-065](cenarios/CEN-065.md) | AKMAG racionais · Fcc_RATMUL | 28 |
+| [CEN-066](cenarios/CEN-066.md) | AKMAG racionais · Fcc_RATSUB | 29 |
+| [CEN-067](cenarios/CEN-067.md) | AKMAG racionais · Fcc_RATDIV | 20 |
+| [CEN-068](cenarios/CEN-068.md) | AKMAG racionais · Fcc_RATADD | 23 |
+| [CEN-069](cenarios/CEN-069.md) | AKMAG decimal | 80 |
+| [CEN-070](cenarios/CEN-070.md) | AKCOMPLEX diferencial · Fcc_CSIN | 26 |
+| [CEN-071](cenarios/CEN-071.md) | AKCOMPLEX diferencial · Fcc_CLOG | 14 |
+| [CEN-072](cenarios/CEN-072.md) | AKCOMPLEX diferencial · Fcc_CPOW | 10 |
+| [CEN-073](cenarios/CEN-073.md) | AKCOMPLEX diferencial · Fcc_CEXP | 28 |
+| [CEN-074](cenarios/CEN-074.md) | AKCOMPLEX diferencial · Fcc_CADD | 12 |
+| [CEN-075](cenarios/CEN-075.md) | AKCOMPLEX diferencial · Fcc_CMUL | 12 |
+| [CEN-076](cenarios/CEN-076.md) | AKCOMPLEX diferencial · Fcc_CSQRT | 10 |
+| [CEN-077](cenarios/CEN-077.md) | AKCOMPLEX diferencial · Fcc_CCOS | 10 |
+| [CEN-078](cenarios/CEN-078.md) | AKCOMPLEX diferencial · Fcc_CSUB | 16 |
+| [CEN-079](cenarios/CEN-079.md) | AKCOMPLEX diferencial · Fcc_CDIV | 12 |
+| [CEN-080](cenarios/CEN-080.md) | AKCOMPLEX diferencial · Fcc_CONJ | 10 |
+| [CEN-081](cenarios/CEN-081.md) | AKMAG fronteiras | 14 |
+| [CEN-082](cenarios/CEN-082.md) | AKMAG arredondamento | 10 |
+| [CEN-083](cenarios/CEN-083.md) | alpha6 exatos | 6 |
+| [CEN-084](cenarios/CEN-084.md) | AKCOMPLEX fronteiras | 1 |
+| [CEN-085](cenarios/CEN-085.md) | AKMAG GC | 1 |
+| [CEN-086](cenarios/CEN-086.md) | alpha6 runtime | 13 |
+| [CEN-087](cenarios/CEN-087.md) | alpha6 funcoes | 1 |
+| [CEN-088](cenarios/CEN-088.md) | AKFLUX | 22 |
+| [CEN-089](cenarios/CEN-089.md) | AKFLUX fuzz | 50 |
+| [CEN-090](cenarios/CEN-090.md) | AKSOLVER · Fcc_NEWTON | 27 |
+| [CEN-091](cenarios/CEN-091.md) | AKSOLVER · Fcc_BISECTION | 19 |
+| [CEN-092](cenarios/CEN-092.md) | AKSOLVER · Fcc_SECANT | 5 |
+| [CEN-093](cenarios/CEN-093.md) | AKSOLVER secant | 25 |
+
+### Memória · 38
+
+| ID | Cenário | Casos |
+|---|---|---:|
+| [CEN-094](cenarios/CEN-094.md) | Coleta de lixo · matrix_10000 | 1 |
+| [CEN-095](cenarios/CEN-095.md) | Coleta de lixo · vector_10000 | 1 |
+| [CEN-096](cenarios/CEN-096.md) | Coleta de lixo · bigint_100000 | 1 |
+| [CEN-097](cenarios/CEN-097.md) | Coleta de lixo · rat_25000 | 1 |
+| [CEN-098](cenarios/CEN-098.md) | Coleta de lixo · complex_25000 | 1 |
+| [CEN-099](cenarios/CEN-099.md) | Coleta de lixo · string_100000 | 1 |
+| [CEN-100](cenarios/CEN-100.md) | Coleta de lixo · file_70000 | 1 |
+| [CEN-101](cenarios/CEN-101.md) | Coleta de lixo · matrix_alias | 2 |
+| [CEN-102](cenarios/CEN-102.md) | Coleta de lixo · aliases_all | 2 |
+| [CEN-103](cenarios/CEN-103.md) | Coleta de lixo · temporary_str_argument | 2 |
+| [CEN-104](cenarios/CEN-104.md) | Coleta de lixo · temporary_big_argument | 2 |
+| [CEN-105](cenarios/CEN-105.md) | Coleta de lixo · nested_assignment | 2 |
+| [CEN-106](cenarios/CEN-106.md) | Coleta de lixo · nested_initializer | 2 |
+| [CEN-107](cenarios/CEN-107.md) | Coleta de lixo · recursive_return | 2 |
+| [CEN-108](cenarios/CEN-108.md) | Coleta de lixo · loop_for | 2 |
+| [CEN-109](cenarios/CEN-109.md) | Coleta de lixo · live_matrix_limit | 1 |
+| [CEN-110](cenarios/CEN-110.md) | Coleta de lixo · live_advanced_limit | 1 |
+| [CEN-111](cenarios/CEN-111.md) | Coleta de lixo · decimal_temporaries | 1 |
+| [CEN-112](cenarios/CEN-112.md) | Coleta de lixo · gmp_large_integer_limbs | 1 |
+| [CEN-113](cenarios/CEN-113.md) | Coleta de lixo · gmp_large_rational_limbs | 1 |
+| [CEN-114](cenarios/CEN-114.md) | Coleta de lixo · no_alloc | 2 |
+| [CEN-115](cenarios/CEN-115.md) | Coleta de lixo · flux_roots | 2 |
+| [CEN-116](cenarios/CEN-116.md) | Coleta de lixo · solver_NEWTON | 2 |
+| [CEN-117](cenarios/CEN-117.md) | Coleta de lixo · solver_BISECTION | 2 |
+| [CEN-118](cenarios/CEN-118.md) | Coleta de lixo · solver_SECANT | 2 |
+
+### Diagnósticos · 25
+
+| ID | Cenário | Casos |
+|---|---|---:|
+| [CEN-119](cenarios/CEN-119.md) | Validação do compilador | 2 |
+| [CEN-120](cenarios/CEN-120.md) | Diagnóstico AKD201 | 5 |
+| [CEN-121](cenarios/CEN-121.md) | Diagnóstico AKD101 | 2 |
+| [CEN-122](cenarios/CEN-122.md) | Diagnóstico AKD303 | 4 |
+| [CEN-123](cenarios/CEN-123.md) | Diagnóstico AKD304 | 2 |
+| [CEN-124](cenarios/CEN-124.md) | Diagnóstico AKD301 | 3 |
+| [CEN-125](cenarios/CEN-125.md) | Diagnóstico AKD202 | 2 |
+| [CEN-126](cenarios/CEN-126.md) | Diagnóstico AKD305 | 1 |
+| [CEN-127](cenarios/CEN-127.md) | Diagnóstico AKD306 | 1 |
+| [CEN-128](cenarios/CEN-128.md) | Diagnóstico AKD102 | 1 |
+| [CEN-129](cenarios/CEN-129.md) | Diagnóstico AKD103 | 1 |
+| [CEN-130](cenarios/CEN-130.md) | Diagnóstico AKD104 | 1 |
+
+### Ferramentas · 24
+
+| ID | Cenário | Casos |
+|---|---|---:|
+| [CEN-131](cenarios/CEN-131.md) | Editor e compilador | 13 |
+| [CEN-132](cenarios/CEN-132.md) | Depurador | 11 |
+
+### Snippets · 20
+
+| ID | Cenário | Casos |
+|---|---|---:|
+| [CEN-133](cenarios/CEN-133.md) | Expansão e compilação | 16 |
+| [CEN-134](cenarios/CEN-134.md) | Mudanças no documento | 4 |
+
+### Sanitizers · 9
+
+| ID | Cenário | Casos |
+|---|---|---:|
+| [CEN-135](cenarios/CEN-135.md) | C · AKSOLVER | 3 |
+| [CEN-136](cenarios/CEN-136.md) | C · AKFLUX | 1 |
+| [CEN-137](cenarios/CEN-137.md) | C · GC | 5 |
