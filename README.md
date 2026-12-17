@@ -2,7 +2,8 @@
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.md).
-Veja também [AKSOLVER — Newton-Raphson, bisseção, secante e eliminação de Gauss](AKSOLVER.md).
+Veja também [AKSOLVER — Newton-Raphson, bisseção, secante, Gauss e Gauss-Jordan](AKSOLVER.md).
+Com `CALL_LIB AKSOLVER;`, use `Fcc_GAUSSJORDAN(A,b)` para solução única, `Fcc_RREF(A)` para forma reduzida e `Fcc_RANK(A)` para posto numérico. [Exemplo executável](examples/gauss-jordan.akd) · [Precisão e desempenho](docs/testes/gauss-jordan.md).
 Use `Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100)` com duas estimativas distintas. Veja o [exemplo executável](examples/secant.akd).
 
 [Política de contribuição e garantia de qualidade](CONTRIBUTING.md)

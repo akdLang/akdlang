@@ -133,3 +133,36 @@ Execute `./akadec examples/gauss.akd -o /tmp/gauss-demo && /tmp/gauss-demo`. A s
 - A solução deve caber em Double sem arredondar um componente não nulo para zero. Após conversão, cada linha precisa satisfazer `|Ax−b|ᵢ ≤ 32 n DBL_EPSILON (|bᵢ| + Σⱼ |Aᵢⱼ xⱼ|)`. Resíduo excessivo gera erro. Mesmo um resíduo pequeno pode acompanhar erro grande na solução de sistemas mal condicionados. Não há estimativa de condicionamento.
 
 O [catálogo](docs/testes/README.md#aksolver--gauss) inclui as referências matemáticas, os diagnósticos e o teste do coletor.
+
+## Gauss-Jordan, forma reduzida e posto
+
+Importe `CALL_LIB AKSOLVER;`. Estas operações continuam disponíveis se AKTRIX também for importada. Nenhuma modifica seus argumentos.
+
+| Assinatura | Resultado |
+|---|---|
+| `Fcc_GAUSSJORDAN(Matrix A, Vector b) -> Vector` | Para A de m×n e b de tamanho m, devolve n componentes se houver solução única. Aceita sistemas altos consistentes. |
+| `Fcc_RREF(Matrix A) -> Matrix` | Forma escalonada reduzida numérica, com o mesmo formato da entrada, inclusive retangular. |
+| `Fcc_RANK(Matrix A) -> Int` | Quantidade de pivôs aceitos, entre zero e min(m,n). |
+
+```akade
+CALL_LIB AKSOLVER;
+Int Fcc_MAIN () ::
+    Matrix $VT_A[3][3] = {{4,2,1},{2,1,3},{1,3,1}};
+    Vector $VT_B[3] = {3,9,-2};
+    Vector $VT_X = Fcc_GAUSSJORDAN($VT_A, $VT_B);
+    Psh >> $VT_X \L;
+    Psh >> Fcc_RREF($VT_A) \L;
+    Psh >> Fcc_RANK($VT_A) \L;
+    ret 0;
+::EFcc
+```
+
+Execute `./akadec examples/gauss-jordan.akd -o /tmp/jordan && /tmp/jordan`. O programa imprime [1, −2, 3], a identidade 3×3 e o posto 3.
+
+A redução usa uma cópia em long double e seleciona o maior módulo ativo da coluna k. Seja d = max(m,n). Se esse módulo não exceder `8 d DBL_EPSILON maxᵢ |Aᵢₖ|`, a coluna é livre e os elementos ainda ativos são zerados. Nos demais casos a linha pivô é normalizada e eliminamos a coluna acima e abaixo dela. Os limites são 8192 elementos e ordem quadrada máxima 90. O tempo é O(m n min(m,n)) e o espaço adicional O(m n + m).
+
+O vetor b acompanha as operações sem participar da seleção de pivôs. As escalas S começam em |b|, são divididas pelo módulo do pivô na normalização e acumulam |fator| vezes a escala da linha pivô em cada eliminação. Nas linhas sem pivô, um termo independente acima de `8 d DBL_EPSILON S` em módulo indica incompatibilidade numérica. Se o posto for menor que n e o teste de consistência passar, o diagnóstico indica a primeira variável livre (índice inicial zero). Todas as variáveis livres correspondem às colunas sem pivô da RREF.
+
+A solução em Double precisa satisfazer o limite de resíduo de Gauss com d no lugar de n. Entradas não finitas, intermediários não finitos e resultados fora do intervalo ou arredondados de não zero para zero são rejeitados. Subnormais representáveis podem perder precisão. A precisão estendida depende da plataforma. O posto estimado pode mudar com a escala e o arredondamento, especialmente em matrizes mal condicionadas. O corte pode descartar pivôs matematicamente não nulos. A RREF numérica pode perder idempotência perto desse limite.
+
+Veja [referências e medições](docs/testes/gauss-jordan.md).

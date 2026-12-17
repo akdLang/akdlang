@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**144 cenários e 2.543 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. Use o commit indicado em cada ficha.
+**150 cenários e 2.587 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 2.543 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 2.587 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -218,3 +218,14 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-142](cenarios/CEN-142.md) | GC com sanitizers | 1 |
 | [CEN-143](cenarios/CEN-143.md) | Compatibilidade e corte relativo | 16 |
 | [CEN-144](cenarios/CEN-144.md) | Matriz densa 90×90 | 2 |
+
+## Gauss-Jordan
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-145](cenarios/CEN-145.md) | RREF, posto e idempotência | 8 |
+| [CEN-146](cenarios/CEN-146.md) | Soluções e resíduos | 11 |
+| [CEN-147](cenarios/CEN-147.md) | Diagnósticos do runtime | 15 |
+| [CEN-148](cenarios/CEN-148.md) | Compilação e importações | 7 |
+| [CEN-149](cenarios/CEN-149.md) | Capacidade matricial | 2 |
+| [CEN-150](cenarios/CEN-150.md) | Coleta e sanitizers | 1 |
