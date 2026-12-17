@@ -33,6 +33,14 @@ add('flux_roots',
     'Matrix $VT_M=Fcc_IDENTITY(2); Psh >> Fcc_SIMPSON("Fcc_F",0,1,2000) >> $VT_M[0][0] \\L;',
     '11\n','Double Fcc_F(Double $VR_X) :: Matrix $VT_A=Fcc_IDENTITY(2); ret $VT_A[1][1]; ::EFcc',
     reclaimed=1000)
+libs+='CALL_LIB AKSOLVER;\n'
+for method,args in [('NEWTON','1,1e-9,20'),('BISECTION','0,2,1e-9,20')]:
+    add('solver_'+method,
+        'Matrix $VT_M=Fcc_IDENTITY(2); Int $VR_I=0; Double $VR_R; WHILE $VR_I<1500 :: '
+        f'$VR_R=Fcc_{method}("Fcc_F",{args}); $VR_I++; ::EWHILE '
+        'Psh >> $VR_R >> $VT_M[1][1] \\L;', '11\n',
+        'Double Fcc_F(Double $VR_X) :: Matrix $VT_A=Fcc_IDENTITY(2); ret $VR_X-$VT_A[0][0]; ::EFcc',
+        reclaimed=1000)
 passed=0; failed=0; comparisons=0
 with tempfile.TemporaryDirectory() as tmp:
     d=pathlib.Path(tmp); (d/'input.txt').write_bytes((b'x'*1024+b'\n')*70000)

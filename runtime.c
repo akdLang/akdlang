@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <float.h>
+#include <fenv.h>
 #include <complex.h>
 #include <gmp.h>
 #include <string.h>
@@ -109,27 +110,102 @@ typedef uint64_t (*FluxFn)(uint64_t);
 static unsigned flux_depth;
 static int flux_budget;
 
-static long double flux_sample(FluxFn fn,double x){
- if(--flux_budget<0)fail("AKFLUX: limite de avaliacoes");
+static void numerical_enter(int solver){
+ if(!flux_depth)flux_budget=1000001;
+ if(++flux_depth>32)fail(solver?"AKSOLVER: profundidade excedida":"AKFLUX: profundidade excedida");
+}
+
+static long double numerical_sample(FluxFn fn,double x,int solver){
+ if(--flux_budget<0)fail(solver?"AKSOLVER: limite de avaliacoes":"AKFLUX: limite de avaliacoes");
  uint64_t line=ak_line;
+ if(solver)feclearexcept(FE_UNDERFLOW);
  double y=d(fn(bits(x)));
  ak_line=line;
- if(!isfinite(y))fail("AKFLUX: amostra nao finita");
+ if(!isfinite(y))fail(solver?"AKSOLVER: amostra nao finita":"AKFLUX: amostra nao finita");
+ if(solver && y==0 && fetestexcept(FE_UNDERFLOW))fail("AKSOLVER: underflow na amostra");
  return y;
+}
+
+static long double central_difference(FluxFn fn,double x,double h,int solver){
+ double lo=x-h,hi=x+h;
+ if(!(h>0 && isfinite(lo) && isfinite(hi) && lo<x && x<hi))
+  fail(solver?"AKSOLVER: passo invalido":"AKFLUX: passo invalido");
+ long double yl=numerical_sample(fn,lo,solver);
+ long double yh=numerical_sample(fn,hi,solver);
+ if(solver && fabsl(yh-yl)<=8*DBL_EPSILON*fmaxl(fabsl(yl),fabsl(yh)))
+  fail("AKSOLVER: derivada nula ou mal condicionada");
+ return (yh-yl)/((long double)hi-lo);
+}
+
+static double newton(FluxFn fn,double x,double tol,int limit,int *iterations){
+ double y=numerical_sample(fn,x,1),previous=x;
+ int growing=0;
+ if(y==0)return x;
+ for(int i=1;i<=limit;i++){
+  *iterations=i;
+  double h=cbrt(DBL_EPSILON)*fmax(1,fabs(x));
+  long double slope=central_difference(fn,x,h,1);
+  long double step=y/slope,candidate=(long double)x-step;
+  if(!isfinite(candidate)||fabsl(candidate)>DBL_MAX)fail("AKSOLVER: divergencia por overflow");
+  double next=(double)candidate;
+  if(candidate!=0 && next==0)fail("AKSOLVER: underflow no passo");
+  if(next==x){
+   if(fabs(y)<=tol && fabsl(step)<=tol)return x;
+   fail("AKSOLVER: estagnacao");
+  }
+  double value=numerical_sample(fn,next,1);
+  if(value==0 || (fabs(value)<=tol && fabsl(step)<=tol))return next;
+  if(next==previous)fail("AKSOLVER: divergencia ciclica");
+  growing=fabs(value)>fabs(y)?growing+1:0;
+  if(growing>=8)fail("AKSOLVER: divergencia do residuo");
+  previous=x;x=next;y=value;
+ }
+ fail("AKSOLVER: sem convergencia");
+ return 0;
+}
+
+static double bisect(FluxFn fn,double a,double b,double tol,int limit,int *iterations){
+ if(!(a<b))fail("AKSOLVER: intervalo invalido");
+ double fa=numerical_sample(fn,a,1);
+ if(fa==0)return a;
+ double fb=numerical_sample(fn,b,1);
+ if(fb==0)return b;
+ if(signbit(fa)==signbit(fb))fail("AKSOLVER: intervalo sem troca de sinal");
+ for(int i=1;i<=limit;i++){
+  *iterations=i;
+  double mid=(double)(((long double)a+b)/2);
+  if(mid==a || mid==b)fail("AKSOLVER: estagnacao da bissecao");
+  double fm=numerical_sample(fn,mid,1);
+  if(fm==0 || (fabs(fm)<=tol && fmaxl((long double)mid-a,(long double)b-mid)<=tol))
+   return mid;
+  if(signbit(fa)==signbit(fm)){a=mid;fa=fm;}else b=mid;
+ }
+ fail("AKSOLVER: sem convergencia");
+ return 0;
+}
+
+// SysV arguments: callback, x0/a, tolerance/b, iteration cap, method, extra tolerance.
+uint64_t ak_solver(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op,uint64_t extra){
+ double a=d(left),b=d(right),tol=op?d(extra):b;
+ if(!(tol>0 && isfinite(tol)))fail("AKSOLVER: tolerancia invalida");
+ if(!isfinite(a)||!isfinite(b))fail("AKSOLVER: parametro nao finito");
+ if(n<1||n>100000)fail("AKSOLVER: limite de iteracoes invalido");
+ numerical_enter(1);
+ int before=flux_budget,iterations=0;
+ double root=op?bisect(fn,a,b,tol,(int)n,&iterations):newton(fn,a,tol,(int)n,&iterations);
+ const char *stats=getenv("AKADE_SOLVER_STATS");
+ if(--flux_depth==0 && stats && strcmp(stats,"1")==0)
+  fprintf(stderr,"AKSOLVER iterations=%d evaluations=%d\n",iterations,before-flux_budget);
+ return bits(root);
 }
 
 uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
  double a=d(left),b=d(right);
  if(!isfinite(a)||!isfinite(b))fail("AKFLUX: parametro nao finito");
- if(!flux_depth)flux_budget=1000001;
- if(++flux_depth>32)fail("AKFLUX: profundidade excedida");
+ numerical_enter(0);
  long double result=0;
  if(op==0){
-  double lo=a-b,hi=a+b;
-  if(!(b>0 && isfinite(lo) && isfinite(hi) && lo<a && a<hi))
-   fail("AKFLUX: passo invalido");
-  long double yl=flux_sample(fn,lo);
-  result=(flux_sample(fn,hi)-yl)/((long double)hi-lo);
+  result=central_difference(fn,a,b,0);
  }else{
   if(n<1||n>1000000||(op==1 && n%2))fail("AKFLUX: subdivisoes invalidas");
   if(a!=b){
@@ -141,7 +217,7 @@ uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
     prev=x;
     int weight=(i==0||i==n)?1:(op==1 && i%2?4:2);
     // Neumaier compensated summation, including cancellation near zero.
-    long double term=weight*flux_sample(fn,x),next=sum+term;
+    long double term=weight*numerical_sample(fn,x,0),next=sum+term;
     correction+=fabsl(sum)>=fabsl(term)?(sum-next)+term:(term-next)+sum;
     sum=next;
    }
