@@ -1,14 +1,24 @@
-## Mudança
+## Mudança e riscos
 
-Descreva a funcionalidade e o comportamento afetado.
+Descreva o comportamento alterado, os riscos e a referência à demanda.
 
-## Evidências de teste
+## Casos e evidências
 
-Informe a revisão executada, os comandos, os resultados e os links dos cenários e casos afetados.
+Indique CENs, CTs, links das fichas, SHAs da base, do PR e da integração testada, execução do Actions e artefato. Informe o total aprovado, falhas, ignorados e as quatro métricas de cobertura antes e depois.
 
-## Aceite de funcionalidades
+## Revisão obrigatória para develop
 
-- [ ] Atualizei o catálogo em `docs/testes/` conforme `docs/testes/aceite.md` e mantive os IDs existentes.
-- [ ] Registrei separadamente cada combinação parametrizada, com entradas, pré-condições e passos de reprodução.
-- [ ] Separei a saída esperada da obtida, com tolerâncias, status e referência ao teste automatizado.
-- [ ] Conferi as contagens, os índices e o vínculo entre cada evidência e a revisão executada.
+Consulte `CONTRIBUTING.md` e `docs/testes/aceite.md`. O autor registra evidências e o revisor confirma os requisitos na última revisão.
+
+- [ ] A suíte completa executou com 100% de aprovação, zero falhas e zero ignorados.
+- [ ] Não há regressões conhecidas.
+- [ ] O catálogo, as combinações parametrizadas, os valores esperados e obtidos e a rastreabilidade estão atualizados.
+- [ ] Casos positivos, negativos, de fronteira e exceção foram tratados conforme aplicabilidade.
+- [ ] Para matemática, foram conferidos oráculos independentes, tolerâncias, estabilidade, convergência e extremos.
+- [ ] Toda alteração em testes ou valores esperados tem justificativa técnica e revisão independente.
+- [ ] A cobertura foi comparada e toda queda foi investigada, documentada e aprovada.
+- [ ] Os logs e demais evidências da revisão testada estão disponíveis e sua integridade foi conferida.
+- [ ] A revisão técnica foi aprovada e as discussões estão resolvidas.
+- [ ] As proteções obrigatórias estão ativas e o PR está autorizado para merge.
+
+Registre abaixo as justificativas técnicas e os itens não aplicáveis. Não marque requisitos pendentes.
