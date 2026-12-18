@@ -120,14 +120,49 @@ static void numerical_enter(int solver){
  if(++flux_depth>NUMERICAL_DEPTH)fail(solver?"AKSOLVER: profundidade excedida":"AKFLUX: profundidade excedida");
 }
 
+// Method scopes isolate pivoting, conversions and other arithmetic outside
+// callbacks too. Save opaque flags, never re-raise or merge child exceptions.
+typedef struct { fexcept_t flags; int active; } NumericalFlags;
+static NumericalFlags numerical_flags(void){
+ NumericalFlags saved;
+ saved.active=fetestexcept(FE_ALL_EXCEPT);
+ if(fegetexceptflag(&saved.flags,FE_ALL_EXCEPT))
+  fail("AKSOLVER/AKFLUX: falha ao salvar indicadores numericos");
+ return saved;
+}
+static uint64_t numerical_return(NumericalFlags saved,uint64_t result){
+ if(saved.active!=fetestexcept(FE_ALL_EXCEPT) &&
+    fesetexceptflag(&saved.flags,FE_ALL_EXCEPT))
+  fail("AKSOLVER/AKFLUX: falha ao restaurar indicadores numericos");
+ return result;
+}
+
+// Only FE_UNDERFLOW participates in sample validity. In the common case
+// of a clear bit on entry and exit no write to the FP environment is needed.
+static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow){
+ int prior=fetestexcept(FE_UNDERFLOW);
+ fexcept_t saved;
+ if(prior){
+  if(fegetexceptflag(&saved,FE_UNDERFLOW) || feclearexcept(FE_UNDERFLOW))
+   fail("AKSOLVER/AKFLUX: falha ao isolar underflow");
+ }
+ uint64_t line=ak_line;
+ uint64_t result=fn(arg);
+ *underflow=fetestexcept(FE_UNDERFLOW);
+ ak_line=line;
+ if(prior!=*underflow){
+  int error=prior?fesetexceptflag(&saved,FE_UNDERFLOW):feclearexcept(FE_UNDERFLOW);
+  if(error)fail("AKSOLVER/AKFLUX: falha ao restaurar underflow");
+ }
+ return result;
+}
+
 static long double numerical_sample(FluxFn fn,double x,int solver){
  if(--flux_budget<0)fail(solver?"AKSOLVER: limite de avaliacoes":"AKFLUX: limite de avaliacoes");
- uint64_t line=ak_line;
- if(solver)feclearexcept(FE_UNDERFLOW);
- double y=d(fn(bits(x)));
- ak_line=line;
+ int underflow;
+ double y=d(numerical_invoke(fn,bits(x),&underflow));
  if(!isfinite(y))fail(solver?"AKSOLVER: amostra nao finita":"AKFLUX: amostra nao finita");
- if(solver && y==0 && fetestexcept(FE_UNDERFLOW))fail("AKSOLVER: underflow na amostra");
+ if(solver && y==0 && underflow)fail("AKSOLVER: underflow na amostra");
  return y;
 }
 
@@ -226,6 +261,7 @@ static double secant(FluxFn fn,double a,double b,double tol,int limit,int *itera
 
 // SysV arguments: callback, x0/a, tolerance/b, iteration cap, method, extra tolerance.
 uint64_t ak_solver(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op,uint64_t extra){
+ NumericalFlags saved=numerical_flags();
  double a=d(left),b=d(right),tol=op?d(extra):b;
  if(!(tol>0 && isfinite(tol)))fail("AKSOLVER: tolerancia invalida");
  if(!isfinite(a)||!isfinite(b))fail("AKSOLVER: parametro nao finito");
@@ -239,10 +275,11 @@ uint64_t ak_solver(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op,
  const char *stats=getenv("AKADE_SOLVER_STATS");
  if(--flux_depth==0 && stats && strcmp(stats,"1")==0)
   fprintf(stderr,"AKSOLVER iterations=%d evaluations=%d\n",iterations,before-flux_budget);
- return bits(root);
+ return numerical_return(saved,bits(root));
 }
 
 uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
+ NumericalFlags saved=numerical_flags();
  double a=d(left),b=d(right);
  if(!isfinite(a)||!isfinite(b))fail("AKFLUX: parametro nao finito");
  numerical_enter(0);
@@ -270,7 +307,7 @@ uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
  --flux_depth;
  if(fabsl(result)>DBL_MAX || (result!=0 && (double)result==0))
   fail("AKFLUX: resultado fora do intervalo");
- return bits((double)result);
+ return numerical_return(saved,bits((double)result));
 }
 
 uint64_t ak_math(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y),v=0;switch(op){case 0:v=sqrt(a);break;case 1:v=sin(a);break;case 2:v=cos(a);break;case 3:v=tan(a);break;case 4:v=log(a);break;case 5:v=log10(a);break;case 6:v=exp(a);break;case 7:v=fabs(a);break;case 8:v=pow(a,b);break;case 9:v=floor(a);break;case 10:v=ceil(a);break;case 11:return isfinite(a)!=0;case 12:return isnan(a)!=0;default:fail("funcao matematica invalida");}return bits(v);}
@@ -968,11 +1005,8 @@ static void system_sample(NewtonSystem*w,const long double*x,long double*f){
  for(size_t i=0;i<n;i++)ms(arg,i,0,(double)x[i]);
  unsigned slot=flux_depth-1;
  system_inputs[slot]=mh(arg);
- uint64_t line=ak_line;
- feclearexcept(FE_UNDERFLOW);
- uint64_t h=w->fn(mh(arg));
- int underflow=fetestexcept(FE_UNDERFLOW);
- ak_line=line;
+ int underflow;
+ uint64_t h=numerical_invoke(w->fn,mh(arg),&underflow);
  // No collection between return and the private copy. Never dereference
  // a callback result before checking its allocation and exact shape.
  size_t k=gc_count;
@@ -1037,6 +1071,7 @@ static long double system_norm(const long double*f,size_t n){
 }
 
 uint64_t ak_newtonsystem(FluxFn fn,uint64_t xh,uint64_t tolerance,int64_t limit){
+ NumericalFlags saved=numerical_flags();
  Mat*start=mat(xh);
  size_t n=start->r;
  if(!n || n>90 || start->c!=1)fail("AKSOLVER: dimensao de X0 deve estar entre 1 e 90");
@@ -1105,5 +1140,5 @@ uint64_t ak_newtonsystem(FluxFn fn,uint64_t xh,uint64_t tolerance,int64_t limit)
  system_counts[2]=w->jacobians;system_counts[3]=w->solves;system_counts[4]=bytes;
 #endif
  system_release(--flux_depth);
- return mh(out);
+ return numerical_return(saved,mh(out));
 }
