@@ -91,3 +91,17 @@ Mediana e desvio absoluto mediano (MAD) em µs. Erros máximos em norma ∞ e di
 | 90 | lenta | LU_reuso | 57.598 | 0.100 | — | 0.000e+00 | 0.000e+00 | 0.000e+00 | 0.000e+00 | 327712 | 0 | 1920 |
 | 90 | lenta | Jacobi | 121570.105 | 196.956 | 2545 | 2.034e-11 | 2.260e-13 | 2.055e-11 | 2.537e-15 | 67024 | 4410 | 1920 |
 | 90 | lenta | Gauss-Seidel | 63293.145 | 45.434 | 1320 | 1.006e-11 | 1.117e-13 | 1.997e-11 | 2.439e-15 | 67024 | 4410 | 1920 |
+
+
+## Condicionamento e erro direto
+
+[CT-2746 e CT-2747](cenarios/CEN-171.md#ct-2746) executam as duas tolerâncias em cada programa desde a860010. A primeira chamada preserva o teste anterior. A segunda mede o efeito de uma tolerância menos estrita. A saída de 1e−12 excede o alvo de erro direto de 2e−11 em ambos os sistemas. Esse alvo continua obrigatório na primeira chamada.
+
+| CT | Tol | Erro direto ∞ | Resíduo ∞ | Resíduo normalizado máximo | Limite derivado |
+|---|---:|---:|---:|---:|---:|
+| CT-2746 | 1e-14 | 9.632294962e-13 | 1.930455795e-12 | 4.850391445e-15 | 3.980000000e-12 |
+| CT-2746 | 1e-12 | 9.611067497e-11 | 1.912615621e-10 | 4.805566888e-13 | 3.980000001e-10 |
+| CT-2747 | 1e-14 | 9.725553696e-13 | 1.939781669e-12 | 4.873823288e-15 | 3.980000000e-12 |
+| CT-2747 | 1e-12 | 9.704992365e-11 | 1.931350635e-10 | 4.852639786e-13 | 3.980000001e-10 |
+
+As duas chamadas exigem resíduo normalizado por linha ≤ t, com t igual à Tol de cada chamada. O oráculo usa frações sobre a saída Double. Como ‖A⁻¹‖∞ = 1, ‖A‖∞ = ‖B‖∞ = 199 e ‖x*‖∞ = 1, o erro direto E satisfaz E ≤ R = ‖Ax−B‖∞ ≤ t(398+199E). Logo E ≤ R ≤ 398t/(1−199t). Para 1e−14 também vale o critério original de 2e−11 por componente (absoluto e relativo). O limite analítico é específico destas matrizes.
