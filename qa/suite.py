@@ -991,8 +991,11 @@ for original in cases.copy():
     if scenario==171 and c['name'] in ('slow','slow_alt'):
         a,b,x0,_,want=c['jacobi']
         c['jacobi']=(a,b,x0,1e-14,want)
-        c['source']=c['source'].replace('1e-12','1e-14')
-        c['goal']='Conferir precisão em sistema lento com condição 199'
+        # Keep both calls in one program, tight first, without changing Jacobi.
+        c['source']=program(jac_body(a,b,x0,1e-14,c['limit']).replace('Fcc_JACOBI','Fcc_GAUSSSEIDEL')
+                            +expr('Fcc_GAUSSSEIDEL($VT_A,$VT_B,$VT_X0,1e-12,4000)'),GAUSS)
+        c['conditioned']=True
+        c['goal']='Medir erro direto e resíduo para Tol=1e-14 e 1e-12 com condição 199'
     if scenario==173 and c['name']=='lower': c['goal']='Resolver triangular inferior com limite de dois passos'
     cases.append(c)
 
@@ -1068,6 +1071,27 @@ $VT_B[{edge}]={scale};
                              chain=(n,step,edge,scale))
 
 
+def verify_conditioned(data,out):
+    # For these two matrices ||A^-1||_inf=1, so ||e||_inf <= ||r||_inf.
+    # With |x*|=1 and each absolute row sum 199, the backward limit t
+    # implies ||e||_inf <= 398t/(1-199t). Use exact binary rationals.
+    tight,standard=out.splitlines()
+    verify_jacobi(data,tight)
+    a,b,_,_,want=data
+    F=fractions.Fraction
+    for line,tol in [(tight,1e-14),(standard,1e-12)]:
+        x=list(map(F,json.loads(line)))
+        assert len(x)==2
+        t=F(tol)
+        error=max(abs(v-F(w)) for v,w in zip(x,want))
+        residual=F(0)
+        for row,rhs in zip(a,b):
+            terms=[v*k for v,k in zip(x,row)]
+            r=abs(sum(terms)-rhs)
+            assert r<=t*(abs(rhs)+sum(map(abs,terms)))
+            residual=max(residual,r)
+        assert error<=residual<=398*t/(1-199*t), (error,residual,tol)
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -1088,7 +1112,8 @@ def run(c):
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
                 if 'exact_triangular' in c: verify_triangular(c['exact_triangular'],out)
-                if 'jacobi' in c: verify_jacobi(c['jacobi'],out)
+                if c.get('conditioned'): verify_conditioned(c['jacobi'],out)
+                elif 'jacobi' in c: verify_jacobi(c['jacobi'],out)
                 if 'zero_bound' in c:
                     for v,w in zip(json.loads(out),c['jacobi'][-1]):
                         assert abs(v)<=c['zero_bound'] if w==0 else v==w, out
