@@ -1,0 +1,55 @@
+PASS: UF210/vector_control_before
+FAIL: UF210/vector_vector_before — runtime: rc 0, expected 2; stderr='', stdout='[-800]\n'
+PASS: UF211/vector_vector_after
+PASS: UF212/vector_vector_during
+PASS: UF213/vector_vector_inner_zero
+FAIL: UF210/vector_newton_before — runtime: rc 0, expected 2; stderr='', stdout='[-800]\n'
+PASS: UF211/vector_newton_after
+PASS: UF212/vector_newton_during
+PASS: UF213/vector_newton_inner_zero
+FAIL: UF210/vector_bisection_before — runtime: rc 0, expected 2; stderr='', stdout='[-800]\n'
+PASS: UF211/vector_bisection_after
+PASS: UF212/vector_bisection_during
+PASS: UF213/vector_bisection_inner_zero
+FAIL: UF210/vector_secant_before — runtime: rc 0, expected 2; stderr='', stdout='[-800]\n'
+PASS: UF211/vector_secant_after
+PASS: UF212/vector_secant_during
+PASS: UF213/vector_secant_inner_zero
+PASS: UF210/vector_deriv_before
+PASS: UF211/vector_deriv_after
+FAIL: UF212/vector_deriv_during — runtime: rc 2, expected 0; stderr='Akade runtime: AKSOLVER: possivel underflow no callback\nAKD_RUNTIME /tmp/akd-qa-7990nzjb/case.akd:3: AKSOLVER: possivel underflow no callback\n', stdout=''
+PASS: UF210/vector_simpson_before
+PASS: UF211/vector_simpson_after
+FAIL: UF212/vector_simpson_during — runtime: rc 2, expected 0; stderr='Akade runtime: AKSOLVER: possivel underflow no callback\nAKD_RUNTIME /tmp/akd-qa-w1yvm3vy/case.akd:3: AKSOLVER: possivel underflow no callback\n', stdout=''
+PASS: UF210/vector_trapezoid_before
+PASS: UF211/vector_trapezoid_after
+FAIL: UF212/vector_trapezoid_during — runtime: rc 2, expected 0; stderr='Akade runtime: AKSOLVER: possivel underflow no callback\nAKD_RUNTIME /tmp/akd-qa-9yjdo3bv/case.akd:3: AKSOLVER: possivel underflow no callback\n', stdout=''
+PASS: UF210/scalar_control_before
+FAIL: UF210/scalar_vector_before — runtime: rc 0, expected 2; stderr='', stdout='-800\n'
+PASS: UF211/scalar_vector_after
+PASS: UF212/scalar_vector_during
+PASS: UF213/scalar_vector_inner_zero
+FAIL: UF210/scalar_newton_before — runtime: rc 0, expected 2; stderr='', stdout='-800\n'
+PASS: UF211/scalar_newton_after
+PASS: UF212/scalar_newton_during
+PASS: UF213/scalar_newton_inner_zero
+FAIL: UF210/scalar_bisection_before — runtime: rc 0, expected 2; stderr='', stdout='-800\n'
+PASS: UF211/scalar_bisection_after
+PASS: UF212/scalar_bisection_during
+PASS: UF213/scalar_bisection_inner_zero
+FAIL: UF210/scalar_secant_before — runtime: rc 0, expected 2; stderr='', stdout='-800\n'
+PASS: UF211/scalar_secant_after
+PASS: UF212/scalar_secant_during
+PASS: UF213/scalar_secant_inner_zero
+PASS: UF210/scalar_deriv_before
+PASS: UF211/scalar_deriv_after
+FAIL: UF212/scalar_deriv_during — runtime: rc 2, expected 0; stderr='Akade runtime: AKSOLVER: underflow na amostra\nAKD_RUNTIME /tmp/akd-qa-mj1dv3gs/case.akd:3: AKSOLVER: underflow na amostra\n', stdout=''
+PASS: UF210/scalar_simpson_before
+PASS: UF211/scalar_simpson_after
+FAIL: UF212/scalar_simpson_during — runtime: rc 2, expected 0; stderr='Akade runtime: AKSOLVER: underflow na amostra\nAKD_RUNTIME /tmp/akd-qa-6uf1rwx3/case.akd:3: AKSOLVER: underflow na amostra\n', stdout=''
+PASS: UF210/scalar_trapezoid_before
+PASS: UF211/scalar_trapezoid_after
+FAIL: UF212/scalar_trapezoid_during — runtime: rc 2, expected 0; stderr='Akade runtime: AKSOLVER: underflow na amostra\nAKD_RUNTIME /tmp/akd-qa-bvy32rux/case.akd:3: AKSOLVER: underflow na amostra\n', stdout=''
+SUMMARY: 2950 / 2964 passed; failures: 14
+memory: qa/test-memory-sanitized.c:238: main: Assertion `fetestexcept(FE_ALL_EXCEPT)==initial_flags' failed.
+Aborted (core dumped)

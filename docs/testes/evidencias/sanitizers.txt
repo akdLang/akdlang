@@ -29,3 +29,12 @@ PASS GaussSeidel sweeps cycle and GC
 Newton multivariável 76f80a242a1c5432a31c05a1dc224b9c523a617a (novos casos)
 PASS NewtonSystem analytic Jacobian
 PASS NewtonSystem evaluation counts and stress
+
+BUG-AKSOLVER-002 f8324e98953ff673ee19f3ac95012beaae435612 (novos casos)
+PASS UF214 caller flags preserved
+PASS UF214 independent samples isolated
+PASS UF215 fenv save
+PASS UF215 fenv restore
+PASS UF215 fenv sample_save
+PASS UF215 fenv sample_clear
+PASS UF215 fenv sample_restore

@@ -1,0 +1,24 @@
+PASS AKSOLVER secant
+PASS AKSOLVER Newton
+PASS AKSOLVER bisection
+PASS AKFLUX numerical kernels
+PASS interior pointer retained
+PASS string alias retained
+PASS GMP limbs reclaimed during repeated collection
+PASS complete unreachable reclamation
+PASS normal exit cleanup
+PASS Gauss pivot and GC
+PASS Jordan pivot RREF rank and GC
+PASS LU reuse identity alignment and GC
+PASS Jacobi synchronous updates and GC
+PASS BUG001 Jacobi forced block and sweep count
+PASS GaussSeidel sweeps cycle and GC
+PASS NewtonSystem analytic Jacobian
+PASS NewtonSystem evaluation counts and stress
+PASS UF214 caller flags preserved
+PASS UF214 independent samples isolated
+PASS UF215 fenv save
+PASS UF215 fenv restore
+PASS UF215 fenv sample_save
+PASS UF215 fenv sample_clear
+PASS UF215 fenv sample_restore

@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**209 cenários e 3.079 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**215 cenários e 3.138 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.079 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.138 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -314,3 +314,16 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-207](cenarios/CEN-207.md) | Mil chamadas nativas e cópia independente | 1 |
 | [CEN-208](cenarios/CEN-208.md) | IntelliSense e assinatura | 1 |
 | [CEN-209](cenarios/CEN-209.md) | Comparação com Gauss e LU | 1 |
+
+## Indicadores de ponto flutuante
+
+[BUG-AKSOLVER-002](bug002.md) · 59 verificações adicionais
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-210](cenarios/CEN-210.md) | Underflow anterior à chamada | 16 |
+| [CEN-211](cenarios/CEN-211.md) | Underflow posterior à chamada | 14 |
+| [CEN-212](cenarios/CEN-212.md) | Zero externo exato | 14 |
+| [CEN-213](cenarios/CEN-213.md) | Underflow no solver interno | 8 |
+| [CEN-214](cenarios/CEN-214.md) | Indicadores do chamador e amostras independentes | 2 |
+| [CEN-215](cenarios/CEN-215.md) | Falhas da biblioteca de ponto flutuante | 5 |

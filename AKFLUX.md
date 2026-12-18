@@ -73,3 +73,7 @@ Cada lote calcula 500.000 derivadas em x=1 com h=0,125 (n=0 no CSV) ou 1.000.000
 | Trapézios, n=1.000.000 | 20,283 ms | 22,668 ms |
 
 Os intervalos interquartis dos dois integradores se sobrepõem para um milhão de subdivisões em ambas as funções. A diferença observada não permite apontar um vencedor em velocidade.
+
+## Aninhamento com AKSOLVER
+
+Cada amostra de derivação ou integração inicia com FE_UNDERFLOW limpo. O runtime preserva os indicadores do chamador ao retornar do método. Uma amostra interna com underflow descartado não invalida o zero matemático devolvido por um callback externo de AKSOLVER. AKFLUX mantém sua política de validação de valores finitos e de faixa do resultado. Veja [testes de isolamento e medições](docs/testes/bug002.md).

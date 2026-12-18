@@ -346,3 +346,9 @@ Com k atualizações completas sem interrupção, são 1+k(2n+1) chamadas direta
 - Um resíduo pequeno não limita sozinho o erro direto, especialmente perto de raízes múltiplas. O solver não certifica continuidade, unicidade, existência ou inexistência de raízes. Um zero por cancelamento dentro do callback pode ser indistinguível de um zero matemático.
 
 [Relatório técnico e benchmark](docs/testes/newton-system.md) · [Exemplo](examples/nonlinear-system.akd)
+
+### Indicadores de ponto flutuante e aninhamento
+
+Newton escalar e vetorial, bisseção e secante avaliam o callback com FE_UNDERFLOW limpo. Ao terminar a amostra, verificam o indicador próprio e recuperam o estado anterior. Uma chamada numérica interna de AKSOLVER com callback ou de AKFLUX restaura os indicadores do chamador antes de devolver o resultado. Isso preserva um underflow anterior à chamada interna e impede que uma operação interna descartada invalide um zero exato externo.
+
+O diagnóstico é conservador no escopo de **uma mesma avaliação**. Se o programador calcular um valor com underflow e retornar zero em outra componente dessa avaliação, o runtime não consegue provar a origem do zero. A política não recupera informação já perdida por arredondamento, nem certifica expressões arbitrárias. Consulte [BUG-AKSOLVER-002](docs/testes/bug002.md).
