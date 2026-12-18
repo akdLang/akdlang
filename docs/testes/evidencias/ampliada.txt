@@ -2620,3 +2620,17 @@ PASS: Jacobi compilacao/extra
 PASS: Jacobi memoria/compare
 PASS: Jacobi memoria/reuse
 PASS: Jacobi memoria/initial_copy
+
+BUG-AKSOLVER-001 3be226ef4e0d9ad29a9e7014a0005d96df39ee1d (novos casos)
+PASS: BUG001 triangular/reported
+PASS: BUG001 triangular/two
+PASS: BUG001 triangular/three
+PASS: BUG001 triangular/lower
+PASS: BUG001 triangular/scaled
+PASS: BUG001 triangular/tiny_rhs
+PASS: BUG001 triangular/negative
+PASS: BUG001 triangular/chain
+PASS: BUG001 blocos/interleaved
+PASS: BUG001 blocos/extreme_decay
+PASS: BUG001 blocos/tiny_decay
+PASS: BUG001 blocos/pure

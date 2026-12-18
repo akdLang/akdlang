@@ -1,0 +1,9 @@
+FAIL: BUG001 triangular/reported — runtime: ([0, -1, 1], [1, -1, 1], [-1.0, 0.0, 0.0])
+FAIL: BUG001 triangular/two — runtime: rc 0, expected 2; stderr='', stdout='[0, -1, 1]\n'
+FAIL: BUG001 triangular/three — runtime: ([0, -1, 1], [1, -1, 1], [-1.0, 0.0, 0.0])
+FAIL: BUG001 triangular/lower — runtime: ([1, -1, 0], [1, -1, 1], [0.0, 0.0, -1.0])
+FAIL: BUG001 triangular/scaled — runtime: ([0, -1, 1], [1, -1, 1], [-1e-150, 0.0, 0.0])
+FAIL: BUG001 triangular/tiny_rhs — runtime: ([0, -1e-100, 1e-100], [1e-100, -1e-100, 1e-100], [-1e-100, 0.0, 0.0])
+FAIL: BUG001 triangular/negative — runtime: ([0, 1, -1], [-1, 1, -1], [1.0, 0.0, 0.0])
+FAIL: BUG001 triangular/chain — runtime: ([1e+30, 0, -2, 2], [-2, 2, -2, 2], [1e+30, -2.0, 0.0, 0.0])
+SUMMARY: 2557 / 2565 passed; failures: 8

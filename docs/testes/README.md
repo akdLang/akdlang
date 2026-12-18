@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**166 cenários e 2.718 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**169 cenários e 2.731 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 2.718 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 2.731 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -255,3 +255,8 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-164](cenarios/CEN-164.md) | Reuso, comparação e preservação | 3 |
 | [CEN-165](cenarios/CEN-165.md) | Atualizações e GC | 1 |
 | [CEN-166](cenarios/CEN-166.md) | IntelliSense e assinatura | 1 |
+| [CEN-167](cenarios/CEN-167.md) | Triangulares e falsa convergência | 8 |
+| [CEN-168](cenarios/CEN-168.md) | Blocos homogêneos e escalas extremas | 4 |
+| [CEN-169](cenarios/CEN-169.md) | Contagem de atualizações e GC | 1 |
+
+[Correção e evidências de BUG-AKSOLVER-001](bug001.md)

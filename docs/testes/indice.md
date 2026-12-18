@@ -2721,3 +2721,16 @@
 | [CT-2716](cenarios/CEN-164.md#ct-2716) | CEN-164 | ampliada | initial_copy |
 | [CT-2717](cenarios/CEN-165.md#ct-2717) | CEN-165 | sanitizers | Jacobi synchronous updates and GC |
 | [CT-2718](cenarios/CEN-166.md#ct-2718) | CEN-166 | editor | Jacobi completion hover and signature |
+| [CT-2719](cenarios/CEN-167.md#ct-2719) | CEN-167 | ampliada | reported |
+| [CT-2720](cenarios/CEN-167.md#ct-2720) | CEN-167 | ampliada | two |
+| [CT-2721](cenarios/CEN-167.md#ct-2721) | CEN-167 | ampliada | three |
+| [CT-2722](cenarios/CEN-167.md#ct-2722) | CEN-167 | ampliada | lower |
+| [CT-2723](cenarios/CEN-167.md#ct-2723) | CEN-167 | ampliada | scaled |
+| [CT-2724](cenarios/CEN-167.md#ct-2724) | CEN-167 | ampliada | tiny_rhs |
+| [CT-2725](cenarios/CEN-167.md#ct-2725) | CEN-167 | ampliada | negative |
+| [CT-2726](cenarios/CEN-167.md#ct-2726) | CEN-167 | ampliada | chain |
+| [CT-2727](cenarios/CEN-168.md#ct-2727) | CEN-168 | ampliada | interleaved |
+| [CT-2728](cenarios/CEN-168.md#ct-2728) | CEN-168 | ampliada | extreme_decay |
+| [CT-2729](cenarios/CEN-168.md#ct-2729) | CEN-168 | ampliada | tiny_decay |
+| [CT-2730](cenarios/CEN-168.md#ct-2730) | CEN-168 | ampliada | pure |
+| [CT-2731](cenarios/CEN-169.md#ct-2731) | CEN-169 | sanitizers | sweeps_gc |

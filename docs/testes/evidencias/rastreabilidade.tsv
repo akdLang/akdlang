@@ -2717,3 +2717,16 @@ CEN-164	CT-2715	cenarios/CEN-164.md#ct-2715	qa/suite.py#L905	ampliada.txt#L2621	
 CEN-164	CT-2716	cenarios/CEN-164.md#ct-2716	qa/suite.py#L909	ampliada.txt#L2622	jacobi.txt#L66
 CEN-165	CT-2717	cenarios/CEN-165.md#ct-2717	qa/test-memory-sanitized.c#L109	sanitizers.txt#L21	jacobi.txt#L67
 CEN-166	CT-2718	cenarios/CEN-166.md#ct-2718	qa/test-tools.js#L70	editor.txt#L71	jacobi.txt#L68
+CEN-167	CT-2719	cenarios/CEN-167.md#ct-2719	qa/suite.py#L920	ampliada.txt#L2625	bug001.txt#L1
+CEN-167	CT-2720	cenarios/CEN-167.md#ct-2720	qa/suite.py#L921	ampliada.txt#L2626	bug001.txt#L2
+CEN-167	CT-2721	cenarios/CEN-167.md#ct-2721	qa/suite.py#L922	ampliada.txt#L2627	bug001.txt#L3
+CEN-167	CT-2722	cenarios/CEN-167.md#ct-2722	qa/suite.py#L923	ampliada.txt#L2628	bug001.txt#L4
+CEN-167	CT-2723	cenarios/CEN-167.md#ct-2723	qa/suite.py#L924	ampliada.txt#L2629	bug001.txt#L5
+CEN-167	CT-2724	cenarios/CEN-167.md#ct-2724	qa/suite.py#L925	ampliada.txt#L2630	bug001.txt#L6
+CEN-167	CT-2725	cenarios/CEN-167.md#ct-2725	qa/suite.py#L926	ampliada.txt#L2631	bug001.txt#L7
+CEN-167	CT-2726	cenarios/CEN-167.md#ct-2726	qa/suite.py#L927	ampliada.txt#L2632	bug001.txt#L8
+CEN-168	CT-2727	cenarios/CEN-168.md#ct-2727	qa/suite.py#L946	ampliada.txt#L2633	bug001.txt#L9
+CEN-168	CT-2728	cenarios/CEN-168.md#ct-2728	qa/suite.py#L949	ampliada.txt#L2634	bug001.txt#L10
+CEN-168	CT-2729	cenarios/CEN-168.md#ct-2729	qa/suite.py#L951	ampliada.txt#L2635	bug001.txt#L11
+CEN-168	CT-2730	cenarios/CEN-168.md#ct-2730	qa/suite.py#L953	ampliada.txt#L2636	bug001.txt#L12
+CEN-169	CT-2731	cenarios/CEN-169.md#ct-2731	qa/test-memory-sanitized.c#L144	sanitizers.txt#L24	bug001.txt#L13

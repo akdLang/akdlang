@@ -245,12 +245,12 @@ Seja yᵏ o vetor xᵏ arredondado para Double. Todas as decisões de aceite usa
 
 - rᵢᵏ = Σⱼ Aᵢⱼ yⱼᵏ − Bᵢ.
 - Sᵢᵏ = |Bᵢ| + Σⱼ |Aᵢⱼ yⱼᵏ|.
-- Se Bᵢ ≠ 0, use Hᵢ = 0. Se Bᵢ = 0, Hᵢ guarda o primeiro valor estritamente positivo de Sᵢ observado desde k = 0. Até esse momento Hᵢ = 0. Uma vez definido, ele não cresce com oscilações posteriores.
+- Conecte os índices i e j se Aᵢⱼ ≠ 0 ou Aⱼᵢ ≠ 0. Para cada componente conexa C, fixe Hᵢ = 0 se algum Bⱼ ≠ 0 em C. Caso contrário, fixe Hᵢ = |Aᵢᵢ| min(1, ‖X0_C‖∞).
 - O resíduo normalizado é η = maxᵢ |rᵢᵏ| / max(Sᵢᵏ, Hᵢ).
-- Para a variação, use a referência Cᵢ = |Bᵢ|/|Aᵢᵢ| quando Bᵢ ≠ 0 e Cᵢ = Hᵢ/|Aᵢᵢ| caso contrário. Na transição para k ≥ 1, use Hᵢ conhecido até k−1. A variação é δ = maxᵢ |yᵢᵏ − yᵢᵏ⁻¹| / max(|yᵢᵏ|, |yᵢᵏ⁻¹|, Cᵢ).
+- Para a variação, use a referência Cᵢ = |Bᵢ|/|Aᵢᵢ| quando Bᵢ ≠ 0 e Cᵢ = Hᵢ/|Aᵢᵢ| caso contrário. A variação é δ = maxᵢ |yᵢᵏ − yᵢᵏ⁻¹| / max(|yᵢᵏ|, |yᵢᵏ⁻¹|, Cᵢ).
 - Em ambos os quocientes, 0/0 vale zero. Numerador não nulo com denominador zero não satisfaz o teste.
 
-A referência local mantém uma escala para componentes próximas de zero. Num bloco homogêneo que diminui geometricamente, tanto o resíduo quanto a mudança podem assim tender a zero em relação à escala inicial. Uma linha com termo independente nulo recebe esse tratamento mesmo que outras equações tenham termos independentes grandes. Nenhuma constante absoluta é adicionada ao denominador.
+Apenas blocos homogêneos independentes recebem uma escala fixa. Isso permite que resíduo e variação decaiam geometricamente até zero. O teto unitário limita o efeito de partidas extremas e introduz uma escala absoluta para amplitudes acima de um. Em blocos com algum Bⱼ não nulo, nenhuma linha usa o histórico de X0. Mesmo um acoplamento unilateral mínimo impede a separação. Componentes que tendem a zero nesse bloco podem exigir mais iterações ou esgotar MaxIter. Veja [BUG-AKSOLVER-001](docs/testes/bug001.md).
 
 1. Depois das validações de entrada, se η ≤ Tol em X0, retorne uma cópia com zero atualizações.
 2. Faça no máximo MaxIter atualizações. Aceite quando η ≤ Tol **e** δ ≤ Tol, ou quando todos os resíduos computados forem zero. A última atualização permitida também é avaliada.

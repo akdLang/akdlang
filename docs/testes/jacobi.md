@@ -1,5 +1,7 @@
 # Jacobi · validação e desempenho
 
+> Registro histórico. Consulte a [correção da normalização, do oráculo e da memória](bug001.md).
+
 A revisão 26ce0f7 parte de 29a736c, que integrou a LU pelo PR #9. [Assinatura, normalizações e limitações](../../AKSOLVER.md#jacobi) · [Catálogo](README.md#jacobi) · [CSV com todas as amostras](evidencias/jacobi.csv)
 
 ## Arquitetura e validação

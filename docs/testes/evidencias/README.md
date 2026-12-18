@@ -52,3 +52,5 @@ sha256sum -c SHA256SUMS
 ```
 
 Os hashes cobrem os logs, as capturas e a tabela de rastreabilidade. Servem para conferir a integridade dos arquivos desta revisão.
+
+[BUG-AKSOLVER-001](../bug001.md) · bug001-antes.txt contém as falhas de 98afeba1a1785179ab662301adcd323557ea13c1 com o compilador de 928c980a7bc917a56ffd7c6f4c80b45a343bfb31. bug001.txt reúne as capturas por CT, incluindo a linha do teste C. bug001.csv contém o benchmark de 3be226ef4e0d9ad29a9e7014a0005d96df39ee1d.
