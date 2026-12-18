@@ -30,3 +30,9 @@ test "$rc" = 2 && test ! -s "$dir/out" && test "$(cat "$dir/err")" = 'Akade runt
 echo "PASS UF221 legacy C underflow"
 "$dir/provenance" maps
 echo "PASS UF221 map ownership and signed zero"
+cc -std=c11 "$@" -fno-pie -no-pie qa/test-origin.c "$obj" \
+  -Wl,--wrap=main -lgmp -lm -o "$dir/origin"
+rc=0
+"$dir/origin" >"$dir/out" 2>"$dir/err" || rc=$?
+test "$rc" = 2 && test ! -s "$dir/out" && test "$(cat "$dir/err")" = 'Akade runtime: AKSOLVER: underflow na AKFLUX (ABI sem metadados)' || { cat "$dir/err"; exit 1; }
+echo "PASS UF227 opaque nonzero sample"

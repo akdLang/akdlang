@@ -1433,6 +1433,69 @@ for suffix,body,invalid in [
     cases[-1]['source']='CALL_LIB AKSTAT; CALL_LIB AKCOMPLEX;\n'+cases[-1]['source']
 
 
+# BUG-AKSOLVER-003: the loss occurs before the nonzero callback return.
+# The earlier 80-digit discrete references exclude zero even after removing
+# the constant on [0,1]. All sampled exponentials round to zero in binary64.
+for origin_mode in ('direct','compensated','discard','constant'):
+    for origin_vec in (False,True):
+        for op,invocation in [('deriv',uf_deriv),('simpson','Fcc_SIMPSON("Fcc_IN",0.0,1.0,4)'),
+                              ('trapezoid','Fcc_TRAPEZOID("Fcc_IN",0.0,1.0,4)')]:
+            if op=='deriv' and origin_mode=='compensated':
+                continue
+            if op!='deriv' and origin_mode!='direct':
+                invocation+=' - 1e-120'
+            inner='ret 1e300 * Fcc_EXP($VR_T - 800.0) + 1e-120;'
+            if origin_mode=='discard':
+                inner='Double $VR_LOST=1e300*Fcc_EXP($VR_T-800.0); ret 1e-120;'
+            if origin_mode=='constant':
+                inner='ret 1e-120;'
+            body=(f'Vector $VT_R[1]; $VT_R[0]={invocation}; ret $VT_R;' if origin_vec
+                  else f'ret {invocation};')
+            invalid=origin_mode in ('direct','compensated')
+            uf_case('UF224' if origin_vec else 'UF223',origin_mode+'_'+op,body,invalid,
+                    inner=inner,vector=origin_vec,
+                    goal=('Rejeitar perda anterior ao deslocamento não nulo' if invalid
+                          else 'Preservar a constante independente da perda')+' — '+invocation)
+
+for label,inner,invalid in [
+    ('product','ret (1e-200*1e-200)*1e300 + 1.0;',True),
+    ('division','ret (1e-250/1e200)*1e300 + 1.0;',True),
+    ('power','ret (1e-200 ^ 2.0)+1.0;',True),
+    ('pow_function','ret Fcc_POW(1e-200,2.0)+1.0;',True),
+    ('float_cast','Float $VR_F=1e-60; ret $VR_F+1.0;',True),
+    ('float_product','Float $VR_F=1e-30; ret $VR_F*$VR_F+1.0;',True),
+    ('inexact_subnormal','ret (1e-300/3e10)+1.0;',True),
+    ('exact_subnormal','ret (2.2250738585072014e-308/2.0)+1.0;',False),
+    ('exact_zero','ret (0.0*1e-300)+1.0;',False),
+    ('overwrite_origin','Double $VR_Z=Fcc_EXP(-800.0); $VR_Z=1.0; ret $VR_Z;',False),
+    ('two_losses','Double $VR_Z=Fcc_EXP(-800.0); ret Fcc_EXP(-900.0)+1.0;',True),
+    ('prior_clean','Double $VR_Z=Fcc_EXP(-800.0); ret Fcc_EXP(0.0)+1.0;',False),
+    ('prior_then_product','Double $VR_Z=Fcc_EXP(-800.0); ret 1e-200*1e-200+1.0;',True),
+    ('cell','Vector $VT_A[1]={Fcc_EXP(-800.0)}; ret $VT_A[0]+1.0;',True),
+    ('independent_cell','Vector $VT_A[2]={Fcc_EXP(-800.0),1.0}; ret $VT_A[1];',False),
+    ('native_dot','Vector $VT_A[1]={1e-200}; ret Fcc_DOT($VT_A,$VT_A)+1.0;',True),
+    ('native_matrix','Matrix $VT_A[1][1]={{1e-200}}; Matrix $VT_B=Fcc_MATMUL($VT_A,$VT_A); ret $VT_B[0][0]+1.0;',True),
+    ('native_complex','Complex $VR_C=Fcc_COMPLEX(1e-200,0.0); ret Fcc_REAL(Fcc_CMUL($VR_C,$VR_C))+1.0;',True),
+    ('native_stat','Vector $VT_A[2]={0,1e-200}; ret Fcc_VARIANCE($VT_A)+1.0;',True),
+    ('branch_origin','IF Fcc_EXP(-800.0)==0 :: ret 1.0; ::EIF ret 2.0;',True)]:
+    uf_case('UF225',label,'ret '+uf_deriv+';',invalid,inner=inner,
+            goal=('Sinalizar dependência de underflow em ' if invalid else 'Aceitar resultado independente ou exato em ')+label)
+    cases[-1]['source']='CALL_LIB AKCOMPLEX; CALL_LIB AKSTAT;\n'+cases[-1]['source']
+
+for origin_vec in (False,True):
+    name='vector' if origin_vec else 'scalar'
+    value='1e300*Fcc_EXP(-800.0)+1e-120'
+    origin_body=(f'Vector $VT_R[1]={{{value}}}; ret $VT_R;' if origin_vec else 'ret '+value+';')
+    uf_case('UF226','solver_only_'+name,origin_body,True,vector=origin_vec,
+            goal='Detectar perda direta em callback sem importar AKFLUX')
+    cases[-1]['source']=cases[-1]['source'].replace('CALL_LIB AKFLUX;','')
+    uf_case('UF226','nested_'+name,
+            'Vector $VT_R[1]={'+uf_deriv+'}; ret $VT_R;' if origin_vec else 'ret '+uf_deriv+';',True,
+            inner='ret Fcc_HELP(Fcc_EXP(-800.0));',
+            helper='Double Fcc_HELP(Double $VR_Z) :: ret 1e300*$VR_Z+1e-120; ::EFcc',
+            vector=origin_vec,goal='Preservar marca de origem entre parâmetros, retornos e AKFLUX')
+
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
