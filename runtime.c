@@ -737,3 +737,123 @@ uint64_t ak_luop(uint64_t x,uint64_t y,uint64_t op){
  default:fail("AKSOLVER: operacao LU invalida");return 0;
  }
 }
+
+// Classical Jacobi. Each sweep reads only prev and overwrites the other
+// buffer, which still contains the state two iterations back.
+typedef struct {
+ long double *prev,*next,*reference;
+ uint64_t updates;
+} Jacobi;
+
+static void jacobi_add(long double *sum,long double *correction,long double term){
+ long double s=*sum,t=s+term;
+ *correction+=fabsl(s)>=fabsl(term)?(s-t)+term:(term-t)+s;
+ *sum=t;
+}
+
+// Evaluate the actual Double result. Never round the iteration buffers
+// in place. For zero RHS rows remember the first nonzero local scale.
+static int jacobi_accept(Jacobi*w,const Mat*a,const Mat*b,long double tol,int small_step){
+ size_t n=a->r;
+ int ok=1;
+ for(size_t i=0;i<n;i++){
+  long double rhs=mg(b,i,0),sum=-rhs,corr=0,scale=fabsl(rhs);
+  for(size_t j=0;j<n;j++){
+   long double x=(double)w->prev[j],c=mg(a,i,j),term=c*x;
+   jacobi_add(&sum,&corr,term);
+   scale+=fabsl(term);
+  }
+  if(rhs==0){
+   if(!w->reference[i])w->reference[i]=scale;
+   if(scale<w->reference[i])scale=w->reference[i];
+  }
+  // Recover product roundoff before claiming exact cancellation or
+  // accepting a tolerance close to the precision of the accumulator.
+  if(scale && (sum+corr==0 || tol<64*n*LDBL_EPSILON)){
+   for(size_t j=0;j<n;j++){
+    long double x=(double)w->prev[j],c=mg(a,i,j);
+    jacobi_add(&sum,&corr,fmal(c,x,-(c*x)));
+   }
+  }
+  long double residual=fabsl(sum+corr);
+  if(!isfinite(residual) || !isfinite(scale) ||
+     (residual!=0 && (!small_step || !scale || residual/scale>tol)))ok=0;
+ }
+ return ok;
+}
+
+static const char* jacobi_iterate(Jacobi*w,const Mat*a,const Mat*b,const Mat*x0,
+                                  double tol,uint64_t limit){
+ size_t n=a->r;
+ w->updates=0;
+ for(size_t i=0;i<n;i++){
+  long double scale=0;
+  for(size_t j=0;j<n;j++){
+   double c=mg(a,i,j);
+   if(!isfinite(c))return "AKSOLVER: Jacobi requer coeficientes finitos";
+   scale=fmaxl(scale,fabsl(c));
+  }
+  long double diag=mg(a,i,i);
+  if(diag==0)return "AKSOLVER: Jacobi diagonal nula";
+  if(fabsl(diag)<=8*n*DBL_EPSILON*scale)return "AKSOLVER: Jacobi diagonal numericamente insegura";
+  if(!isfinite(mg(b,i,0)) || !isfinite(mg(x0,i,0)))return "AKSOLVER: Jacobi requer vetores finitos";
+  w->prev[i]=mg(x0,i,0);
+  w->reference[i]=0;
+ }
+ if(jacobi_accept(w,a,b,tol,1))return NULL;
+ while(w->updates<limit){
+  int same=1,cycle=w->updates!=0;
+  int small_step=1;
+  for(size_t i=0;i<n;i++){
+   long double sum=mg(b,i,0),corr=0;
+   for(size_t j=0;j<n;j++)if(i!=j)
+    jacobi_add(&sum,&corr,-mg(a,i,j)*w->prev[j]);
+   long double v=(sum+corr)/mg(a,i,i);
+   if(!isfinite(v) || fabsl(v)>DBL_MAX)return "AKSOLVER: Jacobi overflow ou divergencia";
+   if((v!=0 && (double)v==0) || (v==0 && sum+corr!=0))return "AKSOLVER: Jacobi underflow";
+   if(v!=w->prev[i])same=0;
+   if(cycle && v!=w->next[i])cycle=0;
+   w->next[i]=v;
+   long double x=(double)v,y=(double)w->prev[i];
+   // A local fixed scale avoids both masking by another block and a
+   // constant relative step when an independent block decays to zero.
+   long double rhs=fabsl(mg(b,i,0));
+   long double anchor=(rhs?rhs:w->reference[i])/fabsl(mg(a,i,i));
+   long double norm=fmaxl(anchor,fmaxl(fabsl(x),fabsl(y)));
+   if(norm && fabsl(x-y)/norm>tol)small_step=0;
+  }
+  long double *tmp=w->prev;w->prev=w->next;w->next=tmp;
+  w->updates++;
+  if(jacobi_accept(w,a,b,tol,small_step))return NULL;
+  if(same)return "AKSOLVER: Jacobi estagnacao sem convergencia";
+  if(cycle)return "AKSOLVER: Jacobi oscilacao de periodo dois";
+ }
+ return "AKSOLVER: Jacobi sem convergencia em MaxIter";
+}
+
+#ifdef AK_JACOBI_TEST
+static uint64_t jacobi_updates;
+#endif
+uint64_t ak_jacobi(uint64_t ah,uint64_t bh,uint64_t xh,uint64_t tolerance,int64_t limit){
+ const Mat*a=mat(ah),*b=mat(bh),*x0=mat(xh);
+ square(a);
+ size_t n=a->r;
+ if(b->r!=n || x0->r!=n || b->c!=1 || x0->c!=1)fail("AKSOLVER: dimensoes Jacobi incompativeis");
+ double tol=d(tolerance);
+ if(!isfinite(tol) || tol<=0)fail("AKSOLVER: Jacobi requer tolerancia positiva finita");
+ if(limit<=0)fail("AKSOLVER: Jacobi requer MaxIter positivo");
+ // n <= 90. Charge all three stack arrays against the matrix budget.
+ size_t bytes=3*n*sizeof(long double);
+ if(bytes>MAT_LIMIT-mat_bytes || sizeof(Mat)+n*sizeof(uint64_t)>MAT_LIMIT-mat_bytes-bytes)
+  fail("limite de memoria Jacobi excedido");
+ long double scratch[3*n];
+ Jacobi work={scratch,scratch+n,scratch+2*n,0};
+ const char*error=jacobi_iterate(&work,a,b,x0,tol,(uint64_t)limit);
+#ifdef AK_JACOBI_TEST
+ jacobi_updates=work.updates;
+#endif
+ if(error)fail(error);
+ Mat*out=mat_new(n,1);
+ for(size_t i=0;i<n;i++)ms(out,i,0,(double)work.prev[i]);
+ return mh(out);
+}

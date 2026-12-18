@@ -766,6 +766,152 @@ runtime('LU memoria','limit','Psh >> Fcc_REC(300);','limite de memoria AKTRIX',
         lib=GAUSS+TRIX,extra='Int Fcc_REC(Int $VR_N) :: Matrix $VT_F=Fcc_LU(Fcc_IDENTITY(90)); '
         'IF $VR_N==0 :: ret 0; ::EIF ret Fcc_REC($VR_N-1)+$VT_F[0][0]; ::EFcc')
 
+# Jacobi references use 80-digit direct elimination, independent of the runtime.
+def jacobi_reference(a,b):
+    with decimal.localcontext() as ctx:
+        ctx.prec=80
+        n=len(a)
+        rows=[[decimal.Decimal(v) for v in row+[rhs]] for row,rhs in zip(a,b)]
+        for k in range(n):
+            pivot=max(range(k,n),key=lambda i: abs(rows[i][k]))
+            rows[k],rows[pivot]=rows[pivot],rows[k]
+            for i in range(k+1,n):
+                ratio=rows[i][k]/rows[k][k]
+                for j in range(k,n+1):
+                    rows[i][j]-=ratio*rows[k][j]
+        x=[decimal.Decimal(0)]*n
+        for i in reversed(range(n)):
+            x[i]=(rows[i][-1]-sum(rows[i][j]*x[j] for j in range(i+1,n)))/rows[i][i]
+        return list(map(float,x))
+
+def verify_jacobi(data,out):
+    a,b,x0,tol,want=data
+    x=json.loads(out)
+    assert len(x)==len(want) and all(math.isfinite(v) for v in x)
+    assert all(math.isclose(v,w,abs_tol=2e-11,rel_tol=2e-11) for v,w in zip(x,want)), x
+    F=fractions.Fraction
+    for i,(row,rhs) in enumerate(zip(a,b)):
+        terms=[F(c)*F(v) for c,v in zip(row,x)]
+        residual=abs(sum(terms)-F(rhs))
+        scale=abs(F(rhs))+sum(map(abs,terms))
+        if not rhs:
+            start=sum(abs(F(c)*F(t)) for c,t in zip(row,x0))
+            if not start:
+                start=sum(abs(F(c)*F(t)/F(a[j][j])) for j,(c,t) in enumerate(zip(row,b)))
+            scale=max(scale,start)
+        assert residual<=F(tol)*scale,(i,residual,scale)
+
+def jac_body(a,b,x0,tol,limit):
+    return (md('A',a)+vd('B',b)+vd('X0',x0)+
+            expr(f'Fcc_JACOBI($VT_A,$VT_B,$VT_X0,{tol},{limit})'))
+
+ja=[[10,-1,2],[-1,11,-1],[2,-1,10]]
+jb=[14,18,30]
+for name,goal,a,b,x0,limit in [
+    ('scalar','Resolver 3x = 1 sem truncamento',[[3]],[1],[0],2),
+    ('diagonal','Aceitar resultado exato na última atualização',[[2,0],[0,-4]],[1,3],[0,0],1),
+    ('reference','Resolver o exemplo de referência em até 22 atualizações',ja,jb,[0,0,0],22),
+    ('initial','Preservar estimativa inicial exata',ja,jb,[1,2,3],1),
+    ('initial_close','Aceitar estimativa inicial de resíduo admissível',[[1]],[1],[1+2**-42],1),
+    ('four','Resolver sistema de ordem quatro com sinais mistos',[[5,-1,0,1],[1,6,-1,0],[0,-1,5,1],[1,1,0,4]],[2,-2,5,7],[1,2,3,4],100),
+    ('upper','Usar somente o vetor anterior em triangular superior',[[2,-1,1],[0,1,2],[0,0,1]],[3,8,3],[0,0,0],3),
+    ('lower','Distinguir Jacobi de atualização em ordem sequencial',[[1,0],[1,1]],[1,2],[0,0],2),
+    ('not_dominant','Aceitar convergência sem dominância diagonal estrita',[[1,2],[0.2,1]],[5,2.2],[0,0],200),
+    ('slow','Manter oscilações amortecidas até a convergência',[[100,99],[99,100]],[199,199],[0,0],4000),
+    ('slow_alt','Aceitar convergência lenta com sinais alternados',[[100,-99],[-99,100]],[199,-199],[1,1],4000),
+    ('row_zero','Tratar uma linha de termo independente nulo',[[2,-1],[-1,2]],[0,3],[0,0],100),
+    ('near_zero','Preservar componente da solução próxima de zero',[[4,1],[1,3]],[1+2**-40,3],[0,0],100),
+    ('homogeneous','Aceitar aproximação geométrica de zero',[[2,-1],[-1,2]],[0,0],[1,2],100),
+    ('homogeneous_alt','Aceitar decaimento com alternância de sinais',[[2,1],[1,2]],[0,0],[2,2],100),
+    ('all_zero','Aceitar zero sem divisão por escala nula',[[2,1],[1,2]],[0,0],[0,0],1),
+    ('block','Isolar subsistema homogêneo de um bloco não homogêneo',[[2,-1,0],[-1,2,0],[0,0,3]],[0,0,9],[1,2,0],100),
+    ('tiny_block','Aceitar decaimento geométrico ao lado de solução de escala mínima',[[2,1,0],[1,2,0],[0,0,1]],[0,0,1e-300],[1,1,0],100),
+    ('block_scale','Preservar a escala local do bloco homogêneo',[[2,1,0],[1,2,0],[0,0,1]],[0,0,1e200],[1,1,1e200],100),
+    ('tiny','Aceitar diagonal minúscula bem escalada',[[1e-300,0],[0,-1e-300]],[1e-300,1e-300],[0,0],2),
+    ('huge','Resolver sistema com coeficientes grandes',[[1e300,0],[0,-1e300]],[1e300,1e300],[0,0],2),
+    ('mixed','Tratar escalas de linhas heterogêneas',[[1e-300,2e-301],[1e299,1e300]],[1.4e-300,2.1e300],[0,0],100),
+    ('largest','Preservar maior Double representável',[[1]],[1.7976931348623157e308],[0],1),
+]:
+    want=jacobi_reference(a,b)
+    case('Jacobi solucao',name,jac_body(a,b,x0,1e-12,limit),lib=GAUSS)
+    cases[-1].update(jacobi=(a,b,x0,1e-12,want),goal=goal,limit=limit)
+
+for n in [10,30,60,90]:
+    # The dense fixture from Gauss has a reversed diagonal. Build a new one.
+    a=[[n+2 if i==j else 1 for j in range(n)] for i in range(n)]
+    b=[(n+1)*(i+1)+n*(n+1)//2 for i in range(n)]
+    body=f"""Matrix $VT_A[{n}][{n}]; Vector $VT_B[{n}]; Vector $VT_X0[{n}];
+Int $VR_I; Int $VR_J;
+FOR $VR_I=0; $VR_I<{n}; $VR_I++ ::
+ FOR $VR_J=0; $VR_J<{n}; $VR_J++ :: $VT_A[$VR_I][$VR_J]=1; ::EFOR
+ $VT_A[$VR_I][$VR_I]={n+2}; $VT_B[$VR_I]={n+1}*($VR_I+1)+{n*(n+1)//2};
+::EFOR
+"""
+    case('Jacobi densa','dense_'+str(n),body+expr('Fcc_JACOBI($VT_A,$VT_B,$VT_X0,1e-14,5000)'),lib=GAUSS)
+    cases[-1].update(jacobi=(a,b,[0]*n,1e-14,list(range(1,n+1))),limit=5000,
+                     goal=f'Conferir todas as {n} componentes da solução densa')
+
+for name,goal,a,b,x0,tol,limit,msg in [
+    ('last','Recusar uma atualização a menos que a referência',ja,jb,[0,0,0],1e-12,21,'MaxIter'),
+    ('not_sequential','Rejeitar solução sequencial em uma única atualização',[[1,0],[1,1]],[1,2],[0,0],1e-12,1,'MaxIter'),
+    ('divergent','Esgotar o limite em sistema invertível divergente',[[1,2],[2,1]],[3,3],[0,0],1e-12,30,'MaxIter'),
+    ('cycle','Detectar período dois exato em matriz singular',[[1,1],[1,1]],[2,2],[0,0],1e-12,10,'oscilacao'),
+    ('inconsistent','Diagnosticar ausência de convergência em sistema incompatível',[[1,1],[1,1]],[1,2],[0,0],1e-12,10,'MaxIter'),
+    ('false_step','Recusar passo global pequeno com resíduo local elevado',[[1,0,0],[0,2,-1],[0,-1,2]],[1e200,1,1],[1e200,0,0],1e-12,1,'MaxIter'),
+    ('false_zero','Impedir que outra escala esconda erro homogêneo',[[1,0,0],[0,2,-1],[0,-1,2]],[1e200,0,0],[1e200,1,1],1e-12,1,'MaxIter'),
+    ('stagnation','Exigir resíduo do Double arredondado em 3x = 1',[[3]],[1],[0],1e-20,10,'estagnacao'),
+    ('rounding','Rejeitar subnormal com resíduo excessivo',[[3e23]],[1e-300],[0],1e-12,10,'estagnacao'),
+    ('zero_diag','Recusar diagonal nula sem reordenar equações',[[0,1],[1,1]],[1,2],[0,0],1e-12,10,'diagonal nula'),
+    ('unsafe','Recusar diagonal insegura mesmo em triangular invertível',[[1e-20,1],[0,1]],[1,1],[0,0],1e-12,10,'insegura'),
+    ('rect','Recusar matriz retangular',[[1,2]],[1],[0],1e-12,10,'quadrada'),
+    ('rhs','Validar comprimento de B',[[1]],[1,2],[0],1e-12,10,'dimensoes'),
+    ('start','Validar comprimento de X0',[[1]],[1],[0,0],1e-12,10,'dimensoes'),
+    ('overflow','Detectar resultado maior que Double',[[1e-300]],[1e300],[0],1e-12,10,'overflow'),
+    ('underflow','Detectar arredondamento destrutivo para zero',[[1e300]],[1e-300],[0],1e-12,10,'underflow'),
+]:
+    runtime('Jacobi diagnostico',name,jac_body(a,b,x0,tol,limit),msg,lib=GAUSS)
+    cases[-1]['goal']=goal
+for name,field,invalid,msg in [
+    ('tol_zero',3,0,'tolerancia'),('tol_negative',3,-1,'tolerancia'),
+    ('tol_nan',3,'0.0/0.0','tolerancia'),('tol_inf',3,'1.0/0.0','tolerancia'),
+    ('zero_limit',4,0,'MaxIter positivo'),('negative_limit',4,-1,'MaxIter positivo'),
+    ('a_nan',0,[['0.0/0.0']],'coeficientes finitos'),('a_inf',0,[['1.0/0.0']],'coeficientes finitos'),
+    ('b_nan',1,['0.0/0.0'],'vetores finitos'),('b_inf',1,['1.0/0.0'],'vetores finitos'),
+    ('x_nan',2,['0.0/0.0'],'vetores finitos'),('x_inf',2,['1.0/0.0'],'vetores finitos'),
+]:
+    params=[[[1]],[1],[0],1e-12,10]
+    params[field]=invalid
+    runtime('Jacobi entradas',name,jac_body(*params),msg,lib=GAUSS)
+    cases[-1]['goal']=f'Recusar {["A","B","X0","Tol","MaxIter"][field]} = {invalid}'
+
+jprefix=md('A',[[1,0],[1,1]])+vd('B',[1,2])+vd('X0',[0,0])
+jargs=['$VT_A','$VT_B','$VT_X0','1e-12','2']
+def jcall(args): return 'Fcc_JACOBI('+','.join(args)+')'
+for name,lib,arguments,msg in [
+    ('import','',jargs,'importe CALL_LIB AKSOLVER'),
+    ('matrix',GAUSS,['$VT_B']+jargs[1:],'tipos incompativeis'),
+    ('vector',GAUSS,[jargs[0],jargs[0]]+jargs[2:],'tipos incompativeis'),
+    ('initial',GAUSS,jargs[:2]+['$VT_A']+jargs[3:],'tipos incompativeis'),
+    ('tol',GAUSS,jargs[:3]+['$VT_B','2'],'tipos incompativeis'),
+    ('maxiter',GAUSS,jargs[:4]+['2.5'],'Int para MaxIter'),
+    ('missing',GAUSS,jargs[:-1],"esperado ','"),
+    ('extra',GAUSS,jargs+['2'],"esperado ')'"),
+]:
+    case('Jacobi compilacao',name,jprefix+expr(jcall(arguments)),lib=lib,compile_error=True,err=msg)
+    cases[-1]['goal']='Validar a rejeição de '+jcall(arguments)+(' sem importação' if not lib else '')
+for name,goal,body,expected in [
+    ('compare','Comparar com Gauss, Gauss-Jordan e LU',expr(jcall(jargs))+expr('Fcc_SOLVE($VT_A,$VT_B)')+
+     expr('Fcc_GAUSSJORDAN($VT_A,$VT_B)')+expr('Fcc_LUSOLVE(Fcc_LU($VT_A),$VT_B)'),'[1, 1]\n'*4),
+    ('reuse','Preservar A, B, X0 e resultados independentes após mil chamadas',
+     'Vector $VT_X='+jcall(jargs)+'; Vector $VT_Y; Int $VR_I; FOR $VR_I=0; $VR_I<1000; $VR_I++ :: $VT_Y='+
+     jcall(jargs)+'; ::EFOR $VT_X[0]=9; '+expr('$VT_Y')+expr('$VT_A')+expr('$VT_B')+expr('$VT_X0'),
+     '[1, 1]\n[[1, 0], [1, 1]]\n[1, 2]\n[0, 0]\n'),
+    ('initial_copy','Devolver objeto independente mesmo com estimativa inicial exata',
+     'Vector $VT_Z[2]={1,1}; Vector $VT_X=Fcc_JACOBI($VT_A,$VT_B,$VT_Z,1e-12,1); $VT_X[0]=9; '+expr('$VT_Z'),'[1, 1]\n'),
+]:
+    case('Jacobi memoria',name,jprefix+body,lib=GAUSS,expected=expected)
+    cases[-1]['goal']=goal
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -785,6 +931,7 @@ def run(c):
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
+                if 'jacobi' in c: verify_jacobi(c['jacobi'],out)
                 if 'lu' in c: check_lu(c['lu'],out)
                 if 'lu_det' in c: assert float(out)==c['lu_det'], out
                 if "reduced" in c: check_reduced(c["reduced"],out)
