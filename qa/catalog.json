@@ -1078,6 +1078,18 @@
     "description": "Trapézios compostos com nome literal de função Double(Double)"
   },
   {
+    "name": "Fcc_NEWTONSYSTEM",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Str Func",
+      "Vector X0",
+      "Double Tol",
+      "Int MaxIter"
+    ],
+    "description": "Newton multivariável com nome literal de função Vector(Vector), Jacobiana centrada e tolerância absoluta por equação."
+  },
+  {
     "name": "Fcc_NEWTON",
     "lib": "AKSOLVER",
     "ret": "Double",

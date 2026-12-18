@@ -1,0 +1,13 @@
+CALL_LIB AKSOLVER;
+Int Fcc_MAIN () ::
+ Vector $VT_X0[2]={3,2};
+ Vector $VT_R=Fcc_NEWTONSYSTEM("Fcc_SYSTEM",$VT_X0,1e-12,100);
+ Psh >> $VT_R \L;
+ ret 0;
+::EFcc
+Vector Fcc_SYSTEM(Vector $VT_X) ::
+ Vector $VT_F[2];
+ $VT_F[0]=$VT_X[0]*$VT_X[0]+$VT_X[1]*$VT_X[1]-25;
+ $VT_F[1]=$VT_X[0]-$VT_X[1]-1;
+ ret $VT_F;
+::EFcc

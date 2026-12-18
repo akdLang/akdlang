@@ -1,11 +1,21 @@
 #define AK_LU_TEST /* Count actual LU factorizations in this direct harness only. */
 #define AK_JACOBI_TEST
+#define AK_SYSTEM_TEST
 #define main akade_runtime_entry_unused
 #include "../runtime.c"
 #undef main
 #include <assert.h>
 static uint64_t flux_square(uint64_t x){return bits(d(x)*d(x));}
 static uint64_t solver_poly(uint64_t x){return bits(d(x)*d(x)-2);}
+static uintptr_t ns_roots[3];
+static uint64_t ns_circle(uint64_t h){
+ // Force collection while the isolated callback input is only a native root.
+ ak_gc_point((uintptr_t)ns_roots);
+ double x=mg(mat(h),0,0),y=mg(mat(h),1,0);
+ Mat*f=mat_new(2,1);
+ ms(f,0,0,x*x+y*y-25);ms(f,1,0,x-y-1);
+ return mh(f);
+}
 int main(void){
  double sec=d(ak_solver(solver_poly,bits(0),bits(2),100,2,bits(1e-12)));
  assert(fabs(sec-sqrt(2))<1e-12 && fabs(sec*sec-2)<1e-12 && !flux_depth);
@@ -183,4 +193,32 @@ int main(void){
  assert(w.prev[0]==1 && w.prev[1]==1 && w.next[0]==-1 && w.next[1]==-1);
  gc_finish();assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
  puts("PASS GaussSeidel sweeps cycle and GC");
+ // Compare all four partials at a non-root with the analytic Jacobian.
+ ak_stack_top=(uintptr_t)(ns_roots+3);
+ numerical_enter(1);
+ NewtonSystem test={.n=2,.fn=ns_circle};
+ long double point[]={3,2},fx[2],jac[4],scale[2],plus[2],minus[2];
+ system_sample(&test,point,fx);
+ system_jacobian(&test,point,fx,jac,scale,plus,minus);
+ const long double want[]={6,4,1,-1};
+ for(int k=0;k<4;k++)assert(fabsl(jac[k]-want[k])<1e-8L);
+ assert(point[0]==3 && point[1]==2 && test.samples==5 && test.jacobians==1);
+ flux_depth--;
+ puts("PASS NewtonSystem analytic Jacobian");
+ ns_roots[0]=ak_matnew(2,1);
+ ms(mat(ns_roots[0]),0,0,3);ms(mat(ns_roots[0]),1,0,2);
+ for(int i=0;i<1000;i++){
+  ns_roots[1]=ak_newtonsystem(ns_circle,ns_roots[0],bits(1e-12),100);
+  ak_gc_point((uintptr_t)ns_roots);
+  assert(system_counts[0]==5 && system_counts[1]==26);
+  assert(system_counts[2]==5 && system_counts[3]==5);
+  assert(gc_count==2 && gc_bytes==mat_bytes && !flux_depth);
+  assert(mg(mat(ns_roots[1]),0,0)==4 && mg(mat(ns_roots[1]),1,0)==3);
+ }
+ ns_roots[2]=ak_newtonsystem(ns_circle,ns_roots[1],bits(1e-12),1);
+ assert(ns_roots[1]!=ns_roots[2] && !system_counts[0] && system_counts[1]==1);
+ assert(!system_counts[2] && !system_counts[3]);
+ gc_finish();
+ assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS NewtonSystem evaluation counts and stress");
 }

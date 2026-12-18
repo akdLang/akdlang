@@ -109,7 +109,7 @@ struct Compiler {
  bool advEnabled(const string& s){auto it=ab.find(s);return it!=ab.end()&&(it->second.op<32?complexlib:maglib);}
  bool sciEnabled(const string& s){auto it=sb.find(s);if(it==sb.end())return false;int op=it->second.op;return op<32?statlib:op<64?randlib:problib;}
  const map<string,int> fluxOps={{"Fcc_DERIV",0},{"Fcc_SIMPSON",1},{"Fcc_TRAPEZOID",2}};
- const map<string,int> solverOps={{"Fcc_NEWTON",0},{"Fcc_BISECTION",1},{"Fcc_SECANT",2},{"Fcc_JACOBI",3},{"Fcc_GAUSSSEIDEL",4}};
+ const map<string,int> solverOps={{"Fcc_NEWTON",0},{"Fcc_BISECTION",1},{"Fcc_SECANT",2},{"Fcc_JACOBI",3},{"Fcc_GAUSSSEIDEL",4},{"Fcc_NEWTONSYSTEM",5}};
  Ty iterativeCall(uint64_t target){
   // Keep earlier operands rooted on the generated stack during nested calls.
   for(Ty expected:{M,V,V,D}){
@@ -120,6 +120,31 @@ struct Compiler {
   need(")");
   a.emit({0x49,0x89,0xc0,0x59,0x5a,0x5e,0x5f}); // r8=limit, pop rcx,rdx,rsi,rdi
   rt(target);return V;
+ }
+ int callbackBridge(int target){
+  int bridge=a.label(),resume=a.label();
+  a.jmp(resume);a.mark(bridge);
+  // SysV uint64_t(uint64_t) -> Akade stack argument, bits returned in RAX.
+  a.emit({0x57});a.call(target);a.emit({0x59,0xc3});
+  a.mark(resume);
+  return bridge;
+ }
+ Ty systemCall(){
+  auto fn=funcs.find(t[p].s);
+  if(!t[p].literal || fn==funcs.end() || fn->second.ty!=V ||
+     fn->second.args.size()!=1 || fn->second.args.front()!=V)
+   err("AKSOLVER requer nome literal de funcao Vector(Vector)");
+  ++p;
+  for(Ty expected:{V,D}){
+   need(",");size_t start=p;Ty actual=expr();convert(actual,expected,start);
+   a.emit({0x50});
+  }
+  need(",");if(expr()!=I)err("AKSOLVER requer Int para MaxIter");
+  need(")");
+  int bridge=callbackBridge(fn->second.label);
+  // rcx=limit, rdx=tolerance, rsi=initial vector, rdi=callback.
+  a.emit({0x48,0x89,0xc1,0x5a,0x5e,0x48,0x8d,0x3d});a.rel(bridge);
+  rt(AK_NEWTONSYSTEM);return V;
  }
  Ty numericalCall(int op,bool solving){
   bool third=solving && op;
@@ -137,11 +162,7 @@ struct Compiler {
    a.emit({0x48,0x89,0xc1}); // rcx = n
   }else arg(1,0);
   need(")");
-  int bridge=a.label(),resume=a.label();
-  a.jmp(resume);a.mark(bridge);
-  // SysV uint64_t(uint64_t) -> Akade stack argument, bits returned in RAX.
-  a.emit({0x57});a.call(it->second.label);a.emit({0x59,0xc3});
-  a.mark(resume);
+  int bridge=callbackBridge(it->second.label);
   if(third)a.emit({0x41,0x59}); // pop r9 (tolerance)
   a.emit({0x5a,0x5e,0x48,0x8d,0x3d});a.rel(bridge); // rdx, rsi, rdi
   a.emit({0x41,0xb8});a.u32(op);
@@ -153,6 +174,7 @@ struct Compiler {
   if(varToken()){auto v=variable(varIdent());Ty ty=address(v);deref();return ty;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=variable(ident("$VR_"));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
    if(flux&&fluxOps.count(s))return numericalCall(fluxOps.at(s),false);
+   if(solver&&s=="Fcc_NEWTONSYSTEM")return systemCall();
    if(solver&&s=="Fcc_JACOBI")return iterativeCall(AK_JACOBI);
    if(solver&&s=="Fcc_GAUSSSEIDEL")return iterativeCall(AK_GAUSSSEIDEL);
    if(solver&&solverOps.count(s))return numericalCall(solverOps.at(s),true);
