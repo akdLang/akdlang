@@ -1,6 +1,6 @@
-# AKSOLVER — raízes reais e sistemas lineares
+# AKSOLVER — raízes reais, sistemas lineares e não lineares
 
-A biblioteca resolve [sistemas lineares](#sistemas-lineares) e encontra zeros reais de uma função de uma variável. Use uma função determinística, contínua na região pesquisada e, para Newton, diferenciável perto da raiz.
+A biblioteca resolve [sistemas não lineares](#sistemas-não-lineares) com Newton multivariável, resolve [sistemas lineares](#sistemas-lineares) e encontra zeros reais de uma função de uma variável. Use uma função determinística, contínua na região pesquisada e, para Newton, diferenciável perto da raiz.
 
 ## Uso
 
@@ -30,7 +30,7 @@ AKADE_SOLVER_STATS=1 /tmp/aksolver
 | Fcc_BISECTION(nome, a, b, tol, limite) | extremos ordenados a < b | Double |
 | Fcc_SECANT(nome, x0, x1, tol, limite) | duas estimativas distintas, em qualquer ordem | Double |
 
-O nome deve ser uma string literal que identifica uma função Akade Double(Double). Para usar AKMATH, escreva uma função que chame a operação desejada. Pontos e tolerância são convertidos para Double e devem ser finitos. A tolerância absoluta deve ser positiva. O limite é Int de 1 a 100.000. A importação da AKFLUX é dispensável.
+Para os métodos escalares, o nome deve ser uma string literal que identifica uma função Akade Double(Double). Para usar AKMATH, escreva uma função que chame a operação desejada. Pontos e tolerância são convertidos para Double e devem ser finitos. A tolerância absoluta deve ser positiva. O limite é Int de 1 a 100.000. A importação da AKFLUX é dispensável.
 
 ## Matemática e critérios de parada
 
@@ -299,3 +299,50 @@ Diagonal nula ou |Aᵢᵢ| ≤ 8 n DBL_EPSILON maxⱼ |Aᵢⱼ| impede a divisã
 Escrevendo A = D + L + U (diagonal, triangular inferior estrita e superior estrita), a convergência para toda partida equivale em aritmética exata a ρ(−(D+L)⁻¹U) < 1. Dominância diagonal estrita por linhas ou simetria definida positiva são condições suficientes. O runtime não exige essas propriedades nem calcula o espectro. A ordem das equações pode mudar a convergência. Em sistemas mal condicionados, resíduo pequeno pode coexistir com erro grande. Em sistemas singulares compatíveis pode haver aceite sem unicidade.
 
 [Exemplo](examples/gauss-seidel.akd) · [Validação e benchmark](docs/testes/gauss-seidel.md)
+
+## Sistemas não lineares
+
+`Fcc_NEWTONSYSTEM(Str Func, Vector X0, Double Tol, Int MaxIter) -> Vector` aplica Newton clássico a n equações reais em n incógnitas, com 1 ≤ n ≤ 90. O compilador exige um nome **literal** de função Akade definida com assinatura Vector(Vector). Não há busca de símbolos em execução. A declaração pode aparecer depois da chamada.
+
+```akade
+CALL_LIB AKSOLVER;
+Int Fcc_MAIN () ::
+ Vector $VT_X0[2]={3,2};
+ Vector $VT_R=Fcc_NEWTONSYSTEM("Fcc_SYSTEM",$VT_X0,1e-12,100);
+ Psh >> $VT_R \L;
+ ret 0;
+::EFcc
+Vector Fcc_SYSTEM(Vector $VT_X) ::
+ Vector $VT_F[2];
+ $VT_F[0]=$VT_X[0]*$VT_X[0]+$VT_X[1]*$VT_X[1]-25;
+ $VT_F[1]=$VT_X[0]-$VT_X[1]-1;
+ ret $VT_F;
+::EFcc
+```
+
+Execute `./akadec examples/nonlinear-system.akd -o /tmp/newton-demo && /tmp/newton-demo`. Para [3,2] a saída é [4,3]. Para [−2,−3] a outra raiz é [−3,−4]. A partida influencia a solução e a convergência.
+
+### Contrato do sistema
+
+O callback deve ser determinístico, diferenciável na vizinhança pesquisada e aceitar as perturbações nos dois sentidos. Recebe uma cópia de X e deve devolver exatamente n componentes finitas. O runtime valida a origem, o tipo de alocação, o tamanho e a forma do retorno. Pode retornar a própria entrada intacta. Uma alteração visível da cópia ao fim da chamada é diagnosticada, inclusive via alias. Uma escrita desfeita antes do retorno não é detectável por essa comparação. A função preserva X0 e devolve um vetor independente.
+
+Todas as entradas devem ser finitas. Tol deve ser positiva e MaxIter um Int positivo. Normalize as equações **no callback** com escalas fixas do problema se tiverem unidades ou magnitudes muito distintas. Por exemplo, retorne [F₁/s₁,F₂/s₂] com s₁,s₂ positivos e definidos pelo significado das equações. O teste absoluto passa então a exigir |Fᵢ| ≤ Tol·sᵢ. Fatores exagerados podem aceitar uma estimativa ruim. O runtime não divide pelo resíduo inicial.
+
+### Jacobiana e atualização
+
+1. Avalie F no vetor Double atual. Aceite X0 com zero atualizações se R = maxᵢ |Fᵢ| ≤ Tol, mesmo com Jacobiana singular.
+2. Para cada j, use h = ∛DBL_EPSILON · max(1, |xⱼ|). Arredonde xⱼ ± h para Double e verifique se os dois pontos são finitos e distintos do centro. Se um coincidir com o centro, tente o vizinho representável nessa direção. Perturbações fora da faixa produzem diagnóstico.
+3. Sejam a = xⱼ − x⁻ e b = x⁺ − xⱼ as distâncias representadas, F⁺ e F⁻ as avaliações com apenas j perturbado. Para a = b use (F⁺ − F⁻)/(a+b). Caso contrário, use [b/(a+b)]·(F − F⁻)/a + [a/(a+b)]·(F⁺ − F)/b. O cálculo interno usa long double. As avaliações do callback são Double.
+4. Resolva JΔ = −F pelo núcleo de Gauss com pivotamento parcial. Não há inversa explícita. Verifique |(JΔ+F)ᵢ| ≤ 32 n DBL_EPSILON (|Fᵢ| + Σⱼ|Jᵢⱼ Δⱼ|) antes de somar a correção.
+5. Converta X+Δ para Double e avalie F nesse vetor. Para duas aproximações representadas x e y, calcule δ = maxⱼ |yⱼ−xⱼ|/max(1,|yⱼ|,|xⱼ|). Aceite R = 0 ou simultaneamente R ≤ Tol e δ ≤ Tol. A última atualização permitida é testada. Reutilize F(y) na iteração seguinte.
+
+Com k atualizações completas sem interrupção, são 1+k(2n+1) chamadas diretas do callback, k Jacobianas e k resoluções lineares. Avaliações adicionais de métodos aninhados também consomem o orçamento compartilhado de 1.000.001 amostras e profundidade numérica 32. Isso não limita a recursão comum ou os laços internos do programa.
+
+### Limitações
+
+- Não há busca linear, amortecimento, inversão simbólica ou reutilização de uma Jacobiana antiga. Newton pode divergir, oscilar, estagnar ou atingir outra raiz. Ciclos exatos de período dois são detectados. Ciclos aproximados ou longos podem atingir MaxIter.
+- O passo equilibra truncamento e arredondamento em funções suaves. O piso unitário pode ser grande para variáveis minúsculas. Reescale as variáveis quando necessário. Cancelamento pode apagar derivadas. Uma coluna numérica nula ou pivô de módulo ≤ 8 n DBL_EPSILON vezes o máximo da coluna original impede a solução linear. Esse controle não estima o número de condição nem detecta toda singularidade analítica.
+- Erros de domínio são propagados sem trocar para diferenças unilaterais. Durante as perturbações, o diagnóstico indica coluna de base zero e sentido. Um zero acompanhado do sinal de underflow na avaliação é recusado conservadoramente. O sinal vale para a chamada inteira e pode vir de outra operação. Subnormais podem perder precisão.
+- Um resíduo pequeno não limita sozinho o erro direto, especialmente perto de raízes múltiplas. O solver não certifica continuidade, unicidade, existência ou inexistência de raízes. Um zero por cancelamento dentro do callback pode ser indistinguível de um zero matemático.
+
+[Relatório técnico e benchmark](docs/testes/newton-system.md) · [Exemplo](examples/nonlinear-system.akd)

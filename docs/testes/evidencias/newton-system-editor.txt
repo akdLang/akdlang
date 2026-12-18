@@ -1,0 +1,71 @@
+PASS: valid
+PASS: Psh operator
+PASS: Scn operator
+PASS: end delimiter
+PASS: missing semicolon
+PASS: missing import
+PASS: missing AKSTAT
+PASS: missing AKFILE
+PASS: type assignment
+PASS: type argument
+PASS: undeclared variable
+PASS: wrong prefix
+PASS: lowercase vector
+PASS: bad dimension
+PASS: bad library
+PASS: unterminated string
+PASS: invalid escape
+PASS: invalid exponent
+PASS: accent before token
+PASS: CRLF
+PASS: duplicate token
+PASS: missing terminator
+PASS: unknown function
+PASS: non-ASCII unexpected
+PASS: legacy parser
+25/25 diagnostic tests passed
+PASS: 3 independent compile diagnostics
+PASS: missing semicolon recovery
+PASS: multiple lexical errors with original offsets
+PASS: valid source no diagnostics
+PASS: scope and native function catalog
+PASS: comments and imports
+PASS: completion and hover providers
+PASS: definition and signature providers
+PASS: library completion provider
+PASS: Jacobi completion hover and signature
+PASS: GaussSeidel completion hover and signature
+PASS: NewtonSystem completion hover and signature
+PASS: runtime error source line
+PASS: runtime error inside called function
+PASS: breakpoint validation
+PASS: debug stop on entry
+PASS: step and inspect local
+PASS: step into native function
+PASS: step out and breakpoint
+PASS: continue native execution and termination
+PASS: debugger program input separate from debug commands
+PASS: debug runtime linked error location
+PASS: array vector matrix and string previews
+PASS: step over native call
+PASS: new type symbols and imports
+PASS: AKMAG documentation and completion
+PASS: debugger complex and exact number previews
+27/27 tooling integration tests passed
+PASS Akade main
+PASS Akade output
+PASS Akade while
+PASS Akade math
+PASS Akade input
+PASS Akade array
+PASS Akade file reading
+PASS Akade matrix
+PASS Akade vector
+PASS Akade linear algebra
+PASS Akade statistics
+PASS Akade if
+PASS Akade if else
+PASS Akade for
+PASS Akade function
+PASS Akade import
+20/20 snippet and empty document tests passed

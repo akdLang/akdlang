@@ -72,3 +72,6 @@ PASS: Jacobi completion hover and signature
 
 Gauss-Seidel af8caf4bbe61ebb8f45af7bdf06746a79adee423 (novos casos)
 PASS: GaussSeidel completion hover and signature
+
+Newton multivariável 76f80a242a1c5432a31c05a1dc224b9c523a617a (novos casos)
+PASS: NewtonSystem completion hover and signature

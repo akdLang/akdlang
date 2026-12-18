@@ -58,3 +58,5 @@ Os hashes cobrem os logs, as capturas e a tabela de rastreabilidade. Servem para
 [Gauss-Seidel](../gauss-seidel.md) · af8caf4bbe61ebb8f45af7bdf06746a79adee423. gauss-seidel.txt contém 268 capturas da suíte em ordem de CT e os dois registros de asserções C e JS. Os arquivos gauss-seidel-editor.txt e gauss-seidel-sanitizers.txt preservam os logs desses executores. gauss-seidel.csv contém as 336 amostras.
 
 As linhas 15 e 16 de gauss-seidel.txt foram recapturadas em a8600107388c3d6ea81d55f92c5d87c239782028 com as duas tolerâncias, preservando a primeira saída. Os rótulos PASS permaneceram idênticos.
+
+[Newton multivariável](../newton-system.md) · 76f80a242a1c5432a31c05a1dc224b9c523a617a. newton-system.txt reúne 75 capturas nativas e três resultados de asserções C e JS na ordem dos CTs. newton-system-editor.txt, newton-system-sanitizers.txt e newton-system-example.txt registram os executores e o exemplo. newton-system.csv inclui os resíduos individuais de cada amostra.

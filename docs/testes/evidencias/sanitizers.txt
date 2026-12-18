@@ -25,3 +25,7 @@ PASS BUG001 Jacobi forced block and sweep count
 
 Gauss-Seidel af8caf4bbe61ebb8f45af7bdf06746a79adee423 (novos casos)
 PASS GaussSeidel sweeps cycle and GC
+
+Newton multivariável 76f80a242a1c5432a31c05a1dc224b9c523a617a (novos casos)
+PASS NewtonSystem analytic Jacobian
+PASS NewtonSystem evaluation counts and stress
