@@ -66,3 +66,6 @@ PASS Akade for
 PASS Akade function
 PASS Akade import
 20/20 snippet and empty document tests passed
+
+Jacobi 26ce0f7f98be28c106749713b69b13a27582c26b (novos casos)
+PASS: Jacobi completion hover and signature

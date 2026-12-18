@@ -1,4 +1,5 @@
 #define AK_LU_TEST /* Count actual LU factorizations in this direct harness only. */
+#define AK_JACOBI_TEST
 #define main akade_runtime_entry_unused
 #include "../runtime.c"
 #undef main
@@ -105,4 +106,58 @@ int main(void){
  assert(!gc_count && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
  gc_finish();
  puts("PASS LU reuse identity alignment and GC");
+ // A lower triangle distinguishes synchronous updates from in-place sweeps.
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);roots[2]=ak_matnew(2,1);
+ a=mat(roots[0]);b=mat(roots[1]);
+ Mat *x0=mat(roots[2]);
+ ms(a,0,0,1);ms(a,1,0,1);ms(a,1,1,1);
+ ms(b,0,0,1);ms(b,1,0,2);
+ long double scratch[6];
+ Jacobi w={scratch,scratch+2,scratch+4,0};
+ const char *error=jacobi_iterate(&w,a,b,x0,1e-12,1);
+ assert(error && strstr(error,"MaxIter") && w.updates==1);
+ assert(w.prev[0]==1 && w.prev[1]==2);
+ for(int t=0;t<1000;t++){
+  roots[3]=ak_jacobi(roots[0],roots[1],roots[2],bits(1e-12),2);
+  assert(jacobi_updates==2 && mg(mat(roots[3]),1,0)==1);
+  ak_gc_point((uintptr_t)roots);
+  assert(gc_count==4 && gc_bytes==mat_bytes);
+ }
+ roots[4]=ak_jacobi(roots[0],roots[1],roots[3],bits(1e-12),1);
+ assert(jacobi_updates==0 && roots[4]!=roots[3]);
+ ms(mat(roots[3]),0,0,1+0x1p-42);
+ roots[4]=ak_jacobi(roots[0],roots[1],roots[3],bits(1e-12),1);
+ assert(jacobi_updates==0 && mg(mat(roots[4]),0,0)==1+0x1p-42);
+ roots[0]=ak_matnew(3,3);roots[1]=ak_matnew(3,1);roots[2]=ak_matnew(3,1);
+ const int example[3][4]={{10,-1,2,14},{-1,11,-1,18},{2,-1,10,30}};
+ for(int i=0;i<3;i++){
+  for(int j=0;j<3;j++)ms(mat(roots[0]),i,j,example[i][j]);
+  ms(mat(roots[1]),i,0,example[i][3]);
+ }
+ roots[3]=ak_jacobi(roots[0],roots[1],roots[2],bits(1e-12),1000);
+ assert(jacobi_updates==22);
+ for(int i=0;i<3;i++)assert(fabs(mg(mat(roots[3]),i,0)-(i+1))<1e-12);
+ memset(roots,0,sizeof roots);ak_gc_pending=1;ak_gc_point((uintptr_t)roots);
+ assert(!gc_count && !mat_bytes && !gc_bytes && gc_allocated==gc_freed);
+ gc_finish();
+ puts("PASS Jacobi synchronous updates and GC");
+ // BUG-AKSOLVER-001: distinguish the second and third complete sweeps.
+ roots[0]=ak_matnew(3,3);roots[1]=ak_matnew(3,1);roots[2]=ak_matnew(3,1);
+ for(int i=0;i<3;i++){
+  ms(mat(roots[0]),i,i,1);
+  if(i<2)ms(mat(roots[0]),i,i+1,1);
+ }
+ ms(mat(roots[1]),2,0,1);
+ ms(mat(roots[2]),0,0,1e100);ms(mat(roots[2]),1,0,1e30);
+ long double buffers[9];
+ Jacobi probe={buffers,buffers+3,buffers+6,0};
+ error=jacobi_iterate(&probe,mat(roots[0]),mat(roots[1]),mat(roots[2]),1e-12,2);
+ assert(error && strstr(error,"MaxIter") && probe.updates==2);
+ assert(probe.prev[0]==0 && probe.prev[1]==-1 && probe.prev[2]==1);
+ roots[3]=ak_jacobi(roots[0],roots[1],roots[2],bits(1e-12),100);
+ ak_gc_point((uintptr_t)roots);
+ assert(jacobi_updates==3 && gc_count==4);
+ assert(mg(mat(roots[3]),0,0)==1 && mg(mat(roots[3]),1,0)==-1 && mg(mat(roots[3]),2,0)==1);
+ gc_finish();assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS BUG001 Jacobi forced block and sweep count");
 }

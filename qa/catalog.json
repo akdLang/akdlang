@@ -294,6 +294,19 @@
     "description": "Resolve Ax=b reutilizando a matriz de fatores retornada por Fcc_LU."
   },
   {
+    "name": "Fcc_JACOBI",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Matrix A",
+      "Vector B",
+      "Vector X0",
+      "Double Tol",
+      "Int MaxIter"
+    ],
+    "description": "Resolve Ax=B por Jacobi a partir de X0. Exige tolerância positiva finita, MaxIter positivo e diagonal segura. Verifica o resíduo em Double."
+  },
+  {
     "name": "Fcc_LU",
     "lib": "AKSOLVER",
     "ret": "Matrix",

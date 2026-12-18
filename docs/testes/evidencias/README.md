@@ -1,3 +1,7 @@
+# Jacobi
+
+CT-2651 a CT-2718 · [26ce0f7](https://github.com/thiagoalanjs/akade-lang/commit/26ce0f7). Os últimos blocos de ampliada.txt, editor.txt e sanitizers.txt contêm os novos PASS. [jacobi.txt](jacobi.txt) preserva as capturas de qa/suite.py via .github/qa/capturar.py com semente 20261215 e stdout e stderr em hexadecimal. As últimas duas linhas registram o PASS de cada grupo instrumentado. [jacobi-editor.txt](jacobi-editor.txt) contém a execução do CT-2438 atualizado. [CSV bruto](jacobi.csv) · [Relatório](../jacobi.md).
+
 # Decomposição LU
 
 CT-2588 a CT-2650 · [f9d9db3](https://github.com/thiagoalanjs/akade-lang/commit/f9d9db3). Os últimos blocos de ampliada.txt e sanitizers.txt contêm os novos PASS. [lu.txt](lu.txt) registra os casos e fluxos hexadecimais de qa/suite.py via .github/qa/capturar.py, semente 20261215. O último registro contém o PASS das asserções C. [lu-editor.txt](lu-editor.txt) cobre o CT-2438 atualizado. Consulte o [relatório](../lu.md) para as medições.
@@ -48,3 +52,5 @@ sha256sum -c SHA256SUMS
 ```
 
 Os hashes cobrem os logs, as capturas e a tabela de rastreabilidade. Servem para conferir a integridade dos arquivos desta revisão.
+
+[BUG-AKSOLVER-001](../bug001.md) · bug001-antes.txt contém as falhas de 98afeba1a1785179ab662301adcd323557ea13c1 com o compilador de 928c980a7bc917a56ffd7c6f4c80b45a343bfb31. bug001.txt reúne as capturas por CT, incluindo a linha do teste C. bug001.csv contém o benchmark de 3be226ef4e0d9ad29a9e7014a0005d96df39ee1d.
