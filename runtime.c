@@ -143,13 +143,17 @@ static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow){
  int prior=fetestexcept(FE_UNDERFLOW);
  fexcept_t saved;
  if(prior){
-  if(fegetexceptflag(&saved,FE_UNDERFLOW) || feclearexcept(FE_UNDERFLOW))
+  if((underflow && fegetexceptflag(&saved,FE_UNDERFLOW)) || feclearexcept(FE_UNDERFLOW))
    fail("AKSOLVER/AKFLUX: falha ao isolar underflow");
  }
  uint64_t line=ak_line;
  uint64_t result=fn(arg);
- *underflow=fetestexcept(FE_UNDERFLOW);
  ak_line=line;
+ // AKFLUX does not classify zeros. Clear any pending underflow before
+ // its next sample and restore the caller at numerical_return, avoiding
+ // a second fenv read for each quadrature point.
+ if(!underflow)return result;
+ *underflow=fetestexcept(FE_UNDERFLOW);
  if(prior!=*underflow){
   int error=prior?fesetexceptflag(&saved,FE_UNDERFLOW):feclearexcept(FE_UNDERFLOW);
   if(error)fail("AKSOLVER/AKFLUX: falha ao restaurar underflow");
@@ -160,7 +164,7 @@ static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow){
 static long double numerical_sample(FluxFn fn,double x,int solver){
  if(--flux_budget<0)fail(solver?"AKSOLVER: limite de avaliacoes":"AKFLUX: limite de avaliacoes");
  int underflow;
- double y=d(numerical_invoke(fn,bits(x),&underflow));
+ double y=d(numerical_invoke(fn,bits(x),solver?&underflow:NULL));
  if(!isfinite(y))fail(solver?"AKSOLVER: amostra nao finita":"AKFLUX: amostra nao finita");
  if(solver && y==0 && underflow)fail("AKSOLVER: underflow na amostra");
  return y;
