@@ -352,3 +352,11 @@ Com k atualizações completas sem interrupção, são 1+k(2n+1) chamadas direta
 Newton escalar e vetorial, bisseção e secante avaliam o callback com FE_UNDERFLOW limpo. Ao terminar a amostra, verificam o indicador próprio e recuperam o estado anterior. Uma chamada numérica interna de AKSOLVER com callback ou de AKFLUX restaura os indicadores do chamador antes de devolver o resultado. Isso preserva um underflow anterior à chamada interna e impede que uma operação interna descartada invalide um zero exato externo.
 
 O diagnóstico é conservador no escopo de **uma mesma avaliação**. Se o programador calcular um valor com underflow e retornar zero em outra componente dessa avaliação, o runtime não consegue provar a origem do zero. A política não recupera informação já perdida por arredondamento, nem certifica expressões arbitrárias. Consulte [BUG-AKSOLVER-002](docs/testes/bug002.md).
+
+### Dependências de underflow da AKFLUX
+
+Quando o programa importa AKFLUX, o compilador AOT emite entradas instrumentadas para os callbacks numéricos de AKSOLVER e suas funções auxiliares. Uma amostra de AKFLUX igual a ±0 acompanhada de FE_UNDERFLOW torna o resultado suspeito. Uma operação de AKFLUX aninhada transmite também as marcas recebidas. A restauração de fenv continua independente dessas marcas.
+
+O solver recusa com código 2 um resíduo marcado mesmo que ele seja diferente de zero. Também recusa o uso da marca para decidir o fluxo, escolher índices de leitura ou escrita, ou controlar operações nativas que não conseguem preservar a dependência. Descartar o resultado da AKFLUX ou sobrescrevê-lo com uma origem limpa não marca a nova origem. Uma cópia feita antes da sobrescrita conserva sua marca.
+
+A política é conservadora. Por exemplo, uma amostra que descarta exp(−800) e retorna zero exato pode ser marcada pelo indicador local. Cancelamentos não removem a marca. A detecção não cobre perdas sem indicador, dados serializados nem todos os arredondamentos anteriores. Recompile o programa para usar a nova ponte. Consulte [o contrato da ABI C, os casos e os custos](docs/testes/bug003.md).

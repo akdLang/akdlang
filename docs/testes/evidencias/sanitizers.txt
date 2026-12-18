@@ -38,3 +38,5 @@ PASS UF215 fenv restore
 PASS UF215 fenv sample_save
 PASS UF215 fenv sample_clear
 PASS UF215 fenv sample_restore
+PASS UF221 legacy C underflow
+PASS UF221 map ownership and signed zero

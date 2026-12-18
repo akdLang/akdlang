@@ -77,3 +77,5 @@ Os intervalos interquartis dos dois integradores se sobrepõem para um milhão d
 ## Aninhamento com AKSOLVER
 
 Cada amostra de derivação ou integração inicia com FE_UNDERFLOW limpo. O runtime preserva os indicadores do chamador ao retornar do método. Uma amostra interna com underflow descartado não invalida o zero matemático devolvido por um callback externo de AKSOLVER. AKFLUX mantém sua política de validação de valores finitos e de faixa do resultado. Veja [testes de isolamento e medições](docs/testes/bug002.md).
+
+Quando executada dentro de um callback de AKSOLVER, a AKFLUX registra amostras nulas com FE_UNDERFLOW. O resultado leva uma marca auxiliar até o consumidor. Descartar o resultado no código Akade elimina essa dependência. Uma perda descartada dentro da própria amostra ainda pode marcar um zero devolvido por ela. Na ABI C antiga, uma chamada aninhada suspeita termina com código 2 por não haver canal para acompanhar o uso do resultado. A chamada isolada mantém o comportamento anterior. Consulte [BUG-AKSOLVER-003](docs/testes/bug003.md).

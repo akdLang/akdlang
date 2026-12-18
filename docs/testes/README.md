@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**215 cenários e 3.138 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**222 cenários e 3.216 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.138 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.216 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -327,3 +327,17 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-213](cenarios/CEN-213.md) | Underflow no solver interno | 8 |
 | [CEN-214](cenarios/CEN-214.md) | Indicadores do chamador e amostras independentes | 2 |
 | [CEN-215](cenarios/CEN-215.md) | Falhas da biblioteca de ponto flutuante | 5 |
+
+## BUG-AKSOLVER-003
+
+[Relatório técnico](bug003.md) · 78 novas verificações
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-216](cenarios/CEN-216.md) | Newton escalar e AKFLUX | 12 |
+| [CEN-217](cenarios/CEN-217.md) | Newton vetorial e AKFLUX | 12 |
+| [CEN-218](cenarios/CEN-218.md) | Transferência de marcas | 22 |
+| [CEN-219](cenarios/CEN-219.md) | Amostras, malha e reinicialização | 7 |
+| [CEN-220](cenarios/CEN-220.md) | Fronteiras entre funções | 10 |
+| [CEN-221](cenarios/CEN-221.md) | ABI C e mapas sob sanitizers | 2 |
+| [CEN-222](cenarios/CEN-222.md) | Dependências de operações nativas | 13 |
