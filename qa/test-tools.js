@@ -15,6 +15,7 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  pos=doc.positionAt(typed.indexOf('$VT_X',typed.indexOf('Fcc_MEAN'))+3);assert.equal(providers.definition.provideDefinition(doc,pos).position.line,2);pos=doc.positionAt(typed.indexOf('Fcc_MEAN(')+9);assert.ok(providers.signature.provideSignatureHelp(doc,pos).signatures[0].label.includes('Vector'));pass('definition and signature providers');
  doc=document('CALL_LIB AK');assert.ok(providers.completion.provideCompletionItems(doc,doc.positionAt(11)).some(x=>x.label==='AKSTAT'));assert.ok(providers.completion.provideCompletionItems(doc,doc.positionAt(11)).some(x=>x.label==='AKFLUX'));assert.ok(providers.completion.provideCompletionItems(doc,doc.positionAt(11)).some(x=>x.label==='AKSOLVER'));pass('library completion provider');
  checkJacobi(providers,document);
+ checkGaussSeidel(providers,document);
  const errorSrc=path.join(tmp,'error.akd');await fs.writeFile(errorSrc,'Int Fcc_MAIN () ::\n Int $VR_X = 4;\n Psh >> $VR_X / 0;\n ret 0;\n::EFcc\n');const bin=path.join(tmp,'error');execFileSync(compiler,[errorSrc,'-o',bin]);try{execFileSync(bin,[],{stdio:'pipe'});assert.fail('expected runtime failure');}catch(e){assert.equal(e.status,2);assert.ok(e.stderr.toString().includes(`AKD_RUNTIME ${errorSrc}:3: divisao Int por zero`));}pass('runtime error source line');
  const nested=path.join(tmp,'nested.akd');await fs.writeFile(nested,'Int Fcc_F() ::\n ret 1 / 0;\n::EFcc\nInt Fcc_MAIN () ::\n Psh >> Fcc_F();\n ret 0;\n::EFcc\n');execFileSync(compiler,[nested,'-o',bin]);try{execFileSync(bin,[],{stdio:'pipe'});assert.fail('expected runtime failure');}catch(e){assert.equal(e.status,2);assert.ok(e.stderr.toString().includes(`AKD_RUNTIME ${nested}:2:`));}pass('runtime error inside called function');
  class Emitter{constructor(){this.listeners=[];this.event=fn=>{this.listeners.push(fn);return {dispose(){}};};}fire(m){for(const f of this.listeners)f(m);}dispose(){}}
@@ -40,6 +41,13 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
 function checkSolverCatalog() {
+ assert.equal(catalog.length,116);
+ assert.deepEqual(catalog.filter(f=>f.name==='Fcc_GAUSSSEIDEL').map(f=>[f.lib,f.ret,f.args]),
+                  [['AKSOLVER','Vector',['Matrix A','Vector B','Vector X0','Double Tol','Int MaxIter']]]);
+ checkJacobiCatalog(catalog.filter(f=>f.name!=='Fcc_GAUSSSEIDEL'));
+}
+
+function checkJacobiCatalog(catalog) {
  assert.equal(catalog.length,115);
  assert.deepEqual(catalog.filter(f=>f.name==='Fcc_JACOBI').map(f=>[f.lib,f.ret,f.args]),
                   [['AKSOLVER','Vector',['Matrix A','Vector B','Vector X0','Double Tol','Int MaxIter']]]);
@@ -80,4 +88,19 @@ function checkJacobi(providers,document) {
  assert.equal(help.signatures[0].label,signature);
  assert.equal(help.activeParameter,4);
  pass('Jacobi completion hover and signature');
+}
+
+function checkGaussSeidel(providers,document) {
+ const input='CALL_LIB AKSOLVER;\nFcc_GAUSSSEIDEL($VT_A,$VT_B,$VT_X,1e-12,';
+ const doc=document(input),end=doc.positionAt(input.length);
+ const pos=doc.positionAt(input.indexOf('Fcc_GAUSSSEIDEL')+5);
+ const items=providers.completion.provideCompletionItems(doc,pos).filter(x=>x.label==='Fcc_GAUSSSEIDEL');
+ assert.equal(items.length,1);
+ assert.ok(items[0].documentation.includes('resíduo'));
+ const signature='Vector Fcc_GAUSSSEIDEL(Matrix A, Vector B, Vector X0, Double Tol, Int MaxIter)';
+ assert.ok(providers.hover.provideHover(doc,pos).contents.value.includes(signature));
+ const help=providers.signature.provideSignatureHelp(doc,end);
+ assert.equal(help.signatures[0].label,signature);
+ assert.equal(help.activeParameter,4);
+ pass('GaussSeidel completion hover and signature');
 }

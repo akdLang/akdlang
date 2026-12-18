@@ -69,3 +69,6 @@ PASS Akade import
 
 Jacobi 26ce0f7f98be28c106749713b69b13a27582c26b (novos casos)
 PASS: Jacobi completion hover and signature
+
+Gauss-Seidel af8caf4bbe61ebb8f45af7bdf06746a79adee423 (novos casos)
+PASS: GaussSeidel completion hover and signature

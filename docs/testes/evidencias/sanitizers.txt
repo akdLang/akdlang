@@ -22,3 +22,6 @@ PASS Jacobi synchronous updates and GC
 
 BUG-AKSOLVER-001 3be226ef4e0d9ad29a9e7014a0005d96df39ee1d (novos casos)
 PASS BUG001 Jacobi forced block and sweep count
+
+Gauss-Seidel af8caf4bbe61ebb8f45af7bdf06746a79adee423 (novos casos)
+PASS GaussSeidel sweeps cycle and GC

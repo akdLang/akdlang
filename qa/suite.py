@@ -957,6 +957,141 @@ for name,goal,a,b,x0,limit,want in [
     cases[-1].update(goal=goal,params=(a,b,x0,limit),jacobi=(a,b,x0,1e-12,want),
                      zero_bound=1e-112 if name=='tiny_decay' else 1e-12)
 
+# Share only fixtures with identical mathematical contracts. Copy the case
+# before changing its source so the original Jacobi tests still run unchanged.
+def gs_fixture(c):
+    name=c['name']
+    if c['cat']=='Jacobi compilacao': return 170
+    if c['cat']=='Jacobi solucao':
+        if name in ('diagonal','upper','lower'): return 173
+        if name in ('homogeneous','homogeneous_alt','all_zero','block','tiny_block','block_scale'): return 176
+        if name in ('tiny','huge','mixed','largest'): return 180
+        return 171
+    if c['cat']=='Jacobi densa': return 174
+    if c['cat']=='Jacobi diagnostico':
+        if name in ('last','not_sequential','cycle'): return None
+        if name in ('rect','rhs','start','zero_diag','unsafe'): return 179
+        if name in ('overflow','underflow','rounding'): return 180
+        if name=='inconsistent': return 181
+        return 178
+    if c['cat']=='Jacobi entradas': return 179
+    if c['cat']=='Jacobi memoria': return 182 if name=='compare' else 183
+    if c['cat']=='BUG001 triangular': return 177
+    if c['cat']=='BUG001 blocos': return 176
+
+for original in cases.copy():
+    scenario=gs_fixture(original)
+    if scenario is None: continue
+    c=original.copy()
+    c['cat']=f'GS{scenario}'
+    c['source']=c['source'].replace('Fcc_JACOBI','Fcc_GAUSSSEIDEL')
+    c['goal']=c['goal'].replace('Fcc_JACOBI','Fcc_GAUSSSEIDEL')
+    # cond_inf=199. Request a tighter backward tolerance to keep the
+    # independent 2e-11 forward-error check on these slow systems.
+    if scenario==171 and c['name'] in ('slow','slow_alt'):
+        a,b,x0,_,want=c['jacobi']
+        c['jacobi']=(a,b,x0,1e-14,want)
+        # Keep both calls in one program, tight first, without changing Jacobi.
+        c['source']=program(jac_body(a,b,x0,1e-14,c['limit']).replace('Fcc_JACOBI','Fcc_GAUSSSEIDEL')
+                            +expr('Fcc_GAUSSSEIDEL($VT_A,$VT_B,$VT_X0,1e-12,4000)'),GAUSS)
+        c['conditioned']=True
+        c['goal']='Medir erro direto e resíduo para Tol=1e-14 e 1e-12 com condição 199'
+    if scenario==173 and c['name']=='lower': c['goal']='Resolver triangular inferior com limite de dois passos'
+    cases.append(c)
+
+def gs_probe(group,name,goal,a,b,x0,limit,want,method='GAUSSSEIDEL'):
+    body=jac_body(a,b,x0,1e-12,limit).replace('Fcc_JACOBI','Fcc_'+method)
+    if isinstance(want,str):
+        runtime(group,name,body,want,lib=GAUSS)
+    else:
+        case(group,name,body,lib=GAUSS)
+        cases[-1]['jacobi']=(a,b,x0,1e-12,want)
+    cases[-1].update(goal=goal,limit=limit,params=(a,b,x0,limit))
+
+gs_probe('GS172','sequential','Usar x[0] novo já no primeiro passo',[[1,0],[1,1]],[1,2],[0,0],1,[1,1])
+gs_probe('GS177','one','Rejeitar primeiro passo do caso extremo',bug_a,bug_b,bug_x,1,'MaxIter')
+gs_probe('GS178','cycle','Detectar ciclo exato antes de sobrescrever a posição',[[1,1],[-1,1]],[0,0],[1,1],2,'oscilacao')
+gs_probe('GS178','damped','Aceitar alternância amortecida',[[1,1],[-0.5,1]],[2,0.5],[0,0],100,[1,1])
+gs_probe('GS181','singular','Aceitar solução particular sem afirmar unicidade',[[1,1],[1,1]],[2,2],[0,0],1,[2,0])
+
+# Exact error propagation matrices, constructed by acting on the basis.
+# For sequential sweeps solve (D+L)T=-U with the independent Decimal
+# reference replaced here by exact rational row elimination.
+def spectral_reference(a):
+    F=fractions.Fraction
+    j=[[F(-v,row[i]) if k!=i else F(0) for k,v in enumerate(row)] for i,row in enumerate(a)]
+    g=[]
+    for i,row in enumerate(j):
+        g.append([sum(row[k]*g[k][col] for k in range(i))+(row[col] if col>i else 0)
+                  for col in range(3)])
+    assert all(sum(j[i][k]*j[k][l]*j[l][m] for k in range(3) for l in range(3))==0
+               for i in range(3) for m in range(3))
+    assert all(row[0]==0 for row in g)
+    assert g[1][1]+g[2][2]==F(-2,3)
+    assert g[1][1]*g[2][2]-g[1][2]*g[2][1]==F(-2,3)
+    # Initial error is not in the stable eigenspace of the 2x2 block.
+    assert sum(g[1])!=sum(g[2])
+
+contrast=[[1,-1,-1],[-1,1,-2],[-1,2,3]]
+spectral_reference(contrast)
+spd=[[1,.75,.75],[.75,1,.75],[.75,.75,1]]
+for name,a,b,method,want in [
+    ('nilpotent',contrast,[-1,-2,4],'JACOBI',[1,1,1]),
+    ('unstable',contrast,[-1,-2,4],'GAUSSSEIDEL','MaxIter'),
+    ('spd_success',spd,[2.5]*3,'GAUSSSEIDEL',[1,1,1]),
+    ('spd_failure',spd,[2.5]*3,'JACOBI','MaxIter'),
+]:
+    gs_probe('GS175',name,'Conferir '+method+' com solução analítica [1,1,1] e espectro conhecido',
+             a,b,[0]*3,200,want,method)
+
+# New paired triangular campaign. The known solution alternates +/-1,
+# so adjacent terms cancel; the only forced row is at the end of the chain.
+for n in range(2,91):
+    for upper in (False,True):
+        for scaled in ([False,True] if n in (2,45,90) else [False]):
+            edge=n-1 if upper else 0
+            step=1 if upper else -1
+            scale='1e-150' if scaled else '1'
+            body=f"""Matrix $VT_A[{n}][{n}]; Vector $VT_B[{n}]; Vector $VT_X0[{n}];
+Int $VR_I;
+FOR $VR_I=0; $VR_I<{n}; $VR_I++ ::
+ $VT_A[$VR_I][$VR_I]={scale}; $VT_X0[$VR_I]=1e100;
+::EFOR
+FOR $VR_I=0; $VR_I<{n-1}; $VR_I++ ::
+ $VT_A[$VR_I+{int(not upper)}][$VR_I+{int(upper)}]={scale};
+::EFOR
+$VT_B[{edge}]={scale};
+"""
+            for method,limit in [('JACOBI',n),('GAUSSSEIDEL',n if upper else 1)]:
+                body+=expr(f'Fcc_{method}($VT_A,$VT_B,$VT_X0,1e-12,{limit})')
+            want=[(-1)**abs(i-edge) for i in range(n)]
+            name=('upper_' if upper else 'lower_')+str(n)+('_scaled' if scaled else '')
+            case('GS173',name,body,lib=GAUSS,expected=(json.dumps(want)+'\n')*2)
+            cases[-1].update(goal=f'Comparar Jacobi e Gauss-Seidel em cadeia de ordem {n} com partida extrema',
+                             chain=(n,step,edge,scale))
+
+
+def verify_conditioned(data,out):
+    # For these two matrices ||A^-1||_inf=1, so ||e||_inf <= ||r||_inf.
+    # With |x*|=1 and each absolute row sum 199, the backward limit t
+    # implies ||e||_inf <= 398t/(1-199t). Use exact binary rationals.
+    tight,standard=out.splitlines()
+    verify_jacobi(data,tight)
+    a,b,_,_,want=data
+    F=fractions.Fraction
+    for line,tol in [(tight,1e-14),(standard,1e-12)]:
+        x=list(map(F,json.loads(line)))
+        assert len(x)==2
+        t=F(tol)
+        error=max(abs(v-F(w)) for v,w in zip(x,want))
+        residual=F(0)
+        for row,rhs in zip(a,b):
+            terms=[v*k for v,k in zip(x,row)]
+            r=abs(sum(terms)-rhs)
+            assert r<=t*(abs(rhs)+sum(map(abs,terms)))
+            residual=max(residual,r)
+        assert error<=residual<=398*t/(1-199*t), (error,residual,tol)
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -977,7 +1112,8 @@ def run(c):
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
                 if 'exact_triangular' in c: verify_triangular(c['exact_triangular'],out)
-                if 'jacobi' in c: verify_jacobi(c['jacobi'],out)
+                if c.get('conditioned'): verify_conditioned(c['jacobi'],out)
+                elif 'jacobi' in c: verify_jacobi(c['jacobi'],out)
                 if 'zero_bound' in c:
                     for v,w in zip(json.loads(out),c['jacobi'][-1]):
                         assert abs(v)<=c['zero_bound'] if w==0 else v==w, out

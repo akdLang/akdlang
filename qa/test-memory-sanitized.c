@@ -160,4 +160,27 @@ int main(void){
  assert(mg(mat(roots[3]),0,0)==1 && mg(mat(roots[3]),1,0)==-1 && mg(mat(roots[3]),2,0)==1);
  gc_finish();assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
  puts("PASS BUG001 Jacobi forced block and sweep count");
+ // Gauss-Seidel: compare first sweeps and exercise the two-step history.
+ memset(roots,0,sizeof roots);
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);roots[2]=ak_matnew(2,1);
+ a=mat(roots[0]);b=mat(roots[1]);x0=mat(roots[2]);
+ ms(a,0,0,1);ms(a,1,0,1);ms(a,1,1,1);
+ ms(b,0,0,1);ms(b,1,0,2);
+ error=jacobi_iterate(&w,a,b,x0,1e-12,1);
+ assert(error && w.updates==1 && w.prev[0]==1 && w.prev[1]==2);
+ for(int t=0;t<1000;t++){
+  roots[3]=ak_gaussseidel(roots[0],roots[1],roots[2],bits(1e-12),1);
+  ak_gc_point((uintptr_t)roots);
+  assert(gaussseidel_updates==1 && gc_count==4 && gc_bytes==mat_bytes);
+  assert(mg(mat(roots[3]),0,0)==1 && mg(mat(roots[3]),1,0)==1);
+ }
+ roots[4]=ak_gaussseidel(roots[0],roots[1],roots[3],bits(1e-12),1);
+ assert(!gaussseidel_updates && roots[4]!=roots[3]);
+ ms(a,0,1,1);ms(a,1,0,-1);
+ ms(b,0,0,0);ms(b,1,0,0);ms(x0,0,0,1);ms(x0,1,0,1);
+ error=iterate_system(&w,a,b,x0,1e-12,2,SEQUENTIAL);
+ assert(error && strstr(error,"oscilacao") && w.updates==2);
+ assert(w.prev[0]==1 && w.prev[1]==1 && w.next[0]==-1 && w.next[1]==-1);
+ gc_finish();assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS GaussSeidel sweeps cycle and GC");
 }
