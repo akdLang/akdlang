@@ -109,8 +109,8 @@ struct Compiler {
  bool advEnabled(const string& s){auto it=ab.find(s);return it!=ab.end()&&(it->second.op<32?complexlib:maglib);}
  bool sciEnabled(const string& s){auto it=sb.find(s);if(it==sb.end())return false;int op=it->second.op;return op<32?statlib:op<64?randlib:problib;}
  const map<string,int> fluxOps={{"Fcc_DERIV",0},{"Fcc_SIMPSON",1},{"Fcc_TRAPEZOID",2}};
- const map<string,int> solverOps={{"Fcc_NEWTON",0},{"Fcc_BISECTION",1},{"Fcc_SECANT",2},{"Fcc_JACOBI",3}};
- Ty jacobiCall(){
+ const map<string,int> solverOps={{"Fcc_NEWTON",0},{"Fcc_BISECTION",1},{"Fcc_SECANT",2},{"Fcc_JACOBI",3},{"Fcc_GAUSSSEIDEL",4}};
+ Ty iterativeCall(uint64_t target){
   // Keep earlier operands rooted on the generated stack during nested calls.
   for(Ty expected:{M,V,V,D}){
    size_t start=p;Ty actual=expr();convert(actual,expected,start);
@@ -119,7 +119,7 @@ struct Compiler {
   if(expr()!=I)err("AKSOLVER requer Int para MaxIter");
   need(")");
   a.emit({0x49,0x89,0xc0,0x59,0x5a,0x5e,0x5f}); // r8=limit, pop rcx,rdx,rsi,rdi
-  rt(AK_JACOBI);return V;
+  rt(target);return V;
  }
  Ty numericalCall(int op,bool solving){
   bool third=solving && op;
@@ -153,7 +153,8 @@ struct Compiler {
   if(varToken()){auto v=variable(varIdent());Ty ty=address(v);deref();return ty;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=variable(ident("$VR_"));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
    if(flux&&fluxOps.count(s))return numericalCall(fluxOps.at(s),false);
-   if(solver&&s=="Fcc_JACOBI")return jacobiCall();
+   if(solver&&s=="Fcc_JACOBI")return iterativeCall(AK_JACOBI);
+   if(solver&&s=="Fcc_GAUSSSEIDEL")return iterativeCall(AK_GAUSSSEIDEL);
    if(solver&&solverOps.count(s))return numericalCall(solverOps.at(s),true);
    if(files&&fb.count(s)){auto [op,args]=fb.at(s);size_t exprpos=p;Ty x=expr();convert(x,args[0],exprpos);if(args.size()==2){a.emit({0x50});need(",");size_t exprpos=p;Ty y=expr();convert(y,args[1],exprpos);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,op);rt(AK_FILE);return op==0?H:op==2?S:I;}
    if(matrixEnabled(s)){const auto& f=mb.at(s);size_t exprpos=p;Ty x=expr();convert(x,f.args[0],exprpos);if(f.args.size()==2){a.emit({0x50});need(",");size_t exprpos=p;Ty y=expr();convert(y,f.args[1],exprpos);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,!trix && s=="Fcc_SOLVE" ? 15 : f.op);rt(f.op>=19?AK_LUOP:AK_MATOP);return f.ret;}

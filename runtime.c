@@ -738,14 +738,15 @@ uint64_t ak_luop(uint64_t x,uint64_t y,uint64_t op){
  }
 }
 
-// Classical Jacobi. Each sweep reads only prev and overwrites the other
-// buffer, which still contains the state two iterations back.
+// Each sweep preserves prev. Before writing next[i], its old value is
+// still available for a two-cycle check, even in sequential mode.
+typedef enum { SIMULTANEOUS, SEQUENTIAL } Sweep;
 typedef struct {
  long double *prev,*next,*reference;
  uint64_t updates;
-} Jacobi;
+} Iteration;
 
-static void jacobi_add(long double *sum,long double *correction,long double term){
+static void iteration_add(long double *sum,long double *correction,long double term){
  long double s=*sum,t=s+term;
  *correction+=fabsl(s)>=fabsl(term)?(s-t)+term:(term-t)+s;
  *sum=t;
@@ -754,7 +755,7 @@ static void jacobi_add(long double *sum,long double *correction,long double term
 // An isolated homogeneous block needs an absolute target near zero. A
 // zero RHS alone does not imply isolation. Traverse the undirected sparsity
 // graph once (no permutation), including dependencies in either direction.
-static void jacobi_scales(Jacobi*w,const Mat*a,const Mat*b){
+static void iteration_scales(Iteration*w,const Mat*a,const Mat*b){
  size_t n=a->r;
  uint8_t queue[n]; // n <= 90
  for(size_t i=0;i<n;i++)w->reference[i]=-1;
@@ -786,14 +787,14 @@ static void jacobi_scales(Jacobi*w,const Mat*a,const Mat*b){
 }
 
 // Evaluate the actual Double result without changing the iteration buffers.
-static int jacobi_accept(const Jacobi*w,const Mat*a,const Mat*b,long double tol,int small_step){
+static int iteration_accept(const Iteration*w,const Mat*a,const Mat*b,long double tol,int small_step){
  size_t n=a->r;
  int ok=1;
  for(size_t i=0;i<n;i++){
   long double rhs=mg(b,i,0),sum=-rhs,corr=0,scale=fabsl(rhs);
   for(size_t j=0;j<n;j++){
    long double x=(double)w->prev[j],c=mg(a,i,j),term=c*x;
-   jacobi_add(&sum,&corr,term);
+   iteration_add(&sum,&corr,term);
    scale+=fabsl(term);
   }
   if(scale<w->reference[i])scale=w->reference[i];
@@ -802,7 +803,7 @@ static int jacobi_accept(const Jacobi*w,const Mat*a,const Mat*b,long double tol,
   if(scale && (sum+corr==0 || tol<64*n*LDBL_EPSILON)){
    for(size_t j=0;j<n;j++){
     long double x=(double)w->prev[j],c=mg(a,i,j);
-    jacobi_add(&sum,&corr,fmal(c,x,-(c*x)));
+    iteration_add(&sum,&corr,fmal(c,x,-(c*x)));
    }
   }
   long double residual=fabsl(sum+corr);
@@ -812,35 +813,39 @@ static int jacobi_accept(const Jacobi*w,const Mat*a,const Mat*b,long double tol,
  return ok;
 }
 
-static const char* jacobi_iterate(Jacobi*w,const Mat*a,const Mat*b,const Mat*x0,
-                                  double tol,uint64_t limit){
+#define ITER_ERROR(reason) (mode==SEQUENTIAL ? "AKSOLVER: Gauss-Seidel " reason : "AKSOLVER: Jacobi " reason)
+static const char* iterate_system(Iteration*w,const Mat*a,const Mat*b,const Mat*x0,
+                                  double tol,uint64_t limit,Sweep mode){
  size_t n=a->r;
  w->updates=0;
  for(size_t i=0;i<n;i++){
   long double scale=0;
   for(size_t j=0;j<n;j++){
    double c=mg(a,i,j);
-   if(!isfinite(c))return "AKSOLVER: Jacobi requer coeficientes finitos";
+   if(!isfinite(c))return ITER_ERROR("requer coeficientes finitos");
    scale=fmaxl(scale,fabsl(c));
   }
   long double diag=mg(a,i,i);
-  if(diag==0)return "AKSOLVER: Jacobi diagonal nula";
-  if(fabsl(diag)<=8*n*DBL_EPSILON*scale)return "AKSOLVER: Jacobi diagonal numericamente insegura";
-  if(!isfinite(mg(b,i,0)) || !isfinite(mg(x0,i,0)))return "AKSOLVER: Jacobi requer vetores finitos";
+  if(diag==0)return ITER_ERROR("diagonal nula");
+  if(fabsl(diag)<=8*n*DBL_EPSILON*scale)return ITER_ERROR("diagonal numericamente insegura");
+  if(!isfinite(mg(b,i,0)) || !isfinite(mg(x0,i,0)))return ITER_ERROR("requer vetores finitos");
   w->prev[i]=mg(x0,i,0);
  }
- jacobi_scales(w,a,b);
- if(jacobi_accept(w,a,b,tol,1))return NULL;
+ iteration_scales(w,a,b);
+ if(iteration_accept(w,a,b,tol,1))return NULL;
  while(w->updates<limit){
   int same=1,cycle=w->updates!=0;
   int small_step=1;
   for(size_t i=0;i<n;i++){
    long double sum=mg(b,i,0),corr=0;
-   for(size_t j=0;j<n;j++)if(i!=j)
-    jacobi_add(&sum,&corr,-mg(a,i,j)*w->prev[j]);
+   const long double *left=mode==SEQUENTIAL?w->next:w->prev;
+   for(size_t j=0;j<i;j++)
+    iteration_add(&sum,&corr,-mg(a,i,j)*left[j]);
+   for(size_t j=i+1;j<n;j++)
+    iteration_add(&sum,&corr,-mg(a,i,j)*w->prev[j]);
    long double v=(sum+corr)/mg(a,i,i);
-   if(!isfinite(v) || fabsl(v)>DBL_MAX)return "AKSOLVER: Jacobi overflow ou divergencia";
-   if((v!=0 && (double)v==0) || (v==0 && sum+corr!=0))return "AKSOLVER: Jacobi underflow";
+   if(!isfinite(v) || fabsl(v)>DBL_MAX)return ITER_ERROR("overflow ou divergencia");
+   if((v!=0 && (double)v==0) || (v==0 && sum+corr!=0))return ITER_ERROR("underflow");
    if(v!=w->prev[i])same=0;
    if(cycle && v!=w->next[i])cycle=0;
    w->next[i]=v;
@@ -854,36 +859,52 @@ static const char* jacobi_iterate(Jacobi*w,const Mat*a,const Mat*b,const Mat*x0,
   }
   long double *tmp=w->prev;w->prev=w->next;w->next=tmp;
   w->updates++;
-  if(jacobi_accept(w,a,b,tol,small_step))return NULL;
-  if(same)return "AKSOLVER: Jacobi estagnacao sem convergencia";
-  if(cycle)return "AKSOLVER: Jacobi oscilacao de periodo dois";
+  if(iteration_accept(w,a,b,tol,small_step))return NULL;
+  if(same)return ITER_ERROR("estagnacao sem convergencia");
+  if(cycle)return ITER_ERROR("oscilacao de periodo dois");
  }
- return "AKSOLVER: Jacobi sem convergencia em MaxIter";
+ return ITER_ERROR("sem convergencia em MaxIter");
 }
 
 #ifdef AK_JACOBI_TEST
-static uint64_t jacobi_updates;
+static uint64_t jacobi_updates,gaussseidel_updates;
+// Keep the original white-box Jacobi tests on the simultaneous path.
+typedef Iteration Jacobi;
+static const char* jacobi_iterate(Jacobi*w,const Mat*a,const Mat*b,const Mat*x0,
+                                  double tol,uint64_t limit){
+ return iterate_system(w,a,b,x0,tol,limit,SIMULTANEOUS);
+}
 #endif
-uint64_t ak_jacobi(uint64_t ah,uint64_t bh,uint64_t xh,uint64_t tolerance,int64_t limit){
+static uint64_t solve_iterative(uint64_t ah,uint64_t bh,uint64_t xh,uint64_t tolerance,int64_t limit,Sweep mode){
  const Mat*a=mat(ah),*b=mat(bh),*x0=mat(xh);
  square(a);
  size_t n=a->r;
- if(b->r!=n || x0->r!=n || b->c!=1 || x0->c!=1)fail("AKSOLVER: dimensoes Jacobi incompativeis");
+ if(b->r!=n || x0->r!=n || b->c!=1 || x0->c!=1)fail(mode==SEQUENTIAL?"AKSOLVER: dimensoes Gauss-Seidel incompativeis":"AKSOLVER: dimensoes Jacobi incompativeis");
  double tol=d(tolerance);
- if(!isfinite(tol) || tol<=0)fail("AKSOLVER: Jacobi requer tolerancia positiva finita");
- if(limit<=0)fail("AKSOLVER: Jacobi requer MaxIter positivo");
+ if(!isfinite(tol) || tol<=0)fail(ITER_ERROR("requer tolerancia positiva finita"));
+ if(limit<=0)fail(ITER_ERROR("requer MaxIter positivo"));
  // Include the temporary component queue in the workspace budget.
  size_t bytes=3*n*sizeof(long double)+n*sizeof(uint8_t);
  if(bytes>MAT_LIMIT-mat_bytes || sizeof(Mat)+n*sizeof(uint64_t)>MAT_LIMIT-mat_bytes-bytes)
-  fail("limite de memoria Jacobi excedido");
+  fail(mode==SEQUENTIAL?"limite de memoria Gauss-Seidel excedido":"limite de memoria Jacobi excedido");
  long double scratch[3*n];
- Jacobi work={scratch,scratch+n,scratch+2*n,0};
- const char*error=jacobi_iterate(&work,a,b,x0,tol,(uint64_t)limit);
+ Iteration work={scratch,scratch+n,scratch+2*n,0};
+ const char*error=iterate_system(&work,a,b,x0,tol,(uint64_t)limit,mode);
 #ifdef AK_JACOBI_TEST
- jacobi_updates=work.updates;
+ if(mode==SEQUENTIAL)gaussseidel_updates=work.updates;
+ else jacobi_updates=work.updates;
 #endif
  if(error)fail(error);
  Mat*out=mat_new(n,1);
  for(size_t i=0;i<n;i++)ms(out,i,0,(double)work.prev[i]);
  return mh(out);
+}
+#undef ITER_ERROR
+
+uint64_t ak_jacobi(uint64_t a,uint64_t b,uint64_t x,uint64_t tol,int64_t limit){
+ return solve_iterative(a,b,x,tol,limit,SIMULTANEOUS);
+}
+
+uint64_t ak_gaussseidel(uint64_t a,uint64_t b,uint64_t x,uint64_t tol,int64_t limit){
+ return solve_iterative(a,b,x,tol,limit,SEQUENTIAL);
 }

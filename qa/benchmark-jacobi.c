@@ -16,7 +16,7 @@ static double now(void){
  clock_gettime(CLOCK_MONOTONIC,&ts);
  return ts.tv_sec+ts.tv_nsec*1e-9;
 }
-static const char*names[]={"Gauss","Gauss-Jordan","LU_total","LU_reuso","Jacobi"};
+static const char*names[]={"Gauss","Gauss-Jordan","LU_total","LU_reuso","Jacobi","Gauss-Seidel"};
 static void measure(int n,int slow,int method){
  // Known x=(1,...,n), A=(diag+1)I-J. J is all ones.
  int diag=slow?n:2*(n-1);
@@ -31,7 +31,8 @@ static void measure(int n,int slow,int method){
  for(int trial=-1;trial<7;trial++){
   double start=now();
   if(method==2)live[3]=ak_luop(live[0],0,19);
-  if(method==4)live[4]=ak_jacobi(live[0],live[1],live[2],bits(1e-14),10000);
+  if(method==5)live[4]=ak_gaussseidel(live[0],live[1],live[2],bits(1e-14),10000);
+  else if(method==4)live[4]=ak_jacobi(live[0],live[1],live[2],bits(1e-14),10000);
   else if(method>=2)live[4]=ak_luop(live[3],live[1],20);
   else live[4]=ak_matop(live[0],live[1],method==0?15:16);
   double us=(now()-start)*1e6;
@@ -51,8 +52,8 @@ static void measure(int n,int slow,int method){
   struct rusage u;
   getrusage(RUSAGE_SELF,&u);
   if(trial>=0)printf("%d,%s,%s,%d,%.9g,%" PRIu64 ",%.9Le,%.9Le,%.9Le,%.9Le,%zu,%zu,%ld\n",
-    n,slow?"lenta":"rapida",names[method],trial+1,us,method==4?jacobi_updates:0,
-    error,error/n,absolute,relative,gc_peak,method==4?n*(3*sizeof(long double)+sizeof(uint8_t)):0,u.ru_maxrss);
+    n,slow?"lenta":"rapida",names[method],trial+1,us,method==5?gaussseidel_updates:method==4?jacobi_updates:0,
+    error,error/n,absolute,relative,gc_peak,method>=4?n*(3*sizeof(long double)+sizeof(uint8_t)):0,u.ru_maxrss);
   if(method==2)live[3]=0;
   live[4]=0;collect();
  }
@@ -62,7 +63,7 @@ int main(int argc,char**argv){
  ak_stack_top=(uintptr_t)(live+5);
  if(argc!=4)return 1;
  int n=atoi(argv[1]),slow=atoi(argv[2]),method=atoi(argv[3]);
- if((n!=10 && n!=30 && n!=60 && n!=90) || slow<0 || slow>1 || method<0 || method>4)return 1;
+ if((n!=10 && n!=30 && n!=60 && n!=90) || slow<0 || slow>1 || method<0 || method>5)return 1;
  measure(n,slow,method);
  gc_finish();
 }

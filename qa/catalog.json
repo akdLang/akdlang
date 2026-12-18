@@ -307,6 +307,19 @@
     "description": "Resolve Ax=B por Jacobi a partir de X0. Exige tolerância positiva finita, MaxIter positivo e diagonal segura. Verifica o resíduo em Double."
   },
   {
+    "name": "Fcc_GAUSSSEIDEL",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Matrix A",
+      "Vector B",
+      "Vector X0",
+      "Double Tol",
+      "Int MaxIter"
+    ],
+    "description": "Resolve Ax=B por Gauss-Seidel sequencial a partir de X0. Exige tolerância positiva finita, MaxIter positivo e diagonal segura. Verifica o resíduo em Double."
+  },
+  {
     "name": "Fcc_LU",
     "lib": "AKSOLVER",
     "ret": "Matrix",
