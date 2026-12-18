@@ -264,3 +264,38 @@ Jacobi pode divergir mesmo para A invertível. A convergência para qualquer X0 
 Somas compensadas reduzem perdas por cancelamento, mas resíduo computado nulo não constitui prova de exatidão. Um resíduo pequeno não garante erro pequeno em sistemas mal condicionados nem demonstra unicidade. Em um sistema singular compatível, uma solução admissível pode ser aceita. Tolerâncias excessivamente permissivas podem aceitar X0 e tolerâncias abaixo da precisão disponível podem resultar em estagnação. Overflow, desaparecimento de componente não nula ao converter para Double, falta de memória e limite de iterações geram diagnósticos. Divergência lenta ou ciclos mais longos podem aparecer apenas como esgotamento de MaxIter.
 
 [Relatório de validação e desempenho](docs/testes/jacobi.md) · [Exemplo](examples/jacobi.akd)
+
+## Gauss-Seidel
+
+`Fcc_GAUSSSEIDEL(Matrix A, Vector B, Vector X0, Double Tol, Int MaxIter) -> Vector`
+
+```akade
+CALL_LIB AKSOLVER;
+
+Int Fcc_MAIN () ::
+    Matrix $VT_A[2][2] = {{1,0},{1,1}};
+    Vector $VT_B[2] = {1,2};
+    Vector $VT_X0[2] = {0,0};
+    Vector $VT_X = Fcc_GAUSSSEIDEL($VT_A,$VT_B,$VT_X0,1e-12,1);
+    Psh >> $VT_X \L;
+    ret 0;
+::EFcc
+```
+
+Compile com `./akadec examples/gauss-seidel.akd -o /tmp/gs-demo && /tmp/gs-demo`. A primeira linha produz 1 e a segunda já usa esse valor, resultando em `[1, 1]`. Jacobi produziria internamente [1, 2] e sinalizaria MaxIter com o mesmo limite.
+
+Para i crescente, sem permutar linhas, cada atualização usa
+
+```text
+xᵢ(k+1) = (Bᵢ − Σⱼ<ᵢ Aᵢⱼ xⱼ(k+1) − Σⱼ>ᵢ Aᵢⱼ xⱼ(k)) / Aᵢᵢ
+```
+
+A deve ser quadrada de ordem 1 a 90, B e X0 devem ter a mesma ordem. Os dados e Tol devem ser finitos, Tol e MaxIter positivos. A função devolve um novo Vector e preserva as entradas. Usa soma compensada e intermediários long double com precisão dependente da plataforma. O custo denso é O((k+1)n²) e o espaço auxiliar é O(n).
+
+Aplicam-se os [critérios de resíduo e variação de Jacobi](#atualizações-e-convergência), inclusive a escala limitada dos blocos homogêneos independentes. O teste inicial pode aceitar X0 sem varreduras. MaxIter conta varreduras completas. A cada uma, sobre o vetor convertido em Double, exigem-se resíduo e variação dentro da tolerância ou resíduo computado exatamente nulo. Um passo pequeno isolado não basta. Após o teste de aceite, igualdade interna com o estado anterior indica estagnação e com o penúltimo indica ciclo exato de período dois. Ciclos mais longos ou aproximados podem esgotar MaxIter. Nenhuma aproximação é retornada em caso de erro.
+
+Diagonal nula ou |Aᵢᵢ| ≤ 8 n DBL_EPSILON maxⱼ |Aᵢⱼ| impede a divisão. Uma recusa por segurança numérica ou ausência de convergência não demonstra singularidade. Intermediários não finitos, overflow e perda de valor não nulo ao converter para zero são diagnosticados. Subnormais podem perder precisão.
+
+Escrevendo A = D + L + U (diagonal, triangular inferior estrita e superior estrita), a convergência para toda partida equivale em aritmética exata a ρ(−(D+L)⁻¹U) < 1. Dominância diagonal estrita por linhas ou simetria definida positiva são condições suficientes. O runtime não exige essas propriedades nem calcula o espectro. A ordem das equações pode mudar a convergência. Em sistemas mal condicionados, resíduo pequeno pode coexistir com erro grande. Em sistemas singulares compatíveis pode haver aceite sem unicidade.
+
+[Exemplo](examples/gauss-seidel.akd) · [Validação e benchmark](docs/testes/gauss-seidel.md)

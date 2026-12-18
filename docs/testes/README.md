@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**169 cenários e 2.731 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**185 cenários e 3.001 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 2.731 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.001 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -260,3 +260,26 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-169](cenarios/CEN-169.md) | Contagem de atualizações e GC | 1 |
 
 [Correção e evidências de BUG-AKSOLVER-001](bug001.md)
+
+## Gauss-Seidel
+
+[Relatório e referências](gauss-seidel.md) · 270 verificações adicionais
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-170](cenarios/CEN-170.md) | Assinaturas e tipos | 8 |
+| [CEN-171](cenarios/CEN-171.md) | Soluções de referência | 10 |
+| [CEN-172](cenarios/CEN-172.md) | Atualização sequencial | 1 |
+| [CEN-173](cenarios/CEN-173.md) | Diagonais e cadeias triangulares | 187 |
+| [CEN-174](cenarios/CEN-174.md) | Sistemas densos | 4 |
+| [CEN-175](cenarios/CEN-175.md) | Convergência comparativa | 4 |
+| [CEN-176](cenarios/CEN-176.md) | Blocos e soluções nulas | 10 |
+| [CEN-177](cenarios/CEN-177.md) | BUG-AKSOLVER-001 | 9 |
+| [CEN-178](cenarios/CEN-178.md) | Limites e ciclos | 6 |
+| [CEN-179](cenarios/CEN-179.md) | Dimensões e parâmetros | 17 |
+| [CEN-180](cenarios/CEN-180.md) | Intervalo numérico | 7 |
+| [CEN-181](cenarios/CEN-181.md) | Singulares e incompatíveis | 2 |
+| [CEN-182](cenarios/CEN-182.md) | Métodos diretos | 1 |
+| [CEN-183](cenarios/CEN-183.md) | Independência dos resultados | 2 |
+| [CEN-184](cenarios/CEN-184.md) | GC e ciclos em C | 1 |
+| [CEN-185](cenarios/CEN-185.md) | IntelliSense | 1 |
