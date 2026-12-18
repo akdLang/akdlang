@@ -1414,6 +1414,25 @@ for suffix,body,invalid in [
             goal='Verificar dependências na fronteira de função — '+suffix)
 
 
+# Exercise both sides of binary native operations and maps cleared in place.
+for suffix,body,invalid in [
+    ('cross','Vector $VT_A[3]={0,$VR_Y,0}; Vector $VT_B[3]={0,0,$VR_Y}; Vector $VT_C=Fcc_CROSS($VT_A,$VT_B); ret $VT_C[0];',True),
+    ('cross_clean','Vector $VT_A[3]={0,$VR_Y,0}; Vector $VT_B[3]; Vector $VT_C=Fcc_CROSS($VT_A,$VT_B); ret $VT_C[1];',False),
+    ('dot_rhs','Vector $VT_A[2]; Vector $VT_B[2]={0,$VR_Y}; ret Fcc_DOT($VT_A,$VT_B);',True),
+    ('dot_reset','Vector $VT_A[2]={0,$VR_Y}; $VT_A[1]=0; Vector $VT_B[2]; ret Fcc_DOT($VT_A,$VT_B);',False),
+    ('trace_dirty','Matrix $VT_A[1][1]={{$VR_Y}}; ret Fcc_TRACE($VT_A);',True),
+    ('sub_rhs','Matrix $VT_A[1][2]; Matrix $VT_B[1][2]={{0,$VR_Y}}; Matrix $VT_C=Fcc_MATSUB($VT_A,$VT_B); ret $VT_C[0][1];',True),
+    ('lu_clean','Matrix $VT_A[1][1]={{1}}; Matrix $VT_L=Fcc_LU($VT_A); Vector $VT_B[1]; Vector $VT_C=Fcc_LUSOLVE($VT_L,$VT_B); ret $VT_C[0];',False),
+    ('solve_rhs','Matrix $VT_A[1][1]={{1}}; Vector $VT_B[1]={$VR_Y}; Vector $VT_C=Fcc_SOLVE($VT_A,$VT_B); ret $VT_C[0];',True),
+    ('matrix_owner','Matrix $VT_A[1][1]; Matrix $VT_B[1][1]={{1}}; Matrix $VT_L=Fcc_LU($VT_B); Str $VR_S="a"+"b"; $VT_A[0][0]=$VR_Y; ret $VT_A[0][0];',True),
+    ('stat_dirty','Vector $VT_A[1]={$VR_Y}; ret Fcc_SUM($VT_A);',True),
+    ('stat_clean','Vector $VT_A[1]; ret Fcc_SUM($VT_A);',False),
+    ('stat_reset','Vector $VT_A[1]={$VR_Y}; $VT_A[0]=0; ret Fcc_SUM($VT_A);',False),
+    ('complex','Complex $VR_C=Fcc_COMPLEX(0.0,$VR_Y); ret Fcc_IMAG($VR_C);',True)]:
+    uf_case('UF222',suffix,uf_init+body,invalid,goal='Validar os operandos e as marcas de '+suffix)
+    cases[-1]['source']='CALL_LIB AKSTAT; CALL_LIB AKCOMPLEX;\n'+cases[-1]['source']
+
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
