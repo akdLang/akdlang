@@ -139,19 +139,33 @@ static uint64_t numerical_return(NumericalFlags saved,uint64_t result){
 
 // Only FE_UNDERFLOW participates in sample validity. In the common case
 // of a clear bit on entry and exit no write to the FP environment is needed.
-static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow){
+// Each invocation owns its return channel. A nested call suspends the
+// parent without merging hardware exceptions into that parent.
+typedef struct { unsigned char marked, protected; } SampleScope;
+static _Thread_local SampleScope *sample_scope;
+typedef struct { uint64_t value, marked; } TaggedResult;
+static _Thread_local unsigned char *flux_mark[NUMERICAL_DEPTH];
+
+uint64_t ak_publish(uint64_t result,uint64_t mark){
+ if(!sample_scope)fail("AKSOLVER: callback sem contexto");
+ sample_scope->marked=mark!=0;
+ return result;
+}
+
+static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow,int solver,int *marked){
  int prior=fetestexcept(FE_UNDERFLOW);
  fexcept_t saved;
  if(prior){
   if((underflow && fegetexceptflag(&saved,FE_UNDERFLOW)) || feclearexcept(FE_UNDERFLOW))
    fail("AKSOLVER/AKFLUX: falha ao isolar underflow");
  }
+ SampleScope *parent=sample_scope, local={0,solver || (parent && parent->protected)};
+ sample_scope=&local;
  uint64_t line=ak_line;
  uint64_t result=fn(arg);
  ak_line=line;
- // AKFLUX does not classify zeros. Clear any pending underflow before
- // its next sample and restore the caller at numerical_return, avoiding
- // a second fenv read for each quadrature point.
+ sample_scope=parent;
+ *marked=local.marked;
  if(!underflow)return result;
  *underflow=fetestexcept(FE_UNDERFLOW);
  if(prior!=*underflow){
@@ -163,10 +177,14 @@ static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow){
 
 static long double numerical_sample(FluxFn fn,double x,int solver){
  if(--flux_budget<0)fail(solver?"AKSOLVER: limite de avaliacoes":"AKFLUX: limite de avaliacoes");
- int underflow;
- double y=d(numerical_invoke(fn,bits(x),solver?&underflow:NULL));
+ unsigned char *dest=solver?NULL:flux_mark[flux_depth-1];
+ int underflow=0,marked;
+ double y=d(numerical_invoke(fn,bits(x),solver||dest?&underflow:NULL,solver,&marked));
  if(!isfinite(y))fail(solver?"AKSOLVER: amostra nao finita":"AKFLUX: amostra nao finita");
- if(solver && y==0 && underflow)fail("AKSOLVER: underflow na amostra");
+ if(marked || (y==0 && underflow)){
+  if(solver)fail("AKSOLVER: underflow na amostra");
+  if(dest)*dest=1;
+ }
  return y;
 }
 
@@ -282,11 +300,13 @@ uint64_t ak_solver(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op,
  return numerical_return(saved,bits(root));
 }
 
-uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
+TaggedResult ak_flux_tagged(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
  NumericalFlags saved=numerical_flags();
  double a=d(left),b=d(right);
  if(!isfinite(a)||!isfinite(b))fail("AKFLUX: parametro nao finito");
  numerical_enter(0);
+ unsigned char mark=0;
+ flux_mark[flux_depth-1]=sample_scope && sample_scope->protected?&mark:NULL;
  long double result=0;
  if(op==0){
   result=central_difference(fn,a,b,0);
@@ -308,10 +328,17 @@ uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
    result=(sum+correction)*h/(op==1?3:2);
   }
  }
- --flux_depth;
+ flux_mark[--flux_depth]=NULL;
  if(fabsl(result)>DBL_MAX || (result!=0 && (double)result==0))
   fail("AKFLUX: resultado fora do intervalo");
- return numerical_return(saved,bits((double)result));
+ return (TaggedResult){numerical_return(saved,bits((double)result)),mark};
+}
+
+uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
+ // Legacy opaque C callers cannot distinguish a discarded result.
+ TaggedResult out=ak_flux_tagged(fn,left,right,n,op);
+ if(out.marked)fail("AKSOLVER: underflow na AKFLUX (ABI sem metadados)");
+ return out.value;
 }
 
 uint64_t ak_math(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y),v=0;switch(op){case 0:v=sqrt(a);break;case 1:v=sin(a);break;case 2:v=cos(a);break;case 3:v=tan(a);break;case 4:v=log(a);break;case 5:v=log10(a);break;case 6:v=exp(a);break;case 7:v=fabs(a);break;case 8:v=pow(a,b);break;case 9:v=floor(a);break;case 10:v=ceil(a);break;case 11:return isfinite(a)!=0;case 12:return isnan(a)!=0;default:fail("funcao matematica invalida");}return bits(v);}
@@ -328,6 +355,90 @@ static Mat* mat_new(uint64_t r,uint64_t c){
 static uint64_t mh(Mat*m){return (uintptr_t)m;}
 uint64_t ak_matnew(uint64_t r,uint64_t c){return mh(mat_new(r,c));}
 uint64_t ak_mataddr(uint64_t h,uint64_t i,uint64_t j){Mat*m=mat(h);if(i>=m->r||j>=m->c)fail("indice Matrix/Vector fora dos limites");return (uintptr_t)&m->v[i*m->c+j];}
+// Sparse maps own no Akade references. A GC sweep removes the map before
+// recycling the address. The payload and the private LU trailer are unchanged.
+typedef struct CellMarks {
+ struct CellMarks *next;
+ Mat *owner;
+ size_t bytes;
+ unsigned char flags[];
+} CellMarks;
+static CellMarks *maps;
+static void drop_marks(Mat *owner){
+ CellMarks **link=&maps;
+ while(*link){
+  CellMarks *m=*link;
+  if(m->owner==owner){
+   *link=m->next;
+   mat_bytes-=m->bytes; gc_bytes-=m->bytes;
+   free(m);
+   return;
+  }
+  link=&m->next;
+ }
+}
+static CellMarks *marks(Mat *a){
+ for(CellMarks *m=maps;m;m=m->next)if(m->owner==a)return m;
+ return NULL;
+}
+static int flagged(CellMarks *m,size_t i){
+ return m && (m->flags[i/8] & (1u<<(i%8)));
+}
+static void mark_cell(Mat *a,size_t i,int flag){
+ CellMarks *m=marks(a);
+ if(!m){
+  if(!flag)return;
+  size_t bytes=sizeof *m+(a->r*a->c+7)/8;
+  if(bytes>MAT_LIMIT-mat_bytes)fail("limite de memoria AKTRIX excedido");
+  m=calloc(1,bytes);
+  if(!m)fail("memoria de metadados insuficiente");
+  m->bytes=bytes;m->owner=a;m->next=maps;maps=m;
+  mat_bytes+=bytes;gc_bytes+=bytes;gc_debt+=bytes;
+  if(gc_peak<gc_bytes)gc_peak=gc_bytes;
+  if(gc_debt>=1024*1024 || gc_stress)ak_gc_pending=1;
+ }
+ unsigned char mask=1u<<(i%8);
+ if(flag)m->flags[i/8]|=mask;
+ else m->flags[i/8]&=~mask;
+}
+static int any_mark(Mat *a){
+ CellMarks *m=marks(a);
+ if(m)for(size_t i=0;i<(a->r*a->c+7)/8;i++)if(m->flags[i])return 1;
+ return 0;
+}
+void ak_guard(void){fail("AKSOLVER: underflow em dependencia numerica");}
+uint64_t ak_checkmat(uint64_t h){
+ if(maps && any_mark(mat(h)))ak_guard();
+ return h;
+}
+// Only generated code calls these, after ak_mataddr validated the indices.
+// The caller keeps the interior pointer rooted across evaluation of the RHS.
+TaggedResult ak_cell_load(uintptr_t addr){
+ for(CellMarks *m=maps;m;m=m->next){
+  Mat *a=m->owner;
+  size_t i=(addr-(uintptr_t)a->v)/8;
+  if(i<a->r*a->c)return (TaggedResult){a->v[i],!!flagged(m,i)};
+ }
+ return (TaggedResult){*(uint64_t*)addr,0};
+}
+uint64_t ak_cell_store(uintptr_t addr,uint64_t value,uint64_t tag){
+ if(tag || maps){
+  for(size_t k=gc_count;k--;){
+   GcObject *o=&gc_objects[k];
+   if(o->kind!=GC_MAT && o->kind!=GC_LU)continue;
+   Mat *a=(Mat*)o->base;
+   size_t i=(addr-(uintptr_t)a->v)/8;
+   if(i<a->r*a->c){
+    mark_cell(a,i,tag!=0);
+    a->v[i]=value;
+    return value;
+   }
+  }
+  fail("AKSOLVER: celula sem proprietario");
+ }
+ *(uint64_t*)addr=value;
+ return value;
+}
 static double mg(const Mat*m,size_t i,size_t j){return d(m->v[i*m->c+j]);}
 static void ms(Mat*m,size_t i,size_t j,double x){m->v[i*m->c+j]=bits(x);}
 static void shape(const Mat*a,const Mat*b){if(a->r!=b->r||a->c!=b->c)fail("dimensoes AKTRIX incompativeis");}
@@ -591,7 +702,7 @@ typedef struct { mpz_t z; } AkBig;
 typedef struct { mpq_t q; } AkRat;
 static void gc_destroy(GcObject*o){
  void*p=(void*)o->base;
- switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LU:case GC_MAT:mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
+ switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
  gc_bytes-=o->size;gc_freed++;free(p);
 }
 static void* adv_alloc(size_t n,unsigned kind){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=gc_alloc(n,kind);adv_count++;return p;}
@@ -1009,8 +1120,8 @@ static void system_sample(NewtonSystem*w,const long double*x,long double*f){
  for(size_t i=0;i<n;i++)ms(arg,i,0,(double)x[i]);
  unsigned slot=flux_depth-1;
  system_inputs[slot]=mh(arg);
- int underflow;
- uint64_t h=numerical_invoke(w->fn,mh(arg),&underflow);
+ int underflow,marked;
+ uint64_t h=numerical_invoke(w->fn,mh(arg),&underflow,1,&marked);
  // No collection between return and the private copy. Never dereference
  // a callback result before checking its allocation and exact shape.
  size_t k=gc_count;
@@ -1023,7 +1134,7 @@ static void system_sample(NewtonSystem*w,const long double*x,long double*f){
   if(arg->v[i]!=bits((double)x[i]))fail("AKSOLVER: callback alterou a entrada");
   double y=mg(result,i,0);
   if(!isfinite(y))fail("AKSOLVER: componente nao finita no callback");
-  if(underflow && y==0)fail("AKSOLVER: possivel underflow no callback");
+  if(marked || flagged(marks(result),i) || (underflow && y==0))fail("AKSOLVER: possivel underflow no callback");
   f[i]=y;
  }
  system_inputs[slot]=0;
@@ -1145,4 +1256,36 @@ uint64_t ak_newtonsystem(FluxFn fn,uint64_t xh,uint64_t tolerance,int64_t limit)
 #endif
  system_release(--flux_depth);
  return numerical_return(saved,mh(out));
+}
+
+// Native operations with an explicit dependency policy. Dense solvers and
+// private LU factors cannot safely consume a suspect pivot or RHS.
+TaggedResult ak_mat_tagged(uint64_t x,uint64_t y,uint64_t op){
+ Mat *a=op==6?NULL:mat(x);
+ Mat *b=(op<=2 || op==8 || op==9 || op==10 || op==15 || op==16 || op==20)?mat(y):NULL;
+ CellMarks *l=marks(a),*r=marks(b);
+ if((op==3 || op==4 || op==8 || op>=15) && (any_mark(a)||any_mark(b)))ak_guard();
+ uint64_t h=op>=19?ak_luop(x,y,op):ak_matop(x,y,op);
+ TaggedResult out={h,0};
+ if(!l && !r)return out;
+ if(op==7){
+  for(size_t i=0;i<a->r;i++)if(flagged(l,i*a->c+i))out.marked=1;
+ }else if(op==9 || op==11){
+  out.marked=any_mark(a)||any_mark(b);
+ }else if(op<=2 || op==5 || op==10){
+  Mat *m=mat(h);
+  for(size_t i=0;i<m->r;i++)for(size_t j=0;j<m->c;j++){
+   size_t k=i*m->c+j;
+   int u=0;
+   if(!op){
+    for(size_t t=0;t<a->c;t++)
+     if(flagged(l,i*a->c+t)||flagged(r,t*b->c+j)){u=1;break;}
+   }else if(op==5)u=flagged(l,j*a->c+i);
+   else if(op==10){
+    for(size_t t=0;t<3;t++)if(t!=i && (flagged(l,t)||flagged(r,t)))u=1;
+   }else u=flagged(l,k)||flagged(r,k);
+   if(u)mark_cell(m,k,1);
+  }
+ }
+ return out;
 }

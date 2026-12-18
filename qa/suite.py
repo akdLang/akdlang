@@ -1383,6 +1383,37 @@ uf_case('UF219','nested_flux','ret '+uf_deriv+';',True,
         goal='Propagar marca entre quadratura e derivada')
 
 
+uf_case('UF219','loop_reset',
+        'Int $VR_I=0; WHILE $VR_I<2 :: Double $VR_A[2]; IF $VR_I==0 :: $VR_A[1]='+uf_deriv+
+        '; ELSE :: ret $VR_A[1]; ::EIF $VR_I++; ::EWHILE ret 1;',False,
+        goal='Zerar metadados de array local a cada declaração no laço')
+for point in ['0.0','0.5','1.0']:
+    uf_case('UF219','grid_'+point.replace('.','_'),'ret Fcc_SIMPSON("Fcc_IN",0.0,1.0,4);',True,
+            inner='IF $VR_T=='+point+' :: '+uf_inner+' ::EIF ret 0.0;',
+            goal='Preservar uma única amostra comprometida em t='+point)
+for suffix,body,invalid in [
+    ('scalar','ret Fcc_SHARED();',True),
+    ('discard','Double $VR_Z=Fcc_SHARED(); ret 0.0;',False)]:
+    case('UF220','bridge_'+suffix,'Double $VR_RAW=Fcc_SHARED(); '+expr('Fcc_NEWTON("Fcc_OUT",-800.0,1e-100,10)')+
+         ' Psh >> Fcc_SHARED() \\L;',lib=NS,extra='Double Fcc_SHARED() :: ret '+uf_deriv+
+         '; ::EFcc Double Fcc_OUT(Double $VR_X) :: '+body+' ::EFcc Double Fcc_IN(Double $VR_T) :: '+uf_inner+' ::EFcc',
+         rc=2 if invalid else 0,expected='' if invalid else '-800\n0\n',err='underflow' if invalid else None)
+    cases[-1].update(goal='Separar a entrada comum da entrada instrumentada de Fcc_SHARED',
+                     inputs='X0=-800, Tol=1e-100, MaxIter=10. '+body)
+for suffix,body,invalid in [
+    ('pow','ret Fcc_POW(1.0+$VR_Y,2.0)-1;',True),
+    ('vector_native','Vector $VT_A[2]={0,$VR_Y}; ret Fcc_NORM($VT_A);',True),
+    ('add','Matrix $VT_A[1][1]={{$VR_Y}}; Matrix $VT_B=Fcc_MATADD($VT_A,$VT_A); ret $VT_B[0][0];',True),
+    ('dim','Vector $VT_A[2]={0,$VR_Y}; ret Fcc_LEN($VT_A)-2;',False),
+    ('lu','Matrix $VT_A[1][1]={{1+$VR_Y}}; Matrix $VT_L=Fcc_LU($VT_A); ret Fcc_LUDET($VT_L)-1;',True),
+    ('newton_arg','ret Fcc_NEWTON("Fcc_IN",$VR_Y,1e-12,10);',True),
+    ('inc','Int $VR_I=$VR_Y; $VR_I++; ret $VR_I-1;',True),
+    ('matrix_tmp','Vector $VT_A[1]={$VR_Y}; Vector $VT_B=Fcc_VEC($VT_A); ret $VT_B[0];',True)]:
+    uf_case('UF220',suffix,uf_init+body,invalid,
+            helper='Vector Fcc_VEC(Vector $VT_V) :: ret $VT_V; ::EFcc' if suffix=='matrix_tmp' else '',
+            goal='Verificar dependências na fronteira de função — '+suffix)
+
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:

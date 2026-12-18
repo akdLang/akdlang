@@ -22,3 +22,11 @@ for scenario in save restore sample_save sample_clear sample_restore; do
   fi
   echo "PASS UF215 fenv $scenario"
 done
+cc -std=c11 "$@" -fno-pie -no-pie qa/test-provenance.c "$obj" \
+  -Wl,--wrap=main -lgmp -lm -o "$dir/provenance"
+rc=0
+"$dir/provenance" legacy >"$dir/out" 2>"$dir/err" || rc=$?
+test "$rc" = 2 && test ! -s "$dir/out" && test "$(cat "$dir/err")" = 'Akade runtime: AKSOLVER: underflow na AKFLUX (ABI sem metadados)' || { cat "$dir/err"; exit 1; }
+echo "PASS UF221 legacy C underflow"
+"$dir/provenance" maps
+echo "PASS UF221 map ownership and signed zero"
