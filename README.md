@@ -2,7 +2,8 @@
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.md).
-Veja também [AKSOLVER — Newton-Raphson, bisseção, secante, Gauss, Gauss-Jordan e decomposição LU](AKSOLVER.md).
+Veja também [AKSOLVER — Newton-Raphson, bisseção, secante, Gauss, Gauss-Jordan, decomposição LU e Jacobi](AKSOLVER.md).
+Para resolver sistemas iterativamente, veja [Fcc_JACOBI e os critérios de convergência](AKSOLVER.md#jacobi), o [exemplo](examples/jacobi.akd) e o [benchmark](docs/testes/jacobi.md).
 Com `CALL_LIB AKSOLVER;`, use `Fcc_GAUSSJORDAN(A,b)` para solução única, `Fcc_RREF(A)` para forma reduzida e `Fcc_RANK(A)` para posto numérico. [Exemplo executável](examples/gauss-jordan.akd) · [Precisão e desempenho](docs/testes/gauss-jordan.md).
 Para vários vetores com a mesma matriz, use `Fcc_LU` uma vez, reutilize os fatores em `Fcc_LUSOLVE` e consulte `Fcc_LUDET`. [Contrato da LU](AKSOLVER.md#decomposição-lu) · [Exemplo](examples/lu.akd) · [Medições](docs/testes/lu.md).
 Use `Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100)` com duas estimativas distintas. Veja o [exemplo executável](examples/secant.akd).

@@ -16,3 +16,6 @@ PASS Jordan pivot RREF rank and GC
 
 Decomposição LU f9d9db3d4ec7588b28872ad57daedc39da58477d (novos casos)
 PASS LU reuse identity alignment and GC
+
+Jacobi 26ce0f7f98be28c106749713b69b13a27582c26b (novos casos)
+PASS Jacobi synchronous updates and GC

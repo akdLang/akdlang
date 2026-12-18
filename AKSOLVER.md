@@ -216,3 +216,51 @@ A cada coluna k, escolhemos o maior pivô em módulo entre as linhas ativas. **P
 O runtime exige entradas finitas e rejeita fatores públicos não representáveis ou que perdem um valor não nulo para zero. Por elemento, a reconstrução dos fatores públicos exige `|PA−LU| ≤ 32 n DBL_EPSILON (|PA| + |L||U|)` com produto matricial dos módulos. A solução usa os fatores privados e passa pelo mesmo teste de resíduo de Gauss sobre a cópia original. Um resíduo pequeno não garante erro pequeno em sistemas mal condicionados. A precisão estendida depende da plataforma.
 
 O determinante acumula mantissa e expoente binário separadamente. Um resultado final além de Double ou arredondado a zero é rejeitado. Subnormais representáveis podem perder precisão. Veja o [relatório de desempenho e segurança](docs/testes/lu.md).
+
+## Jacobi
+
+`Fcc_JACOBI(Matrix A, Vector B, Vector X0, Double Tol, Int MaxIter) -> Vector`
+
+Importe AKSOLVER. A deve ser quadrada, de ordem n entre 1 e 90. B e X0 devem ter n componentes. Todos os valores precisam ser finitos. Tol é positiva, MaxIter é um inteiro positivo. O resultado é um novo vetor, mesmo quando X0 já satisfaz a tolerância. As entradas permanecem intactas.
+
+```akade
+CALL_LIB AKSOLVER;
+Int Fcc_MAIN () ::
+    Matrix $VT_A[3][3] = {{10,-1,2},{-1,11,-1},{2,-1,10}};
+    Vector $VT_B[3] = {14,18,30};
+    Vector $VT_X0[3] = {0,0,0};
+    Vector $VT_X = Fcc_JACOBI($VT_A,$VT_B,$VT_X0,1e-12,1000);
+    Psh >> $VT_X \L;
+    ret 0;
+::EFcc
+```
+
+Execute `./akadec examples/jacobi.akd -o /tmp/jacobi-demo && /tmp/jacobi-demo`. Na revisão 26ce0f7 o programa devolveu `[0.99999999999974076, 2.0000000000001763, 2.9999999999997398]` após 22 atualizações. A solução analítica é [1, 2, 3].
+
+### Atualizações e convergência
+
+A partir de x⁰ = X0, cada componente de xᵏ⁺¹ é (Bᵢ − Σⱼ≠ᵢ Aᵢⱼ xⱼᵏ)/Aᵢᵢ. A ordem das equações é preservada. Dois buffers independentes em long double trocam de função após uma atualização completa. A precisão adicional depende da plataforma. O custo em matriz densa é O((k+1)n²) para k atualizações, incluindo o teste inicial. Para k ≥ 1, O(kn²). O espaço auxiliar é O(n).
+
+Seja yᵏ o vetor xᵏ arredondado para Double. Todas as decisões de aceite usam y, inclusive o cálculo do resíduo. Para cada linha i, defina
+
+- rᵢᵏ = Σⱼ Aᵢⱼ yⱼᵏ − Bᵢ.
+- Sᵢᵏ = |Bᵢ| + Σⱼ |Aᵢⱼ yⱼᵏ|.
+- Se Bᵢ ≠ 0, use Hᵢ = 0. Se Bᵢ = 0, Hᵢ guarda o primeiro valor estritamente positivo de Sᵢ observado desde k = 0. Até esse momento Hᵢ = 0. Uma vez definido, ele não cresce com oscilações posteriores.
+- O resíduo normalizado é η = maxᵢ |rᵢᵏ| / max(Sᵢᵏ, Hᵢ).
+- Para a variação, use a referência Cᵢ = |Bᵢ|/|Aᵢᵢ| quando Bᵢ ≠ 0 e Cᵢ = Hᵢ/|Aᵢᵢ| caso contrário. Na transição para k ≥ 1, use Hᵢ conhecido até k−1. A variação é δ = maxᵢ |yᵢᵏ − yᵢᵏ⁻¹| / max(|yᵢᵏ|, |yᵢᵏ⁻¹|, Cᵢ).
+- Em ambos os quocientes, 0/0 vale zero. Numerador não nulo com denominador zero não satisfaz o teste.
+
+A referência local mantém uma escala para componentes próximas de zero. Num bloco homogêneo que diminui geometricamente, tanto o resíduo quanto a mudança podem assim tender a zero em relação à escala inicial. Uma linha com termo independente nulo recebe esse tratamento mesmo que outras equações tenham termos independentes grandes. Nenhuma constante absoluta é adicionada ao denominador.
+
+1. Depois das validações de entrada, se η ≤ Tol em X0, retorne uma cópia com zero atualizações.
+2. Faça no máximo MaxIter atualizações. Aceite quando η ≤ Tol **e** δ ≤ Tol, ou quando todos os resíduos computados forem zero. A última atualização permitida também é avaliada.
+3. Se não houve aceite, igualdade exata do vetor interno com o anterior indica estagnação. Igualdade exata com o vetor de duas iterações atrás indica ciclo de período dois. A comparação usa long double e todas as componentes. Passos pequenos, alternância de sinais ou crescimento transitório não bastam para interromper o método.
+4. Sem aceite, o runtime emite diagnóstico, nunca devolve a última estimativa como solução.
+
+### Limitações
+
+Jacobi pode divergir mesmo para A invertível. A convergência para qualquer X0 requer raio espectral de I − D⁻¹A menor que 1, com D diagonal de A. Dominância diagonal estrita é suficiente, mas não obrigatória. Não se calcula o raio espectral nem se tenta provar singularidade. A diagonal nula impede a divisão. Para |Aᵢᵢ| ≤ 8 n DBL_EPSILON maxⱼ |Aᵢⱼ| com diagonal não nula, a implementação rejeita uma divisão numericamente insegura. Essa recusa não prova singularidade nem impossibilidade de convergência.
+
+Somas compensadas reduzem perdas por cancelamento, mas resíduo computado nulo não constitui prova de exatidão. Um resíduo pequeno não garante erro pequeno em sistemas mal condicionados nem demonstra unicidade. Em um sistema singular compatível, uma solução admissível pode ser aceita. Tolerâncias excessivamente permissivas podem aceitar X0 e tolerâncias abaixo da precisão disponível podem resultar em estagnação. Overflow, desaparecimento de componente não nula ao converter para Double, falta de memória e limite de iterações geram diagnósticos. Divergência lenta ou ciclos mais longos podem aparecer apenas como esgotamento de MaxIter.
+
+[Relatório de validação e desempenho](docs/testes/jacobi.md) · [Exemplo](examples/jacobi.akd)

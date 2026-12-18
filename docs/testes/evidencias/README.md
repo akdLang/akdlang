@@ -1,3 +1,7 @@
+# Jacobi
+
+CT-2651 a CT-2718 · [26ce0f7](https://github.com/thiagoalanjs/akade-lang/commit/26ce0f7). Os últimos blocos de ampliada.txt, editor.txt e sanitizers.txt contêm os novos PASS. [jacobi.txt](jacobi.txt) preserva as capturas de qa/suite.py via .github/qa/capturar.py com semente 20261215 e stdout e stderr em hexadecimal. As últimas duas linhas registram o PASS de cada grupo instrumentado. [jacobi-editor.txt](jacobi-editor.txt) contém a execução do CT-2438 atualizado. [CSV bruto](jacobi.csv) · [Relatório](../jacobi.md).
+
 # Decomposição LU
 
 CT-2588 a CT-2650 · [f9d9db3](https://github.com/thiagoalanjs/akade-lang/commit/f9d9db3). Os últimos blocos de ampliada.txt e sanitizers.txt contêm os novos PASS. [lu.txt](lu.txt) registra os casos e fluxos hexadecimais de qa/suite.py via .github/qa/capturar.py, semente 20261215. O último registro contém o PASS das asserções C. [lu-editor.txt](lu-editor.txt) cobre o CT-2438 atualizado. Consulte o [relatório](../lu.md) para as medições.
