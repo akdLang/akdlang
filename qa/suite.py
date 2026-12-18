@@ -912,6 +912,36 @@ for name,goal,body,expected in [
     case('Jacobi memoria',name,jprefix+body,lib=GAUSS,expected=expected)
     cases[-1]['goal']=goal
 
+# BUG-AKSOLVER-001: exact triangular solutions, independent of any scale
+# chosen by the runtime. The public program must respect the iteration cap.
+bug_a=[[1,1,0],[0,1,1],[0,0,1]]
+bug_b=[0,0,1]
+bug_x=[1e100,1e30,0]
+for name,goal,a,b,x0,limit,want in [
+    ('reported','Reproduzir o caso reportado com limite 100',bug_a,bug_b,bug_x,100,[1,-1,1]),
+    ('two','Recusar o vetor incorreto da segunda atualização',bug_a,bug_b,bug_x,2,None),
+    ('three','Aceitar a solução exata na terceira atualização',bug_a,bug_b,bug_x,3,[1,-1,1]),
+    ('lower','Propagar a dependência na direção inversa',[[1,0,0],[1,1,0],[0,1,1]],[1,0,0],[0,1e30,1e100],3,[1,-1,1]),
+    ('scaled','Preservar a solução após reescalar as equações',[[1e-150,1e-150,0],[0,1e150,1e150],[0,0,1] ],bug_b,bug_x,3,[1,-1,1]),
+    ('tiny_rhs','Preservar a solução não nula de escala muito pequena',bug_a,[0,0,1e-100],bug_x,3,[1e-100,-1e-100,1e-100]),
+    ('negative','Inverter sinais e manter o limite exato',bug_a,[0,0,-1],[-1e100,-1e30,0],3,[-1,1,-1]),
+    ('chain','Propagar três dependências transitivas',[[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]],[0,0,0,2],[1e150,1e90,1e30,0],4,[-2,2,-2,2]),
+]:
+    body=jac_body(a,b,x0,1e-12,limit)
+    if want is None:
+        runtime('BUG001 triangular',name,body,'sem convergencia em MaxIter',lib=GAUSS)
+    else:
+        case('BUG001 triangular',name,body,lib=GAUSS)
+        cases[-1]['exact_triangular']=(a,b,want)
+    cases[-1].update(goal=goal,params=(a,b,x0,limit))
+
+def verify_triangular(data,out):
+    a,b,want=data
+    got=json.loads(out)
+    F=fractions.Fraction
+    r=[sum(F(c)*F(v) for c,v in zip(row,got))-F(rhs) for row,rhs in zip(a,b)]
+    assert got==want and not any(r), (got, want, list(map(float,r)))
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -931,6 +961,7 @@ def run(c):
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
+                if 'exact_triangular' in c: verify_triangular(c['exact_triangular'],out)
                 if 'jacobi' in c: verify_jacobi(c['jacobi'],out)
                 if 'lu' in c: check_lu(c['lu'],out)
                 if 'lu_det' in c: assert float(out)==c['lu_det'], out
