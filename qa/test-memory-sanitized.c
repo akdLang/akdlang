@@ -16,6 +16,15 @@ static uint64_t ns_circle(uint64_t h){
  ms(f,0,0,x*x+y*y-25);ms(f,1,0,x-y-1);
  return mh(f);
 }
+static uint64_t flag_noise(uint64_t value){
+ assert(!fetestexcept(FE_UNDERFLOW));
+ assert(feraiseexcept(FE_UNDERFLOW)==0);
+ return bits(1);
+}
+static uint64_t flag_zero(uint64_t value){
+ assert(!fetestexcept(FE_UNDERFLOW));
+ return bits(0);
+}
 int main(void){
  double sec=d(ak_solver(solver_poly,bits(0),bits(2),100,2,bits(1e-12)));
  assert(fabs(sec-sqrt(2))<1e-12 && fabs(sec*sec-2)<1e-12 && !flux_depth);
@@ -221,4 +230,17 @@ int main(void){
  gc_finish();
  assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
  puts("PASS NewtonSystem evaluation counts and stress");
+ // BUG-AKSOLVER-002: verify both directions of isolation with real flags.
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ assert(feraiseexcept(FE_UNDERFLOW|FE_DIVBYZERO)==0);
+ int initial_flags=fetestexcept(FE_ALL_EXCEPT);
+ assert(d(ak_solver(flag_zero,bits(1),bits(1e-12),1,0,0))==1);
+ assert(fetestexcept(FE_ALL_EXCEPT)==initial_flags);
+ puts("PASS UF214 caller flags preserved");
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ assert(d(ak_flux(flag_noise,bits(0),bits(1),2,1))==1);
+ assert(!fetestexcept(FE_UNDERFLOW));
+ assert(d(ak_solver(flag_zero,bits(2),bits(1e-12),1,0,0))==2);
+ assert(!flux_depth && flux_budget==1000000);
+ puts("PASS UF214 independent samples isolated");
 }

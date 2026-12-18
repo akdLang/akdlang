@@ -1236,6 +1236,72 @@ $VT_Y[0]=0;
 cases[-1].update(goal='Preservar X0 e a independência do resultado após mil resoluções',inputs='X0=[3,2], Tol=1e-12, MaxIter=100 (1000 chamadas) e 1 (cópia da raiz)')
 
 
+# BUG-AKSOLVER-002: store the product before nesting. The oracle uses
+# exp(-800) in Decimal, never a binary64 zero as a mathematical reference.
+with decimal.localcontext() as ctx:
+    ctx.prec=80
+    bug2_reference=decimal.Decimal('1e300')*decimal.Decimal(-800).exp()
+    assert bug2_reference>decimal.Decimal('1e-100')
+
+def bug2_case(outer,method,phase,call):
+    vector=outer=='vector'
+    arg='$VT_X[0]' if vector else '$VR_X'
+    bad=f'$VR_Y=1e300*Fcc_EXP({arg});'
+    # During: a discarded underflow inside a valid nonzero inner sample.
+    # Use a nonzero root and a nonzero function at the first sample.
+    noise='Double $VR_NOISE=Fcc_EXP(-800.0);' if phase=='during' else ''
+    if phase=='during' and method in ('newton','vector','secant','bisection'):
+        noise='IF $VR_T==1 :: Double $VR_NOISE=Fcc_EXP(-800.0); ::EIF'
+    if method=='vector':
+        inner=('Vector Fcc_IN(Vector $VT_T) :: Double $VR_T=$VT_T[0]; '+noise+
+               ' Vector $VT_R[1]; $VT_R[0]=$VR_T-2; ret $VT_R; ::EFcc')
+    else:
+        inner='Double Fcc_IN(Double $VR_T) :: '+noise+' ret $VR_T-2; ::EFcc'
+    if phase=='inner_zero':
+        inner=inner.replace('$VR_T-2','1e300*Fcc_EXP(-800.0)')
+    statements=['Double $VR_Y=0.0;']
+    if phase=='before': statements.append(bad)
+    if call: statements.append(call)
+    if phase=='after': statements.append(bad)
+    body='\n'.join(statements)
+    if vector:
+        fn='Vector Fcc_OUT(Vector $VT_X) ::\n'+body+'\nVector $VT_F[1]; $VT_F[0]=$VR_Y; ret $VT_F; ::EFcc'
+        main=vd('X0',[-800])+expr('Fcc_NEWTONSYSTEM("Fcc_OUT",$VT_X0,1e-100,10)')
+    else:
+        fn='Double Fcc_OUT(Double $VR_X) ::\n'+body+'\nret $VR_Y; ::EFcc'
+        main=expr('Fcc_NEWTON("Fcc_OUT",-800,1e-100,10)')
+    name=f'{outer}_{method}_{phase}'
+    group={'before':'UF210','after':'UF211','during':'UF212','inner_zero':'UF213'}[phase]
+    if phase=='during':
+        case(group,name,main,lib=NS,extra=fn+'\n'+inner,expected='[-800]\n' if vector else '-800\n')
+    else:
+        vector_error=(method=='vector') if phase=='inner_zero' else vector
+        msg='underflow no callback' if vector_error else 'underflow na amostra'
+        runtime(group,name,main,msg,lib=NS,extra=fn+'\n'+inner)
+        cases[-1]['silent_guard']=True
+    cases[-1].update(inputs=f'Newton externo {outer}, X0=-800, Tol=1e-100, MaxIter=10. Chamada interna: {call or "nenhuma"}',
+        goal={'before':'Preservar underflow externo antes do retorno ou chamada interna',
+              'after':'Detectar underflow externo após o retorno da chamada interna',
+              'during':'Aceitar zero externo exato apesar de underflow interno descartado',
+              'inner_zero':'Propagar a falha de um zero interno produzido por underflow'}[phase])
+
+for outer_kind in ('vector','scalar'):
+    bug2_case(outer_kind,'control','before','')
+    for method_name,statement in [
+        ('vector','Vector $VT_Z[1]={1}; Vector $VT_W=Fcc_NEWTONSYSTEM("Fcc_IN",$VT_Z,1e-12,10);'),
+        ('newton','Double $VR_Z=Fcc_NEWTON("Fcc_IN",1.0,1e-12,10);'),
+        ('bisection','Double $VR_Z=Fcc_BISECTION("Fcc_IN",1.0,3.0,1e-12,10);'),
+        ('secant','Double $VR_Z=Fcc_SECANT("Fcc_IN",1.0,3.0,1e-12,10);'),
+        ('deriv','Double $VR_Z=Fcc_DERIV("Fcc_IN",1.0,0.25);'),
+        ('simpson','Double $VR_Z=Fcc_SIMPSON("Fcc_IN",0.0,1.0,4);'),
+        ('trapezoid','Double $VR_Z=Fcc_TRAPEZOID("Fcc_IN",0.0,1.0,4);'),
+    ]:
+        for timing in ('before','after','during'):
+            bug2_case(outer_kind,method_name,timing,statement)
+        if method_name in ('vector','newton','bisection','secant'):
+            bug2_case(outer_kind,method_name,'inner_zero',statement)
+
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -1255,6 +1321,7 @@ def run(c):
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
+                if c.get('silent_guard'): assert not out, out
                 if 'context' in c: assert c['context'] in stderr,stderr
                 if 'system' in c: check_system(c['system'],out)
                 if 'exact_triangular' in c: verify_triangular(c['exact_triangular'],out)
