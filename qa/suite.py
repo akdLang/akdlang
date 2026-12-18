@@ -1302,6 +1302,87 @@ for outer_kind in ('vector','scalar'):
             bug2_case(outer_kind,method_name,'inner_zero',statement)
 
 
+# BUG-AKSOLVER-003. Independent analytical and discrete references.
+with decimal.localcontext() as ctx:
+    ctx.prec = 80
+    D = decimal.Decimal
+    g = [bug2_reference * (D(i)/4).exp() for i in range(5)]
+    discrete = [(g[1]-g[0]*D('-0.25').exp())*2,
+                sum(x*w for x,w in zip(g,[1,4,2,4,1]))/12,
+                sum(x*w for x,w in zip(g,[1,2,2,2,1]))/8]
+    assert min(discrete + [g[0], g[-1]-g[0]]) > D('1e-100')
+
+uf_inner='ret 1e300*Fcc_EXP($VR_T-800.0);'
+uf_deriv='Fcc_DERIV("Fcc_IN",0.0,0.25)'
+
+def uf_case(group,name,body,fail,inner=uf_inner,helper='',vector=False,goal=''):
+    outer=('Vector Fcc_OUT(Vector $VT_X)' if vector else 'Double Fcc_OUT(Double $VR_X)')
+    main=(vd('X',[-800])+expr('Fcc_NEWTONSYSTEM("Fcc_OUT",$VT_X,1e-100,10)') if vector
+          else expr('Fcc_NEWTON("Fcc_OUT",-800.0,1e-100,10)'))
+    extra=f'{outer} :: {body} ::EFcc\nDouble Fcc_IN(Double $VR_T) :: {inner} ::EFcc\n{helper}'
+    case(group,name,main,lib=NS+' CALL_LIB AKTRIX;',extra=extra,
+         rc=2 if fail else 0,err='underflow' if fail else None,
+         expected='' if fail else ('[-800]\n' if vector else '-800\n'))
+    cases[-1].update(goal=goal,inputs='X0=-800 (vetorial [-800]), Tol=1e-100, MaxIter=10. '+body)
+
+for outer in ['scalar','vector']:
+    for method,flux_args in [('DERIV','0.0,0.25'),('SIMPSON','0.0,1.0,4'),('TRAPEZOID','0.0,1.0,4')]:
+        for mode,inner,goal in [
+            ('used',uf_inner,'Rejeitar a constante positiva arredondada a zero'),
+            ('discard',uf_inner,'Aceitar zero explícito após descartar o resultado suspeito'),
+            ('zero','ret 0.0;','Aceitar resultado da função identicamente nula'),
+            ('noise','Double $VR_D=Fcc_EXP(-800.0); ret $VR_T-2;','Isolar underflow descartado na amostra não nula')]:
+            call=f'Fcc_{method}("Fcc_IN",{flux_args})'
+            discard=mode in ('discard','noise')
+            prefix='Double $VR_D='+call+';' if discard else ''
+            value='0.0' if discard else call
+            body=prefix+(f'Vector $VT_R[1]; $VT_R[0]={value}; ret $VT_R;' if outer=='vector' else f'ret {value};')
+            uf_case('UF216' if outer=='scalar' else 'UF217',f'{outer}_{method}_{mode}',
+                    body,mode=='used',inner,vector=outer=='vector',goal=goal)
+
+
+uf_init='Double $VR_Y='+uf_deriv+';'
+for name,body,invalid in [
+    ('overwrite','$VR_Y=0.0; ret $VR_Y;',False),
+    ('copy','Double $VR_A=$VR_Y; $VR_Y=0.0; ret $VR_A;',True),
+    ('nonzero','ret $VR_Y+1e-120;',True),
+    ('left','ret 1e-120+$VR_Y;',True),
+    ('conversion','Float $VR_F=$VR_Y; Int $VR_I=$VR_F; ret $VR_I;',True),
+    ('native','ret Fcc_ABS($VR_Y);',True),
+    ('predicate','IF $VR_Y==0 :: ret 0.0; ::EIF ret 1.0;',True),
+    ('short','IF 1 || $VR_Y :: ret 0.0; ::EIF ret 1.0;',False),
+    ('array_read','Double $VR_A[2]; Int $VR_I=$VR_Y; ret $VR_A[$VR_I];',True),
+    ('array_write','Double $VR_A[2]; Int $VR_I=$VR_Y; $VR_A[$VR_I]=0; ret 0;',True),
+    ('array_data','Double $VR_A[2]={1,$VR_Y}; ret $VR_A[1];',True),
+    ('index_read','Vector $VT_A[2]; Int $VR_I=$VR_Y; ret $VT_A[$VR_I];',True),
+    ('index_write','Matrix $VT_A[2][2]; Int $VR_I=$VR_Y; $VT_A[0][$VR_I]=0; ret 0;',True),
+    ('alias','Vector $VT_A[2]; Vector $VT_B=$VT_A; $VT_B[1]=$VR_Y; ret $VT_A[1];',True),
+    ('neighbor','Vector $VT_A[2]={0,$VR_Y}; ret $VT_A[0];',False),
+    ('clean_cell','Vector $VT_A[2]={0,$VR_Y}; $VT_A[1]=0; ret $VT_A[1];',False),
+    ('transpose','Matrix $VT_A[2][2]={{0,$VR_Y},{0,0}}; Matrix $VT_B=Fcc_TRANSPOSE($VT_A); ret $VT_B[1][0];',True),
+    ('trace','Matrix $VT_A[2][2]={{0,$VR_Y},{0,0}}; ret Fcc_TRACE($VT_A);',False),
+    ('product','Matrix $VT_A[2][2]={{0,$VR_Y},{0,0}}; Matrix $VT_B=Fcc_MATMUL($VT_A,$VT_A); ret $VT_B[0][0];',True),
+    ('nested','ret Fcc_PASS(0.0,Fcc_PASS(1.0,$VR_Y));',True),
+    ('ignored','ret Fcc_PASS($VR_Y,0.0);',False),
+    ('recursive','ret Fcc_REC(3,$VR_Y);',True)]:
+    helper='Double Fcc_PASS(Double $VR_A,Double $VR_B) :: ret $VR_B; ::EFcc' if name in ('nested','ignored') else ''
+    if name=='recursive':
+        helper='Double Fcc_REC(Int $VR_N,Double $VR_Z) :: IF $VR_N==0 :: ret $VR_Z; ::EIF ret Fcc_REC($VR_N-1,$VR_Z); ::EFcc'
+    uf_case('UF218',name,uf_init+body,invalid,helper=helper,
+            goal=('Rejeitar dependência de underflow' if invalid else 'Preservar independência do resultado')+' — '+name)
+
+uf_case('UF219','local_zero','ret '+uf_deriv+';',True,
+        inner='Double $VR_D=Fcc_EXP(-800.0); ret 0.0;',
+        goal='Documentar a rejeição conservadora de zero com underflow na mesma amostra')
+uf_case('UF219','local_nonzero','ret '+uf_deriv+';',False,
+        inner='Double $VR_D=Fcc_EXP(-800.0); ret 1.0;',
+        goal='Aceitar derivada nula de constante não nula após descarte interno')
+uf_case('UF219','nested_flux','ret '+uf_deriv+';',True,
+        inner='ret Fcc_SIMPSON("Fcc_BAD",0.0,1.0,4);',
+        helper='Double Fcc_BAD(Double $VR_T) :: '+uf_inner+' ::EFcc',
+        goal='Propagar marca entre quadratura e derivada')
+
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
