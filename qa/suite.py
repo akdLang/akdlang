@@ -794,11 +794,10 @@ def verify_jacobi(data,out):
         terms=[F(c)*F(v) for c,v in zip(row,x)]
         residual=abs(sum(terms)-F(rhs))
         scale=abs(F(rhs))+sum(map(abs,terms))
-        if not rhs:
-            start=sum(abs(F(c)*F(t)) for c,t in zip(row,x0))
-            if not start:
-                start=sum(abs(F(c)*F(t)/F(a[j][j])) for j,(c,t) in enumerate(zip(row,b)))
-            scale=max(scale,start)
+        # The independent solution, never X0 or a runtime stopping scale,
+        # identifies rows whose analytic terms are all zero.
+        if not rhs and all(c==0 or v==0 for c,v in zip(row,want)):
+            scale=sum(abs(F(c)) for c in row)
         assert residual<=F(tol)*scale,(i,residual,scale)
 
 def jac_body(a,b,x0,tol,limit):
@@ -942,6 +941,22 @@ def verify_triangular(data,out):
     r=[sum(F(c)*F(v) for c,v in zip(row,got))-F(rhs) for row,rhs in zip(a,b)]
     assert got==want and not any(r), (got, want, list(map(float,r)))
 
+# Noncontiguous independent zero blocks and forced rows in the same system.
+for name,goal,a,b,x0,limit,want in [
+    ('interleaved','Separar índices intercalados sem permutar as equações',
+     [[1,0,1,0,0],[0,2,0,1,0],[0,0,1,0,1],[0,1,0,2,0],[0,0,0,0,1]],
+     [0,0,0,0,1],[1e100,1,1e30,1,0],100,[1,0,-1,0,1]),
+    ('extreme_decay','Reduzir bloco homogêneo com partida extrema sem mascarar o erro',
+     [[2,1,0],[1,2,0],[0,0,1]],[0,0,3],[1e100,1e100,0],500,[0,0,3]),
+    ('tiny_decay','Preservar decaimento relativo em bloco de amplitude diminuta',
+     [[2,1,0],[1,2,0],[0,0,1]],[0,0,3],[1e-100,1e-100,0],100,[0,0,3]),
+    ('pure','Controlar erro absoluto em sistema inteiramente homogêneo',
+     [[2,-1],[-1,2]],[0,0],[1e100,1e100],500,[0,0]),
+]:
+    case('BUG001 blocos',name,jac_body(a,b,x0,1e-12,limit),lib=GAUSS)
+    cases[-1].update(goal=goal,params=(a,b,x0,limit),jacobi=(a,b,x0,1e-12,want),
+                     zero_bound=1e-112 if name=='tiny_decay' else 1e-12)
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -963,6 +978,9 @@ def run(c):
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
                 if 'exact_triangular' in c: verify_triangular(c['exact_triangular'],out)
                 if 'jacobi' in c: verify_jacobi(c['jacobi'],out)
+                if 'zero_bound' in c:
+                    for v,w in zip(json.loads(out),c['jacobi'][-1]):
+                        assert abs(v)<=c['zero_bound'] if w==0 else v==w, out
                 if 'lu' in c: check_lu(c['lu'],out)
                 if 'lu_det' in c: assert float(out)==c['lu_det'], out
                 if "reduced" in c: check_reduced(c["reduced"],out)

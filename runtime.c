@@ -751,9 +751,42 @@ static void jacobi_add(long double *sum,long double *correction,long double term
  *sum=t;
 }
 
-// Evaluate the actual Double result. Never round the iteration buffers
-// in place. For zero RHS rows remember the first nonzero local scale.
-static int jacobi_accept(Jacobi*w,const Mat*a,const Mat*b,long double tol,int small_step){
+// An isolated homogeneous block needs an absolute target near zero. A
+// zero RHS alone does not imply isolation. Traverse the undirected sparsity
+// graph once (no permutation), including dependencies in either direction.
+static void jacobi_scales(Jacobi*w,const Mat*a,const Mat*b){
+ size_t n=a->r;
+ uint8_t queue[n]; // n <= 90
+ for(size_t i=0;i<n;i++)w->reference[i]=-1;
+ for(size_t root=0;root<n;root++){
+  if(w->reference[root]>=0)continue;
+  queue[0]=root;w->reference[root]=0;
+  size_t count=1;
+  int homogeneous=1;
+  long double amplitude=0;
+  for(size_t head=0;head<count;head++){
+   size_t i=queue[head];
+   if(mg(b,i,0)!=0)homogeneous=0;
+   amplitude=fmaxl(amplitude,fabsl(w->prev[i]));
+   for(size_t j=0;j<n;j++){
+    if(w->reference[j]<0 && (mg(a,i,j)!=0 || mg(a,j,i)!=0)){
+     w->reference[j]=0;
+     queue[count++]=j;
+    }
+   }
+  }
+  if(!homogeneous)continue;
+  // Cap the initial amplitude so a huge X0 never relaxes the target.
+  for(size_t k=0;k<count;k++){
+   size_t i=queue[k];
+   // Diagonal scaling makes the step anchor independent of row width.
+   w->reference[i]=fabsl(mg(a,i,i))*fminl(1,amplitude);
+  }
+ }
+}
+
+// Evaluate the actual Double result without changing the iteration buffers.
+static int jacobi_accept(const Jacobi*w,const Mat*a,const Mat*b,long double tol,int small_step){
  size_t n=a->r;
  int ok=1;
  for(size_t i=0;i<n;i++){
@@ -763,10 +796,7 @@ static int jacobi_accept(Jacobi*w,const Mat*a,const Mat*b,long double tol,int sm
    jacobi_add(&sum,&corr,term);
    scale+=fabsl(term);
   }
-  if(rhs==0){
-   if(!w->reference[i])w->reference[i]=scale;
-   if(scale<w->reference[i])scale=w->reference[i];
-  }
+  if(scale<w->reference[i])scale=w->reference[i];
   // Recover product roundoff before claiming exact cancellation or
   // accepting a tolerance close to the precision of the accumulator.
   if(scale && (sum+corr==0 || tol<64*n*LDBL_EPSILON)){
@@ -798,8 +828,8 @@ static const char* jacobi_iterate(Jacobi*w,const Mat*a,const Mat*b,const Mat*x0,
   if(fabsl(diag)<=8*n*DBL_EPSILON*scale)return "AKSOLVER: Jacobi diagonal numericamente insegura";
   if(!isfinite(mg(b,i,0)) || !isfinite(mg(x0,i,0)))return "AKSOLVER: Jacobi requer vetores finitos";
   w->prev[i]=mg(x0,i,0);
-  w->reference[i]=0;
  }
+ jacobi_scales(w,a,b);
  if(jacobi_accept(w,a,b,tol,1))return NULL;
  while(w->updates<limit){
   int same=1,cycle=w->updates!=0;
@@ -842,8 +872,8 @@ uint64_t ak_jacobi(uint64_t ah,uint64_t bh,uint64_t xh,uint64_t tolerance,int64_
  double tol=d(tolerance);
  if(!isfinite(tol) || tol<=0)fail("AKSOLVER: Jacobi requer tolerancia positiva finita");
  if(limit<=0)fail("AKSOLVER: Jacobi requer MaxIter positivo");
- // n <= 90. Charge all three stack arrays against the matrix budget.
- size_t bytes=3*n*sizeof(long double);
+ // Include the temporary component queue in the workspace budget.
+ size_t bytes=3*n*sizeof(long double)+n*sizeof(uint8_t);
  if(bytes>MAT_LIMIT-mat_bytes || sizeof(Mat)+n*sizeof(uint64_t)>MAT_LIMIT-mat_bytes-bytes)
   fail("limite de memoria Jacobi excedido");
  long double scratch[3*n];

@@ -52,7 +52,7 @@ static void measure(int n,int slow,int method){
   getrusage(RUSAGE_SELF,&u);
   if(trial>=0)printf("%d,%s,%s,%d,%.9g,%" PRIu64 ",%.9Le,%.9Le,%.9Le,%.9Le,%zu,%zu,%ld\n",
     n,slow?"lenta":"rapida",names[method],trial+1,us,method==4?jacobi_updates:0,
-    error,error/n,absolute,relative,gc_peak,method==4?3*n*sizeof(long double):0,u.ru_maxrss);
+    error,error/n,absolute,relative,gc_peak,method==4?n*(3*sizeof(long double)+sizeof(uint8_t)):0,u.ru_maxrss);
   if(method==2)live[3]=0;
   live[4]=0;collect();
  }

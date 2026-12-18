@@ -141,4 +141,23 @@ int main(void){
  assert(!gc_count && !mat_bytes && !gc_bytes && gc_allocated==gc_freed);
  gc_finish();
  puts("PASS Jacobi synchronous updates and GC");
+ // BUG-AKSOLVER-001: distinguish the second and third complete sweeps.
+ roots[0]=ak_matnew(3,3);roots[1]=ak_matnew(3,1);roots[2]=ak_matnew(3,1);
+ for(int i=0;i<3;i++){
+  ms(mat(roots[0]),i,i,1);
+  if(i<2)ms(mat(roots[0]),i,i+1,1);
+ }
+ ms(mat(roots[1]),2,0,1);
+ ms(mat(roots[2]),0,0,1e100);ms(mat(roots[2]),1,0,1e30);
+ long double buffers[9];
+ Jacobi probe={buffers,buffers+3,buffers+6,0};
+ error=jacobi_iterate(&probe,mat(roots[0]),mat(roots[1]),mat(roots[2]),1e-12,2);
+ assert(error && strstr(error,"MaxIter") && probe.updates==2);
+ assert(probe.prev[0]==0 && probe.prev[1]==-1 && probe.prev[2]==1);
+ roots[3]=ak_jacobi(roots[0],roots[1],roots[2],bits(1e-12),100);
+ ak_gc_point((uintptr_t)roots);
+ assert(jacobi_updates==3 && gc_count==4);
+ assert(mg(mat(roots[3]),0,0)==1 && mg(mat(roots[3]),1,0)==-1 && mg(mat(roots[3]),2,0)==1);
+ gc_finish();assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS BUG001 Jacobi forced block and sweep count");
 }
