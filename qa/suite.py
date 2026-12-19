@@ -1515,6 +1515,24 @@ cases[-1].update(goal='Recusar passo finito com perda na Jacobiana antes de atua
                  inputs='X0=[0,0], Tol=1e-100, MaxIter=10. F=[1e-305*x+y,y-1e-10]')
 
 
+# The nonzero loss occurs in a single kernel, not in its input cells.
+for label,source in [
+    ('determinant','Matrix $VT_A[2][2]={{1e-200,0},{0,1e-200}}; ret Fcc_DET($VT_A)+1.0;'),
+    ('lu_multiplier','Matrix $VT_A[2][2]={{3000,0},{1e-305,1}}; Matrix $VT_L=Fcc_LU($VT_A); ret $VT_L[1][0]+1.0;'),
+    ('lu_determinant','Matrix $VT_A[2][2]={{1e-200,0},{0,1e-110}}; Matrix $VT_L=Fcc_LU($VT_A); ret Fcc_LUDET($VT_L)+1.0;'),
+    ('regression','Vector $VT_X[2]={0,1e200}; Vector $VT_Y[2]={0,1e-200}; Vector $VT_R=Fcc_REGRESSION($VT_X,$VT_Y); ret $VT_R[0]+1.0;')]:
+    uf_case('UF230',label,'ret '+uf_deriv+';',True,inner=source,
+            goal='Recusar perda gerada na operação nativa '+label)
+    cases[-1]['source']='CALL_LIB AKSTAT;\n'+cases[-1]['source']
+uf_case('UF230','quadrature_cast','ret Fcc_SIMPSON("Fcc_IN",0.0,1e-110,4)+1e-120;',True,
+        inner='ret 1e-200;',goal='Detectar integral não nula subnormal arredondada em Double')
+for label,call in [('newton_finite','Fcc_NEWTON("Fcc_F",0.0,1e-12,10)'),
+                   ('secant_finite','Fcc_SECANT("Fcc_F",0.0,1.0,1e-12,10)')]:
+    case('UF230',label,expr(call),lib='CALL_LIB AKSOLVER;',rc=2,err='underflow',expected='',
+         extra='Double Fcc_F(Double $VR_X) :: IF $VR_X==0 :: ret 1e-300/3e10; ::EIF ret $VR_X; ::EFcc')
+    cases[-1].update(goal='Recusar passo finito com perda somente na primeira avaliação',inputs=call)
+
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:

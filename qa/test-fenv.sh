@@ -41,12 +41,16 @@ cc -std=c11 "$@" -fno-pie -no-pie qa/test-origin-flags.c "$obj" \
   -lgmp -lm -o "$dir/origin-flags"
 "$dir/origin-flags" isolation
 echo "PASS UF228 isolation"
-for scenario in save clear restore; do
+for scenario in save clear restore nested unscoped; do
   rc=0
   "$dir/origin-flags" "$scenario" >"$dir/out" 2>"$dir/err" || rc=$?
-  verb=isolar
-  if [ "$scenario" = restore ]; then verb=restaurar; fi
-  if [ "$rc" -ne 2 ] || [ -s "$dir/out" ] || [ "$(cat "$dir/err")" != "Akade runtime: AKSOLVER: falha ao $verb underflow da operacao" ]; then
+  case "$scenario" in
+    nested) reason='AKFLUX: falha ao isolar underflow' ;;
+    unscoped) reason='AKSOLVER: callback sem contexto' ;;
+    restore) reason='AKSOLVER: falha ao restaurar underflow da operacao' ;;
+    *) reason='AKSOLVER: falha ao isolar underflow da operacao' ;;
+  esac
+  if [ "$rc" -ne 2 ] || [ -s "$dir/out" ] || [ "$(cat "$dir/err")" != "Akade runtime: $reason" ]; then
     cat "$dir/err" >&2
     exit 1
   fi
