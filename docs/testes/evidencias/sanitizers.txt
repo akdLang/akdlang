@@ -40,3 +40,10 @@ PASS UF215 fenv sample_clear
 PASS UF215 fenv sample_restore
 PASS UF221 legacy C underflow
 PASS UF221 map ownership and signed zero
+PASS UF227 opaque nonzero sample
+PASS UF228 isolation
+PASS UF228 save
+PASS UF228 clear
+PASS UF228 restore
+PASS UF228 nested
+PASS UF228 unscoped

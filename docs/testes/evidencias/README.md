@@ -66,3 +66,7 @@ As linhas 15 e 16 de gauss-seidel.txt foram recapturadas em a8600107388c3d6ea81d
 ## BUG-AKSOLVER-003
 
 CT-3139 a CT-3216. [Dados anteriores](bug003-antes.txt) e [capturas individuais](bug003.txt), uma linha JSON por caso. Os fluxos dos testes Akade estão em hexadecimal. Os dois testes C têm como evidência o PASS do executor com asserções e [log de sanitizers](bug003-sanitizers.txt). [Relatório e medições](../bug003.md).
+
+## BUG-AKSOLVER-003 · Perdas intermediárias
+
+CT-3217 a CT-3281. [Capturas antes e depois](origem.txt) em JSON por linha com os fluxos em hexadecimal para os testes Akade. Para a ABI C, veja a [execução anterior](origem-abi-antes.txt) e os [resultados dos sanitizers](origem-sanitizers.txt). [Relatório e comandos](../bug003-origem.md).

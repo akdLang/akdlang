@@ -355,8 +355,11 @@ O diagnóstico é conservador no escopo de **uma mesma avaliação**. Se o progr
 
 ### Dependências de underflow da AKFLUX
 
-Quando o programa importa AKFLUX, o compilador AOT emite entradas instrumentadas para os callbacks numéricos de AKSOLVER e suas funções auxiliares. Uma amostra de AKFLUX igual a ±0 acompanhada de FE_UNDERFLOW torna o resultado suspeito. Uma operação de AKFLUX aninhada transmite também as marcas recebidas. A restauração de fenv continua independente dessas marcas.
+O compilador AOT emite entradas instrumentadas para os callbacks de Newton escalar e vetorial, bisseção e secante, inclusive sem AKFLUX. As funções alcançadas por esses callbacks também usam o caminho instrumentado. Um novo FE_UNDERFLOW em uma operação monitorada marca seu resultado. A marca acompanha o cálculo mesmo se o valor voltar a ser não nulo. Uma operação de AKFLUX aninhada transmite também as marcas recebidas. A restauração de fenv continua independente dessas marcas.
 
 O solver recusa com código 2 um resíduo marcado mesmo que ele seja diferente de zero. Também recusa o uso da marca para decidir o fluxo, escolher índices de leitura ou escrita, ou controlar operações nativas que não conseguem preservar a dependência. Descartar o resultado da AKFLUX ou sobrescrevê-lo com uma origem limpa não marca a nova origem. Uma cópia feita antes da sobrescrita conserva sua marca.
 
 A política é conservadora. Por exemplo, uma amostra que descarta exp(−800) e retorna zero exato pode ser marcada pelo indicador local. Cancelamentos não removem a marca. A detecção não cobre perdas sem indicador, dados serializados nem todos os arredondamentos anteriores. Recompile o programa para usar a nova ponte. Consulte [o contrato da ABI C, os casos e os custos](docs/testes/bug003.md).
+
+
+Uma operação com resultado subnormal exato sem FE_UNDERFLOW não recebe marca de origem. Um subnormal inexato sinalizado pode participar do cálculo de um passo de diagnóstico para preservar a identificação de overflow. O solver rejeita o passo antes de aceitar a raiz ou atualizar a aproximação. Uma perda em operação nativa que produz um agregado sem informar qual célula foi afetada pode marcar o agregado inteiro. A ABI C opaca também recusa amostras não nulas com o indicador ativo. Veja [detecção na origem e limites](docs/testes/bug003-origem.md).

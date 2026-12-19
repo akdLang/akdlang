@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**222 cenários e 3.216 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**230 cenários e 3.281 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.216 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.281 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -341,3 +341,18 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-220](cenarios/CEN-220.md) | Fronteiras entre funções | 10 |
 | [CEN-221](cenarios/CEN-221.md) | ABI C e mapas sob sanitizers | 2 |
 | [CEN-222](cenarios/CEN-222.md) | Dependências de operações nativas | 13 |
+
+## BUG-AKSOLVER-003 · Perda na origem
+
+[Resultados e limites](bug003-origem.md) · 65 verificações adicionais
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-223](cenarios/CEN-223.md) | Amostra não nula em Newton escalar | 11 |
+| [CEN-224](cenarios/CEN-224.md) | Amostra não nula em Newton vetorial | 11 |
+| [CEN-225](cenarios/CEN-225.md) | Origem e descarte da perda | 20 |
+| [CEN-226](cenarios/CEN-226.md) | Retornos e callbacks sem AKFLUX | 4 |
+| [CEN-227](cenarios/CEN-227.md) | Amostra não nula na ABI C | 1 |
+| [CEN-228](cenarios/CEN-228.md) | Isolamento e falhas de fenv | 6 |
+| [CEN-229](cenarios/CEN-229.md) | Subnormal retido no passo | 5 |
+| [CEN-230](cenarios/CEN-230.md) | Perda em kernels e passos finitos | 7 |
