@@ -1496,6 +1496,25 @@ for origin_vec in (False,True):
             vector=origin_vec,goal='Preservar marca de origem entre parâmetros, retornos e AKFLUX')
 
 
+# Retained, inexact subnormals must never reach a successful return,
+# even when the candidate is finite or the second endpoint is an exact root.
+for key,call,formula in [
+    ('newton','Fcc_NEWTON("Fcc_F",0.0,1e-12,10)','$VR_X+1e-300/3e10'),
+    ('secant','Fcc_SECANT("Fcc_F",0.0,1.0,1e-12,10)','$VR_X+1e-300/3e10'),
+    ('second_root','Fcc_SECANT("Fcc_F",0.0,1.0,1e-12,10)','(1.0-$VR_X)*(1e-300/3e10)'),
+    ('bisection','Fcc_BISECTION("Fcc_F",0.0,1.0,1e-12,10)','$VR_X+1e-300/3e10')]:
+    extra='Double Fcc_F(Double $VR_X) :: ret '+formula+'; ::EFcc'
+    if key=='second_root':
+        extra='Double Fcc_F(Double $VR_X) :: IF $VR_X==1.0 :: ret 0.0; ::EIF ret 1e-300/3e10; ::EFcc'
+    case('UF229',key,expr(call),lib='CALL_LIB AKSOLVER;',extra=extra,rc=2,expected='',err='underflow')
+    cases[-1].update(goal='Não aceitar raiz com subnormal inexato pendente em '+key,inputs=call)
+case('UF229','jacobian_trial',vd('X',[0,0])+expr('Fcc_NEWTONSYSTEM("Fcc_F",$VT_X,1e-100,10)'),
+     lib='CALL_LIB AKSOLVER;',extra='Vector Fcc_F(Vector $VT_X) :: Vector $VT_F[2]={1e-305*$VT_X[0]+$VT_X[1],$VT_X[1]-1e-10}; ret $VT_F; ::EFcc',
+     rc=2,expected='',err='underflow')
+cases[-1].update(goal='Recusar passo finito com perda na Jacobiana antes de atualizar X',
+                 inputs='X0=[0,0], Tol=1e-100, MaxIter=10. F=[1e-305*x+y,y-1e-10]')
+
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:

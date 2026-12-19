@@ -36,3 +36,19 @@ rc=0
 "$dir/origin" >"$dir/out" 2>"$dir/err" || rc=$?
 test "$rc" = 2 && test ! -s "$dir/out" && test "$(cat "$dir/err")" = 'Akade runtime: AKSOLVER: underflow na AKFLUX (ABI sem metadados)' || { cat "$dir/err"; exit 1; }
 echo "PASS UF227 opaque nonzero sample"
+cc -std=c11 "$@" -fno-pie -no-pie qa/test-origin-flags.c "$obj" \
+  -Wl,--wrap=main,--wrap=fegetexceptflag,--wrap=fesetexceptflag,--wrap=feclearexcept \
+  -lgmp -lm -o "$dir/origin-flags"
+"$dir/origin-flags" isolation
+echo "PASS UF228 isolation"
+for scenario in save clear restore; do
+  rc=0
+  "$dir/origin-flags" "$scenario" >"$dir/out" 2>"$dir/err" || rc=$?
+  verb=isolar
+  if [ "$scenario" = restore ]; then verb=restaurar; fi
+  if [ "$rc" -ne 2 ] || [ -s "$dir/out" ] || [ "$(cat "$dir/err")" != "Akade runtime: AKSOLVER: falha ao $verb underflow da operacao" ]; then
+    cat "$dir/err" >&2
+    exit 1
+  fi
+  echo "PASS UF228 $scenario"
+done

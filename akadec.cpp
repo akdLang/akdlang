@@ -95,6 +95,12 @@ struct Compiler {
  void clean(){if(tracked){a.emit({0xc6,0x85});tagOffset(depth);a.emit({0});}}
  void getTag(){if(tracked){a.emit({0x0f,0xb6,0x95});tagOffset(depth);}}
  void putTag(){if(tracked){a.emit({0x88,0x95});tagOffset(depth);}}
+ // A fresh loss belongs to the result, together with dependencies already
+ // present in the expression slot. Never replace an inherited mark by zero.
+ void numericRt(uint64_t plain,uint64_t tagged){
+  rt(tracked?tagged:plain);
+  if(tracked){a.emit({0x08,0x95});tagOffset(depth);} // or [rbp+disp],dl
+ }
  void merge(int count=2){
   if(!tracked)return;
   if(!count){clean();return;}
@@ -159,7 +165,7 @@ struct Compiler {
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
   location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.u64(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
  static string tyName(Ty ty){const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat"};return names[ty];}
- void convert(Ty from,Ty to,size_t start=size_t(-1)){if(from==to|| (from==N&&to==H))return;if(!numeric(from)||!numeric(to)){string msg="tipos incompativeis: esperado "+tyName(to)+", recebido "+tyName(from);if(start<p){Token at=t.at(start);Token last=t.at(p-1);at.length=last.offset+last.length-at.offset;throw SourceError(at,msg);}err(msg);}rdi();arg(6,from);arg(2,to);rt(AK_CONVERT);}
+ void convert(Ty from,Ty to,size_t start=size_t(-1)){if(from==to|| (from==N&&to==H))return;if(!numeric(from)||!numeric(to)){string msg="tipos incompativeis: esperado "+tyName(to)+", recebido "+tyName(from);if(start<p){Token at=t.at(start);Token last=t.at(p-1);at.length=last.offset+last.length-at.offset;throw SourceError(at,msg);}err(msg);}rdi();arg(6,from);arg(2,to);numericRt(AK_CONVERT,AK_CONVERT_TAGGED);}
  void truth(Ty ty){if(!numeric(ty))err("condicao numerica esperada");if(ty!=I){rdi();arg(6,ty);rt(AK_TRUTH);}a.test();}
  void textout(const string&s){if(s.empty())return;int l=a.label();a.data.push_back({l,s});a.emit({0x48,0x8d,0x3d});a.rel(l);arg(6,s.size());rt(AK_TEXT);}
  const map<string,pair<int,int>> built={{"Fcc_SQRT",{0,1}},{"Fcc_SIN",{1,1}},{"Fcc_COS",{2,1}},{"Fcc_TAN",{3,1}},{"Fcc_LN",{4,1}},{"Fcc_LOG",{5,1}},{"Fcc_LOG10",{5,1}},{"Fcc_EXP",{6,1}},{"Fcc_ABS",{7,1}},{"Fcc_POW",{8,2}},{"Fcc_FLOOR",{9,1}},{"Fcc_CEIL",{10,1}},{"Fcc_ISFINITE",{11,1}},{"Fcc_ISNAN",{12,1}}};
@@ -194,7 +200,7 @@ struct Compiler {
   int bridge=a.label(),resume=a.label();
   a.jmp(resume);a.mark(bridge);
   // SysV uint64_t(uint64_t) -> Akade stack argument, bits returned in RAX.
-  if(tracked || (solving && flux && !recover)){
+  if(tracked || (solving && !recover)){
    // R10 points at clean argument metadata. Return bits in RAX,
    // provenance in RDX. Publish only to the current invocation.
    a.emit({0x6a,0,0x49,0x89,0xe2,0x57});a.call(variant(target));
@@ -256,9 +262,9 @@ struct Compiler {
    if(solver&&solverOps.count(s))return numericalCall(solverOps.at(s),true);
    if(files&&fb.count(s)){auto [op,args]=fb.at(s);size_t exprpos=p;Ty x=expr();convert(x,args[0],exprpos);if(args.size()==2){a.emit({0x50});need(",");size_t exprpos=p;Ty y=expr();convert(y,args[1],exprpos);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,op);rt(AK_FILE);return op==0?H:op==2?S:I;}
    if(matrixEnabled(s)){const auto& f=mb.at(s);size_t exprpos=p;Ty x=expr();convert(x,f.args[0],exprpos);guard();if(f.args.size()==2){a.emit({0x50});need(",");size_t exprpos=p;Ty y=expr();convert(y,f.args[1],exprpos);guard();rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,!trix && s=="Fcc_SOLVE" ? 15 : f.op);if(tracked){rt(AK_MAT_TAGGED);putTag();}else rt(f.op>=19?AK_LUOP:AK_MATOP);return f.ret;}
-   if(advEnabled(s)){const auto& f=ab.at(s);for(size_t i=0;i<f.args.size();i++){if(i)need(",");size_t exprpos=p;Ty x=expr();convert(x,f.args[i],exprpos);a.emit({0x50});if(tracked)++depth;}need(")");if(f.args.size()==2)a.emit({0x5e});else arg(6,0);a.emit({0x5f});arg(2,f.op);rt(AK_ADV);if(tracked){--depth;merge(f.args.size());}return f.ret;}
-   if(sciEnabled(s)){const auto& f=sb.at(s);for(size_t i=0;i<f.args.size();i++){if(i)need(",");size_t exprpos=p;Ty x=expr();convert(x,f.args[i],exprpos);checked(f.args[i]);a.emit({0x50});}need(")");if(f.args.size()==3)a.emit({0x5a});else arg(2,0);if(f.args.size()>=2)a.emit({0x5e});else arg(6,0);if(f.args.size()>=1)a.emit({0x5f});else arg(7,0);arg(1,f.op);rt(AK_SCI);return f.ret;}
-   if(math&&built.count(s)){auto [op,n]=built.at(s);Ty x=expr();if(op==7&&x==I){need(")");rdi();rt(AK_IABS);return I;}convert(x,D);if(n==2){a.emit({0x50});if(tracked)++depth;need(",");size_t exprpos=p;Ty y=expr();convert(y,D,exprpos);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,op);rt(AK_MATH);merge(n);return op>=11?I:D;}
+   if(advEnabled(s)){const auto& f=ab.at(s);for(size_t i=0;i<f.args.size();i++){if(i)need(",");size_t exprpos=p;Ty x=expr();convert(x,f.args[i],exprpos);a.emit({0x50});if(tracked)++depth;}need(")");if(f.args.size()==2)a.emit({0x5e});else arg(6,0);a.emit({0x5f});arg(2,f.op);if(tracked)--depth;numericRt(AK_ADV,AK_ADV_TAGGED);merge(f.args.size());return f.ret;}
+   if(sciEnabled(s)){const auto& f=sb.at(s);for(size_t i=0;i<f.args.size();i++){if(i)need(",");size_t exprpos=p;Ty x=expr();convert(x,f.args[i],exprpos);checked(f.args[i]);a.emit({0x50});}need(")");if(f.args.size()==3)a.emit({0x5a});else arg(2,0);if(f.args.size()>=2)a.emit({0x5e});else arg(6,0);if(f.args.size()>=1)a.emit({0x5f});else arg(7,0);arg(1,f.op);numericRt(AK_SCI,AK_SCI_TAGGED);return f.ret;}
+   if(math&&built.count(s)){auto [op,n]=built.at(s);Ty x=expr();if(op==7&&x==I){need(")");rdi();rt(AK_IABS);return I;}convert(x,D);if(n==2){a.emit({0x50});if(tracked)++depth;need(",");size_t exprpos=p;Ty y=expr();convert(y,D,exprpos);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,op);numericRt(AK_MATH,AK_MATH_TAGGED);merge(n);return op>=11?I:D;}
    auto it=funcs.find(s);if(it==funcs.end()){string lib;if(solverOps.count(s))lib="AKSOLVER";else if(fluxOps.count(s))lib="AKFLUX";else if(built.count(s))lib="AKMATH";else if(fb.count(s)||s=="Fcc_READLINE")lib="AKFILE";else if(mb.count(s))lib=mb.at(s).op>=16?"AKSOLVER":"AKTRIX";else if(ab.count(s))lib=ab.at(s).op<32?"AKCOMPLEX":"AKMAG";else if(sb.count(s))lib=sb.at(s).op<32?"AKSTAT":sb.at(s).op<64?"AKRAND":"AKPROB";errAt(fnpos,"funcao inexistente: "+s+(lib.empty()?"":"; importe CALL_LIB "+lib+";"));}auto &f=it->second;for(size_t i=0;i<f.args.size();i++){if(i)need(",");size_t exprpos=p;Ty x=expr();convert(x,f.args[i],exprpos);a.emit({0x50});if(tracked)++depth;}need(")");
    if(tracked){
     depth-=f.args.size();
@@ -272,7 +278,7 @@ struct Compiler {
    if(l==S&&r==S&&(op=="+"||op=="=="||op=="!=")){rsi();a.emit({0x5f});arg(2,op=="+"?0:op=="=="?1:2);rt(AK_STRING);return op=="+"?S:I;}
    if((l==H||l==N)&&(r==H||r==N)&&(op=="=="||op=="!=")){a.emit({0x48,0x89,0xc1,0x58,0x48,0x39,0xc8});a.boolean(op=="=="?0x94:0x95);return I;}
    err("operador incompativel com tipos");}
-  if(ty!=I){if(op=="%")err("operador % requer Int");convert(r,ty);a.emit({0x50,0x48,0x8b,0x44,0x24,8});convert(l,ty);rdi();a.emit({0x5e,0x48,0x83,0xc4,8});int n=op=="+"?0:op=="-"?1:op=="*"?2:op=="/"?3:op=="^"?4:op=="=="?5:op=="!="?6:op=="<"?7:op=="<="?8:op==">"?9:10;arg(2,n);arg(1,ty);rt(AK_BINARY);return cmp?I:ty;}
+  if(ty!=I){if(op=="%")err("operador % requer Int");convert(r,ty);a.emit({0x50,0x48,0x8b,0x44,0x24,8});convert(l,ty);rdi();a.emit({0x5e,0x48,0x83,0xc4,8});int n=op=="+"?0:op=="-"?1:op=="*"?2:op=="/"?3:op=="^"?4:op=="=="?5:op=="!="?6:op=="<"?7:op=="<="?8:op==">"?9:10;arg(2,n);arg(1,ty);numericRt(AK_BINARY,AK_BINARY_TAGGED);return cmp?I:ty;}
   if(op=="^"){rsi();a.emit({0x5f});rt(AK_IPOW);return I;}
   if(!cmp){rsi();a.emit({0x5f});arg(2,op=="+"?0:op=="-"?1:op=="*"?2:op=="/"?3:4);rt(AK_INTOP);return I;}
   a.emit({0x48,0x89,0xc1,0x58});{a.emit({0x48,0x39,0xc8});int cc=op=="=="?0x94:op=="!="?0x95:op=="<"?0x9c:op=="<="?0x9e:op==">"?0x9f:0x9d;a.boolean(cc);}return I;}

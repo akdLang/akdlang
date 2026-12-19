@@ -141,13 +141,31 @@ static uint64_t numerical_return(NumericalFlags saved,uint64_t result){
 // of a clear bit on entry and exit no write to the FP environment is needed.
 // Each invocation owns its return channel. A nested call suspends the
 // parent without merging hardware exceptions into that parent.
-typedef struct { unsigned char marked, protected; } SampleScope;
+typedef struct { unsigned char marked, protected, published; } SampleScope;
 static _Thread_local SampleScope *sample_scope;
 typedef struct { uint64_t value, marked; } TaggedResult;
 static _Thread_local unsigned char *flux_mark[NUMERICAL_DEPTH];
 
+// FE_UNDERFLOW is sticky. Attribute only a fresh event to this operation,
+// but leave prior events visible to the callback-level zero check (BUG-002).
+// Other exception flags and the rounding mode are never cleared here.
+typedef struct { int prior; fexcept_t saved; } OriginScope;
+static void origin_begin(OriginScope *s){
+ s->prior=fetestexcept(FE_UNDERFLOW);
+ if(s->prior && (fegetexceptflag(&s->saved,FE_UNDERFLOW) ||
+                 feclearexcept(FE_UNDERFLOW)))
+  fail("AKSOLVER: falha ao isolar underflow da operacao");
+}
+static TaggedResult origin_end(OriginScope *s,uint64_t value){
+ int raised=fetestexcept(FE_UNDERFLOW);
+ if(s->prior && !raised && fesetexceptflag(&s->saved,FE_UNDERFLOW))
+  fail("AKSOLVER: falha ao restaurar underflow da operacao");
+ return (TaggedResult){value,raised!=0};
+}
+
 uint64_t ak_publish(uint64_t result,uint64_t mark){
  if(!sample_scope)fail("AKSOLVER: callback sem contexto");
+ sample_scope->published=1;
  sample_scope->marked=mark!=0;
  return result;
 }
@@ -159,7 +177,7 @@ static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow,int solver
   if((underflow && fegetexceptflag(&saved,FE_UNDERFLOW)) || feclearexcept(FE_UNDERFLOW))
    fail("AKSOLVER/AKFLUX: falha ao isolar underflow");
  }
- SampleScope *parent=sample_scope, local={0,solver || (parent && parent->protected)};
+ SampleScope *parent=sample_scope, local={0,solver || (parent && parent->protected),0};
  sample_scope=&local;
  uint64_t line=ak_line;
  uint64_t result=fn(arg);
@@ -168,6 +186,8 @@ static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow,int solver
  *marked=local.marked;
  if(!underflow)return result;
  *underflow=fetestexcept(FE_UNDERFLOW);
+ // A legacy C callback cannot certify independence of a nonzero result.
+ if(!local.published && *underflow)*marked=1;
  if(prior!=*underflow){
   int error=prior?fesetexceptflag(&saved,FE_UNDERFLOW):feclearexcept(FE_UNDERFLOW);
   if(error)fail("AKSOLVER/AKFLUX: falha ao restaurar underflow");
@@ -175,47 +195,52 @@ static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow,int solver
  return result;
 }
 
-static long double numerical_sample(FluxFn fn,double x,int solver){
+// Only retained subnormals may reach a trial step for range diagnostics.
+// The caller must reject them before accepting any root or updating x.
+static long double numerical_sample(FluxFn fn,double x,int solver,int *pending){
  if(--flux_budget<0)fail(solver?"AKSOLVER: limite de avaliacoes":"AKFLUX: limite de avaliacoes");
  unsigned char *dest=solver?NULL:flux_mark[flux_depth-1];
  int underflow=0,marked;
  double y=d(numerical_invoke(fn,bits(x),solver||dest?&underflow:NULL,solver,&marked));
  if(!isfinite(y))fail(solver?"AKSOLVER: amostra nao finita":"AKFLUX: amostra nao finita");
  if(marked || (y==0 && underflow)){
-  if(solver)fail("AKSOLVER: underflow na amostra");
+  if(pending && fpclassify(y)==FP_SUBNORMAL)*pending=1;
+  else if(solver)fail("AKSOLVER: underflow na amostra");
   if(dest)*dest=1;
  }
  return y;
 }
 
-static long double central_difference(FluxFn fn,double x,double h,int solver){
+static long double central_difference(FluxFn fn,double x,double h,int *pending){
  double lo=x-h,hi=x+h;
  if(!(h>0 && isfinite(lo) && isfinite(hi) && lo<x && x<hi))
-  fail(solver?"AKSOLVER: passo invalido":"AKFLUX: passo invalido");
- long double yl=numerical_sample(fn,lo,solver);
- long double yh=numerical_sample(fn,hi,solver);
- if(solver && fabsl(yh-yl)<=8*DBL_EPSILON*fmaxl(fabsl(yl),fabsl(yh)))
+  fail(pending?"AKSOLVER: passo invalido":"AKFLUX: passo invalido");
+ long double yl=numerical_sample(fn,lo,pending!=NULL,pending);
+ long double yh=numerical_sample(fn,hi,pending!=NULL,pending);
+ if(pending && fabsl(yh-yl)<=8*DBL_EPSILON*fmaxl(fabsl(yl),fabsl(yh)))
   fail("AKSOLVER: derivada nula ou mal condicionada");
  return (yh-yl)/((long double)hi-lo);
 }
 
 static double newton(FluxFn fn,double x,double tol,int limit,int *iterations){
- double y=numerical_sample(fn,x,1),previous=x;
+ int pending=0;
+ double y=numerical_sample(fn,x,1,&pending),previous=x;
  int growing=0;
  if(y==0)return x;
  for(int i=1;i<=limit;i++){
   *iterations=i;
   double h=cbrt(DBL_EPSILON)*fmax(1,fabs(x));
-  long double slope=central_difference(fn,x,h,1);
+  long double slope=central_difference(fn,x,h,&pending);
   long double step=y/slope,candidate=(long double)x-step;
   if(!isfinite(candidate)||fabsl(candidate)>DBL_MAX)fail("AKSOLVER: divergencia por overflow");
+  if(pending)fail("AKSOLVER: underflow na amostra");
   double next=(double)candidate;
   if(candidate!=0 && next==0)fail("AKSOLVER: underflow no passo");
   if(next==x){
    if(fabs(y)<=tol && fabsl(step)<=tol)return x;
    fail("AKSOLVER: estagnacao");
   }
-  double value=numerical_sample(fn,next,1);
+  double value=numerical_sample(fn,next,1,NULL);
   if(value==0 || (fabs(value)<=tol && fabsl(step)<=tol))return next;
   if(next==previous)fail("AKSOLVER: divergencia ciclica");
   growing=fabs(value)>fabs(y)?growing+1:0;
@@ -228,16 +253,16 @@ static double newton(FluxFn fn,double x,double tol,int limit,int *iterations){
 
 static double bisect(FluxFn fn,double a,double b,double tol,int limit,int *iterations){
  if(!(a<b))fail("AKSOLVER: intervalo invalido");
- double fa=numerical_sample(fn,a,1);
+ double fa=numerical_sample(fn,a,1,NULL);
  if(fa==0)return a;
- double fb=numerical_sample(fn,b,1);
+ double fb=numerical_sample(fn,b,1,NULL);
  if(fb==0)return b;
  if(signbit(fa)==signbit(fb))fail("AKSOLVER: intervalo sem troca de sinal");
  for(int i=1;i<=limit;i++){
   *iterations=i;
   double mid=(double)(((long double)a+b)/2);
   if(mid==a || mid==b)fail("AKSOLVER: estagnacao da bissecao");
-  double fm=numerical_sample(fn,mid,1);
+  double fm=numerical_sample(fn,mid,1,NULL);
   if(fm==0 || (fabs(fm)<=tol && fmaxl((long double)mid-a,(long double)b-mid)<=tol))
    return mid;
   if(signbit(fa)==signbit(fm)){a=mid;fa=fm;}else b=mid;
@@ -250,9 +275,11 @@ static double bisect(FluxFn fn,double a,double b,double tol,int limit,int *itera
 // to avoid subtracting nearly equal large coordinates unnecessarily.
 static double secant(FluxFn fn,double a,double b,double tol,int limit,int *iterations){
  if(a==b)fail("AKSOLVER: estimativas iguais");
- long double fa=numerical_sample(fn,a,1);
+ int pending=0;
+ long double fa=numerical_sample(fn,a,1,&pending);
  if(fa==0)return a;
- long double fb=numerical_sample(fn,b,1);
+ long double fb=numerical_sample(fn,b,1,&pending);
+ if(pending && fb==0)fail("AKSOLVER: underflow na amostra");
  if(fb==0)return b;
  int growing=0;
  for(int i=1;i<=limit;i++){
@@ -264,6 +291,7 @@ static double secant(FluxFn fn,double a,double b,double tol,int limit,int *itera
   long double candidate=fabsl(fa)<fabsl(fb)?a-fa*scale:b-fb*scale;
   if(!isfinite(candidate)||fabsl(candidate)>DBL_MAX)
    fail("AKSOLVER: divergencia por overflow");
+  if(pending)fail("AKSOLVER: underflow na amostra");
   double next=(double)candidate;
   if(candidate!=0 && next==0)fail("AKSOLVER: underflow no passo");
   if(next==b){
@@ -271,7 +299,7 @@ static double secant(FluxFn fn,double a,double b,double tol,int limit,int *itera
    fail("AKSOLVER: estagnacao da secante");
   }
   if(next==a)fail("AKSOLVER: divergencia ciclica");
-  long double value=numerical_sample(fn,next,1);
+  long double value=numerical_sample(fn,next,1,NULL);
   if(value==0 || (fabsl(value)<=tol && fabsl(fb*scale)<=tol))return next;
   growing=fabsl(value)>fabsl(fb)?growing+1:0;
   if(growing>=8)fail("AKSOLVER: divergencia do residuo");
@@ -307,9 +335,13 @@ TaggedResult ak_flux_tagged(FluxFn fn,uint64_t left,uint64_t right,int64_t n,uns
  numerical_enter(0);
  unsigned char mark=0;
  flux_mark[flux_depth-1]=sample_scope && sample_scope->protected?&mark:NULL;
+ // Isolate the quadrature kernel too, including its final binary64 cast.
+ // Each protected callback restores the flags it saw on entry.
+ if(flux_mark[flux_depth-1] && (saved.active & FE_UNDERFLOW) && feclearexcept(FE_UNDERFLOW))
+  fail("AKFLUX: falha ao isolar underflow");
  long double result=0;
  if(op==0){
-  result=central_difference(fn,a,b,0);
+  result=central_difference(fn,a,b,NULL);
  }else{
   if(n<1||n>1000000||(op==1 && n%2))fail("AKFLUX: subdivisoes invalidas");
   if(a!=b){
@@ -321,17 +353,20 @@ TaggedResult ak_flux_tagged(FluxFn fn,uint64_t left,uint64_t right,int64_t n,uns
     prev=x;
     int weight=(i==0||i==n)?1:(op==1 && i%2?4:2);
     // Neumaier compensated summation, including cancellation near zero.
-    long double term=weight*numerical_sample(fn,x,0),next=sum+term;
+    long double term=weight*numerical_sample(fn,x,0,NULL),next=sum+term;
     correction+=fabsl(sum)>=fabsl(term)?(sum-next)+term:(term-next)+sum;
     sum=next;
    }
    result=(sum+correction)*h/(op==1?3:2);
   }
  }
+ if(fabsl(result)>DBL_MAX)fail("AKFLUX: resultado fora do intervalo");
+ volatile double rounded=(double)result;
+ if(flux_mark[flux_depth-1] && fetestexcept(FE_UNDERFLOW))mark=1;
  flux_mark[--flux_depth]=NULL;
- if(fabsl(result)>DBL_MAX || (result!=0 && (double)result==0))
+ if(result!=0 && rounded==0)
   fail("AKFLUX: resultado fora do intervalo");
- return (TaggedResult){numerical_return(saved,bits((double)result)),mark};
+ return (TaggedResult){numerical_return(saved,bits(rounded)),mark};
 }
 
 uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
@@ -1081,6 +1116,7 @@ uint64_t ak_gaussseidel(uint64_t a,uint64_t b,uint64_t x,uint64_t tol,int64_t li
 typedef struct {
  size_t n,bytes,updates,samples,jacobians,solves;
  FluxFn fn;
+ int pending_loss;
  int perturbation; // signed one-based column, zero outside a Jacobian sample
  long double data[];
 } NewtonSystem;
@@ -1134,7 +1170,10 @@ static void system_sample(NewtonSystem*w,const long double*x,long double*f){
   if(arg->v[i]!=bits((double)x[i]))fail("AKSOLVER: callback alterou a entrada");
   double y=mg(result,i,0);
   if(!isfinite(y))fail("AKSOLVER: componente nao finita no callback");
-  if(marked || flagged(marks(result),i) || (underflow && y==0))fail("AKSOLVER: possivel underflow no callback");
+  if(marked || flagged(marks(result),i) || (underflow && y==0)){
+   if(w->perturbation && fpclassify(y)==FP_SUBNORMAL)w->pending_loss=1;
+   else fail("AKSOLVER: possivel underflow no callback");
+  }
   f[i]=y;
  }
  system_inputs[slot]=0;
@@ -1228,6 +1267,14 @@ uint64_t ak_newtonsystem(FluxFn fn,uint64_t xh,uint64_t tolerance,int64_t limit)
     fail("AKSOLVER: residuo excessivo na resolucao da Jacobiana");
   }
   SYSTEM_EVENT(solve_end);
+  if(w->pending_loss){
+   // Preserve the actual overflow diagnostic without committing the step.
+   for(size_t i=0;i<n;i++){
+    long double v=x[i]+delta[i];
+    if(!isfinite(v) || fabsl(v)>DBL_MAX)fail("AKSOLVER: overflow na atualizacao de Newton");
+   }
+   fail("AKSOLVER: possivel underflow no callback");
+  }
   int same=1,cycle=w->updates>0;
   long double change=0;
   for(size_t i=0;i<n;i++){
@@ -1258,6 +1305,46 @@ uint64_t ak_newtonsystem(FluxFn fn,uint64_t xh,uint64_t tolerance,int64_t limit)
  return numerical_return(saved,mh(out));
 }
 
+// The AOT caller passes the same argument registers as the ordinary ABI.
+// Materialize the result before sampling fenv, even at -O2. The compiler
+// merges RDX with the operand tags, including when the result is nonzero.
+TaggedResult ak_math_tagged(uint64_t x,uint64_t y,uint64_t op){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_math(x,y,op);
+ return origin_end(&s,value);
+}
+TaggedResult ak_binary_tagged(uint64_t x,uint64_t y,uint64_t op,uint64_t type){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_binary(x,y,op,type);
+ return origin_end(&s,value);
+}
+TaggedResult ak_convert_tagged(uint64_t x,uint64_t from,uint64_t to){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_convert(x,from,to);
+ return origin_end(&s,value);
+}
+TaggedResult ak_adv_tagged(uint64_t x,uint64_t y,uint64_t op){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_adv(x,y,op);
+ return origin_end(&s,value);
+}
+
+// Native kernels do not expose the exact cell responsible for an event.
+// Attach the loss to every output component, not to a transient handle.
+static TaggedResult mark_output(TaggedResult out){
+ Mat *m=mat(out.value);
+ for(size_t i=0;i<m->r*m->c;i++)mark_cell(m,i,1);
+ out.marked=0;
+ return out;
+}
+TaggedResult ak_sci_tagged(uint64_t x,uint64_t y,uint64_t z,uint64_t op){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_sci(x,y,z,op);
+ TaggedResult out=origin_end(&s,value);
+ if(out.marked && (op==11 || op==37))return mark_output(out);
+ return out;
+}
+
 // Native operations with an explicit dependency policy. Dense solvers and
 // private LU factors cannot safely consume a suspect pivot or RHS.
 TaggedResult ak_mat_tagged(uint64_t x,uint64_t y,uint64_t op){
@@ -1265,8 +1352,15 @@ TaggedResult ak_mat_tagged(uint64_t x,uint64_t y,uint64_t op){
  Mat *b=(op<=2 || op==8 || op==9 || op==10 || op==15 || op==16 || op==20)?mat(y):NULL;
  CellMarks *l=marks(a),*r=marks(b);
  if((op==3 || op==4 || op==8 || op>=15) && (any_mark(a)||any_mark(b)))ak_guard();
- uint64_t h=op>=19?ak_luop(x,y,op):ak_matop(x,y,op);
- TaggedResult out={h,0};
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t h=op>=19?ak_luop(x,y,op):ak_matop(x,y,op);
+ TaggedResult out=origin_end(&s,h);
+ if(out.marked){
+  // LU has a private representation independent of the visible cells.
+  if(op==19)ak_guard();
+  if(op==3 || op==7 || op==9 || op==11 || op==18 || op==21)return out;
+  return mark_output(out);
+ }
  if(!l && !r)return out;
  if(op==7){
   for(size_t i=0;i<a->r;i++)if(flagged(l,i*a->c+i))out.marked=1;
