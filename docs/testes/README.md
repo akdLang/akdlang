@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**245 cenários e 4.051 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**262 cenários e 5.412 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 4.051 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 5.412 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -385,3 +385,25 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-243](cenarios/CEN-243.md) | Preservar ordem e arredondamento no caso reproduzido | 12 |
 | [CEN-244](cenarios/CEN-244.md) | Verificar empates, escalas e sinais em consultas adjacentes | 24 |
 | [CEN-245](cenarios/CEN-245.md) | Preservar marcas e indicadores no arredondamento | 1 |
+
+## Lagrange
+
+[Análise e medições](lagrange.md) · 1.361 verificações adicionais.
+
+- [CEN-246 · Polinômios cúbicos](cenarios/CEN-246.md)
+- [CEN-247 · Nós equidistantes](cenarios/CEN-247.md)
+- [CEN-248 · Nós irregulares](cenarios/CEN-248.md)
+- [CEN-249 · Nós de Chebyshev](cenarios/CEN-249.md)
+- [CEN-250 · Eixos com sinais variados](cenarios/CEN-250.md)
+- [CEN-251 · Escalas extremas](cenarios/CEN-251.md)
+- [CEN-252 · Consultas adjacentes](cenarios/CEN-252.md)
+- [CEN-253 · Nós quase coincidentes](cenarios/CEN-253.md)
+- [CEN-254 · Cancelamento](cenarios/CEN-254.md)
+- [CEN-255 · Subnormais](cenarios/CEN-255.md)
+- [CEN-256 · Mau condicionamento](cenarios/CEN-256.md)
+- [CEN-257 · Compatibilidade com INTERPLIN](cenarios/CEN-257.md)
+- [CEN-258 · Fronteiras numéricas](cenarios/CEN-258.md)
+- [CEN-259 · Diagnósticos](cenarios/CEN-259.md)
+- [CEN-260 · Propriedades e alias](cenarios/CEN-260.md)
+- [CEN-261 · Dependências em callbacks](cenarios/CEN-261.md)
+- [CEN-262 · Memória e ambiente numérico](cenarios/CEN-262.md)

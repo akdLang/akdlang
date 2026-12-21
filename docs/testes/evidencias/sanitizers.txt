@@ -49,3 +49,6 @@ PASS UF228 nested
 PASS UF228 unscoped
 PASS IL242 interpolation flags and GC
 PASS IL245 marked midpoint and caller flags
+PASS LG262 exact ties flags and GC
+PASS LG262 subnormal and remote marks
+PASS LG262 precision limit cleanup

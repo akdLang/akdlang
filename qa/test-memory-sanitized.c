@@ -277,4 +277,34 @@ int main(void){
  assert(feclearexcept(FE_ALL_EXCEPT)==0);
  gc_finish();assert(!maps && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
  puts("PASS IL245 marked midpoint and caller flags");
+ // Lagrange recovery, ties, subnormals, metadata and GC.
+ memset(roots,0,sizeof roots);
+ roots[0]=ak_matnew(3,1);roots[1]=ak_matnew(3,1);
+ Mat *lx=mat(roots[0]),*ly=mat(roots[1]);
+ for(int i=0;i<3;i++){ms(lx,i,0,2*i);ms(ly,i,0,1+i*DBL_EPSILON);}
+ assert(feraiseexcept(FE_UNDERFLOW|FE_DIVBYZERO)==0);
+ flags=fetestexcept(FE_ALL_EXCEPT);
+ for(int i=0;i<128;i++){
+  ak_gc_point((uintptr_t)roots);
+  assert(ak_lagrange(roots[0],roots[1],bits(1))==bits(1));
+  assert(ak_lagrange(roots[0],roots[1],bits(3))==bits(1+2*DBL_EPSILON));
+  assert(fetestexcept(FE_ALL_EXCEPT)==flags);
+ }
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ assert(gc_count==2);
+ puts("PASS LG262 exact ties flags and GC");
+ for(int i=0;i<3;i++)ms(ly,i,0,i*DBL_TRUE_MIN);
+ TaggedResult tiny_lag=ak_lagrange_tagged(roots[0],roots[1],bits(.25));
+ assert(tiny_lag.marked && tiny_lag.value==bits(0));
+ mark_cell(ly,2,1);
+ assert(!ak_lagrange_tagged(roots[0],roots[1],bits(0)).marked);
+ assert(ak_lagrange_tagged(roots[0],roots[1],bits(.5)).marked);
+ gc_finish();assert(!maps && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS LG262 subnormal and remote marks");
+ Mat *large_axis=mat_new(256,1);
+ for(int i=0;i<256;i++)ms(large_axis,i,0,ldexp(1.,-1022+8*i));
+ TaggedResult limited={0};
+ assert(lag_exact(large_axis,large_axis,1.1,&limited)==2);
+ gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS LG262 precision limit cleanup");
 }

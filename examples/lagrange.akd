@@ -1,0 +1,9 @@
+CALL_LIB AKFLUX;
+
+Int Fcc_MAIN () ::
+    Vector $VT_X[4] = {0, 10, 20, 30};
+    Vector $VT_Y[4] = {0, 100, 400, 900};
+    Double $VR_YQ = Fcc_LAGRANGE($VT_X, $VT_Y, 15.0);
+    Psh >> $VR_YQ \L;
+    ret 0;
+::EFcc
