@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**230 cenários e 3.281 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**242 cenários e 4.014 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.281 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 4.014 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -356,3 +356,22 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-228](cenarios/CEN-228.md) | Isolamento e falhas de fenv | 6 |
 | [CEN-229](cenarios/CEN-229.md) | Subnormal retido no passo | 5 |
 | [CEN-230](cenarios/CEN-230.md) | Perda em kernels e passos finitos | 7 |
+
+## Interpolação linear
+
+[Relatório e benchmarks](interplin.md) · 733 verificações novas.
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-231](cenarios/CEN-231.md) | Comparar com a reta em malha uniforme | 100 |
+| [CEN-232](cenarios/CEN-232.md) | Interpolar intervalos irregulares | 100 |
+| [CEN-233](cenarios/CEN-233.md) | Cruzar coordenadas negativas e positivas | 100 |
+| [CEN-234](cenarios/CEN-234.md) | Separar escalas extremas | 100 |
+| [CEN-235](cenarios/CEN-235.md) | Consultar vizinhos imediatos de nós | 100 |
+| [CEN-236](cenarios/CEN-236.md) | Resolver cancelamento de sinais opostos | 100 |
+| [CEN-237](cenarios/CEN-237.md) | Verificar nós, pesos e fronteiras binary64 | 22 |
+| [CEN-238](cenarios/CEN-238.md) | Recusar dados inválidos ou perda de faixa | 14 |
+| [CEN-239](cenarios/CEN-239.md) | Validar assinatura e importação | 5 |
+| [CEN-240](cenarios/CEN-240.md) | Preservar propriedades, aliases e capacidade | 11 |
+| [CEN-241](cenarios/CEN-241.md) | Isolar dependências de underflow em callbacks | 80 |
+| [CEN-242](cenarios/CEN-242.md) | Conservar flags, mapas e memória sob GC | 1 |

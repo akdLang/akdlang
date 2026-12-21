@@ -47,3 +47,4 @@ PASS UF228 clear
 PASS UF228 restore
 PASS UF228 nested
 PASS UF228 unscoped
+PASS IL242 interpolation flags and GC
