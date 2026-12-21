@@ -149,5 +149,17 @@ def register(case, cases, expr):
                 fn+=' Double Fcc_OUT(Double $VR_Q) :: ret '+call+'; ::EFcc'
                 call='Fcc_NEWTON("Fcc_OUT",0.0,1e-12,10)'
             add(241,method+'_'+key,('Vector $VT_Z[1]={0};' if vec else '')+expr(call),
-                lib=libs,extra=fn+inner,rc=2 if bad else 0,err='underflow' if bad else None,
+                lib=libs,extra=fn+' '+inner,rc=2 if bad else 0,err='underflow' if bad else None,
                 expected='' if bad else ('[0]\n' if vec else '0\n'))
+    add(241,'discarded_result',
+        expr('Fcc_NEWTON("Fcc_F",0.0,1e-12,10)'),lib=libs,expected='0\n',
+        extra='Double Fcc_F(Double $VR_T) :: '+vectors([0,4],[0,TINY])+
+              'Double $VR_Z='+CALL+'1); ret 0.0; ::EFcc')
+    add(241,'overwrite_result',
+        expr('Fcc_NEWTON("Fcc_F",0.0,1e-12,10)'),lib=libs,expected='0\n',
+        extra='Double Fcc_F(Double $VR_T) :: '+vectors([0,1],[loss,1])+
+              'Double $VR_Z='+CALL+'0); $VR_Z=0.0; ret $VR_Z; ::EFcc '+inner)
+    add(241,'nonzero_residual',
+        expr('Fcc_NEWTON("Fcc_F",0.0,1e-12,10)'),lib=libs,expected='',rc=2,err='underflow',
+        extra='Double Fcc_F(Double $VR_T) :: '+vectors([0,1],[loss,1])+
+              'ret '+CALL+'0)+1e-120; ::EFcc '+inner)

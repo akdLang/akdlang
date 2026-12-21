@@ -1043,6 +1043,13 @@
     "description": "Denominador positivo reduzido"
   },
   {
+    "name": "Fcc_INTERPLIN",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": ["Vector X", "Vector Y", "Double XQ"],
+    "description": "Interpolação linear em X estritamente crescente, sem extrapolação"
+  },
+  {
     "name": "Fcc_DERIV",
     "lib": "AKFLUX",
     "ret": "Double",

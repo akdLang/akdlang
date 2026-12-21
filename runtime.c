@@ -1383,3 +1383,95 @@ TaggedResult ak_mat_tagged(uint64_t x,uint64_t y,uint64_t op){
  }
  return out;
 }
+
+// AKFLUX. The sum of four products can cancel beyond long double precision.
+// Grow a nonoverlapping expansion using TwoSum and exact product residuals.
+// At most six products (including the subnormal check) need twelve slots.
+// The native x86-64 extended exponent range covers products of two binary64s.
+_Static_assert(LDBL_MAX_EXP >= 2100 && LDBL_MIN_EXP <= -2200 && LDBL_MANT_DIG >= 64,
+               "INTERPLIN requires extended precision");
+typedef struct { long double v[12]; unsigned n; } InterpSum;
+static void interp_add(InterpSum *s,long double a){
+ unsigned n=0;
+ for(unsigned i=0;i<s->n;i++){
+  long double b=s->v[i],sum=a+b,z=sum-a;
+  long double error=(a-(sum-z))+(b-z);
+  if(error!=0)s->v[n++]=error;
+  a=sum;
+ }
+ if(a!=0)s->v[n++]=a;
+ s->n=n;
+}
+static void interp_product(InterpSum *s,long double a,long double b){
+ long double p=a*b;
+ interp_add(s,fmal(a,b,-p));
+ interp_add(s,p);
+}
+static InterpSum interp_numerator(long double a,long double b,long double q,
+                                  long double l,long double r){
+ InterpSum s={0};
+ interp_product(&s,b,l);
+ interp_product(&s,-q,l);
+ interp_product(&s,q,r);
+ interp_product(&s,-a,r);
+ return s;
+}
+static TaggedResult interp_value(long double a,long double b,long double q,
+                                 long double l,long double r,unsigned mark){
+ if(l==r)return (TaggedResult){bits(l),mark};
+ long double num;
+ if((l<0 && r>0)||(l>0 && r<0)){
+  InterpSum s=interp_numerator(a,b,q,l,r);
+  num=0;
+  for(unsigned i=0;i<s.n;i++)num+=s.v[i];
+ }else{
+  // Form each distance independently. 1-t can round to zero at an endpoint.
+  num=(b-q)*l+(q-a)*r;
+ }
+ long double value=num/(b-a);
+ if(value<fminl(l,r))value=fminl(l,r);
+ if(value>fmaxl(l,r))value=fmaxl(l,r);
+ double y=(double)value;
+ if(fabs(y)<=DBL_MIN){
+  // Test the exact rational residual, even when division already rounded.
+  InterpSum s=interp_numerator(a,b,q,l,r);
+  interp_product(&s,-b,y);
+  interp_product(&s,a,y);
+  if(s.n)mark=1;
+ }
+ return (TaggedResult){bits(y),mark};
+}
+
+TaggedResult ak_interplin_tagged(uint64_t hx,uint64_t hy,uint64_t hq){
+ Mat *x=mat(hx),*y=mat(hy);
+ size_t n=x->r;
+ double q=d(hq);
+ if(n!=y->r || x->c!=1 || y->c!=1)fail("AKFLUX: dimensoes incompativeis");
+ if(n<2)fail("AKFLUX: minimo de dois pontos");
+ if(!isfinite(q))fail("AKFLUX: consulta requer valor finito");
+ // Every abscissa participates in validation and interval selection.
+ if(any_mark(x))ak_guard();
+ for(size_t i=0;i<n;i++){
+  if(!isfinite(d(x->v[i])) || !isfinite(d(y->v[i])))fail("AKFLUX: dados devem ser finitos");
+  if(i && d(x->v[i])<=d(x->v[i-1]))fail("AKFLUX: X deve ser estritamente crescente");
+ }
+ size_t lo=0,hi=n-1;
+ if(q<d(x->v[lo]) || q>d(x->v[hi]))fail("AKFLUX: consulta fora do intervalo");
+ while(hi-lo>1){
+  size_t mid=lo+(hi-lo)/2;
+  if(d(x->v[mid])<=q)lo=mid;else hi=mid;
+ }
+ CellMarks *m=marks(y);
+ if(q==d(x->v[lo]))return (TaggedResult){y->v[lo],!!flagged(m,lo)};
+ if(q==d(x->v[hi]))return (TaggedResult){y->v[hi],!!flagged(m,hi)};
+ NumericalFlags saved=numerical_flags();
+ TaggedResult result=interp_value(d(x->v[lo]),d(x->v[hi]),q,d(y->v[lo]),d(y->v[hi]),
+                                  flagged(m,lo)||flagged(m,hi));
+ result.value=numerical_return(saved,result.value);
+ return result;
+}
+uint64_t ak_interplin(uint64_t x,uint64_t y,uint64_t q){
+ TaggedResult out=ak_interplin_tagged(x,y,q);
+ if(out.marked)fail("AKFLUX: underflow na interpolacao");
+ return out.value;
+}

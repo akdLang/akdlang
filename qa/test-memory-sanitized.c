@@ -243,4 +243,25 @@ int main(void){
  assert(d(ak_solver(flag_zero,bits(2),bits(1e-12),1,0,0))==2);
  assert(!flux_depth && flux_budget==1000000);
  puts("PASS UF214 independent samples isolated");
+ // Active weights, caller flags, repeated evaluation and map lifetime.
+ memset(roots,0,sizeof roots);
+ ak_stack_top=(uintptr_t)(roots+8);
+ roots[0]=ak_matnew(3,1);roots[1]=ak_matnew(3,1);
+ Mat *ix=mat(roots[0]),*iy=mat(roots[1]);
+ for(int i=0;i<3;i++){ms(ix,i,0,i);ms(iy,i,0,i-1);}
+ mark_cell(iy,2,1);
+ assert(feraiseexcept(FE_UNDERFLOW|FE_DIVBYZERO)==0);
+ int flags=fetestexcept(FE_ALL_EXCEPT);
+ size_t allocated=gc_allocated,bytes=gc_bytes;
+ for(int i=0;i<1000;i++){
+  ak_gc_point((uintptr_t)roots);
+  TaggedResult v=ak_interplin_tagged(roots[0],roots[1],bits(.5));
+  assert(!v.marked && d(v.value)==-.5);
+  assert(ak_interplin_tagged(roots[0],roots[1],bits(1.5)).marked);
+  assert(fetestexcept(FE_ALL_EXCEPT)==flags);
+ }
+ assert(gc_allocated==allocated && gc_bytes==bytes);
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ gc_finish();assert(!maps && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS IL242 interpolation flags and GC");
 }
