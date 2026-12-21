@@ -1494,3 +1494,163 @@ uint64_t ak_interplin(uint64_t x,uint64_t y,uint64_t q){
  if(out.marked)fail("AKFLUX: underflow na interpolacao");
  return out.value;
 }
+
+// AKFLUX polynomial interpolation. Fixed workspace, no persistent weights.
+// GCC's binary128 operators are provided by libgcc on the native target.
+typedef __float128 LagReal;
+typedef struct { LagReal m; int e; } LagTerm;
+typedef struct { LagReal sum,correction,absolute; } LagSum;
+enum { LAG_MAX=256, LAG_BITS=65536 };
+_Static_assert(sizeof(LagTerm)*LAG_MAX<=8192,"Lagrange workspace");
+static LagReal lag_abs(LagReal x){return x<0?-x:x;}
+static void lag_add(LagSum *s,LagReal x){
+ LagReal t=s->sum+x;
+ s->correction+=lag_abs(s->sum)>=lag_abs(x)?(s->sum-t)+x:(x-t)+s->sum;
+ s->sum=t;
+ s->absolute+=lag_abs(x);
+}
+
+// Represent the reciprocal product including q-x_i. Extract only a
+// power of two in extended precision; do not truncate the difference.
+static void lag_factor(LagTerm *t,LagReal difference){
+ int e;
+ frexpl((long double)difference,&e);
+ t->m*=difference*(LagReal)ldexpl(1,-e);
+ t->e+=e;
+ if(lag_abs(t->m)<0.5Q){t->m*=2;t->e--;}
+}
+
+// False requests exact recovery. Never drop a small term to fit the scale.
+static int lag_fast(Mat *x,Mat *y,double q,double *out){
+ LagTerm terms[LAG_MAX];
+ int top=INT_MIN;
+ for(size_t i=0;i<x->r;i++){
+  LagReal a=d(x->v[i]);
+  LagTerm product={1,0};
+  for(size_t j=0;j<x->r;j++)if(j!=i)
+   lag_factor(&product,a-(LagReal)d(x->v[j]));
+  lag_factor(&product,(LagReal)q-a);
+  terms[i]=(LagTerm){1/product.m,-product.e};
+  if(terms[i].e>top)top=terms[i].e;
+ }
+ LagSum num={0},den={0};
+ for(size_t i=0;i<x->r;i++){
+  int shift=terms[i].e-top;
+  if(shift < -8000)return 0;
+  LagReal t=terms[i].m*(LagReal)ldexpl(1,shift);
+  lag_add(&den,t);
+  lag_add(&num,t*(LagReal)d(y->v[i]));
+ }
+ LagReal D=den.sum+den.correction,N=num.sum+num.correction;
+ // Conservative forward error envelope. Each term takes <=2n+2
+ // rounded operations, followed by compensated summation. The ratio
+ // den.absolute/abs(D) is the local Lebesgue function estimate.
+ LagReal eps=64*0x1p-112Q*x->r;
+ LagReal lower=lag_abs(D)-eps*den.absolute;
+ if(lower<=0)return 0;
+ LagReal v=N/D;
+ LagReal radius=eps*(num.absolute+lag_abs(v)*den.absolute)/lower;
+ if(lag_abs(v)<=DBL_MIN+radius || lag_abs(v)+radius>DBL_MAX)return 0;
+ double lo=(double)(v-radius),hi=(double)(v+radius);
+ if(lo!=hi || fabs(lo)<=DBL_MIN)return 0;
+ *out=lo;
+ return 1;
+}
+
+static size_t lag_size(mpq_srcptr q){
+ size_t a=mpz_sizeinbase(mpq_numref(q),2),b=mpz_sizeinbase(mpq_denref(q),2);
+ return a>b?a:b;
+}
+
+// mpq_get_d truncates toward zero. Compare the exact magnitude with
+// the midpoint and choose the even significand when the distances tie.
+static int lag_round(mpq_ptr v,mpq_ptr a,mpq_ptr b,TaggedResult *out){
+ int negative=mpq_sgn(v)<0;
+ mpq_abs(v,v);
+ mpq_set_d(a,DBL_MAX);
+ if(mpq_cmp(v,a)>0)return 1;
+ double z=mpq_get_d(v);
+ mpq_set_d(a,z);
+ if(mpq_cmp(v,a)!=0){
+  double next=nextafter(z,INFINITY);
+  mpq_set_d(b,next);
+  mpq_add(a,a,b);
+  mpq_div_2exp(a,a,1);
+  int side=mpq_cmp(v,a);
+  if(side>0 || (side==0 && (bits(z)&1)))z=next;
+  if(z<=DBL_MIN)out->marked=1;
+ }
+ out->value=bits(negative?-z:z);
+ return 0;
+}
+
+// Streaming rational basis evaluation. A factor made from differences
+// of binary64s has at most 2099 bits per component in units of 2^-1074.
+// Refuse products or sums whose preflight bound exceeds LAG_BITS.
+static int lag_exact(Mat *x,Mat *y,double q,TaggedResult *out){
+ mpq_t sum,term,xi,xj,query,a,b;
+ mpq_inits(sum,term,xi,xj,query,a,b,NULL);
+ mpq_set_d(query,q);
+ int status=2;
+ for(size_t i=0;i<x->r;i++){
+  mpq_set_d(term,d(y->v[i]));
+  if(!mpq_sgn(term))continue;
+  mpq_set_d(xi,d(x->v[i]));
+  for(size_t j=0;j<x->r;j++)if(i!=j){
+   mpq_set_d(xj,d(x->v[j]));
+   mpq_sub(a,query,xj);
+   mpq_sub(b,xi,xj);
+   mpq_div(a,a,b);
+   if(lag_size(term)+lag_size(a)>LAG_BITS)goto done;
+   mpq_mul(term,term,a);
+  }
+  if(lag_size(sum)+lag_size(term)+1>LAG_BITS)goto done;
+  mpq_add(sum,sum,term);
+ }
+ status=lag_round(sum,a,b,out);
+done:
+ mpq_clears(sum,term,xi,xj,query,a,b,NULL);
+ return status;
+}
+
+TaggedResult ak_lagrange_tagged(uint64_t hx,uint64_t hy,uint64_t hq){
+ Mat *x=mat(hx),*y=mat(hy);
+ size_t n=x->r;
+ if(n!=y->r || x->c!=1 || y->c!=1)fail("AKFLUX: dimensoes incompativeis");
+ if(n<2)fail("AKFLUX: minimo de dois pontos");
+ if(n>LAG_MAX)fail("AKFLUX: limite de pontos de Lagrange excedido");
+ if(n==2)return ak_interplin_tagged(hx,hy,hq);
+ if(any_mark(x))ak_guard();
+ double q=d(hq);
+ if(!isfinite(q))fail("AKFLUX: consulta requer valor finito");
+ size_t node=n;
+ int constant=1;
+ for(size_t i=0;i<n;i++){
+  double v=d(x->v[i]);
+  if(!isfinite(v)||!isfinite(d(y->v[i])))fail("AKFLUX: dados devem ser finitos");
+  if(i && v==d(x->v[i-1]))fail("AKFLUX: nos repetidos em Lagrange");
+  if(i && v<d(x->v[i-1]))fail("AKFLUX: X deve ser estritamente crescente");
+  if(q==v)node=i;
+  if(y->v[i]!=y->v[0])constant=0;
+ }
+ if(q<d(x->v[0])||q>d(x->v[n-1]))fail("AKFLUX: consulta fora do intervalo");
+ if(node<n)return (TaggedResult){y->v[node],!!flagged(marks(y),node)};
+ // Off-node every ordinate contributes, even if the table looks constant.
+ TaggedResult out={y->v[0],any_mark(y)};
+ if(constant)return out;
+ NumericalFlags saved=numerical_flags();
+ double result;
+ int status=0;
+ if(lag_fast(x,y,q,&result))out.value=bits(result);
+ else status=lag_exact(x,y,q,&out);
+ out.value=numerical_return(saved,out.value);
+ if(status==1)fail("AKFLUX: resultado fora do intervalo numerico de Lagrange");
+ if(status==2)fail("AKFLUX: limite de precisao de Lagrange excedido");
+ return out;
+}
+uint64_t ak_lagrange(uint64_t x,uint64_t y,uint64_t q){
+ if(mat(x)->r==2 && mat(y)->r==2)return ak_interplin(x,y,q);
+ TaggedResult out=ak_lagrange_tagged(x,y,q);
+ if(out.marked)fail("AKFLUX: underflow em Lagrange");
+ return out.value;
+}

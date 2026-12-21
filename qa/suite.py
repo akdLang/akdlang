@@ -1536,6 +1536,8 @@ for label,call in [('newton_finite','Fcc_NEWTON("Fcc_F",0.0,1e-12,10)'),
 import runpy
 runpy.run_path(str(ROOT/'qa/interplin.py'))['register'](case, cases, expr)
 
+runpy.run_path(str(ROOT/'qa/lagrange.py'))['register'](case, expr)
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:

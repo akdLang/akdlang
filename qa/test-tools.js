@@ -42,6 +42,13 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
 function checkSolverCatalog() {
+ assert.equal(catalog.length,119);
+ assert.deepEqual(catalog.filter(f=>f.name==='Fcc_LAGRANGE').map(f=>[f.lib,f.ret,f.args]),
+                  [['AKFLUX','Double',['Vector X','Vector Y','Double XQ']]]);
+ checkLinearCatalog(catalog.filter(f=>f.name!=='Fcc_LAGRANGE'));
+}
+
+function checkLinearCatalog(catalog) {
  assert.equal(catalog.length,118);
  assert.deepEqual(catalog.filter(f=>f.name==='Fcc_INTERPLIN').map(f=>[f.lib,f.ret,f.args]),
                   [['AKFLUX','Double',['Vector X','Vector Y','Double XQ']]]);

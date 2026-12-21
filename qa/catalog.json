@@ -1043,6 +1043,13 @@
     "description": "Denominador positivo reduzido"
   },
   {
+    "name": "Fcc_LAGRANGE",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": ["Vector X", "Vector Y", "Double XQ"],
+    "description": "Interpolação polinomial global com 2 a 256 nós, sem extrapolação"
+  },
+  {
     "name": "Fcc_INTERPLIN",
     "lib": "AKFLUX",
     "ret": "Double",
