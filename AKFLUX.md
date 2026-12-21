@@ -97,3 +97,16 @@ A busca binária custa O(log n), a validação custa O(n) e o espaço auxiliar �
 ### Ordem em consultas adjacentes
 
 No mesmo segmento, consultas crescentes admitem resultados iguais por arredondamento, mas devem preservar a direção das ordenadas. Se a aproximação em precisão estendida estiver próxima do ponto médio entre dois valores Double, o núcleo compara a reta com esse ponto médio por meio do resíduo exato. Em empate, escolhe o significando par. O teste de perda na fronteira subnormal usa o valor final. Veja a [regressão de monotonicidade](docs/testes/monotonia.md).
+
+## Interpolação polinomial de Lagrange
+
+`Double Fcc_LAGRANGE(Vector X, Vector Y, Double XQ)` avalia em XQ o polinômio de grau no máximo n−1 que passa pelos n pares de dados. O [exemplo executável](examples/lagrange.akd) interpola os quadrados de 0, 10, 20 e 30 em 15 e imprime 225.
+
+- Forneça dois vetores de mesmo tamanho, com 2 a 256 valores finitos e X estritamente crescente. Não há ordenação automática. Repetições, inclusive −0 e +0, são inválidas. Nós distintos muito próximos são permitidos.
+- XQ deve ser finito e pertencer ao intervalo fechado dos nós. Não há extrapolação. A validação abrange todos os dados mesmo em um nó. Nesse caso devolvemos o Double armazenado, inclusive seu sinal de zero. Com dois pontos aplica-se o contrato de INTERPLIN.
+- Fora dos nós, a segunda fórmula baricêntrica usa `t_i = 1 / ((XQ − X_i) ∏_{j≠i}(X_i − X_j))` e `P = Σ(t_i Y_i) / Σt_i`. O runtime separa expoentes binários, usa escala comum, precisão binária de 113 bits e somas compensadas.
+- Se o denominador for incerto, a faixa de erro permitir arredondamentos distintos, a escala for excessiva ou o resultado se aproximar dos limites numéricos, a avaliação passa à base de Lagrange racional exata sobre os dados Double. O runtime compara o valor com o ponto médio exato entre vizinhos, desempata pelo significando par e restaura o sinal. Magnitude acima de DBL_MAX ou orçamento racional insuficiente gera diagnóstico.
+- Zeros exatos e subnormais exatos são válidos. Na recuperação, um arredondamento inexato com magnitude final até DBL_MIN marca perda numérica. Fora de instrumentação gera erro de underflow. Em callbacks a marca acompanha o resultado. Em um nó apenas a ordenada selecionada contribui, fora dele todas contribuem, inclusive em tabelas constantes. Eixo e consulta participam do controle. Os vetores são somente leitura.
+- Cada consulta custa O(n²) operações e O(n) espaço auxiliar, sem cache. Nós e tabelas constantes exigem O(n) de validação. O custo das operações racionais varia com o número de bits. Consulte [limites e medições](docs/testes/lagrange.md).
+
+Um polinômio global pode ultrapassar os valores fornecidos. Nós equidistantes em grau alto podem produzir oscilações enormes nas bordas (fenômeno de Runge). Quando puder escolher a malha, considere nós de Chebyshev–Lobatto. A recuperação de precisão não elimina o mau condicionamento nem recupera informações perdidas nos dados originais.
