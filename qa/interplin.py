@@ -163,3 +163,32 @@ def register(case, cases, expr):
         expr('Fcc_NEWTON("Fcc_F",0.0,1e-12,10)'),lib=libs,expected='',rc=2,err='underflow',
         extra='Double Fcc_F(Double $VR_T) :: '+vectors([0,1],[loss,1])+
               'ret '+CALL+'0)+1e-120; ::EFcc '+inner)
+
+    # BUG-AKFLUX-001. Test order independently of pointwise ULP tolerances.
+    # Two adjacent binary64 inputs may tie, but may never reverse direction.
+    for group, title, a, b, left, right, q in [
+        (243, 'reported', 0., 1.3, 1.9, nextafter(1.9, inf), .64999999999933389),
+        (243, 'mid_left', 0., 1.3, 1.9, nextafter(1.9, inf), nextafter(.65, 0.)),
+        (243, 'mid_right', 0., 1.3, 1.9, nextafter(1.9, inf), .65),
+        (244, 'odd', -1., 1., nextafter(1., inf), 1.+2*ulp(1.), 0.),
+        (244, 'binade', 0., 2., nextafter(2., 0.), 2., nextafter(1., 0.)),
+        (244, 'large', 0., 2., nextafter(1e308, 0.), 1e308, 1.),
+        (244, 'small', 0., 2., 1e-300, nextafter(1e-300, inf), 1.),
+        (244, 'opposite', -1., 1., -1e308, 1e308, .25),
+        (244, 'extreme_axis', -1e308, 1e308, 1., nextafter(1., inf), 0.)]:
+        for sign, prefix in [(1, 'pos'), (-1, 'neg')]:
+            for rev in (False, True):
+                y = [sign*left, sign*right]
+                if rev:
+                    y.reverse()
+                inc = y[0] < y[1]
+                name = title+'_'+prefix+('_up' if inc else '_down')
+                q2 = nextafter(q, inf)
+                # The compiler rejects subnormal literals. Build 2^-1074 exactly.
+                second = TINY if q2 == ulp(0.) else repr(q2)
+                body = (vectors([a,b],y)+f'Double $VR_A={CALL}{q!r});\n'
+                        f'Double $VR_B={CALL}{second});\n'+expr('$VR_A')+expr('$VR_B')+
+                        expr('$VR_A > $VR_B' if inc else '$VR_A < $VR_B'))
+                u, v = [oracle([a,b],y,t)[0] for t in (q,q2)]
+                assert u <= v if inc else u >= v
+                add(group,name,body,expected=f'{u:.17g}\n{v:.17g}\n0\n')
