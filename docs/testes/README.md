@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**242 cenários e 4.014 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**245 cenários e 4.051 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 4.014 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 4.051 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -375,3 +375,13 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-240](cenarios/CEN-240.md) | Preservar propriedades, aliases e capacidade | 11 |
 | [CEN-241](cenarios/CEN-241.md) | Isolar dependências de underflow em callbacks | 80 |
 | [CEN-242](cenarios/CEN-242.md) | Conservar flags, mapas e memória sob GC | 1 |
+
+## Monotonicidade de INTERPLIN
+
+[Correção e reprodução](monotonia.md) · 37 verificações novas.
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-243](cenarios/CEN-243.md) | Preservar ordem e arredondamento no caso reproduzido | 12 |
+| [CEN-244](cenarios/CEN-244.md) | Verificar empates, escalas e sinais em consultas adjacentes | 24 |
+| [CEN-245](cenarios/CEN-245.md) | Preservar marcas e indicadores no arredondamento | 1 |

@@ -1,0 +1,40 @@
+FAIL: IL243/reported_pos_up — runtime: output '1.9000000000000001\n1.8999999999999999\n1\n', expected '1.8999999999999999\n1.8999999999999999\n0\n'
+FAIL: IL243/reported_pos_down — runtime: output '1.9000000000000001\n1.8999999999999999\n0\n', expected '1.9000000000000001\n1.9000000000000001\n0\n'
+FAIL: IL243/reported_neg_down — runtime: output '-1.9000000000000001\n-1.8999999999999999\n1\n', expected '-1.8999999999999999\n-1.8999999999999999\n0\n'
+FAIL: IL243/reported_neg_up — runtime: output '-1.9000000000000001\n-1.8999999999999999\n0\n', expected '-1.9000000000000001\n-1.9000000000000001\n0\n'
+FAIL: IL243/mid_left_pos_up — runtime: output '1.8999999999999999\n1.9000000000000001\n0\n', expected '1.8999999999999999\n1.8999999999999999\n0\n'
+FAIL: IL243/mid_left_pos_down — runtime: output '1.8999999999999999\n1.9000000000000001\n1\n', expected '1.9000000000000001\n1.8999999999999999\n0\n'
+FAIL: IL243/mid_left_neg_down — runtime: output '-1.8999999999999999\n-1.9000000000000001\n0\n', expected '-1.8999999999999999\n-1.8999999999999999\n0\n'
+FAIL: IL243/mid_left_neg_up — runtime: output '-1.8999999999999999\n-1.9000000000000001\n1\n', expected '-1.9000000000000001\n-1.8999999999999999\n0\n'
+FAIL: IL243/mid_right_pos_up — runtime: output '1.9000000000000001\n1.8999999999999999\n1\n', expected '1.8999999999999999\n1.9000000000000001\n0\n'
+FAIL: IL243/mid_right_pos_down — runtime: output '1.9000000000000001\n1.8999999999999999\n0\n', expected '1.8999999999999999\n1.8999999999999999\n0\n'
+FAIL: IL243/mid_right_neg_down — runtime: output '-1.9000000000000001\n-1.8999999999999999\n1\n', expected '-1.8999999999999999\n-1.9000000000000001\n0\n'
+FAIL: IL243/mid_right_neg_up — runtime: output '-1.9000000000000001\n-1.8999999999999999\n0\n', expected '-1.8999999999999999\n-1.8999999999999999\n0\n'
+PASS: IL244/odd_pos_up
+FAIL: IL244/odd_pos_down — runtime: output '1.0000000000000004\n1.0000000000000004\n0\n', expected '1.0000000000000004\n1.0000000000000002\n0\n'
+PASS: IL244/odd_neg_down
+FAIL: IL244/odd_neg_up — runtime: output '-1.0000000000000004\n-1.0000000000000004\n0\n', expected '-1.0000000000000004\n-1.0000000000000002\n0\n'
+FAIL: IL244/binade_pos_up — runtime: output '2\n2\n0\n', expected '1.9999999999999998\n2\n0\n'
+PASS: IL244/binade_pos_down
+FAIL: IL244/binade_neg_down — runtime: output '-2\n-2\n0\n', expected '-1.9999999999999998\n-2\n0\n'
+PASS: IL244/binade_neg_up
+PASS: IL244/large_pos_up
+FAIL: IL244/large_pos_down — runtime: output '1e+308\n1e+308\n0\n', expected '1e+308\n9.9999999999999981e+307\n0\n'
+PASS: IL244/large_neg_down
+FAIL: IL244/large_neg_up — runtime: output '-1e+308\n-1e+308\n0\n', expected '-1e+308\n-9.9999999999999981e+307\n0\n'
+PASS: IL244/small_pos_up
+FAIL: IL244/small_pos_down — runtime: output '1.0000000000000002e-300\n1.0000000000000002e-300\n0\n', expected '1.0000000000000002e-300\n1e-300\n0\n'
+PASS: IL244/small_neg_down
+FAIL: IL244/small_neg_up — runtime: output '-1.0000000000000002e-300\n-1.0000000000000002e-300\n0\n', expected '-1.0000000000000002e-300\n-1e-300\n0\n'
+PASS: IL244/opposite_pos_up
+PASS: IL244/opposite_pos_down
+PASS: IL244/opposite_neg_down
+PASS: IL244/opposite_neg_up
+FAIL: IL244/extreme_axis_pos_up — runtime: output '1\n1\n0\n', expected '1\n1.0000000000000002\n0\n'
+PASS: IL244/extreme_axis_pos_down
+FAIL: IL244/extreme_axis_neg_down — runtime: output '-1\n-1\n0\n', expected '-1\n-1.0000000000000002\n0\n'
+PASS: IL244/extreme_axis_neg_up
+
+SUMMARY: 14 / 36 passed; failures: 22
+IL243: 0/12
+IL244: 14/24

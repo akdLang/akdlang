@@ -93,3 +93,7 @@ Um zero exato e um subnormal exato são aceitos. Para |resultado arredondado| �
 A busca binária custa O(log n), a validação custa O(n) e o espaço auxiliar é constante. Dentro de callbacks também pode haver busca nos mapas de marcas do GC. O método aproxima uma curva por segmentos. Para uma função duas vezes continuamente diferenciável, o erro de aproximação em um intervalo de largura h é limitado por h² max|f″|/8, além do arredondamento. Não há garantia universal de arredondamento correto.
 
 [Casos, medições e comandos de reprodução](docs/testes/interplin.md)
+
+### Ordem em consultas adjacentes
+
+No mesmo segmento, consultas crescentes admitem resultados iguais por arredondamento, mas devem preservar a direção das ordenadas. Se a aproximação em precisão estendida estiver próxima do ponto médio entre dois valores Double, o núcleo compara a reta com esse ponto médio por meio do resíduo exato. Em empate, escolhe o significando par. O teste de perda na fronteira subnormal usa o valor final. Veja a [regressão de monotonicidade](docs/testes/monotonia.md).
