@@ -16,6 +16,7 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  doc=document('CALL_LIB AK');assert.ok(providers.completion.provideCompletionItems(doc,doc.positionAt(11)).some(x=>x.label==='AKSTAT'));assert.ok(providers.completion.provideCompletionItems(doc,doc.positionAt(11)).some(x=>x.label==='AKFLUX'));assert.ok(providers.completion.provideCompletionItems(doc,doc.positionAt(11)).some(x=>x.label==='AKSOLVER'));pass('library completion provider');
  checkJacobi(providers,document);
  checkGaussSeidel(providers,document);
+ checkNewtonSystem(providers,document);
  const errorSrc=path.join(tmp,'error.akd');await fs.writeFile(errorSrc,'Int Fcc_MAIN () ::\n Int $VR_X = 4;\n Psh >> $VR_X / 0;\n ret 0;\n::EFcc\n');const bin=path.join(tmp,'error');execFileSync(compiler,[errorSrc,'-o',bin]);try{execFileSync(bin,[],{stdio:'pipe'});assert.fail('expected runtime failure');}catch(e){assert.equal(e.status,2);assert.ok(e.stderr.toString().includes(`AKD_RUNTIME ${errorSrc}:3: divisao Int por zero`));}pass('runtime error source line');
  const nested=path.join(tmp,'nested.akd');await fs.writeFile(nested,'Int Fcc_F() ::\n ret 1 / 0;\n::EFcc\nInt Fcc_MAIN () ::\n Psh >> Fcc_F();\n ret 0;\n::EFcc\n');execFileSync(compiler,[nested,'-o',bin]);try{execFileSync(bin,[],{stdio:'pipe'});assert.fail('expected runtime failure');}catch(e){assert.equal(e.status,2);assert.ok(e.stderr.toString().includes(`AKD_RUNTIME ${nested}:2:`));}pass('runtime error inside called function');
  class Emitter{constructor(){this.listeners=[];this.event=fn=>{this.listeners.push(fn);return {dispose(){}};};}fire(m){for(const f of this.listeners)f(m);}dispose(){}}
@@ -41,6 +42,13 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
 function checkSolverCatalog() {
+ assert.equal(catalog.length,117);
+ assert.deepEqual(catalog.filter(f=>f.name==='Fcc_NEWTONSYSTEM').map(f=>[f.lib,f.ret,f.args]),
+                  [['AKSOLVER','Vector',['Str Func','Vector X0','Double Tol','Int MaxIter']]]);
+ checkGaussSeidelCatalog(catalog.filter(f=>f.name!=='Fcc_NEWTONSYSTEM'));
+}
+
+function checkGaussSeidelCatalog(catalog) {
  assert.equal(catalog.length,116);
  assert.deepEqual(catalog.filter(f=>f.name==='Fcc_GAUSSSEIDEL').map(f=>[f.lib,f.ret,f.args]),
                   [['AKSOLVER','Vector',['Matrix A','Vector B','Vector X0','Double Tol','Int MaxIter']]]);
@@ -103,4 +111,19 @@ function checkGaussSeidel(providers,document) {
  assert.equal(help.signatures[0].label,signature);
  assert.equal(help.activeParameter,4);
  pass('GaussSeidel completion hover and signature');
+}
+
+function checkNewtonSystem(providers,document) {
+ const input='CALL_LIB AKSOLVER;\nFcc_NEWTONSYSTEM("Fcc_SYSTEM",$VT_X0,1e-12,';
+ const doc=document(input),end=doc.positionAt(input.length);
+ const pos=doc.positionAt(input.indexOf('Fcc_NEWTONSYSTEM')+5);
+ const items=providers.completion.provideCompletionItems(doc,pos).filter(x=>x.label==='Fcc_NEWTONSYSTEM');
+ assert.equal(items.length,1);
+ assert.ok(items[0].documentation.includes('Vector(Vector)'));
+ const signature='Vector Fcc_NEWTONSYSTEM(Str Func, Vector X0, Double Tol, Int MaxIter)';
+ assert.ok(providers.hover.provideHover(doc,pos).contents.value.includes(signature));
+ const help=providers.signature.provideSignatureHelp(doc,end);
+ assert.equal(help.signatures[0].label,signature);
+ assert.equal(help.activeParameter,3);
+ pass('NewtonSystem completion hover and signature');
 }

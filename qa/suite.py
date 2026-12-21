@@ -1092,6 +1092,447 @@ def verify_conditioned(data,out):
             residual=max(residual,r)
         assert error<=residual<=398*t/(1-199*t), (error,residual,tol)
 
+# Newton systems. Expected vectors and residuals are independent of the
+# numerical Jacobian, the runtime pivot policy and the stopping code.
+NS='CALL_LIB AKSOLVER; CALL_LIB AKMATH; CALL_LIB AKFLUX;'
+nx='$VT_X[0]'
+ny='$VT_X[1]'
+circle=[f'{nx}*{nx}+{ny}*{ny}-25',f'{nx}-{ny}-1']
+def ns_function(formulas,prefix=''):
+    statements='\n'.join(f'$VT_F[{i}]={v};' for i,v in enumerate(formulas))
+    return f'Vector Fcc_SYSTEM(Vector $VT_X) ::\nVector $VT_F[{len(formulas)}];\n{prefix}\n{statements}\nret $VT_F;\n::EFcc'
+
+def ns_case(group,name,goal,start,formulas,want,limit=100,tol='1e-12',prefix='',fn=None,extra='',eps=2e-11):
+    fn=fn or ns_function(formulas,prefix)
+    call=f'Fcc_NEWTONSYSTEM("Fcc_SYSTEM",$VT_X0,{tol},{limit})'
+    body=vd('X0',start)+'\n'
+    if isinstance(want,str):
+        runtime('NS'+str(group),name,body+expr(call),want,lib=NS,extra=fn+'\n'+extra)
+    else:
+        body+='Vector $VT_R='+call+';\n'+expr('$VT_R')+expr('Fcc_SYSTEM($VT_R)')
+        case('NS'+str(group),name,body,lib=NS,extra=fn+'\n'+extra)
+        cases[-1]['system']=(want,float(tol),eps)
+    cases[-1].update(goal=goal,inputs=f'X0={start}, Tol={tol}, MaxIter={limit}')
+
+def check_system(data,out):
+    want,tol,eps=data
+    y,residual=map(json.loads,out.splitlines())
+    assert len(y)==len(residual)==len(want)
+    assert all(math.isfinite(r) and abs(r)<=tol for r in residual),residual
+    assert all(math.isclose(v,w,abs_tol=eps,rel_tol=eps) for v,w in zip(y,want)),(y,want)
+
+ns_args=['"Fcc_SYSTEM"','$VT_X0','1e-12','100']
+ns_id='Vector Fcc_SYSTEM(Vector $VT_X) :: ret $VT_X; ::EFcc'
+for name,index,value,fn,msg in [
+    ('import',0,ns_args[0],ns_id,'importe CALL_LIB AKSOLVER'),
+    ('missing',0,'"Fcc_UNKNOWN"',ns_id,'Vector(Vector)'),
+    ('variable',0,'$VR_NAME',ns_id,'Vector(Vector)'),
+    ('return',0,ns_args[0],'Double Fcc_SYSTEM(Vector $VT_X) :: ret 0; ::EFcc','Vector(Vector)'),
+    ('arity',0,ns_args[0],'Vector Fcc_SYSTEM() :: Vector $VT_X[1]; ret $VT_X; ::EFcc','Vector(Vector)'),
+    ('parameter',0,ns_args[0],'Vector Fcc_SYSTEM(Double $VR_X) :: Vector $VT_X[1]; ret $VT_X; ::EFcc','Vector(Vector)'),
+    ('start',1,'1',ns_id,'tipos incompativeis'),
+    ('tol_type',2,'$VT_X0',ns_id,'tipos incompativeis'),
+    ('limit_type',3,'1.5',ns_id,'Int para MaxIter'),
+]:
+    ns_params=ns_args.copy();ns_params[index]=value
+    body='Str $VR_NAME="Fcc_SYSTEM"; Vector $VT_X0[1]={1}; '+expr('Fcc_NEWTONSYSTEM('+','.join(ns_params)+')')
+    case('NS186',name,body,lib='' if name=='import' else NS,extra=fn,compile_error=True,err=msg)
+    cases[-1].update(goal='Validar importação, literal e tipos estáticos de '+name,inputs=body)
+
+ns_case(187,'alias','Aceitar retorno da própria entrada intacta',[1],[],[0],fn=ns_id)
+ns_case(187,'shape','Recusar dimensão de retorno incorreta',[1],[nx,nx],'dimensao incorreta')
+ns_case(187,'null','Recusar callback sem retorno',[1],[],'retorno Vector invalido',fn='Vector Fcc_SYSTEM(Vector $VT_X) :: ::EFcc')
+with decimal.localcontext() as ctx:
+    ctx.prec=80
+    root2=float(decimal.Decimal(2).sqrt())
+    log2=float(decimal.Decimal(2).ln())
+ns_case(188,'sqrt2','Comparar com raiz de dois em Decimal de 80 dígitos',[1],[nx+'*'+nx+'-2'],[root2])
+ns_case(189,'positive','Resolver círculo e reta na raiz positiva',[3,2],circle,[4,3])
+ns_case(189,'negative','Resolver círculo e reta na raiz negativa',[-2,-3],circle,[-3,-4])
+ns_case(189,'exact','Aceitar ponto inicial exato',[4,3],circle,[4,3],1)
+for n in (3,4):
+    formulas=[f'$VT_X[{i}]*$VT_X[{i}]+$VT_X[{(i+1)%n}]-{(i+1)**2+(i+1)%n+1}' for i in range(n)]
+    ns_case(190,f'poly{n}','Resolver sistema polinomial acoplado',[i+1.25 for i in range(n)],formulas,list(range(1,n+1)))
+ns_case(191,'pivot','Exigir troca de linhas na Jacobiana',[0,0],[ny+'-3',nx+'+'+ny+'-7'],[4,3])
+ns_case(191,'last','Aceitar atualização exata em MaxIter=1',[1],[nx],[0],1)
+ns_case(192,'exp','Comparar exponencial com ln(2) de alta precisão',[0],[f'Fcc_EXP({nx})-2'],[log2])
+ns_case(192,'log','Resolver logaritmo natural',[1.25],[f'Fcc_LN({nx})'],[1])
+ns_case(192,'sin','Resolver seno perto de pi',[3],[f'Fcc_SIN({nx})'],[math.pi])
+ns_case(193,'multiple','Aceitar raiz dupla com derivada zero',[0],[nx+'*'+nx],[0],1)
+ns_case(193,'double_decay','Convergir para raiz de multiplicidade dois',[3],[f'({nx}-1)*({nx}-1)'],[1])
+ns_case(193,'singular_root','Aceitar solução inicial de sistema dependente',[1,1],[nx+'-'+ny,'2*('+nx+'-'+ny+')'],[1,1],1)
+ns_case(195,'asymmetric','Usar distâncias reais em torno de potência de dois',[1],[nx+'*'+nx+'-4'],[2])
+ns_case(195,'largest','Recusar perturbação além de DBL_MAX',[1.7976931348623157e308],[nx],'perturbacao')
+ns_case(195,'cancellation','Diagnosticar amostras indistinguíveis por cancelamento',[0],['1e100+'+nx],'sem resolucao')
+ns_case(196,'extreme','Não aceitar erro unitário por influência de X0 extremo',[1e100,0],[nx,ny+'-1'],[0,1])
+ns_case(196,'local_residual','Não ocultar resíduo de uma linha com componente inicial extrema',
+        [1e100,3,2],[nx,'$VT_X[1]*$VT_X[1]+$VT_X[2]*$VT_X[2]-25','$VT_X[1]-$VT_X[2]-1'],'MaxIter',1)
+ns_case(196,'scales','Preservar exigência absoluta em cada equação',[2,2],[f'1e8*({nx}-1)',f'1e-6*({ny}-1)'],[1,1])
+ns_case(197,'tiny','Preservar raiz de escala diminuta',[0],[nx+'-1e-20'],[1e-20],tol='1e-25',eps=1e-25)
+ns_case(197,'near_start','Aceitar X0 já dentro da tolerância',[1e-14],[nx],[1e-14],1,eps=0)
+ns_case(198,'singular','Detectar posto deficiente e incompatibilidade',[0,0],[nx+'+'+ny+'-1',nx+'+'+ny+'-2'],'Jacobiana singular')
+ns_case(198,'dependent','Recusar Jacobiana de posto incompleto fora da raiz',[0,0],[nx+'+'+ny+'-1',nx+'+'+ny+'-1'],'Jacobiana singular')
+ns_case(198,'unsafe','Rejeitar pivô inseguro em derivadas quase dependentes',[0,0],
+        [nx+'+'+ny,nx+'+1.000000000000001*'+ny+'+1e-25'],'Jacobiana singular',tol='1e-30')
+ns_case(198,'origin','Recusar Jacobiana do círculo na origem',[0,0],circle,'Jacobiana singular')
+ns_case(199,'no_real','Recusar mínimo positivo de quadrática sem raiz real',[0],[nx+'*'+nx+'+1'],'singular')
+ns_case(199,'stalled','Rejeitar atualização perdida no arredondamento',[1e16],['('+nx+'-1e16)+0.1'],'estagnacao')
+ns_case(199,'cycle','Detectar ciclo de Newton próximo de 0 e 1',[0],[f'{nx}*{nx}*{nx}-2*{nx}+2'],'oscilacao')
+ns_case(199,'diverge','Limitar divergência de raiz quarta',[2],[f'Fcc_ABS({nx})^0.25'],'MaxIter',5)
+ns_case(200,'insufficient','Recusar primeira aproximação [4.2,3.2]',[3,2],circle,'MaxIter',1)
+ns_case(200,'small_step','Não aceitar passo pequeno com resíduo alto',[1e16],['('+nx+'-1e16)+2.5'],'MaxIter',1)
+for label,t,limit,msg in [('zero_tol','0',1,'tolerancia'),('negative_tol','-1',1,'tolerancia'),
+                          ('nan_tol','0.0/0.0',1,'tolerancia'),('inf_tol','1.0/0.0',1,'tolerancia'),
+                          ('zero_limit','1e-12',0,'MaxIter'),('negative_limit','1e-12',-1,'MaxIter')]:
+    ns_case(200,label,'Recusar controle inválido '+label,[1],[nx],msg,limit,t)
+ns_case(201,'log_boundary','Propagar domínio inválido na perturbação negativa',[1e-9],[f'Fcc_LN({nx})'],'nao finita')
+cases[-1]['context']='Jacobiana coluna 0, perturbacao -'
+ns_case(201,'upper_boundary','Diagnosticar domínio inválido na segunda coluna positiva',[1,1e-9],
+        [nx,f'Fcc_LN(2e-9-{ny})'],'nao finita')
+cases[-1]['context']='Jacobiana coluna 1, perturbacao +'
+ns_case(201,'kink','Recusar derivada centrada nula na quina',[0],[f'Fcc_ABS({nx})-1'],'singular')
+for name,bad in [('nan','0.0/0.0'),('inf','1.0/0.0')]:
+    ns_case(202,'input_'+name,'Recusar X0 não finito',[bad],[nx],'X0 nao finito')
+    ns_case(202,'output_'+name,'Recusar componente não finita',[0],[bad],'nao finita')
+ns_case(202,'range','Detectar overflow do callback',[1e200],[nx+'*'+nx],'nao finita')
+ns_case(202,'lost','Não aceitar zero produzido por underflow',[-1000],[f'Fcc_EXP({nx})'],'underflow')
+ns_case(202,'overflow_step','Recusar correção maior que Double',[0,0],[f'1e-305*{nx}+{ny}',ny+'-1e5'],'overflow')
+ns_case(202,'underflow_step','Recusar correção arredondada para zero',[0],[f'1e200*{nx}-1e-200'],'underflow',tol='1e-210')
+for n in [10,30,60,90]:
+    fn=f"""Vector Fcc_SYSTEM(Vector $VT_X) ::
+Vector $VT_F[{n}]; Int $VR_I;
+FOR $VR_I=0; $VR_I<{n}; $VR_I++ ::
+ $VT_F[$VR_I]=$VT_X[$VR_I]*$VT_X[$VR_I]-4;
+::EFOR
+ret $VT_F;
+::EFcc"""
+    ns_case(203,f'order{n}',f'Conferir todos os {n} resíduos e componentes',[3]*n,[],[2]*n,fn=fn)
+ns_case(203,'oversize','Recusar ordem maior que 90',[0]*91,[],'dimensao de X0',fn=ns_id)
+ns_case(204,'mutation','Detectar escrita na cópia de entrada',[1],[nx],'alterou a entrada',prefix=nx+'=0;')
+ns_case(204,'alias_write','Detectar mutação indireta por alias',[1],[nx],'alterou a entrada',
+        prefix='Vector $VT_ALIAS=$VT_X; $VT_ALIAS[0]=0;')
+ns_case(204,'alloc','Permitir alocações temporárias e coleta na chamada',[3],[nx+'-2'],[2],prefix='Matrix $VT_A[2][2]={{1,2},{3,4}}; Vector $VT_Z[3]={0,0,0};')
+inner='Vector Fcc_INNER(Vector $VT_Y) :: ret $VT_Y; ::EFcc'
+ns_case(205,'nested','Proteger entrada durante resolução interna',[3],[nx+'+$VT_T[0]-2'],[2],
+        prefix='Vector $VT_T=Fcc_NEWTONSYSTEM("Fcc_INNER",$VT_X,1e-12,5);',extra=inner)
+ns_case(205,'scalar_nested','Usar Newton escalar dentro de callback vetorial',[1],[nx+'-$VR_ROOT'],[2],
+        prefix='Double $VR_ROOT=Fcc_NEWTON("Fcc_LINEAR",1.0,1e-12,100);',
+        extra='Double Fcc_LINEAR(Double $VR_X) :: ret $VR_X-2; ::EFcc')
+ns_case(205,'depth','Interromper recursão antes de esgotar a pilha',[3],[],'profundidade',fn='Vector Fcc_SYSTEM(Vector $VT_X) :: ret Fcc_NEWTONSYSTEM("Fcc_SYSTEM",$VT_X,1e-12,2); ::EFcc')
+ns_case(205,'budget','Compartilhar limite de amostras com AKFLUX',[1],[nx],'limite de avaliacoes',
+        prefix='Double $VR_D=Fcc_SIMPSON("Fcc_SCALAR",0,1,1000000);',
+        extra='Double Fcc_SCALAR(Double $VR_X) :: ret $VR_X; ::EFcc')
+case('NS209','linear_compare',md('A',[[0,1],[1,1]])+vd('B',[3,7])+vd('X0',[0,0])+
+     expr('Fcc_NEWTONSYSTEM("Fcc_SYSTEM",$VT_X0,1e-12,10)')+expr('Fcc_SOLVE($VT_A,$VT_B)')+
+     expr('Fcc_LUSOLVE(Fcc_LU($VT_A),$VT_B)'),lib=NS,extra=ns_function([ny+'-3',nx+'+'+ny+'-7']),expected='[4, 3]\n'*3)
+cases[-1].update(goal='Comparar Newton, Gauss e LU com pivotamento',inputs='A=[[0,1],[1,1]], B=[3,7], X0=[0,0], Tol=1e-12, MaxIter=10')
+case('NS207','reuse',vd('X0',[3,2])+'''Vector $VT_R; Vector $VT_Y; Int $VR_I;
+FOR $VR_I=0; $VR_I<1000; $VR_I++ ::
+ $VT_R=Fcc_NEWTONSYSTEM("Fcc_SYSTEM",$VT_X0,1e-12,100);
+::EFOR
+$VT_Y=Fcc_NEWTONSYSTEM("Fcc_SYSTEM",$VT_R,1e-12,1);
+$VT_Y[0]=0;
+'''+expr('$VT_R')+expr('$VT_X0'),lib=NS,extra=ns_function(circle),expected='[4, 3]\n[3, 2]\n')
+cases[-1].update(goal='Preservar X0 e a independência do resultado após mil resoluções',inputs='X0=[3,2], Tol=1e-12, MaxIter=100 (1000 chamadas) e 1 (cópia da raiz)')
+
+
+# BUG-AKSOLVER-002: store the product before nesting. The oracle uses
+# exp(-800) in Decimal, never a binary64 zero as a mathematical reference.
+with decimal.localcontext() as ctx:
+    ctx.prec=80
+    bug2_reference=decimal.Decimal('1e300')*decimal.Decimal(-800).exp()
+    assert bug2_reference>decimal.Decimal('1e-100')
+
+def bug2_case(outer,method,phase,call):
+    vector=outer=='vector'
+    arg='$VT_X[0]' if vector else '$VR_X'
+    bad=f'$VR_Y=1e300*Fcc_EXP({arg});'
+    # During: a discarded underflow inside a valid nonzero inner sample.
+    # Use a nonzero root and a nonzero function at the first sample.
+    noise='Double $VR_NOISE=Fcc_EXP(-800.0);' if phase=='during' else ''
+    if phase=='during' and method in ('newton','vector','secant','bisection'):
+        noise='IF $VR_T==1 :: Double $VR_NOISE=Fcc_EXP(-800.0); ::EIF'
+    if method=='vector':
+        inner=('Vector Fcc_IN(Vector $VT_T) :: Double $VR_T=$VT_T[0]; '+noise+
+               ' Vector $VT_R[1]; $VT_R[0]=$VR_T-2; ret $VT_R; ::EFcc')
+    else:
+        inner='Double Fcc_IN(Double $VR_T) :: '+noise+' ret $VR_T-2; ::EFcc'
+    if phase=='inner_zero':
+        inner=inner.replace('$VR_T-2','1e300*Fcc_EXP(-800.0)')
+    statements=['Double $VR_Y=0.0;']
+    if phase=='before': statements.append(bad)
+    if call: statements.append(call)
+    if phase=='after': statements.append(bad)
+    body='\n'.join(statements)
+    if vector:
+        fn='Vector Fcc_OUT(Vector $VT_X) ::\n'+body+'\nVector $VT_F[1]; $VT_F[0]=$VR_Y; ret $VT_F; ::EFcc'
+        main=vd('X0',[-800])+expr('Fcc_NEWTONSYSTEM("Fcc_OUT",$VT_X0,1e-100,10)')
+    else:
+        fn='Double Fcc_OUT(Double $VR_X) ::\n'+body+'\nret $VR_Y; ::EFcc'
+        main=expr('Fcc_NEWTON("Fcc_OUT",-800,1e-100,10)')
+    name=f'{outer}_{method}_{phase}'
+    group={'before':'UF210','after':'UF211','during':'UF212','inner_zero':'UF213'}[phase]
+    if phase=='during':
+        case(group,name,main,lib=NS,extra=fn+'\n'+inner,expected='[-800]\n' if vector else '-800\n')
+    else:
+        vector_error=(method=='vector') if phase=='inner_zero' else vector
+        msg='underflow no callback' if vector_error else 'underflow na amostra'
+        runtime(group,name,main,msg,lib=NS,extra=fn+'\n'+inner)
+        cases[-1]['silent_guard']=True
+    cases[-1].update(inputs=f'Newton externo {outer}, X0=-800, Tol=1e-100, MaxIter=10. Chamada interna: {call or "nenhuma"}',
+        goal={'before':'Preservar underflow externo antes do retorno ou chamada interna',
+              'after':'Detectar underflow externo após o retorno da chamada interna',
+              'during':'Aceitar zero externo exato apesar de underflow interno descartado',
+              'inner_zero':'Propagar a falha de um zero interno produzido por underflow'}[phase])
+
+for outer_kind in ('vector','scalar'):
+    bug2_case(outer_kind,'control','before','')
+    for method_name,statement in [
+        ('vector','Vector $VT_Z[1]={1}; Vector $VT_W=Fcc_NEWTONSYSTEM("Fcc_IN",$VT_Z,1e-12,10);'),
+        ('newton','Double $VR_Z=Fcc_NEWTON("Fcc_IN",1.0,1e-12,10);'),
+        ('bisection','Double $VR_Z=Fcc_BISECTION("Fcc_IN",1.0,3.0,1e-12,10);'),
+        ('secant','Double $VR_Z=Fcc_SECANT("Fcc_IN",1.0,3.0,1e-12,10);'),
+        ('deriv','Double $VR_Z=Fcc_DERIV("Fcc_IN",1.0,0.25);'),
+        ('simpson','Double $VR_Z=Fcc_SIMPSON("Fcc_IN",0.0,1.0,4);'),
+        ('trapezoid','Double $VR_Z=Fcc_TRAPEZOID("Fcc_IN",0.0,1.0,4);'),
+    ]:
+        for timing in ('before','after','during'):
+            bug2_case(outer_kind,method_name,timing,statement)
+        if method_name in ('vector','newton','bisection','secant'):
+            bug2_case(outer_kind,method_name,'inner_zero',statement)
+
+
+# BUG-AKSOLVER-003. Independent analytical and discrete references.
+with decimal.localcontext() as ctx:
+    ctx.prec = 80
+    D = decimal.Decimal
+    g = [bug2_reference * (D(i)/4).exp() for i in range(5)]
+    discrete = [(g[1]-g[0]*D('-0.25').exp())*2,
+                sum(x*w for x,w in zip(g,[1,4,2,4,1]))/12,
+                sum(x*w for x,w in zip(g,[1,2,2,2,1]))/8]
+    assert min(discrete + [g[0], g[-1]-g[0]]) > D('1e-100')
+
+uf_inner='ret 1e300*Fcc_EXP($VR_T-800.0);'
+uf_deriv='Fcc_DERIV("Fcc_IN",0.0,0.25)'
+
+def uf_case(group,name,body,fail,inner=uf_inner,helper='',vector=False,goal=''):
+    outer=('Vector Fcc_OUT(Vector $VT_X)' if vector else 'Double Fcc_OUT(Double $VR_X)')
+    main=(vd('X',[-800])+expr('Fcc_NEWTONSYSTEM("Fcc_OUT",$VT_X,1e-100,10)') if vector
+          else expr('Fcc_NEWTON("Fcc_OUT",-800.0,1e-100,10)'))
+    extra=f'{outer} :: {body} ::EFcc\nDouble Fcc_IN(Double $VR_T) :: {inner} ::EFcc\n{helper}'
+    case(group,name,main,lib=NS+' CALL_LIB AKTRIX;',extra=extra,
+         rc=2 if fail else 0,err='underflow' if fail else None,
+         expected='' if fail else ('[-800]\n' if vector else '-800\n'))
+    cases[-1].update(goal=goal,inputs='X0=-800 (vetorial [-800]), Tol=1e-100, MaxIter=10. '+body)
+
+for outer in ['scalar','vector']:
+    for method,flux_args in [('DERIV','0.0,0.25'),('SIMPSON','0.0,1.0,4'),('TRAPEZOID','0.0,1.0,4')]:
+        for mode,inner,goal in [
+            ('used',uf_inner,'Rejeitar a constante positiva arredondada a zero'),
+            ('discard',uf_inner,'Aceitar zero explícito após descartar o resultado suspeito'),
+            ('zero','ret 0.0;','Aceitar resultado da função identicamente nula'),
+            ('noise','Double $VR_D=Fcc_EXP(-800.0); ret $VR_T-2;','Isolar underflow descartado na amostra não nula')]:
+            call=f'Fcc_{method}("Fcc_IN",{flux_args})'
+            discard=mode in ('discard','noise')
+            prefix='Double $VR_D='+call+';' if discard else ''
+            value='0.0' if discard else call
+            body=prefix+(f'Vector $VT_R[1]; $VT_R[0]={value}; ret $VT_R;' if outer=='vector' else f'ret {value};')
+            uf_case('UF216' if outer=='scalar' else 'UF217',f'{outer}_{method}_{mode}',
+                    body,mode=='used',inner,vector=outer=='vector',goal=goal)
+
+
+uf_init='Double $VR_Y='+uf_deriv+';'
+for name,body,invalid in [
+    ('overwrite','$VR_Y=0.0; ret $VR_Y;',False),
+    ('copy','Double $VR_A=$VR_Y; $VR_Y=0.0; ret $VR_A;',True),
+    ('nonzero','ret $VR_Y+1e-120;',True),
+    ('left','ret 1e-120+$VR_Y;',True),
+    ('conversion','Float $VR_F=$VR_Y; Int $VR_I=$VR_F; ret $VR_I;',True),
+    ('native','ret Fcc_ABS($VR_Y);',True),
+    ('predicate','IF $VR_Y==0 :: ret 0.0; ::EIF ret 1.0;',True),
+    ('short','IF 1 || $VR_Y :: ret 0.0; ::EIF ret 1.0;',False),
+    ('array_read','Double $VR_A[2]; Int $VR_I=$VR_Y; ret $VR_A[$VR_I];',True),
+    ('array_write','Double $VR_A[2]; Int $VR_I=$VR_Y; $VR_A[$VR_I]=0; ret 0;',True),
+    ('array_data','Double $VR_A[2]={1,$VR_Y}; ret $VR_A[1];',True),
+    ('index_read','Vector $VT_A[2]; Int $VR_I=$VR_Y; ret $VT_A[$VR_I];',True),
+    ('index_write','Matrix $VT_A[2][2]; Int $VR_I=$VR_Y; $VT_A[0][$VR_I]=0; ret 0;',True),
+    ('alias','Vector $VT_A[2]; Vector $VT_B=$VT_A; $VT_B[1]=$VR_Y; ret $VT_A[1];',True),
+    ('neighbor','Vector $VT_A[2]={0,$VR_Y}; ret $VT_A[0];',False),
+    ('clean_cell','Vector $VT_A[2]={0,$VR_Y}; $VT_A[1]=0; ret $VT_A[1];',False),
+    ('transpose','Matrix $VT_A[2][2]={{0,$VR_Y},{0,0}}; Matrix $VT_B=Fcc_TRANSPOSE($VT_A); ret $VT_B[1][0];',True),
+    ('trace','Matrix $VT_A[2][2]={{0,$VR_Y},{0,0}}; ret Fcc_TRACE($VT_A);',False),
+    ('product','Matrix $VT_A[2][2]={{0,$VR_Y},{0,0}}; Matrix $VT_B=Fcc_MATMUL($VT_A,$VT_A); ret $VT_B[0][0];',True),
+    ('nested','ret Fcc_PASS(0.0,Fcc_PASS(1.0,$VR_Y));',True),
+    ('ignored','ret Fcc_PASS($VR_Y,0.0);',False),
+    ('recursive','ret Fcc_REC(3,$VR_Y);',True)]:
+    helper='Double Fcc_PASS(Double $VR_A,Double $VR_B) :: ret $VR_B; ::EFcc' if name in ('nested','ignored') else ''
+    if name=='recursive':
+        helper='Double Fcc_REC(Int $VR_N,Double $VR_Z) :: IF $VR_N==0 :: ret $VR_Z; ::EIF ret Fcc_REC($VR_N-1,$VR_Z); ::EFcc'
+    uf_case('UF218',name,uf_init+body,invalid,helper=helper,
+            goal=('Rejeitar dependência de underflow' if invalid else 'Preservar independência do resultado')+' — '+name)
+
+uf_case('UF219','local_zero','ret '+uf_deriv+';',True,
+        inner='Double $VR_D=Fcc_EXP(-800.0); ret 0.0;',
+        goal='Documentar a rejeição conservadora de zero com underflow na mesma amostra')
+uf_case('UF219','local_nonzero','ret '+uf_deriv+';',False,
+        inner='Double $VR_D=Fcc_EXP(-800.0); ret 1.0;',
+        goal='Aceitar derivada nula de constante não nula após descarte interno')
+uf_case('UF219','nested_flux','ret '+uf_deriv+';',True,
+        inner='ret Fcc_SIMPSON("Fcc_BAD",0.0,1.0,4);',
+        helper='Double Fcc_BAD(Double $VR_T) :: '+uf_inner+' ::EFcc',
+        goal='Propagar marca entre quadratura e derivada')
+
+
+uf_case('UF219','loop_reset',
+        'Int $VR_I=0; WHILE $VR_I<2 :: Double $VR_A[2]; IF $VR_I==0 :: $VR_A[1]='+uf_deriv+
+        '; ELSE :: ret $VR_A[1]; ::EIF $VR_I++; ::EWHILE ret 1;',False,
+        goal='Zerar metadados de array local a cada declaração no laço')
+for point in ['0.0','0.5','1.0']:
+    uf_case('UF219','grid_'+point.replace('.','_'),'ret Fcc_SIMPSON("Fcc_IN",0.0,1.0,4);',True,
+            inner='IF $VR_T=='+point+' :: '+uf_inner+' ::EIF ret 0.0;',
+            goal='Preservar uma única amostra comprometida em t='+point)
+for suffix,body,invalid in [
+    ('scalar','ret Fcc_SHARED();',True),
+    ('discard','Double $VR_Z=Fcc_SHARED(); ret 0.0;',False)]:
+    case('UF220','bridge_'+suffix,'Double $VR_RAW=Fcc_SHARED(); '+expr('Fcc_NEWTON("Fcc_OUT",-800.0,1e-100,10)')+
+         ' Psh >> Fcc_SHARED() \\L;',lib=NS,extra='Double Fcc_SHARED() :: ret '+uf_deriv+
+         '; ::EFcc Double Fcc_OUT(Double $VR_X) :: '+body+' ::EFcc Double Fcc_IN(Double $VR_T) :: '+uf_inner+' ::EFcc',
+         rc=2 if invalid else 0,expected='' if invalid else '-800\n0\n',err='underflow' if invalid else None)
+    cases[-1].update(goal='Separar a entrada comum da entrada instrumentada de Fcc_SHARED',
+                     inputs='X0=-800, Tol=1e-100, MaxIter=10. '+body)
+for suffix,body,invalid in [
+    ('pow','ret Fcc_POW(1.0+$VR_Y,2.0)-1;',True),
+    ('vector_native','Vector $VT_A[2]={0,$VR_Y}; ret Fcc_NORM($VT_A);',True),
+    ('add','Matrix $VT_A[1][1]={{$VR_Y}}; Matrix $VT_B=Fcc_MATADD($VT_A,$VT_A); ret $VT_B[0][0];',True),
+    ('dim','Vector $VT_A[2]={0,$VR_Y}; ret Fcc_LEN($VT_A)-2;',False),
+    ('lu','Matrix $VT_A[1][1]={{1+$VR_Y}}; Matrix $VT_L=Fcc_LU($VT_A); ret Fcc_LUDET($VT_L)-1;',True),
+    ('newton_arg','ret Fcc_NEWTON("Fcc_IN",$VR_Y,1e-12,10);',True),
+    ('inc','Int $VR_I=$VR_Y; $VR_I++; ret $VR_I-1;',True),
+    ('matrix_tmp','Vector $VT_A[1]={$VR_Y}; Vector $VT_B=Fcc_VEC($VT_A); ret $VT_B[0];',True)]:
+    uf_case('UF220',suffix,uf_init+body,invalid,
+            helper='Vector Fcc_VEC(Vector $VT_V) :: ret $VT_V; ::EFcc' if suffix=='matrix_tmp' else '',
+            goal='Verificar dependências na fronteira de função — '+suffix)
+
+
+# Exercise both sides of binary native operations and maps cleared in place.
+for suffix,body,invalid in [
+    ('cross','Vector $VT_A[3]={0,$VR_Y,0}; Vector $VT_B[3]={0,0,$VR_Y}; Vector $VT_C=Fcc_CROSS($VT_A,$VT_B); ret $VT_C[0];',True),
+    ('cross_clean','Vector $VT_A[3]={0,$VR_Y,0}; Vector $VT_B[3]; Vector $VT_C=Fcc_CROSS($VT_A,$VT_B); ret $VT_C[1];',False),
+    ('dot_rhs','Vector $VT_A[2]; Vector $VT_B[2]={0,$VR_Y}; ret Fcc_DOT($VT_A,$VT_B);',True),
+    ('dot_reset','Vector $VT_A[2]={0,$VR_Y}; $VT_A[1]=0; Vector $VT_B[2]; ret Fcc_DOT($VT_A,$VT_B);',False),
+    ('trace_dirty','Matrix $VT_A[1][1]={{$VR_Y}}; ret Fcc_TRACE($VT_A);',True),
+    ('sub_rhs','Matrix $VT_A[1][2]; Matrix $VT_B[1][2]={{0,$VR_Y}}; Matrix $VT_C=Fcc_MATSUB($VT_A,$VT_B); ret $VT_C[0][1];',True),
+    ('lu_clean','Matrix $VT_A[1][1]={{1}}; Matrix $VT_L=Fcc_LU($VT_A); Vector $VT_B[1]; Vector $VT_C=Fcc_LUSOLVE($VT_L,$VT_B); ret $VT_C[0];',False),
+    ('solve_rhs','Matrix $VT_A[1][1]={{1}}; Vector $VT_B[1]={$VR_Y}; Vector $VT_C=Fcc_SOLVE($VT_A,$VT_B); ret $VT_C[0];',True),
+    ('matrix_owner','Matrix $VT_A[1][1]; Matrix $VT_B[1][1]={{1}}; Matrix $VT_L=Fcc_LU($VT_B); Str $VR_S="a"+"b"; $VT_A[0][0]=$VR_Y; ret $VT_A[0][0];',True),
+    ('stat_dirty','Vector $VT_A[1]={$VR_Y}; ret Fcc_SUM($VT_A);',True),
+    ('stat_clean','Vector $VT_A[1]; ret Fcc_SUM($VT_A);',False),
+    ('stat_reset','Vector $VT_A[1]={$VR_Y}; $VT_A[0]=0; ret Fcc_SUM($VT_A);',False),
+    ('complex','Complex $VR_C=Fcc_COMPLEX(0.0,$VR_Y); ret Fcc_IMAG($VR_C);',True)]:
+    uf_case('UF222',suffix,uf_init+body,invalid,goal='Validar os operandos e as marcas de '+suffix)
+    cases[-1]['source']='CALL_LIB AKSTAT; CALL_LIB AKCOMPLEX;\n'+cases[-1]['source']
+
+
+# BUG-AKSOLVER-003: the loss occurs before the nonzero callback return.
+# The earlier 80-digit discrete references exclude zero even after removing
+# the constant on [0,1]. All sampled exponentials round to zero in binary64.
+for origin_mode in ('direct','compensated','discard','constant'):
+    for origin_vec in (False,True):
+        for op,invocation in [('deriv',uf_deriv),('simpson','Fcc_SIMPSON("Fcc_IN",0.0,1.0,4)'),
+                              ('trapezoid','Fcc_TRAPEZOID("Fcc_IN",0.0,1.0,4)')]:
+            if op=='deriv' and origin_mode=='compensated':
+                continue
+            if op!='deriv' and origin_mode!='direct':
+                invocation+=' - 1e-120'
+            inner='ret 1e300 * Fcc_EXP($VR_T - 800.0) + 1e-120;'
+            if origin_mode=='discard':
+                inner='Double $VR_LOST=1e300*Fcc_EXP($VR_T-800.0); ret 1e-120;'
+            if origin_mode=='constant':
+                inner='ret 1e-120;'
+            body=(f'Vector $VT_R[1]; $VT_R[0]={invocation}; ret $VT_R;' if origin_vec
+                  else f'ret {invocation};')
+            invalid=origin_mode in ('direct','compensated')
+            uf_case('UF224' if origin_vec else 'UF223',origin_mode+'_'+op,body,invalid,
+                    inner=inner,vector=origin_vec,
+                    goal=('Rejeitar perda anterior ao deslocamento não nulo' if invalid
+                          else 'Preservar a constante independente da perda')+' — '+invocation)
+
+for label,inner,invalid in [
+    ('product','ret (1e-200*1e-200)*1e300 + 1.0;',True),
+    ('division','ret (1e-250/1e200)*1e300 + 1.0;',True),
+    ('power','ret (1e-200 ^ 2.0)+1.0;',True),
+    ('pow_function','ret Fcc_POW(1e-200,2.0)+1.0;',True),
+    ('float_cast','Float $VR_F=1e-60; ret $VR_F+1.0;',True),
+    ('float_product','Float $VR_F=1e-30; ret $VR_F*$VR_F+1.0;',True),
+    ('inexact_subnormal','ret (1e-300/3e10)+1.0;',True),
+    ('exact_subnormal','ret (2.2250738585072014e-308/2.0)+1.0;',False),
+    ('exact_zero','ret (0.0*1e-300)+1.0;',False),
+    ('overwrite_origin','Double $VR_Z=Fcc_EXP(-800.0); $VR_Z=1.0; ret $VR_Z;',False),
+    ('two_losses','Double $VR_Z=Fcc_EXP(-800.0); ret Fcc_EXP(-900.0)+1.0;',True),
+    ('prior_clean','Double $VR_Z=Fcc_EXP(-800.0); ret Fcc_EXP(0.0)+1.0;',False),
+    ('prior_then_product','Double $VR_Z=Fcc_EXP(-800.0); ret 1e-200*1e-200+1.0;',True),
+    ('cell','Vector $VT_A[1]={Fcc_EXP(-800.0)}; ret $VT_A[0]+1.0;',True),
+    ('independent_cell','Vector $VT_A[2]={Fcc_EXP(-800.0),1.0}; ret $VT_A[1];',False),
+    ('native_dot','Vector $VT_A[1]={1e-200}; ret Fcc_DOT($VT_A,$VT_A)+1.0;',True),
+    ('native_matrix','Matrix $VT_A[1][1]={{1e-200}}; Matrix $VT_B=Fcc_MATMUL($VT_A,$VT_A); ret $VT_B[0][0]+1.0;',True),
+    ('native_complex','Complex $VR_C=Fcc_COMPLEX(1e-200,0.0); ret Fcc_REAL(Fcc_CMUL($VR_C,$VR_C))+1.0;',True),
+    ('native_stat','Vector $VT_A[2]={0,1e-200}; ret Fcc_VARIANCE($VT_A)+1.0;',True),
+    ('branch_origin','IF Fcc_EXP(-800.0)==0 :: ret 1.0; ::EIF ret 2.0;',True)]:
+    uf_case('UF225',label,'ret '+uf_deriv+';',invalid,inner=inner,
+            goal=('Sinalizar dependência de underflow em ' if invalid else 'Aceitar resultado independente ou exato em ')+label)
+    cases[-1]['source']='CALL_LIB AKCOMPLEX; CALL_LIB AKSTAT;\n'+cases[-1]['source']
+
+for origin_vec in (False,True):
+    name='vector' if origin_vec else 'scalar'
+    value='1e300*Fcc_EXP(-800.0)+1e-120'
+    origin_body=(f'Vector $VT_R[1]={{{value}}}; ret $VT_R;' if origin_vec else 'ret '+value+';')
+    uf_case('UF226','solver_only_'+name,origin_body,True,vector=origin_vec,
+            goal='Detectar perda direta em callback sem importar AKFLUX')
+    cases[-1]['source']=cases[-1]['source'].replace('CALL_LIB AKFLUX;','')
+    uf_case('UF226','nested_'+name,
+            'Vector $VT_R[1]={'+uf_deriv+'}; ret $VT_R;' if origin_vec else 'ret '+uf_deriv+';',True,
+            inner='ret Fcc_HELP(Fcc_EXP(-800.0));',
+            helper='Double Fcc_HELP(Double $VR_Z) :: ret 1e300*$VR_Z+1e-120; ::EFcc',
+            vector=origin_vec,goal='Preservar marca de origem entre parâmetros, retornos e AKFLUX')
+
+
+# Retained, inexact subnormals must never reach a successful return,
+# even when the candidate is finite or the second endpoint is an exact root.
+for key,call,formula in [
+    ('newton','Fcc_NEWTON("Fcc_F",0.0,1e-12,10)','$VR_X+1e-300/3e10'),
+    ('secant','Fcc_SECANT("Fcc_F",0.0,1.0,1e-12,10)','$VR_X+1e-300/3e10'),
+    ('second_root','Fcc_SECANT("Fcc_F",0.0,1.0,1e-12,10)','(1.0-$VR_X)*(1e-300/3e10)'),
+    ('bisection','Fcc_BISECTION("Fcc_F",0.0,1.0,1e-12,10)','$VR_X+1e-300/3e10')]:
+    extra='Double Fcc_F(Double $VR_X) :: ret '+formula+'; ::EFcc'
+    if key=='second_root':
+        extra='Double Fcc_F(Double $VR_X) :: IF $VR_X==1.0 :: ret 0.0; ::EIF ret 1e-300/3e10; ::EFcc'
+    case('UF229',key,expr(call),lib='CALL_LIB AKSOLVER;',extra=extra,rc=2,expected='',err='underflow')
+    cases[-1].update(goal='Não aceitar raiz com subnormal inexato pendente em '+key,inputs=call)
+case('UF229','jacobian_trial',vd('X',[0,0])+expr('Fcc_NEWTONSYSTEM("Fcc_F",$VT_X,1e-100,10)'),
+     lib='CALL_LIB AKSOLVER;',extra='Vector Fcc_F(Vector $VT_X) :: Vector $VT_F[2]={1e-305*$VT_X[0]+$VT_X[1],$VT_X[1]-1e-10}; ret $VT_F; ::EFcc',
+     rc=2,expected='',err='underflow')
+cases[-1].update(goal='Recusar passo finito com perda na Jacobiana antes de atualizar X',
+                 inputs='X0=[0,0], Tol=1e-100, MaxIter=10. F=[1e-305*x+y,y-1e-10]')
+
+
+# The nonzero loss occurs in a single kernel, not in its input cells.
+for label,source in [
+    ('determinant','Matrix $VT_A[2][2]={{1e-200,0},{0,1e-200}}; ret Fcc_DET($VT_A)+1.0;'),
+    ('lu_multiplier','Matrix $VT_A[2][2]={{3000,0},{1e-305,1}}; Matrix $VT_L=Fcc_LU($VT_A); ret $VT_L[1][0]+1.0;'),
+    ('lu_determinant','Matrix $VT_A[2][2]={{1e-200,0},{0,1e-110}}; Matrix $VT_L=Fcc_LU($VT_A); ret Fcc_LUDET($VT_L)+1.0;'),
+    ('regression','Vector $VT_X[2]={0,1e200}; Vector $VT_Y[2]={0,1e-200}; Vector $VT_R=Fcc_REGRESSION($VT_X,$VT_Y); ret $VT_R[0]+1.0;')]:
+    uf_case('UF230',label,'ret '+uf_deriv+';',True,inner=source,
+            goal='Recusar perda gerada na operação nativa '+label)
+    cases[-1]['source']='CALL_LIB AKSTAT;\n'+cases[-1]['source']
+uf_case('UF230','quadrature_cast','ret Fcc_SIMPSON("Fcc_IN",0.0,1e-110,4)+1e-120;',True,
+        inner='ret 1e-200;',goal='Detectar integral não nula subnormal arredondada em Double')
+for label,call in [('newton_finite','Fcc_NEWTON("Fcc_F",0.0,1e-12,10)'),
+                   ('secant_finite','Fcc_SECANT("Fcc_F",0.0,1.0,1e-12,10)')]:
+    case('UF230',label,expr(call),lib='CALL_LIB AKSOLVER;',rc=2,err='underflow',expected='',
+         extra='Double Fcc_F(Double $VR_X) :: IF $VR_X==0 :: ret 1e-300/3e10; ::EIF ret $VR_X; ::EFcc')
+    cases[-1].update(goal='Recusar passo finito com perda somente na primeira avaliação',inputs=call)
+
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -1111,6 +1552,9 @@ def run(c):
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
+                if c.get('silent_guard'): assert not out, out
+                if 'context' in c: assert c['context'] in stderr,stderr
+                if 'system' in c: check_system(c['system'],out)
                 if 'exact_triangular' in c: verify_triangular(c['exact_triangular'],out)
                 if c.get('conditioned'): verify_conditioned(c['jacobi'],out)
                 elif 'jacobi' in c: verify_jacobi(c['jacobi'],out)

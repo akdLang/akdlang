@@ -58,3 +58,15 @@ Os hashes cobrem os logs, as capturas e a tabela de rastreabilidade. Servem para
 [Gauss-Seidel](../gauss-seidel.md) · af8caf4bbe61ebb8f45af7bdf06746a79adee423. gauss-seidel.txt contém 268 capturas da suíte em ordem de CT e os dois registros de asserções C e JS. Os arquivos gauss-seidel-editor.txt e gauss-seidel-sanitizers.txt preservam os logs desses executores. gauss-seidel.csv contém as 336 amostras.
 
 As linhas 15 e 16 de gauss-seidel.txt foram recapturadas em a8600107388c3d6ea81d55f92c5d87c239782028 com as duas tolerâncias, preservando a primeira saída. Os rótulos PASS permaneceram idênticos.
+
+[Newton multivariável](../newton-system.md) · 76f80a242a1c5432a31c05a1dc224b9c523a617a. newton-system.txt reúne 75 capturas nativas e três resultados de asserções C e JS na ordem dos CTs. newton-system-editor.txt, newton-system-sanitizers.txt e newton-system-example.txt registram os executores e o exemplo. newton-system.csv inclui os resíduos individuais de cada amostra.
+
+[BUG-AKSOLVER-002](../bug002.md) · bug002.txt contém pares de capturas nativas e registros das asserções C. bug002-antes.txt preserva o recorte das execuções de b8381d81e8d7b41124f735ed93e8812ed51012d7 com o compilador de 68064c117d9eaaed9865d511042ecd7a28d6c383. bug002-sanitizers.txt registra a execução de f8324e98953ff673ee19f3ac95012beaae435612. CSVs antes, intermediário e depois correspondem respectivamente a 68064c117d9eaaed9865d511042ecd7a28d6c383, 90dd1ef0278f4affa94a3bc2444132b2ed8991e8 e f8324e98953ff673ee19f3ac95012beaae435612.
+
+## BUG-AKSOLVER-003
+
+CT-3139 a CT-3216. [Dados anteriores](bug003-antes.txt) e [capturas individuais](bug003.txt), uma linha JSON por caso. Os fluxos dos testes Akade estão em hexadecimal. Os dois testes C têm como evidência o PASS do executor com asserções e [log de sanitizers](bug003-sanitizers.txt). [Relatório e medições](../bug003.md).
+
+## BUG-AKSOLVER-003 · Perdas intermediárias
+
+CT-3217 a CT-3281. [Capturas antes e depois](origem.txt) em JSON por linha com os fluxos em hexadecimal para os testes Akade. Para a ABI C, veja a [execução anterior](origem-abi-antes.txt) e os [resultados dos sanitizers](origem-sanitizers.txt). [Relatório e comandos](../bug003-origem.md).

@@ -19,7 +19,8 @@ static double d(uint64_t x){double v;memcpy(&v,&x,8);return v;}
 static uint64_t bits(double v){uint64_t x;memcpy(&x,&v,8);return x;}
 uint64_t ak_line=0;
 const char* ak_source=NULL;
-static void fail(const char*s){fprintf(stderr,"Akade runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
+static void system_cleanup(void);
+static void fail(const char*s){system_cleanup();fprintf(stderr,"Akade runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
 typedef struct { size_t r,c; uint64_t v[]; } Mat;
 /* Non-moving conservative collector for generated Akade frames only.
    Objects contain no Akade heap references; GMP owns its internal limbs.
@@ -33,6 +34,9 @@ typedef struct { uintptr_t base; size_t size; unsigned kind,mark; } GcObject;
 static GcObject *gc_objects;
 static size_t gc_count,gc_cap,gc_debt,gc_new,gc_bytes,gc_peak,gc_allocated,gc_freed,gc_cycles;
 static int gc_stress;
+// Explicit roots for callback arguments, including nested numerical calls.
+#define NUMERICAL_DEPTH 32
+static uintptr_t system_inputs[NUMERICAL_DEPTH];
 uintptr_t ak_stack_top;
 uint64_t ak_gc_pending;
 static void gc_destroy(GcObject *o);
@@ -50,6 +54,7 @@ uint64_t ak_gc_point(uintptr_t low){
  if(!ak_gc_pending)return 0;
  if(!ak_stack_top||low>ak_stack_top||((low|ak_stack_top)&7))fail("pilha GC invalida");
  qsort(gc_objects,gc_count,sizeof *gc_objects,gc_compare);
+ for(size_t i=0;i<NUMERICAL_DEPTH;i++)if(system_inputs[i])gc_mark(system_inputs[i]);
  /* Scan active frames (including native AKFLUX bridges), including pushed expression operands. */
  for(uintptr_t p=low;p<ak_stack_top;p+=sizeof(uintptr_t)){uintptr_t v;memcpy(&v,(const void*)p,sizeof v);gc_mark(v);}
  size_t keep=0;for(size_t i=0;i<gc_count;i++){GcObject*o=&gc_objects[i];if(o->mark){o->mark=0;gc_objects[keep++]=*o;}else gc_destroy(o);}
@@ -112,48 +117,130 @@ static int flux_budget;
 
 static void numerical_enter(int solver){
  if(!flux_depth)flux_budget=1000001;
- if(++flux_depth>32)fail(solver?"AKSOLVER: profundidade excedida":"AKFLUX: profundidade excedida");
+ if(++flux_depth>NUMERICAL_DEPTH)fail(solver?"AKSOLVER: profundidade excedida":"AKFLUX: profundidade excedida");
 }
 
-static long double numerical_sample(FluxFn fn,double x,int solver){
- if(--flux_budget<0)fail(solver?"AKSOLVER: limite de avaliacoes":"AKFLUX: limite de avaliacoes");
+// Method scopes isolate pivoting, conversions and other arithmetic outside
+// callbacks too. Save opaque flags, never re-raise or merge child exceptions.
+typedef struct { fexcept_t flags; int active; } NumericalFlags;
+static NumericalFlags numerical_flags(void){
+ NumericalFlags saved;
+ saved.active=fetestexcept(FE_ALL_EXCEPT);
+ if(fegetexceptflag(&saved.flags,FE_ALL_EXCEPT))
+  fail("AKSOLVER/AKFLUX: falha ao salvar indicadores numericos");
+ return saved;
+}
+static uint64_t numerical_return(NumericalFlags saved,uint64_t result){
+ if(saved.active!=fetestexcept(FE_ALL_EXCEPT) &&
+    fesetexceptflag(&saved.flags,FE_ALL_EXCEPT))
+  fail("AKSOLVER/AKFLUX: falha ao restaurar indicadores numericos");
+ return result;
+}
+
+// Only FE_UNDERFLOW participates in sample validity. In the common case
+// of a clear bit on entry and exit no write to the FP environment is needed.
+// Each invocation owns its return channel. A nested call suspends the
+// parent without merging hardware exceptions into that parent.
+typedef struct { unsigned char marked, protected, published; } SampleScope;
+static _Thread_local SampleScope *sample_scope;
+typedef struct { uint64_t value, marked; } TaggedResult;
+static _Thread_local unsigned char *flux_mark[NUMERICAL_DEPTH];
+
+// FE_UNDERFLOW is sticky. Attribute only a fresh event to this operation,
+// but leave prior events visible to the callback-level zero check (BUG-002).
+// Other exception flags and the rounding mode are never cleared here.
+typedef struct { int prior; fexcept_t saved; } OriginScope;
+static void origin_begin(OriginScope *s){
+ s->prior=fetestexcept(FE_UNDERFLOW);
+ if(s->prior && (fegetexceptflag(&s->saved,FE_UNDERFLOW) ||
+                 feclearexcept(FE_UNDERFLOW)))
+  fail("AKSOLVER: falha ao isolar underflow da operacao");
+}
+static TaggedResult origin_end(OriginScope *s,uint64_t value){
+ int raised=fetestexcept(FE_UNDERFLOW);
+ if(s->prior && !raised && fesetexceptflag(&s->saved,FE_UNDERFLOW))
+  fail("AKSOLVER: falha ao restaurar underflow da operacao");
+ return (TaggedResult){value,raised!=0};
+}
+
+uint64_t ak_publish(uint64_t result,uint64_t mark){
+ if(!sample_scope)fail("AKSOLVER: callback sem contexto");
+ sample_scope->published=1;
+ sample_scope->marked=mark!=0;
+ return result;
+}
+
+static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow,int solver,int *marked){
+ int prior=fetestexcept(FE_UNDERFLOW);
+ fexcept_t saved;
+ if(prior){
+  if((underflow && fegetexceptflag(&saved,FE_UNDERFLOW)) || feclearexcept(FE_UNDERFLOW))
+   fail("AKSOLVER/AKFLUX: falha ao isolar underflow");
+ }
+ SampleScope *parent=sample_scope, local={0,solver || (parent && parent->protected),0};
+ sample_scope=&local;
  uint64_t line=ak_line;
- if(solver)feclearexcept(FE_UNDERFLOW);
- double y=d(fn(bits(x)));
+ uint64_t result=fn(arg);
  ak_line=line;
+ sample_scope=parent;
+ *marked=local.marked;
+ if(!underflow)return result;
+ *underflow=fetestexcept(FE_UNDERFLOW);
+ // A legacy C callback cannot certify independence of a nonzero result.
+ if(!local.published && *underflow)*marked=1;
+ if(prior!=*underflow){
+  int error=prior?fesetexceptflag(&saved,FE_UNDERFLOW):feclearexcept(FE_UNDERFLOW);
+  if(error)fail("AKSOLVER/AKFLUX: falha ao restaurar underflow");
+ }
+ return result;
+}
+
+// Only retained subnormals may reach a trial step for range diagnostics.
+// The caller must reject them before accepting any root or updating x.
+static long double numerical_sample(FluxFn fn,double x,int solver,int *pending){
+ if(--flux_budget<0)fail(solver?"AKSOLVER: limite de avaliacoes":"AKFLUX: limite de avaliacoes");
+ unsigned char *dest=solver?NULL:flux_mark[flux_depth-1];
+ int underflow=0,marked;
+ double y=d(numerical_invoke(fn,bits(x),solver||dest?&underflow:NULL,solver,&marked));
  if(!isfinite(y))fail(solver?"AKSOLVER: amostra nao finita":"AKFLUX: amostra nao finita");
- if(solver && y==0 && fetestexcept(FE_UNDERFLOW))fail("AKSOLVER: underflow na amostra");
+ if(marked || (y==0 && underflow)){
+  if(pending && fpclassify(y)==FP_SUBNORMAL)*pending=1;
+  else if(solver)fail("AKSOLVER: underflow na amostra");
+  if(dest)*dest=1;
+ }
  return y;
 }
 
-static long double central_difference(FluxFn fn,double x,double h,int solver){
+static long double central_difference(FluxFn fn,double x,double h,int *pending){
  double lo=x-h,hi=x+h;
  if(!(h>0 && isfinite(lo) && isfinite(hi) && lo<x && x<hi))
-  fail(solver?"AKSOLVER: passo invalido":"AKFLUX: passo invalido");
- long double yl=numerical_sample(fn,lo,solver);
- long double yh=numerical_sample(fn,hi,solver);
- if(solver && fabsl(yh-yl)<=8*DBL_EPSILON*fmaxl(fabsl(yl),fabsl(yh)))
+  fail(pending?"AKSOLVER: passo invalido":"AKFLUX: passo invalido");
+ long double yl=numerical_sample(fn,lo,pending!=NULL,pending);
+ long double yh=numerical_sample(fn,hi,pending!=NULL,pending);
+ if(pending && fabsl(yh-yl)<=8*DBL_EPSILON*fmaxl(fabsl(yl),fabsl(yh)))
   fail("AKSOLVER: derivada nula ou mal condicionada");
  return (yh-yl)/((long double)hi-lo);
 }
 
 static double newton(FluxFn fn,double x,double tol,int limit,int *iterations){
- double y=numerical_sample(fn,x,1),previous=x;
+ int pending=0;
+ double y=numerical_sample(fn,x,1,&pending),previous=x;
  int growing=0;
  if(y==0)return x;
  for(int i=1;i<=limit;i++){
   *iterations=i;
   double h=cbrt(DBL_EPSILON)*fmax(1,fabs(x));
-  long double slope=central_difference(fn,x,h,1);
+  long double slope=central_difference(fn,x,h,&pending);
   long double step=y/slope,candidate=(long double)x-step;
   if(!isfinite(candidate)||fabsl(candidate)>DBL_MAX)fail("AKSOLVER: divergencia por overflow");
+  if(pending)fail("AKSOLVER: underflow na amostra");
   double next=(double)candidate;
   if(candidate!=0 && next==0)fail("AKSOLVER: underflow no passo");
   if(next==x){
    if(fabs(y)<=tol && fabsl(step)<=tol)return x;
    fail("AKSOLVER: estagnacao");
   }
-  double value=numerical_sample(fn,next,1);
+  double value=numerical_sample(fn,next,1,NULL);
   if(value==0 || (fabs(value)<=tol && fabsl(step)<=tol))return next;
   if(next==previous)fail("AKSOLVER: divergencia ciclica");
   growing=fabs(value)>fabs(y)?growing+1:0;
@@ -166,16 +253,16 @@ static double newton(FluxFn fn,double x,double tol,int limit,int *iterations){
 
 static double bisect(FluxFn fn,double a,double b,double tol,int limit,int *iterations){
  if(!(a<b))fail("AKSOLVER: intervalo invalido");
- double fa=numerical_sample(fn,a,1);
+ double fa=numerical_sample(fn,a,1,NULL);
  if(fa==0)return a;
- double fb=numerical_sample(fn,b,1);
+ double fb=numerical_sample(fn,b,1,NULL);
  if(fb==0)return b;
  if(signbit(fa)==signbit(fb))fail("AKSOLVER: intervalo sem troca de sinal");
  for(int i=1;i<=limit;i++){
   *iterations=i;
   double mid=(double)(((long double)a+b)/2);
   if(mid==a || mid==b)fail("AKSOLVER: estagnacao da bissecao");
-  double fm=numerical_sample(fn,mid,1);
+  double fm=numerical_sample(fn,mid,1,NULL);
   if(fm==0 || (fabs(fm)<=tol && fmaxl((long double)mid-a,(long double)b-mid)<=tol))
    return mid;
   if(signbit(fa)==signbit(fm)){a=mid;fa=fm;}else b=mid;
@@ -188,9 +275,11 @@ static double bisect(FluxFn fn,double a,double b,double tol,int limit,int *itera
 // to avoid subtracting nearly equal large coordinates unnecessarily.
 static double secant(FluxFn fn,double a,double b,double tol,int limit,int *iterations){
  if(a==b)fail("AKSOLVER: estimativas iguais");
- long double fa=numerical_sample(fn,a,1);
+ int pending=0;
+ long double fa=numerical_sample(fn,a,1,&pending);
  if(fa==0)return a;
- long double fb=numerical_sample(fn,b,1);
+ long double fb=numerical_sample(fn,b,1,&pending);
+ if(pending && fb==0)fail("AKSOLVER: underflow na amostra");
  if(fb==0)return b;
  int growing=0;
  for(int i=1;i<=limit;i++){
@@ -202,6 +291,7 @@ static double secant(FluxFn fn,double a,double b,double tol,int limit,int *itera
   long double candidate=fabsl(fa)<fabsl(fb)?a-fa*scale:b-fb*scale;
   if(!isfinite(candidate)||fabsl(candidate)>DBL_MAX)
    fail("AKSOLVER: divergencia por overflow");
+  if(pending)fail("AKSOLVER: underflow na amostra");
   double next=(double)candidate;
   if(candidate!=0 && next==0)fail("AKSOLVER: underflow no passo");
   if(next==b){
@@ -209,7 +299,7 @@ static double secant(FluxFn fn,double a,double b,double tol,int limit,int *itera
    fail("AKSOLVER: estagnacao da secante");
   }
   if(next==a)fail("AKSOLVER: divergencia ciclica");
-  long double value=numerical_sample(fn,next,1);
+  long double value=numerical_sample(fn,next,1,NULL);
   if(value==0 || (fabsl(value)<=tol && fabsl(fb*scale)<=tol))return next;
   growing=fabsl(value)>fabsl(fb)?growing+1:0;
   if(growing>=8)fail("AKSOLVER: divergencia do residuo");
@@ -221,6 +311,7 @@ static double secant(FluxFn fn,double a,double b,double tol,int limit,int *itera
 
 // SysV arguments: callback, x0/a, tolerance/b, iteration cap, method, extra tolerance.
 uint64_t ak_solver(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op,uint64_t extra){
+ NumericalFlags saved=numerical_flags();
  double a=d(left),b=d(right),tol=op?d(extra):b;
  if(!(tol>0 && isfinite(tol)))fail("AKSOLVER: tolerancia invalida");
  if(!isfinite(a)||!isfinite(b))fail("AKSOLVER: parametro nao finito");
@@ -234,16 +325,23 @@ uint64_t ak_solver(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op,
  const char *stats=getenv("AKADE_SOLVER_STATS");
  if(--flux_depth==0 && stats && strcmp(stats,"1")==0)
   fprintf(stderr,"AKSOLVER iterations=%d evaluations=%d\n",iterations,before-flux_budget);
- return bits(root);
+ return numerical_return(saved,bits(root));
 }
 
-uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
+TaggedResult ak_flux_tagged(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
+ NumericalFlags saved=numerical_flags();
  double a=d(left),b=d(right);
  if(!isfinite(a)||!isfinite(b))fail("AKFLUX: parametro nao finito");
  numerical_enter(0);
+ unsigned char mark=0;
+ flux_mark[flux_depth-1]=sample_scope && sample_scope->protected?&mark:NULL;
+ // Isolate the quadrature kernel too, including its final binary64 cast.
+ // Each protected callback restores the flags it saw on entry.
+ if(flux_mark[flux_depth-1] && (saved.active & FE_UNDERFLOW) && feclearexcept(FE_UNDERFLOW))
+  fail("AKFLUX: falha ao isolar underflow");
  long double result=0;
  if(op==0){
-  result=central_difference(fn,a,b,0);
+  result=central_difference(fn,a,b,NULL);
  }else{
   if(n<1||n>1000000||(op==1 && n%2))fail("AKFLUX: subdivisoes invalidas");
   if(a!=b){
@@ -255,17 +353,27 @@ uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
     prev=x;
     int weight=(i==0||i==n)?1:(op==1 && i%2?4:2);
     // Neumaier compensated summation, including cancellation near zero.
-    long double term=weight*numerical_sample(fn,x,0),next=sum+term;
+    long double term=weight*numerical_sample(fn,x,0,NULL),next=sum+term;
     correction+=fabsl(sum)>=fabsl(term)?(sum-next)+term:(term-next)+sum;
     sum=next;
    }
    result=(sum+correction)*h/(op==1?3:2);
   }
  }
- --flux_depth;
- if(fabsl(result)>DBL_MAX || (result!=0 && (double)result==0))
+ if(fabsl(result)>DBL_MAX)fail("AKFLUX: resultado fora do intervalo");
+ volatile double rounded=(double)result;
+ if(flux_mark[flux_depth-1] && fetestexcept(FE_UNDERFLOW))mark=1;
+ flux_mark[--flux_depth]=NULL;
+ if(result!=0 && rounded==0)
   fail("AKFLUX: resultado fora do intervalo");
- return bits((double)result);
+ return (TaggedResult){numerical_return(saved,bits(rounded)),mark};
+}
+
+uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
+ // Legacy opaque C callers cannot distinguish a discarded result.
+ TaggedResult out=ak_flux_tagged(fn,left,right,n,op);
+ if(out.marked)fail("AKSOLVER: underflow na AKFLUX (ABI sem metadados)");
+ return out.value;
 }
 
 uint64_t ak_math(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y),v=0;switch(op){case 0:v=sqrt(a);break;case 1:v=sin(a);break;case 2:v=cos(a);break;case 3:v=tan(a);break;case 4:v=log(a);break;case 5:v=log10(a);break;case 6:v=exp(a);break;case 7:v=fabs(a);break;case 8:v=pow(a,b);break;case 9:v=floor(a);break;case 10:v=ceil(a);break;case 11:return isfinite(a)!=0;case 12:return isnan(a)!=0;default:fail("funcao matematica invalida");}return bits(v);}
@@ -282,6 +390,90 @@ static Mat* mat_new(uint64_t r,uint64_t c){
 static uint64_t mh(Mat*m){return (uintptr_t)m;}
 uint64_t ak_matnew(uint64_t r,uint64_t c){return mh(mat_new(r,c));}
 uint64_t ak_mataddr(uint64_t h,uint64_t i,uint64_t j){Mat*m=mat(h);if(i>=m->r||j>=m->c)fail("indice Matrix/Vector fora dos limites");return (uintptr_t)&m->v[i*m->c+j];}
+// Sparse maps own no Akade references. A GC sweep removes the map before
+// recycling the address. The payload and the private LU trailer are unchanged.
+typedef struct CellMarks {
+ struct CellMarks *next;
+ Mat *owner;
+ size_t bytes;
+ unsigned char flags[];
+} CellMarks;
+static CellMarks *maps;
+static void drop_marks(Mat *owner){
+ CellMarks **link=&maps;
+ while(*link){
+  CellMarks *m=*link;
+  if(m->owner==owner){
+   *link=m->next;
+   mat_bytes-=m->bytes; gc_bytes-=m->bytes;
+   free(m);
+   return;
+  }
+  link=&m->next;
+ }
+}
+static CellMarks *marks(Mat *a){
+ for(CellMarks *m=maps;m;m=m->next)if(m->owner==a)return m;
+ return NULL;
+}
+static int flagged(CellMarks *m,size_t i){
+ return m && (m->flags[i/8] & (1u<<(i%8)));
+}
+static void mark_cell(Mat *a,size_t i,int flag){
+ CellMarks *m=marks(a);
+ if(!m){
+  if(!flag)return;
+  size_t bytes=sizeof *m+(a->r*a->c+7)/8;
+  if(bytes>MAT_LIMIT-mat_bytes)fail("limite de memoria AKTRIX excedido");
+  m=calloc(1,bytes);
+  if(!m)fail("memoria de metadados insuficiente");
+  m->bytes=bytes;m->owner=a;m->next=maps;maps=m;
+  mat_bytes+=bytes;gc_bytes+=bytes;gc_debt+=bytes;
+  if(gc_peak<gc_bytes)gc_peak=gc_bytes;
+  if(gc_debt>=1024*1024 || gc_stress)ak_gc_pending=1;
+ }
+ unsigned char mask=1u<<(i%8);
+ if(flag)m->flags[i/8]|=mask;
+ else m->flags[i/8]&=~mask;
+}
+static int any_mark(Mat *a){
+ CellMarks *m=marks(a);
+ if(m)for(size_t i=0;i<(a->r*a->c+7)/8;i++)if(m->flags[i])return 1;
+ return 0;
+}
+void ak_guard(void){fail("AKSOLVER: underflow em dependencia numerica");}
+uint64_t ak_checkmat(uint64_t h){
+ if(maps && any_mark(mat(h)))ak_guard();
+ return h;
+}
+// Only generated code calls these, after ak_mataddr validated the indices.
+// The caller keeps the interior pointer rooted across evaluation of the RHS.
+TaggedResult ak_cell_load(uintptr_t addr){
+ for(CellMarks *m=maps;m;m=m->next){
+  Mat *a=m->owner;
+  size_t i=(addr-(uintptr_t)a->v)/8;
+  if(i<a->r*a->c)return (TaggedResult){a->v[i],!!flagged(m,i)};
+ }
+ return (TaggedResult){*(uint64_t*)addr,0};
+}
+uint64_t ak_cell_store(uintptr_t addr,uint64_t value,uint64_t tag){
+ if(tag || maps){
+  for(size_t k=gc_count;k--;){
+   GcObject *o=&gc_objects[k];
+   if(o->kind!=GC_MAT && o->kind!=GC_LU)continue;
+   Mat *a=(Mat*)o->base;
+   size_t i=(addr-(uintptr_t)a->v)/8;
+   if(i<a->r*a->c){
+    mark_cell(a,i,tag!=0);
+    a->v[i]=value;
+    return value;
+   }
+  }
+  fail("AKSOLVER: celula sem proprietario");
+ }
+ *(uint64_t*)addr=value;
+ return value;
+}
 static double mg(const Mat*m,size_t i,size_t j){return d(m->v[i*m->c+j]);}
 static void ms(Mat*m,size_t i,size_t j,double x){m->v[i*m->c+j]=bits(x);}
 static void shape(const Mat*a,const Mat*b){if(a->r!=b->r||a->c!=b->c)fail("dimensoes AKTRIX incompativeis");}
@@ -311,11 +503,12 @@ static long double* elimination_workspace(const Mat*a){
  for(size_t i=0;i<count;i++)p[i]=d(a->v[i]);
  return p;
 }
-static void solve_checked(const Mat*a,long double*b){
- size_t n=a->r,rank=0;
- long double*p=elimination_workspace(a);
+// Caller owns the work buffers. Keep the original column scales through pivoting.
+static const char* solve_pivoted(size_t n,long double*p,long double*b,
+                                 long double*rhs_scale,const long double*scales){
+ size_t rank=0;
  // Propagate the magnitudes of the RHS terms through the same row operations.
- long double rhs_scale[n];
+
  for(size_t i=0;i<n;i++)rhs_scale[i]=fabsl(b[i]);
  for(size_t k=0;k<n;k++){
   size_t pivot=rank;
@@ -323,11 +516,9 @@ static void solve_checked(const Mat*a,long double*b){
    if(fabsl(p[i*n+k])>fabsl(p[pivot*n+k]))pivot=i;
   long double div=p[pivot*n+k];
   if(div==0)continue; // Free variable. Later columns may still have pivots.
-  long double scale=0;
-  for(size_t i=0;i<n;i++)scale=fmaxl(scale,fabsl(mg(a,i,k)));
+  long double scale=scales[k];
   if(fabsl(div)<=8*n*DBL_EPSILON*scale){
-   free(p);free(b);
-   fail("AKSOLVER: matriz numericamente singular (pivo proximo de zero)");
+   return "AKSOLVER: matriz numericamente singular (pivo proximo de zero)";
   }
   if(pivot!=rank){
    for(size_t j=k;j<n;j++){
@@ -348,16 +539,27 @@ static void solve_checked(const Mat*a,long double*b){
   int inconsistent=0;
   for(size_t i=rank;i<n;i++)
    if(fabsl(b[i])>8*n*LDBL_EPSILON*rhs_scale[i])inconsistent=1;
-  free(p);free(b);
-  fail(inconsistent?"AKSOLVER: matriz singular, sistema incompativel":
-                    "AKSOLVER: matriz singular, sistema indeterminado (infinitas solucoes)");
+  return inconsistent?"AKSOLVER: matriz singular, sistema incompativel":
+                    "AKSOLVER: matriz singular, sistema indeterminado (infinitas solucoes)";
  }
  for(size_t i=n;i-->0;){
   long double v=b[i];
   for(size_t k=i+1;k<n;k++)v-=p[i*n+k]*b[k];
   b[i]=v/p[i*n+i];
  }
+ return NULL;
+}
+
+static void solve_checked(const Mat*a,long double*b){
+ size_t n=a->r;
+ long double*p=elimination_workspace(a),rhs_scale[n],scales[n];
+ for(size_t j=0;j<n;j++){
+  scales[j]=0;
+  for(size_t i=0;i<n;i++)scales[j]=fmaxl(scales[j],fabsl(p[i*n+j]));
+ }
+ const char*error=solve_pivoted(n,p,b,rhs_scale,scales);
  free(p);
+ if(error){free(b);fail(error);}
 }
 
 static void check_solution(const Mat*a,const Mat*b,long double*x){
@@ -535,7 +737,7 @@ typedef struct { mpz_t z; } AkBig;
 typedef struct { mpq_t q; } AkRat;
 static void gc_destroy(GcObject*o){
  void*p=(void*)o->base;
- switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LU:case GC_MAT:mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
+ switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
  gc_bytes-=o->size;gc_freed++;free(p);
 }
 static void* adv_alloc(size_t n,unsigned kind){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=gc_alloc(n,kind);adv_count++;return p;}
@@ -907,4 +1109,277 @@ uint64_t ak_jacobi(uint64_t a,uint64_t b,uint64_t x,uint64_t tol,int64_t limit){
 
 uint64_t ak_gaussseidel(uint64_t a,uint64_t b,uint64_t x,uint64_t tol,int64_t limit){
  return solve_iterative(a,b,x,tol,limit,SEQUENTIAL);
+}
+
+// Newton systems. Only the isolated input and the callback result are
+// visible to Akade. All work arrays belong to the current numerical frame.
+typedef struct {
+ size_t n,bytes,updates,samples,jacobians,solves;
+ FluxFn fn;
+ int pending_loss;
+ int perturbation; // signed one-based column, zero outside a Jacobian sample
+ long double data[];
+} NewtonSystem;
+static NewtonSystem *system_frames[NUMERICAL_DEPTH];
+
+static void system_release(unsigned slot){
+ NewtonSystem*w=system_frames[slot];
+ if(w){
+  mat_bytes-=w->bytes;
+  free(w);
+  system_frames[slot]=NULL;
+  system_inputs[slot]=0;
+ }
+}
+static void system_cleanup(void){
+ for(unsigned i=NUMERICAL_DEPTH;i-->0;){
+  NewtonSystem*w=system_frames[i];
+  if(w && w->perturbation)
+   fprintf(stderr,"AKSOLVER: Jacobiana coluna %d, perturbacao %c\n",
+           abs(w->perturbation)-1,w->perturbation>0?'+':'-');
+  system_release(i);
+ }
+}
+
+#ifdef AK_SYSTEM_TEST
+static size_t system_counts[5];
+#endif
+#ifndef SYSTEM_EVENT
+#define SYSTEM_EVENT(event) ((void)0)
+#endif
+
+static void system_sample(NewtonSystem*w,const long double*x,long double*f){
+ if(--flux_budget<0)fail("AKSOLVER: limite de avaliacoes");
+ SYSTEM_EVENT(sample_start);
+ size_t n=w->n;
+ Mat*arg=mat_new(n,1);
+ for(size_t i=0;i<n;i++)ms(arg,i,0,(double)x[i]);
+ unsigned slot=flux_depth-1;
+ system_inputs[slot]=mh(arg);
+ int underflow,marked;
+ uint64_t h=numerical_invoke(w->fn,mh(arg),&underflow,1,&marked);
+ // No collection between return and the private copy. Never dereference
+ // a callback result before checking its allocation and exact shape.
+ size_t k=gc_count;
+ while(k && gc_objects[k-1].base!=h)k--;
+ if(!k || gc_objects[k-1].kind!=GC_MAT || gc_objects[k-1].size!=sizeof(Mat)+n*sizeof(uint64_t))
+  fail("AKSOLVER: retorno Vector invalido ou dimensao incorreta");
+ Mat*result=mat(h);
+ if(result->r!=n || result->c!=1)fail("AKSOLVER: dimensao incorreta no callback");
+ for(size_t i=0;i<n;i++){
+  if(arg->v[i]!=bits((double)x[i]))fail("AKSOLVER: callback alterou a entrada");
+  double y=mg(result,i,0);
+  if(!isfinite(y))fail("AKSOLVER: componente nao finita no callback");
+  if(marked || flagged(marks(result),i) || (underflow && y==0)){
+   if(w->perturbation && fpclassify(y)==FP_SUBNORMAL)w->pending_loss=1;
+   else fail("AKSOLVER: possivel underflow no callback");
+  }
+  f[i]=y;
+ }
+ system_inputs[slot]=0;
+ w->samples++;
+ SYSTEM_EVENT(sample_end);
+}
+
+static void system_jacobian(NewtonSystem*w,long double*x,const long double*f,
+                            long double*j,long double*scale,long double*plus,long double*minus){
+ size_t n=w->n;
+ const long double factor=cbrtl(DBL_EPSILON);
+ SYSTEM_EVENT(jac_start);
+ for(size_t col=0;col<n;col++){
+  double center=(double)x[col];
+  long double step=factor*fmaxl(1,fabsl(center));
+  if(step>DBL_MAX-fabsl(center))fail("AKSOLVER: perturbacao fora do intervalo Double");
+  double hi=(double)(center+step),lo=(double)(center-step);
+  if(hi==center)hi=nextafter(center,INFINITY);
+  if(lo==center)lo=nextafter(center,-INFINITY);
+  if(!(lo<center && center<hi) || !isfinite(lo) || !isfinite(hi))
+   fail("AKSOLVER: perturbacoes indistinguiveis");
+  // Use distances after conversion to the Double callback ABI.
+  long double a=(long double)center-lo,b=(long double)hi-center;
+  w->perturbation=(int)col+1;
+  x[col]=hi;system_sample(w,x,plus);
+  w->perturbation=-w->perturbation;
+  x[col]=lo;system_sample(w,x,minus);
+  w->perturbation=0;
+  x[col]=center;
+  scale[col]=0;
+  for(size_t i=0;i<n;i++){
+   long double left=(f[i]-minus[i])/a,right=(plus[i]-f[i])/b;
+   long double v=a==b?(plus[i]-minus[i])/(a+b):
+                  (b/(a+b))*left+(a/(a+b))*right;
+   if(!isfinite(v))fail("AKSOLVER: derivada nao finita");
+   j[i*n+col]=v;
+   scale[col]=fmaxl(scale[col],fabsl(v));
+  }
+  if(!scale[col])fail("AKSOLVER: Jacobiana singular ou diferencas sem resolucao");
+ }
+ w->jacobians++;
+ SYSTEM_EVENT(jac_end);
+}
+
+static long double system_norm(const long double*f,size_t n){
+ long double norm=0;
+ for(size_t i=0;i<n;i++)norm=fmaxl(norm,fabsl(f[i]));
+ return norm;
+}
+
+uint64_t ak_newtonsystem(FluxFn fn,uint64_t xh,uint64_t tolerance,int64_t limit){
+ NumericalFlags saved=numerical_flags();
+ Mat*start=mat(xh);
+ size_t n=start->r;
+ if(!n || n>90 || start->c!=1)fail("AKSOLVER: dimensao de X0 deve estar entre 1 e 90");
+ double tol=d(tolerance);
+ if(!isfinite(tol) || tol<=0)fail("AKSOLVER: tolerancia positiva finita obrigatoria");
+ if(limit<=0)fail("AKSOLVER: MaxIter deve ser positivo");
+ numerical_enter(1);
+ size_t bytes=sizeof(NewtonSystem)+(2*n*n+8*n)*sizeof(long double);
+ if(bytes>MAT_LIMIT-mat_bytes)fail("AKSOLVER: memoria insuficiente para Newton");
+ NewtonSystem*w=calloc(1,bytes);
+ if(!w)fail("AKSOLVER: memoria insuficiente para Newton");
+ system_frames[flux_depth-1]=w;
+ mat_bytes+=bytes;
+ w->n=n;w->bytes=bytes;w->fn=fn;
+ // Two n by n matrices followed by eight n-vectors, all in one allocation.
+ long double *j=w->data,*work=j+n*n,*x=work+n*n,*old=x+n,*f=old+n;
+ long double *plus=f+n,*minus=plus+n,*delta=minus+n,*rhs=delta+n,*scale=rhs+n;
+ for(size_t i=0;i<n;i++){
+  x[i]=mg(start,i,0);
+  if(!isfinite(x[i]))fail("AKSOLVER: X0 nao finito");
+ }
+ system_sample(w,x,f);
+ int accepted=system_norm(f,n)<=tol;
+ while(!accepted && w->updates<(uint64_t)limit){
+  system_jacobian(w,x,f,j,scale,plus,minus);
+  SYSTEM_EVENT(solve_start);
+  memcpy(work,j,n*n*sizeof *work);
+  for(size_t i=0;i<n;i++)delta[i]=-f[i];
+  if(solve_pivoted(n,work,delta,rhs,scale))
+   fail("AKSOLVER: Jacobiana singular ou numericamente insegura");
+  w->solves++;
+  for(size_t i=0;i<n;i++){
+   long double r=f[i],corr=0,s=fabsl(r);
+   for(size_t k=0;k<n;k++){
+    long double term=j[i*n+k]*delta[k];
+    iteration_add(&r,&corr,term);s+=fabsl(term);
+   }
+   if(!isfinite(r+corr) || !isfinite(s) || fabsl(r+corr)>32*n*DBL_EPSILON*s)
+    fail("AKSOLVER: residuo excessivo na resolucao da Jacobiana");
+  }
+  SYSTEM_EVENT(solve_end);
+  if(w->pending_loss){
+   // Preserve the actual overflow diagnostic without committing the step.
+   for(size_t i=0;i<n;i++){
+    long double v=x[i]+delta[i];
+    if(!isfinite(v) || fabsl(v)>DBL_MAX)fail("AKSOLVER: overflow na atualizacao de Newton");
+   }
+   fail("AKSOLVER: possivel underflow no callback");
+  }
+  int same=1,cycle=w->updates>0;
+  long double change=0;
+  for(size_t i=0;i<n;i++){
+   long double v=x[i]+delta[i];
+   if(!isfinite(v) || fabsl(v)>DBL_MAX)fail("AKSOLVER: overflow na atualizacao de Newton");
+   double y=(double)v;
+   if(y==0 && v!=0)fail("AKSOLVER: underflow na atualizacao de Newton");
+   change=fmaxl(change,fabsl(y-x[i])/fmaxl(1,fmaxl(fabsl(y),fabsl(x[i]))));
+   if(y!=x[i])same=0;
+   if(cycle && y!=old[i])cycle=0;
+   old[i]=x[i];x[i]=y;
+  }
+  w->updates++;
+  system_sample(w,x,f);
+  long double residual=system_norm(f,n);
+  accepted=residual==0 || (residual<=tol && change<=tol);
+  if(!accepted && same)fail("AKSOLVER: Newton estagnacao sem convergencia");
+  if(!accepted && cycle)fail("AKSOLVER: Newton oscilacao de periodo dois");
+ }
+ if(!accepted)fail("AKSOLVER: Newton sem convergencia em MaxIter");
+ Mat*out=mat_new(n,1);
+ for(size_t i=0;i<n;i++)ms(out,i,0,(double)x[i]);
+#ifdef AK_SYSTEM_TEST
+ system_counts[0]=w->updates;system_counts[1]=w->samples;
+ system_counts[2]=w->jacobians;system_counts[3]=w->solves;system_counts[4]=bytes;
+#endif
+ system_release(--flux_depth);
+ return numerical_return(saved,mh(out));
+}
+
+// The AOT caller passes the same argument registers as the ordinary ABI.
+// Materialize the result before sampling fenv, even at -O2. The compiler
+// merges RDX with the operand tags, including when the result is nonzero.
+TaggedResult ak_math_tagged(uint64_t x,uint64_t y,uint64_t op){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_math(x,y,op);
+ return origin_end(&s,value);
+}
+TaggedResult ak_binary_tagged(uint64_t x,uint64_t y,uint64_t op,uint64_t type){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_binary(x,y,op,type);
+ return origin_end(&s,value);
+}
+TaggedResult ak_convert_tagged(uint64_t x,uint64_t from,uint64_t to){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_convert(x,from,to);
+ return origin_end(&s,value);
+}
+TaggedResult ak_adv_tagged(uint64_t x,uint64_t y,uint64_t op){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_adv(x,y,op);
+ return origin_end(&s,value);
+}
+
+// Native kernels do not expose the exact cell responsible for an event.
+// Attach the loss to every output component, not to a transient handle.
+static TaggedResult mark_output(TaggedResult out){
+ Mat *m=mat(out.value);
+ for(size_t i=0;i<m->r*m->c;i++)mark_cell(m,i,1);
+ out.marked=0;
+ return out;
+}
+TaggedResult ak_sci_tagged(uint64_t x,uint64_t y,uint64_t z,uint64_t op){
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t value=ak_sci(x,y,z,op);
+ TaggedResult out=origin_end(&s,value);
+ if(out.marked && (op==11 || op==37))return mark_output(out);
+ return out;
+}
+
+// Native operations with an explicit dependency policy. Dense solvers and
+// private LU factors cannot safely consume a suspect pivot or RHS.
+TaggedResult ak_mat_tagged(uint64_t x,uint64_t y,uint64_t op){
+ Mat *a=op==6?NULL:mat(x);
+ Mat *b=(op<=2 || op==8 || op==9 || op==10 || op==15 || op==16 || op==20)?mat(y):NULL;
+ CellMarks *l=marks(a),*r=marks(b);
+ if((op==3 || op==4 || op==8 || op>=15) && (any_mark(a)||any_mark(b)))ak_guard();
+ OriginScope s;origin_begin(&s);
+ volatile uint64_t h=op>=19?ak_luop(x,y,op):ak_matop(x,y,op);
+ TaggedResult out=origin_end(&s,h);
+ if(out.marked){
+  // LU has a private representation independent of the visible cells.
+  if(op==19)ak_guard();
+  if(op==3 || op==7 || op==9 || op==11 || op==18 || op==21)return out;
+  return mark_output(out);
+ }
+ if(!l && !r)return out;
+ if(op==7){
+  for(size_t i=0;i<a->r;i++)if(flagged(l,i*a->c+i))out.marked=1;
+ }else if(op==9 || op==11){
+  out.marked=any_mark(a)||any_mark(b);
+ }else if(op<=2 || op==5 || op==10){
+  Mat *m=mat(h);
+  for(size_t i=0;i<m->r;i++)for(size_t j=0;j<m->c;j++){
+   size_t k=i*m->c+j;
+   int u=0;
+   if(!op){
+    for(size_t t=0;t<a->c;t++)
+     if(flagged(l,i*a->c+t)||flagged(r,t*b->c+j)){u=1;break;}
+   }else if(op==5)u=flagged(l,j*a->c+i);
+   else if(op==10){
+    for(size_t t=0;t<3;t++)if(t!=i && (flagged(l,t)||flagged(r,t)))u=1;
+   }else u=flagged(l,k)||flagged(r,k);
+   if(u)mark_cell(m,k,1);
+  }
+ }
+ return out;
 }

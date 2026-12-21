@@ -1,0 +1,21 @@
+# Backlog técnico
+
+## TECH-005 · Custo do rastreamento de underflow em callbacks
+
+Pendente. Otimização adiada enquanto a confiabilidade numérica do [PR 15](https://github.com/thiagoalanjs/akade-lang/pull/15) está em revisão. [Relatório técnico](testes/bug003-origem.md).
+
+Medianas em microssegundos por chamada. Cada comparação usa três aquecimentos, 30 pares por carga, ordem alternada e uma CPU. As colunas de variação comparam o candidato 84bdd59 à base indicada em campanhas separadas. As cargas são sintéticas e Newton aceita o ponto inicial quando o resíduo é limpo. A variação é local e não representa toda aplicação.
+
+| Carga | 9a7c98b | 84bdd59 | Desde 9a7c98b | Desde 68064c1 |
+|---|---:|---:|---:|---:|
+| Newton escalar sem AKFLUX | 0,11822 | 0,16817 | +42,26% | +4,49% |
+| Derivada em Newton | 0,21288 | 0,22451 | +5,46% | +19,25% |
+| Simpson 4 em Newton | 0,33339 | 0,39264 | +17,77% | +43,32% |
+| Trapézios 128 em Newton | 4,66849 | 4,80270 | +2,87% | +80,27% |
+| Derivada de Simpson em Newton | 0,63468 | 0,67964 | +7,08% | +63,76% |
+| Simpson isolado | 0,92842 | 0,93805 | +1,04% | +35,32% |
+| Newton vetorial com derivada | 0,38533 | 0,39448 | +2,38% | +16,24% |
+
+[Comparação com 9a7c98b](testes/evidencias/origem-pares.csv) · [Comparação com 68064c1](testes/evidencias/origem-acumulado.csv). Execute `python3 qa/benchmark-provenance.py CAMINHO_BASE ./akadec` para cada revisão. Os CSV incluem tamanho do ELF e pico de payload do GC.
+
+Na etapa futura, investigar separadamente custo de consulta a fenv, ponte e manipulação de marcas. Para aceite, demonstrar redução reproduzível com as mesmas cargas, informar dispersão, memória e tamanho dos executáveis, preservar as expectativas históricas, os diagnósticos e a independência entre avaliações. Reexecutar o gate, sanitizers e testes de estresse. Não habilitar modos de compilação que descartem as exceções monitoradas.

@@ -28,6 +28,7 @@ status=0
 python3 qa/suite.py --compiler "$tmp/akadec-cov" --report qa-results/cobertura/execucao > qa-results/cobertura/ampliado.log || status=1
 python3 qa/test-memory.py --compiler "$tmp/akadec-cov" > qa-results/cobertura/memoria.log || status=1
 (cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
+./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
 python3 - <<'PY'
 from pathlib import Path

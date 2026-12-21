@@ -25,3 +25,25 @@ PASS BUG001 Jacobi forced block and sweep count
 
 Gauss-Seidel af8caf4bbe61ebb8f45af7bdf06746a79adee423 (novos casos)
 PASS GaussSeidel sweeps cycle and GC
+
+Newton multivariável 76f80a242a1c5432a31c05a1dc224b9c523a617a (novos casos)
+PASS NewtonSystem analytic Jacobian
+PASS NewtonSystem evaluation counts and stress
+
+BUG-AKSOLVER-002 f8324e98953ff673ee19f3ac95012beaae435612 (novos casos)
+PASS UF214 caller flags preserved
+PASS UF214 independent samples isolated
+PASS UF215 fenv save
+PASS UF215 fenv restore
+PASS UF215 fenv sample_save
+PASS UF215 fenv sample_clear
+PASS UF215 fenv sample_restore
+PASS UF221 legacy C underflow
+PASS UF221 map ownership and signed zero
+PASS UF227 opaque nonzero sample
+PASS UF228 isolation
+PASS UF228 save
+PASS UF228 clear
+PASS UF228 restore
+PASS UF228 nested
+PASS UF228 unscoped

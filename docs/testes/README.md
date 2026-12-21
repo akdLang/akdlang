@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**185 cenários e 3.001 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**230 cenários e 3.281 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -8,7 +8,7 @@
 
 **2.486 verificações aprovadas em 137 cenários.** As fichas cobrem a campanha pós-merge da secante. Cada combinação gerada na execução com a semente 20261215 tem seu próprio CT. Os códigos CEN identificam os cenários. Um caso de estresse com milhares de repetições continua sendo um caso. Os dados de entrada e a quantidade de repetições constam no programa ou no trecho do teste.
 
-[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.001 casos](evidencias/rastreabilidade.tsv)
+[Evidências e rastreabilidade](evidencias/README.md) · [Mapa dos 3.281 casos](evidencias/rastreabilidade.tsv)
 
 [37 casos da secante](secante.md) · [Índice por caso](indice.md) · [Critérios de aceite](aceite.md)
 
@@ -283,3 +283,76 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 | [CEN-183](cenarios/CEN-183.md) | Independência dos resultados | 2 |
 | [CEN-184](cenarios/CEN-184.md) | GC e ciclos em C | 1 |
 | [CEN-185](cenarios/CEN-185.md) | IntelliSense | 1 |
+
+## Newton multivariável
+
+[Relatório e benchmark](newton-system.md) · 78 verificações adicionais
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-186](cenarios/CEN-186.md) | Importação, literal e assinatura | 9 |
+| [CEN-187](cenarios/CEN-187.md) | Contrato do retorno vetorial | 3 |
+| [CEN-188](cenarios/CEN-188.md) | Uma incógnita | 1 |
+| [CEN-189](cenarios/CEN-189.md) | Círculo e reta | 3 |
+| [CEN-190](cenarios/CEN-190.md) | Polinômios acoplados | 2 |
+| [CEN-191](cenarios/CEN-191.md) | Sistemas lineares | 2 |
+| [CEN-192](cenarios/CEN-192.md) | Exponencial, logaritmo e seno | 3 |
+| [CEN-193](cenarios/CEN-193.md) | Raízes múltiplas e soluções singulares | 3 |
+| [CEN-194](cenarios/CEN-194.md) | Jacobiana analítica | 1 |
+| [CEN-195](cenarios/CEN-195.md) | Representabilidade e cancelamento | 3 |
+| [CEN-196](cenarios/CEN-196.md) | Escalas e estimativas extremas | 3 |
+| [CEN-197](cenarios/CEN-197.md) | Raízes próximas de zero | 2 |
+| [CEN-198](cenarios/CEN-198.md) | Jacobianas singulares ou inseguras | 4 |
+| [CEN-199](cenarios/CEN-199.md) | Divergência, ciclos e estagnação | 4 |
+| [CEN-200](cenarios/CEN-200.md) | Resíduo, tolerância e limite de atualizações | 8 |
+| [CEN-201](cenarios/CEN-201.md) | Domínio e diferenciabilidade | 3 |
+| [CEN-202](cenarios/CEN-202.md) | Valores não finitos e faixa de Double | 8 |
+| [CEN-203](cenarios/CEN-203.md) | Dimensões 10 a 90 e limite superior | 5 |
+| [CEN-204](cenarios/CEN-204.md) | Mutação, alias e alocação | 3 |
+| [CEN-205](cenarios/CEN-205.md) | Aninhamento e orçamento numérico | 4 |
+| [CEN-206](cenarios/CEN-206.md) | Contadores e coleta forçada | 1 |
+| [CEN-207](cenarios/CEN-207.md) | Mil chamadas nativas e cópia independente | 1 |
+| [CEN-208](cenarios/CEN-208.md) | IntelliSense e assinatura | 1 |
+| [CEN-209](cenarios/CEN-209.md) | Comparação com Gauss e LU | 1 |
+
+## Indicadores de ponto flutuante
+
+[BUG-AKSOLVER-002](bug002.md) · 59 verificações adicionais
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-210](cenarios/CEN-210.md) | Underflow anterior à chamada | 16 |
+| [CEN-211](cenarios/CEN-211.md) | Underflow posterior à chamada | 14 |
+| [CEN-212](cenarios/CEN-212.md) | Zero externo exato | 14 |
+| [CEN-213](cenarios/CEN-213.md) | Underflow no solver interno | 8 |
+| [CEN-214](cenarios/CEN-214.md) | Indicadores do chamador e amostras independentes | 2 |
+| [CEN-215](cenarios/CEN-215.md) | Falhas da biblioteca de ponto flutuante | 5 |
+
+## BUG-AKSOLVER-003
+
+[Relatório técnico](bug003.md) · 78 novas verificações
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-216](cenarios/CEN-216.md) | Newton escalar e AKFLUX | 12 |
+| [CEN-217](cenarios/CEN-217.md) | Newton vetorial e AKFLUX | 12 |
+| [CEN-218](cenarios/CEN-218.md) | Transferência de marcas | 22 |
+| [CEN-219](cenarios/CEN-219.md) | Amostras, malha e reinicialização | 7 |
+| [CEN-220](cenarios/CEN-220.md) | Fronteiras entre funções | 10 |
+| [CEN-221](cenarios/CEN-221.md) | ABI C e mapas sob sanitizers | 2 |
+| [CEN-222](cenarios/CEN-222.md) | Dependências de operações nativas | 13 |
+
+## BUG-AKSOLVER-003 · Perda na origem
+
+[Resultados e limites](bug003-origem.md) · 65 verificações adicionais
+
+| Cenário | Objetivo | Casos |
+|---|---|---:|
+| [CEN-223](cenarios/CEN-223.md) | Amostra não nula em Newton escalar | 11 |
+| [CEN-224](cenarios/CEN-224.md) | Amostra não nula em Newton vetorial | 11 |
+| [CEN-225](cenarios/CEN-225.md) | Origem e descarte da perda | 20 |
+| [CEN-226](cenarios/CEN-226.md) | Retornos e callbacks sem AKFLUX | 4 |
+| [CEN-227](cenarios/CEN-227.md) | Amostra não nula na ABI C | 1 |
+| [CEN-228](cenarios/CEN-228.md) | Isolamento e falhas de fenv | 6 |
+| [CEN-229](cenarios/CEN-229.md) | Subnormal retido no passo | 5 |
+| [CEN-230](cenarios/CEN-230.md) | Perda em kernels e passos finitos | 7 |
