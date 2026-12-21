@@ -1416,6 +1416,16 @@ static InterpSum interp_numerator(long double a,long double b,long double q,
  interp_product(&s,-a,r);
  return s;
 }
+// Sign of the exact interpolant minus z. The denominator b-a is positive.
+// z can also be a binary64 midpoint (at most 54 significant bits).
+static int interp_compare(long double a,long double b,long double q,
+                          long double l,long double r,long double z){
+ InterpSum s=interp_numerator(a,b,q,l,r);
+ interp_product(&s,-b,z);
+ interp_product(&s,a,z);
+ if(!s.n)return 0;
+ return s.v[s.n-1]>0?1:-1;
+}
 static TaggedResult interp_value(long double a,long double b,long double q,
                                  long double l,long double r,unsigned mark){
  if(l==r)return (TaggedResult){bits(l),mark};
@@ -1432,13 +1442,22 @@ static TaggedResult interp_value(long double a,long double b,long double q,
  if(value<fminl(l,r))value=fminl(l,r);
  if(value>fmaxl(l,r))value=fmaxl(l,r);
  double y=(double)value;
- if(fabs(y)<=DBL_MIN){
-  // Test the exact rational residual, even when division already rounded.
-  InterpSum s=interp_numerator(a,b,q,l,r);
-  interp_product(&s,-b,y);
-  interp_product(&s,a,y);
-  if(s.n)mark=1;
+ if(value!=y){
+  // Independent weights can round in opposite directions on successive
+  // queries. Resolve ambiguous binary64 rounding against the exact line.
+  // The ordinary path has five rounding steps. For opposite signs the
+  // exact expansion has at most eight terms before summation and division.
+  // 32 extended epsilons enclose both errors, well below half a double ULP.
+  int direction=value>y?1:-1;
+  double other=nextafter(y,direction>0?INFINITY:-INFINITY);
+  long double midpoint=((long double)y+other)*0.5L;
+  if(fabsl(value-midpoint)<=32*LDBL_EPSILON*fabsl(value)){
+   int side=interp_compare(a,b,q,l,r,midpoint);
+   if(side==direction || (!side && (bits(y)&1)))y=other;
+  }
  }
+ // Test the final candidate even if the extended quotient looked exact.
+ if(fabs(y)<=DBL_MIN && interp_compare(a,b,q,l,r,y))mark=1;
  return (TaggedResult){bits(y),mark};
 }
 

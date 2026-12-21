@@ -264,4 +264,17 @@ int main(void){
  assert(feclearexcept(FE_ALL_EXCEPT)==0);
  gc_finish();assert(!maps && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
  puts("PASS IL242 interpolation flags and GC");
+ // Exact midpoint comparison must preserve both the mark and prior flags.
+ Mat *axis=mat_new(2,1),*values=mat_new(2,1);
+ ms(axis,0,0,0);ms(axis,1,0,1.3);
+ ms(values,0,0,1.9);ms(values,1,0,nextafter(1.9,INFINITY));
+ mark_cell(values,1,1);
+ assert(feraiseexcept(FE_UNDERFLOW|FE_DIVBYZERO)==0);
+ flags=fetestexcept(FE_ALL_EXCEPT);
+ TaggedResult mid=ak_interplin_tagged(mh(axis),mh(values),bits(.64999999999933389));
+ assert(mid.marked && mid.value==bits(1.9));
+ assert(fetestexcept(FE_ALL_EXCEPT)==flags);
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ gc_finish();assert(!maps && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS IL245 marked midpoint and caller flags");
 }
