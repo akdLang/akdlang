@@ -1533,6 +1533,9 @@ for label,call in [('newton_finite','Fcc_NEWTON("Fcc_F",0.0,1e-12,10)'),
     cases[-1].update(goal='Recusar passo finito com perda somente na primeira avaliação',inputs=call)
 
 
+import runpy
+runpy.run_path(str(ROOT/'qa/interplin.py'))['register'](case, cases, expr)
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
@@ -1554,6 +1557,10 @@ def run(c):
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
                 if c.get('silent_guard'): assert not out, out
                 if 'context' in c: assert c['context'] in stderr,stderr
+                if 'interp' in c:
+                    want, lo, hi, tol = c['interp']
+                    got = float(out)
+                    assert lo <= got <= hi and abs(got-want) <= tol, (got, want, tol)
                 if 'system' in c: check_system(c['system'],out)
                 if 'exact_triangular' in c: verify_triangular(c['exact_triangular'],out)
                 if c.get('conditioned'): verify_conditioned(c['jacobi'],out)

@@ -2,6 +2,7 @@
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.md).
+Use `Fcc_INTERPLIN(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação linear sem extrapolação](AKFLUX.md#interpolação-linear). [Exemplo](examples/interplin.akd) · [Validação](docs/testes/interplin.md).
 Veja também [AKSOLVER — Newton-Raphson, bisseção, secante, Gauss, Gauss-Jordan, decomposição LU, Jacobi e Gauss-Seidel](AKSOLVER.md).
 Para resolver F(X) = 0, consulte [Fcc_NEWTONSYSTEM e o contrato Vector(Vector)](AKSOLVER.md#sistemas-não-lineares), o [programa executável](examples/nonlinear-system.akd) e o [relatório com medições](docs/testes/newton-system.md).
 Para resolver sistemas iterativamente, veja [Fcc_JACOBI e os critérios de convergência](AKSOLVER.md#jacobi), o [exemplo](examples/jacobi.akd) e o [benchmark](docs/testes/jacobi.md).

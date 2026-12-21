@@ -79,3 +79,21 @@ Os intervalos interquartis dos dois integradores se sobrepõem para um milhão d
 Cada amostra de derivação ou integração inicia com FE_UNDERFLOW limpo. O runtime preserva os indicadores do chamador ao retornar do método. Uma amostra interna com underflow descartado não invalida o zero matemático devolvido por um callback externo de AKSOLVER. AKFLUX mantém sua política de validação de valores finitos e de faixa do resultado. Veja [testes de isolamento e medições](docs/testes/bug002.md).
 
 Dentro de um callback de AKSOLVER, cada operação monitorada pode marcar um resultado com FE_UNDERFLOW. A AKFLUX acumula as marcas recebidas, inclusive em amostras não nulas. Também verifica o arredondamento final para Double e conserva a verificação histórica de zero com FE_UNDERFLOW. O resultado leva uma marca auxiliar até o consumidor. Descartar o resultado no código Akade elimina essa dependência. Uma perda descartada dentro da própria amostra ainda pode marcar um zero devolvido por ela. Na ABI C antiga, uma chamada aninhada suspeita termina com código 2 por não haver canal para acompanhar o uso do resultado. A chamada isolada mantém o comportamento anterior. Consulte [BUG-AKSOLVER-003](docs/testes/bug003.md) e [perdas intermediárias](docs/testes/bug003-origem.md).
+
+## Interpolação linear
+
+Com `CALL_LIB AKFLUX;`, use `Double Fcc_INTERPLIN(Vector X, Vector Y, Double XQ)`. O [programa executável](examples/interplin.akd) consulta 15 entre os pontos (10, 100) e (20, 400) e imprime 250. Não exige AKTRIX.
+
+X e Y devem ter o mesmo tamanho, de 2 a 8192. X deve crescer estritamente após a conversão para Double. Todos os valores devem ser finitos. O runtime valida a tabela inteira, inclusive em consultas nos extremos. Dimensão incompatível, valor não finito, nó repetido, desordem ou consulta fora de [X₀,Xₙ₋₁] geram diagnóstico. Não há extrapolação ou ordenação automática.
+
+A função lê os vetores sem alterá-los, inclusive quando são aliases. Em um nó devolve os bits originais de Y. Entre a e b com ordenadas l e r, calcula ((b−q)l + (q−a)r)/(b−a). Cada distância é calculada separadamente para preservar pesos pequenos. Com ordenadas de sinais opostos, uma expansão de produtos e somas em precisão estendida protege o numerador contra cancelamento. A conversão final é para Double. O contrato pressupõe o alvo nativo Linux x86-64 com arredondamento padrão, sem fast-math.
+
+Um zero exato e um subnormal exato são aceitos. Para |resultado arredondado| ≤ DBL_MIN, o runtime verifica o resíduo da expressão com os operandos binários. Se for inexato, a chamada comum sinaliza underflow. Em callbacks instrumentados a perda marca o resultado, permitindo o descarte. X e a consulta controlam a seleção e recusam dependências comprometidas. Y transmite as marcas apenas do nó ou par utilizado. As limitações de detecção de perdas anteriores e o tratamento conservador de zero na mesma avaliação continuam válidos.
+
+A busca binária custa O(log n), a validação custa O(n) e o espaço auxiliar é constante. Dentro de callbacks também pode haver busca nos mapas de marcas do GC. O método aproxima uma curva por segmentos. Para uma função duas vezes continuamente diferenciável, o erro de aproximação em um intervalo de largura h é limitado por h² max|f″|/8, além do arredondamento. Não há garantia universal de arredondamento correto.
+
+[Casos, medições e comandos de reprodução](docs/testes/interplin.md)
+
+### Ordem em consultas adjacentes
+
+No mesmo segmento, consultas crescentes admitem resultados iguais por arredondamento, mas devem preservar a direção das ordenadas. Se a aproximação em precisão estendida estiver próxima do ponto médio entre dois valores Double, o núcleo compara a reta com esse ponto médio por meio do resíduo exato. Em empate, escolhe o significando par. O teste de perda na fronteira subnormal usa o valor final. Veja a [regressão de monotonicidade](docs/testes/monotonia.md).

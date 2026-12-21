@@ -183,7 +183,7 @@ struct Compiler {
  }
  bool advEnabled(const string& s){auto it=ab.find(s);return it!=ab.end()&&(it->second.op<32?complexlib:maglib);}
  bool sciEnabled(const string& s){auto it=sb.find(s);if(it==sb.end())return false;int op=it->second.op;return op<32?statlib:op<64?randlib:problib;}
- const map<string,int> fluxOps={{"Fcc_DERIV",0},{"Fcc_SIMPSON",1},{"Fcc_TRAPEZOID",2}};
+ const map<string,int> fluxOps={{"Fcc_INTERPLIN",3},{"Fcc_DERIV",0},{"Fcc_SIMPSON",1},{"Fcc_TRAPEZOID",2}};
  const map<string,int> solverOps={{"Fcc_NEWTON",0},{"Fcc_BISECTION",1},{"Fcc_SECANT",2},{"Fcc_JACOBI",3},{"Fcc_GAUSSSEIDEL",4},{"Fcc_NEWTONSYSTEM",5}};
  Ty iterativeCall(uint64_t target){
   // Keep earlier operands rooted on the generated stack during nested calls.
@@ -208,6 +208,17 @@ struct Compiler {
   }else{a.emit({0x57});a.call(target);a.emit({0x59,0xc3});}
   a.mark(resume);
   return bridge;
+ }
+ Ty interpolationCall(){
+  for(Ty expected:{V,V}){
+   size_t start=p;Ty actual=expr();convert(actual,expected,start);guard();
+   a.emit({0x50});need(",");
+  }
+  size_t start=p;Ty actual=expr();convert(actual,D,start);guard();need(")");
+  a.emit({0x48,0x89,0xc2,0x5e,0x5f}); // rdx=q, rsi=Y, rdi=X
+  if(tracked){rt(AK_INTERPLIN_TAGGED);putTag();}
+  else rt(AK_INTERPLIN);
+  return D;
  }
  Ty systemCall(){
   auto fn=funcs.find(t[p].s);
@@ -255,6 +266,7 @@ struct Compiler {
   if(!t[p].literal&&!t[p].s.empty()&&(isdigit((unsigned char)t[p].s[0])||t[p].s[0]=='.')){string s=t[p++].s;size_t n=0;if(s.find_first_of(".eE")!=string::npos){double x;try{x=stod(s,&n);}catch(...){err("decimal fora do intervalo");}if(n!=s.size()||!isfinite(x))err("decimal invalido");a.imm(bits(x));return D;}long long x;try{x=stoll(s,&n);}catch(...){err("inteiro fora do intervalo");}if(n!=s.size())err("inteiro invalido");a.imm(x);return I;}
   if(varToken()){auto v=variable(varIdent());Ty ty=address(v);readValue(aggregate(v.ty)&&ty==D);return ty;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=variable(ident("$VR_"));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
+   if(flux&&s=="Fcc_INTERPLIN")return interpolationCall();
    if(flux&&fluxOps.count(s))return numericalCall(fluxOps.at(s),false);
    if(solver&&s=="Fcc_NEWTONSYSTEM")return systemCall();
    if(solver&&s=="Fcc_JACOBI")return iterativeCall(AK_JACOBI);
