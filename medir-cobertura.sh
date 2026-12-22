@@ -65,16 +65,20 @@ cat > "$tmp/char-debug.akd" <<'EOF'
 Int Fcc_MAIN() ::
  Char $VR_C;
  Scn << $VR_C;
+ Str $VR_S=Str($VR_C);
+ Vector $VT_V[2]={Int($VR_C),0};
  Psh >> $VR_C;
  ret 0;
 ::EFcc
 EOF
 "$tmp/akadec-cov" --debug "$tmp/char-debug.akd" -o "$tmp/char-debug" > qa-results/cobertura/char-debug.log
-printf 'go\ngo\ngo\ngo\n' > "$tmp/commands"
+printf 'go\ngo\ngo\ngo\ngo\ngo\n' > "$tmp/commands"
 printf '😀' | "$tmp/char-debug" 3<"$tmp/commands" 4>qa-results/cobertura/char-debug.events > "$tmp/char-output"
 printf '😀' | cmp - "$tmp/char-output"
 grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+0000')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+1F600')" qa-results/cobertura/char-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_S\t3\t"\\xf0\\x9f\\x98\\x80"')" qa-results/cobertura/char-debug.events
+grep -Fxq "$(printf 'VAR\t$VT_V\t7\t[2 x 1] {128512, 0}')" qa-results/cobertura/char-debug.events
 (cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")

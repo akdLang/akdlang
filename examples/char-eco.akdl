@@ -1,0 +1,6 @@
+Int Fcc_MAIN() ::
+ Char $VR_C;
+ Scn << $VR_C;
+ Psh >> $VR_C >> " " >> Int($VR_C) \L;
+ ret 0;
+::EFcc

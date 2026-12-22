@@ -27,7 +27,7 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 3. **Representação.** Inteiro sem sinal em slot de oito bytes, bits altos zerados. UTF-8 somente na entrada textual e saída.
 4. **Limites.** U+0000 a U+10FFFF, excluídos U+D800 a U+DFFF. São 1.112.064 valores. Rejeitar UTF-8 truncado, codificação excessivamente longa, substitutos e valores além do limite.
 5. **Inicialização.** Sem inicializador, U+0000. `Psh` emite os bytes correspondentes por comprimento, inclusive um byte 00 para U+0000.
-6. **Operadores.** Atribuição e `== != < <= > >=` entre Char, com comparação ordinal e resultado Bool. Sem aritmética, concatenação direta, condição, índice, incremento ou Scn.
+6. **Operadores.** Atribuição e `== != < <= > >=` entre Char, com comparação ordinal e resultado Bool. Sem aritmética, concatenação direta, condição, índice ou incremento. Scn lê um escalar conforme o [contrato aprovado de Char](CORE-003-CHAR.md).
 7. **Conversões.** Identidade implícita. `Char(i)` valida Int, `Int(c)` devolve o escalar e `Str(c)` codifica de um a quatro bytes. Esta última falha em U+0000 para impedir truncamento de Str. Sem conversão inversa de Str.
 8. **Funções.** Passagem por valor. `Char Fcc_ECO(Char $VR_C) :: ret $VR_C; ::EFcc` preserva o escalar. Retorno exige expressão Char.
 9. **Impacto.** Compilador valida o literal e o tipo. Runtime verifica domínio e emite bytes. Char não cria raiz de GC. A construção de Str segue alocação, limites e proteção de temporários existentes.

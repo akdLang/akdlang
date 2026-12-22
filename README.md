@@ -2,6 +2,8 @@
 
 **akdLang — Academic Knowledge Development Language** · [CORE-003 · Byte](docs/CORE-003-BYTE.md). Após reconstruir com `./build.sh`, use `Byte $VR_B = Byte(255);`. A promoção aritmética produz Int e a construção verifica o intervalo 0 a 255. [Exemplo executável](examples/byte-default.akdl) · [Matriz de compatibilidade](docs/testes/byte-matriz.tsv).
 
+[CORE-003 · Char](docs/CORE-003-CHAR.md) · [Exemplo de leitura UTF-8 nativa](examples/char-eco.akdl) · [Evidências](docs/testes/char.md)
+
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.md).

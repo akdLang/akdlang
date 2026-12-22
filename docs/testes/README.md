@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**284 cenários e 6.053 verificações.** [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**294 cenários e 6.229 verificações.** [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -439,3 +439,18 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 - [CEN-282 · Byte · Underflow e callbacks](cenarios/CEN-282.md) · 11
 - [CEN-283 · Byte · Editor e depuração](cenarios/CEN-283.md) · 1
 - [CEN-284 · Byte · Memória e sanitizers](cenarios/CEN-284.md) · 1
+
+## Char
+
+[Relatório](char.md) · [Matriz cumulativa](char-matriz.tsv) · [Capturas](evidencias/char.jsonl)
+
+- [CEN-285 · Char · Atribuição](cenarios/CEN-285.md) · 26
+- [CEN-286 · Char · Argumentos](cenarios/CEN-286.md) · 26
+- [CEN-287 · Char · Retorno](cenarios/CEN-287.md) · 26
+- [CEN-288 · Char · Limites Unicode](cenarios/CEN-288.md) · 14
+- [CEN-289 · Char · Literais](cenarios/CEN-289.md) · 14
+- [CEN-290 · Char · Entrada e saída nativas](cenarios/CEN-290.md) · 25
+- [CEN-291 · Char · Rastreamento de underflow](cenarios/CEN-291.md) · 4
+- [CEN-292 · Char · Expressões e conversões](cenarios/CEN-292.md) · 39
+- [CEN-293 · Char · Editor e depurador](cenarios/CEN-293.md) · 1
+- [CEN-294 · Char · Memória e sanitizers](cenarios/CEN-294.md) · 1
