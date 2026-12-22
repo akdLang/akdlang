@@ -4,6 +4,8 @@
 
 [CORE-003 · Char](docs/CORE-003-CHAR.md) · [Exemplo de leitura UTF-8 nativa](examples/char-eco.akdl) · [Evidências](docs/testes/char.md)
 
+[CORE-003 · VOID](docs/CORE-003-VOID.md) · [Exemplo de procedimento](examples/void-echo.akdl) · [Validação](docs/testes/void.md)\n
+
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.md).

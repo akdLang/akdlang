@@ -54,6 +54,8 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 
 ## 3. VOID · CORE-003-14
 
+[Implementação e exemplo](CORE-003-VOID.md) · [Casos e evidências](testes/void.md)
+
 1. **Sintaxe.** `VOID Fcc_AVISO() :: Psh >> "ok"; ret; ::EFcc`. Parâmetros vazios continuam escritos `()`.
 2. **Semântica.** A chamada executa efeitos e devolve o controle ao chamador. Só cabe como instrução.
 3. **Representação.** Categoria de assinatura do compilador. Nenhum slot de resultado ou metadado de valor. O registrador de retorno é irrelevante para o chamador.

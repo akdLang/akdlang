@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**294 cenários e 6.229 verificações.** [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**300 cenários e 6.297 verificações.** [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -454,3 +454,14 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 - [CEN-292 · Char · Expressões e conversões](cenarios/CEN-292.md) · 39
 - [CEN-293 · Char · Editor e depurador](cenarios/CEN-293.md) · 1
 - [CEN-294 · Char · Memória e sanitizers](cenarios/CEN-294.md) · 1
+
+## VOID
+
+[Relatório](void.md) · [Capturas](evidencias/void.jsonl)
+
+- [CEN-295 · VOID · Chamadas e saídas](cenarios/CEN-295.md) · 15
+- [CEN-296 · VOID · Pilha, GC e mutações](cenarios/CEN-296.md) · 5
+- [CEN-297 · VOID · Uso indevido de resultado](cenarios/CEN-297.md) · 14
+- [CEN-298 · VOID · Assinaturas e retornos inválidos](cenarios/CEN-298.md) · 25
+- [CEN-299 · VOID · Callbacks e marcas de underflow](cenarios/CEN-299.md) · 8
+- [CEN-300 · VOID · Editor](cenarios/CEN-300.md) · 1
