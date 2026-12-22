@@ -1,0 +1,13 @@
+DEFINITION Distancia = Double;
+DEFINITION Metros = Distancia;
+
+Metros Fcc_DOBRO(Distancia $VR_D) ::
+    ret $VR_D * 2;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Metros $VR_M = 2.5;
+    Double $VR_RESULTADO = Fcc_DOBRO($VR_M);
+    Psh >> $VR_RESULTADO \L;
+    ret 0;
+::EFcc

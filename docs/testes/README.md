@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**304 cenários e 6.343 verificações.** [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**310 cenários e 6.435 verificações.** [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -474,3 +474,14 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 - [CEN-302 · NULL · Passagem, cópias e ciclo de vida](cenarios/CEN-302.md) · 8
 - [CEN-303 · NULL · Recursos nulos ou fechados](cenarios/CEN-303.md) · 11
 - [CEN-304 · NULL · Restrições de tipo e ausência](cenarios/CEN-304.md) · 12
+
+## DEFINITION
+
+[Relatório](definition.md) · [Capturas](evidencias/definition.jsonl)
+
+- [CEN-305 · DEFINITION · Cadeias nos 13 tipos](cenarios/CEN-305.md) · 13
+- [CEN-306 · DEFINITION · Nomes, escopo e restrições](cenarios/CEN-306.md) · 42
+- [CEN-307 · DEFINITION · Compatibilidade e recursos](cenarios/CEN-307.md) · 8
+- [CEN-308 · DEFINITION · Diagnósticos](cenarios/CEN-308.md) · 16
+- [CEN-309 · DEFINITION · Integração](cenarios/CEN-309.md) · 12
+- [CEN-310 · DEFINITION · Editor](cenarios/CEN-310.md) · 1

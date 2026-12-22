@@ -108,6 +108,18 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  const voidDoc=document(voidSource);
  assert.ok(providers.completion.provideCompletionItems(voidDoc,voidDoc.positionAt(0)).some(x=>x.label==='VOID'));
  pass('VOID function signature and completion');
+ const aliasSource='// DEFINITION Fake = Str;\nDEFINITION Size = Int;\nDEFINITION Count = Size;\nCount Fcc_INC(Size $VR_X) :: Count $VR_Y=$VR_X+1; ret $VR_Y; ::EFcc\nInt Fcc_MAIN() :: Psh >> Fcc_INC(1); ret 0; ::EFcc';
+ const where=aliasSource.indexOf('ret $VR_Y');
+ const aliasSymbols=symbols(aliasSource,where);
+ assert.equal(aliasSymbols.functions.find(f=>f.name==='Fcc_INC').type,'Count');
+ assert.equal(aliasSymbols.variables.find(v=>v.name==='$VR_Y').type,'Count');
+ const aliasDoc=document(aliasSource);
+ const items=providers.completion.provideCompletionItems(aliasDoc,aliasDoc.positionAt(where));
+ assert.ok(items.some(x=>x.label==='DEFINITION'));
+ assert.ok(items.some(x=>x.label==='Count' && x.detail.includes('Int')));
+ assert.ok(!items.some(x=>x.label==='Fake'));
+ assert.equal(providers.definition.provideDefinition(aliasDoc,aliasDoc.positionAt(aliasSource.indexOf('Count $VR_Y')+1)).position.line,2);
+ pass('DEFINITION canonical completion and navigation');
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

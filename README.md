@@ -6,6 +6,8 @@
 
 [CORE-003 · VOID](docs/CORE-003-VOID.md) · [Exemplo de procedimento](examples/void-echo.akdl) · [Validação](docs/testes/void.md)\n
 
+[CORE-003 · DEFINITION](docs/CORE-003-DEFINITION.md) · [Exemplo de aliases](examples/definition.akdl) · [Validação](docs/testes/definition.md)
+
 [CORE-003 · NULL](docs/CORE-003-NULL.md) · [Exemplo com File](examples/null-file.akdl) · [Validação](docs/testes/null.md)
 
 

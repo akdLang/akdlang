@@ -79,3 +79,4 @@ PASS: Bool symbols completion and native debug preview
 PASS: Byte symbols completion and native debug preview
 PASS: Char symbols completion and native debug preview
 PASS: VOID function signature and completion
+PASS: DEFINITION canonical completion and navigation
