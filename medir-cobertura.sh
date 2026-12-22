@@ -79,6 +79,37 @@ grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+0000')" qa-results/cobertura/char-debug.e
 grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+1F600')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_S\t3\t"\\xf0\\x9f\\x98\\x80"')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VT_V\t7\t[2 x 1] {128512, 0}')" qa-results/cobertura/char-debug.events
+# VOID returns to the same caller frame after both ret; and fallthrough.
+"$tmp/akadec-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
+printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"
+printf 'AB!' | cmp - "$tmp/void-output"
+awk '$1=="STOP" && $4=="Fcc_MAIN" {if (++n==1) frame=$3; if (frame!=$3) exit 1}
+     $1=="STOP" && $4=="Fcc_ECHO" && $2==2 {calls++}
+     END {if (n!=3 || calls!=2) exit 1}' qa-results/cobertura/void-debug.events
+# Recovery must report all four independent errors in one editor request.
+cat > "$tmp/void-invalid.akdl" <<'EOF'
+VOID Fcc_P() ::
+ ret 0;
+::EFcc
+Int Fcc_MAIN() ::
+ Psh >> Fcc_P();
+ (Fcc_P());
+ ret;
+::EFcc
+EOF
+rc=0
+"$tmp/akadec-cov" --check-all "$tmp/void-invalid.akdl" >qa-results/cobertura/void-invalid.log 2>&1 || rc=$?
+test "$rc" = 1
+python3 - <<'CHECK'
+import json
+from pathlib import Path
+lines=Path('qa-results/cobertura/void-invalid.log').read_text().splitlines()
+items=[json.loads(line[9:]) for line in lines if line.startswith("AKD_DIAG ")]
+expected=[(2,"ret em VOID exige apenas ';'"), (5,"chamada VOID sem valor: use como instrucao"),
+          (6,"instrucao nao suportada"), (7,"ret sem valor requer funcao VOID")]
+if [(d["line"],d["message"]) for d in items]!=expected:
+    raise SystemExit("Diagnósticos VOID divergentes: "+repr(items))
+CHECK
 (cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")

@@ -101,6 +101,13 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  pass('Char symbols completion and native debug preview');
  await req('disconnect');
  adapter.dispose();
+ const voidSource='VOID Fcc_LOG(Char $VR_C) :: Psh >> $VR_C; ret; ::EFcc';
+ const voidSymbols=symbols(voidSource,voidSource.indexOf('Psh'));
+ assert.equal(voidSymbols.functions.find(f=>f.name==='Fcc_LOG').type,'VOID');
+ assert.equal(voidSymbols.variables.find(v=>v.name==='$VR_C').type,'Char');
+ const voidDoc=document(voidSource);
+ assert.ok(providers.completion.provideCompletionItems(voidDoc,voidDoc.positionAt(0)).some(x=>x.label==='VOID'));
+ pass('VOID function signature and completion');
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
