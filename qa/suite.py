@@ -1544,6 +1544,7 @@ runpy.run_path(str(ROOT/'qa/char-plan.py'))['register'](case, cases)
 runpy.run_path(str(ROOT/'qa/void.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/null.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/definition.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/compound.py'))['register'](case)
 
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
