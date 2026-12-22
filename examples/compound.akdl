@@ -1,0 +1,17 @@
+Int Fcc_MAIN() ::
+    Int $VR_X = 10;
+    $VR_X += 5;
+    $VR_X -= 2;
+    $VR_X *= 3;
+    $VR_X /= 2;
+    $VR_X %= 4;
+    $VR_X ^= 2;
+    Psh >> $VR_X \L;
+
+    Vector $VT_A[3] = {1, 3, 5};
+    FOR Int $VR_I = 0; $VR_I < 3; $VR_I += 2 ::
+        $VT_A[$VR_I] /= 2;
+    ::EFOR
+    Psh >> $VT_A \L;
+    ret 0;
+::EFcc

@@ -6,6 +6,8 @@
 
 [CORE-003 · VOID](docs/CORE-003-VOID.md) · [Exemplo de procedimento](examples/void-echo.akdl) · [Validação](docs/testes/void.md)\n
 
+[CORE-004 · Atribuições compostas](docs/CORE-004-O3.md) · [Exemplo](examples/compound.akdl) · [Validação](docs/testes/compound.md)
+
 [CORE-003 · DEFINITION](docs/CORE-003-DEFINITION.md) · [Exemplo de aliases](examples/definition.akdl) · [Validação](docs/testes/definition.md)
 
 [CORE-003 · NULL](docs/CORE-003-NULL.md) · [Exemplo com File](examples/null-file.akdl) · [Validação](docs/testes/null.md)
@@ -328,7 +330,7 @@ Int Fcc_MAIN () ::
 Saída: `[[19, 22], [43, 50]]` e `[1, 2]`.
 
 - Tipos `Matrix` e `Vector`, armazenando valores Double. `Matrix [linhas][colunas]` e `Vector [tamanho]` aceitam dimensões literais positivas; no máximo 8192 elementos por objeto. Inicialização parcial preenche com zero. Os tipos podem ser declarados sem importar AKTRIX; as funções da biblioteca exigem a importação.
-- Índices Int com base zero, leitura, atribuição, ++/-- e Scn por elemento. Limites são verificados em execução. Valores inteiros atribuídos a elementos são convertidos a Double (podem perder precisão além de 2^53).
+- Índices Int com base zero, leitura, atribuição simples e composta, ++/-- e Scn por elemento. Limites são verificados em execução. Valores inteiros atribuídos a elementos são convertidos a Double (podem perder precisão além de 2^53).
 - Referências mutáveis: atribuição de Matrix/Vector e passagem para funções compartilham o objeto, não copiam seus elementos. Dimensões pertencem ao objeto; atribuir outro objeto à variável pode mudar seu tamanho. Funções podem receber e retornar Matrix/Vector. Declaração sem tamanho nem inicializador fica sem objeto; operações sobre ela falham com código 2. Não há operador de igualdade ou aritmética direta entre objetos, nem conversão para arrays comuns.
 - Operações AKTRIX que retornam agregados criam objetos novos; não alteram os argumentos. Objetos sem referências podem ser coletados automaticamente; limite de 64 MiB alocados simultaneamente para Matrix/Vector (separado do limite de Str). Espaços de trabalho temporários da eliminação continuam sendo liberados diretamente. Não há destruição explícita.
 - `Psh` imprime vetores e matrizes em notação de colchetes. Erros de índice, formato, incompatibilidade de dimensões, matriz singular na inversão/resolução e memória excedida encerram com código 2.
