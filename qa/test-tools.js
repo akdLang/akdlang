@@ -59,6 +59,27 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  pass('Bool symbols completion and native debug preview');
  await req('disconnect');
  adapter.dispose();
+ const byteSource='Byte Fcc_IDB(Byte $VR_P) :: ret $VR_P; ::EFcc\nInt Fcc_MAIN() ::\n Byte $VR_B=Fcc_IDB(Byte(255));\n Psh >> $VR_B;\n ret 0;\n::EFcc\n';
+ const bytePath=path.join(tmp,'byte.akd');
+ await fs.writeFile(bytePath,byteSource);
+ const byteSymbols=symbols(byteSource,byteSource.indexOf('Psh'));
+ assert.equal(byteSymbols.functions.find(f=>f.name==='Fcc_IDB').type,'Byte');
+ assert.equal(byteSymbols.variables.find(v=>v.name==='$VR_B').type,'Byte');
+ doc=document(byteSource);
+ assert.ok(providers.completion.provideCompletionItems(doc,doc.positionAt(0)).some(x=>x.label==='Byte'));
+ init();
+ await req('launch',{program:bytePath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:bytePath},breakpoints:[{line:4}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ const bytePreview=vars.variables.find(v=>v.name==='$VR_B');
+ assert.equal(bytePreview.type,'Byte');
+ assert.equal(bytePreview.value,'255');
+ pass('Byte symbols completion and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

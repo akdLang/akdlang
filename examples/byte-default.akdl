@@ -1,0 +1,7 @@
+Int Fcc_MAIN() ::
+    Byte $VR_A = Byte(255);
+    Byte $VR_B;
+    Psh >> $VR_A \L;
+    Psh >> $VR_B \L;
+    ret 0;
+::EFcc

@@ -1,0 +1,9 @@
+Byte Fcc_IDENTIDADE(Byte $VR_VALOR) ::
+    ret $VR_VALOR;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Byte $VR_VALOR = Byte(128);
+    Psh >> Fcc_IDENTIDADE($VR_VALOR) \L;
+    ret 0;
+::EFcc
