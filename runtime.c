@@ -76,7 +76,7 @@ uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
  const char* p=nl+1;while(*p){char name[256];int off,ty,count,n=0;if(sscanf(p,"%255s %d %d %d%n",name,&off,&ty,&count,&n)!=4||n<=0)break;
  uint64_t v=0;memcpy(&v,(const void*)(frame+off),8);fprintf(evt,"VAR\t%s\t%d\t",name,ty);
  if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
- else if(ty==11)debug_number(evt,v,0); /* Bool */
+ else if(ty==11||ty==12)debug_number(evt,v,0); /* Bool, Byte */
  else if(ty<=2)debug_number(evt,v,ty);
  else if(ty==3){const unsigned char* q=(const unsigned char*)(uintptr_t)v;fputc('"',evt);int i=0;if(q)for(;i<80&&q[i];i++){unsigned char c=q[i];if(c=='"'||c=='\\')fprintf(evt,"\\%c",c);else if(c<32||c>=127)fprintf(evt,"\\x%02x",c);else fputc(c,evt);}if(q&&i==80&&q[i])fputs("...",evt);fputc('"',evt);}
  else if(v&&(ty==6||ty==7)){const Mat* m=(const Mat*)(uintptr_t)v;size_t n=m->r*m->c;fprintf(evt,"[%zu x %zu] {",m->r,m->c);for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,m->v[i],2);}fputs(n>8?", ...}":"}",evt);}
@@ -89,6 +89,11 @@ uint64_t ak_intop(uint64_t ux,uint64_t uy,uint64_t op){int64_t x=(int64_t)ux,y=(
 uint64_t ak_ineg(uint64_t x){return ak_intop(0,x,1);}
 uint64_t ak_iabs(uint64_t x){return (int64_t)x<0?ak_ineg(x):x;}
 uint64_t ak_ipow(uint64_t x,uint64_t y){if((int64_t)y<0)fail("expoente Int negativo; use Double");uint64_t r=1;while(y){if(y&1)r=ak_intop(r,x,2);y>>=1;if(y)x=ak_intop(x,x,2);}return r;}
+uint64_t ak_byte(uint64_t x){
+ // The unsigned comparison also rejects every negative signed Int word.
+ if(x>UINT8_MAX)fail("Byte fora do intervalo 0..255");
+ return x;
+}
 uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de array fora dos limites");return x;}
 static const char* str(uint64_t p){return p?(const char*)(uintptr_t)p:"";}
 static char* str_alloc(size_t n){if(n>STR_LIMIT-str_bytes)fail("limite de memoria Str excedido");char*p=gc_alloc(n,GC_STR);str_bytes+=n;return p;}
