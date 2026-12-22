@@ -1540,10 +1540,12 @@ runpy.run_path(str(ROOT/'qa/lagrange.py'))['register'](case, expr)
 runpy.run_path(str(ROOT/'qa/bool.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/byte.py'))['register'](case)
 
+runpy.run_path(str(ROOT/'qa/char-plan.py'))['register'](case, cases)
+
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
-        d=pathlib.Path(td); src=d/'case.akd'; exe=d/'case'; src.write_text(c['source'],encoding='utf-8')
+        d=pathlib.Path(td); src=d/'case.akd'; exe=d/'case'; src.write_bytes(bytes.fromhex(c['source_hex']) if 'source_hex' in c else c['source'].encode('utf-8'))
         for name,data in c['files'].items(): (d/name).write_bytes(data)
         try:
             p=subprocess.run([COMPILER,str(src),'-o',str(exe)],cwd=d,capture_output=True,timeout=8)
@@ -1553,12 +1555,13 @@ def run(c):
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
             else:
                 assert p.returncode==0 and exe.is_file(), f'compile rc={p.returncode}: {stderr}'
-                phase='runtime'; p=subprocess.run([str(exe)],cwd=d,input=c['stdin'].encode(),capture_output=True,timeout=8)
+                phase='runtime'; p=subprocess.run([str(exe)],cwd=d,input=bytes.fromhex(c['stdin_hex']) if 'stdin_hex' in c else c['stdin'].encode(),capture_output=True,timeout=8)
                 stderr=p.stderr.decode(errors='replace'); out=p.stdout.decode(errors='replace')
                 assert p.returncode==c['rc'], f'rc {p.returncode}, expected {c["rc"]}; stderr={stderr!r}, stdout={out[:200]!r}'
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
                 elif c['rc']==0: assert not stderr, f'unexpected stderr {stderr!r}'
                 if c['expected'] is not None: assert out==c['expected'], f'output {out[:300]!r}, expected {c["expected"][:300]!r}'
+                if 'stdout_hex' in c: assert p.stdout.hex()==c['stdout_hex'], f"stdout hex {p.stdout.hex()!r}, expected {c['stdout_hex']!r}"
                 if c.get('silent_guard'): assert not out, out
                 if 'context' in c: assert c['context'] in stderr,stderr
                 if 'interp' in c:
@@ -1583,7 +1586,7 @@ def run(c):
         except (AssertionError,ValueError,OSError,subprocess.TimeoutExpired) as e: detail=f'{phase}: {e}'
     r=dict(category=c['cat'],name=c['name'],passed=ok,detail=detail,seconds=round(time.monotonic()-start,5)); results.append(r)
     if not ok:
-        fail=REPORT/'failures'; fail.mkdir(exist_ok=True); (fail/(c['name']+'.akd')).write_text(c['source']); (fail/(c['name']+'.json')).write_text(json.dumps({**r,'stdin':c['stdin'],'fixtures_hex':{k:v.hex() for k,v in c['files'].items()}},ensure_ascii=False,indent=2))
+        fail=REPORT/'failures'; fail.mkdir(exist_ok=True); (fail/(c['name']+'.akd')).write_bytes(bytes.fromhex(c['source_hex']) if 'source_hex' in c else c['source'].encode()); (fail/(c['name']+'.json')).write_text(json.dumps({**r,'stdin':c['stdin'],'fixtures_hex':{k:v.hex() for k,v in c['files'].items()}},ensure_ascii=False,indent=2))
     print(('PASS' if ok else 'FAIL')+': '+c['cat']+'/'+c['name']+(' — '+detail if detail else ''),flush=True)
 for c in cases: run(c)
 counts=collections.Counter(r['category'] for r in results); passed=collections.Counter(r['category'] for r in results if r['passed']); fails=sum(not r['passed'] for r in results)

@@ -312,4 +312,20 @@ int main(void){
  for(uint64_t octet=0;octet<=255;octet++)assert(ak_byte(octet)==octet);
  assert(before_byte==gc_allocated && !gc_bytes);
  puts("PASS BYTE284 scalar domain and GC");
+ // Check every Unicode scalar in the codec, independently of libc locale.
+ size_t valid_count=0;
+ for(uint32_t u=0;u<=0x10ffff;u++){
+  if(u>=0xd800 && u<=0xdfff) continue;
+  unsigned char encoded[4];
+  size_t count=char_encode(encoded,ak_char(u));
+  assert(count==(u<128?1:u<2048?2:u<65536?3:4));
+  uint32_t scalar;
+  assert(char_decode(encoded,count,&scalar)==(int)count && scalar==u);
+  valid_count++;
+ }
+ assert(valid_count==1112064 && before_byte==gc_allocated);
+ assert(strcmp(str(ak_char_str(0x1f600)),"\xf0\x9f\x98\x80")==0);
+ gc_finish();
+ assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS CHAR294 Unicode scalars round trip and Str cleanup");
 }

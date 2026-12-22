@@ -77,3 +77,4 @@ Newton multivariável 76f80a242a1c5432a31c05a1dc224b9c523a617a (novos casos)
 PASS: NewtonSystem completion hover and signature
 PASS: Bool symbols completion and native debug preview
 PASS: Byte symbols completion and native debug preview
+PASS: Char symbols completion and native debug preview
