@@ -14,6 +14,7 @@
 #include <errno.h>
 #include <inttypes.h>
 #include <limits.h>
+#include "char_utf8.h"
 #define ENTRY 0x10000000UL
 static double d(uint64_t x){double v;memcpy(&v,&x,8);return v;}
 static uint64_t bits(double v){uint64_t x;memcpy(&x,&v,8);return x;}
@@ -76,6 +77,7 @@ uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
  const char* p=nl+1;while(*p){char name[256];int off,ty,count,n=0;if(sscanf(p,"%255s %d %d %d%n",name,&off,&ty,&count,&n)!=4||n<=0)break;
  uint64_t v=0;memcpy(&v,(const void*)(frame+off),8);fprintf(evt,"VAR\t%s\t%d\t",name,ty);
  if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
+ else if(ty==13)fprintf(evt,"U+%04" PRIX64,v); /* Char */
  else if(ty==11||ty==12)debug_number(evt,v,0); /* Bool, Byte */
  else if(ty<=2)debug_number(evt,v,ty);
  else if(ty==3){const unsigned char* q=(const unsigned char*)(uintptr_t)v;fputc('"',evt);int i=0;if(q)for(;i<80&&q[i];i++){unsigned char c=q[i];if(c=='"'||c=='\\')fprintf(evt,"\\%c",c);else if(c<32||c>=127)fprintf(evt,"\\x%02x",c);else fputc(c,evt);}if(q&&i==80&&q[i])fputs("...",evt);fputc('"',evt);}
@@ -98,6 +100,45 @@ uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de a
 static const char* str(uint64_t p){return p?(const char*)(uintptr_t)p:"";}
 static char* str_alloc(size_t n){if(n>STR_LIMIT-str_bytes)fail("limite de memoria Str excedido");char*p=gc_alloc(n,GC_STR);str_bytes+=n;return p;}
 static uint64_t str_copy(const char*s,size_t n){if(memchr(s,0,n))fail("FILE contem byte NUL; apenas texto");char*p=str_alloc(n+1);memcpy(p,s,n);p[n]=0;return (uintptr_t)p;}
+uint64_t ak_char(uint64_t x){
+ if(!char_scalar(x))fail("Char fora do dominio Unicode");
+ return x;
+}
+
+uint64_t ak_char_str(uint64_t x){
+ if(!x)fail("Char NUL nao representavel em Str");
+ unsigned char buf[4];
+ size_t n=char_encode(buf,(uint32_t)x);
+ return str_copy((const char*)buf,n);
+}
+
+uint64_t ak_char_print(uint64_t x){
+ unsigned char buf[4];
+ size_t n=char_encode(buf,(uint32_t)x);
+ if(fwrite(buf,1,n,stdout)!=n)fail("falha na saida Char");
+ return 0;
+}
+
+uint64_t ak_char_input(void){
+ // Share stdin with numeric scanf. Never skip delimiters or read ahead.
+ unsigned char buf[4];
+ uint32_t cp;
+ fflush(stdout);
+ for(size_t i=0;i<sizeof buf;i++){
+  int c=fgetc(stdin);
+  if(c==EOF){
+   if(ferror(stdin))fail("erro de leitura em Scn Char");
+   fail(i?"UTF-8 truncado em Scn Char":"EOF em Scn Char");
+  }
+  buf[i]=(unsigned char)c;
+  int width=char_decode(buf,i+1,&cp);
+  if(width<0)fail("UTF-8 invalido em Scn Char");
+  if(width>0)return cp;
+ }
+ fail("UTF-8 invalido em Scn Char");
+ return 0;
+}
+
 uint64_t ak_string(uint64_t x,uint64_t y,uint64_t op){const char*a=str(x),*b=str(y);if(op==1)return strcmp(a,b)==0;if(op==2)return strcmp(a,b)!=0;size_t n=strlen(a),m=strlen(b);if(n>STR_LIMIT||m>STR_LIMIT||n+m>=STR_LIMIT)fail("Str muito longa");char*p=str_alloc(n+m+1);memcpy(p,a,n);memcpy(p+n,b,m+1);return (uintptr_t)p;}
 /* Handles are never reused, even after close. Max 256 open streams. */
 static struct {uint64_t id;FILE*f;} handles[256];static uint64_t next_id=1;
