@@ -43,6 +43,23 @@ printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/debug" 3<&0 4>qa-results/cobertura/debug.e
 test "$(cat "$tmp/stdout")" = 1
 grep -Fxq "$(printf 'VAR\t$VR_B\t11\t0')" qa-results/cobertura/debug.events
 grep -Fxq "$(printf 'VAR\t$VR_B\t11\t1')" qa-results/cobertura/debug.events
+# A separate run keeps the historical Bool probe unchanged. Check the
+# zero-initialized slot, then its unsigned upper bound after a function call.
+cat > "$tmp/byte-debug.akd" <<'EOF'
+Byte Fcc_ECO(Byte $VR_N) :: ret $VR_N; ::EFcc
+Int Fcc_MAIN() ::
+ Byte $VR_B;
+ $VR_B = Fcc_ECO(Byte(255));
+ Psh >> $VR_B;
+ ret 0;
+::EFcc
+EOF
+"$tmp/akadec-cov" --debug "$tmp/byte-debug.akd" -o "$tmp/byte-debug" > qa-results/cobertura/byte-debug.log
+printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/byte-debug" 3<&0 4>qa-results/cobertura/byte-debug.events > "$tmp/byte-stdout"
+test "$(cat "$tmp/byte-stdout")" = 255
+grep -Fxq "$(printf 'VAR\t$VR_B\t12\t0')" qa-results/cobertura/byte-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_N\t12\t255')" qa-results/cobertura/byte-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_B\t12\t255')" qa-results/cobertura/byte-debug.events
 (cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
