@@ -80,6 +80,27 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  pass('Byte symbols completion and native debug preview');
  await req('disconnect');
  adapter.dispose();
+ const charSource='Char Fcc_IDC(Char $VR_P) :: ret $VR_P; ::EFcc\nInt Fcc_MAIN() ::\n Char $VR_B=Fcc_IDC(Char(128512));\n Psh >> $VR_B;\n ret 0;\n::EFcc\n';
+ const charPath=path.join(tmp,'char.akd');
+ await fs.writeFile(charPath,charSource);
+ const charSymbols=symbols(charSource,charSource.indexOf('Psh'));
+ assert.equal(charSymbols.functions.find(f=>f.name==='Fcc_IDC').type,'Char');
+ assert.equal(charSymbols.variables.find(v=>v.name==='$VR_B').type,'Char');
+ doc=document(charSource);
+ assert.ok(providers.completion.provideCompletionItems(doc,doc.positionAt(0)).some(x=>x.label==='Char'));
+ init();
+ await req('launch',{program:charPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:charPath},breakpoints:[{line:4}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ const charPreview=vars.variables.find(v=>v.name==='$VR_B');
+ assert.equal(charPreview.type,'Char');
+ assert.equal(charPreview.value,'U+1F600');
+ pass('Char symbols completion and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
