@@ -37,6 +37,8 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 
 ## 2. Byte · CORE-003-13
 
+[Contrato da entrega](CORE-003-BYTE.md) · [468 combinações exercitadas e respectivos CTs](testes/byte-matriz.tsv)
+
 1. **Sintaxe.** `Byte $VR_B = Byte(255);`. Literais decimais inteiros continuam Int.
 2. **Semântica.** Inteiro sem sinal com domínio de um octeto, sem aritmética modular implícita.
 3. **Representação.** Slot de oito bytes com os 56 bits altos zerados. Nenhuma promessa de empacotamento ou layout de arquivo.

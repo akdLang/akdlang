@@ -307,4 +307,9 @@ int main(void){
  assert(lag_exact(large_axis,large_axis,1.1,&limited)==2);
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS LG262 precision limit cleanup");
+ // Byte uses the scalar ABI and must not add GC allocations.
+ size_t before_byte=gc_allocated;
+ for(uint64_t octet=0;octet<=255;octet++)assert(ak_byte(octet)==octet);
+ assert(before_byte==gc_allocated && !gc_bytes);
+ puts("PASS BYTE284 scalar domain and GC");
 }

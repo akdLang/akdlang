@@ -1,5 +1,8 @@
 # Akade Standard Edition 0.1-alpha.6.1 — gerenciamento de memória
 
+**akdLang — Academic Knowledge Development Language** · [CORE-003 · Byte](docs/CORE-003-BYTE.md). Após reconstruir com `./build.sh`, use `Byte $VR_B = Byte(255);`. A promoção aritmética produz Int e a construção verifica o intervalo 0 a 255. [Exemplo executável](examples/byte-default.akdl) · [Matriz de compatibilidade](docs/testes/byte-matriz.tsv).
+
+
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.md).
 Use `Fcc_INTERPLIN(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação linear sem extrapolação](AKFLUX.md#interpolação-linear). [Exemplo](examples/interplin.akd) · [Validação](docs/testes/interplin.md).

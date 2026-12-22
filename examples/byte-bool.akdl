@@ -1,0 +1,6 @@
+Int Fcc_MAIN() ::
+    Byte $VR_VALOR = Byte(200);
+    Bool $VR_RESULTADO = $VR_VALOR > 100;
+    Psh >> $VR_RESULTADO \L;
+    ret 0;
+::EFcc

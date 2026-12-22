@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**271 cenários e 5.891 verificações.** [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**284 cenários e 6.053 verificações.** [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -421,3 +421,21 @@ Revisão local `d368bda8c18b564652804a684db526bf2ec7dd40`. Compilador reconstru�
 - [CEN-269 · Bool · Diagnósticos](cenarios/CEN-269.md) · 13
 - [CEN-270 · Bool · Underflow em callbacks](cenarios/CEN-270.md) · 14
 - [CEN-271 · Bool · Editor e depuração](cenarios/CEN-271.md) · 1
+
+## Byte
+
+Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-003-BYTE.md) · [Matriz cumulativa](byte-matriz.tsv) · [Capturas](evidencias/byte.jsonl). Os 256 valores e os 65.536 pares da campanha complementar não aumentam a contagem oficial.
+
+- [CEN-272 · Byte · Matriz de atribuição](cenarios/CEN-272.md) · 24
+- [CEN-273 · Byte · Matriz de argumentos](cenarios/CEN-273.md) · 24
+- [CEN-274 · Byte · Matriz de retornos](cenarios/CEN-274.md) · 24
+- [CEN-275 · Byte · Exemplos executáveis](cenarios/CEN-275.md) · 3
+- [CEN-276 · Byte · Domínio e fronteiras](cenarios/CEN-276.md) · 12
+- [CEN-277 · Byte · Rejeições de tipos e sintaxe](cenarios/CEN-277.md) · 21
+- [CEN-278 · Byte · Operadores, controle e índices](cenarios/CEN-278.md) · 19
+- [CEN-279 · Byte · Falhas de domínio e aritmética](cenarios/CEN-279.md) · 10
+- [CEN-280 · Byte · Funções e caminhos de retorno](cenarios/CEN-280.md) · 7
+- [CEN-281 · Byte · Bibliotecas nativas](cenarios/CEN-281.md) · 5
+- [CEN-282 · Byte · Underflow e callbacks](cenarios/CEN-282.md) · 11
+- [CEN-283 · Byte · Editor e depuração](cenarios/CEN-283.md) · 1
+- [CEN-284 · Byte · Memória e sanitizers](cenarios/CEN-284.md) · 1
