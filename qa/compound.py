@@ -87,10 +87,28 @@ Psh >> "R"; ret 2;
         ('cell-right','Matrix $VT_A[1][1]={{0}}; $VT_A[0][0]+=Fcc_EXP(-800.0); ret $VT_A[0][0];',True),
         ('array-tag','Double $VR_A[1]={0}; $VR_A[0]+=Fcc_EXP(-800.0); ret $VR_A[0];',True),
         ('index','Int $VR_I=Fcc_EXP(-800.0); Vector $VT_A[1]={0}; $VT_A[$VR_I]+=1; ret 0;',True),
-        ('discard','Double $VR_A=0; $VR_A+=Fcc_EXP(-800.0); ret 0;',False),
-        ('overwrite','Double $VR_A=1e-200; $VR_A*=1e-200; $VR_A=0; ret $VR_A;',False),
+        ('discard','Double $VR_A=0; $VR_A+=Fcc_EXP(-800.0); ret 0;',True),
+        ('overwrite','Double $VR_A=1e-200; $VR_A*=1e-200; $VR_A=0; ret $VR_A;',True),
         ('exact','Double $VR_A=2; $VR_A-=2; ret $VR_A;',False),
-        ('other-cell','Vector $VT_A[2]={0,0}; $VT_A[0]+=Fcc_EXP(-800.0); ret $VT_A[1];',False)]:
+        ('other-cell','Vector $VT_A[2]={0,0}; $VT_A[0]+=Fcc_EXP(-800.0); ret $VT_A[1];',True)]:
         check(316,'uf-'+key,'Psh >> Fcc_NEWTON("Fcc_F",0,1e-8,10);','' if bad else '0',
               2 if bad else 0,'underflow' if bad else None,header='CALL_LIB AKMATH; CALL_LIB AKSOLVER;\n',
               helper='Double Fcc_F(Double $VR_X) :: '+body+' ::EFcc')
+
+    # A nested AKFLUX sample isolates fenv. Only data dependence may carry its mark.
+    for key, body, bad in [
+        ('old','Double $VR_A=LOSS; $VR_A+=1e-120; ret $VR_A;',True),
+        ('rhs','Double $VR_A=0; $VR_A+=LOSS; ret $VR_A;',True),
+        ('vector','Vector $VT_A[1]={LOSS}; $VT_A[0]*=2; ret $VT_A[0];',True),
+        ('array','Double $VR_A[1]={0}; $VR_A[0]+=LOSS; ret $VR_A[0];',True),
+        ('matrix','Matrix $VT_A[1][1]={{0}}; $VT_A[0][0]+=LOSS; ret $VT_A[0][0];',True),
+        ('discard','Double $VR_A=0; $VR_A+=LOSS; ret 0;',False),
+        ('overwrite','Double $VR_A=0; $VR_A+=LOSS; $VR_A=0; ret $VR_A;',False),
+        ('other-cell','Vector $VT_A[2]={0,0}; $VT_A[0]+=LOSS; ret $VT_A[1];',False),
+        ('clean-cell','Matrix $VT_A[1][1]={{0}}; $VT_A[0][0]+=LOSS; $VT_A[0][0]=0; ret $VT_A[0][0];',False),
+        ('control','Double $VR_A=0; $VR_A+=LOSS; IF $VR_A :: ret 1; ::EIF ret 0;',True)]:
+        expr = body.replace('LOSS','Fcc_DERIV("Fcc_IN",0,0.25)')
+        check(317,'nested-'+key,'Psh >> Fcc_NEWTON("Fcc_F",0,1e-8,10);','' if bad else '0',
+              2 if bad else 0,'underflow' if bad else None,header='CALL_LIB AKMATH; CALL_LIB AKSOLVER; CALL_LIB AKFLUX;\n',
+              helper='Double Fcc_IN(Double $VR_T) :: ret 1e300*Fcc_EXP($VR_T-800.0)+1e-120; ::EFcc\n'
+                     'Double Fcc_F(Double $VR_X) :: '+expr+' ::EFcc')

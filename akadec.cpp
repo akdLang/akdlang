@@ -12,6 +12,7 @@
 #include <fstream>
 #include <filesystem>
 #include <set>
+#include <string_view>
 #include <iostream>
 #include <iterator>
 #include <map>
@@ -25,6 +26,9 @@ struct SourceError: runtime_error {
  Token token; string detail;
  SourceError(Token t,string msg,bool found=true):runtime_error("linha "+to_string(t.line)+": "+msg+(found?" (encontrado: "+t.s+")":"")),token(t),detail(msg){}
 };
+static bool compoundToken(const string& s){
+ return s.size()==2 && s[1]=='=' && string_view("+-*/%^").find(s[0])!=string_view::npos;
+}
 vector<Token> lex(const string& src,vector<SourceError>* diagnostics=nullptr) {
  vector<Token> t; size_t i=0; int line=1;
  auto bad=[&](size_t at,size_t len,string msg){throw SourceError({src.substr(at,len),line,false,at,len},msg,false);};
@@ -62,7 +66,7 @@ vector<Token> lex(const string& src,vector<SourceError>* diagnostics=nullptr) {
   if(c=='"'){int l=line; string s; i++; bool done=false; while(i<src.size()){c=src[i++];if(c=='"'){done=true;break;}if(c=='\n')bad(start,i-start-1,"string sem fechamento");if(c=='\\'){if(i>=src.size())break;char d=src[i++];if(d=='n'||d=='L')s+='\n';else if(d=='t')s+='\t';else if(d=='"'||d=='\\')s+=d;else bad(i-2,2,"escape de string invalido");}else s+=c;}if(!done)bad(start,i-start,"string sem fechamento");t.push_back({s,l,true,start,i-start});continue;}
   if(isdigit((unsigned char)c)||(c=='.'&&i+1<src.size()&&isdigit((unsigned char)src[i+1]))){size_t j=i;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;if(i<src.size()&&src[i]=='.'){i++;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;}if(i<src.size()&&(src[i]=='e'||src[i]=='E')){i++;if(i<src.size()&&(src[i]=='+'||src[i]=='-'))i++;size_t k=i;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;if(k==i)bad(j,i-j,"expoente decimal invalido");}t.push_back({src.substr(j,i-j),line,false,j,i-j});continue;}
   if(isalpha((unsigned char)c)||c=='_'||c=='$'){size_t j=i++;while(i<src.size()&&(isalnum((unsigned char)src[i])||src[i]=='_'||src[i]=='$'))i++;t.push_back({src.substr(j,i-j),line,false,j,i-j});continue;}
-  string two=src.substr(i,2);if(two=="::"||two==">>"||two=="<<"||two=="=="||two=="!="||two=="<="||two==">="||two=="++"||two=="--"||two=="&&"||two=="||"||two=="\\L"){t.push_back({two,line,false,i,2});i+=2;continue;}
+  string two=src.substr(i,2);if(compoundToken(two)||two=="::"||two==">>"||two=="<<"||two=="=="||two=="!="||two=="<="||two==">="||two=="++"||two=="--"||two=="&&"||two=="||"||two=="\\L"){t.push_back({two,line,false,i,2});i+=2;continue;}
   if(string(";(),=+-*/%<>!^[]{}").find(c)!=string::npos){t.push_back({string(1,c),line,false,i,1});i++;continue;}
   size_t len=1;while(i+len<src.size()&&((unsigned char)src[i+len]&0xc0)==0x80)len++;
   bad(i,len,"caractere nao reconhecido: "+src.substr(i,len));
@@ -454,7 +458,24 @@ struct Compiler {
   auto element=[&](int i,int j){a.load(v.off);rdi();arg(6,i);arg(2,j);rt(AK_MATADDR);a.emit({0x50});size_t exprpos=p;Ty x=expr();convert(x,D,exprpos);writeValue(true);};
   if(v.ty==V){if(!is("}")){do{if(row>=r)err("inicializadores excedem dimensao");element(row++,0);}while(take(","));}}
   else if(!is("}")){do{if(row>=r)err("inicializadores excedem linhas");need("{");col=0;if(!is("}")){do{if(col>=c)err("inicializadores excedem colunas");element(row,col++);}while(take(","));}need("}");row++;}while(take(","));}need("}");}
- void assignment(){size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
+ void compoundAssignment(const Var& v,bool cell,bool decl,bool forInit){
+  if(decl)err("atribuicao composta invalida em declaracao");
+  if(forInit)err("atribuicao composta invalida na inicializacao de FOR");
+  if(!numeric(v.ty))err("atribuicao composta requer alvo numerico Int, Float ou Double");
+  string op=t[p++].s.substr(0,1);
+  // The checked address stays on the native stack (also an interior GC root).
+  // Read once before evaluating a potentially mutating right operand.
+  readValue(cell);
+  a.emit({0x50});
+  if(tracked)++depth;
+  size_t start=p;
+  Ty right=expr();
+  merge();
+  Ty result=binary(op,v.ty,right);
+  convert(result,v.ty,start,v.typeAt);
+  writeValue(cell);
+ }
+ void assignment(bool forInit=false){size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
   if(decl&&aggregate(ty)&&take("[")){int r=dimension(),c=1;if(ty==M){need("[");c=dimension();}if(r*c>8192)err("limite de 8192 elementos Matrix/Vector");Var v=declare(s,ty,0,declAt);matinit(v,r,c);return;}
   if(decl&&take("[")){if(!numeric(ty))err("array deve ter tipo numerico");string n=t[p].s;if(t[p].literal||n.empty()||n.find_first_not_of("0123456789")!=string::npos||n.size()>5)err("tamanho de array deve ser inteiro constante");int count=stoi(n);if(count<1||count>8192)err("tamanho de array entre 1 e 8192");p++;need("]");Var v=declare(s,ty,count,declAt);
    a.emit({0x48,0x8d,0xbd});a.u32(v.off);a.emit({0x31,0xc0,0xb9});a.u32(count);a.emit({0xf3,0x48,0xab});
@@ -465,7 +486,9 @@ struct Compiler {
     a.emit({0xb9});a.u32(count);a.emit({0xf3,0xaa});
    }
    if(take("=")){need("{");int i=0;if(!is("}")){do{if(i>=count)err("inicializadores excedem tamanho do array");size_t exprpos=p;Ty x=expr();convert(x,ty,exprpos,declAt);directTag(v.off+8*i);a.store(v.off+8*i++);}while(take(","));}need("}");}return;}
-  Var v=decl?declare(s,ty,0,declAt):variable(s);bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);writeValue(cell);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell);}else if(decl){a.imm(0);clean();writeValue(cell);}else err("atribuicao esperada");}
+  Var v=decl?declare(s,ty,0,declAt):variable(s);bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
+  if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
+  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);writeValue(cell);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell);}else if(decl){a.imm(0);clean();writeValue(cell);}else err("atribuicao esperada");}
  // Parse unreachable statements too. Loops may execute zero times.
  bool sequence(){
   bool returns=false;
@@ -493,7 +516,7 @@ struct Compiler {
   }}
  bool stmtImpl(){if(is("DEFINITION"))err("DEFINITION antes das funcoes");if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
   if(is("WHILE")){int start=a.label(),end=a.label();a.mark(start);point();need("WHILE");Ty x=expr();need("::");guard();truth(x);a.jz(end);block("EWHILE");a.jmp(start);a.mark(end);return false;}
-  if(take("FOR")){assignment();need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);block("EFOR");a.jmp(inc);a.mark(end);return false;}
+  if(take("FOR")){assignment(true);need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);block("EFOR");a.jmp(inc);a.mark(end);return false;}
   if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
   if(take("Scn")){need("<<");do{auto v=variable(varIdent());bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
    a.emit({0x50});
