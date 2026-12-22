@@ -1,0 +1,14 @@
+CALL_LIB AKFILE;
+
+Int Fcc_MAIN() ::
+    File $VR_A=Fcc_OPEN("fixture","r");
+    IF $VR_A==NULL ::
+        Psh >> "indisponivel";
+        ret 1;
+    ::EIF
+    File $VR_B=$VR_A;
+    $VR_A=NULL;
+    Psh >> Fcc_READ($VR_B);
+    Fcc_CLOSE($VR_B);
+    ret 0;
+::EFcc

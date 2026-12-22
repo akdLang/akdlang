@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**300 cenários e 6.297 verificações.** [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**304 cenários e 6.343 verificações.** [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -465,3 +465,12 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 - [CEN-298 · VOID · Assinaturas e retornos inválidos](cenarios/CEN-298.md) · 25
 - [CEN-299 · VOID · Callbacks e marcas de underflow](cenarios/CEN-299.md) · 8
 - [CEN-300 · VOID · Editor](cenarios/CEN-300.md) · 1
+
+## NULL
+
+[Relatório](null.md) · [Capturas](evidencias/null.jsonl)
+
+- [CEN-301 · NULL · Igualdade e identidade](cenarios/CEN-301.md) · 15
+- [CEN-302 · NULL · Passagem, cópias e ciclo de vida](cenarios/CEN-302.md) · 8
+- [CEN-303 · NULL · Recursos nulos ou fechados](cenarios/CEN-303.md) · 11
+- [CEN-304 · NULL · Restrições de tipo e ausência](cenarios/CEN-304.md) · 12

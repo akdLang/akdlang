@@ -94,6 +94,8 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 
 ## 5. NULL · CORE-003-16
 
+[Contrato de uso](CORE-003-NULL.md) · [Sondagens e evidências](testes/null.md)
+
 1. **Sintaxe.** `File $VR_F = NULL;`. NULL é uma expressão literal com destino restrito.
 2. **Semântica.** Ausência de identificador de arquivo. Um identificador fechado pode continuar diferente de zero e ser inválido para operações.
 3. **Representação.** Etiqueta interna N, valor zero no slot de File. Não expõe ponteiro.
