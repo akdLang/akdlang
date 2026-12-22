@@ -1,0 +1,10 @@
+VOID Fcc_ECHO(Char $VR_C) ::
+ Psh >> $VR_C;
+ IF $VR_C=='A' :: ret; ::EIF
+ Psh >> "!";
+::EFcc
+Int Fcc_MAIN() ::
+ Fcc_ECHO('A');
+ Fcc_ECHO('B');
+ ret 0;
+::EFcc

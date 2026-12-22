@@ -79,6 +79,13 @@ grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+0000')" qa-results/cobertura/char-debug.e
 grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+1F600')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_S\t3\t"\\xf0\\x9f\\x98\\x80"')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VT_V\t7\t[2 x 1] {128512, 0}')" qa-results/cobertura/char-debug.events
+# VOID returns to the same caller frame after both ret; and fallthrough.
+"$tmp/akadec-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
+printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"
+printf 'AB!' | cmp - "$tmp/void-output"
+awk '$1=="STOP" && $4=="Fcc_MAIN" {if (++n==1) frame=$3; if (frame!=$3) exit 1}
+     $1=="STOP" && $4=="Fcc_ECHO" && $2==2 {calls++}
+     END {if (n!=3 || calls!=2) exit 1}' qa-results/cobertura/void-debug.events
 (cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
