@@ -1537,6 +1537,7 @@ import runpy
 runpy.run_path(str(ROOT/'qa/interplin.py'))['register'](case, cases, expr)
 
 runpy.run_path(str(ROOT/'qa/lagrange.py'))['register'](case, expr)
+runpy.run_path(str(ROOT/'qa/bool.py'))['register'](case)
 
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
