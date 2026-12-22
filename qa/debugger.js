@@ -6,7 +6,7 @@ const {spawn,execFile}=require('child_process');
 const readline=require('readline');
 const {promisify}=require('util');
 const exec=promisify(execFile);
-const types=['Int','Float','Double','Str','File','NULL','Matrix','Vector','Complex','BigInt','BigRat'];
+const types=['Int','Float','Double','Str','File','NULL','Matrix','Vector','Complex','BigInt','BigRat','Bool'];
 // In-process DAP adapter. Native debug executable talks over two private pipes;
 // program stdin/stdout/stderr remain separate.
 class Adapter {
