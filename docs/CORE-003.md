@@ -1,6 +1,14 @@
 # akdLang · CORE-003 · Contrato consolidado do sistema de tipos
 
-**Aprovado pelo responsável do projeto.** O [contrato de Bool](CORE-003-BOOL.md) e seus complementos foram aprovados. A entrega incremental começa por Bool. A aprovação do contrato não equivale à homologação do executável. Os exemplos de sintaxe futura especificam resultados de aceite. Nenhuma palavra foi reservada, nem a gramática executável foi alterada.
+**Aprovado pelo responsável do projeto.** O [contrato de Bool](CORE-003-BOOL.md) e seus complementos foram aprovados. A sequência de entregas começa por Bool. A aprovação do contrato não equivale à homologação do executável. Os exemplos de sintaxe futura especificam resultados de aceite. As alterações executáveis seguem as entregas homologadas abaixo.
+
+## Roadmap de entregas
+
+Bool, Byte e Char estão homologados. O responsável do projeto homologou VOID em `4d1810404007bd69318505d5aff763e702df0995`. O [PR #24](https://github.com/thiagoalanjs/akade-lang/pull/24) foi integrado à develop em [14aeb66](https://github.com/thiagoalanjs/akade-lang/commit/14aeb66ab57964e6be0c0e3b2a4b70dfdd0756f1). O [gate de integração](https://github.com/thiagoalanjs/akade-lang/actions/runs/51151989959) aprovou 6.297 verificações em 300 cenários. A árvore de arquivos é idêntica à homologada. TECH-006 permanece aberta.
+
+A entrega corrente consolida NULL para File (T05). A próxima é DEFINITION (T06), em preparação. EMPTY e STRONG DEFINITION permanecem adiados.
+
+## Base de referência
 
 Referência de compatibilidade em `267554f`, versão `0.1-alpha.6.1`. Aplicam-se o [aceite do CORE-001](CORE-001-ACEITE.md), os [tipos observados](specification/TYPE_SYSTEM.md) e os IDs do [inventário](LANGUAGE_FEATURE_INVENTORY.tsv). Mantêm-se a nomenclatura akdLang, `.akdl` e akdLangc como alvo. A migração de nomes e os demais COREs ficam fora desta entrega.
 
@@ -85,6 +93,8 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 12. **Aceite.** Confirmar comprimento zero para texto vazio, igualdade de File nulo com NULL e falsidade de zero em condição separadamente. Rejeitar uso de EMPTY como tipo ou constante embutida. Reabrir apenas com domínio, representação e consumidores especificados.
 
 ## 5. NULL · CORE-003-16
+
+[Contrato de uso](CORE-003-NULL.md) · [Sondagens e evidências](testes/null.md)
 
 1. **Sintaxe.** `File $VR_F = NULL;`. NULL é uma expressão literal com destino restrito.
 2. **Semântica.** Ausência de identificador de arquivo. Um identificador fechado pode continuar diferente de zero e ser inválido para operações.

@@ -6,6 +6,8 @@
 
 [CORE-003 · VOID](docs/CORE-003-VOID.md) · [Exemplo de procedimento](examples/void-echo.akdl) · [Validação](docs/testes/void.md)\n
 
+[CORE-003 · NULL](docs/CORE-003-NULL.md) · [Exemplo com File](examples/null-file.akdl) · [Validação](docs/testes/null.md)
+
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](AKFLUX.md).
