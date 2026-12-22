@@ -27,6 +27,22 @@ AKADE_COMPILER="$tmp/akadec-cov" ./testar-regressao.sh > qa-results/cobertura/re
 status=0
 python3 qa/suite.py --compiler "$tmp/akadec-cov" --report qa-results/cobertura/execucao > qa-results/cobertura/ampliado.log || status=1
 python3 qa/test-memory.py --compiler "$tmp/akadec-cov" > qa-results/cobertura/memoria.log || status=1
+# Exercise the native debugger through normal process exit so gcov flushes
+# the runtime counters. The editor adapter can terminate a stopped process.
+cat > "$tmp/debug.akd" <<'EOF'
+Int Fcc_MAIN() ::
+ Bool $VR_B;
+ Int $VR_I = 0;
+ $VR_B = TRUE;
+ Psh >> $VR_B;
+ ret 0;
+::EFcc
+EOF
+"$tmp/akadec-cov" --debug "$tmp/debug.akd" -o "$tmp/debug" > qa-results/cobertura/debug.log
+printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/debug" 3<&0 4>qa-results/cobertura/debug.events > "$tmp/stdout"
+test "$(cat "$tmp/stdout")" = 1
+grep -Fxq "$(printf 'VAR\t$VR_B\t11\t0')" qa-results/cobertura/debug.events
+grep -Fxq "$(printf 'VAR\t$VR_B\t11\t1')" qa-results/cobertura/debug.events
 (cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
