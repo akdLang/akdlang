@@ -38,6 +38,27 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  const sym=symbols(advText,advText.indexOf('Psh'));assert.deepEqual(sym.variables.map(v=>v.type),['Complex','BigInt','BigRat']);assert.deepEqual(sym.imports,['AKCOMPLEX','AKMAG']);pass('new type symbols and imports');
  doc=document(advText);pos=doc.positionAt(advText.indexOf('Fcc_BIGINT')+5);assert.ok(providers.hover.provideHover(doc,pos).contents.value.includes('AKMAG'));assert.ok(providers.completion.provideCompletionItems(doc,pos).some(x=>x.label==='Fcc_BIGDECIMAL'));pass('AKMAG documentation and completion');
  init();await req('launch',{program:advanced,stopOnEntry:false});await req('setBreakpoints',{source:{path:advanced},breakpoints:[{line:7}]});i=messages.length;await req('configurationDone');await stoppedAfter(i);vars=await req('variables',{variablesReference:1});assert.equal(vars.variables.find(v=>v.name==='$VR_Z').value,'(3+4i)');assert.equal(vars.variables.find(v=>v.name==='$VR_B').value,'12345678901234567890');assert.equal(vars.variables.find(v=>v.name==='$VR_Q').value,'1/3');assert.equal(vars.variables.find(v=>v.name==='$VR_Q').type,'BigRat');pass('debugger complex and exact number previews');await req('disconnect');adapter.dispose();
+ const boolSource='Bool Fcc_ID(Bool $VR_P) :: ret $VR_P; ::EFcc\nInt Fcc_MAIN() ::\n Bool $VR_B=Fcc_ID(TRUE);\n Psh >> $VR_B;\n ret 0;\n::EFcc\n';
+ const boolPath=path.join(tmp,'bool.akd');
+ await fs.writeFile(boolPath,boolSource);
+ const boolSymbols=symbols(boolSource,boolSource.indexOf('Psh'));
+ assert.equal(boolSymbols.functions.find(f=>f.name==='Fcc_ID').type,'Bool');
+ assert.equal(boolSymbols.variables.find(v=>v.name==='$VR_B').type,'Bool');
+ doc=document(boolSource);
+ assert.ok(providers.completion.provideCompletionItems(doc,doc.positionAt(0)).some(x=>x.label==='Bool'));
+ init();
+ await req('launch',{program:boolPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:boolPath},breakpoints:[{line:4}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ const boolPreview=vars.variables.find(v=>v.name==='$VR_B');
+ assert.equal(boolPreview.type,'Bool');
+ assert.equal(boolPreview.value,'1');
+ pass('Bool symbols completion and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

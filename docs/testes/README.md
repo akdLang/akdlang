@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**262 cenários e 5.412 verificações.** [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**271 cenários e 5.891 verificações.** [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -407,3 +407,17 @@ As fichas numéricas separam o fluxo de entrada padrão dos parâmetros definido
 - [CEN-260 · Propriedades e alias](cenarios/CEN-260.md)
 - [CEN-261 · Dependências em callbacks](cenarios/CEN-261.md)
 - [CEN-262 · Memória e ambiente numérico](cenarios/CEN-262.md)
+
+## Bool
+
+Revisão local `d368bda8c18b564652804a684db526bf2ec7dd40`. Compilador reconstruído com SHA-256 `337f18240993a92df18981718188c8e0634b41feb78385c9d0fdbd336eeb293e`. Capturas com código, entradas e saídas em [bool.jsonl](evidencias/bool.jsonl). Os 20 controles legados estão incluídos uma vez nos 479 casos.
+
+- [CEN-263 · Bool · Compatibilidade legada](cenarios/CEN-263.md) · 20
+- [CEN-264 · Bool · Atribuição](cenarios/CEN-264.md) · 132
+- [CEN-265 · Bool · Argumentos](cenarios/CEN-265.md) · 132
+- [CEN-266 · Bool · Retornos](cenarios/CEN-266.md) · 132
+- [CEN-267 · Bool · Operadores e inicialização](cenarios/CEN-267.md) · 17
+- [CEN-268 · Bool · Condições numéricas](cenarios/CEN-268.md) · 18
+- [CEN-269 · Bool · Diagnósticos](cenarios/CEN-269.md) · 13
+- [CEN-270 · Bool · Underflow em callbacks](cenarios/CEN-270.md) · 14
+- [CEN-271 · Bool · Editor e depuração](cenarios/CEN-271.md) · 1
