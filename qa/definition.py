@@ -128,6 +128,10 @@ def register(case):
         ('return-bad','DEFINITION Text = Str;\n'+main('')+'Text Fcc_BAD() :: ret 1; ::EFcc','Text (Str)'),
         ('later-write','DEFINITION Symbol = Char;\n'+main('Symbol $VR_C; $VR_C=1;'),'Symbol (Char)'),
         ('alias-source','DEFINITION Text = Str;\n'+main('Text $VR_S="a"; Int $VR_I=$VR_S;'),'Text (Str)'),
+        ('source-call','DEFINITION Text = Str;\n'+main('Int $VR_I=Fcc_TEXT(")");')+
+         'Text Fcc_TEXT(Str $VR_S) :: ret $VR_S; ::EFcc','recebido Text (Str)'),
+        ('source-expression','DEFINITION Text = Str;\n'+main('Int $VR_I=Fcc_TEXT()+Fcc_TEXT();')+
+         'Text Fcc_TEXT() :: ret "a"; ::EFcc','recebido Str'),
         ('alias-both','DEFINITION Label = Str; DEFINITION Flag = Bool;\n'+main('Flag $VR_F; Label $VR_L=$VR_F;'),'Label (Str)'),
         ('callback','CALL_LIB AKFLUX; DEFINITION Number = Int;\n'+main('Fcc_DERIV("Fcc_F",0,0.25);')+
          'Double Fcc_F(Number $VR_X) :: ret $VR_X; ::EFcc','Double(Double)')]:
