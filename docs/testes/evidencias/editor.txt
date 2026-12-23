@@ -85,3 +85,11 @@ PASS: radix invalid digit
 PASS: radix invalid suffix
 PASS: radix empty
 PASS: radix overflow
+PASS: control flow valid
+PASS: BREAK outside loop
+PASS: SWITCH type
+PASS: duplicate CASE
+PASS: ECASE delimiter
+PASS: EDO semicolon
+PASS Akade do while
+PASS Akade switch
