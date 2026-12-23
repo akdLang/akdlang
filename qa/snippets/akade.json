@@ -163,5 +163,33 @@
       "$0"
     ],
     "description": "Importar biblioteca implementada"
+  },
+  "Akade do while": {
+    "prefix": [
+      "do",
+      "DO"
+    ],
+    "body": [
+      "DO ::",
+      "    $0",
+      "::EDO WHILE ${1:FALSE};"
+    ],
+    "description": "Laço com teste no final"
+  },
+  "Akade switch": {
+    "prefix": [
+      "switch",
+      "SWITCH"
+    ],
+    "body": [
+      "SWITCH ${1:1} ::",
+      "    CASE ${2:1} ::",
+      "        $0",
+      "    ::ECASE",
+      "    DEFAULT ::",
+      "    ::ECASE",
+      "::ESWITCH"
+    ],
+    "description": "Seleção por constantes Int ou Char"
   }
 }

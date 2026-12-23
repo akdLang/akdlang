@@ -41,7 +41,9 @@ function explain(d) {
     else if(m.includes('expoente decimal')) {code='AKD104';category='Lexico';hint='Use um expoente com digitos, por exemplo 1.2e-3.';}
     else if(m.includes('literal inteiro invalido')) {code='AKD105';category='Lexico';hint='Use 0x com digitos hexadecimais ou 0b com 0 e 1, sem separadores nem sufixos.';}
     else if(m.includes('literal inteiro fora do intervalo')) {code='AKD106';category='Lexico';hint='A magnitude maxima do literal Int e 0x7FFFFFFFFFFFFFFF. O sinal e um operador separado.';}
-    else if(expected){code='AKD201';category='Sintaxe';hint=({'>>':'Psh deve ser seguido por >>.','<<':'Scn deve ser seguido por <<.',';':'Finalize a instrucao anterior com ponto e virgula.','::':'Use :: para delimitar o bloco.','EFcc':'Feche a funcao com ::EFcc.','EIF':'Feche a condicao com ::EIF.','EFOR':'Feche o laco com ::EFOR.','EWHILE':'Feche o laco com ::EWHILE.'})[expected[1]]||`Verifique a presenca de '${expected[1]}' na estrutura atual.`;}
+    else if(expected){code='AKD201';category='Sintaxe';hint=({'>>':'Psh deve ser seguido por >>.','<<':'Scn deve ser seguido por <<.',';':'Finalize a instrucao anterior com ponto e virgula.','::':'Use :: para delimitar o bloco.','EFcc':'Feche a funcao com ::EFcc.','EIF':'Feche a condicao com ::EIF.','EFOR':'Feche o laco com ::EFOR.','EWHILE':'Feche o laco com ::EWHILE.','EDO':'Feche o corpo do DO com ::EDO WHILE condicao;.','ECASE':'Feche cada CASE ou DEFAULT com ::ECASE.','ESWITCH':'Feche a selecao com ::ESWITCH.'})[expected[1]]||`Verifique a presenca de '${expected[1]}' na estrutura atual.`;}
+    else if(m.includes('fora de laco')){code='AKD309';category='Semantica';hint='BREAK e CONTINUE so valem dentro de FOR, WHILE ou DO. Um SWITCH sozinho nao e um laco.';}
+    else if(/\b(?:SWITCH|CASE|DEFAULT)\b/.test(m)){code='AKD310';category='Semantica';hint='SWITCH aceita Int ou Char. Use constantes do mesmo tipo sem repeticao, e DEFAULT opcional por ultimo.';}
     else if(m.includes('identificador')){code='AKD202';category='Sintaxe';hint='Use $VR_ para escalares/arrays legados, $VT_ (maiusculas) para Matrix/Vector e Fcc_ para funcoes.';}
     else if(m.includes('instrucao nao suportada')||m.includes('expressao numerica esperada')||m.includes('tipo esperado')){code='AKD203';category='Sintaxe';hint='Verifique palavras-chave, operadores e delimitadores; a Akade diferencia maiusculas e minusculas.';}
     else if(m.includes('variavel nao declarada')){code='AKD301';category='Semantica';hint='Declare a variavel antes do uso e confira sua grafia e seu prefixo.';}
@@ -58,7 +60,7 @@ function suggestedFix(text,d) {
     const span=sourceOffsets(text,d); if(!span)return null;
     const [start,end]=span, actual=text.slice(start,end);
     if(d.message==="esperado ';'"&&start===end)return {start,end,replacement:';',title:'Inserir ponto e virgula'};
-    if(d.message.startsWith('caractere nao reconhecido')&&actual===':'&&/^E(?:Fcc|IF|FOR|WHILE)\b/.test(text.slice(end)))return {start,end,replacement:'::',title:'Corrigir delimitador para ::'};
+    if(d.message.startsWith('caractere nao reconhecido')&&actual===':'&&/^E(?:Fcc|IF|FOR|WHILE|DO|CASE|SWITCH)\b/.test(text.slice(end)))return {start,end,replacement:'::',title:'Corrigir delimitador para ::'};
     if(d.message==="esperado '>>'"&&actual==='>')return {start,end,replacement:'>>',title:'Corrigir operador Psh >>'};
     if(d.message==="esperado '<<'"&&actual==='<')return {start,end,replacement:'<<',title:'Corrigir operador Scn <<'};
     const lib=d.message.match(/; importe CALL_LIB (AKMATH|AKFILE|AKTRIX|AKSTAT|AKRAND|AKPROB|AKFLUX|AKSOLVER|AKCOMPLEX|AKMAG);$/);

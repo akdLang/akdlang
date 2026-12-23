@@ -110,6 +110,32 @@ expected=[(2,"ret em VOID exige apenas ';'"), (5,"chamada VOID sem valor: use co
 if [(d["line"],d["message"]) for d in items]!=expected:
     raise SystemExit("Diagnósticos VOID divergentes: "+repr(items))
 CHECK
+# A missing semicolon must not hide the statement on the following line.
+cat > "$tmp/control-invalid.akdl" <<'EOF'
+Int Fcc_MAIN() ::
+ Psh >> 1
+ BREAK;
+ Psh >> 2
+ SWITCH 1 ::
+  CASE 1 :: Psh >> $VR_Q; ::ECASE
+ ::ESWITCH
+ CONTINUE;
+ ret 0;
+::EFcc
+EOF
+rc=0
+"$tmp/akadec-cov" --check-all "$tmp/control-invalid.akdl" >qa-results/cobertura/control-invalid.log 2>&1 || rc=$?
+test "$rc" = 1
+python3 - <<'CHECK'
+import json
+from pathlib import Path
+lines=Path('qa-results/cobertura/control-invalid.log').read_text().splitlines()
+items=[json.loads(line[9:]) for line in lines if line.startswith("AKD_DIAG ")]
+expected=[(2,"esperado ';'"), (3,"BREAK fora de laco"), (4,"esperado ';'"),
+          (6,"variavel nao declarada: $VR_Q"), (8,"CONTINUE fora de laco")]
+if [(d["line"],d["message"]) for d in items]!=expected:
+    raise SystemExit("Diagnósticos de controle divergentes: "+repr(items))
+CHECK
 (cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
