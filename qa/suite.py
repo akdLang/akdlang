@@ -1553,6 +1553,7 @@ case('escopo','core005_isolamento', 'Int $VR_X=7; '+expr('Fcc_LOCAL(3)')+' '+exp
 case('escopo','core005_reinicializacao',expr('Fcc_LOCAL()')+' '+expr('Fcc_LOCAL()'),extra='Int Fcc_LOCAL() :: Int $VR_X; $VR_X++; ret $VR_X; ::EFcc',expected='1\n1\n')
 reject('core005_fora_funcao',expr('$VR_X'),'variavel nao declarada',extra='Int Fcc_LOCAL() :: Int $VR_X=1; ret $VR_X; ::EFcc')
 reject('core005_parametro_duplicado',expr('Fcc_LOCAL(1)'),'variavel duplicada',extra='Int Fcc_LOCAL(Int $VR_X) :: Int $VR_X; ret $VR_X; ::EFcc')
+runpy.run_path(str(ROOT/'qa/constenum.py'))['register'](case)
 
 
 def run(c):

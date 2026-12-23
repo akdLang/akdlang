@@ -93,3 +93,15 @@ PASS: ECASE delimiter
 PASS: EDO semicolon
 PASS Akade do while
 PASS Akade switch
+PASS: Sprint 02 valid
+PASS: unterminated comment
+PASS: CONST changed
+PASS: CONST expression
+PASS: CONST semicolon
+PASS: ENUM repeated value
+PASS: ENUM to Int
+PASS: ENUM CASE type
+PASS: EENUM delimiter
+PASS: ENUM CONST and block comment symbols
+PASS Akade const
+PASS Akade enum

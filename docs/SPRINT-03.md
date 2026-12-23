@@ -28,7 +28,7 @@ SWITCH $VR_N ::
 - Só o bloco correspondente executa. Não há passagem para o CASE seguinte.
 - DEFAULT é opcional, único e vem por último. Sem correspondência e sem DEFAULT, a execução continua depois de `::ESWITCH`.
 
-Como nos literais de [CORE-004](CORE-004-O4.md), a magnitude máxima é 2⁶³−1. O valor −2⁶³ não pode ser escrito em um CASE. ENUM será tratado quando o tipo existir.
+Como nos literais de [CORE-004](CORE-004-O4.md), a magnitude máxima é 2⁶³−1. O valor −2⁶³ não pode ser escrito em um CASE. A [Sprint 02](SPRINT-02.md) acrescenta ENUM ao SWITCH e CONST ao CASE.
 
 ## BREAK e CONTINUE
 

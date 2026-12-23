@@ -36,6 +36,13 @@ vector<Token> lex(const string& src,vector<SourceError>* diagnostics=nullptr) {
  while(i<src.size()) { char c=src[i]; if(isspace((unsigned char)c)){if(c=='\n')line++;i++;continue;}
   if(src.compare(i,2,"//")==0){while(i<src.size()&&src[i]!='\n')i++;continue;}
   size_t start=i;try{
+  if(src.compare(i,2,"/*")==0){
+   size_t close=src.find("*/",i+2);
+   if(close==string::npos)bad(i,2,"comentario sem fechamento");
+   line+=count(src.begin()+i,src.begin()+close,'\n');
+   i=close+2;
+   continue;
+  }
   if(c=='\''){
    ++i;
    uint32_t cp=0;
@@ -87,6 +94,7 @@ vector<Token> lex(const string& src,vector<SourceError>* diagnostics=nullptr) {
   bad(i,len,"caractere nao reconhecido: "+src.substr(i,len));
  }catch(const SourceError& e){if(!diagnostics)throw;diagnostics->push_back(e);if(diagnostics->size()>=20)break;
   if(src[start]=='"'||src[start]=='\''){i=start;while(i<src.size()&&src[i]!='\n')i++;}
+  else if(src.compare(start,2,"/*")==0)i=src.size(); // the rest is comment text
   else i=max(start+1,e.token.offset+e.token.length);
  }
  } t.push_back({"<EOF>",line,false,src.size(),0});return t;
@@ -104,7 +112,8 @@ struct Asm {
  void finish(){for(auto& d:data){mark(d.first);b.insert(b.end(),d.second.begin(),d.second.end());}for(auto f:fix){if(labels[f.id]<0)throw runtime_error("rotulo nao resolvido");patch(f.at,labels[f.id]-f.at-4);}}
 };
 struct Compiler {
- enum Ty{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN}; struct Var{int off;Ty ty;int count=0;size_t typeAt=string::npos;};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
+ // Each ENUM of the program is the type ENUM+k, in declaration order.
+ enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM}; struct Var{int off;Ty ty;int count=0;size_t typeAt=string::npos;size_t literalAt=string::npos;bool constant()const{return literalAt!=string::npos;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
  vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;bool solver=false,flux=false,math=false,files=false,trix=false,statlib=false,randlib=false,problib=false,complexlib=false,maglib=false;
  bool recover=false,debug=false; int currentLine=1; string sourceName,functionName; vector<SourceError> errors; set<int> debugLines;
  Compiler(string s,bool recovery=false,bool debugging=false,string source=""):recover(recovery),debug(debugging),sourceName(source){t=lex(s,recovery?&errors:nullptr);}
@@ -113,7 +122,7 @@ struct Compiler {
   // All live generated operands are in stack slots at statement boundaries.
   // Avoid the runtime call entirely unless the allocation threshold was met.
   int skip=a.label();a.emit({0x49,0xba});a.u64(AK_GC_PENDING);a.emit({0x49,0x83,0x3a,0x00});a.jz(skip);a.emit({0x48,0x89,0xe7});rt(AK_GC_POINT);a.mark(skip);
-  if(!debug)return;debugLines.insert(currentLine);string desc=functionName+"\n";for(auto& kv:vars)desc+=kv.first+" "+to_string(kv.second.off)+" "+to_string(kv.second.ty)+" "+to_string(kv.second.count)+"\n";strlit(desc);rsi();a.emit({0x48,0x89,0xea});arg(7,currentLine);rt(AK_DEBUG_POINT);}
+  if(!debug)return;debugLines.insert(currentLine);string desc=functionName+"\n";for(auto& kv:vars)desc+=kv.first+" "+to_string(kv.second.off)+" "+to_string(min(kv.second.ty,ENUM))+" "+to_string(kv.second.count)+"\n";strlit(desc);rsi();a.emit({0x48,0x89,0xea});arg(7,currentLine);rt(AK_DEBUG_POINT);}
 
  bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
  [[noreturn]] void errAt(size_t pos,string s){throw SourceError(t.at(min(pos,t.size()-1)),s);}
@@ -122,6 +131,10 @@ struct Compiler {
  struct Alias { Ty base; size_t declaration; };
  map<string,Alias> aliases;
  set<string> imports;
+ vector<string> enums;
+ struct EnumValue { Ty ty; int64_t ordinal; };
+ map<string,EnumValue> enumValues;
+ map<string,Ty> enumTypes;
  const Ty* resolveType(){
   static const map<string,Ty> types={{"Char",CHAR},{"Byte",BYTE},{"Bool",BOOL},{"Int",I},{"Float",F},{"Double",D},{"Str",S},{"File",H},{"Matrix",M},{"Vector",V},{"Complex",C},{"BigInt",B},{"BigRat",Q}};
   if(t[p].literal)return nullptr;
@@ -129,7 +142,9 @@ struct Compiler {
   auto base=types.find(name);
   if(base!=types.end())return &base->second;
   auto alias=aliases.find(name);
-  return alias==aliases.end()?nullptr:&alias->second.base;
+  if(alias!=aliases.end())return &alias->second.base;
+  auto own=enumTypes.find(name);
+  return own==enumTypes.end()?nullptr:&own->second;
  }
  bool isType(){return resolveType()!=nullptr;}
  Ty type(){
@@ -139,25 +154,50 @@ struct Compiler {
   ++p;
   return *ty;
  }
+ // Shared by DEFINITION, ENUM and the ENUM values: one namespace, one spelling.
+ string newName(const string& kind){
+  static const set<string> reserved={"CONST","ENUM","EENUM","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
+  const string& name=t[p].s;
+  bool valid=!t[p].literal && name[0]>='A' && name[0]<='Z' &&
+    name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos;
+  if(!valid || isType() || enumValues.count(name) || reserved.count(name) || name.rfind("Fcc_",0)==0 || imports.count(name) ||
+     (math && (is("MATH")||is("AKMATH")||is("PI")||is("E"))) || (files && (is("FILE")||is("AKFILE"))))
+   err("nome de "+kind+" invalido ou reservado: "+name);
+  ++p;
+  return name;
+ }
+ void definition(){
+  size_t at=p;
+  if(aliases.count(t[p].s))err("alias duplicado: "+t[p].s);
+  string name=newName("DEFINITION");
+  need("=");
+  if(!isType())err("base de DEFINITION deve ser tipo declaravel ou alias anterior");
+  Ty base=type();
+  need(";");
+  aliases.emplace(name,Alias{base,at});
+ }
+ void enumeration(){
+  if(enumTypes.count(t[p].s))err("ENUM duplicado: "+t[p].s);
+  string name=newName("ENUM");
+  Ty ty=Ty(ENUM+enums.size());
+  enums.push_back(name);
+  enumTypes.emplace(name,ty);
+  need("::");
+  int64_t ordinal=0;
+  do{
+   if(enumValues.count(t[p].s))err("valor de ENUM repetido: "+t[p].s);
+   string value=newName("valor de ENUM");
+   enumValues.emplace(value,EnumValue{ty,ordinal++});
+  }while(take(","));
+  need("::");need("EENUM");
+ }
  void definitions(){
-  static const set<string> reserved={"VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
-  while(take("DEFINITION")){
-   size_t at=p;
-   const string& name=t[p].s;
-   if(aliases.count(name))err("alias duplicado: "+name);
-   bool valid=!t[p].literal && name[0]>='A' && name[0]<='Z' &&
-     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos;
-   if(!valid || isType() || reserved.count(name) || name.rfind("Fcc_",0)==0 || imports.count(name) ||
-      (math && (is("MATH")||is("AKMATH")||is("PI")||is("E"))) || (files && (is("FILE")||is("AKFILE"))))
-    err("nome de DEFINITION invalido ou reservado: "+name);
-   ++p;
-   need("=");
-   if(!isType())err("base de DEFINITION deve ser tipo declaravel ou alias anterior");
-   Ty base=type();
-   need(";");
-   aliases.emplace(name,Alias{base,at});
+  for(;;){
+   if(take("DEFINITION"))definition();
+   else if(take("ENUM"))enumeration();
+   else break;
   }
-  if(is("CALL_LIB"))err("CALL_LIB antes de DEFINITION");
+  if(is("CALL_LIB"))err("CALL_LIB antes de DEFINITION e ENUM");
  }
  string displayType(Ty ty,size_t at){
   if(at<t.size()){
@@ -168,6 +208,7 @@ struct Compiler {
  }
 
  Var variable(string s){auto i=vars.find(s);if(i==vars.end())errAt(p?p-1:0,"variavel nao declarada: "+s);return i->second;}
+ Var writable(string s){Var v=variable(s);if(v.constant())errAt(p-1,"CONST nao pode ser alterada: "+s);return v;}
  Var declare(string s,Ty ty,int count=0,size_t at=string::npos){if(vars.count(s))err("variavel duplicada: "+s);if(slots+max(1,count)>16384)err("limite de memoria local excedido");slots+=max(1,count);return vars[s]={-8*slots,ty,count,at};}
  // Emit a second entry only for functions reachable from a numerical
  // callback. The normal function still uses the original stack convention.
@@ -261,7 +302,7 @@ struct Compiler {
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
   location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.u64(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
- static string tyName(Ty ty){const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
+ string tyName(Ty ty){if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
  void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to|| (from==N&&to==H))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
    if(start<p && !t[start].literal){
@@ -430,8 +471,19 @@ struct Compiler {
   if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");return x;}if(take("TRUE")){a.imm(1);return BOOL;}if(take("FALSE")){a.imm(0);return BOOL;}
   if(math&&(is("PI")||is("E"))){bool pi=take("PI");if(!pi)need("E");a.imm(bits(pi?3.14159265358979323846:2.71828182845904523536));return D;}
   if(!t[p].literal&&!t[p].s.empty()&&(isdigit((unsigned char)t[p].s[0])||t[p].s[0]=='.')){string s=t[p++].s;size_t n=0;if(s.find_first_of(".eE")!=string::npos){double x;try{x=stod(s,&n);}catch(...){err("decimal fora do intervalo");}if(n!=s.size()||!isfinite(x))err("decimal invalido");a.imm(bits(x));return D;}long long x;try{x=stoll(s,&n);}catch(...){err("inteiro fora do intervalo");}if(n!=s.size())err("inteiro invalido");a.imm(x);return I;}
-  if(varToken()){auto v=variable(varIdent());Ty ty=address(v);readValue(aggregate(v.ty)&&ty==D);return ty;}
-  if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=variable(ident("$VR_"));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
+  if(!t[p].literal && enumValues.count(t[p].s)){
+   const EnumValue& value=enumValues.at(t[p++].s);
+   a.imm(value.ordinal);
+   return value.ty;
+  }
+  if(varToken()){auto v=variable(varIdent());
+   if(v.constant()){
+    if(is("["))err("variavel nao e array");
+    size_t next=p;p=v.literalAt;constantValue(v);p=next;
+    return v.ty;
+   }
+   Ty ty=address(v);readValue(aggregate(v.ty)&&ty==D);return ty;}
+  if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=writable(ident("$VR_"));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
    if(flux&&(s=="Fcc_INTERPLIN"||s=="Fcc_LAGRANGE"))return interpolationCall(s=="Fcc_LAGRANGE");
    if(flux&&fluxOps.count(s))return numericalCall(fluxOps.at(s),false);
    if(solver&&s=="Fcc_NEWTONSYSTEM")return systemCall();
@@ -450,9 +502,52 @@ struct Compiler {
   }
   err("expressao numerica esperada");}
  Ty power(){Ty x=primary();if(take("^")){a.emit({0x50});if(tracked)++depth;Ty y=unary();merge();return binary("^",x,y);}return x;}
- Ty unary(){if(take("-")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");if(x==I){rdi();rt(AK_INEG);}else{a.emit({0x48,0xb9});a.u64(1ULL<<63);a.emit({0x48,0x31,0xc8});}return x;}if(take("+")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");return x;}if(take("!")){Ty x=unary();truth(x);a.boolean(0x94);return BOOL;}return power();}
+ void negate(Ty x){if(x==I){rdi();rt(AK_INEG);}else{a.emit({0x48,0xb9});a.u64(1ULL<<63);a.emit({0x48,0x31,0xc8});}}
+ // One literal of the declared type, with an optional sign for numbers. An Int
+ // literal also initializes Float and Double. Leaves the value in RAX.
+ void constantValue(const Var& v){
+  Ty ty=v.ty;
+  size_t at=p;
+  bool negative=numeric(ty)&&take("-");
+  if(numeric(ty)&&!negative)take("+");
+  const Token& token=t[p];
+  bool number=!token.literal&&(isdigit((unsigned char)token.s[0])||token.s[0]=='.');
+  bool real=number&&token.radixValue<0&&token.s.find_first_of(".eE")!=string::npos;
+  bool valid=false;
+  if(numeric(ty))valid=number&&!(ty==I&&real);
+  else if(ty==BOOL)valid=is("TRUE")||is("FALSE");
+  else if(ty==CHAR)valid=token.scalar>=0;
+  else if(ty==S)valid=token.literal&&token.scalar<0;
+  else{
+   auto value=enumValues.find(token.s);
+   valid=!token.literal&&value!=enumValues.end()&&value->second.ty==ty;
+  }
+  if(!valid)errAt(at,"CONST exige valor literal "+tyName(ty));
+  Ty from=primary();
+  if(!t[p].literal&&string_view("+-*/%^<>=!&|").find(t[p].s[0])!=string_view::npos)
+   errAt(at,"CONST exige valor literal, sem expressao");
+  if(negative)negate(from);
+  convert(from,ty);
+ }
+ // The slot only serves the debugger. Reads repeat the literal, so the value
+ // holds even when the declaration sits in a branch that did not run.
+ void constantDeclaration(){
+  size_t at=p;
+  Ty ty=type();
+  if(!numeric(ty)&&ty!=BOOL&&ty!=CHAR&&ty!=S&&ty<ENUM)
+   errAt(at,"CONST requer Int, Float, Double, Bool, Char, Str ou ENUM, recebido "+displayType(ty,at));
+  string name=typedIdent(ty);
+  Var v=declare(name,ty,0,at);
+  need("=");
+  vars.at(name).literalAt=p;
+  constantValue(v);
+  directTag(v.off);
+  a.store(v.off);
+ }
+ Ty unary(){if(take("-")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");negate(x);return x;}if(take("+")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");return x;}if(take("!")){Ty x=unary();truth(x);a.boolean(0x94);return BOOL;}return power();}
  Ty binary(const string& op,Ty l,Ty r){l=promoted(l);r=promoted(r);bool cmp=op=="=="||op=="!="||op=="<"||op=="<="||op==">"||op==">=";
   if(cmp&&l==CHAR&&r==CHAR)l=r=I; // ordinal comparisons only
+  if((op=="=="||op=="!=")&&l>=ENUM&&l==r)l=r=I; // identity within one ENUM
   Ty ty=max(l,r);
   if(!numeric(l)||!numeric(r)){
    if(l==S&&r==S&&(op=="+"||op=="=="||op=="!=")){rsi();a.emit({0x5f});arg(2,op=="+"?0:op=="=="?1:2);rt(AK_STRING);return op=="+"?S:BOOL;}
@@ -502,7 +597,7 @@ struct Compiler {
     a.emit({0xb9});a.u32(count);a.emit({0xf3,0xaa});
    }
    if(take("=")){need("{");int i=0;if(!is("}")){do{if(i>=count)err("inicializadores excedem tamanho do array");size_t exprpos=p;Ty x=expr();convert(x,ty,exprpos,declAt);directTag(v.off+8*i);a.store(v.off+8*i++);}while(take(","));}need("}");}return;}
-  Var v=decl?declare(s,ty,0,declAt):variable(s);bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
+  Var v=decl?declare(s,ty,0,declAt):writable(s);bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
   if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
   if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);writeValue(cell);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell);}else if(decl){a.imm(0);clean();writeValue(cell);}else err("atribuicao esperada");}
  // Innermost loop last. SWITCH does not add an entry, so BREAK inside a CASE
@@ -539,6 +634,21 @@ struct Compiler {
  // expressions, so the magnitude is limited to INT64_MAX.
  int64_t caseConstant(Ty ty){
   size_t at=p;
+  if(varToken()){
+   auto constant=vars.find(t[p].s);
+   if(constant!=vars.end()&&constant->second.constant()&&constant->second.ty==ty){
+    p=constant->second.literalAt;
+    int64_t value=caseConstant(ty);
+    p=at+1;
+    return value;
+   }
+  }
+  if(ty>=ENUM){
+   auto value=enumValues.find(t[p].s);
+   if(t[p].literal||value==enumValues.end()||value->second.ty!=ty)err("CASE requer valor de ENUM "+tyName(ty));
+   ++p;
+   return value->second.ordinal;
+  }
   if(ty==CHAR){
    if(t[p].scalar<0)err("CASE requer constante Char");
    return t[p++].scalar;
@@ -558,7 +668,7 @@ struct Compiler {
  bool switchBody(){
   size_t start=p;
   Ty ty=expr();
-  if(ty!=I&&ty!=CHAR)errAt(start,"SWITCH requer Int ou Char, recebido "+tyName(ty));
+  if(ty!=I&&ty!=CHAR&&ty<ENUM)errAt(start,"SWITCH requer Int ou Char, recebido "+tyName(ty)+" (ENUM tambem e aceito)");
   need("::");guard();
   // The value stays in RAX along the chain of comparisons. A matching body
   // may clobber it because it always leaves through end.
@@ -594,7 +704,7 @@ struct Compiler {
   return word(words);
  }
  bool simple(){
-  static const set<string> words={"Psh","Scn","ret","BREAK","CONTINUE"};
+  static const set<string> words={"Psh","Scn","ret","BREAK","CONTINUE","CONST"};
   return word(words);
  }
  // Parse unreachable statements too. WHILE and FOR may execute zero times.
@@ -622,14 +732,14 @@ struct Compiler {
    if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";"))p++;if(is(";"))p++;if(p==start)throw;return false;
   }}
- bool stmtImpl(){if(is("DEFINITION"))err("DEFINITION antes das funcoes");if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
+ bool stmtImpl(){if(is("DEFINITION")||is("ENUM"))err(t[p].s+" antes das funcoes");if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
   if(is("WHILE")){int start=a.label(),end=a.label();a.mark(start);point();need("WHILE");Ty x=expr();need("::");guard();truth(x);a.jz(end);loopBody(start,end,"EWHILE");a.jmp(start);a.mark(end);return false;}
   if(take("FOR")){assignment(true);need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);loopBody(inc,end,"EFOR");a.jmp(inc);a.mark(end);return false;}
   if(take("DO")){need("::");return doLoop();}
   if(take("SWITCH"))return switchBody();
   if(is("BREAK")||is("CONTINUE")){loopJump();return false;}
-  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
-  if(take("Scn")){need("<<");do{auto v=variable(varIdent());bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
+  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(x>=ENUM)err("Psh nao imprime ENUM: "+tyName(x));rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
+  if(take("Scn")){need("<<");do{auto v=writable(varIdent());bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
    a.emit({0x50});
    if(v.ty==CHAR)rt(AK_CHAR_INPUT);
    else{arg(7,v.ty);rt(AK_INPUT);}
@@ -646,6 +756,7 @@ struct Compiler {
    return true;
   }
   if(is("VOID"))err("VOID apenas como retorno de funcao");
+  if(take("CONST")){constantDeclaration();need(";");return false;}
   if(isType()||varToken()){assignment();need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
    auto it=funcs.find(t[p].s);
@@ -657,7 +768,7 @@ struct Compiler {
   }
   err("instrucao nao suportada");
  }
- Ty returnType(){if(is("DEFINITION"))err("DEFINITION antes das funcoes");return take("VOID")?VOID_RETURN:type();}
+ Ty returnType(){if(is("DEFINITION")||is("ENUM"))err(t[p].s+" antes das funcoes");if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
  void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=ident("Fcc_");if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||(solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p);Ty argTy=type();args.push_back(argTy);typedIdent(argTy);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
  void function(){size_t start=p;temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=0;vector<Var> params;need("(");if(!is(")")){do{Ty ty=type();params.push_back(declare(typedIdent(ty),ty,0,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(size_t i=0;i<params.size();i++){a.load(16+8*(params.size()-1-i));a.store(params[i].off);
    if(tracked){
@@ -665,7 +776,7 @@ struct Compiler {
     a.emit({0x48,0x8d,0x8d});a.u32(params[i].off);localTag(true);
    }}
   bool returns=block("EFcc");
-  if((retTy==BOOL||retTy==BYTE||retTy==CHAR)&&!returns)errAt(start,"retorno "+displayType(retTy,start)+" obrigatorio em todos os caminhos");
+  if((retTy==BOOL||retTy==BYTE||retTy==CHAR||retTy>=ENUM)&&!returns)errAt(start,"retorno "+displayType(retTy,start)+" obrigatorio em todos os caminhos");
   if(retTy!=VOID_RETURN){a.imm(0);if(tracked)a.emit({0x31,0xd2});}
   a.emit({0xc9,0xc3});int bytes=(slots*8+15)&~15;finishFrame(bytes);a.patch(frame,bytes);a.patch(zeroCount,bytes/8);}
  vector<uint8_t> compile(){if(!errors.empty())return {};while(take("CALL_LIB")){imports.insert(t[p].s);if(take("MATH")||take("AKMATH"))math=true;else if(take("FILE")||take("AKFILE"))files=true;else if(take("AKTRIX"))trix=true;else if(take("AKSOLVER"))solver=true;else if(take("AKFLUX"))flux=true;else if(take("AKSTAT"))statlib=true;else if(take("AKRAND"))randlib=true;else if(take("AKPROB"))problib=true;else if(take("AKCOMPLEX"))complexlib=true;else if(take("AKMAG"))maglib=true;else err("biblioteca desconhecida");need(";");}definitions();signatures();if(!funcs.count("Fcc_MAIN")||funcs.at("Fcc_MAIN").ty!=I||!funcs.at("Fcc_MAIN").args.empty())err("Int Fcc_MAIN sem argumentos obrigatoria");strlit(sourceName);a.emit({0x49,0xba});a.u64(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.u64(AK_STACK_TOP);a.emit({0x49,0x89,0x22});a.jmp(funcs.at("Fcc_MAIN").label);while(!is("<EOF>"))function();

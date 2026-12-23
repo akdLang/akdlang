@@ -1,0 +1,33 @@
+/* Comentário de bloco, CONST e ENUM.
+   O primeiro fechamento encerra o comentário: ele não aninha. */
+ENUM Cor ::
+    VERMELHO, VERDE, AZUL
+::EENUM
+
+Cor Fcc_PROXIMA(Cor $VR_C) ::
+    SWITCH $VR_C ::
+        CASE VERMELHO :: ret VERDE; ::ECASE
+        CASE VERDE :: ret AZUL; ::ECASE
+        DEFAULT :: ret VERMELHO; ::ECASE
+    ::ESWITCH
+::EFcc
+
+Int Fcc_MAIN() ::
+    CONST Int $VR_MAX = 10;
+    CONST Cor $VR_PARADA = AZUL;
+    Int $VR_N = 0;
+    Cor $VR_C = VERDE;
+    WHILE $VR_N < $VR_MAX ::
+        $VR_N++;
+        SWITCH $VR_C ::
+            CASE $VR_PARADA ::
+                Psh >> "azul no passo " >> $VR_N \L;
+                BREAK;
+            ::ECASE
+            DEFAULT ::
+                $VR_C = Fcc_PROXIMA($VR_C);
+            ::ECASE
+        ::ESWITCH
+    ::EWHILE
+    ret 0;
+::EFcc

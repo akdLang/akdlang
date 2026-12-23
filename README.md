@@ -6,6 +6,8 @@
 
 [CORE-003 · VOID](docs/CORE-003-VOID.md) · [Exemplo de procedimento](examples/void-echo.akdl) · [Validação](docs/testes/void.md)\n
 
+[Sprint 02 · Comentários de bloco, CONST e ENUM](docs/SPRINT-02.md) · [Exemplo](examples/const-enum.akdl) · [Validação](docs/testes/constenum.md)
+
 [Sprint 03 · DO/WHILE, SWITCH, BREAK e CONTINUE](docs/SPRINT-03.md) · [Exemplo](examples/controle-fluxo.akdl) · [Validação](docs/testes/controlflow.md)
 
 [CORE-004 · Literais hexadecimais e binários](docs/CORE-004-O4.md) · [Exemplo](examples/literals.akdl) · [Validação](docs/testes/literals.md)
@@ -243,7 +245,7 @@ Int Fcc_MAIN () ::
 - `Psh >>` para expressões ou literais de texto; encadeamento `>>`; `\L` nova linha.
 - `Scn << $VR_X;` para ler valores numéricos, aceita encadeamento `<<`; entrada
   inválida, ausente ou decimal não finita encerra com código 2.
-- `//` comentários; `++` e `--` como instruções; `ret` retorna da função.
+- `//` comentários de linha; `/* */` comentários de bloco, sem aninhamento; `++` e `--` como instruções; `ret` retorna da função.
 
 ## Biblioteca AKMATH
 

@@ -79,6 +79,21 @@ grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+0000')" qa-results/cobertura/char-debug.e
 grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+1F600')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_S\t3\t"\\xf0\\x9f\\x98\\x80"')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VT_V\t7\t[2 x 1] {128512, 0}')" qa-results/cobertura/char-debug.events
+# ENUM shows its ordinal. CONST keeps its value visible to the debugger.
+cat > "$tmp/enum-debug.akd" <<'EOF'
+ENUM Cor :: VERMELHO, VERDE, AZUL ::EENUM
+Int Fcc_MAIN() ::
+ CONST Int $VR_K = -5;
+ Cor $VR_C;
+ $VR_C = AZUL;
+ ret 0;
+::EFcc
+EOF
+"$tmp/akadec-cov" --debug "$tmp/enum-debug.akd" -o "$tmp/enum-debug" > qa-results/cobertura/enum-debug.log
+printf 'go\ngo\ngo\ngo\n' | "$tmp/enum-debug" 3<&0 4>qa-results/cobertura/enum-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_K\t0\t-5')" qa-results/cobertura/enum-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_C\t15\t0')" qa-results/cobertura/enum-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_C\t15\t2')" qa-results/cobertura/enum-debug.events
 # VOID returns to the same caller frame after both ret; and fallthrough.
 "$tmp/akadec-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"
@@ -135,6 +150,26 @@ expected=[(2,"esperado ';'"), (3,"BREAK fora de laco"), (4,"esperado ';'"),
           (6,"variavel nao declarada: $VR_Q"), (8,"CONTINUE fora de laco")]
 if [(d["line"],d["message"]) for d in items]!=expected:
     raise SystemExit("Diagnósticos de controle divergentes: "+repr(items))
+CHECK
+# Lexical recovery resumes after each error, but an open comment hides the rest.
+cat > "$tmp/lex-invalid.akdl" <<'EOF'
+Int Fcc_MAIN() ::
+ Psh >> "aberta;
+ Psh >> 1 @ 2;
+ /* aberto
+ Psh >> 3 @ "4;
+EOF
+rc=0
+"$tmp/akadec-cov" --check-all "$tmp/lex-invalid.akdl" >qa-results/cobertura/lex-invalid.log 2>&1 || rc=$?
+test "$rc" = 1
+python3 - <<'CHECK'
+import json
+from pathlib import Path
+lines=Path('qa-results/cobertura/lex-invalid.log').read_text().splitlines()
+items=[json.loads(line[9:]) for line in lines if line.startswith("AKD_DIAG ")]
+expected=[(2,"string sem fechamento"), (3,"caractere nao reconhecido: @"), (4,"comentario sem fechamento")]
+if [(d["line"],d["message"]) for d in items]!=expected:
+    raise SystemExit("Diagnósticos léxicos divergentes: "+repr(items))
 CHECK
 (cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log

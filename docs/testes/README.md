@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**328 cenários e 6.847 verificações.** [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**336 cenários e 6.993 verificações.** [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -523,3 +523,16 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 - [CEN-326 · Sprint 03 · BREAK e CONTINUE](cenarios/CEN-326.md) · 21
 - [CEN-327 · Sprint 03 · Rejeições na compilação](cenarios/CEN-327.md) · 41
 - [CEN-328 · Sprint 03 · Editor](cenarios/CEN-328.md) · 8
+
+## Sprint 02
+
+[Relatório](constenum.md) · [Capturas](evidencias/constenum.jsonl)
+
+- [CEN-329 · Sprint 02 · Comentários de bloco](cenarios/CEN-329.md) · 13
+- [CEN-330 · Sprint 02 · CONST](cenarios/CEN-330.md) · 24
+- [CEN-331 · Sprint 02 · ENUM](cenarios/CEN-331.md) · 10
+- [CEN-332 · Sprint 02 · SWITCH com ENUM](cenarios/CEN-332.md) · 6
+- [CEN-333 · Sprint 02 · Rejeições de CONST](cenarios/CEN-333.md) · 35
+- [CEN-334 · Sprint 02 · Rejeições do tipo ENUM](cenarios/CEN-334.md) · 26
+- [CEN-335 · Sprint 02 · Rejeições na declaração de ENUM](cenarios/CEN-335.md) · 20
+- [CEN-336 · Sprint 02 · Editor](cenarios/CEN-336.md) · 12

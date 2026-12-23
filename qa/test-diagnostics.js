@@ -45,6 +45,18 @@ cases.push(
  ['ECASE delimiter',program('SWITCH 1 :: CASE 1 :: Psh >> 1; :ECASE ::ESWITCH'),'AKD101',':','::'],
  ['EDO semicolon',program('DO :: Psh >> 1; ::EDO WHILE 0'),'AKD201','',';'],
 );
+const cor='ENUM Cor :: VERDE, AZUL ::EENUM\n';
+cases.push(
+ ['Sprint 02 valid',cor+program('/* a\n b */ CONST Cor $VR_K=AZUL; SWITCH VERDE :: CASE $VR_K :: ::ECASE ::ESWITCH'),null],
+ ['unterminated comment',program('Psh >> "ação 😀"; /* Psh > 1; @ "'),'AKD107','/*'],
+ ['CONST changed',program('CONST Int $VR_K=1; $VR_K=2;'),'AKD311','$VR_K'],
+ ['CONST expression',program('CONST Int $VR_K=1+1;'),'AKD311','1'],
+ ['CONST semicolon',program('CONST Int $VR_K=1'),'AKD201','',';'],
+ ['ENUM repeated value',cor+'ENUM Tom :: AZUL ::EENUM\n'+program(''),'AKD312','AZUL'],
+ ['ENUM to Int',cor+program('Int $VR_I=VERDE;'),'AKD304','VERDE'],
+ ['ENUM CASE type',cor+program('SWITCH VERDE :: CASE 1 :: ::ECASE ::ESWITCH'),'AKD310','1'],
+ ['EENUM delimiter',cor.replace('::EENUM',':EENUM')+program(''),'AKD101',':','::'],
+);
 (async()=>{let passed=0;for(const [name,src,code,fragment,replacement] of cases){try{const r=await validate(compiler,src);if(!code){assert.equal(r.error,null);}else{assert.equal(r.error.code,1);const d=r.diagnostic;assert.ok(d&&d.structured);assert.equal(explain(d).code,code);const range=sourceOffsets(src,d);assert.ok(range);assert.equal(src.slice(...range),fragment);if(replacement!==undefined){const f=suggestedFix(src,d);assert.ok(f);assert.equal(f.replacement,replacement);const fixed=src.slice(0,f.start)+f.replacement+src.slice(f.end);const check=await validate(compiler,fixed);assert.equal(check.error,null,check.stderr);}else assert.equal(suggestedFix(src,d),null);}console.log('PASS:',name);passed++;}catch(e){console.error('FAIL:',name,e);process.exitCode=1;}}
 try{const d=parseError('Akade: erro: linha 3: esperado \'>>\' (encontrado: >)\n');assert.equal(d.line,2);assert.equal(d.token,'>');assert.equal(d.structured,false);assert.equal(sourceOffsets('abc',d),null);console.log('PASS: legacy parser');passed++;}catch(e){console.error(e);process.exitCode=1;}
 if(process.argv[3]){try{const r=await validate(path.resolve(process.argv[3]),program('Psh > 1;'));assert.equal(r.error.code,1);assert.equal(r.diagnostic.structured,false);assert.equal(explain(r.diagnostic).code,'AKD201');console.log('PASS: previous compiler fallback');passed++;}catch(e){console.error(e);process.exitCode=1;}}

@@ -120,6 +120,18 @@ const compiler=path.resolve(process.argv[2]||'./akadec');let passed=0;function p
  assert.ok(!items.some(x=>x.label==='Fake'));
  assert.equal(providers.definition.provideDefinition(aliasDoc,aliasDoc.positionAt(aliasSource.indexOf('Count $VR_Y')+1)).position.line,2);
  pass('DEFINITION canonical completion and navigation');
+ const enumSource='/* ENUM Fake :: NADA ::EENUM\n*/ ENUM Cor ::\n VERDE, AZUL\n::EENUM\nDEFINITION Tom = Cor;\nInt Fcc_MAIN() ::\n CONST Int $VR_N = 1;\n Tom $VR_C = AZUL;\n ret 0;\n::EFcc /* $VR_';
+ const inside=enumSource.indexOf(' ret 0');
+ const enumSymbols=symbols(enumSource,inside);
+ assert.deepEqual(enumSymbols.values.map(v=>[v.name,v.type,enumSource.substr(v.offset,v.name.length)]),[['VERDE','Cor','VERDE'],['AZUL','Cor','AZUL']]);
+ assert.deepEqual(enumSymbols.aliases.map(v=>[v.name,v.type]),[['Cor','ENUM'],['Tom','Cor']]);
+ assert.deepEqual(enumSymbols.variables.map(v=>[v.name,v.type]),[['$VR_N','Int'],['$VR_C','Tom']]);
+ const enumDoc=document(enumSource),enumItems=providers.completion.provideCompletionItems(enumDoc,enumDoc.positionAt(inside));
+ for(const label of ['CONST','ENUM','::EENUM','Cor','VERDE','AZUL'])assert.ok(enumItems.some(x=>x.label===label),label);
+ for(const label of ['Fake','NADA'])assert.ok(!enumItems.some(x=>x.label===label),label);
+ assert.equal(providers.definition.provideDefinition(enumDoc,enumDoc.positionAt(enumSource.indexOf('AZUL;')+1)).position.line,2);
+ assert.ok(providers.hover.provideHover(enumDoc,enumDoc.positionAt(enumSource.indexOf('AZUL;')+1)).contents.value.includes('Cor AZUL'));
+ pass('ENUM CONST and block comment symbols');
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
