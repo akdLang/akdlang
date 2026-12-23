@@ -1,5 +1,6 @@
 // Akade 0.1-alpha.6.1 -- standalone x86-64 Linux machine-code compiler.
 #include <algorithm>
+#include <charconv>
 #include <cmath>
 #include <limits>
 #include <cstdint>
@@ -21,7 +22,7 @@
 #include <sys/stat.h>
 #include <vector>
 using namespace std;
-struct Token { string s; int line; bool literal=false; size_t offset=0,length=0; int scalar=-1; };
+struct Token { string s; int line; bool literal=false; size_t offset=0,length=0; int scalar=-1; int64_t radixValue=-1; };
 struct SourceError: runtime_error {
  Token token; string detail;
  SourceError(Token t,string msg,bool found=true):runtime_error("linha "+to_string(t.line)+": "+msg+(found?" (encontrado: "+t.s+")":"")),token(t),detail(msg){}
@@ -64,6 +65,20 @@ vector<Token> lex(const string& src,vector<SourceError>* diagnostics=nullptr) {
    continue;
   }
   if(c=='"'){int l=line; string s; i++; bool done=false; while(i<src.size()){c=src[i++];if(c=='"'){done=true;break;}if(c=='\n')bad(start,i-start-1,"string sem fechamento");if(c=='\\'){if(i>=src.size())break;char d=src[i++];if(d=='n'||d=='L')s+='\n';else if(d=='t')s+='\t';else if(d=='"'||d=='\\')s+=d;else bad(i-2,2,"escape de string invalido");}else s+=c;}if(!done)bad(start,i-start,"string sem fechamento");t.push_back({s,l,true,start,i-start});continue;}
+  // Keep the spelling for diagnostics and dimension checks. A hex E is a
+  // digit, so parse prefixed integers before the decimal/exponent path.
+  if(c=='0' && i+1<src.size() && string_view("xXbB").find(src[i+1])!=string_view::npos){
+   int base=(src[i+1]=='x' || src[i+1]=='X')?16:2;
+   i+=2;
+   while(i<src.size() && (isalnum((unsigned char)src[i]) || src[i]=='_' || src[i]=='.' || src[i]=='$'))++i;
+   const char* end=src.data()+i;
+   int64_t value=0;
+   auto result=from_chars(src.data()+start+2,end,value,base);
+   if(result.ptr!=end || result.ec==errc::invalid_argument)bad(start,i-start,"literal inteiro invalido");
+   if(result.ec==errc::result_out_of_range)bad(start,i-start,"literal inteiro fora do intervalo");
+   t.push_back({src.substr(start,i-start),line,false,start,i-start,-1,value});
+   continue;
+  }
   if(isdigit((unsigned char)c)||(c=='.'&&i+1<src.size()&&isdigit((unsigned char)src[i+1]))){size_t j=i;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;if(i<src.size()&&src[i]=='.'){i++;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;}if(i<src.size()&&(src[i]=='e'||src[i]=='E')){i++;if(i<src.size()&&(src[i]=='+'||src[i]=='-'))i++;size_t k=i;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;if(k==i)bad(j,i-j,"expoente decimal invalido");}t.push_back({src.substr(j,i-j),line,false,j,i-j});continue;}
   if(isalpha((unsigned char)c)||c=='_'||c=='$'){size_t j=i++;while(i<src.size()&&(isalnum((unsigned char)src[i])||src[i]=='_'||src[i]=='$'))i++;t.push_back({src.substr(j,i-j),line,false,j,i-j});continue;}
   string two=src.substr(i,2);if(compoundToken(two)||two=="::"||two==">>"||two=="<<"||two=="=="||two=="!="||two=="<="||two==">="||two=="++"||two=="--"||two=="&&"||two=="||"||two=="\\L"){t.push_back({two,line,false,i,2});i+=2;continue;}
@@ -390,6 +405,7 @@ struct Compiler {
  }
  Ty primary(){clean();
   if(!t[p].literal && aliases.count(t[p].s))err("alias nao e construtor: "+displayType(aliases.at(t[p].s).base,p));
+  if(t[p].radixValue>=0){a.imm(t[p++].radixValue);return I;}
   if(t[p].scalar>=0){a.imm(t[p++].scalar);return CHAR;}
   if(is("Char")||is("Int")||is("Str")){
    Ty dest=type();need("(");size_t start=p;
