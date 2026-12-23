@@ -2,6 +2,11 @@
 
 A estabilidade, a precisão matemática e a integridade da Akade são requisitos de aceite durante todo o desenvolvimento. **Todo PR para `develop` deve cumprir esta política antes do merge**, inclusive quando a alteração for apenas documental.
 
+
+## Estratégia Alpha/Beta — decisão do responsável (2026-12-23)
+
+Durante a Alpha, priorizar a conclusão do escopo funcional. Novos testes devem cobrir o contrato essencial, casos negativos e fronteiras relevantes; não exigir campanhas combinatórias adicionais por funcionalidade. Preservar a regressão existente e executar o workflow obrigatório. Falhas críticas ou altas bloqueiam a integração; demais lacunas não bloqueantes devem ser registradas. Na Beta, congelar o escopo e executar uma entrega dedicada de testes extensivos: tipos, fronteiras, memória, GC, sanitizers, fuzzing, segurança, desempenho, precisão, aplicações reais e documentação. Esta decisão reduz a expansão de testes novos durante a Alpha, sem desativar verificações existentes nem dispensar os requisitos de integração e revisão abaixo.
+
 ## Requisitos de aprovação
 
 - Execute a suíte obrigatória completa na revisão de integração atual. Exija 100% de aprovação, zero falhas, zero testes ignorados e zero regressões conhecidas.
