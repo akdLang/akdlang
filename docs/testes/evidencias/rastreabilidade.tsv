@@ -6740,3 +6740,7 @@ CEN-322	CT-6738	cenarios/CEN-322.md#ct-6738	qa/test-diagnostics.js#L35	editor.tx
 CEN-322	CT-6739	cenarios/CEN-322.md#ct-6739	qa/test-diagnostics.js#L36	editor.txt#L85	literals.jsonl#L148
 CEN-322	CT-6740	cenarios/CEN-322.md#ct-6740	qa/test-diagnostics.js#L37	editor.txt#L86	literals.jsonl#L149
 CEN-322	CT-6741	cenarios/CEN-322.md#ct-6741	qa/test-diagnostics.js#L38	editor.txt#L87	literals.jsonl#L150
+CEN-323	CT-6742	cenarios/CEN-323.md#ct-6742	qa/suite.py#L1551	ampliada.txt#L6615	core005.jsonl#L1
+CEN-323	CT-6743	cenarios/CEN-323.md#ct-6743	qa/suite.py#L1552	ampliada.txt#L6616	core005.jsonl#L2
+CEN-323	CT-6744	cenarios/CEN-323.md#ct-6744	qa/suite.py#L1553	ampliada.txt#L6617	core005.jsonl#L3
+CEN-323	CT-6745	cenarios/CEN-323.md#ct-6745	qa/suite.py#L1554	ampliada.txt#L6618	core005.jsonl#L4
