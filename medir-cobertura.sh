@@ -79,6 +79,21 @@ grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+0000')" qa-results/cobertura/char-debug.e
 grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+1F600')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_S\t3\t"\\xf0\\x9f\\x98\\x80"')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VT_V\t7\t[2 x 1] {128512, 0}')" qa-results/cobertura/char-debug.events
+# ENUM shows its ordinal. CONST keeps its value visible to the debugger.
+cat > "$tmp/enum-debug.akd" <<'EOF'
+ENUM Cor :: VERMELHO, VERDE, AZUL ::EENUM
+Int Fcc_MAIN() ::
+ CONST Int $VR_K = -5;
+ Cor $VR_C;
+ $VR_C = AZUL;
+ ret 0;
+::EFcc
+EOF
+"$tmp/akadec-cov" --debug "$tmp/enum-debug.akd" -o "$tmp/enum-debug" > qa-results/cobertura/enum-debug.log
+printf 'go\ngo\ngo\ngo\n' | "$tmp/enum-debug" 3<&0 4>qa-results/cobertura/enum-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_K\t0\t-5')" qa-results/cobertura/enum-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_C\t15\t0')" qa-results/cobertura/enum-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_C\t15\t2')" qa-results/cobertura/enum-debug.events
 # VOID returns to the same caller frame after both ret; and fallthrough.
 "$tmp/akadec-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"

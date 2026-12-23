@@ -78,7 +78,7 @@ uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
  uint64_t v=0;memcpy(&v,(const void*)(frame+off),8);fprintf(evt,"VAR\t%s\t%d\t",name,ty);
  if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
  else if(ty==13)fprintf(evt,"U+%04" PRIX64,v); /* Char */
- else if(ty==11||ty==12)debug_number(evt,v,0); /* Bool, Byte */
+ else if(ty==11||ty==12||ty==15)debug_number(evt,v,0); /* Bool, Byte, ENUM ordinal */
  else if(ty<=2)debug_number(evt,v,ty);
  else if(ty==3){const unsigned char* q=(const unsigned char*)(uintptr_t)v;fputc('"',evt);int i=0;if(q)for(;i<80&&q[i];i++){unsigned char c=q[i];if(c=='"'||c=='\\')fprintf(evt,"\\%c",c);else if(c<32||c>=127)fprintf(evt,"\\x%02x",c);else fputc(c,evt);}if(q&&i==80&&q[i])fputs("...",evt);fputc('"',evt);}
  else if(v&&(ty==6||ty==7)){const Mat* m=(const Mat*)(uintptr_t)v;size_t n=m->r*m->c;fprintf(evt,"[%zu x %zu] {",m->r,m->c);for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,m->v[i],2);}fputs(n>8?", ...}":"}",evt);}

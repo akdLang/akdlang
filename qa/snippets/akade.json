@@ -190,6 +190,29 @@
       "    ::ECASE",
       "::ESWITCH"
     ],
-    "description": "Seleção por constantes Int ou Char"
+    "description": "Seleção por constantes Int, Char ou ENUM"
+  },
+  "Akade const": {
+    "prefix": [
+      "const",
+      "CONST"
+    ],
+    "body": [
+      "CONST ${1:Int} \\$VR_${2:MAX} = ${3:10};"
+    ],
+    "description": "Constante com valor literal"
+  },
+  "Akade enum": {
+    "prefix": [
+      "enum",
+      "ENUM"
+    ],
+    "body": [
+      "ENUM ${1:Cor} ::",
+      "    ${2:VERMELHO, VERDE, AZUL}",
+      "::EENUM",
+      "$0"
+    ],
+    "description": "Tipo enumerado, antes das funções"
   }
 }
