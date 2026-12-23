@@ -39,6 +39,8 @@ function explain(d) {
     else if(m.includes('string sem fechamento')) {code='AKD102';category='Lexico';hint='Feche o texto com aspas duplas antes do fim da linha.';}
     else if(m.includes('escape de string')) {code='AKD103';category='Lexico';hint='Escapes permitidos: \\n, \\L, \\t, \\" e \\\\.';}
     else if(m.includes('expoente decimal')) {code='AKD104';category='Lexico';hint='Use um expoente com digitos, por exemplo 1.2e-3.';}
+    else if(m.includes('literal inteiro invalido')) {code='AKD105';category='Lexico';hint='Use 0x com digitos hexadecimais ou 0b com 0 e 1, sem separadores nem sufixos.';}
+    else if(m.includes('literal inteiro fora do intervalo')) {code='AKD106';category='Lexico';hint='A magnitude maxima do literal Int e 0x7FFFFFFFFFFFFFFF. O sinal e um operador separado.';}
     else if(expected){code='AKD201';category='Sintaxe';hint=({'>>':'Psh deve ser seguido por >>.','<<':'Scn deve ser seguido por <<.',';':'Finalize a instrucao anterior com ponto e virgula.','::':'Use :: para delimitar o bloco.','EFcc':'Feche a funcao com ::EFcc.','EIF':'Feche a condicao com ::EIF.','EFOR':'Feche o laco com ::EFOR.','EWHILE':'Feche o laco com ::EWHILE.'})[expected[1]]||`Verifique a presenca de '${expected[1]}' na estrutura atual.`;}
     else if(m.includes('identificador')){code='AKD202';category='Sintaxe';hint='Use $VR_ para escalares/arrays legados, $VT_ (maiusculas) para Matrix/Vector e Fcc_ para funcoes.';}
     else if(m.includes('instrucao nao suportada')||m.includes('expressao numerica esperada')||m.includes('tipo esperado')){code='AKD203';category='Sintaxe';hint='Verifique palavras-chave, operadores e delimitadores; a Akade diferencia maiusculas e minusculas.';}

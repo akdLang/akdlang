@@ -1,0 +1,8 @@
+Int Fcc_MAIN() ::
+    Int $VR_COR = 0xDEAD;
+    Int $VR_N = 0b1010;
+    Byte $VR_B = Byte(0XFF);
+    $VR_N += 0B11;
+    Psh >> $VR_COR >> " " >> $VR_N >> " " >> $VR_B \L;
+    ret 0;
+::EFcc
