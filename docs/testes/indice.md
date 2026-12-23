@@ -6744,6 +6744,10 @@
 | [CT-6739](cenarios/CEN-322.md#ct-6739) | CEN-322 | editor | `radix invalid suffix` |
 | [CT-6740](cenarios/CEN-322.md#ct-6740) | CEN-322 | editor | `radix empty` |
 | [CT-6741](cenarios/CEN-322.md#ct-6741) | CEN-322 | editor | `radix overflow` |
+| [CT-6742](cenarios/CEN-323.md#ct-6742) | CEN-323 | ampliada | `core005_isolamento` |
+| [CT-6743](cenarios/CEN-323.md#ct-6743) | CEN-323 | ampliada | `core005_reinicializacao` |
+| [CT-6744](cenarios/CEN-323.md#ct-6744) | CEN-323 | ampliada | `core005_fora_funcao` |
+| [CT-6745](cenarios/CEN-323.md#ct-6745) | CEN-323 | ampliada | `core005_parametro_duplicado` |
 | [CT-6746](cenarios/CEN-324.md#ct-6746) | CEN-324 | ampliada | `inicio-0` |
 | [CT-6747](cenarios/CEN-324.md#ct-6747) | CEN-324 | ampliada | `inicio-2` |
 | [CT-6748](cenarios/CEN-324.md#ct-6748) | CEN-324 | ampliada | `inicio-9` |

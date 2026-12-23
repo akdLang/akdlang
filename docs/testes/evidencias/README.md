@@ -70,3 +70,7 @@ CT-3139 a CT-3216. [Dados anteriores](bug003-antes.txt) e [capturas individuais]
 ## BUG-AKSOLVER-003 · Perdas intermediárias
 
 CT-3217 a CT-3281. [Capturas antes e depois](origem.txt) em JSON por linha com os fluxos em hexadecimal para os testes Akade. Para a ABI C, veja a [execução anterior](origem-abi-antes.txt) e os [resultados dos sanitizers](origem-sanitizers.txt). [Relatório e comandos](../bug003-origem.md).
+
+## CORE-005
+
+CT-6742 a CT-6745. [Capturas individuais](core005.jsonl), extraídas sem alteração de `suite.jsonl` do artefato da execução 51424975298 (commit `49c739747b0aa3c87f91e22b94c25cb5943cef92`), com os campos `id` e `revision` acrescentados. O gate dessa execução reprovou apenas porque os quatro casos ainda não estavam no catálogo.

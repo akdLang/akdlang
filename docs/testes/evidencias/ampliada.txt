@@ -6612,6 +6612,10 @@ PASS: LIT321/runtime-overflow
 PASS: LIT321/runtime-zero
 PASS: LIT321/byte-range
 PASS: LIT321/index-range
+PASS: escopo/core005_isolamento
+PASS: escopo/core005_reinicializacao
+PASS: compilacao negativa/core005_fora_funcao
+PASS: compilacao negativa/core005_parametro_duplicado
 PASS: CTRL324/inicio-0
 PASS: CTRL324/inicio-2
 PASS: CTRL324/inicio-9
