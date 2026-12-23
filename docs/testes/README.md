@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**310 cenários e 6.435 verificações.** [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**317 cenários e 6.591 verificações.** [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -485,3 +485,15 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 - [CEN-308 · DEFINITION · Diagnósticos](cenarios/CEN-308.md) · 16
 - [CEN-309 · DEFINITION · Integração](cenarios/CEN-309.md) · 12
 - [CEN-310 · DEFINITION · Editor](cenarios/CEN-310.md) · 1
+
+## O3
+
+[Relatório](compound.md) · [Capturas](evidencias/compound.jsonl)
+
+- [CEN-311 · Atribuições compostas · Operadores e promoção](cenarios/CEN-311.md) · 90
+- [CEN-312 · Atribuições compostas · Escrita e arredondamento](cenarios/CEN-312.md) · 13
+- [CEN-313 · Atribuições compostas · Restrições de uso](cenarios/CEN-313.md) · 15
+- [CEN-314 · Atribuições compostas · Exceções numéricas](cenarios/CEN-314.md) · 11
+- [CEN-315 · Atribuições compostas · Ordem de avaliação e células](cenarios/CEN-315.md) · 5
+- [CEN-316 · Atribuições compostas · Underflow direto em callback](cenarios/CEN-316.md) · 12
+- [CEN-317 · Atribuições compostas · Dependência de amostras aninhadas](cenarios/CEN-317.md) · 10

@@ -8,7 +8,7 @@ Bool, Byte e Char estão homologados. O responsável do projeto homologou VOID e
 
 NULL para File (T05) foi homologado em `cd8b36b` e integrado pelo [PR #25](https://github.com/thiagoalanjs/akade-lang/pull/25) em `bf4d3ab`. O [gate de integração](https://github.com/thiagoalanjs/akade-lang/actions/runs/51171754607) aprovou 6.343 verificações em 304 cenários na mesma árvore do merge.
 
-A entrega corrente é [DEFINITION (T06)](CORE-003-DEFINITION.md), pendente de homologação. EMPTY e STRONG DEFINITION permanecem adiados.
+O [PR #26](https://github.com/thiagoalanjs/akade-lang/pull/26) integrou [DEFINITION (T06)](CORE-003-DEFINITION.md) em `c05521a` e concluiu o escopo aprovado do CORE-003. EMPTY e STRONG DEFINITION permanecem adiados.
 
 ## Base de referência
 
