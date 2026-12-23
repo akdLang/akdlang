@@ -80,3 +80,8 @@ PASS: Byte symbols completion and native debug preview
 PASS: Char symbols completion and native debug preview
 PASS: VOID function signature and completion
 PASS: DEFINITION canonical completion and navigation
+PASS: radix valid
+PASS: radix invalid digit
+PASS: radix invalid suffix
+PASS: radix empty
+PASS: radix overflow

@@ -1,6 +1,6 @@
 # Catálogo de testes da Akade
 
-**317 cenários e 6.591 verificações.** [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**322 cenários e 6.741 verificações.** [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -497,3 +497,13 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 - [CEN-315 · Atribuições compostas · Ordem de avaliação e células](cenarios/CEN-315.md) · 5
 - [CEN-316 · Atribuições compostas · Underflow direto em callback](cenarios/CEN-316.md) · 12
 - [CEN-317 · Atribuições compostas · Dependência de amostras aninhadas](cenarios/CEN-317.md) · 10
+
+## O4
+
+[Relatório](literals.md) · [Capturas](evidencias/literals.jsonl)
+
+- [CEN-318 · O4 · Valores e prefixos](cenarios/CEN-318.md) · 80
+- [CEN-319 · O4 · Grafia inválida e overflow](cenarios/CEN-319.md) · 35
+- [CEN-320 · O4 · Expressões e integração](cenarios/CEN-320.md) · 20
+- [CEN-321 · O4 · Restrições e erros em execução](cenarios/CEN-321.md) · 10
+- [CEN-322 · O4 · Diagnósticos do editor](cenarios/CEN-322.md) · 5

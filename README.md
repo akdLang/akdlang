@@ -6,6 +6,8 @@
 
 [CORE-003 · VOID](docs/CORE-003-VOID.md) · [Exemplo de procedimento](examples/void-echo.akdl) · [Validação](docs/testes/void.md)\n
 
+[CORE-004 · Literais hexadecimais e binários](docs/CORE-004-O4.md) · [Exemplo](examples/literals.akdl) · [Validação](docs/testes/literals.md)
+
 [CORE-004 · Atribuições compostas](docs/CORE-004-O3.md) · [Exemplo](examples/compound.akdl) · [Validação](docs/testes/compound.md)
 
 [CORE-003 · DEFINITION](docs/CORE-003-DEFINITION.md) · [Exemplo de aliases](examples/definition.akdl) · [Validação](docs/testes/definition.md)
