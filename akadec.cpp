@@ -140,7 +140,7 @@ struct Compiler {
   return *ty;
  }
  void definitions(){
-  static const set<string> reserved={"VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
+  static const set<string> reserved={"VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
   while(take("DEFINITION")){
    size_t at=p;
    const string& name=t[p].s;
@@ -505,7 +505,99 @@ struct Compiler {
   Var v=decl?declare(s,ty,0,declAt):variable(s);bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
   if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
   if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);writeValue(cell);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell);}else if(decl){a.imm(0);clean();writeValue(cell);}else err("atribuicao esperada");}
- // Parse unreachable statements too. Loops may execute zero times.
+ // Innermost loop last. SWITCH does not add an entry, so BREAK inside a CASE
+ // leaves the enclosing loop. Statements keep the native stack balanced, so a
+ // plain jump is enough.
+ struct Loop{int next,end;bool jumps=false;};
+ vector<Loop> loops;
+ bool loopBody(int next,int end,const string& close,bool* jumps=nullptr){
+  loops.push_back({next,end});
+  bool returns=block(close);
+  if(jumps)*jumps=loops.back().jumps;
+  loops.pop_back();
+  return returns;
+ }
+ void loopJump(){
+  const string name=t[p].s;
+  if(loops.empty())err(name+" fora de laco");
+  ++p;need(";");
+  loops.back().jumps=true;
+  a.jmp(name=="BREAK"?loops.back().end:loops.back().next);
+ }
+ bool doLoop(){
+  int start=a.label(),test=a.label(),end=a.label();
+  bool jumps=false;
+  a.mark(start);
+  bool returns=loopBody(test,end,"EDO",&jumps);
+  a.mark(test);point();need("WHILE");
+  Ty x=expr();need(";");guard();truth(x);
+  a.jnz(start);a.mark(end);
+  // The body runs at least once, but BREAK or CONTINUE can skip its ret.
+  return returns&&!jumps;
+ }
+ // Literal of the exact SWITCH type. The Int sign is an operator, as in
+ // expressions, so the magnitude is limited to INT64_MAX.
+ int64_t caseConstant(Ty ty){
+  size_t at=p;
+  if(ty==CHAR){
+   if(t[p].scalar<0)err("CASE requer constante Char");
+   return t[p++].scalar;
+  }
+  bool negative=take("-");
+  if(!negative)take("+");
+  const Token& token=t[p];
+  int64_t value=token.radixValue;
+  if(value<0){
+   if(token.literal||token.s.find_first_not_of("0123456789")!=string::npos)errAt(at,"CASE requer constante Int");
+   const char* last=token.s.data()+token.s.size();
+   if(from_chars(token.s.data(),last,value).ec!=errc())err("inteiro fora do intervalo");
+  }
+  ++p;
+  return negative?-value:value;
+ }
+ bool switchBody(){
+  size_t start=p;
+  Ty ty=expr();
+  if(ty!=I&&ty!=CHAR)errAt(start,"SWITCH requer Int ou Char, recebido "+tyName(ty));
+  need("::");guard();
+  // The value stays in RAX along the chain of comparisons. A matching body
+  // may clobber it because it always leaves through end.
+  int end=a.label();
+  set<int64_t> seen;
+  bool returns=true;
+  while(take("CASE")){
+   int body=a.label(),next=a.label();
+   do{
+    size_t at=p;
+    int64_t value=caseConstant(ty);
+    if(!seen.insert(value).second)errAt(at,"constante CASE repetida");
+    arg(1,value);a.emit({0x48,0x39,0xc8});a.jz(body);
+   }while(take(","));
+   need("::");
+   a.jmp(next);a.mark(body);
+   if(!block("ECASE"))returns=false;
+   a.jmp(end);a.mark(next);
+  }
+  if(take("DEFAULT")){
+   need("::");
+   if(!block("ECASE"))returns=false;
+   if(is("CASE")||is("DEFAULT"))err("DEFAULT deve ser unico e vir por ultimo");
+  }else returns=false;
+  if(!is("::"))err("esperado CASE, DEFAULT ou ::ESWITCH");
+  need("::");need("ESWITCH");
+  a.mark(end);
+  return returns;
+ }
+ bool word(const set<string>& words){return !t[p].literal&&words.count(t[p].s);}
+ bool compound(){
+  static const set<string> words={"IF","WHILE","FOR","DO","SWITCH"};
+  return word(words);
+ }
+ bool simple(){
+  static const set<string> words={"Psh","Scn","ret","BREAK","CONTINUE"};
+  return word(words);
+ }
+ // Parse unreachable statements too. WHILE and FOR may execute zero times.
  bool sequence(){
   bool returns=false;
   while(!is("::")&&!is("ELSE")&&!is("<EOF>")){
@@ -524,15 +616,18 @@ struct Compiler {
   else{need("::");no=block("EIF");}
   return yes&&no;
  }
- bool stmt(){if(!recover||is("IF")||is("WHILE")||is("FOR"))return stmtImpl();
+ bool stmt(){if(!recover||compound())return stmtImpl();
   size_t start=p;auto saved=a;auto oldvars=vars;int oldslots=slots;
   try{return stmtImpl();}catch(const SourceError& e){if(errors.size()>=19)throw;errors.push_back(e);a=std::move(saved);vars=std::move(oldvars);slots=oldslots;
-   if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||is("Psh")||is("Scn")||is("ret")||is("IF")||is("WHILE")||is("FOR")))return false;
+   if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";"))p++;if(is(";"))p++;if(p==start)throw;return false;
   }}
  bool stmtImpl(){if(is("DEFINITION"))err("DEFINITION antes das funcoes");if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
-  if(is("WHILE")){int start=a.label(),end=a.label();a.mark(start);point();need("WHILE");Ty x=expr();need("::");guard();truth(x);a.jz(end);block("EWHILE");a.jmp(start);a.mark(end);return false;}
-  if(take("FOR")){assignment(true);need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);block("EFOR");a.jmp(inc);a.mark(end);return false;}
+  if(is("WHILE")){int start=a.label(),end=a.label();a.mark(start);point();need("WHILE");Ty x=expr();need("::");guard();truth(x);a.jz(end);loopBody(start,end,"EWHILE");a.jmp(start);a.mark(end);return false;}
+  if(take("FOR")){assignment(true);need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);loopBody(inc,end,"EFOR");a.jmp(inc);a.mark(end);return false;}
+  if(take("DO")){need("::");return doLoop();}
+  if(take("SWITCH"))return switchBody();
+  if(is("BREAK")||is("CONTINUE")){loopJump();return false;}
   if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
   if(take("Scn")){need("<<");do{auto v=variable(varIdent());bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
    a.emit({0x50});

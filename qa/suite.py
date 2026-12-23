@@ -1546,6 +1546,7 @@ runpy.run_path(str(ROOT/'qa/null.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/definition.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/compound.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/literals.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/controlflow.py'))['register'](case)
 
 # CORE-005: essential function-scope contract.
 case('escopo','core005_isolamento', 'Int $VR_X=7; '+expr('Fcc_LOCAL(3)')+' '+expr('$VR_X'),extra='Int Fcc_LOCAL(Int $VR_X) :: $VR_X++; ret $VR_X; ::EFcc',expected='4\n7\n')
