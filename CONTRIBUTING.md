@@ -1,6 +1,6 @@
 # Política de contribuição e garantia de qualidade da akdLang
 
-A estabilidade, a precisão matemática e a integridade da akdLang são requisitos de aceite durante todo o desenvolvimento. **Todo PR para `develop` deve cumprir esta política antes do merge**, inclusive quando a alteração for apenas documental.
+A estabilidade, a precisão matemática e a integridade da akdLang são requisitos de aceite durante todo o desenvolvimento. **Todo PR para `develop` ou `main` deve cumprir esta política antes do merge**, inclusive quando a alteração for apenas documental.
 
 
 ## Estratégia Alpha/Beta — decisão do responsável (2026-12-23)
@@ -62,6 +62,8 @@ destino="$(mktemp -d)/evidencias"
 bash .github/qa/executar.sh origin/develop "$destino"
 ```
 
+Em um PR para `main`, troque `develop` por `main` nos dois comandos.
+
 O comando testa o HEAD registrado no Git. Salve alterações em um commit antes de validar. O diretório de saída deve ser novo. A compilação e a medição usam cópias temporárias, sem aproveitar os relatórios antigos de `qa-results`.
 
 No Actions, baixe o artefato da tentativa correta e confira `sha256sum -c SHA256SUMS` após extrair. O pacote contém os logs disponíveis, resultados JSON e JUnit, capturas dos runners Python, identificação do binário, cobertura e comparação. Em capturas JSONL, bytes são representados em hexadecimal. O catálogo versionado preserva as referências dos demais grupos. Para novas evidências, arquive os dados de entrada, o oráculo e os resultados reais antes da expiração do artefato. Uma execução interrompida pode deixar apenas um pacote parcial.
@@ -72,13 +74,13 @@ Compare as linhas executadas e os branches tomados pelo menos uma vez em `akdlan
 
 A aprovação integral não demonstra cobertura funcional completa. O revisor deve verificar lacunas, regressões conhecidas, mudanças de oráculo, omissões e qualquer alteração no próprio workflow ou nos mecanismos de validação.
 
-## Proteção da develop
+## Proteção da develop e da main
 
 O administrador deve exigir PR, aprovação independente da última mudança e verificação obrigatória **akdLang QA** do GitHub Actions em base atualizada. Invalide aprovações antigas, exija resolução das discussões, impeça pushes diretos não autorizados, force pushes e exclusão da branch. Aplique a regra também a administradores, sem exceções de contorno. Restrinja alterações nessas regras e exija revisão dos arquivos de CI. Confirme o bloqueio na configuração efetiva da branch.
 
-O workflow e o checklist sozinhos não impõem a proteção no servidor. Sem uma proteção obrigatória ativa, **só faça o merge se o responsável registrar a exceção no PR**, com a proteção que falta e a revisão autorizada. A exceção não dispensa o CI aprovado, a revisão cruzada por IA nem a autorização do responsável. Quando a proteção estiver disponível para o repositório, ative-a, e esta exceção deixa de valer. A política também requer uma pessoa elegível para revisar o trabalho do autor; sem ela, vale a exceção descrita em [Como a revisão técnica acontece](#como-a-revisão-técnica-acontece).
+O workflow e o checklist sozinhos não impõem a proteção no servidor. Enquanto o GitHub não oferecer a proteção de branch para este repositório, **só faça o merge se o responsável registrar a exceção no PR**, com a proteção que falta e a revisão autorizada. A exceção não dispensa o CI aprovado, a revisão cruzada por IA nem a autorização do responsável. Assim que a proteção estiver disponível, esta exceção deixa de valer: ative a proteção antes de qualquer merge. A política também requer uma pessoa elegível para revisar o trabalho do autor; sem ela, vale a exceção descrita em [Como a revisão técnica acontece](#como-a-revisão-técnica-acontece).
 
-**Situação em 2026-12-24:** a `develop` não está protegida.
+**Situação em 2026-12-24:** a `develop` e a `main` não estão protegidas. O GitHub só oferece a proteção no plano Pro ou em repositório público.
 
 ## Definition of Done
 

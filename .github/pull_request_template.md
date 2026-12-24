@@ -20,7 +20,7 @@ Consulte `CONTRIBUTING.md` e `docs/testes/aceite.md`. O autor registra evidênci
 - [ ] Os logs e demais evidências da revisão testada estão disponíveis e sua integridade foi conferida.
 - [ ] A revisão cruzada por IA está registrada neste PR, com o que encontrou, e as discussões estão resolvidas.
 - [ ] Houve revisão humana independente, ou o responsável registrou a exceção neste PR.
-- [ ] As proteções obrigatórias estão ativas, ou o responsável registrou a exceção neste PR.
+- [ ] As proteções obrigatórias estão ativas ou, enquanto o GitHub não as oferecer, o responsável registrou a exceção neste PR.
 - [ ] O responsável autorizou o merge.
 
 Registre abaixo as justificativas técnicas e os itens não aplicáveis. Não marque requisitos pendentes.
