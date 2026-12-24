@@ -57,3 +57,4 @@ PASS CHAR294 Unicode scalars round trip and Str cleanup
 PASS CONV346 number text and ENUM names
 PASS LIVE365 cycle interior roots and fields
 PASS LIVE365 long list without recursion
+PASS ARR377 shapes marks and release before allocation

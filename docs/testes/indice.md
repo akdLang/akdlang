@@ -7514,3 +7514,182 @@
 | [CT-7509](cenarios/CEN-372.md#ct-7509) | CEN-372 | editor | `ASSERT semicolon` |
 | [CT-7510](cenarios/CEN-372.md#ct-7510) | CEN-372 | editor | `ASSERT failure linked in run and debug` |
 | [CT-7511](cenarios/CEN-372.md#ct-7511) | CEN-372 | editor | `akdLang assert` |
+| [CT-7512](cenarios/CEN-373.md#ct-7512) | CEN-373 | ampliada | `exemplo-da-proposta` |
+| [CT-7513](cenarios/CEN-373.md#ct-7513) | CEN-373 | ampliada | `tamanho-variavel` |
+| [CT-7514](cenarios/CEN-373.md#ct-7514) | CEN-373 | ampliada | `tamanho-const` |
+| [CT-7515](cenarios/CEN-373.md#ct-7515) | CEN-373 | ampliada | `tamanho-expressao` |
+| [CT-7516](cenarios/CEN-373.md#ct-7516) | CEN-373 | ampliada | `tamanho-chamada` |
+| [CT-7517](cenarios/CEN-373.md#ct-7517) | CEN-373 | ampliada | `tamanho-hexadecimal` |
+| [CT-7518](cenarios/CEN-373.md#ct-7518) | CEN-373 | ampliada | `tamanho-parenteses` |
+| [CT-7519](cenarios/CEN-373.md#ct-7519) | CEN-373 | ampliada | `tamanho-conversao` |
+| [CT-7520](cenarios/CEN-373.md#ct-7520) | CEN-373 | ampliada | `tamanho-elemento` |
+| [CT-7521](cenarios/CEN-373.md#ct-7521) | CEN-373 | ampliada | `tamanho-tamanho-de-outro` |
+| [CT-7522](cenarios/CEN-373.md#ct-7522) | CEN-373 | ampliada | `tamanho-um` |
+| [CT-7523](cenarios/CEN-373.md#ct-7523) | CEN-373 | ampliada | `tamanho-literal-8192` |
+| [CT-7524](cenarios/CEN-373.md#ct-7524) | CEN-373 | ampliada | `tamanho-literal-8193` |
+| [CT-7525](cenarios/CEN-373.md#ct-7525) | CEN-373 | ampliada | `tamanho-literal-100000` |
+| [CT-7526](cenarios/CEN-373.md#ct-7526) | CEN-373 | ampliada | `tamanho-variavel-100000` |
+| [CT-7527](cenarios/CEN-373.md#ct-7527) | CEN-373 | ampliada | `avaliado-uma-vez` |
+| [CT-7528](cenarios/CEN-373.md#ct-7528) | CEN-373 | ampliada | `nao-muda` |
+| [CT-7529](cenarios/CEN-373.md#ct-7529) | CEN-373 | ampliada | `laco-recria` |
+| [CT-7530](cenarios/CEN-373.md#ct-7530) | CEN-373 | ampliada | `erro-zero` |
+| [CT-7531](cenarios/CEN-373.md#ct-7531) | CEN-373 | ampliada | `erro-negativo` |
+| [CT-7532](cenarios/CEN-373.md#ct-7532) | CEN-373 | ampliada | `erro-minimo` |
+| [CT-7533](cenarios/CEN-373.md#ct-7533) | CEN-373 | ampliada | `erro-zero-linhas` |
+| [CT-7534](cenarios/CEN-373.md#ct-7534) | CEN-373 | ampliada | `erro-zero-colunas` |
+| [CT-7535](cenarios/CEN-373.md#ct-7535) | CEN-373 | ampliada | `erro-dois-negativos` |
+| [CT-7536](cenarios/CEN-373.md#ct-7536) | CEN-373 | ampliada | `erro-acima-do-limite` |
+| [CT-7537](cenarios/CEN-373.md#ct-7537) | CEN-373 | ampliada | `erro-maximo-int` |
+| [CT-7538](cenarios/CEN-373.md#ct-7538) | CEN-373 | ampliada | `erro-produto-transborda` |
+| [CT-7539](cenarios/CEN-373.md#ct-7539) | CEN-373 | ampliada | `erro-colunas-enormes` |
+| [CT-7540](cenarios/CEN-373.md#ct-7540) | CEN-373 | ampliada | `no-limite` |
+| [CT-7541](cenarios/CEN-373.md#ct-7541) | CEN-373 | ampliada | `ramo-nao-executado` |
+| [CT-7542](cenarios/CEN-374.md#ct-7542) | CEN-374 | ampliada | `uma-dimensao-Int` |
+| [CT-7543](cenarios/CEN-374.md#ct-7543) | CEN-374 | ampliada | `duas-dimensoes-Int` |
+| [CT-7544](cenarios/CEN-374.md#ct-7544) | CEN-374 | ampliada | `uma-dimensao-Float` |
+| [CT-7545](cenarios/CEN-374.md#ct-7545) | CEN-374 | ampliada | `duas-dimensoes-Float` |
+| [CT-7546](cenarios/CEN-374.md#ct-7546) | CEN-374 | ampliada | `uma-dimensao-Double` |
+| [CT-7547](cenarios/CEN-374.md#ct-7547) | CEN-374 | ampliada | `duas-dimensoes-Double` |
+| [CT-7548](cenarios/CEN-374.md#ct-7548) | CEN-374 | ampliada | `posicoes-1x1` |
+| [CT-7549](cenarios/CEN-374.md#ct-7549) | CEN-374 | ampliada | `posicoes-1x5` |
+| [CT-7550](cenarios/CEN-374.md#ct-7550) | CEN-374 | ampliada | `posicoes-5x1` |
+| [CT-7551](cenarios/CEN-374.md#ct-7551) | CEN-374 | ampliada | `posicoes-3x4` |
+| [CT-7552](cenarios/CEN-374.md#ct-7552) | CEN-374 | ampliada | `posicoes-4x3` |
+| [CT-7553](cenarios/CEN-374.md#ct-7553) | CEN-374 | ampliada | `composta` |
+| [CT-7554](cenarios/CEN-374.md#ct-7554) | CEN-374 | ampliada | `incremento` |
+| [CT-7555](cenarios/CEN-374.md#ct-7555) | CEN-374 | ampliada | `conversao` |
+| [CT-7556](cenarios/CEN-374.md#ct-7556) | CEN-374 | ampliada | `indice-bool-byte` |
+| [CT-7557](cenarios/CEN-374.md#ct-7557) | CEN-374 | ampliada | `indice-aninhado` |
+| [CT-7558](cenarios/CEN-374.md#ct-7558) | CEN-374 | ampliada | `ordem` |
+| [CT-7559](cenarios/CEN-374.md#ct-7559) | CEN-374 | ampliada | `coleta-na-atribuicao` |
+| [CT-7560](cenarios/CEN-374.md#ct-7560) | CEN-374 | ampliada | `scn` |
+| [CT-7561](cenarios/CEN-374.md#ct-7561) | CEN-374 | ampliada | `inicia-1d` |
+| [CT-7562](cenarios/CEN-374.md#ct-7562) | CEN-374 | ampliada | `inicia-1d-vazio` |
+| [CT-7563](cenarios/CEN-374.md#ct-7563) | CEN-374 | ampliada | `inicia-2d` |
+| [CT-7564](cenarios/CEN-374.md#ct-7564) | CEN-374 | ampliada | `inicia-2d-parcial` |
+| [CT-7565](cenarios/CEN-374.md#ct-7565) | CEN-374 | ampliada | `inicia-converte` |
+| [CT-7566](cenarios/CEN-374.md#ct-7566) | CEN-374 | ampliada | `inicia-excede-1d` |
+| [CT-7567](cenarios/CEN-374.md#ct-7567) | CEN-374 | ampliada | `inicia-excede-linhas` |
+| [CT-7568](cenarios/CEN-374.md#ct-7568) | CEN-374 | ampliada | `inicia-excede-colunas` |
+| [CT-7569](cenarios/CEN-374.md#ct-7569) | CEN-374 | ampliada | `limite-1d-negativo` |
+| [CT-7570](cenarios/CEN-374.md#ct-7570) | CEN-374 | ampliada | `limite-linha-negativo` |
+| [CT-7571](cenarios/CEN-374.md#ct-7571) | CEN-374 | ampliada | `limite-coluna-negativo` |
+| [CT-7572](cenarios/CEN-374.md#ct-7572) | CEN-374 | ampliada | `limite-1d-igual-ao-tamanho` |
+| [CT-7573](cenarios/CEN-374.md#ct-7573) | CEN-374 | ampliada | `limite-linha-igual-ao-tamanho` |
+| [CT-7574](cenarios/CEN-374.md#ct-7574) | CEN-374 | ampliada | `limite-coluna-igual-ao-tamanho` |
+| [CT-7575](cenarios/CEN-374.md#ct-7575) | CEN-374 | ampliada | `limite-1d-minimo` |
+| [CT-7576](cenarios/CEN-374.md#ct-7576) | CEN-374 | ampliada | `limite-linha-minimo` |
+| [CT-7577](cenarios/CEN-374.md#ct-7577) | CEN-374 | ampliada | `limite-coluna-minimo` |
+| [CT-7578](cenarios/CEN-374.md#ct-7578) | CEN-374 | ampliada | `limite-1d-maximo` |
+| [CT-7579](cenarios/CEN-374.md#ct-7579) | CEN-374 | ampliada | `limite-linha-maximo` |
+| [CT-7580](cenarios/CEN-374.md#ct-7580) | CEN-374 | ampliada | `limite-coluna-maximo` |
+| [CT-7581](cenarios/CEN-374.md#ct-7581) | CEN-374 | ampliada | `limite-scn` |
+| [CT-7582](cenarios/CEN-375.md#ct-7582) | CEN-375 | ampliada | `dinamico-compartilha` |
+| [CT-7583](cenarios/CEN-375.md#ct-7583) | CEN-375 | ampliada | `dinamico-repassa` |
+| [CT-7584](cenarios/CEN-375.md#ct-7584) | CEN-375 | ampliada | `dinamico-duas-vezes` |
+| [CT-7585](cenarios/CEN-375.md#ct-7585) | CEN-375 | ampliada | `dinamico-recursao` |
+| [CT-7586](cenarios/CEN-375.md#ct-7586) | CEN-375 | ampliada | `dinamico-limite` |
+| [CT-7587](cenarios/CEN-375.md#ct-7587) | CEN-375 | ampliada | `fixo-compartilha` |
+| [CT-7588](cenarios/CEN-375.md#ct-7588) | CEN-375 | ampliada | `fixo-repassa` |
+| [CT-7589](cenarios/CEN-375.md#ct-7589) | CEN-375 | ampliada | `fixo-duas-vezes` |
+| [CT-7590](cenarios/CEN-375.md#ct-7590) | CEN-375 | ampliada | `fixo-recursao` |
+| [CT-7591](cenarios/CEN-375.md#ct-7591) | CEN-375 | ampliada | `fixo-limite` |
+| [CT-7592](cenarios/CEN-375.md#ct-7592) | CEN-375 | ampliada | `duas-dimensoes` |
+| [CT-7593](cenarios/CEN-375.md#ct-7593) | CEN-375 | ampliada | `entre-outros-argumentos` |
+| [CT-7594](cenarios/CEN-375.md#ct-7594) | CEN-375 | ampliada | `alias` |
+| [CT-7595](cenarios/CEN-375.md#ct-7595) | CEN-375 | ampliada | `chamada-aninhada` |
+| [CT-7596](cenarios/CEN-375.md#ct-7596) | CEN-375 | ampliada | `dois-fixos-de-8192` |
+| [CT-7597](cenarios/CEN-375.md#ct-7597) | CEN-375 | ampliada | `nao-inicializado` |
+| [CT-7598](cenarios/CEN-376.md#ct-7598) | CEN-376 | ampliada | `fixo` |
+| [CT-7599](cenarios/CEN-376.md#ct-7599) | CEN-376 | ampliada | `fixo-parametro` |
+| [CT-7600](cenarios/CEN-376.md#ct-7600) | CEN-376 | ampliada | `dinamico` |
+| [CT-7601](cenarios/CEN-376.md#ct-7601) | CEN-376 | ampliada | `dinamico-parametro` |
+| [CT-7602](cenarios/CEN-376.md#ct-7602) | CEN-376 | ampliada | `duas-dimensoes` |
+| [CT-7603](cenarios/CEN-376.md#ct-7603) | CEN-376 | ampliada | `duas-dimensoes-parametro` |
+| [CT-7604](cenarios/CEN-376.md#ct-7604) | CEN-376 | ampliada | `duas-dinamicas` |
+| [CT-7605](cenarios/CEN-376.md#ct-7605) | CEN-376 | ampliada | `duas-dinamicas-parametro` |
+| [CT-7606](cenarios/CEN-376.md#ct-7606) | CEN-376 | ampliada | `com-aktrix` |
+| [CT-7607](cenarios/CEN-376.md#ct-7607) | CEN-376 | ampliada | `funcao-do-programa` |
+| [CT-7608](cenarios/CEN-376.md#ct-7608) | CEN-376 | ampliada | `nao-inicializado` |
+| [CT-7609](cenarios/CEN-377.md#ct-7609) | CEN-377 | ampliada | `sobrevive` |
+| [CT-7610](cenarios/CEN-377.md#ct-7610) | CEN-377 | ampliada | `sobrevive-em-parametro` |
+| [CT-7611](cenarios/CEN-377.md#ct-7611) | CEN-377 | ampliada | `laco-com-array-grande` |
+| [CT-7612](cenarios/CEN-377.md#ct-7612) | CEN-377 | ampliada | `funcao-libera` |
+| [CT-7613](cenarios/CEN-377.md#ct-7613) | CEN-377 | ampliada | `limite-simultaneo` |
+| [CT-7614](cenarios/CEN-377.md#ct-7614) | CEN-377 | ampliada | `limite-separado-de-matrix` |
+| [CT-7615](cenarios/CEN-377.md#ct-7615) | CEN-377 | ampliada | `marca-dinamico` |
+| [CT-7616](cenarios/CEN-377.md#ct-7616) | CEN-377 | ampliada | `marca-dinamico-outro` |
+| [CT-7617](cenarios/CEN-377.md#ct-7617) | CEN-377 | ampliada | `marca-duas-dimensoes` |
+| [CT-7618](cenarios/CEN-377.md#ct-7618) | CEN-377 | ampliada | `marca-duas-dimensoes-outro` |
+| [CT-7619](cenarios/CEN-377.md#ct-7619) | CEN-377 | ampliada | `marca-inicializador` |
+| [CT-7620](cenarios/CEN-377.md#ct-7620) | CEN-377 | ampliada | `marca-sobrescrito` |
+| [CT-7621](cenarios/CEN-377.md#ct-7621) | CEN-377 | ampliada | `marca-indice` |
+| [CT-7622](cenarios/CEN-377.md#ct-7622) | CEN-377 | ampliada | `marca-tamanho` |
+| [CT-7623](cenarios/CEN-377.md#ct-7623) | CEN-377 | ampliada | `marca-parametro-dinamico` |
+| [CT-7624](cenarios/CEN-377.md#ct-7624) | CEN-377 | ampliada | `marca-parametro-dinamico-outro` |
+| [CT-7625](cenarios/CEN-377.md#ct-7625) | CEN-377 | ampliada | `marca-parametro-fixo` |
+| [CT-7626](cenarios/CEN-377.md#ct-7626) | CEN-377 | ampliada | `marca-parametro-fixo-outro` |
+| [CT-7627](cenarios/CEN-377.md#ct-7627) | CEN-377 | ampliada | `marca-parametro-lido` |
+| [CT-7628](cenarios/CEN-377.md#ct-7628) | CEN-377 | ampliada | `marca-laco-limpa` |
+| [CT-7629](cenarios/CEN-377.md#ct-7629) | CEN-377 | ampliada | `callback-com-arrays` |
+| [CT-7630](cenarios/CEN-377.md#ct-7630) | CEN-377 | memória | `array_laco_10000 [normal]` |
+| [CT-7631](cenarios/CEN-377.md#ct-7631) | CEN-377 | memória | `array_abandono [normal]` |
+| [CT-7632](cenarios/CEN-377.md#ct-7632) | CEN-377 | memória | `array_abandono [stress]` |
+| [CT-7633](cenarios/CEN-377.md#ct-7633) | CEN-377 | memória | `array_fixo_sem_alocacao [normal]` |
+| [CT-7634](cenarios/CEN-377.md#ct-7634) | CEN-377 | memória | `array_fixo_sem_alocacao [stress]` |
+| [CT-7635](cenarios/CEN-377.md#ct-7635) | CEN-377 | memória | `array_limite [normal]` |
+| [CT-7636](cenarios/CEN-377.md#ct-7636) | CEN-377 | sanitizers | `shapes marks and release before allocation` |
+| [CT-7637](cenarios/CEN-378.md#ct-7637) | CEN-378 | ampliada | `tamanho-double` |
+| [CT-7638](cenarios/CEN-378.md#ct-7638) | CEN-378 | ampliada | `tamanho-str` |
+| [CT-7639](cenarios/CEN-378.md#ct-7639) | CEN-378 | ampliada | `tamanho-bool` |
+| [CT-7640](cenarios/CEN-378.md#ct-7640) | CEN-378 | ampliada | `tamanho-ausente` |
+| [CT-7641](cenarios/CEN-378.md#ct-7641) | CEN-378 | ampliada | `tamanho-zero-hexadecimal` |
+| [CT-7642](cenarios/CEN-378.md#ct-7642) | CEN-378 | ampliada | `tamanho-zero-colunas` |
+| [CT-7643](cenarios/CEN-378.md#ct-7643) | CEN-378 | ampliada | `tamanho-usa-o-proprio` |
+| [CT-7644](cenarios/CEN-378.md#ct-7644) | CEN-378 | ampliada | `tres-dimensoes` |
+| [CT-7645](cenarios/CEN-378.md#ct-7645) | CEN-378 | ampliada | `repetida` |
+| [CT-7646](cenarios/CEN-378.md#ct-7646) | CEN-378 | ampliada | `str` |
+| [CT-7647](cenarios/CEN-378.md#ct-7647) | CEN-378 | ampliada | `str-2d` |
+| [CT-7648](cenarios/CEN-378.md#ct-7648) | CEN-378 | ampliada | `bool` |
+| [CT-7649](cenarios/CEN-378.md#ct-7649) | CEN-378 | ampliada | `indice-double` |
+| [CT-7650](cenarios/CEN-378.md#ct-7650) | CEN-378 | ampliada | `falta-coluna` |
+| [CT-7651](cenarios/CEN-378.md#ct-7651) | CEN-378 | ampliada | `indice-a-mais` |
+| [CT-7652](cenarios/CEN-378.md#ct-7652) | CEN-378 | ampliada | `indice-a-mais-fixo` |
+| [CT-7653](cenarios/CEN-378.md#ct-7653) | CEN-378 | ampliada | `indice-a-mais-2d` |
+| [CT-7654](cenarios/CEN-378.md#ct-7654) | CEN-378 | ampliada | `sem-indice` |
+| [CT-7655](cenarios/CEN-378.md#ct-7655) | CEN-378 | ampliada | `atribuir-inteiro` |
+| [CT-7656](cenarios/CEN-378.md#ct-7656) | CEN-378 | ampliada | `inicia-excede` |
+| [CT-7657](cenarios/CEN-378.md#ct-7657) | CEN-378 | ampliada | `inicia-linhas` |
+| [CT-7658](cenarios/CEN-378.md#ct-7658) | CEN-378 | ampliada | `inicia-colunas` |
+| [CT-7659](cenarios/CEN-378.md#ct-7659) | CEN-378 | ampliada | `inicia-sem-linhas` |
+| [CT-7660](cenarios/CEN-378.md#ct-7660) | CEN-378 | ampliada | `inicia-tipo` |
+| [CT-7661](cenarios/CEN-378.md#ct-7661) | CEN-378 | ampliada | `campo` |
+| [CT-7662](cenarios/CEN-378.md#ct-7662) | CEN-378 | ampliada | `const` |
+| [CT-7663](cenarios/CEN-378.md#ct-7663) | CEN-378 | ampliada | `matrix-dinamica` |
+| [CT-7664](cenarios/CEN-378.md#ct-7664) | CEN-378 | ampliada | `len-elemento` |
+| [CT-7665](cenarios/CEN-378.md#ct-7665) | CEN-378 | ampliada | `len-escalar` |
+| [CT-7666](cenarios/CEN-378.md#ct-7666) | CEN-378 | ampliada | `argumento-escalar` |
+| [CT-7667](cenarios/CEN-378.md#ct-7667) | CEN-378 | ampliada | `argumento-elemento` |
+| [CT-7668](cenarios/CEN-378.md#ct-7668) | CEN-378 | ampliada | `argumento-linha` |
+| [CT-7669](cenarios/CEN-378.md#ct-7669) | CEN-378 | ampliada | `argumento-nao-declarado` |
+| [CT-7670](cenarios/CEN-378.md#ct-7670) | CEN-378 | ampliada | `argumento-outro-tipo` |
+| [CT-7671](cenarios/CEN-378.md#ct-7671) | CEN-378 | ampliada | `argumento-outra-dimensao` |
+| [CT-7672](cenarios/CEN-378.md#ct-7672) | CEN-378 | ampliada | `argumento-2d-para-1d` |
+| [CT-7673](cenarios/CEN-378.md#ct-7673) | CEN-378 | ampliada | `array-para-escalar` |
+| [CT-7674](cenarios/CEN-378.md#ct-7674) | CEN-378 | ampliada | `parametro-com-tamanho` |
+| [CT-7675](cenarios/CEN-378.md#ct-7675) | CEN-378 | ampliada | `parametro-3d` |
+| [CT-7676](cenarios/CEN-378.md#ct-7676) | CEN-378 | ampliada | `parametro-str` |
+| [CT-7677](cenarios/CEN-378.md#ct-7677) | CEN-378 | ampliada | `parametro-vector` |
+| [CT-7678](cenarios/CEN-378.md#ct-7678) | CEN-378 | ampliada | `retorno-do-tipo` |
+| [CT-7679](cenarios/CEN-378.md#ct-7679) | CEN-378 | ampliada | `retorno-do-valor` |
+| [CT-7680](cenarios/CEN-378.md#ct-7680) | CEN-378 | ampliada | `callback` |
+| [CT-7681](cenarios/CEN-378.md#ct-7681) | CEN-378 | ampliada | `campo-de-struct` |
+| [CT-7682](cenarios/CEN-379.md#ct-7682) | CEN-379 | editor | `ARRAY valid` |
+| [CT-7683](cenarios/CEN-379.md#ct-7683) | CEN-379 | editor | `ARRAY size type` |
+| [CT-7684](cenarios/CEN-379.md#ct-7684) | CEN-379 | editor | `ARRAY three dimensions` |
+| [CT-7685](cenarios/CEN-379.md#ct-7685) | CEN-379 | editor | `ARRAY extra index` |
+| [CT-7686](cenarios/CEN-379.md#ct-7686) | CEN-379 | editor | `ARRAY sized parameter` |
+| [CT-7687](cenarios/CEN-379.md#ct-7687) | CEN-379 | editor | `ARRAY element argument` |
+| [CT-7688](cenarios/CEN-379.md#ct-7688) | CEN-379 | editor | `ARRAY argument type` |
+| [CT-7689](cenarios/CEN-379.md#ct-7689) | CEN-379 | editor | `ARRAY symbols and native debug preview` |
+| [CT-7690](cenarios/CEN-379.md#ct-7690) | CEN-379 | editor | `akdLang two dimensional array` |
