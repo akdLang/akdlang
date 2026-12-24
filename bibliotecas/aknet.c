@@ -114,7 +114,7 @@ static ssize_t net_recv(Socket*s,void*p,size_t n,int flags,int64_t until){
  }
 }
 LIB(net_send_text){return (uint64_t)net_send(socket_stream(A(0)),STR(1),strlen(STR(1)));}
-static size_t net_size(uint64_t n){if(!n||n>STR_LIMIT/4)fail("quantidade de bytes entre 1 e 67108864");return n;}
+static size_t net_size(uint64_t n){if(!n||n>STR_LIMIT/4)fail("quantidade de bytes entre 1 e 16777216");return n;}
 // What has arrived, up to the limit, without cutting a character. NULL bytes do
 // not fit in Str: binary content uses the functions with bytes.
 static int whole_text(const char*b,size_t*n){
