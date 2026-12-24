@@ -32,3 +32,7 @@ Pendente. A base foi entregue na [Sprint 08](SPRINT-08.md#bibliotecas-compiladas
 - callbacks da biblioteca para o programa;
 - inteiros C de outros tamanhos, como `int`;
 - geração automática das declarações a partir de um cabeçalho C.
+
+## TECH-008 · Tamanho de Matrix e Vector
+
+Pendente. O limite homologado de 8.192 elementos restringe sinais a 8.192 amostras, espectros a 4.096 e trajetórias de AKODE. Ampliá-lo muda um contrato, mensagens e testes existentes. Requer aprovação do responsável.

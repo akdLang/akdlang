@@ -1,5 +1,12 @@
 /* akdLang statically linked native runtime; built into each output ELF. */
-#define _POSIX_C_SOURCE 200809L
+#define _GNU_SOURCE
+#include <features.h>
+// With _GNU_SOURCE, glibc 2.38 replaces strtoll, scanf and others by versions
+// that also accept 0b, and dynamic programs would require that glibc.
+#undef __GLIBC_USE_C2X_STRTOL
+#define __GLIBC_USE_C2X_STRTOL 0
+#undef __GLIBC_USE_C23_STRTOL
+#define __GLIBC_USE_C23_STRTOL 0
 #include <stdint.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -27,7 +34,7 @@ typedef struct { size_t r,c; uint64_t v[]; } Mat;
    Only LIVE STRUCT instances hold akdLang heap references, at the words that
    their descriptor lists. GMP owns its internal limbs.
    Interior roots keep a matrix alive during nested indexed assignments. */
-enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY };
+enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY, GC_OBJECT };
 #define STR_LIMIT (64UL*1024*1024)
 #define MAT_LIMIT (64UL*1024*1024)
 #define ADV_MAX 8192u
@@ -881,9 +888,10 @@ uint64_t ak_sci(uint64_t x,uint64_t y,uint64_t z,uint64_t op){if(op<32)return sc
 typedef struct { double complex z; } AkComplex;
 typedef struct { mpz_t z; } AkBig;
 typedef struct { mpq_t q; } AkRat;
+static void object_release(void*p);
 static void gc_destroy(GcObject*o){
  void*p=(void*)o->base;
- switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_ARRAY:array_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
+ switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_ARRAY:array_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;case GC_OBJECT:object_release(p);break;default:fail("tipo GC invalido");}
  gc_bytes-=o->size;gc_freed++;free(p);
 }
 static void* adv_alloc(size_t n,unsigned kind){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=gc_alloc(n,kind);adv_count++;return p;}
@@ -1800,3 +1808,5 @@ uint64_t ak_lagrange(uint64_t x,uint64_t y,uint64_t q){
  if(out.marked)fail("AKFLUX: underflow em Lagrange");
  return out.value;
 }
+
+#include "bibliotecas/bibliotecas.c"

@@ -1,0 +1,3 @@
+/* Objects that libraries create: name in alphabetical order, letter used in
+   the signatures and the libraries that make the name visible. */
+OBJETO(StrList,'L',"AKSTR")

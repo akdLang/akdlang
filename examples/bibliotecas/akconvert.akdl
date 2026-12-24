@@ -1,0 +1,12 @@
+// AKCONVERT: conversões que podem ser conferidas antes.
+CALL_LIB AKCONVERT;
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "ff";
+    IF Fcc_CANINT($VR_TEXTO, 16) ::
+        Int $VR_N = Fcc_PARSEINT($VR_TEXTO, 16);
+        Psh >> $VR_N >> " = " >> Fcc_TOBIN($VR_N, 12) >> " em binario" \L;
+    ::EIF
+    Psh >> Fcc_CANINT("12x", 10) >> " " >> Fcc_FITSBYTE(300) >> " " >> Fcc_ROUNDINT(2.5) \L;
+    ret 0;
+::EFcc
