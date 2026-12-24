@@ -1,12 +1,12 @@
 # Licenciamento
 
-**Situação:** a akdLang não tem licença própria. Sem ela, ninguém além do titular pode copiar, modificar ou distribuir o código. **A publicação pública (PPA e GitHub Releases) está bloqueada até o responsável escolher.** Este documento ajuda na escolha e não é parecer jurídico.
+**Situação:** o responsável escolheu a [Apache 2.0](../LICENSE) em 2026-12-24. Ela vale para todo o repositório, inclusive documentação e exemplos. **Falta o nome do titular do copyright**, e a publicação espera por ele. Este documento não é parecer jurídico.
 
 ## O que é distribuído
 
 | Componente | Onde fica | Licença | Obrigação ao distribuir |
 |---|---|---|---|
-| Compilador, runtime e bibliotecas AK* | `akdlangc` e todo programa compilado | **Não definida** | Depende da escolha |
+| Compilador, runtime e bibliotecas AK* | `akdlangc` e todo programa compilado | Apache 2.0 | Texto da licença e avisos de copyright |
 | glibc | Dentro do `akdlangc` e dos programas estáticos | LGPL 2.1 ou posterior | Aviso, texto da licença, fonte e meio de religar com outra versão |
 | GMP 6.3 | Dentro do runtime, estático e dinâmico | LGPL 3 ou posterior, ou GPL 2 ou posterior | O mesmo |
 | libstdc++ e libgcc | Dentro do `akdlangc` e, a libgcc, dos programas | GPL 3 com a exceção de biblioteca de runtime do GCC | Nenhuma sobre o programa resultante |
@@ -15,12 +15,13 @@ PCRE2, OpenSSL, libcurl, SQLite, libpq, MariaDB Connector/C, libmongoc, hiredis,
 
 As ferramentas de build e de teste (GCC, Python, Node.js e servidores de banco) também não são distribuídas.
 
-## Dois pontos que valem para qualquer escolha
+## Pontos de atenção
 
-1. **Programas dos usuários levam glibc e GMP dentro.** Quem distribuir um programa fechado feito em akdLang precisa cumprir a LGPL, inclusive permitir a religação com outra versão dessas bibliotecas. O manual deve avisar.
-2. **`licenses/` descreve pacotes do Debian**, mas o binário atual é construído no Ubuntu 24.04. O pacote `.deb` precisa citar as versões realmente usadas no build.
+1. **Programas dos usuários levam glibc e GMP dentro.** Quem distribuir um programa fechado feito em akdLang precisa cumprir a LGPL, inclusive permitir a religação com outra versão dessas bibliotecas. O [manual](en/licensing.md) avisa.
+2. **Os programas também levam o runtime da akdLang.** Pela Apache 2.0, quem distribui o programa inclui o texto da licença e os avisos. O código do programa continua sob a licença que o autor quiser. O LLVM dispensa esse aviso com uma exceção escrita; adotar algo assim é decisão do responsável.
+3. **`licenses/` descreve pacotes do Debian**, mas o binário atual é construído no Ubuntu 24.04. O pacote `.deb` precisa citar as versões realmente usadas no build.
 
-## Opções
+## Opções avaliadas
 
 | Licença | O que permite | Consequência principal |
 |---|---|---|
@@ -34,9 +35,7 @@ As ferramentas de build e de teste (GCC, Python, Node.js e servidores de banco) 
 
 ## Decisões do responsável
 
-- [ ] Escolher a licença do código.
-- [ ] Confirmar o titular do copyright (nome e ano).
+- [x] Licença do código, da documentação e dos exemplos: Apache 2.0.
+- [ ] Titular do copyright. Ano: 2026.
 - [ ] Confirmar se há instituição com direitos ou regras sobre o projeto. Não há registro disso no repositório.
-- [ ] Definir se documentação e exemplos seguem a mesma licença.
-
-Depois da decisão, o trabalho é pequeno: criar `LICENSE`, preencher `debian/copyright` e indicar a licença na extensão.
+- [ ] Decidir se os programas compilados ficam dispensados de levar o aviso da Apache 2.0.

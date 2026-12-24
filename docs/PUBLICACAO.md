@@ -4,7 +4,7 @@
 
 ## O que falta decidir
 
-- [ ] Licença e titular do copyright: [LICENCIAMENTO.md](LICENCIAMENTO.md). Sem isso, nem PPA nem GitHub Releases.
+- [ ] Titular do copyright: [LICENCIAMENTO.md](LICENCIAMENTO.md). A licença já está definida, Apache 2.0. Sem o titular, nem PPA nem GitHub Releases.
 - [ ] Nome e e-mail do mantenedor. Hoje `debian/control` e `debian/changelog` usam `noreply@akdlang.invalid`, que o Launchpad recusa.
 - [ ] Conta no Launchpad, com a chave GPG registrada.
 - [ ] Nome da equipe. `ppa:akdlang/alpha` e `ppa:akdlang/stable` exigem que `akdlang` esteja livre no Launchpad.
@@ -60,6 +60,6 @@ Crie a tag `v1.0.0-alpha.1`, marque como *pre-release* e anexe o `.deb`, o `.vsi
 
 | Aviso | Situação |
 |---|---|
-| `copyright-without-copyright-notice` | Correto: falta a decisão do responsável. Não foi silenciado |
+| `copyright-without-copyright-notice` | Correto, enquanto faltar o nome do titular. Não foi silenciado |
 | `source-is-missing` em `qa/*.js` | Falso. São fontes com linhas longas |
 | `package-depends-on-hardcoded-libc` | Necessário. O runtime embutido carrega bibliotecas com a mesma glibc do build |
