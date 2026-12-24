@@ -42,7 +42,7 @@ O projeto tem hoje um responsável e agentes de IA. Cada PR para `develop` ou `m
 
 **Revisão por IA não é revisão humana independente** e não pode ser apresentada como tal. A exigência de uma revisão humana independente, descrita acima, continua valendo. Quando ela não acontecer, o responsável precisa registrar a exceção no PR, com a revisão autorizada, como no [PR 60](https://github.com/thiagoalanjs/akade-lang/pull/60#issuecomment-8045767455).
 
-**Situação:** proposta da Sprint 10, pendente da aprovação do responsável.
+**Situação:** aprovada pelo responsável em 2026-12-24. Vale para os PRs abertos a partir dessa aprovação.
 
 ## Documentação e evidências
 

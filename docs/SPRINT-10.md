@@ -7,7 +7,7 @@ akdLang SV 1.0.0-alpha.1. **O desenvolvimento está concluído**, e a versão es
 | Item | Situação | Onde |
 |---|---|---|
 | 10.0 Licença | Apache 2.0 com a exceção do LLVM, escolhida pelo responsável em 2026-12-24 | [LICENCIAMENTO](LICENCIAMENTO.md) |
-| 10.0 Política de revisão | Proposta escrita. **Falta a aprovação** | [CONTRIBUTING](../CONTRIBUTING.md#como-a-revisão-técnica-acontece) |
+| 10.0 Política de revisão | Aprovada pelo responsável em 2026-12-24 | [CONTRIBUTING](../CONTRIBUTING.md#como-a-revisão-técnica-acontece) |
 | 10.1 Auditoria funcional | Concluída. `Fcc_ROUND` incluída, `Fcc_TRUNC` não | [Auditoria](SPRINT-10-COMPLETUDE.md) |
 | 10.9 Idiomas | Concluída. **Falta a revisão linguística humana** | [Guia](en/languages.md) |
 | 10.3 Linha de comando | Concluída | [Referência](en/cli.md) |
@@ -71,7 +71,7 @@ O pacote tem 1,5 MB, e o compilador, 5,4 MB. Dois builds do mesmo commit, em pas
 
 - [x] Licença do projeto: Apache 2.0 com a exceção do LLVM.
 - [x] Titular do copyright: Thiago Alan.
-- [ ] Política de revisão proposta.
+- [x] Política de revisão. Os PRs da Sprint 10 abertos antes dela não tiveram revisão cruzada por IA.
 - [ ] Logotipo e ícone oficiais.
 - [ ] Nome e e-mail do mantenedor do pacote, conta no Launchpad e nome do publicador da extensão.
 - [ ] Revisão linguística humana, ou aceite das traduções como estão na Alpha.
