@@ -149,3 +149,4 @@ PASS: REF constant
 PASS: REF argument type
 PASS: REF symbols and native debug preview
 PASS akdLang REF function
+PASS: function name repeats prefix
