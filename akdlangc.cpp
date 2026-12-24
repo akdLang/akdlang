@@ -171,7 +171,8 @@ struct Compiler: Libraries {
   int ref=0;
   bool array()const{return count||dims;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
  vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;
- bool recover=false,debug=false; int currentLine=1; string sourceName,functionName; vector<SourceError> errors; set<int> debugLines;
+ bool recover=false,debug=false; int currentLine=1; string sourceName,functionName; vector<SourceError> errors; set<int> debugLines; set<pair<string,int>> moduleLines;
+ bool editor=false; // the text of an open file, which may be a module or a LIB
  Compiler(string s,bool recovery=false,bool debugging=false,string source=""):recover(recovery),debug(debugging),sourceName(source){
   Module& main=modules.emplace_back();
   error_code ec;
@@ -185,8 +186,14 @@ struct Compiler: Libraries {
   // All live generated operands are in stack slots at statement boundaries.
   // Avoid the runtime call entirely unless the allocation threshold was met.
   int skip=a.label();a.emit({0x49,0xba});a.address(AK_GC_PENDING);a.emit({0x49,0x83,0x3a,0x00});a.jz(skip);a.emit({0x48,0x89,0xe7});rt(AK_GC_POINT);a.mark(skip);
-  // The debugger protocol has line numbers only, so it follows the main file.
-  if(!debug||module->imported)return;debugLines.insert(currentLine);string desc=functionName+"\n";for(auto& kv:vars)describe(desc,kv.first,kv.second);strlit(desc);rsi();a.emit({0x48,0x89,0xea});arg(7,currentLine);rt(AK_DEBUG_POINT);}
+  // A stop in an imported file carries its path after the function name.
+  if(!debug)return;
+  string desc=functionName;
+  if(module->imported){
+   if(module->path.find('\n')!=string::npos)return; // the protocol is made of lines
+   moduleLines.insert({module->path,currentLine});desc+="\t"+module->path;
+  }else debugLines.insert(currentLine);
+  desc+="\n";for(auto& kv:vars)describe(desc,kv.first,kv.second);strlit(desc);rsi();a.emit({0x48,0x89,0xea});arg(7,currentLine);rt(AK_DEBUG_POINT);}
 
  // A STRUCT appears in the debugger as its fields. The runtime reads names of
  // up to 255 bytes, so a longer path is left out.
@@ -1660,31 +1667,42 @@ struct Compiler: Libraries {
   // A library given on the command line is checked in full, then rejected.
   const Module& main=modules.front();
   const bool program=main.library.empty();
-  if(program&&(!funcs.count("Fcc_MAIN")||funcs.at("Fcc_MAIN").ty!=I||!funcs.at("Fcc_MAIN").args.empty()))err("Int Fcc_MAIN sem argumentos obrigatoria");
+  if(program&&!(editor&&!funcs.count("Fcc_MAIN"))&&(!funcs.count("Fcc_MAIN")||funcs.at("Fcc_MAIN").ty!=I||!funcs.at("Fcc_MAIN").args.empty()))err("Int Fcc_MAIN sem argumentos obrigatoria");
   if(modules.size()>1)for(Module& m:modules){
    m.source=a.label();
    a.data.push_back({m.source,(m.imported?m.path:sourceName)+'\0'});
   }
-  if(program){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();a.jmp(funcs.at("Fcc_MAIN").label);}
+  if(program&&funcs.count("Fcc_MAIN")){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();a.jmp(funcs.at("Fcc_MAIN").label);}
   for(Module* m:order){enter(*m);p=m->functions;while(!atEnd())function();}
-  if(!program)errAt(main.libraryAt,"LIB nao e um programa: use IMPORT_LIB em um arquivo com Fcc_MAIN");
+  if(!program&&!editor)errAt(main.libraryAt,"LIB nao e um programa: use IMPORT_LIB em um arquivo com Fcc_MAIN");
   tracked=true;
   for(size_t i=0;i<pending.size();i++){p=starts.at(pending[i]);function();}
   a.finish();if(!natives.empty())a.nativeRuntime();return a.b;}
 };
 void elf(const string& out,const vector<uint8_t>& code,bool native){vector<uint8_t> b(runtime_blob,runtime_blob+sizeof(runtime_blob));if(native)b.assign(runtime_native_blob,runtime_native_blob+sizeof(runtime_native_blob));Elf64_Ehdr h;memcpy(&h,b.data(),sizeof h);size_t off=(b.size()+4095)&~size_t(4095);bool found=false;for(int i=0;i<h.e_phnum;i++){size_t pos=h.e_phoff+i*h.e_phentsize;Elf64_Phdr ph;memcpy(&ph,b.data()+pos,sizeof ph);if(ph.p_type==PT_NOTE){ph={};ph.p_type=PT_LOAD;ph.p_flags=PF_R|PF_X;ph.p_offset=off;ph.p_vaddr=ph.p_paddr=0x10000000;ph.p_filesz=ph.p_memsz=code.size();ph.p_align=4096;memcpy(b.data()+pos,&ph,sizeof ph);found=true;break;}}if(!found)throw runtime_error("runtime ELF sem segmento disponivel");b.resize(off);b.insert(b.end(),code.begin(),code.end());ofstream f(out,ios::binary|ios::trunc);if(!f)throw runtime_error("nao foi possivel criar executavel");f.write((const char*)b.data(),b.size());f.close();if(!f||chmod(out.c_str(),0755))throw runtime_error("falha ao gravar ou tornar executavel");}
 string jsonstr(const string& s){string o="\"";const char* hex="0123456789abcdef";for(unsigned char c:s){if(c=='"'||c=='\\'){o+='\\';o+=c;}else if(c<32){o+="\\u00";o+=hex[c>>4];o+=hex[c&15];}else o+=c;}return o+'"';}
-void printDiag(const SourceError& e,bool structured){cerr<<"akdLang: erro: "<<e.what()<<"\n";if(structured)cerr<<"AKD_DIAG {\"line\":"<<e.token.line<<",\"offset\":"<<e.token.offset<<",\"length\":"<<e.token.length<<",\"token\":"<<jsonstr(e.token.s)<<",\"message\":"<<jsonstr(e.detail)<<(e.token.imported()?",\"file\":"+jsonstr(e.token.module->path):"")<<"}\n";}
-int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||string(argv[1])=="--check-all"),all=check&&string(argv[1])=="--check-all",debug=argc==5&&string(argv[1])=="--debug";try{
+// The IMPORT of the main file that leads to a module, as a token.
+const Token* importOf(const Compiler& c,const Module* target){
+ for(auto& next:c.modules.front().direct){
+  set<const Module*> visited;
+  if(Compiler::reaches(next.first,target,visited))return &c.t[next.second];
+ }
+ return nullptr;
+}
+void printDiag(const SourceError& e,bool structured,const Compiler* c=nullptr){const Token* from=c&&e.token.imported()?importOf(*c,e.token.module):nullptr;cerr<<"akdLang: erro: "<<e.what()<<"\n";if(structured)cerr<<"AKD_DIAG {\"line\":"<<e.token.line<<",\"offset\":"<<e.token.offset<<",\"length\":"<<e.token.length<<",\"token\":"<<jsonstr(e.token.s)<<",\"message\":"<<jsonstr(e.detail)<<(e.token.imported()?",\"file\":"+jsonstr(e.token.module->path):"")<<(from?",\"import\":{\"line\":"+to_string(from->line)+",\"offset\":"+to_string(from->offset)+",\"length\":"+to_string(from->length)+"}":"")<<"}\n";}
+int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||string(argv[1])=="--check-all"||string(argv[1])=="--check-editor"),editor=argc==3&&string(argv[1])=="--check-editor",all=editor||(check&&string(argv[1])=="--check-all"),debug=argc==5&&string(argv[1])=="--debug";try{
  if(argc==2&&string(argv[1])=="--version"){cout<<"akdlangc 0.1-alpha.6.1 (Linux x86-64, automatic memory management)\n";return 0;}
- if(!check&&(!debug?(argc!=4||string(argv[2])!="-o"):string(argv[3])!="-o")){cerr<<"Uso: akdlangc arquivo.akd -o executavel | akdlangc --check arquivo.akd | akdlangc --check-all arquivo.akd | akdlangc --debug arquivo.akd -o executavel\n";return 2;}
- string src=argv[check||debug?2:1],out=check?"":argv[debug?4:3];ifstream f(src,ios::binary);if(!f)throw runtime_error("nao foi possivel abrir arquivo fonte");string s((istreambuf_iterator<char>(f)),{});if(!check&&filesystem::absolute(src).lexically_normal()==filesystem::absolute(out).lexically_normal())throw runtime_error("saida igual ao fonte");
- Compiler c(s,all,debug,filesystem::absolute(src).lexically_normal().string());vector<uint8_t> code;
- try{code=c.compile();}catch(const SourceError& e){for(auto& d:c.errors)printDiag(d,check);if(c.errors.empty()||c.errors.back().token.offset!=e.token.offset||c.errors.back().detail!=e.detail)printDiag(e,check);return 1;}
- if(!c.errors.empty()){for(auto& d:c.errors)printDiag(d,check);return 1;}
+ if(!check&&(!debug?(argc!=4||string(argv[2])!="-o"):string(argv[3])!="-o")){cerr<<"Uso: akdlangc arquivo.akd -o executavel | akdlangc --check arquivo.akd | akdlangc --check-all arquivo.akd | akdlangc --check-editor arquivo.akd < texto | akdlangc --debug arquivo.akd -o executavel\n";return 2;}
+ string src=argv[check||debug?2:1],out=check?"":argv[debug?4:3];string s;
+ if(editor)s.assign(istreambuf_iterator<char>(cin),{}); // the text on screen, which may not be saved
+ else{ifstream f(src,ios::binary);if(!f)throw runtime_error("nao foi possivel abrir arquivo fonte");s.assign(istreambuf_iterator<char>(f),{});}
+ if(!check&&filesystem::absolute(src).lexically_normal()==filesystem::absolute(out).lexically_normal())throw runtime_error("saida igual ao fonte");
+ Compiler c(s,all,debug,filesystem::absolute(src).lexically_normal().string());vector<uint8_t> code;c.editor=editor;const Compiler* where=editor?&c:nullptr;
+ try{code=c.compile();}catch(const SourceError& e){for(auto& d:c.errors)printDiag(d,check,where);if(c.errors.empty()||c.errors.back().token.offset!=e.token.offset||c.errors.back().detail!=e.detail)printDiag(e,check,where);return 1;}
+ if(!c.errors.empty()){for(auto& d:c.errors)printDiag(d,check,where);return 1;}
  if(!check){
   error_code ec;const string target=filesystem::weakly_canonical(out,ec).string();
   for(auto& m:c.modules)if(m.imported&&m.path==target)throw runtime_error("saida igual a arquivo importado");
   for(auto& n:c.natives)if(n.file==target)throw runtime_error("saida igual a arquivo importado");
-  elf(out,code,!c.natives.empty());if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
+  elf(out,code,!c.natives.empty());if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");ofstream others(out+".modules");for(auto& m:c.moduleLines)others<<m.second<<"\t"<<m.first<<"\n";if(!others)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
  }catch(const SourceError& e){printDiag(e,check);return 1;}catch(const exception& e){cerr<<"akdLang: erro: "<<e.what()<<"\n";return 1;}}

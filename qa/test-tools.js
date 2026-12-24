@@ -323,6 +323,12 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  execFileSync(compiler,[soMain,'-o',importBin]);
  assert.equal(execFileSync(importBin,{cwd:'/',encoding:'utf8'}),'8');
  pass('compiled library diagnostics debug lines and output protection');
+ await require('./test-modules')({compiler,tmp,pass,session(){
+  init();
+  return {req,launch:args=>req('launch',args),
+   async stop(command){const from=messages.length;await req(command);await stoppedAfter(from);},
+   async close(){await req('disconnect');adapter.dispose();}};
+ }});
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
