@@ -3,7 +3,7 @@
 Informações do sistema e do processo.
 
 - Nenhuma função executa outro programa. `SETENV` e `CHDIR` alteram só o processo.
-- `ARG(0)` é o programa, e `ARGCOUNT` conta com ele.
+- `ARG(0)` é o primeiro argumento. O nome do programa não conta: use `PROGRAMPATH`.
 - `ENV` de uma variável ausente devolve texto vazio. `HASENV` distingue ausente de vazia.
 - Memória e disco são em bytes, `UPTIME` em segundos e `CPUTIME` em segundos de processador.
 - Em um container, os valores são os do sistema, não os limites do container.

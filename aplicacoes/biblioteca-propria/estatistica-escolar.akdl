@@ -1,0 +1,46 @@
+// Uma biblioteca escrita em akdLang. Outros programas a usam com IMPORT_LIB.
+CALL_LIB AKSTR;
+
+LIB ESCOLAR ::
+
+    // Média ponderada. As notas e os pesos têm o mesmo tamanho.
+    Double Fcc_MEDIAPONDERADA(Double $VR_NOTAS[], Double $VR_PESOS[]) ::
+        ASSERT Fcc_LEN($VR_NOTAS) == Fcc_LEN($VR_PESOS), "notas e pesos com tamanhos diferentes";
+        Double $VR_SOMA = 0;
+        Double $VR_PESO = 0;
+        Int $VR_I;
+        FOR $VR_I = 0; $VR_I < Fcc_LEN($VR_NOTAS); $VR_I++ ::
+            $VR_SOMA += $VR_NOTAS[$VR_I]*$VR_PESOS[$VR_I];
+            $VR_PESO += $VR_PESOS[$VR_I];
+        ::EFOR
+        ASSERT $VR_PESO > 0, "a soma dos pesos deve ser positiva";
+        ret $VR_SOMA/$VR_PESO;
+    ::EFcc
+
+    Str Fcc_CONCEITO(Double $VR_MEDIA) ::
+        IF $VR_MEDIA >= 9 ::
+            ret "A";
+        ::EIF
+        IF $VR_MEDIA >= 7 ::
+            ret "B";
+        ::EIF
+        IF $VR_MEDIA >= 5 ::
+            ret "C";
+        ::EIF
+        ret "D";
+    ::EFcc
+
+    // "maria DA silva" vira "Maria da Silva".
+    Str Fcc_NOMEPROPRIO(Str $VR_NOME) ::
+        StrList $VR_L = Fcc_SPLIT(Fcc_LOWER(Fcc_TRIM($VR_NOME)), " ");
+        Int $VR_I;
+        FOR $VR_I = 0; $VR_I < Fcc_LISTLEN($VR_L); $VR_I++ ::
+            Str $VR_P = Fcc_LISTGET($VR_L, $VR_I);
+            IF $VR_P != "da" && $VR_P != "de" && $VR_P != "do" && $VR_P != "e" && $VR_P != "" ::
+                Fcc_LISTSET($VR_L, $VR_I, Fcc_UPPER(Fcc_SUBSTR($VR_P, 0, 1)) + Fcc_SUBSTR($VR_P, 1, Fcc_STRLEN($VR_P) - 1));
+            ::EIF
+        ::EFOR
+        ret Fcc_JOIN($VR_L, " ");
+    ::EFcc
+
+::ELIB
