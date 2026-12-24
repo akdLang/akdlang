@@ -40,6 +40,16 @@ Parcial. A base foi entregue na [Sprint 08](SPRINT-08.md#bibliotecas-compiladas)
 
 Pendente. O limite homologado de 8.192 elementos restringe sinais a 8.192 amostras, espectros a 4.096 e trajetórias de AKODE. Ampliá-lo muda um contrato, mensagens e testes existentes. Requer aprovação do responsável.
 
+## TECH-009 · Fcc_ROUND na AKMATH
+
+Aprovado pelo responsável para a Sprint 10. Ainda não implementado.
+
+`Fcc_ROUND(Double Valor, Int Casas)` devolve Double: `Fcc_ROUND(33.212, 2)` é o Double mais próximo de 33.21.
+
+- Arredonda como `Fcc_FMTFIXED`, pelo valor binário exato, para que o número e o texto concordem. Casas de 0 a 100.
+- O nome não é reservado, como nas funções novas da AKFILE. Um programa que já tem uma `Fcc_ROUND` continua usando a dele.
+- O `Psh` ainda mostra `33.210000000000001`, porque imprime 17 dígitos. Para exibir, use `Fcc_FMTFIXED`.
+
 ## Pendências das bibliotecas para a Beta
 
 - **AKDB:** testar com um servidor MySQL da Oracle, ler linha a linha, `BLOB` como bytes e TLS no Redis.
