@@ -1,14 +1,10 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: akdLang
 Source: https://github.com/thiagoalanjs/akade-lang
-Comment: akdLang has no license yet. Its owner has not chosen one, so nobody
- else may copy, change or distribute it. This package is for tests of the
- owner. It must not be published before the owner chooses a license.
 
 Files: *
-Copyright: the owner of akdLang (name to be confirmed)
-License: not-chosen
- No license has been granted. All rights reserved.
+Copyright: 2026 Thiago Alan
+License: Apache-2.0
 
 Files: licenses/*
 Copyright: Free Software Foundation, Inc. and the authors named in each file
@@ -22,6 +18,9 @@ Comment: Texts of the components inside the binary. The compiler and the
  On Debian systems, the full texts are in /usr/share/common-licenses/LGPL-2.1,
  /usr/share/common-licenses/LGPL-3, /usr/share/common-licenses/GPL-2 and
  /usr/share/common-licenses/GPL-3.
+
+License: Apache-2.0
+ On Debian systems, the full text is in /usr/share/common-licenses/Apache-2.0.
 
 License: LGPL-3+
  The text is in /usr/share/common-licenses/LGPL-3.

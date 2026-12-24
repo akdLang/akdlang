@@ -24,4 +24,8 @@ akdlangc exec root.akdl
 
 Errors and messages are available in 🇺🇸 English, 🇧🇷 Português, 🇪🇸 Español, 🇫🇷 Français, 🇩🇪 Deutsch, 🇯🇵 日本語 and 🇨🇳 简体中文. The language you program in is the same in all of them.
 
-> This is an alpha version, not for production. **The project has not chosen a licence yet**, so the code may not be copied or distributed: see [licensing](docs/LICENCIAMENTO.md). The versions of the language are planned as `1.0.0-alpha.1`, `1.0.0-beta.1`, `1.0.0-rc.1` and `1.0.0`.
+> This is an alpha version, not for production. The versions of the language are planned as `1.0.0-alpha.1`, `1.0.0-beta.1`, `1.0.0-rc.1` and `1.0.0`.
+
+## Licence
+
+Copyright 2026 Thiago Alan. [Apache 2.0](LICENSE). The binaries also carry parts of glibc, GMP and the GCC runtime, under their own licences: see [licensing](docs/en/licensing.md) before you distribute a compiled program.
