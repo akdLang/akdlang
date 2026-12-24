@@ -35,6 +35,11 @@ def fence(text, language=''):
 
 
 def quoted(text, limit=1500):
+    if isinstance(text, dict):  # the captures keep bytes in hexadecimal
+        try:
+            text = bytes.fromhex(text['hex']).decode()
+        except UnicodeDecodeError:
+            return f'em hexadecimal `{text["hex"][:limit]}`'
     shown = json.dumps(text[:limit], ensure_ascii=False)
     return f'`{shown}`' + (f', início de {len(text)} caracteres; o restante está na captura' if len(text) > limit else '')
 

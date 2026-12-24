@@ -78,3 +78,7 @@ CT-6742 a CT-6745. [Capturas individuais](core005.jsonl), extraídas sem altera�
 ## Sprint 09 · IMPORT no editor
 
 CT-8257 a CT-8264. [Capturas individuais](editor-modulos.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../editor-modulos.md).
+
+## Sprint 09 · Textos, conversões, datas e arquivos
+
+CT-8265 a CT-8366. [Capturas individuais](textos.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../textos.md).
