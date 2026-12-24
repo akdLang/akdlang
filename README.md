@@ -28,4 +28,4 @@ Errors and messages are available in 🇺🇸 English, 🇧🇷 Português, 🇪
 
 ## Licence
 
-Copyright 2026 Thiago Alan. [Apache 2.0](LICENSE). The binaries also carry parts of glibc, GMP and the GCC runtime, under their own licences: see [licensing](docs/en/licensing.md) before you distribute a compiled program.
+Copyright 2026 Thiago Alan. [Apache 2.0 with the LLVM exception](LICENSE): the programs that you compile do not need to carry the notice of akdLang. The binaries also carry parts of glibc, GMP and the GCC runtime, under their own licences: see [licensing](docs/en/licensing.md) before you distribute a compiled program.
