@@ -1,0 +1,10 @@
+// AKUNIT: conversões com conferência de dimensões.
+CALL_LIB AKUNIT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_UNITCONVERT(120, "km/h", "m/s"), 3) >> " m/s" \L;
+    Psh >> Fcc_FMTFIXED(Fcc_UNITCONVERT(37, "degC", "degF"), 1) >> " F" \L;
+    Psh >> "N*m em J: " >> Fcc_UNITCOMPATIBLE("N*m", "J") >> ", em W: " >> Fcc_UNITCOMPATIBLE("N*m", "W") \L;
+    ret 0;
+::EFcc

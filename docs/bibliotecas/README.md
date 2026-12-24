@@ -1,12 +1,13 @@
 # Bibliotecas da akdLang
 
-São 21. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcadas com ● são da Sprint 09, assim como a expansão da AKFILE.
+São 27. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcadas com ● são da Sprint 09, assim como a expansão da AKFILE.
 
 | Área | Bibliotecas |
 |---|---|
 | Texto e dados | [AKSTR](AKSTR.md) ● · [AKCONVERT](AKCONVERT.md) ● · [AKFORMAT](AKFORMAT.md) ● · [AKJSON](AKJSON.md) ● · [AKCSV](AKCSV.md) ● · [AKREGEX](AKREGEX.md) ● |
 | Sistema e comunicação | [AKFILE](AKFILE.md) · [AKTIME](AKTIME.md) ● · [AKSYS](AKSYS.md) ● · [AKDB](AKDB.md) ● · [AKNET](AKNET.md) ● · [AKCRYPTO](AKCRYPTO.md) ● |
-| Matemática | [AKMATH](AKMATH.md) · [AKTRIX](AKTRIX.md) · [AKSOLVER](AKSOLVER.md) · [AKFLUX](AKFLUX.md) · [AKMAG](AKMAG.md) · [AKCOMPLEX](AKCOMPLEX.md) · [AKSTAT](AKSTAT.md) · [AKPROB](AKPROB.md) · [AKRAND](AKRAND.md) |
+| Matemática | [AKMATH](AKMATH.md) · [AKTRIX](AKTRIX.md) · [AKSOLVER](AKSOLVER.md) · [AKFLUX](AKFLUX.md) · [AKMAG](AKMAG.md) · [AKCOMPLEX](AKCOMPLEX.md) · [AKSTAT](AKSTAT.md) · [AKPROB](AKPROB.md) · [AKRAND](AKRAND.md) · [AKOPT](AKOPT.md) ● · [AKODE](AKODE.md) ● |
+| Ciência | [AKGEOMATH](AKGEOMATH.md) ● · [AKUNIT](AKUNIT.md) ● · [AKPHYS](AKPHYS.md) ● · [AKASTRO](AKASTRO.md) ● |
 
 ## Convenções das bibliotecas novas
 
@@ -16,7 +17,7 @@ São 21. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcada
 - `Csv`, `Database`, `DbResult`, `HttpResponse`, `Json`, `Socket` e `StrList` são tipos das bibliotecas. O nome só existe em um arquivo que importa uma delas.
 - Esses objetos são liberados pelo coletor. Juntos, têm limite de 256 MiB. Feche conexões com `DBCLOSE` e `NETCLOSE` para não depender da coleta.
 - Um callback é o nome de uma função do programa ou um parâmetro FBACK.
-- Matrix e Vector têm até 8.192 elementos. Esse limite é anterior e vale para `CSVVECTOR`.
+- Matrix e Vector têm até 8.192 elementos. Esse limite é anterior e vale para AKODE e `CSVVECTOR`.
 
 ## Dependências na execução
 
