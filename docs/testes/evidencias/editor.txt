@@ -161,3 +161,4 @@ PASS: function name repeats prefix
 PASS: IMPORT debugger stays in the main file
 PASS: IMPORT structured diagnostics name the imported file
 PASS: IMPORT output never overwrites an imported file
+PASS: LIB diagnostics debug lines and output protection
