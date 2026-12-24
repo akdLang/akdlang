@@ -255,6 +255,7 @@ check('exec arquivo inexistente', compiler('exec', 'nada.akdl', env=E), (1, '', 
 check('exec sem arquivo', compiler('exec', env=E)[0], 2)
 check('exec sem poder criar pasta', compiler('exec', p, env={**E, 'TMPDIR': '/proc'}), (1, '', 'akdLang: error: could not create a temporary folder\n'))
 check('exec sem pasta temporaria', compiler('exec', p, env={**E, 'TMPDIR': str(TMP/'nada')}, text=b'3\n')[0], 3)
+signal.signal(signal.SIGHUP, signal.SIG_DFL)  # nohup ignores it, and programs inherit that
 loop = write('exec/laco.akdl', main(' Psh >> "pronto" \\L;\n WHILE (1) ::\n ::EWHILE'))
 for number in (signal.SIGTERM, signal.SIGHUP, signal.SIGKILL):
     q = subprocess.Popen([COMPILER, 'exec', loop], stdout=subprocess.PIPE, env={**BASE, **E})

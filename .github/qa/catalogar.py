@@ -27,7 +27,8 @@ SCENARIOS = {
     433: ('AKFFT', 'transformadas e espectros'), 434: ('AKSIGNAL', 'sinais, janelas e filtros'), 435: ('AKPIXEL', 'imagens, filtros e formatos'),
     436: ('IMPORT_LIB', 'protótipo C e int de 32 bits'), 437: ('Editor', 'arquivos que importam outros'), 438: ('Editor', 'bibliotecas da Sprint 09'), 439: ('Bibliotecas', 'ASan, UBSan e LeakSanitizer'),
     440: ('Runtime', 'falhas de memória, entrada, arquivos e limites numéricos'), 441: ('Bibliotecas', 'falhas em textos, datas, arquivos e dados'), 442: ('Bibliotecas', 'domínios e limites de ciência e sinais'),
-    443: ('Bibliotecas', 'falhas de rede, bancos, criptografia e componentes'), 444: ('Compilador', 'programas inválidos, arquivos e falta de memória')}
+    443: ('Bibliotecas', 'falhas de rede, bancos, criptografia e componentes'), 444: ('Compilador', 'programas inválidos, arquivos e falta de memória'),
+    445: ('AKMATH', 'arredondamento com casas decimais'), 446: ('Idiomas e comando', 'catálogos, escolha do idioma, mensagens, exec e códigos de saída')}
 # Harnesses of simulated failures, by scenario.
 FAILURES = {440: ['qa/test-falhas.c'], 441: ['qa/test-falhas-bibliotecas.c'], 442: ['qa/test-falhas-ciencia.c'], 443: ['qa/test-falhas-nativas.c'], 444: ['qa/test-comando.py', 'qa/test-falhas-compilador.cpp']}
 RUN = {'ampliada': 'python3 qa/suite.py --seed 20261215', 'editor': 'node qa/test-tools.js ./akdlangc', 'sanitizers': './testar-memoria-sanitizada.sh'}
@@ -134,6 +135,8 @@ for log in RUN:
             number = int(re.match(r'PASS: LIB(\d+)/', label)[1])
         elif label.startswith('PASS FALHAS '):
             number = failure(label)[0]
+        elif label.startswith('PASS IDIOMAS '):
+            number = 446
         else:
             number = 439 if log == 'sanitizers' else 437 if 'MODULES' in label else 438
         groups.setdefault(number, []).append((log, label))
@@ -172,12 +175,17 @@ for number in sorted(groups):
                 _, file, key = failure(label)
                 code, source = block(file, key, r'done\("|^group\(|^static void|^extern "C" int __wrap|^int main')
                 given = 'Trecho do teste, com o código do produto compilado com ASan e UBSan:\n\n'+fence(source, {'.c': 'c', '.cpp': 'cpp', '.py': 'python'}[file.suffix])
+            elif label.startswith('PASS IDIOMAS '):
+                file = Path('qa/test-idiomas.py')
+                key = re.sub(r'^PASS IDIOMAS | \(\d+ verificacoes\)$', '', label)
+                code, source = block(file, f"group('{key}')", r'^group\(')
+                given = 'Trecho do teste, com o compilador instrumentado com ASan e UBSan:\n\n'+fence(source, 'python')
             else:
                 file = Path('qa/test-libraries-sanitized.c')
                 key = short.removeprefix('LIBS ')
                 code, source = block(file, key, r'done\("|^static void|^int main')
                 given = 'Trecho do teste, compilado com ASan e UBSan:\n\n'+fence(source, 'c')
-            wanted = 'Todas as asserções do trecho verdadeiras' + ('.' if log != 'sanitizers' else ', sem erro de memória ou comportamento indefinido.' if 'FALHAS' in label else ', sem erro de memória, comportamento indefinido ou vazamento.')
+            wanted = 'Todas as asserções do trecho verdadeiras' + ('.' if log != 'sanitizers' else ', sem erro de memória ou comportamento indefinido.' if re.search('FALHAS|IDIOMAS', label) else ', sem erro de memória, comportamento indefinido ou vazamento.')
             got = f'Asserções conjuntas aprovadas, registro {quoted(label)}. O teste só emite PASS ou encerra com erro.'
             margin = 'A que consta no trecho.'
             record = {'name': label, 'source': source}

@@ -22,7 +22,7 @@ Na etapa futura, investigar separadamente custo de consulta a fenv, ponte e mani
 
 ## TECH-006 · IMPORT no editor e no depurador
 
-Resolvido na [Sprint 09](SPRINT-09.md#import-no-editor). A interface real do VS Code continua sem teste automatizado.
+Resolvido na [Sprint 09](SPRINT-09.md#import-no-editor). A interface real do VS Code tem teste automatizado desde a Sprint 10, em `extensao/teste/interface.js`.
 
 ## TECH-007 · Extensões de IMPORT_LIB para bibliotecas compiladas
 

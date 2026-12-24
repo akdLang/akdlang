@@ -23,6 +23,8 @@ Comment: Texts of the components inside the binary. The compiler and the
  /usr/share/common-licenses/LGPL-3, /usr/share/common-licenses/GPL-2 and
  /usr/share/common-licenses/GPL-3.
 
-License: LGPL-3+ or GPL-2+
- The text is in /usr/share/common-licenses/LGPL-3 and
- /usr/share/common-licenses/GPL-2.
+License: LGPL-3+
+ The text is in /usr/share/common-licenses/LGPL-3.
+
+License: GPL-2+
+ The text is in /usr/share/common-licenses/GPL-2.
