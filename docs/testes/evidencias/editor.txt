@@ -158,3 +158,6 @@ PASS: FBACK semicolon
 PASS: FBACK symbols and native debug preview
 PASS akdLang FBACK type
 PASS: function name repeats prefix
+PASS: IMPORT debugger stays in the main file
+PASS: IMPORT structured diagnostics name the imported file
+PASS: IMPORT output never overwrites an imported file

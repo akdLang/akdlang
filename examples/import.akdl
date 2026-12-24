@@ -1,0 +1,14 @@
+// Um programa em três arquivos. Execute na raiz do repositório:
+//   ./akdlangc examples/import.akdl -o /tmp/import && /tmp/import
+IMPORT "modulos/formas.akdl";
+IMPORT "modulos/unidades.akdl";
+
+Int Fcc_MAIN () ::
+    Retangulo $VR_R;
+    $VR_R.$VR_LARGURA = 150;
+    $VR_R.$VR_ALTURA = 200;
+    Psh >> "Area em cm2: " >> Fcc_AREA($VR_R) \L;
+    Psh >> "Area em m2: " >> Fcc_AREA_EM($VR_R, METRO) \L;
+    Psh >> "Largura em m: " >> Fcc_CONVERTER($VR_R.$VR_LARGURA, METRO) \L;
+    ret 0;
+::EFcc

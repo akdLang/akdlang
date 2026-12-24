@@ -2,7 +2,7 @@
 
 A linguagem se chamava Akade, e o compilador, `akadec`. As fichas e os logs de cada campanha mantêm o nome usado no commit que registram. Em commits atuais, use `./akdlangc`. Consulte a [renomeação](../RENOMEACAO.md).
 
-**391 cenários e 7.947 verificações.** [Nomes de função](#nomes-de-função) acrescentam 21 casos à base de 7.926. [FBACK](#fback) acrescenta 106 casos à base de 7.820. [REF](#ref) acrescenta 130 casos à base de 7.690. [Arrays](#arrays) acrescentam 179 casos à base de 7.511. [ASSERT](#assert) acrescenta 77 casos à base de 7.434. [LIVE STRUCT](#live-struct) acrescenta 141 casos à base de 7.293. [STRUCT](#struct) acrescenta 133 casos à base de 7.160. [Conversões](#sprint-02--conversões) acrescentam 167 casos à base de 6.993. [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**401 cenários e 8.082 verificações.** [IMPORT](#import) acrescenta 135 casos à base de 7.947. [Nomes de função](#nomes-de-função) acrescentam 21 casos à base de 7.926. [FBACK](#fback) acrescenta 106 casos à base de 7.820. [REF](#ref) acrescenta 130 casos à base de 7.690. [Arrays](#arrays) acrescentam 179 casos à base de 7.511. [ASSERT](#assert) acrescenta 77 casos à base de 7.434. [LIVE STRUCT](#live-struct) acrescenta 141 casos à base de 7.293. [STRUCT](#struct) acrescenta 133 casos à base de 7.160. [Conversões](#sprint-02--conversões) acrescentam 167 casos à base de 6.993. [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -633,3 +633,18 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 [Relatório](nomes.md) · [Capturas](evidencias/nomes.jsonl)
 
 - [CEN-391 · NOMES · Prefixo Fcc_ exclusivo](cenarios/CEN-391.md) · 21
+
+## IMPORT
+
+[Relatório](import.md) · [Capturas](evidencias/import.jsonl)
+
+- [CEN-392 · IMPORT · Caminho, posição e sintaxe](cenarios/CEN-392.md) · 20
+- [CEN-393 · IMPORT · Cada arquivo uma vez só](cenarios/CEN-393.md) · 8
+- [CEN-394 · IMPORT · Importação circular](cenarios/CEN-394.md) · 6
+- [CEN-395 · IMPORT · Nomes repetidos](cenarios/CEN-395.md) · 18
+- [CEN-396 · IMPORT · Fcc_MAIN, arquivo inexistente e ilegível](cenarios/CEN-396.md) · 11
+- [CEN-397 · IMPORT · Arquivo e linha dos erros](cenarios/CEN-397.md) · 17
+- [CEN-398 · IMPORT · CALL_LIB por arquivo e visibilidade](cenarios/CEN-398.md) · 32
+- [CEN-399 · IMPORT · Declarações que atravessam](cenarios/CEN-399.md) · 12
+- [CEN-400 · IMPORT · Palavra reservada e compatibilidade](cenarios/CEN-400.md) · 8
+- [CEN-401 · IMPORT · Depurador, diagnósticos e saída](cenarios/CEN-401.md) · 3

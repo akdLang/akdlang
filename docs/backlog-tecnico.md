@@ -19,3 +19,12 @@ Medianas em microssegundos por chamada. Cada comparação usa três aquecimentos
 [Comparação com 9a7c98b](testes/evidencias/origem-pares.csv) · [Comparação com 68064c1](testes/evidencias/origem-acumulado.csv). Execute `python3 qa/benchmark-provenance.py CAMINHO_BASE ./akdlangc` para cada revisão. Os CSV incluem tamanho do ELF e pico de payload do GC.
 
 Na etapa futura, investigar separadamente custo de consulta a fenv, ponte e manipulação de marcas. Para aceite, demonstrar redução reproduzível com as mesmas cargas, informar dispersão, memória e tamanho dos executáveis, preservar as expectativas históricas, os diagnósticos e a independência entre avaliações. Reexecutar o gate, sanitizers e testes de estresse. Não habilitar modos de compilação que descartem as exceções monitoradas.
+
+## TECH-006 · IMPORT no editor e no depurador
+
+Pendente. Adiado na [Sprint 08](SPRINT-08.md) com aprovação do responsável.
+
+- `qa/diagnostics.js` valida uma cópia do texto em uma pasta temporária. Um IMPORT relativo aparece como arquivo inexistente, embora a compilação normal funcione.
+- A validação de um módulo sem `Fcc_MAIN` aponta a falta dela.
+- O editor ainda não usa o campo `file` do `AKD_DIAG`, não sugere nomes importados e não completa `IMPORT`.
+- O protocolo de depuração transmite só o número da linha. Para parar em módulos, ele e o mapa `.lines` precisam indicar o arquivo.

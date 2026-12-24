@@ -252,6 +252,50 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('FBACK symbols and native debug preview');
  await req('disconnect');
  adapter.dispose();
+ // IMPORT: one PASS per behavior outside the reach of qa/suite.py.
+ const importDir=path.join(tmp,'import');
+ await fs.mkdir(importDir);
+ const importMain=path.join(importDir,'main.akd'),importUtil=path.join(importDir,'util.akdl'),importBin=path.join(importDir,'main');
+ const utilText='Int Fcc_DOBRO(Int $VR_X) ::\n Int $VR_D = 2;\n $VR_D = $VR_D*$VR_X;\n ret $VR_D;\n::EFcc\n';
+ await fs.writeFile(importUtil,utilText);
+ await fs.writeFile(importMain,'IMPORT "util.akdl";\nInt Fcc_MAIN() ::\n Int $VR_A = 5;\n $VR_A = Fcc_DOBRO($VR_A);\n Psh >> $VR_A;\n ret 0;\n::EFcc\n');
+ execFileSync(compiler,['--debug',importMain,'-o',importBin]);
+ assert.equal(await fs.readFile(importBin+'.lines','utf8'),'3\n4\n5\n6\n');
+ init();
+ await req('launch',{program:importMain,stopOnEntry:true});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ const importStops=[];
+ for(let step=0;step<4;step++){
+  const frame=(await req('stackTrace')).stackFrames[0];
+  importStops.push([frame.name,frame.line]);
+  if(step===3)break;
+  i=messages.length;
+  await req('stepIn');
+  await stoppedAfter(i);
+ }
+ assert.deepEqual(importStops,[['Fcc_MAIN',3],['Fcc_MAIN',4],['Fcc_MAIN',5],['Fcc_MAIN',6]]);
+ pass('IMPORT debugger stays in the main file');
+ await req('disconnect');
+ adapter.dispose();
+ const failing=(...args)=>{try{execFileSync(compiler,args,{stdio:'pipe'});}catch(e){assert.equal(e.status,1);return e.stderr.toString();}assert.fail('expected a rejection');};
+ const importDiags=(...args)=>failing(...args).split('\n').filter(l=>l.startsWith('AKD_DIAG ')).map(l=>JSON.parse(l.slice(9))).map(d=>[d.file,d.line,d.token]);
+ const realUtil=await fs.realpath(importUtil);
+ await fs.writeFile(importUtil,'Int Fcc_DOBRO(Int $VR_X) ::\n $VR_Y = 1;\n ret $VR_Z;\n::EFcc\n');
+ assert.deepEqual(importDiags('--check',importMain),[[realUtil,2,'$VR_Y']]);
+ assert.deepEqual(importDiags('--check-all',importMain),[[realUtil,2,'$VR_Y'],[realUtil,3,'$VR_Z']]);
+ await fs.writeFile(importUtil,'@\n#\n');
+ assert.deepEqual(importDiags('--check-all',importMain),[[realUtil,1,'@'],[realUtil,2,'#']]);
+ await fs.writeFile(importUtil,utilText);
+ const importWrong=path.join(importDir,'wrong.akd');
+ await fs.writeFile(importWrong,'IMPORT "util.akdl";\nInt Fcc_MAIN() ::\n ret $VR_Z;\n::EFcc\n');
+ assert.deepEqual(importDiags('--check',importWrong),[[undefined,3,'$VR_Z']]);
+ pass('IMPORT structured diagnostics name the imported file');
+ await fs.symlink('util.akdl',path.join(importDir,'link.akdl'));
+ for(const target of ['util.akdl','link.akdl'])assert.match(failing(importMain,'-o',path.join(importDir,target)),/saida igual a arquivo importado/);
+ assert.equal(await fs.readFile(importUtil,'utf8'),utilText);
+ pass('IMPORT output never overwrites an imported file');
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

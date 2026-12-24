@@ -20,6 +20,8 @@
 
 [Sprint 07 · REF](docs/SPRINT-07.md) · [Exemplo](examples/ref.akdl) · [Validação](docs/testes/ref.md) · [FBACK](docs/SPRINT-07.md#fback) · [Exemplo](examples/fback.akdl) · [Validação](docs/testes/fback.md)
 
+[Sprint 08 · IMPORT](docs/SPRINT-08.md) · [Exemplo](examples/import.akdl) · [Validação](docs/testes/import.md)
+
 [CORE-004 · Literais hexadecimais e binários](docs/CORE-004-O4.md) · [Exemplo](examples/literals.akdl) · [Validação](docs/testes/literals.md)
 
 [CORE-004 · Atribuições compostas](docs/CORE-004-O3.md) · [Exemplo](examples/compound.akdl) · [Validação](docs/testes/compound.md)

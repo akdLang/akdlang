@@ -13,8 +13,8 @@ def program(body,lib='',extra=''):
     return lib+'\nInt Fcc_MAIN () ::\n'+body+'\nret 0;\n::EFcc\n'+extra
 
 def expr(e): return 'Psh >> ('+e+') \\L;'
-def case(cat,name,body=None,*,source=None,lib='',extra='',expected=None,number=None,rc=0,err=None,compile_error=False,stdin='',files=None,after=None):
-    cases.append(dict(cat=cat,name=name,source=source if source is not None else program(body,lib,extra),expected=expected,number=number,rc=rc,err=err,compile_error=compile_error,stdin=stdin,files=files or {},after=after or {}))
+def case(cat,name,body=None,*,source=None,lib='',extra='',expected=None,number=None,rc=0,err=None,compile_error=False,stdin='',files=None,after=None,links=None):
+    cases.append(dict(cat=cat,name=name,source=source if source is not None else program(body,lib,extra),expected=expected,number=number,rc=rc,err=err,compile_error=compile_error,stdin=stdin,files=files or {},after=after or {},links=links or {}))
 
 def exact(cat,name,e,val,lib=''): case(cat,name,expr(e),expected=str(val)+'\n',lib=lib)
 def num(cat,name,e,val,lib='CALL_LIB MATH;'): case(cat,name,expr(e),number=val,lib=lib)
@@ -1564,13 +1564,15 @@ runpy.run_path(str(ROOT/'qa/arrays.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/refs.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/fback.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/names.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/imports.py'))['register'](case)
 
 
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
         d=pathlib.Path(td); src=d/'case.akd'; exe=d/'case'; src.write_bytes(bytes.fromhex(c['source_hex']) if 'source_hex' in c else c['source'].encode('utf-8'))
-        for name,data in c['files'].items(): (d/name).write_bytes(data)
+        for name,data in c['files'].items(): (d/name).parent.mkdir(parents=True,exist_ok=True); (d/name).write_bytes(data)
+        for name,target in c['links'].items(): (d/name).symlink_to(target)
         try:
             p=subprocess.run([COMPILER,str(src),'-o',str(exe)],cwd=d,capture_output=True,timeout=8)
             stderr=p.stderr.decode(errors='replace')
