@@ -50,23 +50,17 @@ Aprovado pelo responsável para a Sprint 10. Ainda não implementado.
 - O nome não é reservado, como nas funções novas da AKFILE. Um programa que já tem uma `Fcc_ROUND` continua usando a dele.
 - O texto que o `Psh` mostra é tratado no TECH-010.
 
-## TECH-010 · Psh com o menor texto exato
+## TECH-010 · Formato de números reais no Psh
 
-Aprovado pelo responsável para a Sprint 10. Ainda não implementado.
+Decidido pelo responsável: o formato é opcional. `Psh` e `Str` continuam como estão, e o programa pede outro formato quando quiser:
 
-O `Psh` passa a mostrar um número real com a menor quantidade de dígitos que relê o mesmo valor, em vez de 17 dígitos fixos em Double e 9 em Float. Nenhuma precisão se perde.
+| Pedido | Resultado |
+|---|---|
+| `Psh >> 33.21` | `33.210000000000001` |
+| `Psh >> Fcc_FMTFIXED(33.212, 2)`, da AKFORMAT | `33.21`, com duas casas |
+| `Psh >> Fcc_DOUBLESTR(33.21, 0)`, da AKCONVERT | `33.21`, o menor texto exato |
 
-| Valor | Hoje | Depois |
-|---|---|---|
-| `33.21` | `33.210000000000001` | `33.21` |
-| `0.1+0.2` | `0.30000000000000004` | `0.30000000000000004` |
-| `5.0` | `5` | `5` |
-
-- Vale também para Vector, Matrix e Complex no `Psh` e para o depurador.
-- A regra já existe em `shortest`, de `bibliotecas/akconvert.c`. Float precisa de uma versão própria, de até 9 dígitos.
-- Muda uma saída homologada. Cada valor esperado alterado nos testes precisa de justificativa e revisão, e o novo valor vem de uma referência independente, como o `repr` do Python.
-- Medir o custo em programas que imprimem muito.
-- **A decidir:** `Str(Double)` tem hoje o mesmo formato do `Psh`. A recomendação é mudar os dois juntos, para que o texto seja igual.
+As duas funções já existem. Não há nada a implementar.
 
 ## Pendências das bibliotecas para a Beta
 
