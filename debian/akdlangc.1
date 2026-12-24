@@ -1,0 +1,113 @@
+.TH AKDLANGC 1 "December 2026" "akdLang SV 1.0.0-alpha.1" "User Commands"
+.SH NAME
+akdlangc \- compiler of the akdLang language
+.SH SYNOPSIS
+.B akdlangc
+.RB [ \-\-lang
+.IR CODE ]
+.I prog.akdl
+.RB [ \-o
+.IR prog ]
+.br
+.B akdlangc
+.RB [ \-\-lang
+.IR CODE ]
+.B exec
+.I prog.akdl
+.RI [ arguments ...]
+.br
+.B akdlangc
+.BR \-\-check | \-\-check\-all | \-\-check\-editor
+.I prog.akdl
+.br
+.B akdlangc
+.B \-\-debug
+.I prog.akdl
+.B \-o
+.I prog
+.br
+.B akdlangc
+.BR \-\-libs | \-\-version | \-\-help
+.br
+.B akdlangc config set language
+.I CODE
+.br
+.B akdlangc config get language
+.br
+.B akdlangc config reset language
+.SH DESCRIPTION
+.B akdlangc
+compiles an akdLang program to a native executable for Linux on x86-64.
+Without
+.BR \-o ,
+the executable has the name of the source file, without the extension, in the
+current folder.
+.SH OPTIONS
+.TP
+.BI exec " prog.akdl"
+Compiles and runs. Nothing is left on the disk.
+.TP
+.B \-\-check
+Checks up to the first error and writes nothing.
+.TP
+.B \-\-check\-all
+Checks and shows up to 20 errors.
+.TP
+.B \-\-check\-editor
+The same, with the text on standard input. The name still tells where the
+imported files are.
+.TP
+.B \-\-debug
+Compiles for the debugger of the VS Code extension.
+.TP
+.B \-\-libs
+Lists the 30 libraries.
+.TP
+.BI \-\-lang " CODE"
+Uses the language only in this command. It comes before everything else.
+.SH LANGUAGES
+en\-US, pt\-BR, es\-ES, fr\-FR, de\-DE, ja\-JP and zh\-CN. The form pt_BR is also
+accepted. The first of these that exists is used:
+.BR \-\-lang ,
+the choice of the user, the choice of the installation, English. The language of
+the system is not used. It never changes a program or its results.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Compilation error or file error.
+.TP
+.B 2
+Invalid command.
+.PP
+With
+.BR exec ,
+the exit status is that of the program, or 128 plus the number of the signal
+that ended it. A program that stops with a runtime error exits with 2.
+.SH ENVIRONMENT
+.TP
+.B AKDLANG_LANG
+Language of the messages, as in
+.BR \-\-lang .
+Programs also read it.
+.TP
+.B TMPDIR
+Where
+.B exec
+writes the program while it runs.
+.SH FILES
+.TP
+.I ~/.config/akdlang/config
+Choice of the user, or in
+.IR $XDG_CONFIG_HOME .
+.TP
+.I /etc/akdlang/config
+Choice of the installation. To change it, run
+.BR "dpkg\-reconfigure akdlang" .
+.SH EXAMPLES
+.nf
+akdlangc exec /usr/share/doc/akdlang/examples/primos.akd
+akdlangc \-\-lang pt\-BR prog.akdl \-o prog
+.fi

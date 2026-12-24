@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = purge ]; then
+    rm -f /etc/akdlang/config
+    rmdir --ignore-fail-on-non-empty /etc/akdlang 2> /dev/null || true
+fi
+
+#DEBHELPER#

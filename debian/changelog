@@ -1,0 +1,6 @@
+akdlang (1.0.0~alpha.1) noble; urgency=medium
+
+  * First package: compiler, 30 libraries, examples and documentation.
+  * Messages in seven languages, chosen during the installation.
+
+ -- akdLang <noreply@akdlang.invalid>  Thu, 24 Dec 2026 12:00:00 +0000
