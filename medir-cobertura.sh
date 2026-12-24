@@ -94,6 +94,24 @@ printf 'go\ngo\ngo\ngo\n' | "$tmp/enum-debug" 3<&0 4>qa-results/cobertura/enum-d
 grep -Fxq "$(printf 'VAR\t$VR_K\t0\t-5')" qa-results/cobertura/enum-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_C\t15\t0')" qa-results/cobertura/enum-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_C\t15\t2')" qa-results/cobertura/enum-debug.events
+# STRUCT appears as its fields. A path above 255 bytes is left out, and the
+# variables after it are still shown.
+long=$(printf 'A%.0s' $(seq 1 250))
+cat > "$tmp/struct-debug.akd" <<EOF
+STRUCT Aluno :: Str \$VR_NOME; Int \$VR_IDADE; Int \$VR_$long; ::ESTRUCT
+Int Fcc_MAIN() ::
+ Aluno \$VR_A;
+ \$VR_A.\$VR_NOME = "Ana"; \$VR_A.\$VR_IDADE = 20;
+ Int \$VR_Z = 7;
+ ret 0;
+::EFcc
+EOF
+"$tmp/akdlangc-cov" --debug "$tmp/struct-debug.akd" -o "$tmp/struct-debug" > qa-results/cobertura/struct-debug.log
+printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/struct-debug" 3<&0 4>qa-results/cobertura/struct-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_A.$VR_NOME\t3\t"Ana"')" qa-results/cobertura/struct-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_A.$VR_IDADE\t0\t20')" qa-results/cobertura/struct-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_Z\t0\t7')" qa-results/cobertura/struct-debug.events
+if grep -Fq "$long" qa-results/cobertura/struct-debug.events; then exit 1; fi
 # VOID returns to the same caller frame after both ret; and fallthrough.
 "$tmp/akdlangc-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"

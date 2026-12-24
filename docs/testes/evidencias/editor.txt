@@ -108,3 +108,13 @@ PASS akdLang enum
 PASS: conversions valid
 PASS: conversion source
 PASS: conversion source ENUM
+PASS: STRUCT valid
+PASS: STRUCT unknown field
+PASS: STRUCT printed
+PASS: STRUCT field type
+PASS: STRUCT to Int
+PASS: STRUCT field semicolon
+PASS: ESTRUCT delimiter
+PASS: STRUCT field completion hover and navigation
+PASS: STRUCT fields in native debug preview
+PASS akdLang struct

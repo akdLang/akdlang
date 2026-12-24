@@ -89,7 +89,7 @@ vector<Token> lex(const string& src,vector<SourceError>* diagnostics=nullptr) {
   if(isdigit((unsigned char)c)||(c=='.'&&i+1<src.size()&&isdigit((unsigned char)src[i+1]))){size_t j=i;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;if(i<src.size()&&src[i]=='.'){i++;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;}if(i<src.size()&&(src[i]=='e'||src[i]=='E')){i++;if(i<src.size()&&(src[i]=='+'||src[i]=='-'))i++;size_t k=i;while(i<src.size()&&isdigit((unsigned char)src[i]))i++;if(k==i)bad(j,i-j,"expoente decimal invalido");}t.push_back({src.substr(j,i-j),line,false,j,i-j});continue;}
   if(isalpha((unsigned char)c)||c=='_'||c=='$'){size_t j=i++;while(i<src.size()&&(isalnum((unsigned char)src[i])||src[i]=='_'||src[i]=='$'))i++;t.push_back({src.substr(j,i-j),line,false,j,i-j});continue;}
   string two=src.substr(i,2);if(compoundToken(two)||two=="::"||two==">>"||two=="<<"||two=="=="||two=="!="||two=="<="||two==">="||two=="++"||two=="--"||two=="&&"||two=="||"||two=="\\L"){t.push_back({two,line,false,i,2});i+=2;continue;}
-  if(string(";(),=+-*/%<>!^[]{}").find(c)!=string::npos){t.push_back({string(1,c),line,false,i,1});i++;continue;}
+  if(string(";(),=+-*/%<>!^[]{}.").find(c)!=string::npos){t.push_back({string(1,c),line,false,i,1});i++;continue;}
   size_t len=1;while(i+len<src.size()&&((unsigned char)src[i+len]&0xc0)==0x80)len++;
   bad(i,len,"caractere nao reconhecido: "+src.substr(i,len));
  }catch(const SourceError& e){if(!diagnostics)throw;diagnostics->push_back(e);if(diagnostics->size()>=20)break;
@@ -112,8 +112,12 @@ struct Asm {
  void finish(){for(auto& d:data){mark(d.first);b.insert(b.end(),d.second.begin(),d.second.end());}for(auto f:fix){if(labels[f.id]<0)throw runtime_error("rotulo nao resolvido");patch(f.at,labels[f.id]-f.at-4);}}
 };
 struct Compiler {
- // Each ENUM of the program is the type ENUM+k, in declaration order.
- enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM}; struct Var{int off;Ty ty;int count=0;size_t typeAt=string::npos;size_t literalAt=string::npos;bool constant()const{return literalAt!=string::npos;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
+ // Each ENUM of the program is the type ENUM+k and each STRUCT is STRUCT+k,
+ // in declaration order.
+ enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,STRUCT=1<<24};
+ static bool isEnum(Ty ty){return ty>=ENUM&&ty<STRUCT;}
+ static bool isStruct(Ty ty){return ty>=STRUCT;}
+ struct Var{int off;Ty ty;int count=0;size_t typeAt=string::npos;size_t literalAt=string::npos;bool constant()const{return literalAt!=string::npos;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
  vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;bool solver=false,flux=false,math=false,files=false,trix=false,statlib=false,randlib=false,problib=false,complexlib=false,maglib=false;
  bool recover=false,debug=false; int currentLine=1; string sourceName,functionName; vector<SourceError> errors; set<int> debugLines;
  Compiler(string s,bool recovery=false,bool debugging=false,string source=""):recover(recovery),debug(debugging),sourceName(source){t=lex(s,recovery?&errors:nullptr);}
@@ -122,7 +126,18 @@ struct Compiler {
   // All live generated operands are in stack slots at statement boundaries.
   // Avoid the runtime call entirely unless the allocation threshold was met.
   int skip=a.label();a.emit({0x49,0xba});a.u64(AK_GC_PENDING);a.emit({0x49,0x83,0x3a,0x00});a.jz(skip);a.emit({0x48,0x89,0xe7});rt(AK_GC_POINT);a.mark(skip);
-  if(!debug)return;debugLines.insert(currentLine);string desc=functionName+"\n";for(auto& kv:vars)desc+=kv.first+" "+to_string(kv.second.off)+" "+to_string(min(kv.second.ty,ENUM))+" "+to_string(kv.second.count)+"\n";strlit(desc);rsi();a.emit({0x48,0x89,0xea});arg(7,currentLine);rt(AK_DEBUG_POINT);}
+  if(!debug)return;debugLines.insert(currentLine);string desc=functionName+"\n";for(auto& kv:vars)describe(desc,kv.first,kv.second);strlit(desc);rsi();a.emit({0x48,0x89,0xea});arg(7,currentLine);rt(AK_DEBUG_POINT);}
+
+ // A STRUCT appears in the debugger as its fields. The runtime reads names of
+ // up to 255 bytes, so a longer path is left out.
+ void describe(string& desc,const string& name,const Var& v){
+  if(isStruct(v.ty)){
+   for(auto& field:structs[v.ty-STRUCT].fields)if(name.size()+1+field.name.size()<256)
+    describe(desc,name+"."+field.name,Var{v.off+8*field.offset,field.ty});
+   return;
+  }
+  desc+=name+" "+to_string(v.off)+" "+to_string(min(v.ty,ENUM))+" "+to_string(v.count)+"\n";
+ }
 
  bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
  [[noreturn]] void errAt(size_t pos,string s){throw SourceError(t.at(min(pos,t.size()-1)),s);}
@@ -135,6 +150,13 @@ struct Compiler {
  struct EnumValue { Ty ty; int64_t ordinal; };
  map<string,EnumValue> enumValues;
  map<string,Ty> enumTypes;
+ // A STRUCT value is a run of consecutive words, with nested ones in line.
+ struct Field { string name; Ty ty; int offset; size_t typeAt; };
+ struct StructType { string name; vector<Field> fields; int words=0; };
+ static constexpr int maxStructWords=8192;
+ vector<StructType> structs;
+ map<string,Ty> structTypes;
+ int words(Ty ty){return isStruct(ty)?structs[ty-STRUCT].words:1;}
  const Ty* resolveType(){
   static const map<string,Ty> types={{"Char",CHAR},{"Byte",BYTE},{"Bool",BOOL},{"Int",I},{"Float",F},{"Double",D},{"Str",S},{"File",H},{"Matrix",M},{"Vector",V},{"Complex",C},{"BigInt",B},{"BigRat",Q}};
   if(t[p].literal)return nullptr;
@@ -144,7 +166,9 @@ struct Compiler {
   auto alias=aliases.find(name);
   if(alias!=aliases.end())return &alias->second.base;
   auto own=enumTypes.find(name);
-  return own==enumTypes.end()?nullptr:&own->second;
+  if(own!=enumTypes.end())return &own->second;
+  auto record=structTypes.find(name);
+  return record==structTypes.end()?nullptr:&record->second;
  }
  bool isType(){return resolveType()!=nullptr;}
  Ty type(){
@@ -154,9 +178,9 @@ struct Compiler {
   ++p;
   return *ty;
  }
- // Shared by DEFINITION, ENUM and the ENUM values: one namespace, one spelling.
+ // Shared by DEFINITION, ENUM, STRUCT and the ENUM values: one namespace, one spelling.
  string newName(const string& kind){
-  static const set<string> reserved={"CONST","ENUM","EENUM","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
   const string& name=t[p].s;
   bool valid=!t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos;
@@ -191,13 +215,39 @@ struct Compiler {
   }while(take(","));
   need("::");need("EENUM");
  }
+ void structure(){
+  if(structTypes.count(t[p].s))err("STRUCT duplicada: "+t[p].s);
+  StructType record;
+  record.name=newName("STRUCT");
+  need("::");
+  while(!is("::")){
+   if(is(record.name))err("campo de STRUCT requer tipo ja declarado: "+record.name);
+   size_t at=p;
+   Ty ty=type();
+   if(!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
+    errAt(at,"campo de STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM ou STRUCT, recebido "+displayType(ty,at));
+   string name=ident("$VR_");
+   for(auto& field:record.fields)if(field.name==name)errAt(p-1,"campo de STRUCT repetido: "+name);
+   if(is("["))err("campo de STRUCT nao aceita array");
+   if(is("="))err("campo de STRUCT nao aceita valor inicial");
+   need(";");
+   record.fields.push_back({name,ty,record.words,at});
+   record.words+=words(ty);
+   if(record.words>maxStructWords)errAt(at,"limite de 8192 campos por STRUCT excedido");
+  }
+  if(record.fields.empty())err("STRUCT exige ao menos um campo");
+  need("::");need("ESTRUCT");
+  structTypes.emplace(record.name,Ty(STRUCT+structs.size()));
+  structs.push_back(record);
+ }
  void definitions(){
   for(;;){
    if(take("DEFINITION"))definition();
    else if(take("ENUM"))enumeration();
+   else if(take("STRUCT"))structure();
    else break;
   }
-  if(is("CALL_LIB"))err("CALL_LIB antes de DEFINITION e ENUM");
+  if(is("CALL_LIB"))err("CALL_LIB antes de DEFINITION e ENUM ou STRUCT");
  }
  string displayType(Ty ty,size_t at){
   if(at<t.size()){
@@ -209,7 +259,21 @@ struct Compiler {
 
  Var variable(string s){auto i=vars.find(s);if(i==vars.end())errAt(p?p-1:0,"variavel nao declarada: "+s);return i->second;}
  Var writable(string s){Var v=variable(s);if(v.constant())errAt(p-1,"CONST nao pode ser alterada: "+s);return v;}
- Var declare(string s,Ty ty,int count=0,size_t at=string::npos){if(vars.count(s))err("variavel duplicada: "+s);if(slots+max(1,count)>16384)err("limite de memoria local excedido");slots+=max(1,count);return vars[s]={-8*slots,ty,count,at};}
+ int reserve(int size){if(slots+size>16384)err("limite de memoria local excedido");slots+=size;return -8*slots;}
+ Var declare(string s,Ty ty,int count=0,size_t at=string::npos){if(vars.count(s))err("variavel duplicada: "+s);int off=reserve(count?count:words(ty));return vars[s]={off,ty,count,at};}
+ // Follow .campo from a variable. The offset is known at compile time.
+ Var field(Var v){
+  while(is(".")){
+   if(!isStruct(v.ty))err("acesso a campo requer STRUCT, recebido "+(v.count?"array":tyName(v.ty)));
+   ++p;
+   string name=ident("$VR_");
+   const StructType& record=structs[v.ty-STRUCT];
+   auto found=find_if(record.fields.begin(),record.fields.end(),[&](const Field& f){return f.name==name;});
+   if(found==record.fields.end())errAt(p-1,"campo inexistente em "+record.name+": "+name);
+   v=Var{v.off+8*found->offset,found->ty,0,found->typeAt};
+  }
+  return v;
+ }
  // Emit a second entry only for functions reachable from a numerical
  // callback. The normal function still uses the original stack convention.
  bool tracked=false;
@@ -223,6 +287,7 @@ struct Compiler {
  // Below the original locals: one byte per local slot, then one per
  // simultaneously live expression. Displacements are fixed at frame close.
  int depth=0,temps=0;
+ int argWords=0; // of the function being compiled
  vector<pair<int,int>> offsets;
  vector<pair<int,int>> locals;
  void tagOffset(int n){
@@ -274,6 +339,53 @@ struct Compiler {
   if(tracked){getTag();a.emit({0x59});localTag(true);a.emit({0x48,0x89,0x01});}
   else storeptr();
  }
+ // rsi or rdi = shadow bytes of the local slot whose address is in r8 or r9.
+ void tagAddress(bool dest){
+  a.emit({0x4c,0x89,dest?0xc8:0xc0,0x48,0x29,0xe8,0x48,0xc1,0xf8,3}); // rax=(address-rbp)/8
+  a.emit({0x48,0x8d,dest?0xbc:0xb4,0x05});locals.emplace_back(a.b.size(),0);a.u32(0);
+ }
+ // rsi or rdi = shadow bytes of a local slot with a known offset.
+ void localTags(bool dest,int off){
+  a.emit({0x48,0x8d,dest?0xbd:0xb5});locals.emplace_back(a.b.size(),off/8);a.u32(0);
+ }
+ void copyWords(int n){a.emit({0xb9});a.u32(n);a.emit({0xf3,0x48,0xa5});}
+ void copyBytes(int n){a.emit({0xb9});a.u32(n);a.emit({0xf3,0xa4});}
+ // A STRUCT expression leaves in RAX the address of its words, always in the
+ // current frame. Every consumer copies them before evaluating anything else.
+ // Store it at the address on the native stack.
+ void storeStruct(Ty ty){
+  int n=words(ty);
+  rsi();a.emit({0x5f});
+  if(tracked)a.emit({0x49,0x89,0xf0,0x49,0x89,0xf9}); // r8=rsi, r9=rdi
+  copyWords(n);
+  if(tracked){tagAddress(false);tagAddress(true);copyBytes(n);}
+ }
+ void clearStruct(const Var& v){
+  int n=words(v.ty);
+  a.emit({0x5f,0x31,0xc0,0xb9});a.u32(n);a.emit({0xf3,0x48,0xab});
+  if(tracked){localTags(true,v.off);a.emit({0xb9});a.u32(n);a.emit({0xf3,0xaa});}
+ }
+ // Push the words in ascending order, and their marks in expression slots.
+ void pushStruct(Ty ty){
+  int n=words(ty);
+  rsi();a.emit({0x48,0x81,0xec});a.u32(8*n);a.emit({0x48,0x89,0xe7}); // rdi=rsp
+  if(tracked)a.emit({0x49,0x89,0xf0});
+  copyWords(n);
+  if(tracked){
+   tagAddress(false);
+   a.emit({0x48,0x8d,0xbd});tagOffset(depth);temps=max(temps,depth+n);
+   copyBytes(n);depth+=n;
+  }
+ }
+ // The caller passes the result address, and the address of its marks in the
+ // tracked variant, above the arguments.
+ void returnStruct(Ty ty){
+  int n=words(ty),dest=16+8*argWords;
+  rsi();a.emit({0x48,0x8b,0xbd});a.u32(dest);
+  if(tracked)a.emit({0x49,0x89,0xf0});
+  copyWords(n);
+  if(tracked){tagAddress(false);a.emit({0x48,0x8b,0xbd});a.u32(dest+8);copyBytes(n);}
+ }
  void directTag(int off){
   if(!tracked)return;
   a.emit({0x48,0x8d,0x8d});a.u32(off);getTag();localTag(true);
@@ -302,7 +414,7 @@ struct Compiler {
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
   location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.u64(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
- string tyName(Ty ty){if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
+ string tyName(Ty ty){if(isStruct(ty))return structs[ty-STRUCT].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
  void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to|| (from==N&&to==H))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
    if(start<p && !t[start].literal){
@@ -422,26 +534,40 @@ struct Compiler {
  // The caller consumes the name and opening parenthesis. Arguments use
  // the existing ABI. A procedure has no result slot or shadow byte.
  void userCall(const Func& f){
+  int size=0,result=0,hidden=0;
+  for(Ty ty:f.args)size+=words(ty);
+  if(isStruct(f.ty)){
+   // One result area per call in the source, so nested calls never share it.
+   result=reserve(words(f.ty));
+   if(tracked){localTags(true,result);a.emit({0x57});++hidden;}
+   a.emit({0x48,0x8d,0x85});a.u32(result);a.emit({0x50});++hidden;
+  }
   for(size_t i=0;i<f.args.size();i++){
    if(i)need(",");
    size_t pos=p;
    Ty x=expr();
    convert(x,f.args[i],pos,f.argAt[i]);
+   if(isStruct(x)){pushStruct(x);continue;}
    a.emit({0x50});
    if(tracked)++depth;
   }
   need(")");
   if(tracked){
-   depth-=f.args.size();
+   depth-=size;
    if(!f.args.empty()||f.ty!=VOID_RETURN){
     a.emit({0x4c,0x8d,0x95});tagOffset(depth);
    }
    a.call(variant(f.label));
-   if(f.ty!=VOID_RETURN)putTag();
+   if(isStruct(f.ty))clean(); // the marks are in the result area
+   else if(f.ty!=VOID_RETURN)putTag();
   }else a.call(f.label);
-  if(!f.args.empty()){
+  if(size+hidden){
    a.emit({0x48,0x81,0xc4});
-   a.u32(8*f.args.size());
+   a.u32(8*(size+hidden));
+  }
+  if(isStruct(f.ty)){
+   a.emit({0x48,0x8d,0x85});a.u32(result);
+   if(is("."))err("acesso a campo do retorno requer variavel STRUCT");
   }
  }
  // Explicit Tipo(valor). The operand is already in RAX and was evaluated once.
@@ -459,12 +585,12 @@ struct Compiler {
   }else if(dest==S){
    if(source==CHAR){rdi();rt(AK_CHAR_STR);}
    else if(number){rdi();arg(6,promoted(source));rt(AK_NUM_STR);}
-   else if(source>=ENUM)enumName(source);
+   else if(isEnum(source))enumName(source);
    else reject("Char, Int, Float, Double, Bool, Byte ou ENUM");
   }else if(source==S){
    rdi();arg(6,dest);rt(AK_STR_NUM);
   }else if(dest==I){
-   if(source==I||!(number||source==CHAR||source>=ENUM))reject("Char, Float, Double, Bool, Byte, Str ou ENUM");
+   if(source==I||!(number||source==CHAR||isEnum(source)))reject("Char, Float, Double, Bool, Byte, Str ou ENUM");
    if(number)convert(source,I); // Char and ENUM already hold the ordinal
   }else{
    if(!number)reject("Int, Float, Double, Bool, Byte ou Str");
@@ -502,7 +628,7 @@ struct Compiler {
    if(expr()!=I)errAt(start,"Byte requer Int");
    need(")");rdi();rt(AK_BYTE);return BYTE;
   }
-  if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");return x;}if(take("TRUE")){a.imm(1);return BOOL;}if(take("FALSE")){a.imm(0);return BOOL;}
+  if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");if(isStruct(x)&&is("."))err("acesso a campo requer variavel STRUCT");return x;}if(take("TRUE")){a.imm(1);return BOOL;}if(take("FALSE")){a.imm(0);return BOOL;}
   if(math&&(is("PI")||is("E"))){bool pi=take("PI");if(!pi)need("E");a.imm(bits(pi?3.14159265358979323846:2.71828182845904523536));return D;}
   if(!t[p].literal&&!t[p].s.empty()&&(isdigit((unsigned char)t[p].s[0])||t[p].s[0]=='.')){string s=t[p++].s;size_t n=0;if(s.find_first_of(".eE")!=string::npos){double x;try{x=stod(s,&n);}catch(...){err("decimal fora do intervalo");}if(n!=s.size()||!isfinite(x))err("decimal invalido");a.imm(bits(x));return D;}long long x;try{x=stoll(s,&n);}catch(...){err("inteiro fora do intervalo");}if(n!=s.size())err("inteiro invalido");a.imm(x);return I;}
   if(!t[p].literal && enumValues.count(t[p].s)){
@@ -510,14 +636,14 @@ struct Compiler {
    a.imm(value.ordinal);
    return value.ty;
   }
-  if(varToken()){auto v=variable(varIdent());
+  if(varToken()){auto v=field(variable(varIdent()));
    if(v.constant()){
     if(is("["))err("variavel nao e array");
     size_t next=p;p=v.literalAt;constantValue(v);p=next;
     return v.ty;
    }
-   Ty ty=address(v);readValue(aggregate(v.ty)&&ty==D);return ty;}
-  if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=writable(ident("$VR_"));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
+   Ty ty=address(v);if(!isStruct(ty))readValue(aggregate(v.ty)&&ty==D);return ty;}
+  if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=field(writable(ident("$VR_")));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
    if(flux&&(s=="Fcc_INTERPLIN"||s=="Fcc_LAGRANGE"))return interpolationCall(s=="Fcc_LAGRANGE");
    if(flux&&fluxOps.count(s))return numericalCall(fluxOps.at(s),false);
    if(solver&&s=="Fcc_NEWTONSYSTEM")return systemCall();
@@ -568,7 +694,7 @@ struct Compiler {
  void constantDeclaration(){
   size_t at=p;
   Ty ty=type();
-  if(!numeric(ty)&&ty!=BOOL&&ty!=CHAR&&ty!=S&&ty<ENUM)
+  if(!numeric(ty)&&ty!=BOOL&&ty!=CHAR&&ty!=S&&!isEnum(ty))
    errAt(at,"CONST requer Int, Float, Double, Bool, Char, Str ou ENUM, recebido "+displayType(ty,at));
   string name=typedIdent(ty);
   Var v=declare(name,ty,0,at);
@@ -581,7 +707,7 @@ struct Compiler {
  Ty unary(){if(take("-")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");negate(x);return x;}if(take("+")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");return x;}if(take("!")){Ty x=unary();truth(x);a.boolean(0x94);return BOOL;}return power();}
  Ty binary(const string& op,Ty l,Ty r){l=promoted(l);r=promoted(r);bool cmp=op=="=="||op=="!="||op=="<"||op=="<="||op==">"||op==">=";
   if(cmp&&l==CHAR&&r==CHAR)l=r=I; // ordinal comparisons only
-  if((op=="=="||op=="!=")&&l>=ENUM&&l==r)l=r=I; // identity within one ENUM
+  if((op=="=="||op=="!=")&&isEnum(l)&&l==r)l=r=I; // identity within one ENUM
   Ty ty=max(l,r);
   if(!numeric(l)||!numeric(r)){
    if(l==S&&r==S&&(op=="+"||op=="=="||op=="!=")){rsi();a.emit({0x5f});arg(2,op=="+"?0:op=="=="?1:2);rt(AK_STRING);return op=="+"?S:BOOL;}
@@ -631,9 +757,9 @@ struct Compiler {
     a.emit({0xb9});a.u32(count);a.emit({0xf3,0xaa});
    }
    if(take("=")){need("{");int i=0;if(!is("}")){do{if(i>=count)err("inicializadores excedem tamanho do array");size_t exprpos=p;Ty x=expr();convert(x,ty,exprpos,declAt);directTag(v.off+8*i);a.store(v.off+8*i++);}while(take(","));}need("}");}return;}
-  Var v=decl?declare(s,ty,0,declAt):writable(s);bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
+  Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
   if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
-  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);writeValue(cell);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell);}else if(decl){a.imm(0);clean();writeValue(cell);}else err("atribuicao esperada");}
+  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v.ty);else writeValue(cell);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){a.imm(0);clean();writeValue(cell);}else err("atribuicao esperada");}
  // Innermost loop last. SWITCH does not add an entry, so BREAK inside a CASE
  // leaves the enclosing loop. Statements keep the native stack balanced, so a
  // plain jump is enough.
@@ -702,7 +828,7 @@ struct Compiler {
  bool switchBody(){
   size_t start=p;
   Ty ty=expr();
-  if(ty!=I&&ty!=CHAR&&ty<ENUM)errAt(start,"SWITCH requer Int ou Char, recebido "+tyName(ty)+" (ENUM tambem e aceito)");
+  if(ty!=I&&ty!=CHAR&&!isEnum(ty))errAt(start,"SWITCH requer Int ou Char, recebido "+tyName(ty)+" (ENUM tambem e aceito)");
   need("::");guard();
   // The value stays in RAX along the chain of comparisons. A matching body
   // may clobber it because it always leaves through end.
@@ -766,14 +892,14 @@ struct Compiler {
    if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";"))p++;if(is(";"))p++;if(p==start)throw;return false;
   }}
- bool stmtImpl(){if(is("DEFINITION")||is("ENUM"))err(t[p].s+" antes das funcoes");if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
+ bool stmtImpl(){if(is("DEFINITION")||is("ENUM")||is("STRUCT"))err(t[p].s+" antes das funcoes");if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
   if(is("WHILE")){int start=a.label(),end=a.label();a.mark(start);point();need("WHILE");Ty x=expr();need("::");guard();truth(x);a.jz(end);loopBody(start,end,"EWHILE");a.jmp(start);a.mark(end);return false;}
   if(take("FOR")){assignment(true);need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);loopBody(inc,end,"EFOR");a.jmp(inc);a.mark(end);return false;}
   if(take("DO")){need("::");return doLoop();}
   if(take("SWITCH"))return switchBody();
   if(is("BREAK")||is("CONTINUE")){loopJump();return false;}
-  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(x>=ENUM)err("Psh nao imprime ENUM: "+tyName(x));rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
-  if(take("Scn")){need("<<");do{auto v=writable(varIdent());bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
+  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(x>=ENUM)err(string("Psh nao imprime ")+(isStruct(x)?"STRUCT: ":"ENUM: ")+tyName(x));rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
+  if(take("Scn")){need("<<");do{auto v=field(writable(varIdent()));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
    a.emit({0x50});
    if(v.ty==CHAR)rt(AK_CHAR_INPUT);
    else{arg(7,v.ty);rt(AK_INPUT);}
@@ -784,7 +910,7 @@ struct Compiler {
    }else{
     if(is(";"))err("ret sem valor requer funcao VOID");
     size_t pos=p;
-    Ty x=expr();convert(x,retTy,pos,funcs.at(functionName).returnAt);need(";");getTag();
+    Ty x=expr();convert(x,retTy,pos,funcs.at(functionName).returnAt);need(";");if(isStruct(x))returnStruct(x);else getTag();
    }
    a.emit({0xc9,0xc3});
    return true;
@@ -802,11 +928,20 @@ struct Compiler {
   }
   err("instrucao nao suportada");
  }
- Ty returnType(){if(is("DEFINITION")||is("ENUM"))err(t[p].s+" antes das funcoes");if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
+ Ty returnType(){if(is("DEFINITION")||is("ENUM")||is("STRUCT"))err(t[p].s+" antes das funcoes");if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
  void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=ident("Fcc_");if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||(solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p);Ty argTy=type();args.push_back(argTy);typedIdent(argTy);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
- void function(){size_t start=p;temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=0;vector<Var> params;need("(");if(!is(")")){do{Ty ty=type();params.push_back(declare(typedIdent(ty),ty,0,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(size_t i=0;i<params.size();i++){a.load(16+8*(params.size()-1-i));a.store(params[i].off);
+ void function(){size_t start=p;temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{Ty ty=type();params.push_back(declare(typedIdent(ty),ty,0,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(auto& param:params)argWords+=words(param.ty);
+  int at=0; // word of the argument, counted from the first one
+  for(size_t i=0;i<params.size();at+=words(params[i++].ty)){
+   int n=words(params[i].ty),from=16+8*(argWords-at-n);
+   if(isStruct(params[i].ty)){
+    a.emit({0x48,0x8d,0xb5});a.u32(from);a.emit({0x48,0x8d,0xbd});a.u32(params[i].off);copyWords(n);
+    if(tracked){a.emit({0x49,0x8d,0xb2});a.u32(at);localTags(true,params[i].off);copyBytes(n);} // rsi=R10+at
+    continue;
+   }
+   a.load(from);a.store(params[i].off);
    if(tracked){
-    a.emit({0x41,0x8a,0x92});a.u32(i); // dl = R10[i]
+    a.emit({0x41,0x8a,0x92});a.u32(at); // dl = R10[at]
     a.emit({0x48,0x8d,0x8d});a.u32(params[i].off);localTag(true);
    }}
   bool returns=block("EFcc");

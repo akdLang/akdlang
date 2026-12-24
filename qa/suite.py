@@ -1555,6 +1555,7 @@ reject('core005_fora_funcao',expr('$VR_X'),'variavel nao declarada',extra='Int F
 reject('core005_parametro_duplicado',expr('Fcc_LOCAL(1)'),'variavel duplicada',extra='Int Fcc_LOCAL(Int $VR_X) :: Int $VR_X; ret $VR_X; ::EFcc')
 runpy.run_path(str(ROOT/'qa/constenum.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/conversions.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/structs.py'))['register'](case)
 
 
 def run(c):
