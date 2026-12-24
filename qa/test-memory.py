@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Native GC black-box tests; no changes to akdLang syntax."""
 import argparse, os, pathlib, re, resource, subprocess, tempfile
+os.environ['AKDLANG_LANG'] = 'C'  # the tests check the reference texts
 p=argparse.ArgumentParser(); p.add_argument('--compiler',default='./akdlangc'); p.add_argument('--baseline'); a=p.parse_args()
 compiler=str(pathlib.Path(a.compiler).resolve()); baseline=str(pathlib.Path(a.baseline).resolve()) if a.baseline else None
 libs='CALL_LIB AKTRIX;\nCALL_LIB AKMAG;\nCALL_LIB AKCOMPLEX;\nCALL_LIB AKFILE;\n'

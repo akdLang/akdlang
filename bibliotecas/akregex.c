@@ -37,7 +37,7 @@ static void*regex_compile(uint64_t pattern){
  if(!code){
   char text[256]="expressao com mais de 65536 bytes";
   if(error)pcre2_get_error_message_8(error,text,sizeof text);
-  lib_error(&regex_error,"posicao %zu: %s",at,text);
+  lib_error(&regex_error,"posicao %zu: %s",at,error?text:tr(text));
   return NULL;
  }
  unsigned i=regex_next++%16;

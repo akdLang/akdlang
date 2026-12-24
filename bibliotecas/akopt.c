@@ -168,4 +168,4 @@ LIB(opt_gradient){
 LIB(opt_converged){(void)a;return (uint64_t)opt.converged;}
 LIB(opt_iterations){(void)a;return (uint64_t)opt.iterations;}
 LIB(opt_value){(void)a;return bits(opt.value);}
-LIB(opt_status_text){(void)a;return text_of(opt.status?opt.status:"nenhuma busca executada");}
+LIB(opt_status_text){(void)a;return text_of(tr(opt.status?opt.status:"nenhuma busca executada"));}

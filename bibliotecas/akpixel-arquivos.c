@@ -16,7 +16,7 @@ static void(*tjFree)(unsigned char*);
 static int(*tjDestroy)(void*);
 static Component png={.names="libpng16.so.16",.package="libpng16-16t64"};
 static Component jpeg={.names="libturbojpeg.so.0",.package="libturbojpeg"};
-static int image_fail(const char*why){lib_error(&image_error,"%s",why);return 0;}
+static int image_fail(const char*why){lib_error(&image_error,"%s",tr(why));return 0;}
 static int png_load(void){
  static const Import imports[]={NEED(png_image_begin_read_from_memory),NEED(png_image_finish_read),NEED(png_image_free),NEED(png_image_write_to_memory)};
  return LOAD(png,imports)||image_fail(png.problem);

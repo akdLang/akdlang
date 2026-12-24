@@ -1,7 +1,7 @@
 /* AKNET: TCP and UDP over the sockets of the system and HTTP over libcurl,
    which verifies certificates. There is no function to turn that off. */
 static LibError net_error;
-static uint64_t net_ok(int ok){if(!ok)lib_error(&net_error,"%s",errno==EAGAIN||errno==EWOULDBLOCK||errno==ETIMEDOUT?"tempo limite excedido":strerror(errno));return (uint64_t)(ok!=0);}
+static uint64_t net_ok(int ok){if(!ok)lib_error(&net_error,"%s",errno==EAGAIN||errno==EWOULDBLOCK||errno==ETIMEDOUT?tr("tempo limite excedido"):strerror(errno));return (uint64_t)(ok!=0);}
 typedef struct { Object o; int fd,ms,type,listening,eof; struct sockaddr_storage peer; socklen_t peer_size; } Socket;
 static void socket_shut(Socket*s){if(s->fd>=0)close(s->fd);s->fd=-1;}
 static void socket_release(Object*o){socket_shut((Socket*)o);}

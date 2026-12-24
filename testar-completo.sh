@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+export AKDLANG_LANG=C # the tests check the reference texts
 mkdir -p qa-results
 if ! command -v python3 >/dev/null; then echo 'Python 3 necessario apenas para a suite ampliada.' >&2; exit 2; fi
 status=0

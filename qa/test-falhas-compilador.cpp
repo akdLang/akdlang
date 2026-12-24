@@ -5,7 +5,9 @@
 // when the memory ends between creating the output and writing it. With --debug
 // the maps are written after the executable, which is then complete.
 //   test-falhas-compilador JOB...   JOB = MODE:FILE, MODE = o, check, check-all, check-editor or debug
+//                                   or command:WORDS, separated by spaces, in any language
 // Linked with the instrumented akdlangc.o and -Wl,--wrap=main.
+#include <algorithm>
 #include <atomic>
 #include <cstdio>
 #include <cstdlib>
@@ -75,8 +77,13 @@ static int compile(const std::string& mode,const std::string& file,const std::st
  pid_t child=fork();
  if(!child){
   std::vector<std::string> words={"akdlangc"};
-  if(mode!="o")words.push_back("--"+mode);
-  words.push_back(file);
+  if(mode=="command"){
+   for(size_t at=0,end;at<=file.size();at=end+1){end=std::min(file.find(' ',at),file.size());words.push_back(file.substr(at,end-at));}
+   setenv("HOME",(out+".pasta").c_str(),1);unsetenv("XDG_CONFIG_HOME");
+  }else{
+   if(mode!="o")words.push_back("--"+mode);
+   words.push_back(file);
+  }
   if(mode=="o"||mode=="debug"){words.push_back("-o");words.push_back(out);}
   std::vector<char*> argv; for(auto& w:words)argv.push_back(&w[0]);
   int count=argv.size(); argv.push_back(nullptr);
@@ -91,21 +98,28 @@ static int compile(const std::string& mode,const std::string& file,const std::st
  return WIFEXITED(status)?WEXITSTATUS(status):-WTERMSIG(status);
 }
 static void worker(int id,int jobs,char** job){
- const std::string out="saida"+std::to_string(id),reason="akdLang: erro: std::bad_alloc\n";
+ const std::string here=getcwd(std::string(4096,0).data(),4096);
+ const std::string out=here+"/saida"+std::to_string(id);
  for(int j;(j=shared->job++)<jobs;){
   const std::string mode(job[j],strchr(job[j],':')),file=strchr(job[j],':')+1;
+  // The prefix is in the language asked, which any failure of --lang itself precedes.
+  const std::string reason=mode=="command"?": std::bad_alloc\n":"akdLang: erro: std::bad_alloc\n";
   places[0]=0;unlink(out.c_str());
   const int normal=compile(mode,file,out,0);
-  if(normal!=0&&normal!=1){printf("FAIL %s codigo %d sem falha simulada\n",job[j],normal);shared->failures++;}
+  const bool command=mode=="command";
+  const std::string saved=out+".pasta/.config/akdlang/config",kept=text(saved);
+  if(normal!=0&&normal!=1&&!(command&&normal==2)){printf("FAIL %s codigo %d sem falha simulada\n",job[j],normal);shared->failures++;}
   struct stat whole; const off_t complete=stat(out.c_str(),&whole)?-1:whole.st_size;
   for(uint32_t i=1;i<=places[0];i++){
-   unlink(out.c_str());
+   unlink(out.c_str());unlink(saved.c_str());
    const int rc=compile(mode,file,out,places[i]);
    const std::string err=text(out+".err"); struct stat st;
    const bool left=!stat(out.c_str(),&st)&&(st.st_size||st.st_mode&0111)&&!(mode=="debug"&&complete==st.st_size);
    shared->runs++;
+   // The C++ library reports some of them as an error of the file, or does without.
+   if(command&&((!rc&&err.empty())||(rc==1&&err.find(saved)!=err.npos))&&text(saved)==(rc?"":kept))continue;
    // The memory can also end halfway through the diagnostic of an invalid source.
-   if(rc!=1||err.size()<reason.size()||err.compare(err.size()-reason.size(),reason.size(),reason)||(!normal&&err!=reason)||left){
+   if(rc!=1||err.size()<reason.size()||err.compare(err.size()-reason.size(),reason.size(),reason)||(!normal&&!command&&err!=reason)||left){
     shared->failures++;
     printf("FAIL %s alocacao %u codigo %d executavel %ld erro <%.300s>\n",job[j],places[i],rc,left?(long)st.st_size:-1,err.c_str());
    }

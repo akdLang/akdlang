@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """akdLang alpha.5 black-box QA. Python is required only for these tests."""
 import argparse, collections, json, math, os, pathlib, random, struct, subprocess, sys, tempfile, time, xml.etree.ElementTree as ET
+os.environ['AKDLANG_LANG'] = 'C'  # the tests check the reference texts
 if not __debug__:
     raise SystemExit("Execute sem -O/PYTHONOPTIMIZE: os testes usam assert.")
 ROOT = pathlib.Path(__file__).resolve().parents[1]

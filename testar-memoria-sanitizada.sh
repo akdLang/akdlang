@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+export AKDLANG_LANG=C # the tests check the reference texts
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 cc -std=c11 -O1 -g -fno-omit-frame-pointer -fno-pie -no-pie -fsanitize=address,undefined qa/test-memory-sanitized.c -lgmp -lm -o "$tmp/memory"

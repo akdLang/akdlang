@@ -74,7 +74,7 @@ static Csv*csv_parse(const char*s,size_t n,char sep,int header,LibError*error){
   at=0;
  }
  free(t.p);
- if(why){lib_error(error,"linha %zu: %s",line,why);return NULL;}
+ if(why){lib_error(error,"linha %zu: %s",line,tr(why));return NULL;}
  return c;
 }
 static const char*csv_cell(uint64_t h,uint64_t r,uint64_t k){

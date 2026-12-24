@@ -4,6 +4,7 @@ several errors in one request, files that cannot be read or written, and the
 data left for the debugger. Every check compares the message or the result.
   test-comando.py COMPILER [FOLDER]   FOLDER keeps the sources, for test-falhas-compilador"""
 import json, os, pathlib, struct, subprocess, sys, tempfile
+os.environ['AKDLANG_LANG'] = 'C'  # the tests check the reference texts
 
 COMPILER = os.path.realpath(sys.argv[1])
 kept = pathlib.Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None
@@ -11,7 +12,7 @@ temporary = tempfile.TemporaryDirectory(prefix='akd-comando-')
 ROOT = kept or pathlib.Path(temporary.name)
 ROOT.mkdir(parents=True, exist_ok=True)
 failures = checks = folders = 0
-VERSION = 'akdlangc 0.1-alpha.6.1 (Linux x86-64, automatic memory management)\n'
+VERSION = 'akdLang SV 1.0.0-alpha.1\nStandard Version\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n'
 
 
 def compiler(*words, text=b'', cwd=None, **kw):

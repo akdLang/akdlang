@@ -2,6 +2,7 @@
 # Instrument compiler and embedded runtime; uses separate test binaries.
 set -eu
 cd "$(dirname "$0")"
+export AKDLANG_LANG=C # the tests check the reference texts
 root=$(pwd)
 for tool in cc c++ nm gcov python3; do command -v "$tool" >/dev/null || { echo "Ferramenta ausente: $tool" >&2; exit 2; }; done
 tmp=$(mktemp -d)

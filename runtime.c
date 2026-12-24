@@ -22,13 +22,42 @@
 #include <inttypes.h>
 #include <limits.h>
 #include "char_utf8.h"
+#include "idioma.h"
+#include "idiomas/runtime-mensagens.h"
 #define ENTRY 0x10000000UL
 static double d(uint64_t x){double v;memcpy(&v,&x,8);return v;}
 static uint64_t bits(double v){uint64_t x;memcpy(&x,&v,8);return x;}
 uint64_t ak_line=0;
 const char* ak_source=NULL;
 static void system_cleanup(void);
-static void fail(const char*s){system_cleanup();fprintf(stderr,"akdLang runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
+/* The message in the language of the user. The catalog has no name of library:
+   what comes before the first ": " stays, and the rest is translated. Texts
+   that are not in the catalog, such as those of the system, pass unchanged. */
+static const char*tr(const char*s){
+ static char out[2400];
+ int l=language();
+ if(l<0)return s;
+ const char*rest=s;
+ const char*starts[]={"AK","ASSERT falhou: ","Gauss-Seidel ","Jacobi "};
+ for(int i=0;;i++){
+  const CatalogMessage*m=catalog_find(runtime_messages,sizeof runtime_messages/sizeof*runtime_messages,rest);
+  if(m){
+   if(rest==s)return catalog_text(m,l);
+   snprintf(out,sizeof out,"%.*s%s",(int)(rest-s),s,catalog_text(m,l));
+   return out;
+  }
+  if(i==0&&!strncmp(s,starts[0],2)&&strstr(s,": "))rest=strstr(s,": ")+2;
+  else if(i==1&&!strncmp(rest,starts[2],13))rest+=13;
+  else if(i==1&&!strncmp(rest,starts[3],7))rest+=7;
+  else break;
+ }
+ if(!strncmp(s,starts[1],15)){
+  snprintf(out,sizeof out,"%s: %s",tr("ASSERT falhou"),s+15); // the text of the program is kept
+  return out;
+ }
+ return s;
+}
+static void fail(const char*s){s=tr(s);system_cleanup();fprintf(stderr,"akdLang runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
 typedef struct { size_t r,c; uint64_t v[]; } Mat;
 /* Non-moving collector, conservative for the generated akdLang frames only.
    Only LIVE STRUCT instances hold akdLang heap references, at the words that
@@ -142,7 +171,7 @@ uint64_t ak_live_new(const unsigned char* type){
 }
 void ak_live_null(const char* field){
  char text[320];
- snprintf(text,sizeof text,"acesso a campo de LIVE STRUCT NULL: %.255s",field);
+ snprintf(text,sizeof text,tr("acesso a campo de LIVE STRUCT NULL: %.255s"),field);
  fail(text);}
 uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de array fora dos limites");return x;}
 // Numeric array in the heap. The descriptor lives in the frame of its owner and
@@ -805,7 +834,7 @@ static uint64_t jordan(const Mat*a,const Mat*b,int op){
  }
  if(rank<cols){
   char msg[128];
-  snprintf(msg,sizeof msg,"AKSOLVER: sistema numericamente indeterminado, variavel livre [%zu]",
+  snprintf(msg,sizeof msg,tr("AKSOLVER: sistema numericamente indeterminado, variavel livre [%zu]"),
            first_free<cols?first_free:rank);
   free(rhs);fail(msg);
  }

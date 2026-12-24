@@ -24,14 +24,14 @@
 
 static void failf(const char*format,...){
  char text[1024];
- va_list args;va_start(args,format);vsnprintf(text,sizeof text,format,args);va_end(args);
+ va_list args;va_start(args,format);vsnprintf(text,sizeof text,tr(format),args);va_end(args);
  fail(text);
 }
 // The reason of the last failure that depends on the environment or on data,
 // not on the program. Each library has its own.
 typedef struct { char text[512]; } LibError;
 static void lib_error(LibError*e,const char*format,...){
- va_list args;va_start(args,format);vsnprintf(e->text,sizeof e->text,format,args);va_end(args);
+ va_list args;va_start(args,format);vsnprintf(e->text,sizeof e->text,tr(format),args);va_end(args);
 }
 static uint64_t lib_error_text(const LibError*e){return str_copy(e->text,strlen(e->text));}
 
