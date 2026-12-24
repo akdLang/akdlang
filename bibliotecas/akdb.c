@@ -166,7 +166,7 @@ static Database*db_get(uint64_t h){Database*x=object_get(h,OBJ_DB,"Database");if
 
 /* Connection text of PostgreSQL, MySQL and Redis: name=value pairs, with single
    quotes around a value that has spaces and \ before a quote or another \. */
-typedef struct { const char*name[33],*value[33]; int count; char*text; size_t size; } Options;
+typedef struct { const char*name[34],*value[34]; int count; /* 30, three of PostgreSQL and the end */ char*text; size_t size; } Options;
 static int options_parse(Options*o,const char*s){
  *o=(Options){.size=strlen(s)+1};
  char*p=o->text=memory(o->size),*w=p;
