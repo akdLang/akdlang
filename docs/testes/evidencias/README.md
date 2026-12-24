@@ -74,3 +74,7 @@ CT-3217 a CT-3281. [Capturas antes e depois](origem.txt) em JSON por linha com o
 ## CORE-005
 
 CT-6742 a CT-6745. [Capturas individuais](core005.jsonl), extraídas sem alteração de `suite.jsonl` do artefato da execução 51424975298 (commit `49c739747b0aa3c87f91e22b94c25cb5943cef92`), com os campos `id` e `revision` acrescentados. O gate dessa execução reprovou apenas porque os quatro casos ainda não estavam no catálogo.
+
+## Sprint 09 · IMPORT no editor
+
+CT-8257 a CT-8264. [Capturas individuais](editor-modulos.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../editor-modulos.md).
