@@ -1,6 +1,6 @@
 # Sprint 10 · Finalização da Alpha
 
-akdLang SV 1.0.0-alpha.1. **O desenvolvimento está concluído. A publicação está bloqueada** pelas [decisões do responsável](#decisões-do-responsável).
+akdLang SV 1.0.0-alpha.1. **O desenvolvimento está concluído**, e a versão está no [GitHub Releases](https://github.com/thiagoalanjs/akade-lang/releases/tag/v1.0.0-alpha.1). O PPA e outros itens ainda dependem das [decisões do responsável](#decisões-do-responsável).
 
 ## Entregas
 
@@ -16,7 +16,7 @@ akdLang SV 1.0.0-alpha.1. **O desenvolvimento está concluído. A publicação e
 | 10.4 VS Code | Testada na interface real. **Falta o ícone oficial** | [Extensão](../extensao/README.md) |
 | 10.5 Documentação | Em inglês, com exemplos executados | [Manual](en/README.md) |
 | 10.7 Identidade | Versão centralizada. **Falta o logotipo oficial** | `versao.h` |
-| 10.6B PPA e Releases | Preparados. **Nada foi publicado** | [Publicação](PUBLICACAO.md) |
+| 10.6B PPA e Releases | GitHub Releases publicado em 2026-12-24. **PPA preparado, não publicado** | [Publicação](PUBLICACAO.md) |
 | 10.8 Homologação | Ver os resultados abaixo | [Evidências](testes/sprint-10.md) |
 
 **Escopo dos idiomas:** por decisão do responsável em 2026-12-24, só erros e mensagens são traduzidos. A documentação fica em inglês. A especificação da sprint pedia os manuais nos sete idiomas.
@@ -76,4 +76,5 @@ O pacote tem 1,5 MB, e o compilador, 5,4 MB. Dois builds do mesmo commit, em pas
 - [ ] Nome e e-mail do mantenedor do pacote, conta no Launchpad e nome do publicador da extensão.
 - [ ] Revisão linguística humana, ou aceite das traduções como estão na Alpha.
 - [x] Merge em `develop` e, depois, em `main`.
-- [ ] Publicação.
+- [x] Publicação no GitHub Releases.
+- [ ] Publicação no PPA.

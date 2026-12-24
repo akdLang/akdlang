@@ -2,18 +2,24 @@
 
 You need Linux on x86-64. The package is tested on Ubuntu 24.04.
 
-**There is no public download yet.** There is no PPA and no public release. For now, build the package from the source, or use a file given to you by the project.
+Download the three files of the [release v1.0.0-alpha.1](https://github.com/thiagoalanjs/akade-lang/releases/tag/v1.0.0-alpha.1) to the same folder. The repository is private for now, so you need access to it. There is no PPA yet.
 
 ## From the package
 
+Check the files, then install:
+
 ```bash
-sudo apt install ./akdlang_1.0.0~alpha.1_amd64.deb
+sha256sum -c SHA256SUMS
+```
+
+```bash
+sudo apt install ./akdlang_1.0.0-alpha.1_amd64.deb
 ```
 
 The installer asks for the language of the messages. English is already selected. An installation without questions also uses English:
 
 ```bash
-sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0~alpha.1_amd64.deb
+sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0-alpha.1_amd64.deb
 ```
 
 SQLite comes with the package. The libraries for HTTP, images, cryptography and regular expressions are recommended packages, which `apt` installs by default. The clients of the other databases are only suggested: install the one that you use. **No database server is installed.**
