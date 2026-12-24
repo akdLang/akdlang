@@ -24,19 +24,19 @@ As funções novas (`ROUND`, `ASIN`, `ACOS`, `ATAN`, `ATAN2`) não reservam o no
 | Função | Devolve | Descrição |
 |---|---|---|
 | `Fcc_SQRT(Number)` | Double | Raiz quadrada |
-| `Fcc_SIN(Number)` | Double | Trigonometria em radianos |
-| `Fcc_COS(Number)` | Double | Trigonometria em radianos |
-| `Fcc_TAN(Number)` | Double | Trigonometria em radianos |
+| `Fcc_SIN(Number)` | Double | Seno de um ângulo em radianos |
+| `Fcc_COS(Number)` | Double | Cosseno de um ângulo em radianos |
+| `Fcc_TAN(Number)` | Double | Tangente de um ângulo em radianos |
 | `Fcc_LN(Number)` | Double | Logaritmo natural |
 | `Fcc_LOG(Number)` | Double | Logaritmo base 10 |
 | `Fcc_LOG10(Number)` | Double | Logaritmo base 10 |
 | `Fcc_EXP(Number)` | Double | Exponencial natural |
 | `Fcc_ABS(Number)` | Int/Double | Valor absoluto (Int preservado; outros retornam Double) |
 | `Fcc_POW(Number, Number)` | Double | Potência Double |
-| `Fcc_FLOOR(Number)` | Double | Arredondamento para baixo/cima (Double) |
-| `Fcc_CEIL(Number)` | Double | Arredondamento para baixo/cima (Double) |
-| `Fcc_ISFINITE(Number)` | Int |  |
-| `Fcc_ISNAN(Number)` | Int |  |
+| `Fcc_FLOOR(Number)` | Double | Arredonda para baixo (Double) |
+| `Fcc_CEIL(Number)` | Double | Arredonda para cima (Double) |
+| `Fcc_ISFINITE(Number)` | Int | Informa se o valor é finito |
+| `Fcc_ISNAN(Number)` | Int | Informa se o valor é NaN |
 | `Fcc_ROUND(Double Valor, Int Casas)` | Double | Double mais próximo do valor com Casas decimais, como em Fcc_FMTFIXED |
 | `Fcc_ASIN(Double Valor)` | Double | Arco seno em radianos, de -PI/2 a PI/2 |
 | `Fcc_ACOS(Double Valor)` | Double | Arco cosseno em radianos, de 0 a PI |

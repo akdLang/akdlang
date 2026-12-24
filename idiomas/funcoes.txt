@@ -1,0 +1,617 @@
+# NOME|en-US|es-ES|fr-FR|de-DE|ja-JP|zh-CN. O português fica em libs.def e em qa/catalog.json.
+SQRT|Square root|Raíz cuadrada|Racine carrée|Quadratwurzel|平方根|平方根
+SIN|Sine of an angle in radians|Seno de un ángulo en radianes|Sinus d'un angle en radians|Sinus eines Winkels im Bogenmaß|ラジアン角の正弦|弧度角的正弦
+COS|Cosine of an angle in radians|Coseno de un ángulo en radianes|Cosinus d'un angle en radians|Kosinus eines Winkels im Bogenmaß|ラジアン角の余弦|弧度角的余弦
+TAN|Tangent of an angle in radians|Tangente de un ángulo en radianes|Tangente d'un angle en radians|Tangens eines Winkels im Bogenmaß|ラジアン角の正接|弧度角的正切
+LN|Natural logarithm|Logaritmo natural|Logarithme naturel|Natürlicher Logarithmus|自然対数|自然对数
+LOG|Base-10 logarithm|Logaritmo en base 10|Logarithme en base 10|Logarithmus zur Basis 10|常用対数(底10)|以 10 为底的对数
+LOG10|Base-10 logarithm|Logaritmo en base 10|Logarithme en base 10|Logarithmus zur Basis 10|常用対数(底10)|以 10 为底的对数
+EXP|Natural exponential|Exponencial natural|Exponentielle naturelle|Natürliche Exponentialfunktion|自然指数関数|自然指数函数
+ABS|Absolute value (Int is preserved; other types return Double)|Valor absoluto (Int se conserva; los demás devuelven Double)|Valeur absolue (Int est conservé ; les autres renvoient Double)|Absolutwert (Int bleibt erhalten; andere Typen liefern Double)|絶対値(Int はそのまま、他は Double を返す)|绝对值(Int 保持类型,其他返回 Double)
+POW|Double power|Potencia Double|Puissance en Double|Potenz als Double|Double のべき乗|Double 幂
+FLOOR|Rounds down (Double)|Redondea hacia abajo (Double)|Arrondit vers le bas (Double)|Rundet ab (Double)|切り捨て(Double)|向下取整(Double)
+CEIL|Rounds up (Double)|Redondea hacia arriba (Double)|Arrondit vers le haut (Double)|Rundet auf (Double)|切り上げ(Double)|向上取整(Double)
+ISFINITE|Tells whether the value is finite|Indica si el valor es finito|Indique si la valeur est finie|Gibt an, ob der Wert endlich ist|値が有限かどうか|判断值是否有限
+ISNAN|Tells whether the value is NaN|Indica si el valor es NaN|Indique si la valeur est NaN|Gibt an, ob der Wert NaN ist|値が NaN かどうか|判断值是否为 NaN
+ROUND|Double nearest to the value with the given decimal places, as in Fcc_FMTFIXED|Double más próximo al valor con los decimales dados, como en Fcc_FMTFIXED|Double le plus proche de la valeur avec le nombre de décimales donné, comme Fcc_FMTFIXED|Nächstgelegener Double mit den angegebenen Nachkommastellen, wie bei Fcc_FMTFIXED|指定した小数桁数に最も近い Double。Fcc_FMTFIXED と同じ規則|按给定小数位数取最接近的 Double,与 Fcc_FMTFIXED 相同
+ASIN|Arc sine in radians, from -PI/2 to PI/2|Arcoseno en radianes, de -PI/2 a PI/2|Arc sinus en radians, de -PI/2 à PI/2|Arkussinus im Bogenmaß, von -PI/2 bis PI/2|逆正弦(ラジアン、-PI/2~PI/2)|反正弦(弧度,-PI/2 到 PI/2)
+ACOS|Arc cosine in radians, from 0 to PI|Arcocoseno en radianes, de 0 a PI|Arc cosinus en radians, de 0 à PI|Arkuskosinus im Bogenmaß, von 0 bis PI|逆余弦(ラジアン、0~PI)|反余弦(弧度,0 到 PI)
+ATAN|Arc tangent in radians, from -PI/2 to PI/2|Arcotangente en radianes, de -PI/2 a PI/2|Arc tangente en radians, de -PI/2 à PI/2|Arkustangens im Bogenmaß, von -PI/2 bis PI/2|逆正接(ラジアン、-PI/2~PI/2)|反正切(弧度,-PI/2 到 PI/2)
+ATAN2|Angle of the point (X, Y) in radians, from -PI to PI|Ángulo del punto (X, Y) en radianes, de -PI a PI|Angle du point (X, Y) en radians, de -PI à PI|Winkel des Punktes (X, Y) im Bogenmaß, von -PI bis PI|点 (X, Y) の角度(ラジアン、-PI~PI)|点 (X, Y) 的角度(弧度,-PI 到 PI)
+OPEN|File; NULL on failure; modes r (read), w (truncate and write), a (append)|File; NULL si falla; modos r (leer), w (truncar y escribir), a (añadir)|File ; NULL en cas d'échec ; modes r (lire), w (tronquer et écrire), a (ajouter)|File; NULL bei Fehler; Modi r (lesen), w (leeren und schreiben), a (anhängen)|File を返す。失敗時は NULL。モード r(読む)、w(空にして書く)、a(追記)|返回 File;失败时为 NULL;模式 r(读)、w(清空并写)、a(追加)
+CLOSE|Int 1 if it closed successfully, 0 on a closing error|Int 1 si cerró bien, 0 si hubo error al cerrar|Int 1 si la fermeture a réussi, 0 en cas d'erreur|Int 1 bei erfolgreichem Schließen, 0 bei einem Fehler|正常に閉じれば Int 1、エラーなら 0|成功关闭返回 Int 1,出错返回 0
+READ|Str with the remaining text, keeping line breaks|Str con el texto restante; conserva los saltos de línea|Str avec le texte restant, sauts de ligne conservés|Str mit dem restlichen Text, Zeilenumbrüche bleiben erhalten|残りのテキストを Str で返す。改行は保持|以 Str 返回剩余文本,保留换行
+WRITE|Int number of bytes written; adds no line break|Int número de bytes escritos; no añade salto de línea|Int nombre d'octets écrits ; n'ajoute pas de saut de ligne|Int Anzahl der geschriebenen Bytes; fügt keinen Zeilenumbruch an|書き込んだバイト数(Int)。改行は付けない|写入的字节数(Int),不自动换行
+EOF|Int 1 at the end, 0 otherwise (looks ahead)|Int 1 al final, 0 en otro caso (lee por adelantado)|Int 1 à la fin, 0 sinon (lecture anticipée)|Int 1 am Ende, sonst 0 (liest voraus)|終端なら Int 1、それ以外は 0(先読みで判定)|到末尾返回 Int 1,否则 0(通过预读判断)
+DELETE|Int 1 if it removed the file, 0 on failure; does not remove folders|Int 1 si borró el archivo, 0 si falló; no borra carpetas|Int 1 si le fichier a été supprimé, 0 sinon ; ne supprime pas les dossiers|Int 1, wenn die Datei gelöscht wurde, sonst 0; löscht keine Ordner|ファイルを削除できれば Int 1、失敗は 0。フォルダーは削除しない|删除文件成功返回 Int 1,失败返回 0;不删除文件夹
+EXISTS|Int 1 if the regular file exists, 0 otherwise|Int 1 si existe el archivo regular, 0 en otro caso|Int 1 si le fichier ordinaire existe, 0 sinon|Int 1, wenn die reguläre Datei existiert, sonst 0|通常ファイルが存在すれば Int 1、なければ 0|普通文件存在返回 Int 1,否则 0
+READLINE|Int 1 if it read a line (even empty), 0 at EOF; updates the Str variable; removes the final LF and CR|Int 1 si leyó una línea (aunque vacía), 0 en EOF; actualiza la variable Str; quita LF y CR finales|Int 1 si une ligne (même vide) a été lue, 0 à EOF ; met à jour la variable Str ; retire LF et CR finaux|Int 1, wenn eine (auch leere) Zeile gelesen wurde, 0 bei EOF; aktualisiert die Str-Variable; entfernt LF und CR am Ende|1行(空行も)読めば Int 1、EOF なら 0。Str 変数を更新し、末尾の LF と CR を除く|读到一行(含空行)返回 Int 1,EOF 返回 0;更新 Str 变量;去掉末尾 LF 和 CR
+FILEERR|Reason of the last AKFILE failure|Motivo del último fallo de AKFILE|Motif du dernier échec d'AKFILE|Grund des letzten AKFILE-Fehlers|AKFILE の直前の失敗理由|AKFILE 最近一次失败的原因
+FILESIZE|Size in bytes, or -1|Tamaño en bytes, o -1|Taille en octets, ou -1|Größe in Bytes oder -1|バイト数、または -1|字节大小,或 -1
+FILETIME|Time of the last change, or -1|Instante del último cambio, o -1|Instant de la dernière modification, ou -1|Zeitpunkt der letzten Änderung oder -1|最終更新時刻、または -1|最后修改时间,或 -1
+FILEMODE|Permission bits, or -1|Bits de permiso, o -1|Bits de permission, ou -1|Berechtigungsbits oder -1|アクセス権ビット、または -1|权限位,或 -1
+CHMOD|Changes the permissions|Cambia los permisos|Modifie les permissions|Ändert die Berechtigungen|アクセス権を変更する|修改权限
+CANREAD|Tells whether the path can be read|Indica si la ruta se puede leer|Indique si le chemin peut être lu|Gibt an, ob der Pfad lesbar ist|パスを読めるかどうか|判断路径是否可读
+CANWRITE|Tells whether the path can be changed|Indica si la ruta se puede modificar|Indique si le chemin peut être modifié|Gibt an, ob der Pfad änderbar ist|パスを変更できるかどうか|判断路径是否可写
+FILECOPY|Copies a file, replacing the destination|Copia un archivo y reemplaza el destino|Copie un fichier en remplaçant la destination|Kopiert eine Datei und ersetzt das Ziel|ファイルをコピーし、コピー先を置き換える|复制文件并替换目标
+FILEMOVE|Moves a file, also between disks|Mueve un archivo, también entre discos|Déplace un fichier, même entre disques|Verschiebt eine Datei, auch zwischen Datenträgern|ファイルを移動する。ディスク間でも可|移动文件,也可跨磁盘
+RENAME|Renames a file or a folder|Cambia el nombre de un archivo o carpeta|Renomme un fichier ou un dossier|Benennt eine Datei oder einen Ordner um|ファイルまたはフォルダーの名前を変える|重命名文件或文件夹
+ISDIR|Tells whether the path is a folder|Indica si la ruta es una carpeta|Indique si le chemin est un dossier|Gibt an, ob der Pfad ein Ordner ist|パスがフォルダーかどうか|判断路径是否为文件夹
+MKDIR|Creates a folder|Crea una carpeta|Crée un dossier|Erstellt einen Ordner|フォルダーを作る|创建文件夹
+RMDIR|Removes an empty folder|Elimina una carpeta vacía|Supprime un dossier vide|Entfernt einen leeren Ordner|空のフォルダーを削除する|删除空文件夹
+DIRLIST|Names in the folder, sorted, or NULL. The type StrList comes from AKSTR|Nombres de la carpeta en orden, o NULL. El tipo StrList viene de AKSTR|Noms du dossier, triés, ou NULL. Le type StrList vient d'AKSTR|Sortierte Namen im Ordner oder NULL. Der Typ StrList stammt aus AKSTR|フォルダー内の名前(整列済み)、または NULL。StrList 型は AKSTR のもの|文件夹中的名称(已排序),或 NULL。StrList 类型来自 AKSTR
+FILEOPEN|Opens with r, w, a, r+, w+ or a+. NULL on failure|Abre con r, w, a, r+, w+ o a+. NULL si falla|Ouvre avec r, w, a, r+, w+ ou a+. NULL en cas d'échec|Öffnet mit r, w, a, r+, w+ oder a+. NULL bei Fehler|r、w、a、r+、w+、a+ で開く。失敗時は NULL|以 r、w、a、r+、w+ 或 a+ 打开;失败返回 NULL
+READBYTES|Reads until the Int array is full. Returns the count, 0 at the end or -1|Lee hasta llenar el array Int. Devuelve la cantidad, 0 al final o -1|Lit jusqu'à remplir le tableau Int. Renvoie le nombre, 0 à la fin ou -1|Liest, bis das Int-Array voll ist. Liefert die Anzahl, 0 am Ende oder -1|Int 配列が埋まるまで読む。個数、終端は 0、失敗は -1|读取直到填满 Int 数组;返回数量,末尾返回 0,失败返回 -1
+WRITEBYTES|Writes the first bytes of the Int array, or returns -1|Escribe los primeros bytes del array Int, o devuelve -1|Écrit les premiers octets du tableau Int, ou renvoie -1|Schreibt die ersten Bytes des Int-Arrays oder liefert -1|Int 配列の先頭バイトを書く。失敗は -1|写入 Int 数组的前若干字节,或返回 -1
+SEEK|Goes to the position in bytes|Va a la posición en bytes|Va à la position en octets|Springt zur Byteposition|バイト位置へ移動する|移动到字节位置
+TELL|Current position in bytes, or -1|Posición actual en bytes, o -1|Position actuelle en octets, ou -1|Aktuelle Byteposition oder -1|現在のバイト位置、または -1|当前字节位置,或 -1
+FLUSH|Hands the pending data to the system|Entrega al sistema los datos pendientes|Remet au système les données en attente|Übergibt ausstehende Daten an das System|未書き込みのデータをシステムに渡す|将待写数据交给系统
+MATMUL|Matrix product: Matrix|Producto de matrices: Matrix|Produit matriciel : Matrix|Matrixprodukt: Matrix|行列積:Matrix|矩阵乘积:Matrix
+MATADD|Sum: Matrix|Suma: Matrix|Somme : Matrix|Summe: Matrix|和:Matrix|和:Matrix
+MATSUB|Difference: Matrix|Resta: Matrix|Différence : Matrix|Differenz: Matrix|差:Matrix|差:Matrix
+DET|Determinant of a square matrix: Double|Determinante de una matriz cuadrada: Double|Déterminant d'une matrice carrée : Double|Determinante einer quadratischen Matrix: Double|正方行列の行列式:Double|方阵的行列式:Double
+INV|Inverse of a non-singular square matrix: Matrix|Inversa de una matriz cuadrada no singular: Matrix|Inverse d'une matrice carrée non singulière : Matrix|Inverse einer regulären quadratischen Matrix: Matrix|正則な正方行列の逆行列:Matrix|非奇异方阵的逆:Matrix
+TRANSPOSE|Transpose: Matrix|Traspuesta: Matrix|Transposée : Matrix|Transponierte: Matrix|転置行列:Matrix|转置:Matrix
+IDENTITY|n × n identity: Matrix|Identidad n × n: Matrix|Identité n × n : Matrix|n × n-Einheitsmatrix: Matrix|n × n の単位行列:Matrix|n × n 单位矩阵:Matrix
+TRACE|Trace of a square matrix: Double|Traza de una matriz cuadrada: Double|Trace d'une matrice carrée : Double|Spur einer quadratischen Matrix: Double|正方行列の跡:Double|方阵的迹:Double
+SOLVE|Solution of Ax=b by Gauss with partial pivoting. Available in AKTRIX or AKSOLVER.|Solución de Ax=b por Gauss con pivoteo parcial. Disponible en AKTRIX o AKSOLVER.|Solution de Ax=b par Gauss avec pivot partiel. Disponible dans AKTRIX ou AKSOLVER.|Lösung von Ax=b nach Gauß mit partieller Pivotisierung. Verfügbar in AKTRIX oder AKSOLVER.|部分ピボット選択付きガウス法で Ax=b を解く。AKTRIX または AKSOLVER で利用可|用部分主元高斯法求解 Ax=b。可由 AKTRIX 或 AKSOLVER 使用
+DOT|Dot product of vectors of the same size: Double|Producto escalar de vectores del mismo tamaño: Double|Produit scalaire de vecteurs de même taille : Double|Skalarprodukt gleich langer Vektoren: Double|同じ長さのベクトルの内積:Double|等长向量的点积:Double
+CROSS|Cross product of two vectors of 3 elements: Vector|Producto vectorial de dos vectores de 3 elementos: Vector|Produit vectoriel de deux vecteurs de 3 éléments : Vector|Kreuzprodukt zweier Vektoren mit 3 Elementen: Vector|3要素ベクトル同士の外積:Vector|两个三元素向量的叉积:Vector
+NORM|Euclidean norm: Double|Norma euclidiana: Double|Norme euclidienne : Double|Euklidische Norm: Double|ユークリッドノルム:Double|欧几里得范数:Double
+ROWS|Number of rows: Int|Número de filas: Int|Nombre de lignes : Int|Anzahl der Zeilen: Int|行数:Int|行数:Int
+COLS|Number of columns: Int|Número de columnas: Int|Nombre de colonnes : Int|Anzahl der Spalten: Int|列数:Int|列数:Int
+LEN|Size: Int. Also accepts a numeric array, without a library, and returns the total of elements|Tamaño: Int. También acepta un array numérico, sin biblioteca, y devuelve el total de elementos|Taille : Int. Accepte aussi un tableau numérique, sans bibliothèque, et renvoie le nombre total d'éléments|Größe: Int. Nimmt auch ein numerisches Array ohne Bibliothek und liefert die Gesamtzahl der Elemente|サイズ:Int。数値配列もライブラリなしで受け取り、全要素数を返す|大小:Int。也接受数值数组(无需库),返回元素总数
+LUDET|Computes the determinant from Fcc_LU, including the sign of the permutations.|Calcula el determinante a partir de Fcc_LU, con el signo de las permutaciones.|Calcule le déterminant à partir de Fcc_LU, avec le signe des permutations.|Berechnet die Determinante aus Fcc_LU, einschließlich des Vorzeichens der Permutationen.|Fcc_LU の結果から行列式を計算する。置換の符号を含む|由 Fcc_LU 计算行列式,包含置换的符号
+LUSOLVE|Solves Ax=b reusing the matrix of factors returned by Fcc_LU.|Resuelve Ax=b reutilizando la matriz de factores devuelta por Fcc_LU.|Résout Ax=b en réutilisant la matrice de facteurs renvoyée par Fcc_LU.|Löst Ax=b mit der von Fcc_LU gelieferten Faktormatrix.|Fcc_LU が返した分解行列を再利用して Ax=b を解く|复用 Fcc_LU 返回的分解矩阵求解 Ax=b
+JACOBI|Solves Ax=B by Jacobi from X0. Requires a positive finite tolerance, a positive MaxIter and a safe diagonal. Checks the residual in Double.|Resuelve Ax=B por Jacobi desde X0. Exige tolerancia positiva finita, MaxIter positivo y diagonal segura. Comprueba el residuo en Double.|Résout Ax=B par Jacobi à partir de X0. Exige une tolérance positive finie, MaxIter positif et une diagonale sûre. Vérifie le résidu en Double.|Löst Ax=B nach Jacobi ab X0. Verlangt eine positive endliche Toleranz, ein positives MaxIter und eine sichere Diagonale. Prüft das Residuum in Double.|X0 から始めるヤコビ法で Ax=B を解く。正の有限許容誤差、正の MaxIter、安全な対角が必要。残差を Double で検証|从 X0 起用雅可比法求解 Ax=B。要求正的有限容差、正的 MaxIter 和安全的对角线;以 Double 检验残差
+GAUSSSEIDEL|Solves Ax=B by sequential Gauss-Seidel from X0. Requires a positive finite tolerance, a positive MaxIter and a safe diagonal. Checks the residual in Double.|Resuelve Ax=B por Gauss-Seidel secuencial desde X0. Exige tolerancia positiva finita, MaxIter positivo y diagonal segura. Comprueba el residuo en Double.|Résout Ax=B par Gauss-Seidel séquentiel à partir de X0. Exige une tolérance positive finie, MaxIter positif et une diagonale sûre. Vérifie le résidu en Double.|Löst Ax=B nach dem sequenziellen Gauß-Seidel-Verfahren ab X0. Verlangt eine positive endliche Toleranz, ein positives MaxIter und eine sichere Diagonale. Prüft das Residuum in Double.|X0 から始める逐次ガウス・ザイデル法で Ax=B を解く。正の有限許容誤差、正の MaxIter、安全な対角が必要。残差を Double で検証|从 X0 起用顺序高斯-赛德尔法求解 Ax=B。要求正的有限容差、正的 MaxIter 和安全的对角线;以 Double 检验残差
+LU|Factors PA=LU with partial pivoting. The last column holds the permutation.|Factoriza PA=LU con pivoteo parcial. La última columna guarda la permutación.|Factorise PA=LU avec pivot partiel. La dernière colonne contient la permutation.|Zerlegt PA=LU mit partieller Pivotisierung. Die letzte Spalte enthält die Permutation.|部分ピボット選択付きで PA=LU に分解する。最後の列が置換|用部分主元分解 PA=LU,最后一列保存置换
+RANK|Numerical rank with a relative cut per column.|Rango numérico con corte relativo por columna.|Rang numérique avec seuil relatif par colonne.|Numerischer Rang mit relativer Schwelle je Spalte.|列ごとの相対しきい値による数値的階数|按列相对阈值的数值秩
+RREF|Reduced row echelon form of a square or rectangular matrix.|Forma escalonada reducida de una matriz cuadrada o rectangular.|Forme échelonnée réduite d'une matrice carrée ou rectangulaire.|Reduzierte Stufenform einer quadratischen oder rechteckigen Matrix.|正方または長方行列の簡約階段形|方阵或矩形矩阵的简化行阶梯形
+GAUSSJORDAN|Solves Ax=b by Gauss-Jordan with partial pivoting and a unique solution.|Resuelve Ax=b por Gauss-Jordan con pivoteo parcial y solución única.|Résout Ax=b par Gauss-Jordan avec pivot partiel et solution unique.|Löst Ax=b nach Gauß-Jordan mit partieller Pivotisierung und eindeutiger Lösung.|部分ピボット選択付きガウス・ジョルダン法で、一意解をもつ Ax=b を解く|用部分主元高斯-若尔当法求解具有唯一解的 Ax=b
+NEWTONSYSTEM|Multivariable Newton with the literal name of a Vector(Vector) function, centered Jacobian and absolute tolerance per equation.|Newton multivariable con nombre literal de una función Vector(Vector), jacobiana centrada y tolerancia absoluta por ecuación.|Newton multivariable avec le nom littéral d'une fonction Vector(Vector), jacobienne centrée et tolérance absolue par équation.|Mehrdimensionales Newton-Verfahren mit dem wörtlichen Namen einer Vector(Vector)-Funktion, zentraler Jacobi-Matrix und absoluter Toleranz je Gleichung.|多変数ニュートン法。Vector(Vector) 関数の名前をリテラルで渡す。中心差分ヤコビ行列、式ごとの絶対許容誤差|多变量牛顿法:传入 Vector(Vector) 函数的字面名称,中心差分雅可比矩阵,每个方程使用绝对容差
+NEWTON|Newton-Raphson with a Double(Double) function, tolerance and iteration limit|Newton-Raphson con función Double(Double), tolerancia y límite de iteraciones|Newton-Raphson avec fonction Double(Double), tolérance et limite d'itérations|Newton-Raphson mit Double(Double)-Funktion, Toleranz und Iterationsgrenze|Double(Double) 関数、許容誤差、反復上限によるニュートン・ラフソン法|牛顿-拉弗森法:Double(Double) 函数、容差和迭代上限
+BISECTION|Bisection with a Double(Double) function, tolerance and iteration limit|Bisección con función Double(Double), tolerancia y límite de iteraciones|Dichotomie avec fonction Double(Double), tolérance et limite d'itérations|Bisektion mit Double(Double)-Funktion, Toleranz und Iterationsgrenze|Double(Double) 関数、許容誤差、反復上限による二分法|二分法:Double(Double) 函数、容差和迭代上限
+SECANT|Secant with a Double(Double) function, two estimates, tolerance and iteration limit|Secante con función Double(Double), dos estimaciones, tolerancia y límite de iteraciones|Sécante avec fonction Double(Double), deux estimations, tolérance et limite d'itérations|Sekantenverfahren mit Double(Double)-Funktion, zwei Schätzwerten, Toleranz und Iterationsgrenze|Double(Double) 関数、2つの初期値、許容誤差、反復上限による割線法|割线法:Double(Double) 函数、两个初值、容差和迭代上限
+MEAN|Arithmetic mean: Double|Media aritmética: Double|Moyenne arithmétique : Double|Arithmetisches Mittel: Double|算術平均:Double|算术平均值:Double
+MEDIAN|Median: Double|Mediana: Double|Médiane : Double|Median: Double|中央値:Double|中位数:Double
+MODE|Mode: Double; on a tie, the lowest value (even if all are unique)|Moda: Double; en empate, el menor valor (aunque todos sean únicos)|Mode : Double ; en cas d'égalité, la plus petite valeur (même si toutes sont uniques)|Modus: Double; bei Gleichstand der kleinste Wert (auch wenn alle verschieden sind)|最頻値:Double。同数なら最小値(すべて異なる場合も)|众数:Double;并列时取最小值(即使全部唯一)
+VARIANCE|Population variance (divisor n): Double|Varianza poblacional (divisor n): Double|Variance de la population (diviseur n) : Double|Varianz der Grundgesamtheit (Divisor n): Double|母分散(除数 n):Double|总体方差(除数 n):Double
+STDDEV|Population standard deviation: Double|Desviación estándar poblacional: Double|Écart type de la population : Double|Standardabweichung der Grundgesamtheit: Double|母標準偏差:Double|总体标准差:Double
+MIN|Lowest value: Double|Valor menor: Double|Plus petite valeur : Double|Kleinster Wert: Double|最小値:Double|最小值:Double
+MAX|Highest value: Double|Valor mayor: Double|Plus grande valeur : Double|Größter Wert: Double|最大値:Double|最大值:Double
+SUM|Compensated sum: Double|Suma compensada: Double|Somme compensée : Double|Kompensierte Summe: Double|補償付き総和:Double|补偿求和:Double
+PERCENTILE|Percentile p between 0 and 100; linear interpolation h=(n-1)p/100|Percentil p entre 0 y 100; interpolación lineal h=(n-1)p/100|Percentile p entre 0 et 100 ; interpolation linéaire h=(n-1)p/100|Perzentil p zwischen 0 und 100; lineare Interpolation h=(n-1)p/100|0~100 のパーセンタイル p。線形補間 h=(n-1)p/100|0 到 100 的百分位 p;线性插值 h=(n-1)p/100
+COVARIANCE|Population covariance: Double|Covarianza poblacional: Double|Covariance de la population : Double|Kovarianz der Grundgesamtheit: Double|母共分散:Double|总体协方差:Double
+CORRELATION|Pearson correlation: Double; neither may be constant|Correlación de Pearson: Double; ninguno constante|Corrélation de Pearson : Double ; aucun ne doit être constant|Pearson-Korrelation: Double; keiner darf konstant sein|ピアソン相関:Double。どちらも定数でないこと|皮尔逊相关系数:Double;两者均不得为常量
+REGRESSION|Linear regression y=a*x+b; returns Vector [a,b]; x not constant|Regresión lineal y=a*x+b; devuelve Vector [a,b]; x no constante|Régression linéaire y=a*x+b ; renvoie Vector [a,b] ; x non constant|Lineare Regression y=a*x+b; liefert Vector [a,b]; x nicht konstant|線形回帰 y=a*x+b。Vector [a,b] を返す。x は定数でないこと|线性回归 y=a*x+b;返回 Vector [a,b];x 不得为常量
+GEOMEAN|Geometric mean; strictly positive values|Media geométrica; valores estrictamente positivos|Moyenne géométrique ; valeurs strictement positives|Geometrisches Mittel; streng positive Werte|幾何平均。値はすべて正|几何平均;值必须严格为正
+HARMEAN|Harmonic mean; strictly positive values|Media armónica; valores estrictamente positivos|Moyenne harmonique ; valeurs strictement positives|Harmonisches Mittel; streng positive Werte|調和平均。値はすべて正|调和平均;值必须严格为正
+QUARTILE|Quartile 0 to 4, equal to percentile 25q|Cuartil 0 a 4, equivale al percentil 25q|Quartile 0 à 4, équivalent au percentile 25q|Quartil 0 bis 4, entspricht dem Perzentil 25q|四分位数 0~4。パーセンタイル 25q と同じ|四分位数 0 到 4,等于百分位 25q
+SAMPLEVAR|Sample variance (n-1): Double; n>=2|Varianza muestral (n-1): Double; n>=2|Variance d'échantillon (n-1) : Double ; n>=2|Stichprobenvarianz (n-1): Double; n>=2|標本分散(n-1):Double。n>=2|样本方差(n-1):Double;n>=2
+SAMPLESTD|Sample standard deviation: Double; n>=2|Desviación estándar muestral: Double; n>=2|Écart type d'échantillon : Double ; n>=2|Stichproben-Standardabweichung: Double; n>=2|標本標準偏差:Double。n>=2|样本标准差:Double;n>=2
+SEED|Sets the seed; returns Int 0|Define la semilla; devuelve Int 0|Définit la graine ; renvoie Int 0|Setzt den Startwert; liefert Int 0|シードを設定し、Int 0 を返す|设置种子;返回 Int 0
+RANDOM|Uniform Double in [0,1)|Double uniforme en [0,1)|Double uniforme dans [0,1)|Gleichverteilter Double in [0,1)|[0,1) の一様な Double|[0,1) 上的均匀 Double
+RANDINT|Uniform Int in [a,b], inclusive, even for the whole Int64|Int uniforme en [a,b], inclusivo, incluso todo Int64|Int uniforme dans [a,b], bornes incluses, même tout Int64|Gleichverteilter Int in [a,b], einschließlich, auch für ganz Int64|[a,b](両端を含む)の一様な Int。Int64 全域も可|[a,b](含端点)上的均匀 Int,可覆盖整个 Int64
+UNIFORM|Double in [a,b); if they are equal, returns a|Double en [a,b); si son iguales, devuelve a|Double dans [a,b) ; s'ils sont égaux, renvoie a|Double in [a,b); bei Gleichheit a|[a,b) の Double。等しければ a|[a,b) 上的 Double;若相等则返回 a
+NORMAL|Normal sample; deviation >=0, if zero returns the mean|Muestra normal; desviación >=0, si es cero devuelve la media|Tirage normal ; écart >=0, si nul renvoie la moyenne|Normalverteilte Stichprobe; Abweichung >=0, bei null der Mittelwert|正規乱数。偏差 >=0、0 なら平均を返す|正态样本;偏差 >=0,为零时返回均值
+SHUFFLE|New shuffled vector; the original does not change|Nuevo vector barajado, sin cambiar el original|Nouveau vecteur mélangé, sans modifier l'original|Neuer gemischter Vektor; das Original bleibt unverändert|シャッフルした新しいベクトル。元は変わらない|返回打乱后的新向量,不改变原向量
+FACTORIAL|Exact Int64 factorial; 0<=n<=20|Factorial exacto Int64; 0<=n<=20|Factorielle exacte Int64 ; 0<=n<=20|Exakte Int64-Fakultät; 0<=n<=20|正確な Int64 階乗。0<=n<=20|精确 Int64 阶乘;0<=n<=20
+COMBINATION|Exact Int64 C(n,k), 0<=k<=n; overflow is rejected|C(n,k) exacto Int64, 0<=k<=n; rechaza el desbordamiento|C(n,k) exact Int64, 0<=k<=n ; dépassement refusé|Exaktes C(n,k) in Int64, 0<=k<=n; Überlauf wird abgelehnt|正確な Int64 の C(n,k)、0<=k<=n。オーバーフローは拒否|精确 Int64 组合数 C(n,k),0<=k<=n;溢出会被拒绝
+PERMUTATION|Exact Int64 P(n,k), 0<=k<=n; overflow is rejected|P(n,k) exacto Int64, 0<=k<=n; rechaza el desbordamiento|P(n,k) exact Int64, 0<=k<=n ; dépassement refusé|Exaktes P(n,k) in Int64, 0<=k<=n; Überlauf wird abgelehnt|正確な Int64 の P(n,k)、0<=k<=n。オーバーフローは拒否|精确 Int64 排列数 P(n,k),0<=k<=n;溢出会被拒绝
+BINOMIAL|P(X=k) of the binomial, 0<=n<=1000000, 0<=k<=n, 0<=p<=1|P(X=k) binomial, 0<=n<=1000000, 0<=k<=n, 0<=p<=1|P(X=k) binomiale, 0<=n<=1000000, 0<=k<=n, 0<=p<=1|P(X=k) der Binomialverteilung, 0<=n<=1000000, 0<=k<=n, 0<=p<=1|二項分布の P(X=k)、0<=n<=1000000、0<=k<=n、0<=p<=1|二项分布的 P(X=k),0<=n<=1000000,0<=k<=n,0<=p<=1
+POISSON|P(X=k) of the Poisson, lambda>=0, 0<=k<=1000000|P(X=k) de Poisson, lambda>=0, 0<=k<=1000000|P(X=k) de Poisson, lambda>=0, 0<=k<=1000000|P(X=k) der Poisson-Verteilung, lambda>=0, 0<=k<=1000000|ポアソン分布の P(X=k)、lambda>=0、0<=k<=1000000|泊松分布的 P(X=k),lambda>=0,0<=k<=1000000
+GAUSSIAN|Normal density (not the CDF), deviation>0|Densidad normal (no CDF), desviación>0|Densité normale (pas la CDF), écart>0|Dichte der Normalverteilung (nicht CDF), Abweichung>0|正規分布の密度(CDF ではない)、偏差>0|正态密度(非 CDF),偏差>0
+COMPLEX|Creates a complex number|Crea un número complejo|Crée un nombre complexe|Erzeugt eine komplexe Zahl|複素数を作る|创建复数
+REAL|Real part|Parte real|Partie réelle|Realteil|実部|实部
+IMAG|Imaginary part|Parte imaginaria|Partie imaginaire|Imaginärteil|虚部|虚部
+CABS|Modulus of a complex number|Módulo de un complejo|Module d'un complexe|Betrag einer komplexen Zahl|複素数の絶対値|复数的模
+CARG|Argument in radians|Argumento en radianes|Argument en radians|Argument im Bogenmaß|偏角(ラジアン)|辐角(弧度)
+CONJ|Conjugate|Conjugado|Conjugué|Konjugierte|共役|共轭
+CADD|Complex sum|Suma compleja|Somme complexe|Komplexe Summe|複素数の和|复数加法
+CSUB|Complex difference|Resta compleja|Différence complexe|Komplexe Differenz|複素数の差|复数减法
+CMUL|Complex product|Producto complejo|Produit complexe|Komplexes Produkt|複素数の積|复数乘法
+CDIV|Complex division|División compleja|Division complexe|Komplexe Division|複素数の商|复数除法
+CSQRT|Principal complex root|Raíz compleja principal|Racine complexe principale|Komplexe Hauptwurzel|複素平方根の主値|复数主平方根
+CEXP|Complex exponential|Exponencial compleja|Exponentielle complexe|Komplexe Exponentialfunktion|複素指数関数|复指数函数
+CLOG|Principal complex logarithm|Logaritmo complejo principal|Logarithme complexe principal|Komplexer Hauptlogarithmus|複素対数の主値|复对数主值
+CSIN|Complex sine|Seno complejo|Sinus complexe|Komplexer Sinus|複素正弦|复正弦
+CCOS|Complex cosine|Coseno complejo|Cosinus complexe|Komplexer Kosinus|複素余弦|复余弦
+CPOW|Complex power|Potencia compleja|Puissance complexe|Komplexe Potenz|複素べき乗|复数幂
+BIGINT|Exact integer from a text|Entero exacto a partir de un texto|Entier exact à partir d'un texte|Exakte Ganzzahl aus einem Text|テキストから正確な整数を作る|由文本得到精确整数
+BIGADD|Exact integer sum|Suma entera exacta|Somme entière exacte|Exakte Ganzzahlsumme|正確な整数の和|精确整数加法
+BIGSUB|Exact integer difference|Resta entera exacta|Différence entière exacte|Exakte Ganzzahldifferenz|正確な整数の差|精确整数减法
+BIGMUL|Exact integer product|Producto entero exacto|Produit entier exact|Exaktes Ganzzahlprodukt|正確な整数の積|精确整数乘法
+BIGQUOT|Truncated integer quotient|Cociente entero truncado|Quotient entier tronqué|Abgeschnittener Ganzzahlquotient|0方向に切り捨てた整数の商|截断的整数商
+BIGMOD|Integer remainder|Resto entero|Reste entier|Ganzzahliger Rest|整数の剰余|整数余数
+BIGPOW|Non-negative integer power|Potencia entera no negativa|Puissance entière non négative|Nichtnegative Ganzzahlpotenz|非負整数乗|非负整数幂
+BIGGCD|Greatest common divisor|Máximo común divisor|Plus grand commun diviseur|Größter gemeinsamer Teiler|最大公約数|最大公约数
+BIGCMP|Integer comparison -1, 0, 1|Comparación entera -1, 0, 1|Comparaison entière -1, 0, 1|Ganzzahlvergleich -1, 0, 1|整数の比較 -1、0、1|整数比较 -1、0、1
+BIGFACT|Exact factorial|Factorial exacto|Factorielle exacte|Exakte Fakultät|正確な階乗|精确阶乘
+BIGRAT|Exact rational from a decimal or fraction in text|Racional exacto a partir de un decimal o fracción en texto|Rationnel exact à partir d'un décimal ou d'une fraction en texte|Exakte rationale Zahl aus einem Dezimal- oder Bruchtext|小数または分数のテキストから正確な有理数を作る|由小数或分数文本得到精确有理数
+RATFROM|Rational from two BigInt|Racional a partir de dos BigInt|Rationnel à partir de deux BigInt|Rationale Zahl aus zwei BigInt|2つの BigInt から有理数を作る|由两个 BigInt 得到有理数
+RATADD|Exact rational sum|Suma racional exacta|Somme rationnelle exacte|Exakte rationale Summe|正確な有理数の和|精确有理数加法
+RATSUB|Exact rational difference|Resta racional exacta|Différence rationnelle exacte|Exakte rationale Differenz|正確な有理数の差|精确有理数减法
+RATMUL|Exact rational product|Producto racional exacto|Produit rationnel exact|Exaktes rationales Produkt|正確な有理数の積|精确有理数乘法
+RATDIV|Exact rational division|División racional exacta|Division rationnelle exacte|Exakte rationale Division|正確な有理数の商|精确有理数除法
+RATCMP|Rational comparison -1, 0, 1|Comparación racional -1, 0, 1|Comparaison rationnelle -1, 0, 1|Rationaler Vergleich -1, 0, 1|有理数の比較 -1、0、1|有理数比较 -1、0、1
+BIGDECIMAL|Decimal with explicit places, rounding half to even|Decimal con decimales explícitos, redondeo de la mitad al par|Décimal avec nombre de décimales explicite, arrondi du demi au pair|Dezimalzahl mit festen Stellen, Rundung der Hälfte zur geraden Ziffer|桁数を指定した小数。ちょうど半分は偶数へ丸める|指定小数位的十进制文本,半数向偶数舍入
+RATNUM|Reduced numerator|Numerador reducido|Numérateur réduit|Gekürzter Zähler|約分後の分子|约分后的分子
+RATDEN|Reduced positive denominator|Denominador positivo reducido|Dénominateur positif réduit|Gekürzter positiver Nenner|約分後の正の分母|约分后的正分母
+LAGRANGE|Global polynomial interpolation with 2 to 256 nodes, no extrapolation|Interpolación polinómica global con 2 a 256 nodos, sin extrapolación|Interpolation polynomiale globale avec 2 à 256 nœuds, sans extrapolation|Globale Polynominterpolation mit 2 bis 256 Stützstellen, ohne Extrapolation|2~256 点の大域多項式補間。外挿なし|2 到 256 个节点的全局多项式插值,不外推
+INTERPLIN|Linear interpolation in strictly increasing X, no extrapolation|Interpolación lineal en X estrictamente creciente, sin extrapolación|Interpolation linéaire en X strictement croissant, sans extrapolation|Lineare Interpolation in streng steigendem X, ohne Extrapolation|狭義単調増加な X での線形補間。外挿なし|在严格递增的 X 上线性插值,不外推
+DERIV|Central derivative with the literal name of a Double(Double) function|Derivada central con nombre literal de una función Double(Double)|Dérivée centrale avec le nom littéral d'une fonction Double(Double)|Zentrale Ableitung mit dem wörtlichen Namen einer Double(Double)-Funktion|中心差分による微分。Double(Double) 関数名をリテラルで渡す|中心差分导数,传入 Double(Double) 函数的字面名称
+SIMPSON|Composite Simpson with the literal name of a Double(Double) function|Simpson compuesto con nombre literal de una función Double(Double)|Simpson composite avec le nom littéral d'une fonction Double(Double)|Zusammengesetzte Simpson-Regel mit dem wörtlichen Namen einer Double(Double)-Funktion|複合シンプソン則。Double(Double) 関数名をリテラルで渡す|复合辛普森法,传入 Double(Double) 函数的字面名称
+TRAPEZOID|Composite trapezoids with the literal name of a Double(Double) function|Trapecios compuestos con nombre literal de una función Double(Double)|Trapèzes composites avec le nom littéral d'une fonction Double(Double)|Zusammengesetzte Trapezregel mit dem wörtlichen Namen einer Double(Double)-Funktion|複合台形則。Double(Double) 関数名をリテラルで渡す|复合梯形法,传入 Double(Double) 函数的字面名称
+STRLEN|Number of Unicode characters|Cantidad de caracteres Unicode|Nombre de caractères Unicode|Anzahl der Unicode-Zeichen|Unicode 文字数|Unicode 字符数
+STRBYTES|Number of bytes in UTF-8|Cantidad de bytes en UTF-8|Nombre d'octets en UTF-8|Anzahl der Bytes in UTF-8|UTF-8 のバイト数|UTF-8 字节数
+STRVALID|Tells whether the text is valid UTF-8|Indica si el texto es UTF-8 válido|Indique si le texte est de l'UTF-8 valide|Gibt an, ob der Text gültiges UTF-8 ist|テキストが有効な UTF-8 かどうか|判断文本是否为有效 UTF-8
+STRCAT|Joins two texts|Concatena dos textos|Concatène deux textes|Verkettet zwei Texte|2つのテキストを連結する|连接两个文本
+SUBSTR|Part of the text, limited to its end|Parte del texto, limitada al final|Partie du texte, limitée à la fin|Teil des Textes, begrenzt auf das Ende|テキストの一部。末尾で打ち切る|文本的一部分,以末尾为界
+STRAT|Character at the position, from 0|Carácter en la posición, desde 0|Caractère à la position, à partir de 0|Zeichen an der Position, ab 0|指定位置の文字(0 から)|指定位置的字符,从 0 开始
+STRFIND|Position of the first match from Inicio on, or -1|Posición de la primera aparición desde Inicio, o -1|Position de la première occurrence à partir de Inicio, ou -1|Position des ersten Vorkommens ab Inicio oder -1|Inicio 以降で最初に現れる位置、または -1|从 Inicio 起首次出现的位置,或 -1
+STRRFIND|Position of the last match, or -1|Posición de la última aparición, o -1|Position de la dernière occurrence, ou -1|Position des letzten Vorkommens oder -1|最後に現れる位置、または -1|最后一次出现的位置,或 -1
+STRCOUNT|Number of matches without overlap|Cantidad de apariciones sin solapamiento|Nombre d'occurrences sans chevauchement|Anzahl der Vorkommen ohne Überlappung|重なりを除いた出現回数|不重叠的出现次数
+STRREPLACE|Replaces all matches|Sustituye todas las apariciones|Remplace toutes les occurrences|Ersetzt alle Vorkommen|すべての出現を置き換える|替换所有出现
+UPPER|Upper case, accents included|Mayúsculas, también con acentos|Majuscules, accents compris|Großbuchstaben, auch mit Akzenten|大文字にする。アクセント付き文字も対象|转为大写,含重音字母
+LOWER|Lower case, accents included|Minúsculas, también con acentos|Minuscules, accents compris|Kleinbuchstaben, auch mit Akzenten|小文字にする。アクセント付き文字も対象|转为小写,含重音字母
+TRIM|Removes spaces from both ends|Quita espacios de ambos extremos|Retire les espaces des deux côtés|Entfernt Leerzeichen an beiden Enden|両端の空白を除く|去掉两端空格
+LTRIM|Removes spaces from the start|Quita espacios del inicio|Retire les espaces du début|Entfernt Leerzeichen am Anfang|先頭の空白を除く|去掉开头空格
+RTRIM|Removes spaces from the end|Quita espacios del final|Retire les espaces de la fin|Entfernt Leerzeichen am Ende|末尾の空白を除く|去掉末尾空格
+SPLIT|Splits the text. An empty separator splits by character|Divide el texto. Un separador vacío divide por carácter|Découpe le texte. Un séparateur vide découpe par caractère|Teilt den Text. Ein leeres Trennzeichen teilt nach Zeichen|テキストを分割する。空の区切りは1文字ごと|分割文本;空分隔符按字符分割
+JOIN|Joins the items of the list|Une los elementos de la lista|Assemble les éléments de la liste|Verbindet die Elemente der Liste|リストの項目をつなぐ|连接列表各项
+LISTNEW|Empty list of texts|Lista de textos vacía|Liste de textes vide|Leere Textliste|空のテキストリスト|空文本列表
+LISTLEN|Number of items|Cantidad de elementos|Nombre d'éléments|Anzahl der Elemente|項目数|项数
+LISTGET|Item of the list, from 0|Elemento de la lista, desde 0|Élément de la liste, à partir de 0|Element der Liste, ab 0|リストの項目(0 から)|列表项,从 0 开始
+LISTSET|Replaces an item of the list|Cambia un elemento de la lista|Remplace un élément de la liste|Ersetzt ein Element der Liste|リストの項目を置き換える|替换列表项
+LISTADD|Adds an item at the end|Añade un elemento al final|Ajoute un élément à la fin|Fügt am Ende ein Element an|末尾に項目を追加する|在末尾添加一项
+STRCMP|-1, 0 or 1 by the order of the Unicode codes|-1, 0 o 1 por el orden de los códigos Unicode|-1, 0 ou 1 selon l'ordre des codes Unicode|-1, 0 oder 1 nach der Reihenfolge der Unicode-Codes|Unicode コード順で -1、0、1|按 Unicode 码顺序返回 -1、0 或 1
+STRICMP|Comparison that ignores case|Comparación sin distinguir mayúsculas|Comparaison sans tenir compte de la casse|Vergleich ohne Beachtung der Groß-/Kleinschreibung|大文字と小文字を区別しない比較|不区分大小写的比较
+STARTSWITH|Tells whether the text starts with Prefixo|Indica si el texto empieza por Prefixo|Indique si le texte commence par Prefixo|Gibt an, ob der Text mit Prefixo beginnt|テキストが Prefixo で始まるかどうか|判断文本是否以 Prefixo 开头
+ENDSWITH|Tells whether the text ends with Sufixo|Indica si el texto termina en Sufixo|Indique si le texte se termine par Sufixo|Gibt an, ob der Text mit Sufixo endet|テキストが Sufixo で終わるかどうか|判断文本是否以 Sufixo 结尾
+STRREPEAT|Repeats the text|Repite el texto|Répète le texte|Wiederholt den Text|テキストを繰り返す|重复文本
+STRREVERSE|Reverses the order of the characters|Invierte el orden de los caracteres|Inverse l'ordre des caractères|Kehrt die Reihenfolge der Zeichen um|文字の順序を逆にする|反转字符顺序
+CANINT|Tells whether the text is a valid Int in the base|Indica si el texto es un Int válido en la base|Indique si le texte est un Int valide dans la base|Gibt an, ob der Text in der Basis ein gültiger Int ist|テキストがその基数で有効な Int かどうか|判断文本在该进制下是否为有效 Int
+PARSEINT|Text to Int in base 2 to 36, with an optional 0x, 0b or 0o prefix|Texto a Int en base de 2 a 36, con prefijo 0x, 0b o 0o opcional|Texte vers Int en base 2 à 36, avec préfixe 0x, 0b ou 0o facultatif|Text in Int zur Basis 2 bis 36, optional mit Präfix 0x, 0b oder 0o|2~36 進のテキストを Int に変換。接頭辞 0x、0b、0o は任意|将 2 到 36 进制文本转为 Int,可带 0x、0b 或 0o 前缀
+CANDOUBLE|Tells whether Double(Text) is accepted|Indica si Double(Texto) se acepta|Indique si Double(Texte) est accepté|Gibt an, ob Double(Text) zulässig ist|Double(テキスト) が可能かどうか|判断 Double(文本) 是否可行
+TOBASE|Signed Int in base 2 to 36|Int con signo en base de 2 a 36|Int signé en base 2 à 36|Int mit Vorzeichen zur Basis 2 bis 36|符号付き Int を 2~36 進で表す|以 2 到 36 进制表示带符号 Int
+TOHEX|Hexadecimal of the 64 bits, zero-padded to Digitos|Hexadecimal de los 64 bits, con ceros hasta Digitos|Hexadécimal des 64 bits, complété par des zéros jusqu'à Digitos|Hexadezimal der 64 Bits, mit Nullen bis Digitos|64ビットの16進表記。Digitos 桁まで0で埋める|64 位的十六进制,用零补齐到 Digitos 位
+TOBIN|Binary of the 64 bits, zero-padded to Digitos|Binario de los 64 bits, con ceros hasta Digitos|Binaire des 64 bits, complété par des zéros jusqu'à Digitos|Binär der 64 Bits, mit Nullen bis Digitos|64ビットの2進表記。Digitos 桁まで0で埋める|64 位的二进制,用零补齐到 Digitos 位
+TOOCT|Octal of the 64 bits, zero-padded to Digitos|Octal de los 64 bits, con ceros hasta Digitos|Octal des 64 bits, complété par des zéros jusqu'à Digitos|Oktal der 64 Bits, mit Nullen bis Digitos|64ビットの8進表記。Digitos 桁まで0で埋める|64 位的八进制,用零补齐到 Digitos 位
+CANBOOL|Tells whether the text is TRUE, FALSE, true, false, 1 or 0|Indica si el texto es TRUE, FALSE, true, false, 1 o 0|Indique si le texte est TRUE, FALSE, true, false, 1 ou 0|Gibt an, ob der Text TRUE, FALSE, true, false, 1 oder 0 ist|テキストが TRUE、FALSE、true、false、1、0 のいずれかどうか|判断文本是否为 TRUE、FALSE、true、false、1 或 0
+PARSEBOOL|Text to Bool|Texto a Bool|Texte vers Bool|Text in Bool|テキストを Bool に変換|文本转 Bool
+BOOLSTR|TRUE or FALSE|TRUE o FALSE|TRUE ou FALSE|TRUE oder FALSE|TRUE または FALSE|TRUE 或 FALSE
+FITSINT|Tells whether the Double is whole and fits in Int|Indica si el Double es entero y cabe en Int|Indique si le Double est entier et tient dans Int|Gibt an, ob der Double ganzzahlig ist und in Int passt|Double が整数で Int に収まるかどうか|判断 Double 是否为整数且可放入 Int
+FITSBYTE|Tells whether the Int fits in Byte|Indica si el Int cabe en Byte|Indique si l'Int tient dans Byte|Gibt an, ob der Int in Byte passt|Int が Byte に収まるかどうか|判断 Int 是否可放入 Byte
+FITSCHAR|Tells whether the Int is a Unicode character|Indica si el Int es un carácter Unicode|Indique si l'Int est un caractère Unicode|Gibt an, ob der Int ein Unicode-Zeichen ist|Int が Unicode 文字かどうか|判断 Int 是否为 Unicode 字符
+ISEXACT|Tells whether the Int fits in Double without loss|Indica si el Int cabe en Double sin pérdida|Indique si l'Int tient dans Double sans perte|Gibt an, ob der Int verlustfrei in Double passt|Int が損失なく Double に収まるかどうか|判断 Int 是否可无损放入 Double
+ROUNDINT|Nearest Int. Halves go away from zero|Int más próximo. Las mitades se alejan de cero|Int le plus proche. Les demis s'éloignent de zéro|Nächster Int. Hälften werden von null weg gerundet|最も近い Int。半分は0から遠い方へ|最接近的 Int;半数远离零舍入
+CLAMP|Limits the value to the range|Limita el valor al intervalo|Limite la valeur à l'intervalle|Begrenzt den Wert auf den Bereich|値を範囲内に収める|将值限制在区间内
+DOUBLESTR|Text with Digitos significant digits. With 0, the shortest that recovers the value|Texto con Digitos significativos. Con 0, el más corto que recupera el valor|Texte avec Digitos chiffres significatifs. Avec 0, le plus court qui restitue la valeur|Text mit Digitos signifikanten Stellen. Bei 0 der kürzeste, der den Wert wiederherstellt|有効桁数 Digitos のテキスト。0 なら値を復元できる最短表記|具有 Digitos 位有效数字的文本;为 0 时取能还原该值的最短形式
+DOUBLEBITS|The 64 IEEE 754 bits of the Double|Los 64 bits IEEE 754 del Double|Les 64 bits IEEE 754 du Double|Die 64 IEEE-754-Bits des Double|Double の IEEE 754 64ビット|Double 的 64 位 IEEE 754 表示
+BITSDOUBLE|Double with the given 64 bits|Double con los 64 bits indicados|Double avec les 64 bits indiqués|Double mit den angegebenen 64 Bits|指定した64ビットをもつ Double|由给定 64 位得到的 Double
+FMTFIXED|Number with fixed decimal places|Número con decimales fijos|Nombre avec décimales fixes|Zahl mit festen Nachkommastellen|小数桁数を固定した数値|固定小数位的数字
+FMTSCI|Scientific notation|Notación científica|Notation scientifique|Wissenschaftliche Notation|指数表記|科学计数法
+FMTINT|Int with a thousands separator|Int con separador de miles|Int avec séparateur de milliers|Int mit Tausendertrennzeichen|桁区切り付きの Int|带千位分隔符的 Int
+FMTNUM|Number with the given separators|Número con los separadores indicados|Nombre avec les séparateurs indiqués|Zahl mit den angegebenen Trennzeichen|指定した区切り文字の数値|使用指定分隔符的数字
+FMTPERCENT|Percentage: 0.125 with 1 place is 12.5%|Porcentaje: 0.125 con 1 decimal es 12.5%|Pourcentage : 0.125 avec 1 décimale donne 12.5%|Prozentwert: 0.125 mit 1 Stelle ergibt 12.5%|百分率。0.125 を1桁で表すと 12.5%|百分比:0.125 保留 1 位为 12.5%
+FMTMONEY|Exact amount of money, in cents|Valor monetario exacto, en céntimos|Montant exact, en centimes|Exakter Geldbetrag in Cent|セント単位の正確な金額|精确金额,以分为单位
+PADLEFT|Aligns to the right, filling the start|Alinea a la derecha, rellenando el inicio|Aligne à droite en remplissant le début|Rechtsbündig, füllt den Anfang auf|右寄せ。先頭を埋める|右对齐,在开头填充
+PADRIGHT|Aligns to the left, filling the end|Alinea a la izquierda, rellenando el final|Aligne à gauche en remplissant la fin|Linksbündig, füllt das Ende auf|左寄せ。末尾を埋める|左对齐,在末尾填充
+CENTER|Centers the text|Centra el texto|Centre le texte|Zentriert den Text|テキストを中央に置く|文本居中
+ZEROFILL|Int with leading zeros|Int con ceros a la izquierda|Int avec zéros à gauche|Int mit führenden Nullen|先頭を0で埋めた Int|带前导零的 Int
+NOW|Current time in Unix seconds|Instante actual en segundos Unix|Instant actuel en secondes Unix|Aktuelle Zeit in Unix-Sekunden|現在時刻(Unix 秒)|当前 Unix 秒
+NOWMS|Current time in Unix milliseconds|Instante actual en milisegundos Unix|Instant actuel en millisecondes Unix|Aktuelle Zeit in Unix-Millisekunden|現在時刻(Unix ミリ秒)|当前 Unix 毫秒
+MONOTONIC|Monotonic clock in nanoseconds, to measure intervals|Reloj monótono en nanosegundos, para medir intervalos|Horloge monotone en nanosecondes, pour mesurer des intervalles|Monotone Uhr in Nanosekunden zum Messen von Zeitspannen|間隔測定用の単調増加クロック(ナノ秒)|单调时钟(纳秒),用于测量间隔
+DATEUTC|Time of a UTC date|Instante de una fecha UTC|Instant d'une date UTC|Zeitpunkt eines UTC-Datums|UTC 日付の時刻|UTC 日期对应的时刻
+DATELOCAL|Time of a date in the local zone|Instante de una fecha en la zona local|Instant d'une date dans le fuseau local|Zeitpunkt eines Datums in der lokalen Zeitzone|ローカル時間帯の日付の時刻|本地时区日期对应的时刻
+TIMEPART|year, month, day, hour, minute, second, weekday (0 is Sunday) or yearday|year, month, day, hour, minute, second, weekday (0 es domingo) o yearday|year, month, day, hour, minute, second, weekday (0 est dimanche) ou yearday|year, month, day, hour, minute, second, weekday (0 ist Sonntag) oder yearday|year、month、day、hour、minute、second、weekday(0 は日曜)、yearday|year、month、day、hour、minute、second、weekday(0 为星期日)或 yearday
+TIMEFORMAT|Text with %Y %m %d %H %M %S %j %w %z|Texto con %Y %m %d %H %M %S %j %w %z|Texte avec %Y %m %d %H %M %S %j %w %z|Text mit %Y %m %d %H %M %S %j %w %z|%Y %m %d %H %M %S %j %w %z による書式化|按 %Y %m %d %H %M %S %j %w %z 格式化的文本
+TIMEISO|ISO 8601 text in UTC|Texto ISO 8601 en UTC|Texte ISO 8601 en UTC|ISO-8601-Text in UTC|UTC の ISO 8601 テキスト|UTC 的 ISO 8601 文本
+TIMEVALID|Tells whether the text is a valid date in the format|Indica si el texto es una fecha válida en el formato|Indique si le texte est une date valide dans le format|Gibt an, ob der Text im Format ein gültiges Datum ist|テキストがその書式で有効な日付かどうか|判断文本在该格式下是否为有效日期
+TIMEPARSE|Time of a text with %Y %m %d %H %M %S %z|Instante de un texto con %Y %m %d %H %M %S %z|Instant d'un texte avec %Y %m %d %H %M %S %z|Zeitpunkt aus einem Text mit %Y %m %d %H %M %S %z|%Y %m %d %H %M %S %z のテキストから時刻を得る|由 %Y %m %d %H %M %S %z 文本得到时刻
+TIMEDIFF|Difference in seconds|Diferencia en segundos|Différence en secondes|Differenz in Sekunden|秒数の差|相差秒数
+DAYDIFF|Difference in UTC calendar days|Diferencia en días de calendario UTC|Différence en jours calendaires UTC|Differenz in UTC-Kalendertagen|UTC 暦日での差|相差的 UTC 日历天数
+ADDDAYS|Adds days of 24 hours|Suma días de 24 horas|Ajoute des jours de 24 heures|Addiert Tage zu 24 Stunden|24時間単位の日数を加える|加上以 24 小时计的天数
+ADDMONTHS|Adds months in UTC, limiting the day to the end of the month|Suma meses en UTC, limitando el día al fin de mes|Ajoute des mois en UTC, le jour étant limité à la fin du mois|Addiert Monate in UTC und begrenzt den Tag auf das Monatsende|UTC で月数を加える。日は月末で打ち切る|按 UTC 加月份,日期以月末为限
+ISLEAP|Tells whether the year is a leap year|Indica si el año es bisiesto|Indique si l'année est bissextile|Gibt an, ob das Jahr ein Schaltjahr ist|うるう年かどうか|判断是否为闰年
+DAYSINMONTH|Number of days in the month|Cantidad de días del mes|Nombre de jours du mois|Anzahl der Tage im Monat|月の日数|该月天数
+UTCOFFSET|Difference from the local zone to UTC, in seconds|Diferencia de la zona local con UTC, en segundos|Décalage du fuseau local par rapport à UTC, en secondes|Abweichung der lokalen Zeitzone von UTC in Sekunden|ローカル時間帯と UTC の差(秒)|本地时区与 UTC 的偏差(秒)
+SLEEP|Suspends the program|Suspende el programa|Suspend le programme|Hält das Programm an|プログラムを一時停止する|暂停程序
+JSONPARSE|Document of the text, or NULL if it is invalid|Documento del texto, o NULL si no es válido|Document du texte, ou NULL s'il est invalide|Dokument aus dem Text oder NULL, wenn ungültig|テキストの文書。無効なら NULL|解析文本得到文档,无效则为 NULL
+JSONVALID|Tells whether the text is valid JSON|Indica si el texto es JSON válido|Indique si le texte est du JSON valide|Gibt an, ob der Text gültiges JSON ist|テキストが有効な JSON かどうか|判断文本是否为有效 JSON
+JSONERR|Line, column and reason of the last failure|Línea, columna y motivo del último fallo|Ligne, colonne et motif du dernier échec|Zeile, Spalte und Grund des letzten Fehlers|直前の失敗の行、列、理由|最近一次失败的行、列和原因
+JSONSTR|Compact JSON text|Texto JSON compacto|Texte JSON compact|Kompakter JSON-Text|詰めた JSON テキスト|紧凑 JSON 文本
+JSONPRETTY|Indented JSON text|Texto JSON con sangría|Texte JSON indenté|Eingerückter JSON-Text|字下げした JSON テキスト|带缩进的 JSON 文本
+JSONOBJECT|Empty object|Objeto vacío|Objet vide|Leeres Objekt|空のオブジェクト|空对象
+JSONARRAY|Empty array|Array vacío|Tableau vide|Leeres Array|空の配列|空数组
+JSONNULL|Value null|Valor null|Valeur null|Wert null|null 値|null 值
+JSONFROMSTR|Text value|Valor de texto|Valeur de texte|Textwert|テキスト値|文本值
+JSONFROMINT|Integer value|Valor entero|Valeur entière|Ganzzahlwert|整数値|整数值
+JSONFROMDOUBLE|Finite real value|Valor real finito|Valeur réelle finie|Endlicher reeller Wert|有限の実数値|有限实数值
+JSONFROMBOOL|Boolean value|Valor booleano|Valeur booléenne|Boolescher Wert|真偽値|布尔值
+JSONTYPE|null, bool, int, double, string, array or object|null, bool, int, double, string, array u object|null, bool, int, double, string, array ou object|null, bool, int, double, string, array oder object|null、bool、int、double、string、array、object のいずれか|null、bool、int、double、string、array 或 object
+JSONISNULL|Tells whether it is null or absent|Indica si es null o está ausente|Indique si c'est null ou absent|Gibt an, ob der Wert null ist oder fehlt|null または存在しないかどうか|判断是否为 null 或不存在
+JSONTEXT|Content of a text|Contenido de un texto|Contenu d'un texte|Inhalt eines Textes|テキストの内容|文本的内容
+JSONINT|Content of an integer|Contenido de un entero|Contenu d'un entier|Inhalt einer Ganzzahl|整数の内容|整数的内容
+JSONDOUBLE|Content of a number|Contenido de un número|Contenu d'un nombre|Inhalt einer Zahl|数値の内容|数字的内容
+JSONBOOL|Content of a boolean|Contenido de un booleano|Contenu d'un booléen|Inhalt eines booleschen Werts|真偽値の内容|布尔值的内容
+JSONLEN|Number of items or properties|Cantidad de elementos o propiedades|Nombre d'éléments ou de propriétés|Anzahl der Elemente oder Eigenschaften|項目またはプロパティの数|项或属性的数量
+JSONHAS|Tells whether the property exists|Indica si la propiedad existe|Indique si la propriété existe|Gibt an, ob die Eigenschaft existiert|プロパティが存在するかどうか|判断属性是否存在
+JSONGET|Copy of the property, or NULL if it does not exist|Copia de la propiedad, o NULL si no existe|Copie de la propriété, ou NULL si elle n'existe pas|Kopie der Eigenschaft oder NULL, wenn sie fehlt|プロパティの複製。なければ NULL|属性的副本,不存在则为 NULL
+JSONAT|Copy of the item|Copia del elemento|Copie de l'élément|Kopie des Elements|項目の複製|该项的副本
+JSONKEY|Name of the property at the position|Nombre de la propiedad en la posición|Nom de la propriété à la position|Name der Eigenschaft an der Position|指定位置のプロパティ名|指定位置的属性名
+JSONFIND|Copy of the part given by a path /name/0 (RFC 6901), or NULL|Copia de la parte indicada por una ruta /nombre/0 (RFC 6901), o NULL|Copie de la partie désignée par un chemin /nom/0 (RFC 6901), ou NULL|Kopie des Teils unter einem Pfad /name/0 (RFC 6901) oder NULL|パス /名前/0(RFC 6901)が示す部分の複製、または NULL|由路径 /名称/0(RFC 6901)指定部分的副本,或 NULL
+JSONSET|Creates or changes a property|Crea o cambia una propiedad|Crée ou modifie une propriété|Erstellt oder ändert eine Eigenschaft|プロパティを作成または変更する|创建或修改属性
+JSONDELETE|Removes a property|Elimina una propiedad|Supprime une propriété|Entfernt eine Eigenschaft|プロパティを削除する|删除属性
+JSONPUSH|Adds an item at the end|Añade un elemento al final|Ajoute un élément à la fin|Fügt am Ende ein Element an|末尾に項目を追加する|在末尾添加一项
+JSONPUT|Replaces an item|Cambia un elemento|Remplace un élément|Ersetzt ein Element|項目を置き換える|替换一项
+JSONREMOVE|Removes an item|Elimina un elemento|Supprime un élément|Entfernt ein Element|項目を削除する|删除一项
+JSONEQUAL|Compares the values. The order of the properties does not matter|Compara los valores. El orden de las propiedades no importa|Compare les valeurs. L'ordre des propriétés n'importe pas|Vergleicht die Werte. Die Reihenfolge der Eigenschaften spielt keine Rolle|値を比較する。プロパティの順序は問わない|比较值,属性顺序无关
+JSONREAD|Reads a document, or NULL on failure|Lee un documento, o NULL si falla|Lit un document, ou NULL en cas d'échec|Liest ein Dokument oder liefert NULL bei Fehler|文書を読む。失敗時は NULL|读取文档,失败为 NULL
+JSONWRITE|Writes the document with indentation|Guarda el documento con sangría|Écrit le document avec indentation|Schreibt das Dokument mit Einrückung|字下げして文書を保存する|以缩进格式写入文档
+CSVPARSE|Table of the text, or NULL if it is invalid|Tabla del texto, o NULL si no es válido|Table du texte, ou NULL s'il est invalide|Tabelle aus dem Text oder NULL, wenn ungültig|テキストの表。無効なら NULL|解析文本得到表,无效则为 NULL
+CSVREAD|Reads a table, or NULL on failure|Lee una tabla, o NULL si falla|Lit une table, ou NULL en cas d'échec|Liest eine Tabelle oder liefert NULL bei Fehler|表を読む。失敗時は NULL|读取表,失败为 NULL
+CSVERR|Line and reason of the last failure|Línea y motivo del último fallo|Ligne et motif du dernier échec|Zeile und Grund des letzten Fehlers|直前の失敗の行と理由|最近一次失败的行和原因
+CSVNEW|Empty table|Tabla vacía|Table vide|Leere Tabelle|空の表|空表
+CSVSTR|CSV text, with quotes where needed|Texto CSV, con comillas donde hacen falta|Texte CSV, avec guillemets si nécessaire|CSV-Text, wo nötig mit Anführungszeichen|CSV テキスト。必要な箇所に引用符を付ける|CSV 文本,必要处加引号
+CSVWRITE|Writes the table|Guarda la tabla|Écrit la table|Schreibt die Tabelle|表を保存する|写入表
+CSVROWS|Number of rows, without the header|Cantidad de filas, sin el encabezado|Nombre de lignes, sans l'en-tête|Anzahl der Zeilen ohne Kopfzeile|見出しを除く行数|行数,不含表头
+CSVCOLS|Number of columns|Cantidad de columnas|Nombre de colonnes|Anzahl der Spalten|列数|列数
+CSVADDROW|Adds an empty row|Añade una fila vacía|Ajoute une ligne vide|Fügt eine leere Zeile an|空の行を追加する|添加空行
+CSVCELL|Text of the cell|Texto de la celda|Texte de la cellule|Text der Zelle|セルのテキスト|单元格文本
+CSVSETCELL|Changes the cell|Cambia la celda|Modifie la cellule|Ändert die Zelle|セルを変更する|修改单元格
+CSVHEADER|Name of the column|Nombre de la columna|Nom de la colonne|Name der Spalte|列の名前|列名
+CSVSETHEADER|Changes the name of the column|Cambia el nombre de la columna|Modifie le nom de la colonne|Ändert den Namen der Spalte|列の名前を変更する|修改列名
+CSVCOLUMN|Position of the column with the name, or -1|Posición de la columna con el nombre, o -1|Position de la colonne portant ce nom, ou -1|Position der Spalte mit dem Namen oder -1|その名前の列の位置、または -1|具有该名称的列位置,或 -1
+CSVINT|Cell as Int|Celda como Int|Cellule en Int|Zelle als Int|セルを Int として得る|以 Int 取单元格
+CSVDOUBLE|Cell as Double|Celda como Double|Cellule en Double|Zelle als Double|セルを Double として得る|以 Double 取单元格
+CSVVECTOR|Numeric column as Vector, for AKSTAT|Columna numérica como Vector, para AKSTAT|Colonne numérique en Vector, pour AKSTAT|Numerische Spalte als Vector, für AKSTAT|数値列を Vector として得る(AKSTAT 用)|将数值列作为 Vector,供 AKSTAT 使用
+OSNAME|Name of the operating system|Nombre del sistema operativo|Nom du système d'exploitation|Name des Betriebssystems|オペレーティングシステム名|操作系统名称
+OSVERSION|Version of the kernel|Versión del núcleo|Version du noyau|Version des Kernels|カーネルのバージョン|内核版本
+OSARCH|Architecture of the machine|Arquitectura de la máquina|Architecture de la machine|Architektur des Rechners|マシンのアーキテクチャ|机器架构
+HOSTNAME|Name of the machine|Nombre de la máquina|Nom de la machine|Name des Rechners|マシン名|机器名
+CPUCOUNT|Active processors|Procesadores activos|Processeurs actifs|Aktive Prozessoren|有効なプロセッサ数|活动处理器数
+PAGESIZE|Bytes of a memory page|Bytes de una página de memoria|Octets d'une page mémoire|Bytes einer Speicherseite|メモリページのバイト数|内存页字节数
+MEMTOTAL|Bytes of memory of the machine|Bytes de memoria de la máquina|Octets de mémoire de la machine|Arbeitsspeicher des Rechners in Bytes|マシンのメモリ量(バイト)|机器内存字节数
+MEMFREE|Bytes of memory available|Bytes de memoria disponibles|Octets de mémoire disponibles|Verfügbarer Arbeitsspeicher in Bytes|利用可能なメモリ量(バイト)|可用内存字节数
+MEMUSED|Bytes of memory of the program|Bytes de memoria del programa|Octets de mémoire du programme|Speicher des Programms in Bytes|プログラムのメモリ量(バイト)|程序占用内存字节数
+DISKFREE|Free bytes on the disk of the path, or -1|Bytes libres en el disco de la ruta, o -1|Octets libres sur le disque du chemin, ou -1|Freie Bytes auf dem Datenträger des Pfads oder -1|パスのディスクの空き容量(バイト)、または -1|路径所在磁盘的可用字节数,或 -1
+UPTIME|Seconds since the machine started|Segundos desde el inicio de la máquina|Secondes depuis le démarrage de la machine|Sekunden seit dem Start des Rechners|マシン起動からの秒数|机器启动以来的秒数
+CPUTIME|Processor seconds used by the program|Segundos de procesador usados por el programa|Secondes de processeur utilisées par le programme|Vom Programm verbrauchte Prozessorsekunden|プログラムが使った CPU 秒数|程序使用的处理器秒数
+PID|Number of the process|Número del proceso|Numéro du processus|Nummer des Prozesses|プロセス番号|进程号
+PARENTPID|Number of the parent process|Número del proceso padre|Numéro du processus parent|Nummer des Elternprozesses|親プロセス番号|父进程号
+USERID|Number of the user|Número del usuario|Numéro de l'utilisateur|Nummer des Benutzers|ユーザー番号|用户编号
+PROGRAMPATH|Path of the program|Ruta del programa|Chemin du programme|Pfad des Programms|プログラムのパス|程序路径
+ARGCOUNT|Number of arguments, without the program name|Cantidad de argumentos, sin el nombre del programa|Nombre d'arguments, sans le nom du programme|Anzahl der Argumente ohne den Programmnamen|プログラム名を除く引数の数|参数数量,不含程序名
+ARG|Argument at the position, from 0|Argumento en la posición, desde 0|Argument à la position, à partir de 0|Argument an der Position, ab 0|指定位置の引数(0 から)|指定位置的参数,从 0 开始
+HASENV|Tells whether the environment variable exists|Indica si la variable de entorno existe|Indique si la variable d'environnement existe|Gibt an, ob die Umgebungsvariable existiert|環境変数が存在するかどうか|判断环境变量是否存在
+ENV|Environment variable, or empty text|Variable de entorno, o texto vacío|Variable d'environnement, ou texte vide|Umgebungsvariable oder leerer Text|環境変数、または空のテキスト|环境变量,或空文本
+SETENV|Changes the variable only in this program|Cambia la variable solo en este programa|Modifie la variable seulement dans ce programme|Ändert die Variable nur in diesem Programm|このプログラム内だけで変数を変更する|仅在本程序中修改变量
+CWD|Current folder|Carpeta actual|Dossier actuel|Aktueller Ordner|現在のフォルダー|当前文件夹
+CHDIR|Changes the current folder|Cambia la carpeta actual|Change le dossier actuel|Wechselt den aktuellen Ordner|現在のフォルダーを変更する|切换当前文件夹
+SYSERR|Reason of the last failure|Motivo del último fallo|Motif du dernier échec|Grund des letzten Fehlers|直前の失敗理由|最近一次失败的原因
+REGEXVALID|Tells whether the expression is valid|Indica si la expresión es válida|Indique si l'expression est valide|Gibt an, ob der Ausdruck gültig ist|式が有効かどうか|判断表达式是否有效
+REGEXERR|Position and reason of the last invalid expression|Posición y motivo de la última expresión no válida|Position et motif de la dernière expression invalide|Position und Grund des letzten ungültigen Ausdrucks|直前の無効な式の位置と理由|最近一个无效表达式的位置和原因
+REGEXTEST|Tells whether the expression occurs in the text|Indica si la expresión aparece en el texto|Indique si l'expression apparaît dans le texte|Gibt an, ob der Ausdruck im Text vorkommt|式がテキスト中に現れるかどうか|判断表达式是否出现在文本中
+REGEXMATCH|Tells whether the expression describes the whole text|Indica si la expresión describe todo el texto|Indique si l'expression décrit tout le texte|Gibt an, ob der Ausdruck den ganzen Text beschreibt|式がテキスト全体に一致するかどうか|判断表达式是否匹配整个文本
+REGEXFIND|Position of the first match, or -1|Posición de la primera aparición, o -1|Position de la première occurrence, ou -1|Position des ersten Vorkommens oder -1|最初に一致した位置、または -1|首次匹配的位置,或 -1
+REGEXGROUPS|Whole match and its groups, or NULL|Coincidencia completa y sus grupos, o NULL|Occurrence entière et ses groupes, ou NULL|Gesamter Treffer und seine Gruppen oder NULL|一致全体とそのグループ、または NULL|整个匹配及其分组,或 NULL
+REGEXALL|All the matches|Todas las apariciones|Toutes les occurrences|Alle Vorkommen|すべての一致|所有匹配
+REGEXREPLACE|Replaces the matches. $1 is the first group and $$ a dollar sign|Sustituye las apariciones. $1 es el primer grupo y $$ un signo de dólar|Remplace les occurrences. $1 est le premier groupe et $$ un signe dollar|Ersetzt die Vorkommen. $1 ist die erste Gruppe und $$ ein Dollarzeichen|一致を置き換える。$1 は最初のグループ、$$ はドル記号|替换匹配;$1 为第一个分组,$$ 为美元符号
+SHA256|SHA-256 of the text, in hexadecimal|SHA-256 del texto, en hexadecimal|SHA-256 du texte, en hexadécimal|SHA-256 des Textes, hexadezimal|テキストの SHA-256(16進)|文本的 SHA-256(十六进制)
+SHA512|SHA-512 of the text, in hexadecimal|SHA-512 del texto, en hexadecimal|SHA-512 du texte, en hexadécimal|SHA-512 des Textes, hexadezimal|テキストの SHA-512(16進)|文本的 SHA-512(十六进制)
+SHA256HEX|SHA-256 of bytes in hexadecimal|SHA-256 de bytes en hexadecimal|SHA-256 d'octets en hexadécimal|SHA-256 hexadezimal angegebener Bytes|16進で表したバイト列の SHA-256|十六进制字节的 SHA-256
+SHA256FILE|SHA-256 of a file, or empty text on failure|SHA-256 de un archivo, o texto vacío si falla|SHA-256 d'un fichier, ou texte vide en cas d'échec|SHA-256 einer Datei oder leerer Text bei Fehler|ファイルの SHA-256。失敗時は空のテキスト|文件的 SHA-256,失败为空文本
+HMACSHA256|HMAC-SHA-256|HMAC-SHA-256|HMAC-SHA-256|HMAC-SHA-256|HMAC-SHA-256|HMAC-SHA-256
+HMACSHA512|HMAC-SHA-512|HMAC-SHA-512|HMAC-SHA-512|HMAC-SHA-512|HMAC-SHA-512|HMAC-SHA-512
+RANDOMHEX|Secure random bytes, in hexadecimal|Bytes aleatorios seguros, en hexadecimal|Octets aléatoires sûrs, en hexadécimal|Sichere Zufallsbytes, hexadezimal|安全な乱数バイト列(16進)|安全随机字节(十六进制)
+PBKDF2|Key derived with PBKDF2-HMAC-SHA-256|Clave derivada con PBKDF2-HMAC-SHA-256|Clé dérivée avec PBKDF2-HMAC-SHA-256|Mit PBKDF2-HMAC-SHA-256 abgeleiteter Schlüssel|PBKDF2-HMAC-SHA-256 で導出した鍵|用 PBKDF2-HMAC-SHA-256 派生的密钥
+SCRYPT|Key derived with scrypt|Clave derivada con scrypt|Clé dérivée avec scrypt|Mit scrypt abgeleiteter Schlüssel|scrypt で導出した鍵|用 scrypt 派生的密钥
+HKDF|Key derived with HKDF-SHA-256|Clave derivada con HKDF-SHA-256|Clé dérivée avec HKDF-SHA-256|Mit HKDF-SHA-256 abgeleiteter Schlüssel|HKDF-SHA-256 で導出した鍵|用 HKDF-SHA-256 派生的密钥
+AESENCRYPT|AES-GCM with a random nonce: nonce, data and authentication in hexadecimal|AES-GCM con nonce aleatorio: nonce, datos y autenticación en hexadecimal|AES-GCM avec nonce aléatoire : nonce, données et authentification en hexadécimal|AES-GCM mit zufälliger Nonce: Nonce, Daten und Authentifizierung hexadezimal|ランダムな nonce による AES-GCM。nonce、データ、認証タグを16進で返す|使用随机 nonce 的 AES-GCM:nonce、数据和认证标签的十六进制
+AESVERIFY|Tells whether key, data and context match|Indica si clave, datos y contexto coinciden|Indique si la clé, les données et le contexte concordent|Gibt an, ob Schlüssel, Daten und Kontext zusammenpassen|鍵、データ、コンテキストが合うかどうか|判断密钥、数据和上下文是否匹配
+AESDECRYPT|Original text. Stops the program if the authentication fails|Texto original. Detiene el programa si falla la autenticación|Texte original. Arrête le programme si l'authentification échoue|Ursprünglicher Text. Beendet das Programm, wenn die Authentifizierung fehlschlägt|元のテキスト。認証に失敗するとプログラムを停止する|原始文本;认证失败时终止程序
+HASHEQUAL|Compares digests in constant time|Compara resúmenes en tiempo constante|Compare des empreintes en temps constant|Vergleicht Hashwerte in konstanter Zeit|ダイジェストを一定時間で比較する|以恒定时间比较摘要
+CRYPTOERR|Reason of the last failure|Motivo del último fallo|Motif du dernier échec|Grund des letzten Fehlers|直前の失敗理由|最近一次失败的原因
+DBOPEN|Opens sqlite, postgresql, mysql, mariadb, mongodb or redis. NULL on failure|Abre sqlite, postgresql, mysql, mariadb, mongodb o redis. NULL si falla|Ouvre sqlite, postgresql, mysql, mariadb, mongodb ou redis. NULL en cas d'échec|Öffnet sqlite, postgresql, mysql, mariadb, mongodb oder redis. NULL bei Fehler|sqlite、postgresql、mysql、mariadb、mongodb、redis を開く。失敗時は NULL|打开 sqlite、postgresql、mysql、mariadb、mongodb 或 redis;失败为 NULL
+DBCLOSE|Closes the connection and undoes the open transaction|Cierra la conexión y deshace la transacción abierta|Ferme la connexion et annule la transaction ouverte|Schließt die Verbindung und macht die offene Transaktion rückgängig|接続を閉じ、未確定のトランザクションを取り消す|关闭连接并撤销未提交的事务
+DBAVAILABLE|Tells whether the client of the database is installed|Indica si el cliente de la base de datos está instalado|Indique si le client de la base est installé|Gibt an, ob der Datenbankclient installiert ist|データベースのクライアントが導入済みかどうか|判断数据库客户端是否已安装
+DBERR|Reason of the last failure|Motivo del último fallo|Motif du dernier échec|Grund des letzten Fehlers|直前の失敗理由|最近一次失败的原因
+DBEXEC|Runs an SQL command and returns the changed rows, or -1|Ejecuta un comando SQL y devuelve las filas cambiadas, o -1|Exécute une commande SQL et renvoie les lignes modifiées, ou -1|Führt einen SQL-Befehl aus und liefert die geänderten Zeilen oder -1|SQL コマンドを実行し、変更した行数を返す。失敗は -1|执行 SQL 命令并返回受影响行数,或 -1
+DBQUERY|Runs an SQL query, or returns NULL|Ejecuta una consulta SQL, o devuelve NULL|Exécute une requête SQL, ou renvoie NULL|Führt eine SQL-Abfrage aus oder liefert NULL|SQL 問い合わせを実行する。失敗は NULL|执行 SQL 查询,失败返回 NULL
+DBCOMMAND|MongoDB command as an object or Redis command as an array, or NULL on failure|Comando MongoDB en objeto o Redis en array, o NULL si falla|Commande MongoDB en objet ou Redis en tableau, ou NULL en cas d'échec|MongoDB-Befehl als Objekt oder Redis-Befehl als Array oder NULL bei Fehler|MongoDB はオブジェクト、Redis は配列で渡すコマンド。失敗は NULL|以对象表示的 MongoDB 命令或以数组表示的 Redis 命令;失败为 NULL
+DBBEGIN|Starts a transaction|Inicia una transacción|Démarre une transaction|Beginnt eine Transaktion|トランザクションを開始する|开始事务
+DBCOMMIT|Confirms the transaction|Confirma la transacción|Valide la transaction|Bestätigt die Transaktion|トランザクションを確定する|提交事务
+DBROLLBACK|Undoes the transaction|Deshace la transacción|Annule la transaction|Macht die Transaktion rückgängig|トランザクションを取り消す|回滚事务
+DBROWS|Number of rows|Cantidad de filas|Nombre de lignes|Anzahl der Zeilen|行数|行数
+DBCOLS|Number of columns|Cantidad de columnas|Nombre de colonnes|Anzahl der Spalten|列数|列数
+DBCOLNAME|Name of the column|Nombre de la columna|Nom de la colonne|Name der Spalte|列の名前|列名
+DBCOLUMN|Position of the column with the name, or -1|Posición de la columna con el nombre, o -1|Position de la colonne portant ce nom, ou -1|Position der Spalte mit dem Namen oder -1|その名前の列の位置、または -1|具有该名称的列位置,或 -1
+DBISNULL|Tells whether the cell is NULL|Indica si la celda es NULL|Indique si la cellule est NULL|Gibt an, ob die Zelle NULL ist|セルが NULL かどうか|判断单元格是否为 NULL
+DBTEXT|Cell as text|Celda como texto|Cellule en texte|Zelle als Text|セルをテキストとして得る|以文本取单元格
+DBINT|Integer cell|Celda entera|Cellule entière|Ganzzahlige Zelle|整数のセル|整数单元格
+DBDOUBLE|Numeric cell|Celda numérica|Cellule numérique|Numerische Zelle|数値のセル|数值单元格
+DBJSON|Array with one object per row|Array con un objeto por fila|Tableau avec un objet par ligne|Array mit einem Objekt je Zeile|1行につき1オブジェクトの配列|每行一个对象的数组
+NETERR|Reason of the last failure|Motivo del último fallo|Motif du dernier échec|Grund des letzten Fehlers|直前の失敗理由|最近一次失败的原因
+TCPCONNECT|Connects by IPv4 or IPv6, or returns NULL|Conecta por IPv4 o IPv6, o devuelve NULL|Se connecte en IPv4 ou IPv6, ou renvoie NULL|Verbindet über IPv4 oder IPv6 oder liefert NULL|IPv4 または IPv6 で接続する。失敗は NULL|通过 IPv4 或 IPv6 连接,失败返回 NULL
+TCPLISTEN|Opens a server. Port 0 picks a free one|Abre un servidor. El puerto 0 elige uno libre|Ouvre un serveur. Le port 0 en choisit un libre|Öffnet einen Server. Port 0 wählt einen freien|サーバーを開く。ポート 0 は空きポートを選ぶ|打开服务器;端口 0 自动选择空闲端口
+TCPACCEPT|Waits for a client, or returns NULL|Espera un cliente, o devuelve NULL|Attend un client, ou renvoie NULL|Wartet auf einen Client oder liefert NULL|クライアントを待つ。失敗は NULL|等待客户端,失败返回 NULL
+NETSEND|Sends the whole text|Envía el texto completo|Envoie tout le texte|Sendet den gesamten Text|テキスト全体を送る|发送整个文本
+NETRECV|Receives what has arrived. Empty text at the end or on failure|Recibe lo que llegó. Texto vacío al final o si falla|Reçoit ce qui est arrivé. Texte vide à la fin ou en cas d'échec|Empfängt, was angekommen ist. Leerer Text am Ende oder bei Fehler|届いた分を受け取る。終端または失敗時は空のテキスト|接收已到达的内容;结束或失败时为空文本
+NETRECVLINE|Receives a line without its line break|Recibe una línea sin el fin de línea|Reçoit une ligne sans sa fin de ligne|Empfängt eine Zeile ohne Zeilenende|改行を除いた1行を受け取る|接收一行,不含换行符
+NETSENDBYTES|Sends the first bytes of the Int array|Envía los primeros bytes del array Int|Envoie les premiers octets du tableau Int|Sendet die ersten Bytes des Int-Arrays|Int 配列の先頭バイトを送る|发送 Int 数组的前若干字节
+NETRECVBYTES|Receives bytes into the Int array. Returns the count, 0 at the end or -1|Recibe bytes en el array Int. Devuelve la cantidad, 0 al final o -1|Reçoit des octets dans le tableau Int. Renvoie le nombre, 0 à la fin ou -1|Empfängt Bytes in das Int-Array. Liefert die Anzahl, 0 am Ende oder -1|Int 配列にバイトを受け取る。個数、終端は 0、失敗は -1|将字节接收到 Int 数组;返回数量,结束为 0,失败为 -1
+NETEOF|Tells whether the other side finished|Indica si el otro lado terminó|Indique si l'autre côté a terminé|Gibt an, ob die Gegenseite beendet hat|相手側が終了したかどうか|判断对方是否已结束
+NETTIMEOUT|Changes the time limit|Cambia el tiempo límite|Modifie le délai limite|Ändert das Zeitlimit|制限時間を変更する|修改时间限制
+NETPORT|Local port|Puerto local|Port local|Lokaler Port|ローカルポート|本地端口
+NETPEER|Address and port of the other side|Dirección y puerto del otro lado|Adresse et port de l'autre côté|Adresse und Port der Gegenseite|相手側のアドレスとポート|对方的地址和端口
+NETCLOSE|Closes the socket|Cierra el socket|Ferme le socket|Schließt den Socket|ソケットを閉じる|关闭套接字
+UDPOPEN|Opens a UDP socket. Port 0 picks a free one|Abre un socket UDP. El puerto 0 elige uno libre|Ouvre un socket UDP. Le port 0 en choisit un libre|Öffnet einen UDP-Socket. Port 0 wählt einen freien|UDP ソケットを開く。ポート 0 は空きポートを選ぶ|打开 UDP 套接字;端口 0 自动选择空闲端口
+UDPSEND|Sends a datagram|Envía un datagrama|Envoie un datagramme|Sendet ein Datagramm|データグラムを送る|发送数据报
+UDPRECV|Receives a datagram. Fcc_NETERR is empty if there was no failure and Fcc_NETPEER has the sender|Recibe un datagrama. Fcc_NETERR queda vacío si no hubo fallo y Fcc_NETPEER tiene el remitente|Reçoit un datagramme. Fcc_NETERR est vide sans échec et Fcc_NETPEER contient l'expéditeur|Empfängt ein Datagramm. Fcc_NETERR ist ohne Fehler leer und Fcc_NETPEER enthält den Absender|データグラムを受け取る。失敗がなければ Fcc_NETERR は空、Fcc_NETPEER が送信元|接收数据报;无失败时 Fcc_NETERR 为空,Fcc_NETPEER 为发送方
+DNSLOOKUP|Addresses of the name, or NULL|Direcciones del nombre, o NULL|Adresses du nom, ou NULL|Adressen des Namens oder NULL|名前に対応するアドレス、または NULL|名称对应的地址,或 NULL
+ISIPV4|Tells whether it is an IPv4 address|Indica si es una dirección IPv4|Indique si c'est une adresse IPv4|Gibt an, ob es eine IPv4-Adresse ist|IPv4 アドレスかどうか|判断是否为 IPv4 地址
+ISIPV6|Tells whether it is an IPv6 address|Indica si es una dirección IPv6|Indique si c'est une adresse IPv6|Gibt an, ob es eine IPv6-Adresse ist|IPv6 アドレスかどうか|判断是否为 IPv6 地址
+HTTPREQUEST|HTTP or HTTPS request, or NULL on failure|Petición HTTP o HTTPS, o NULL si falla|Requête HTTP ou HTTPS, ou NULL en cas d'échec|HTTP- oder HTTPS-Anfrage oder NULL bei Fehler|HTTP または HTTPS の要求。失敗は NULL|HTTP 或 HTTPS 请求,失败为 NULL
+HTTPGET|GET without headers of its own|GET sin encabezados propios|GET sans en-têtes propres|GET ohne eigene Kopfzeilen|独自ヘッダーなしの GET|不带自定义头的 GET
+HTTPSTATUS|Code of the response|Código de la respuesta|Code de la réponse|Code der Antwort|応答のコード|响应状态码
+HTTPSIZE|Bytes of the body|Bytes del cuerpo|Octets du corps|Bytes des Inhalts|本文のバイト数|响应体字节数
+HTTPBODY|Body as text|Cuerpo como texto|Corps en texte|Inhalt als Text|本文をテキストとして得る|以文本返回响应体
+HTTPJSON|Body as Json, or NULL if it is invalid|Cuerpo como Json, o NULL si no es válido|Corps en Json, ou NULL s'il est invalide|Inhalt als Json oder NULL, wenn ungültig|本文を Json として得る。無効なら NULL|以 Json 返回响应体,无效则为 NULL
+HTTPHEADER|Header of the response, or empty text|Encabezado de la respuesta, o texto vacío|En-tête de la réponse, ou texte vide|Kopfzeile der Antwort oder leerer Text|応答のヘッダー、または空のテキスト|响应头,或空文本
+HTTPSAVE|Writes the body, binary included|Guarda el cuerpo, también binario|Écrit le corps, même binaire|Speichert den Inhalt, auch binär|本文を保存する。バイナリも可|保存响应体,支持二进制
+HTTPLIMIT|Maximum size of the next responses. It starts at 16 MiB|Tamaño máximo de las próximas respuestas. El inicial es 16 MiB|Taille maximale des prochaines réponses. La valeur initiale est 16 MiB|Maximale Größe der nächsten Antworten. Anfangswert 16 MiB|以後の応答の最大サイズ。初期値は 16 MiB|后续响应的最大大小,初始为 16 MiB
+HTTPREDIRECTS|Redirects followed in the next requests. It starts at 0|Redirecciones seguidas en las próximas peticiones. El inicial es 0|Redirections suivies dans les prochaines requêtes. La valeur initiale est 0|Befolgte Weiterleitungen bei den nächsten Anfragen. Anfangswert 0|以後の要求で追うリダイレクト数。初期値は 0|后续请求跟随的重定向次数,初始为 0
+HTTPCA|PEM file with the accepted authorities, or empty for those of the system|Archivo PEM con las autoridades aceptadas, o vacío para las del sistema|Fichier PEM des autorités acceptées, ou vide pour celles du système|PEM-Datei mit den akzeptierten Zertifizierungsstellen oder leer für die des Systems|受け入れる認証局の PEM ファイル。空ならシステムのもの|受信任机构的 PEM 文件;为空则使用系统的
+URLENCODE|Text encoded for a URL|Texto codificado para una URL|Texte encodé pour une URL|Für eine URL kodierter Text|URL 用に符号化したテキスト|为 URL 编码的文本
+DEG2RAD|Degrees to radians|Grados a radianes|Degrés vers radians|Grad in Bogenmaß|度からラジアンへ|度转弧度
+RAD2DEG|Radians to degrees|Radianes a grados|Radians vers degrés|Bogenmaß in Grad|ラジアンから度へ|弧度转度
+WRAPANGLE|Same angle between -PI and PI|Mismo ángulo entre -PI y PI|Même angle entre -PI et PI|Gleicher Winkel zwischen -PI und PI|-PI~PI に直した同じ角度|折算到 -PI 与 PI 之间的同一角度
+POINT2|Point of the plane|Punto del plano|Point du plan|Punkt der Ebene|平面上の点|平面上的点
+POINT3|Point of space|Punto del espacio|Point de l'espace|Punkt des Raums|空間上の点|空间中的点
+DISTANCE|Distance between points|Distancia entre puntos|Distance entre points|Abstand zwischen Punkten|点間の距離|两点间距离
+MIDPOINT|Midpoint|Punto medio|Milieu|Mittelpunkt|中点|中点
+ANGLEBETWEEN|Angle between two vectors, from 0 to PI|Ángulo entre dos vectores, de 0 a PI|Angle entre deux vecteurs, de 0 à PI|Winkel zwischen zwei Vektoren, von 0 bis PI|2つのベクトルのなす角(0~PI)|两向量夹角,0 到 PI
+LINEDIST|Distance to the line through A and B|Distancia a la recta por A y B|Distance à la droite passant par A et B|Abstand zur Geraden durch A und B|A と B を通る直線までの距離|到过 A、B 直线的距离
+SEGMENTDIST|Distance to the segment from A to B|Distancia al segmento de A a B|Distance au segment de A à B|Abstand zur Strecke von A nach B|線分 AB までの距離|到线段 AB 的距离
+PLANE|Plane through three points: unit normal and offset|Plano por tres puntos: normal unitaria y desplazamiento|Plan par trois points : normale unitaire et décalage|Ebene durch drei Punkte: Einheitsnormale und Abstand|3点を通る平面:単位法線とオフセット|过三点的平面:单位法向量和偏移
+PLANEDIST|Distance to the plane|Distancia al plano|Distance au plan|Abstand zur Ebene|平面までの距離|到平面的距离
+LINEPLANE|Meeting point of the line and the plane|Encuentro de la recta con el plano|Intersection de la droite et du plan|Schnittpunkt von Gerade und Ebene|直線と平面の交点|直线与平面的交点
+PARALLEL|Tells whether the vectors are parallel|Indica si los vectores son paralelos|Indique si les vecteurs sont parallèles|Gibt an, ob die Vektoren parallel sind|ベクトルが平行かどうか|判断向量是否平行
+LINECROSS|Meeting point of the lines AB and CD in the plane|Encuentro de las rectas AB y CD en el plano|Intersection des droites AB et CD dans le plan|Schnittpunkt der Geraden AB und CD in der Ebene|平面上の直線 AB と CD の交点|平面内直线 AB 与 CD 的交点
+SEGMENTCROSS|Tells whether the segments AB and CD touch|Indica si los segmentos AB y CD se tocan|Indique si les segments AB et CD se touchent|Gibt an, ob sich die Strecken AB und CD berühren|線分 AB と CD が接するかどうか|判断线段 AB 与 CD 是否相交
+CIRCLEHITS|Number of meeting points of the line and the circle or sphere|Cantidad de encuentros de la recta con la circunferencia o esfera|Nombre d'intersections de la droite avec le cercle ou la sphère|Anzahl der Schnittpunkte der Geraden mit Kreis oder Kugel|直線と円または球の交点の数|直线与圆或球的交点数
+LINECIRCLE|Meeting points of the line and the circle or sphere, one per row|Encuentros de la recta con la circunferencia o esfera, uno por fila|Intersections de la droite avec le cercle ou la sphère, une par ligne|Schnittpunkte der Geraden mit Kreis oder Kugel, einer je Zeile|直線と円または球の交点(1行に1つ)|直线与圆或球的交点,每行一个
+CIRCLEAREA|Area of the circle|Área del círculo|Aire du disque|Fläche des Kreises|円の面積|圆的面积
+CIRCLELENGTH|Length of the circumference|Longitud de la circunferencia|Longueur de la circonférence|Umfang des Kreises|円周の長さ|圆的周长
+SECTORAREA|Area of the circular sector|Área del sector circular|Aire du secteur circulaire|Fläche des Kreissektors|扇形の面積|扇形面积
+ELLIPSEAREA|Area of the ellipse|Área de la elipse|Aire de l'ellipse|Fläche der Ellipse|楕円の面積|椭圆面积
+TRAPAREA|Area of the trapezoid|Área del trapecio|Aire du trapèze|Fläche des Trapezes|台形の面積|梯形面积
+HERON|Area of the triangle from its sides|Área del triángulo por los lados|Aire du triangle par ses côtés|Fläche des Dreiecks aus den Seiten|3辺から求める三角形の面積|由边长求三角形面积
+TRIANGLEAREA|Area of the triangle from its vertices|Área del triángulo por los vértices|Aire du triangle par ses sommets|Fläche des Dreiecks aus den Eckpunkten|頂点から求める三角形の面積|由顶点求三角形面积
+POLYGONAREA|Area of the simple polygon, one vertex per row|Área del polígono simple, con un vértice por fila|Aire du polygone simple, un sommet par ligne|Fläche des einfachen Polygons, ein Eckpunkt je Zeile|単純多角形の面積(1行に1頂点)|简单多边形面积,每行一个顶点
+POLYGONLENGTH|Perimeter of the polygon|Perímetro del polígono|Périmètre du polygone|Umfang des Polygons|多角形の周囲の長さ|多边形周长
+POLYGONCENTER|Centroid of the polygon|Centroide del polígono|Centre de gravité du polygone|Schwerpunkt des Polygons|多角形の重心|多边形形心
+INPOLYGON|Tells whether the point is in the polygon or on its edge|Indica si el punto está en el polígono o en el borde|Indique si le point est dans le polygone ou sur le bord|Gibt an, ob der Punkt im Polygon oder auf dem Rand liegt|点が多角形の内部または辺上にあるかどうか|判断点是否在多边形内或边上
+SPHEREAREA|Surface of the sphere|Superficie de la esfera|Surface de la sphère|Oberfläche der Kugel|球の表面積|球的表面积
+SPHEREVOLUME|Volume of the sphere|Volumen de la esfera|Volume de la sphère|Volumen der Kugel|球の体積|球的体积
+CYLINDERAREA|Total surface of the cylinder|Superficie total del cilindro|Surface totale du cylindre|Gesamtoberfläche des Zylinders|円柱の全表面積|圆柱总表面积
+CYLINDERVOLUME|Volume of the cylinder|Volumen del cilindro|Volume du cylindre|Volumen des Zylinders|円柱の体積|圆柱体积
+CONEAREA|Total surface of the cone|Superficie total del cono|Surface totale du cône|Gesamtoberfläche des Kegels|円錐の全表面積|圆锥总表面积
+CONEVOLUME|Volume of the cone|Volumen del cono|Volume du cône|Volumen des Kegels|円錐の体積|圆锥体积
+BOXAREA|Surface of the box|Superficie del paralelepípedo|Surface du parallélépipède|Oberfläche des Quaders|直方体の表面積|长方体表面积
+BOXVOLUME|Volume of the box|Volumen del paralelepípedo|Volume du parallélépipède|Volumen des Quaders|直方体の体積|长方体体积
+PYRAMIDVOLUME|Volume of the pyramid|Volumen de la pirámide|Volume de la pyramide|Volumen der Pyramide|角錐の体積|棱锥体积
+TETRAVOLUME|Volume of the tetrahedron|Volumen del tetraedro|Volume du tétraèdre|Volumen des Tetraeders|四面体の体積|四面体体积
+TORUSVOLUME|Volume of the torus|Volumen del toro|Volume du tore|Volumen des Torus|トーラスの体積|圆环体体积
+POLAR2CART|Polar to Cartesian|Polares a cartesianas|Polaires vers cartésiennes|Polar in kartesisch|極座標から直交座標へ|极坐标转直角坐标
+CART2POLAR|Cartesian to polar|Cartesianas a polares|Cartésiennes vers polaires|Kartesisch in polar|直交座標から極座標へ|直角坐标转极坐标
+SPHERE2CART|Spherical to Cartesian. The polar angle starts at the z axis|Esféricas a cartesianas. El ángulo polar parte del eje z|Sphériques vers cartésiennes. L'angle polaire part de l'axe z|Sphärisch in kartesisch. Der Polarwinkel beginnt an der z-Achse|球座標から直交座標へ。極角は z 軸から測る|球坐标转直角坐标;极角从 z 轴量起
+CART2SPHERE|Cartesian to spherical|Cartesianas a esféricas|Cartésiennes vers sphériques|Kartesisch in sphärisch|直交座標から球座標へ|直角坐标转球坐标
+CYL2CART|Cylindrical to Cartesian|Cilíndricas a cartesianas|Cylindriques vers cartésiennes|Zylindrisch in kartesisch|円柱座標から直交座標へ|柱坐标转直角坐标
+CART2CYL|Cartesian to cylindrical|Cartesianas a cilíndricas|Cartésiennes vers cylindriques|Kartesisch in zylindrisch|直交座標から円柱座標へ|直角坐标转柱坐标
+ROT2|Rotation of the plane|Rotación del plano|Rotation du plan|Drehung der Ebene|平面の回転|平面旋转
+ROTX|Rotation around x|Rotación alrededor de x|Rotation autour de x|Drehung um x|x 軸まわりの回転|绕 x 轴旋转
+ROTY|Rotation around y|Rotación alrededor de y|Rotation autour de y|Drehung um y|y 軸まわりの回転|绕 y 轴旋转
+ROTZ|Rotation around z|Rotación alrededor de z|Rotation autour de z|Drehung um z|z 軸まわりの回転|绕 z 轴旋转
+ROTAXIS|Rotation around an axis|Rotación alrededor de un eje|Rotation autour d'un axe|Drehung um eine Achse|任意の軸まわりの回転|绕任意轴旋转
+ROTEULER|Rotation Rz Ry Rx|Rotación Rz Ry Rx|Rotation Rz Ry Rx|Drehung Rz Ry Rx|回転 Rz Ry Rx|旋转 Rz Ry Rx
+SCALEMATRIX|Scale per axis|Escala por eje|Échelle par axe|Skalierung je Achse|軸ごとの拡大縮小|按轴缩放
+AFFINE|4x4 transform: 3x3 matrix and then translation|Transformación 4x4: matriz 3x3 y después traslación|Transformation 4x4 : matrice 3x3 puis translation|4x4-Transformation: 3x3-Matrix, danach Verschiebung|4x4 変換:3x3 行列の後に平行移動|4x4 变换:先 3x3 矩阵后平移
+TRANSFORM|Applies the 2x2, 3x3 or 4x4 transform|Aplica la transformación 2x2, 3x3 o 4x4|Applique la transformation 2x2, 3x3 ou 4x4|Wendet die 2x2-, 3x3- oder 4x4-Transformation an|2x2、3x3、4x4 の変換を適用する|应用 2x2、3x3 或 4x4 变换
+QUATAXIS|Quaternion [w, x, y, z] of the rotation|Cuaternión [w, x, y, z] de la rotación|Quaternion [w, x, y, z] de la rotation|Quaternion [w, x, y, z] der Drehung|回転の四元数 [w, x, y, z]|旋转的四元数 [w, x, y, z]
+QUATMUL|Product of quaternions: first Q, then P|Producto de cuaterniones: primero Q, después P|Produit de quaternions : d'abord Q, puis P|Produkt von Quaternionen: erst Q, dann P|四元数の積:先に Q、次に P|四元数乘积:先 Q 后 P
+QUATROTATE|Rotates the point|Gira el punto|Fait tourner le point|Dreht den Punkt|点を回転する|旋转该点
+UNITCONVERT|Converts between units of the same quantity|Convierte entre unidades de la misma magnitud|Convertit entre unités de même grandeur|Rechnet zwischen Einheiten derselben Größe um|同じ量の単位どうしを変換する|在同类量的单位间换算
+UNITCOMPATIBLE|Tells whether the units measure the same quantity|Indica si las unidades miden la misma magnitud|Indique si les unités mesurent la même grandeur|Gibt an, ob die Einheiten dieselbe Größe messen|単位が同じ量を表すかどうか|判断单位是否度量同类量
+UNITVALID|Tells whether the unit is recognized|Indica si se reconoce la unidad|Indique si l'unité est reconnue|Gibt an, ob die Einheit bekannt ist|単位が認識されるかどうか|判断单位是否可识别
+UNITFACTOR|Value of the unit in the SI|Valor de la unidad en el SI|Valeur de l'unité dans le SI|Wert der Einheit im SI|単位の SI での値|单位的 SI 值
+UNITDIMENSION|SI base units, such as m*kg*s^-2|Unidades de base del SI, como m*kg*s^-2|Unités de base du SI, comme m*kg*s^-2|SI-Basiseinheiten, etwa m*kg*s^-2|m*kg*s^-2 のような SI 基本単位|SI 基本单位,如 m*kg*s^-2
+UNITERR|Reason of the last invalid unit|Motivo de la última unidad no válida|Motif de la dernière unité invalide|Grund der letzten ungültigen Einheit|直前の無効な単位の理由|最近一个无效单位的原因
+PHYSCONST|CODATA 2022 constant: c, G, h, hbar, k, e, NA, R, F, eps0, mu0, sigma, wien, me, mp, mn, u, a0, Rinf, alpha, g or atm|Constante CODATA 2022: c, G, h, hbar, k, e, NA, R, F, eps0, mu0, sigma, wien, me, mp, mn, u, a0, Rinf, alpha, g o atm|Constante CODATA 2022 : c, G, h, hbar, k, e, NA, R, F, eps0, mu0, sigma, wien, me, mp, mn, u, a0, Rinf, alpha, g ou atm|CODATA-2022-Konstante: c, G, h, hbar, k, e, NA, R, F, eps0, mu0, sigma, wien, me, mp, mn, u, a0, Rinf, alpha, g oder atm|CODATA 2022 の定数:c, G, h, hbar, k, e, NA, R, F, eps0, mu0, sigma, wien, me, mp, mn, u, a0, Rinf, alpha, g, atm|CODATA 2022 常量:c, G, h, hbar, k, e, NA, R, F, eps0, mu0, sigma, wien, me, mp, mn, u, a0, Rinf, alpha, g 或 atm
+POSITIONAT|Position in uniformly accelerated motion|Posición en el movimiento uniformemente acelerado|Position en mouvement uniformément accéléré|Ort bei gleichmäßig beschleunigter Bewegung|等加速度運動の位置|匀变速运动的位置
+VELOCITYAT|Velocity in uniformly accelerated motion|Velocidad en el movimiento uniformemente acelerado|Vitesse en mouvement uniformément accéléré|Geschwindigkeit bei gleichmäßig beschleunigter Bewegung|等加速度運動の速度|匀变速运动的速度
+TORRICELLI|Speed after the displacement|Velocidad después del desplazamiento|Vitesse après le déplacement|Geschwindigkeit nach der Strecke|変位後の速さ|位移后的速度
+LAUNCHRANGE|Range of the launch without drag|Alcance del lanzamiento sin rozamiento|Portée du tir sans traînée|Wurfweite ohne Luftwiderstand|空気抵抗なしの投射の到達距離|无阻力抛射的射程
+LAUNCHHEIGHT|Maximum height of the launch|Altura máxima del lanzamiento|Hauteur maximale du tir|Maximale Wurfhöhe|投射の最高点|抛射最大高度
+LAUNCHTIME|Flight time of the launch|Tiempo de vuelo del lanzamiento|Durée de vol du tir|Flugdauer des Wurfs|投射の飛行時間|抛射飞行时间
+LAUNCHAT|Position [x, y] of the launch|Posición [x, y] del lanzamiento|Position [x, y] du tir|Position [x, y] des Wurfs|投射の位置 [x, y]|抛射位置 [x, y]
+FORCE|Net force, or weight with gravity|Fuerza resultante, o peso con la gravedad|Force résultante, ou poids avec la gravité|Resultierende Kraft oder Gewichtskraft mit der Schwerkraft|合力。重力加速度なら重さ|合力;用重力加速度时为重量
+FRICTION|Friction force|Fuerza de rozamiento|Force de frottement|Reibungskraft|摩擦力|摩擦力
+INCLINE|Acceleration on the inclined plane|Aceleración en el plano inclinado|Accélération sur le plan incliné|Beschleunigung auf der schiefen Ebene|斜面上の加速度|斜面上的加速度
+MOMENTUM|Momentum|Cantidad de movimiento|Quantité de mouvement|Impuls|運動量|动量
+SPRINGFORCE|Force of the spring|Fuerza del muelle|Force du ressort|Federkraft|ばねの力|弹簧力
+DRAG|Quadratic drag|Resistencia cuadrática|Traînée quadratique|Quadratischer Luftwiderstand|二乗則の抗力|二次阻力
+TERMINALSPEED|Terminal speed|Velocidad terminal|Vitesse limite|Endgeschwindigkeit|終端速度|终端速度
+ELASTIC|Velocities after the elastic collision|Velocidades después del choque elástico|Vitesses après le choc élastique|Geschwindigkeiten nach dem elastischen Stoß|弾性衝突後の速度|弹性碰撞后的速度
+INELASTIC|Velocity after the perfectly inelastic collision|Velocidad después del choque totalmente inelástico|Vitesse après le choc parfaitement inélastique|Geschwindigkeit nach dem vollkommen unelastischen Stoß|完全非弾性衝突後の速度|完全非弹性碰撞后的速度
+KINETIC|Kinetic energy|Energía cinética|Énergie cinétique|Kinetische Energie|運動エネルギー|动能
+POTENTIAL|Gravitational potential energy|Energía potencial gravitatoria|Énergie potentielle de pesanteur|Potentielle Energie|重力による位置エネルギー|重力势能
+SPRINGENERGY|Elastic energy|Energía elástica|Énergie élastique|Federenergie|弾性エネルギー|弹性势能
+MASSENERGY|Rest energy|Energía en reposo|Énergie au repos|Ruheenergie|静止エネルギー|静止能量
+WORK|Work|Trabajo|Travail|Arbeit|仕事|功
+POWER|Average power|Potencia media|Puissance moyenne|Mittlere Leistung|平均仕事率|平均功率
+GRAVITY|Gravitational force|Fuerza gravitatoria|Force gravitationnelle|Gravitationskraft|万有引力|万有引力
+GRAVFIELD|Gravitational field|Campo gravitatorio|Champ gravitationnel|Gravitationsfeld|重力場|引力场
+GRAVENERGY|Potential energy between two masses|Energía potencial entre dos masas|Énergie potentielle entre deux masses|Potentielle Energie zwischen zwei Massen|2つの質量の間の位置エネルギー|两质量间的势能
+CENTRIPETAL|Centripetal acceleration|Aceleración centrípeta|Accélération centripète|Zentripetalbeschleunigung|向心加速度|向心加速度
+ANGULARSPEED|Angular speed|Velocidad angular|Vitesse angulaire|Winkelgeschwindigkeit|角速度|角速度
+SPRINGPERIOD|Period of the oscillator|Período del oscilador|Période de l'oscillateur|Periode des Oszillators|振動子の周期|振子(弹簧)周期
+PENDULUMPERIOD|Period of the pendulum in small oscillations|Período del péndulo en oscilaciones pequeñas|Période du pendule aux petites oscillations|Periode des Pendels bei kleinen Ausschlägen|微小振動での振り子の周期|小角度单摆周期
+HYDROSTATIC|Pressure in the liquid|Presión en el líquido|Pression dans le liquide|Druck in der Flüssigkeit|液体中の圧力|液体中的压强
+BUOYANCY|Buoyancy|Empuje|Poussée d'Archimède|Auftrieb|浮力|浮力
+IDEALGAS|Pressure of the ideal gas|Presión del gas ideal|Pression du gaz parfait|Druck des idealen Gases|理想気体の圧力|理想气体压强
+HEAT|Sensible heat|Calor sensible|Chaleur sensible|Fühlbare Wärme|顕熱|显热
+EXPANSION|Length after the expansion|Longitud después de la dilatación|Longueur après la dilatation|Länge nach der Ausdehnung|熱膨張後の長さ|膨胀后的长度
+CARNOT|Maximum efficiency between absolute temperatures|Rendimiento máximo entre temperaturas absolutas|Rendement maximal entre températures absolues|Maximaler Wirkungsgrad zwischen absoluten Temperaturen|絶対温度間の最大効率|两绝对温度间的最大效率
+CONDUCTION|Heat flow|Flujo de calor|Flux de chaleur|Wärmestrom|熱流量|热流量
+RADIATION|Radiated power|Potencia radiada|Puissance rayonnée|Strahlungsleistung|放射パワー|辐射功率
+GASSPEED|Root mean square speed|Velocidad cuadrática media|Vitesse quadratique moyenne|Quadratisch gemittelte Geschwindigkeit|二乗平均速度|方均根速率
+ADIABATIC|Pressure after the adiabatic process|Presión después de la transformación adiabática|Pression après la transformation adiabatique|Druck nach der adiabatischen Zustandsänderung|断熱変化後の圧力|绝热过程后的压强
+ISOTHERMALWORK|Work of the gas in the isothermal process|Trabajo del gas en la transformación isotérmica|Travail du gaz dans la transformation isotherme|Arbeit des Gases bei der isothermen Zustandsänderung|等温変化で気体がする仕事|等温过程中气体所做的功
+ENTROPY|Change of entropy|Variación de entropía|Variation d'entropie|Entropieänderung|エントロピー変化|熵变
+COULOMB|Electric force. Positive in repulsion|Fuerza eléctrica. Positiva en la repulsión|Force électrique. Positive en répulsion|Elektrische Kraft. Positiv bei Abstoßung|電気力。反発が正|电场力;排斥为正
+ELECTRICFIELD|Electric field|Campo eléctrico|Champ électrique|Elektrisches Feld|電場|电场
+ELECTRICPOTENTIAL|Electric potential|Potencial eléctrico|Potentiel électrique|Elektrisches Potential|電位|电势
+OHM|Voltage|Tensión|Tension|Spannung|電圧|电压
+JOULE|Dissipated power|Potencia disipada|Puissance dissipée|Verlustleistung|消費電力|耗散功率
+RSERIES|Resistance in series|Resistencia en serie|Résistance en série|Reihenwiderstand|直列抵抗|串联电阻
+RPARALLEL|Resistance in parallel|Resistencia en paralelo|Résistance en parallèle|Parallelwiderstand|並列抵抗|并联电阻
+CAPENERGY|Energy of the capacitor|Energía del condensador|Énergie du condensateur|Energie des Kondensators|コンデンサーのエネルギー|电容器能量
+PLATECAP|Capacitance of parallel plates|Capacidad de placas paralelas|Capacité de plaques parallèles|Kapazität paralleler Platten|平行板の静電容量|平行板电容
+CAPCHARGE|Voltage of the charging capacitor|Tensión del condensador en carga|Tension du condensateur en charge|Spannung des ladenden Kondensators|充電中のコンデンサーの電圧|充电中电容器的电压
+WIREFIELD|Magnetic field of the straight wire|Campo magnético del hilo recto|Champ magnétique du fil droit|Magnetfeld des geraden Leiters|直線電流の磁場|直导线的磁场
+SOLENOIDFIELD|Magnetic field of the solenoid|Campo magnético del solenoide|Champ magnétique du solénoïde|Magnetfeld der Zylinderspule|ソレノイドの磁場|螺线管的磁场
+FARADAY|Induced electromotive force|Fuerza electromotriz inducida|Force électromotrice induite|Induzierte elektromotorische Kraft|誘導起電力|感应电动势
+LORENTZ|Force on the charge|Fuerza sobre la carga|Force sur la charge|Kraft auf die Ladung|電荷が受ける力|电荷所受的力
+PHOTON|Energy of the photon|Energía del fotón|Énergie du photon|Energie des Photons|光子のエネルギー|光子能量
+WAVELENGTH|Wavelength|Longitud de onda|Longueur d'onde|Wellenlänge|波長|波长
+LORENTZFACTOR|Lorentz factor|Factor de Lorentz|Facteur de Lorentz|Lorentzfaktor|ローレンツ因子|洛伦兹因子
+BODYGM|Gravitational parameter: sol, mercurio, venus, terra, lua, marte, jupiter, saturno, urano or netuno|Parámetro gravitatorio: sol, mercurio, venus, terra, lua, marte, jupiter, saturno, urano o netuno|Paramètre gravitationnel : sol, mercurio, venus, terra, lua, marte, jupiter, saturno, urano ou netuno|Gravitationsparameter: sol, mercurio, venus, terra, lua, marte, jupiter, saturno, urano oder netuno|重力パラメーター:sol、mercurio、venus、terra、lua、marte、jupiter、saturno、urano、netuno|引力参数:sol、mercurio、venus、terra、lua、marte、jupiter、saturno、urano 或 netuno
+BODYMASS|Mass|Masa|Masse|Masse|質量|质量
+BODYRADIUS|Mean radius|Radio medio|Rayon moyen|Mittlerer Radius|平均半径|平均半径
+BODYAXIS|Semi-major axis of the orbit|Semieje mayor de la órbita|Demi-grand axe de l'orbite|Große Halbachse der Bahn|軌道長半径|轨道半长轴
+PARALLAX|Distance in parsecs from the parallax in arcseconds|Distancia en pársecs por la paralaje en segundos de arco|Distance en parsecs par la parallaxe en secondes d'arc|Entfernung in Parsec aus der Parallaxe in Bogensekunden|年周視差(秒角)から求めた距離(パーセク)|由视差(角秒)求距离(秒差距)
+MAGDIST|Distance in parsecs from the magnitudes|Distancia en pársecs por las magnitudes|Distance en parsecs par les magnitudes|Entfernung in Parsec aus den Helligkeiten|等級から求めた距離(パーセク)|由星等求距离(秒差距)
+ABSMAG|Absolute magnitude|Magnitud absoluta|Magnitude absolue|Absolute Helligkeit|絶対等級|绝对星等
+REDSHIFTSPEED|Relativistic radial velocity|Velocidad radial relativista|Vitesse radiale relativiste|Relativistische Radialgeschwindigkeit|相対論的な視線速度|相对论径向速度
+ORBITPERIOD|Orbital period|Período orbital|Période orbitale|Umlaufzeit|公転周期|轨道周期
+ORBITSPEED|Speed of the circular orbit|Velocidad de la órbita circular|Vitesse de l'orbite circulaire|Geschwindigkeit der Kreisbahn|円軌道の速度|圆轨道速度
+ESCAPESPEED|Escape speed|Velocidad de escape|Vitesse de libération|Fluchtgeschwindigkeit|脱出速度|逃逸速度
+VISVIVA|Speed at a point of the orbit|Velocidad en un punto de la órbita|Vitesse en un point de l'orbite|Geschwindigkeit an einem Punkt der Bahn|軌道上の一点での速度|轨道某点的速度
+ORBITAXIS|Semi-major axis from the period|Semieje mayor por el período|Demi-grand axe par la période|Große Halbachse aus der Umlaufzeit|周期から求めた軌道長半径|由周期求半长轴
+PERIAPSIS|Shortest distance|Distancia menor|Plus petite distance|Kleinster Abstand|近点距離|近拱点距离
+APOAPSIS|Longest distance|Distancia mayor|Plus grande distance|Größter Abstand|遠点距離|远拱点距离
+SYNODIC|Synodic period|Período sinódico|Période synodique|Synodische Periode|会合周期|会合周期
+HILL|Radius of the Hill sphere|Radio de la esfera de Hill|Rayon de la sphère de Hill|Radius der Hill-Sphäre|ヒル球の半径|希尔球半径
+ROCHE|Roche limit of the rigid satellite|Límite de Roche del satélite rígido|Limite de Roche du satellite rigide|Roche-Grenze des starren Satelliten|剛体衛星のロッシュ限界|刚体卫星的洛希极限
+SCHWARZSCHILD|Schwarzschild radius|Radio de Schwarzschild|Rayon de Schwarzschild|Schwarzschild-Radius|シュワルツシルト半径|史瓦西半径
+KEPLER|Eccentric anomaly|Anomalía excéntrica|Anomalie excentrique|Exzentrische Anomalie|離心近点角|偏近点角
+TRUEANOMALY|True anomaly|Anomalía verdadera|Anomalie vraie|Wahre Anomalie|真近点角|真近点角
+MEANANOMALY|Mean anomaly since periapsis|Anomalía media desde el periastro|Anomalie moyenne depuis le périastre|Mittlere Anomalie seit dem Periapsisdurchgang|近点通過からの平均近点角|自近拱点起的平近点角
+ORBITRADIUS|Distance to the focus|Distancia al foco|Distance au foyer|Abstand zum Brennpunkt|焦点までの距離|到焦点的距离
+HOHMANN|Two changes of speed and the time of the transfer|Dos variaciones de velocidad y el tiempo de la transferencia|Deux variations de vitesse et la durée du transfert|Zwei Geschwindigkeitsänderungen und die Transferzeit|2回の速度変化と遷移時間|两次速度增量和转移时间
+ORBITSTATE|Position and velocity from [a, e, i, node, argument, anomaly]|Posición y velocidad a partir de [a, e, i, nodo, argumento, anomalía]|Position et vitesse à partir de [a, e, i, nœud, argument, anomalie]|Ort und Geschwindigkeit aus [a, e, i, Knoten, Argument, Anomalie]|[a, e, i, 昇交点, 引数, 近点角] から求めた位置と速度|由 [a, e, i, 升交点, 近点幅角, 近点角] 求位置和速度
+ORBITELEMENTS|Orbital elements from the position and velocity|Elementos orbitales a partir de la posición y velocidad|Éléments orbitaux à partir de la position et de la vitesse|Bahnelemente aus Ort und Geschwindigkeit|位置と速度から求めた軌道要素|由位置和速度求轨道根数
+JULIANDATE|Julian date|Fecha juliana|Date julienne|Julianisches Datum|ユリウス日|儒略日
+SIDEREAL|Local mean sidereal time in radians|Tiempo sidéreo medio local en radianes|Temps sidéral moyen local en radians|Mittlere lokale Sternzeit im Bogenmaß|地方平均恒星時(ラジアン)|地方平恒星时(弧度)
+EQ2ECL|Equatorial to ecliptic J2000|Ecuatoriales a eclípticas J2000|Équatoriales vers écliptiques J2000|Äquatorial in ekliptikal J2000|赤道座標から黄道座標へ(J2000)|赤道坐标转黄道坐标(J2000)
+ECL2EQ|Ecliptic to equatorial J2000|Eclípticas a ecuatoriales J2000|Écliptiques vers équatoriales J2000|Ekliptikal in äquatorial J2000|黄道座標から赤道座標へ(J2000)|黄道坐标转赤道坐标(J2000)
+EQ2GAL|Equatorial to galactic|Ecuatoriales a galácticas|Équatoriales vers galactiques|Äquatorial in galaktisch|赤道座標から銀河座標へ|赤道坐标转银道坐标
+GAL2EQ|Galactic to equatorial|Galácticas a ecuatoriales|Galactiques vers équatoriales|Galaktisch in äquatorial|銀河座標から赤道座標へ|银道坐标转赤道坐标
+EQ2HOR|Azimuth, from north to east, and altitude|Acimut, de norte a este, y altura|Azimut, du nord vers l'est, et hauteur|Azimut, von Nord nach Ost, und Höhe|北から東へ測った方位角と高度|方位角(由北向东)和高度角
+HOR2EQ|Right ascension and declination|Ascensión recta y declinación|Ascension droite et déclinaison|Rektaszension und Deklination|赤経と赤緯|赤经和赤纬
+SKYDIST|Angular separation|Separación angular|Séparation angulaire|Winkelabstand|角距離|角距离
+HMS2RAD|Right ascension in radians|Ascensión recta en radianes|Ascension droite en radians|Rektaszension im Bogenmaß|赤経をラジアンにする|赤经转弧度
+DMS2RAD|Angle in radians. The sign is that of the degrees|Ángulo en radianes. El signo es el de los grados|Angle en radians. Le signe est celui des degrés|Winkel im Bogenmaß. Das Vorzeichen ist das der Grade|角度をラジアンにする。符号は度のもの|角度转弧度;符号取自度数
+MINIMIZE1|Minimum in the interval by Brent's method|Mínimo en el intervalo por el método de Brent|Minimum dans l'intervalle par la méthode de Brent|Minimum im Intervall nach Brent|ブレント法による区間内の最小値|用布伦特法求区间内最小值
+MAXIMIZE1|Maximum in the interval by Brent's method|Máximo en el intervalo por el método de Brent|Maximum dans l'intervalle par la méthode de Brent|Maximum im Intervall nach Brent|ブレント法による区間内の最大値|用布伦特法求区间内最大值
+GOLDEN|Minimum in the interval by the golden section|Mínimo en el intervalo por la sección áurea|Minimum dans l'intervalle par la section dorée|Minimum im Intervall nach dem Goldenen Schnitt|黄金分割法による区間内の最小値|用黄金分割法求区间内最小值
+MINIMIZE|Minimum without derivatives by the Nelder-Mead method|Mínimo sin derivadas por el método de Nelder-Mead|Minimum sans dérivées par la méthode de Nelder-Mead|Minimum ohne Ableitungen nach Nelder-Mead|導関数なしのネルダー・ミード法による最小値|用 Nelder-Mead 法(无导数)求最小值
+MAXIMIZE|Maximum without derivatives by the Nelder-Mead method|Máximo sin derivadas por el método de Nelder-Mead|Maximum sans dérivées par la méthode de Nelder-Mead|Maximum ohne Ableitungen nach Nelder-Mead|導関数なしのネルダー・ミード法による最大値|用 Nelder-Mead 法(无导数)求最大值
+GRADMIN|Minimum by BFGS with a numerical gradient|Mínimo por BFGS con gradiente numérico|Minimum par BFGS avec gradient numérique|Minimum nach BFGS mit numerischem Gradienten|数値勾配を使う BFGS 法による最小値|用 BFGS 和数值梯度求最小值
+GRADMINWITH|Minimum by BFGS with the gradient of the program|Mínimo por BFGS con el gradiente del programa|Minimum par BFGS avec le gradient du programme|Minimum nach BFGS mit dem Gradienten des Programms|プログラムが与える勾配を使う BFGS 法による最小値|用 BFGS 和程序提供的梯度求最小值
+GRADIENT|Numerical gradient|Gradiente numérico|Gradient numérique|Numerischer Gradient|数値勾配|数值梯度
+OPTCONVERGED|Tells whether the last search reached the tolerance|Indica si la última búsqueda alcanzó la tolerancia|Indique si la dernière recherche a atteint la tolérance|Gibt an, ob die letzte Suche die Toleranz erreicht hat|直前の探索が許容誤差に達したかどうか|判断上次搜索是否达到容差
+OPTITER|Iterations of the last search|Iteraciones de la última búsqueda|Itérations de la dernière recherche|Iterationen der letzten Suche|直前の探索の反復回数|上次搜索的迭代次数
+OPTVALUE|Value of the function at the point found|Valor de la función en el punto encontrado|Valeur de la fonction au point trouvé|Funktionswert am gefundenen Punkt|見つかった点での関数値|所得点处的函数值
+OPTSTATUS|Reason why the last search ended|Motivo del fin de la última búsqueda|Motif de fin de la dernière recherche|Grund für das Ende der letzten Suche|直前の探索が終わった理由|上次搜索结束的原因
+ODEEULER|Solution at T1 by Euler's method|Solución en T1 por el método de Euler|Solution en T1 par la méthode d'Euler|Lösung bei T1 nach Euler|オイラー法による T1 での解|用欧拉法求 T1 处的解
+ODEHEUN|Solution at T1 by the improved Euler method|Solución en T1 por el método de Euler mejorado|Solution en T1 par la méthode d'Euler améliorée|Lösung bei T1 nach dem verbesserten Euler-Verfahren|改良オイラー法による T1 での解|用改进欧拉法求 T1 处的解
+ODERK4|Solution at T1 by fourth-order Runge-Kutta|Solución en T1 por Runge-Kutta de cuarto orden|Solution en T1 par Runge-Kutta d'ordre 4|Lösung bei T1 nach Runge-Kutta vierter Ordnung|4次ルンゲ・クッタ法による T1 での解|用四阶龙格-库塔法求 T1 处的解
+ODEEULERSYS|System by Euler's method|Sistema por el método de Euler|Système par la méthode d'Euler|System nach Euler|オイラー法で連立系を解く|用欧拉法求解方程组
+ODEHEUNSYS|System by the improved Euler method|Sistema por el método de Euler mejorado|Système par la méthode d'Euler améliorée|System nach dem verbesserten Euler-Verfahren|改良オイラー法で連立系を解く|用改进欧拉法求解方程组
+ODERK4SYS|System by fourth-order Runge-Kutta|Sistema por Runge-Kutta de cuarto orden|Système par Runge-Kutta d'ordre 4|System nach Runge-Kutta vierter Ordnung|4次ルンゲ・クッタ法で連立系を解く|用四阶龙格-库塔法求解方程组
+ODEPATH|Trajectory by Runge-Kutta: t and state in each row|Trayectoria por Runge-Kutta: t y estado en cada fila|Trajectoire par Runge-Kutta : t et état sur chaque ligne|Bahn nach Runge-Kutta: t und Zustand je Zeile|ルンゲ・クッタ法による軌跡。各行に t と状態|用龙格-库塔法求轨迹:每行为 t 和状态
+ODEADAPT|System with automatic step (Dormand-Prince 5(4))|Sistema con paso automático (Dormand-Prince 5(4))|Système à pas automatique (Dormand-Prince 5(4))|System mit automatischer Schrittweite (Dormand-Prince 5(4))|自動刻み幅で連立系を解く(Dormand-Prince 5(4))|自动步长求解方程组(Dormand-Prince 5(4))
+ODESTEPS|Steps accepted in the last solution|Pasos aceptados en la última solución|Pas acceptés dans la dernière solution|Akzeptierte Schritte der letzten Lösung|直前の解で採用したステップ数|上次求解接受的步数
+ODEREFUSED|Steps repeated by the last adaptive solution|Pasos repetidos por la última solución adaptativa|Pas refaits par la dernière solution adaptative|Von der letzten adaptiven Lösung wiederholte Schritte|直前の適応解でやり直したステップ数|上次自适应求解重做的步数
+FFT|Spectrum of a real signal of up to 4096 samples|Espectro de una señal real de hasta 4096 muestras|Spectre d'un signal réel de 4096 échantillons au plus|Spektrum eines reellen Signals mit bis zu 4096 Abtastwerten|最大4096サンプルの実信号のスペクトル|最多 4096 个样本的实信号频谱
+FFTCOMPLEX|Spectrum of a complex signal of two columns|Espectro de una señal compleja de dos columnas|Spectre d'un signal complexe à deux colonnes|Spektrum eines komplexen Signals mit zwei Spalten|2列で表した複素信号のスペクトル|两列复信号的频谱
+IFFT|Inverse transform, with two columns|Transformada inversa, con dos columnas|Transformée inverse, avec deux colonnes|Inverse Transformation mit zwei Spalten|逆変換(2列)|逆变换,两列
+IFFTREAL|Real signal of the spectrum|Señal real del espectro|Signal réel du spectre|Reelles Signal des Spektrums|スペクトルから得た実信号|由频谱得到的实信号
+DFT|Spectrum by the definition|Espectro por la definición|Spectre par la définition|Spektrum nach der Definition|定義どおりに計算したスペクトル|按定义计算的频谱
+MAGNITUDE|Magnitude of each frequency|Magnitud de cada frecuencia|Amplitude de chaque fréquence|Betrag jeder Frequenz|各周波数の大きさ|各频率的幅值
+PHASE|Phase of each frequency in radians|Fase de cada frecuencia en radianes|Phase de chaque fréquence en radians|Phase jeder Frequenz im Bogenmaß|各周波数の位相(ラジアン)|各频率的相位(弧度)
+POWERSPECTRUM|Square of the magnitude divided by N|Cuadrado de la magnitud dividido por N|Carré de l'amplitude divisé par N|Quadrat des Betrags geteilt durch N|大きさの2乗を N で割った値|幅值平方除以 N
+FFTFREQ|Frequency of each row of the spectrum|Frecuencia de cada fila del espectro|Fréquence de chaque ligne du spectre|Frequenz jeder Zeile des Spektrums|スペクトル各行の周波数|频谱每行对应的频率
+FFTSHIFT|Puts the zero frequency in the center|Pone la frecuencia cero en el centro|Place la fréquence zéro au centre|Setzt die Frequenz null in die Mitte|周波数0を中央に移す|将零频移到中心
+FFTBIN|Complex value of the frequency|Valor Complex de la frecuencia|Valeur Complex de la fréquence|Complex-Wert der Frequenz|その周波数の Complex 値|该频率的 Complex 值
+FFTSETBIN|Changes the value of the frequency|Cambia el valor de la frecuencia|Modifie la valeur de la fréquence|Ändert den Wert der Frequenz|その周波数の値を変更する|修改该频率的值
+SINEWAVE|Sine wave|Onda sinusoidal|Onde sinusoïdale|Sinuswelle|正弦波|正弦波
+SQUAREWAVE|Square wave|Onda cuadrada|Onde carrée|Rechteckwelle|方形波|方波
+SAWWAVE|Sawtooth wave|Onda de diente de sierra|Onde en dents de scie|Sägezahnwelle|のこぎり波|锯齿波
+TRIANGLEWAVE|Triangle wave|Onda triangular|Onde triangulaire|Dreieckwelle|三角波|三角波
+CHIRP|Sine wave with a frequency that rises from F0 to F1|Senoidal con frecuencia creciente de F0 a F1|Sinusoïde de fréquence croissante de F0 à F1|Sinuswelle mit von F0 bis F1 steigender Frequenz|周波数が F0 から F1 へ上がる正弦波|频率从 F0 升至 F1 的正弦波
+SAMPLE|Samples of a function of the program|Muestras de una función del programa|Échantillons d'une fonction du programme|Abtastwerte einer Funktion des Programms|プログラムの関数の標本|程序函数的采样
+PEAK|Highest absolute value|Mayor valor absoluto|Plus grande valeur absolue|Größter Absolutwert|絶対値の最大|最大绝对值
+NORMALIZE|Signal with peak 1|Señal con pico 1|Signal de crête 1|Signal mit Spitzenwert 1|ピークを1にした信号|峰值为 1 的信号
+REMOVEMEAN|Signal with zero mean|Señal con media cero|Signal de moyenne nulle|Signal mit Mittelwert null|平均を0にした信号|均值为零的信号
+ENERGY|Sum of the squares|Suma de los cuadrados|Somme des carrés|Summe der Quadrate|2乗和|平方和
+RMS|Root of the mean of the squares|Raíz de la media de los cuadrados|Racine de la moyenne des carrés|Wurzel aus dem Mittel der Quadrate|2乗平均の平方根|均方根
+CONVOLVE|Full convolution|Convolución completa|Convolution complète|Vollständige Faltung|完全な畳み込み|完整卷积
+CORRELATE|Full cross-correlation. Lag 0 is at the position N of Y minus 1|Correlación cruzada completa. El retardo 0 está en la posición N de Y menos 1|Corrélation croisée complète. Le décalage 0 est à la position N de Y moins 1|Vollständige Kreuzkorrelation. Verschiebung 0 liegt an der Position N von Y minus 1|完全な相互相関。遅れ0は Y の長さ−1 の位置|完整互相关;零延迟位于 Y 的长度减 1 处
+WINDOW|Window rect, hann, hamming or blackman|Ventana rect, hann, hamming o blackman|Fenêtre rect, hann, hamming ou blackman|Fenster rect, hann, hamming oder blackman|窓関数 rect、hann、hamming、blackman|窗函数 rect、hann、hamming 或 blackman
+FIRLOW|Low-pass FIR filter|Filtro FIR paso bajo|Filtre FIR passe-bas|FIR-Tiefpassfilter|FIR ローパスフィルター|FIR 低通滤波器
+FIRHIGH|High-pass FIR filter|Filtro FIR paso alto|Filtre FIR passe-haut|FIR-Hochpassfilter|FIR ハイパスフィルター|FIR 高通滤波器
+FIRBAND|Band-pass FIR filter|Filtro FIR paso banda|Filtre FIR passe-bande|FIR-Bandpassfilter|FIR バンドパスフィルター|FIR 带通滤波器
+FILTERFIR|Applies the FIR filter|Aplica el filtro FIR|Applique le filtre FIR|Wendet den FIR-Filter an|FIR フィルターを適用する|应用 FIR 滤波器
+FILTERIIR|Applies the IIR filter|Aplica el filtro IIR|Applique le filtre IIR|Wendet den IIR-Filter an|IIR フィルターを適用する|应用 IIR 滤波器
+BIQUADLOW|Second-order low-pass coefficients|Coeficientes de segundo orden paso bajo|Coefficients passe-bas du second ordre|Tiefpasskoeffizienten zweiter Ordnung|2次ローパスの係数|二阶低通系数
+BIQUADHIGH|Second-order high-pass coefficients|Coeficientes de segundo orden paso alto|Coefficients passe-haut du second ordre|Hochpasskoeffizienten zweiter Ordnung|2次ハイパスの係数|二阶高通系数
+FILTERBIQUAD|Applies the second-order filter|Aplica el filtro de segundo orden|Applique le filtre du second ordre|Wendet den Filter zweiter Ordnung an|2次フィルターを適用する|应用二阶滤波器
+MOVINGAVG|Centered moving average|Media móvil centrada|Moyenne mobile centrée|Zentrierter gleitender Mittelwert|中心移動平均|中心移动平均
+MEDIANFILTER|Centered moving median|Mediana móvil centrada|Médiane mobile centrée|Zentrierter gleitender Median|中心移動中央値|中心移动中位数
+RESAMPLE|New number of samples by linear interpolation|Nueva cantidad de muestras por interpolación lineal|Nouveau nombre d'échantillons par interpolation linéaire|Neue Anzahl von Abtastwerten durch lineare Interpolation|線形補間でサンプル数を変える|用线性插值改变样本数
+DECIMATE|Keeps one sample in every Fator|Conserva una muestra de cada Fator|Garde un échantillon sur Fator|Behält jeden Fator-ten Abtastwert|Fator 個ごとに1サンプルを残す|每 Fator 个样本保留一个
+RGB|Opaque color 0xRRGGBBAA|Color opaco 0xRRGGBBAA|Couleur opaque 0xRRGGBBAA|Deckende Farbe 0xRRGGBBAA|不透明色 0xRRGGBBAA|不透明颜色 0xRRGGBBAA
+RGBA|Color with transparency|Color con transparencia|Couleur avec transparence|Farbe mit Transparenz|透明度付きの色|带透明度的颜色
+COLORCHANNEL|Channel of the color: 0 R, 1 G, 2 B, 3 A|Canal del color: 0 R, 1 G, 2 B, 3 A|Canal de la couleur : 0 R, 1 G, 2 B, 3 A|Kanal der Farbe: 0 R, 1 G, 2 B, 3 A|色のチャンネル:0 R、1 G、2 B、3 A|颜色通道:0 R、1 G、2 B、3 A
+IMGNEW|Image filled with one color|Imagen rellena con un color|Image remplie d'une couleur|Mit einer Farbe gefülltes Bild|1色で塗りつぶした画像|用单色填充的图像
+IMGCOPY|Independent copy|Copia independiente|Copie indépendante|Unabhängige Kopie|独立した複製|独立副本
+IMGWIDTH|Width|Ancho|Largeur|Breite|幅|宽度
+IMGHEIGHT|Height|Alto|Hauteur|Höhe|高さ|高度
+IMGPIXEL|Color of the pixel|Color del píxel|Couleur du pixel|Farbe des Pixels|画素の色|像素颜色
+IMGSET|Changes the pixel|Cambia el píxel|Modifie le pixel|Ändert das Pixel|画素を変更する|修改像素
+IMGGRAY|Shades of gray (BT.601)|Tonos de gris (BT.601)|Niveaux de gris (BT.601)|Graustufen (BT.601)|グレースケール(BT.601)|灰度(BT.601)
+IMGINVERT|Negative|Negativo|Négatif|Negativ|ネガ反転|反色
+IMGBRIGHT|Brightness|Brillo|Luminosité|Helligkeit|明るさ|亮度
+IMGCONTRAST|Contrast|Contraste|Contraste|Kontrast|コントラスト|对比度
+IMGTHRESHOLD|Black and white|Blanco y negro|Noir et blanc|Schwarzweiß|白黒2値化|黑白二值化
+IMGCROP|Crop|Recorte|Rognage|Zuschnitt|切り抜き|裁剪
+IMGRESIZE|Resizes with interpolation or area average|Cambia el tamaño con interpolación o media de área|Redimensionne avec interpolation ou moyenne de surface|Ändert die Größe durch Interpolation oder Flächenmittel|補間または面積平均で大きさを変える|用插值或面积平均调整大小
+IMGNEAREST|Resizes by the nearest pixel|Cambia el tamaño por el píxel más próximo|Redimensionne par le pixel le plus proche|Ändert die Größe nach dem nächsten Pixel|最近傍の画素で大きさを変える|按最近像素调整大小
+IMGROTATE|Turns by quarters, clockwise|Gira cuartos de vuelta en sentido horario|Tourne par quarts de tour dans le sens horaire|Dreht um Vierteldrehungen im Uhrzeigersinn|時計回りに90度単位で回転する|按四分之一圈顺时针旋转
+IMGTURN|Turns by any angle in radians, clockwise|Gira cualquier ángulo en radianes, en sentido horario|Tourne de n'importe quel angle en radians, dans le sens horaire|Dreht um einen beliebigen Winkel im Bogenmaß im Uhrzeigersinn|任意の角度(ラジアン)で時計回りに回転する|按任意弧度顺时针旋转
+IMGFLIPH|Mirrors horizontally|Refleja en horizontal|Miroir horizontal|Spiegelt horizontal|左右反転|水平翻转
+IMGFLIPV|Mirrors vertically|Refleja en vertical|Miroir vertical|Spiegelt vertikal|上下反転|垂直翻转
+IMGFILTER|Applies a kernel of odd dimensions|Aplica un núcleo de dimensiones impares|Applique un noyau de dimensions impaires|Wendet einen Kern mit ungeraden Maßen an|奇数サイズのカーネルを適用する|应用奇数尺寸的卷积核
+IMGBLUR|Gaussian blur|Desenfoque gaussiano|Flou gaussien|Gaußscher Weichzeichner|ガウスぼかし|高斯模糊
+IMGSHARPEN|Sharpness|Nitidez|Netteté|Schärfe|鮮鋭化|锐化
+IMGEDGES|Edges (Sobel)|Bordes (Sobel)|Contours (Sobel)|Kanten (Sobel)|輪郭(Sobel)|边缘(Sobel)
+IMGMATRIX|Channel as Matrix|Canal como Matrix|Canal en Matrix|Kanal als Matrix|チャンネルを Matrix として得る|以 Matrix 返回通道
+IMGFROMMATRIX|Image in shades of gray|Imagen en tonos de gris|Image en niveaux de gris|Bild in Graustufen|グレースケール画像|灰度图像
+IMGERR|Reason of the last failure|Motivo del último fallo|Motif du dernier échec|Grund des letzten Fehlers|直前の失敗理由|最近一次失败的原因
+IMGLOAD|Reads PNG, JPEG, BMP, PPM or PGM, or returns NULL|Lee PNG, JPEG, BMP, PPM o PGM, o devuelve NULL|Lit PNG, JPEG, BMP, PPM ou PGM, ou renvoie NULL|Liest PNG, JPEG, BMP, PPM oder PGM oder liefert NULL|PNG、JPEG、BMP、PPM、PGM を読む。失敗は NULL|读取 PNG、JPEG、BMP、PPM 或 PGM,失败返回 NULL
+IMGSAVE|Writes PNG, JPEG, BMP or PPM, by the extension|Guarda PNG, JPEG, BMP o PPM, según la extensión|Écrit PNG, JPEG, BMP ou PPM, selon l'extension|Schreibt PNG, JPEG, BMP oder PPM je nach Dateiendung|拡張子に応じて PNG、JPEG、BMP、PPM を保存する|按扩展名保存为 PNG、JPEG、BMP 或 PPM

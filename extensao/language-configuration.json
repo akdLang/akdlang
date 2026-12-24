@@ -1,0 +1,15 @@
+{
+  "comments": {"lineComment": "//", "blockComment": ["/*", "*/"]},
+  "brackets": [["{", "}"], ["[", "]"], ["(", ")"]],
+  "autoClosingPairs": [
+    {"open": "{", "close": "}"}, {"open": "[", "close": "]"}, {"open": "(", "close": ")"},
+    {"open": "\"", "close": "\"", "notIn": ["string", "comment"]},
+    {"open": "'", "close": "'", "notIn": ["string", "comment"]}
+  ],
+  "surroundingPairs": [["{", "}"], ["[", "]"], ["(", ")"], ["\"", "\""], ["'", "'"]],
+  "wordPattern": "\\$(?:VR_|VT_)\\w+|::\\w+|\\w+",
+  "indentationRules": {
+    "increaseIndentPattern": "^(?!\\s*//).*(?<!E)::\\s*(?://.*)?$",
+    "decreaseIndentPattern": "^\\s*(?:::E?\\w+|ELSE\\b)"
+  }
+}

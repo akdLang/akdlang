@@ -15,7 +15,7 @@
     "args": [
       "Number"
     ],
-    "description": "Trigonometria em radianos"
+    "description": "Seno de um ângulo em radianos"
   },
   {
     "name": "Fcc_COS",
@@ -24,7 +24,7 @@
     "args": [
       "Number"
     ],
-    "description": "Trigonometria em radianos"
+    "description": "Cosseno de um ângulo em radianos"
   },
   {
     "name": "Fcc_TAN",
@@ -33,7 +33,7 @@
     "args": [
       "Number"
     ],
-    "description": "Trigonometria em radianos"
+    "description": "Tangente de um ângulo em radianos"
   },
   {
     "name": "Fcc_LN",
@@ -97,7 +97,7 @@
     "args": [
       "Number"
     ],
-    "description": "Arredondamento para baixo/cima (Double)"
+    "description": "Arredonda para baixo (Double)"
   },
   {
     "name": "Fcc_CEIL",
@@ -106,7 +106,7 @@
     "args": [
       "Number"
     ],
-    "description": "Arredondamento para baixo/cima (Double)"
+    "description": "Arredonda para cima (Double)"
   },
   {
     "name": "Fcc_ISFINITE",
@@ -114,7 +114,8 @@
     "ret": "Int",
     "args": [
       "Number"
-    ]
+    ],
+    "description": "Informa se o valor é finito"
   },
   {
     "name": "Fcc_ISNAN",
@@ -122,7 +123,8 @@
     "ret": "Int",
     "args": [
       "Number"
-    ]
+    ],
+    "description": "Informa se o valor é NaN"
   },
   {
     "name": "Fcc_OPEN",

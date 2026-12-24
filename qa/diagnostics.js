@@ -3,6 +3,7 @@ const fs = require('fs').promises;
 const os = require('os');
 const path = require('path');
 const {execFile} = require('child_process');
+const {say,environment,language}=require('./textos');
 const libraries=[...new Set(require('./catalog.json').map(x=>x.lib))];
 
 function parseError(stderr) {
@@ -46,7 +47,7 @@ function explain(d) {
     else if(m.includes('literal inteiro fora do intervalo')) {code='AKD106';category='Lexico';hint='A magnitude maxima do literal Int e 0x7FFFFFFFFFFFFFFF. O sinal e um operador separado.';}
     else if(m.includes('comentario sem fechamento')) {code='AKD107';category='Lexico';hint='Feche o comentario com */. Comentarios de bloco nao aninham.';}
     else if(/^arquivo importado (?:inexistente|ilegivel)|^importacao circular|^arquivo (?:sem|com) LIB|^biblioteca compilada|^bibliotecas compiladas|^IMPORT(?:_LIB)? |; importe (?:com IMPORT_LIB )?"|importa este arquivo$|^nome (?:repetido entre modulos|importado conflita)/.test(m)){code='AKD317';category='Modulos';hint='O caminho e relativo a pasta deste arquivo. Use IMPORT para fonte comum e IMPORT_LIB para arquivo com LIB. Cada arquivo importa diretamente o que usa, sem ciclos nem nomes repetidos.';}
-    else if(expected){code='AKD201';category='Sintaxe';hint=({'>>':'Psh deve ser seguido por >>.','<<':'Scn deve ser seguido por <<.',';':'Finalize a instrucao anterior com ponto e virgula.','::':'Use :: para delimitar o bloco.','EFcc':'Feche a funcao com ::EFcc.','EIF':'Feche a condicao com ::EIF.','EFOR':'Feche o laco com ::EFOR.','EWHILE':'Feche o laco com ::EWHILE.','EDO':'Feche o corpo do DO com ::EDO WHILE condicao;.','ECASE':'Feche cada CASE ou DEFAULT com ::ECASE.','ESWITCH':'Feche a selecao com ::ESWITCH.','EENUM':'Separe os valores por virgula e feche com ::EENUM.','ESTRUCT':'Termine cada campo com ponto e virgula e feche com ::ESTRUCT.'})[expected[1]]||`Verifique a presenca de '${expected[1]}' na estrutura atual.`;}
+    else if(expected){code='AKD201';category='Sintaxe';hint=({'>>':'Psh deve ser seguido por >>.','<<':'Scn deve ser seguido por <<.',';':'Finalize a instrucao anterior com ponto e virgula.','::':'Use :: para delimitar o bloco.','EFcc':'Feche a funcao com ::EFcc.','EIF':'Feche a condicao com ::EIF.','EFOR':'Feche o laco com ::EFOR.','EWHILE':'Feche o laco com ::EWHILE.','EDO':'Feche o corpo do DO com ::EDO WHILE condicao;.','ECASE':'Feche cada CASE ou DEFAULT com ::ECASE.','ESWITCH':'Feche a selecao com ::ESWITCH.','EENUM':'Separe os valores por virgula e feche com ::EENUM.','ESTRUCT':'Termine cada campo com ponto e virgula e feche com ::ESTRUCT.'})[expected[1]]||say("Verifique a presenca de '{0}' na estrutura atual.",expected[1]);}
     else if(/^(?:Int|Float|Double|Bool|Byte|Char|Str) requer /.test(m)){code='AKD304';category='Tipos';hint='Use Tipo(valor) com um dos tipos de origem indicados. Um valor que ja tem o tipo nao precisa de conversao.';}
     else if(m.startsWith('ASSERT requer')){code='AKD314';category='Sintaxe';hint='Use ASSERT condicao; ou ASSERT condicao, "mensagem";. A mensagem e um texto literal entre aspas duplas, sem variavel nem expressao.';}
     else if(m.includes('fora de laco')){code='AKD309';category='Semantica';hint='BREAK e CONTINUE so valem dentro de FOR, WHILE ou DO. Um SWITCH sozinho nao e um laco.';}
@@ -64,27 +65,27 @@ function explain(d) {
     else if(m.includes('funcao inexistente')){code='AKD303';category='Semantica';hint=m.includes('importe CALL_LIB')?'Importe a biblioteca indicada no inicio do arquivo.':'Verifique o nome da funcao, sua declaracao ou a biblioteca necessaria.';}
     else if(m.includes('tipos incompativeis')||m.includes('operador incompativel')||m.includes('requer Int')||m.includes('requer numero')||m.includes('requer variavel')||m.includes('indice deve ser Int')||m.startsWith('parametro requer array')){code='AKD304';category='Tipos';hint='Confira os tipos dos operandos, parametros e destino da expressao. Um array vai para a funcao sem indice, com o mesmo tipo e numero de dimensoes.';}
     else if(m.includes('dimensao')||m.includes('duas dimensoes')||m.startsWith('indice a mais')||m.startsWith('parametro array')||m.includes('tamanho de array')||m.includes('inicializadores excedem')||m.includes('8192 elementos')){code='AKD305';category='Dimensoes';hint='Use tamanhos positivos e confira a quantidade de inicializadores. Array aceita expressao Int e ate duas dimensoes. Matrix e Vector exigem literais, ate 8192 elementos. Em parametros, use [] ou [][].';}
-    else if(m.includes('biblioteca desconhecida')){code='AKD306';category='Biblioteca';hint=`Disponiveis: ${libraries.join(', ')} (MATH e FILE sao aliases).`;}
+    else if(m.includes('biblioteca desconhecida')){code='AKD306';category='Biblioteca';hint=say('Disponiveis: {0} (MATH e FILE sao aliases).',libraries.join(', '));}
     else if(m.includes('Fcc_MAIN')){code='AKD307';category='Semantica';hint='Declare Int Fcc_MAIN () :: ... ::EFcc, sem parametros.';}
     else if(m.includes('fora do intervalo')||m.includes('decimal invalido')){code='AKD308';category='Numerico';hint='Confira o intervalo representavel pelo tipo numerico.';}
-    return {code,category,hint};
+    return {code,category:say(category),hint:say(hint)};
 }
 function suggestedFix(text,d) {
     if(d.file)return null; // the correction belongs to the other file
     const span=sourceOffsets(text,d); if(!span)return null;
     const [start,end]=span, actual=text.slice(start,end);
-    if(d.message==="esperado ';'"&&start===end)return {start,end,replacement:';',title:'Inserir ponto e virgula'};
-    if(d.message.startsWith('caractere nao reconhecido')&&actual===':'&&/^E(?:Fcc|IF|FOR|WHILE|DO|CASE|SWITCH|ENUM|STRUCT)\b/.test(text.slice(end)))return {start,end,replacement:'::',title:'Corrigir delimitador para ::'};
-    if(d.message==="esperado '>>'"&&actual==='>')return {start,end,replacement:'>>',title:'Corrigir operador Psh >>'};
-    if(d.message==="esperado '<<'"&&actual==='<')return {start,end,replacement:'<<',title:'Corrigir operador Scn <<'};
+    if(d.message==="esperado ';'"&&start===end)return {start,end,replacement:';',title:say('Inserir ponto e virgula')};
+    if(d.message.startsWith('caractere nao reconhecido')&&actual===':'&&/^E(?:Fcc|IF|FOR|WHILE|DO|CASE|SWITCH|ENUM|STRUCT)\b/.test(text.slice(end)))return {start,end,replacement:'::',title:say('Corrigir delimitador para ::')};
+    if(d.message==="esperado '>>'"&&actual==='>')return {start,end,replacement:'>>',title:say('Corrigir operador Psh >>')};
+    if(d.message==="esperado '<<'"&&actual==='<')return {start,end,replacement:'<<',title:say('Corrigir operador Scn <<')};
     const lib=d.message.match(/; importe CALL_LIB (AK[A-Z]+);$/);
     const top=text.charCodeAt(0)===0xfeff?1:0,eol=text.includes('\r\n')?'\r\n':'\n';
     const module=d.message.match(/; importe (com IMPORT_LIB )?"([^"]+)"$/);
-    if(module)return {start:top,end:top,replacement:`${module[1]?'IMPORT_LIB':'IMPORT'} "${module[2]}";${eol}`,title:'Importar '+module[2]};
-    if(lib&&!new RegExp('^\\s*CALL_LIB\\s+'+lib[1]+'\\s*;','m').test(text))return {start:top,end:top,replacement:'CALL_LIB '+lib[1]+';'+eol,title:'Importar '+lib[1]};
+    if(module)return {start:top,end:top,replacement:`${module[1]?'IMPORT_LIB':'IMPORT'} "${module[2]}";${eol}`,title:say('Importar {0}',module[2])};
+    if(lib&&!new RegExp('^\\s*CALL_LIB\\s+'+lib[1]+'\\s*;','m').test(text))return {start:top,end:top,replacement:'CALL_LIB '+lib[1]+';'+eol,title:say('Importar {0}',lib[1])};
     return null;
 }
-function invoke(compiler,args,dir,input){return new Promise(resolve=>{const child=execFile(compiler,args,{cwd:dir,timeout:5000,maxBuffer:256*1024},(error,stdout,stderr)=>resolve({error,stdout,stderr,diagnostic:parseError(stderr),diagnostics:parseAll(stderr)}));child.stdin.on('error',()=>{});child.stdin.end(input||'');});}
+function invoke(compiler,args,dir,input){return new Promise(resolve=>{const child=execFile(compiler,args,{cwd:dir,env:language()==='C'?process.env:environment(),timeout:5000,maxBuffer:256*1024},(error,stdout,stderr)=>resolve({error,stdout,stderr,diagnostic:parseError(stderr),diagnostics:parseAll(stderr)}));child.stdin.on('error',()=>{});child.stdin.end(input||'');});}
 const old=result=>result.error&&result.error.code===2&&/Uso: (?:akdlangc|akadec)/.test(result.stderr);
 // With the path of the file, the compiler reads the text from stdin and finds
 // its imports beside the real file. An older compiler needs a copy.
@@ -114,7 +115,7 @@ function register(vscode, context, locateCompiler) {
         if(old) clearTimeout(old.timer);
         states.delete(key); collection.delete(doc.uri);
     }
-    function infrastructure(doc,message){const item=new vscode.Diagnostic(new vscode.Range(0,0,0,0),'Validacao indisponivel: '+message+'\nConsulte Output > akdLang Diagnostics.',vscode.DiagnosticSeverity.Warning);item.source='akdLang';item.code='AKD900';collection.set(doc.uri,[item]);}
+    function infrastructure(doc,message){const item=new vscode.Diagnostic(new vscode.Range(0,0,0,0),say('Validacao indisponivel: {0}\nConsulte Output > akdLang Diagnostics.',message),vscode.DiagnosticSeverity.Warning);item.source='akdLang';item.code='AKD900';collection.set(doc.uri,[item]);}
     function schedule(doc) {
         clear(doc);
         if(disposed || !eligible(doc) || !doc.getText().trim()) return;
@@ -136,16 +137,16 @@ function register(vscode, context, locateCompiler) {
                     const span=sourceOffsets(text,d); let range;
                     if(span)range=new vscode.Range(doc.positionAt(span[0]),doc.positionAt(span[1]));
                     else {const line=Math.max(0,Math.min(d.line,doc.lineCount-1));const [start,end]=tokenSpan(doc.lineAt(line).text,d.token);range=new vscode.Range(line,start,line,end);}
-                    const info=explain(d), location=`Linha ${range.start.line+1}, coluna ${range.start.character+1}${span?'':' (estimada)'}`;
-                    const place=d.file?`\nEm ${d.file}, linha ${d.line+1}`:'';
-                    const found=d.token?`\nEncontrado: ${JSON.stringify(d.token)}`:'';
-                    const item=new vscode.Diagnostic(range,`${info.category}: ${d.message}\n${location}${place}${found}\nComo corrigir: ${info.hint}`,vscode.DiagnosticSeverity.Error);
+                    const info=explain(d), location=say('Linha {0}, coluna {1}',range.start.line+1,range.start.character+1)+(span?'':say(' (estimada)')),message=d.text||d.message;
+                    const place=d.file?'\n'+say('Em {0}, linha {1}',d.file,d.line+1):'';
+                    const found=d.token?'\n'+say('Encontrado: {0}',JSON.stringify(d.token)):'';
+                    const item=new vscode.Diagnostic(range,`${info.category}: ${message}\n${location}${place}${found}\n${say('Como corrigir: {0}',info.hint)}`,vscode.DiagnosticSeverity.Error);
                     item.source='akdLang';item.code=info.code;
-                    if(d.file&&vscode.DiagnosticRelatedInformation)item.relatedInformation=[new vscode.DiagnosticRelatedInformation(new vscode.Location(vscode.Uri.file(d.file),new vscode.Position(d.line,0)),d.message)];
+                    if(d.file&&vscode.DiagnosticRelatedInformation)item.relatedInformation=[new vscode.DiagnosticRelatedInformation(new vscode.Location(vscode.Uri.file(d.file),new vscode.Position(d.line,0)),message)];
                     const fix=suggestedFix(text,d);if(fix)fixes.set(item,{...fix,version:doc.version});
                     // Store current fix by diagnostic code/range too: VS Code can clone diagnostic objects.
                     state.items.push({fix,code:info.code,range});items.push(item);
-                    output.appendLine(`${doc.uri.fsPath}:${range.start.line+1}:${range.start.character+1} [${info.code}] ${d.message}`);
+                    output.appendLine(`${doc.uri.fsPath}:${range.start.line+1}:${range.start.character+1} [${info.code}] ${message}`);
                     }collection.set(doc.uri,items);
                 } else if(result.error) {
                     const message=result.stderr.trim() || result.error.message;
