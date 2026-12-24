@@ -46,7 +46,7 @@ def register(case):
     check(403, 'rejeita-lib-ja-carregada', main(use, 'IMPORT_LIB "util.akdl";\nIMPORT "util.akdl";\n'), util, error='erro: linha 2: arquivo com LIB UTIL: use IMPORT_LIB', rc=1)
     check(403, 'rejeita-fonte-ja-carregada', main(use, 'IMPORT "util.akdl";\nIMPORT_LIB "util.akdl";\n'), plain, error='erro: linha 2: arquivo sem LIB: use IMPORT ', rc=1)
     for key, path in [('so', 'libfinanceiro.so'), ('so-versionada', 'lib/libfinanceiro.so.1.2')]:
-        check(403, 'rejeita-'+key, main('', f'IMPORT_LIB "{path}";\n'), {path: '\x7fELF'}, error='erro: linha 1: biblioteca compilada ainda nao suportada: '+path, rc=1)
+        check(403, 'rejeita-'+key, main('', f'IMPORT_LIB "{path}";\n'), {path: '\x7fELF'}, error='erro: linha 1: biblioteca compilada invalida ou sem funcoes para Linux x86-64: '+path, rc=1)
     check(403, 'nome-que-so-parece-so', main(use, 'IMPORT_LIB "casos.akdl";\n'), {'casos.akdl': lib(f('U', 7))}, '7')
 
     # What is inside is public. What the library imports is not.

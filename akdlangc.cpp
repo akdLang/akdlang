@@ -35,6 +35,15 @@ struct Module {
  int source=-1; // label of the path, for runtime errors
  string library; // name in LIB, empty for a plain source file
  size_t libraryAt=0; // token of that name
+ set<size_t> natives; // compiled libraries that the file imports
+ size_t nativeAt=0; // token of the path of the first one
+};
+// A compiled library (.so) and the functions of it that the program declares.
+struct Native {
+ string name,path; // file name, and the path used to compile
+ filesystem::path file; // canonical, the identity of the library
+ set<string> exported;
+ map<string,int> used; // function and its position in ak_native_functions
 };
 struct Token { string s; int line; bool literal=false; size_t offset=0,length=0; int scalar=-1; int64_t radixValue=-1; const Module* module=nullptr; bool imported()const{return module&&module->imported;} };
 struct SourceError: runtime_error {
@@ -116,6 +125,15 @@ vector<Token> lex(const string& src,vector<SourceError>* diagnostics=nullptr) {
 struct Asm {
  vector<uint8_t> b; vector<int> labels; struct Fix{int at,id;};vector<Fix> fix;vector<pair<int,string>> data;
  void emit(initializer_list<int> x){for(int v:x)b.push_back(v);}
+ vector<int> runtimeAt; // addresses of the static runtime
+ void address(uint64_t x){runtimeAt.push_back(b.size());u64(x);}
+ // A program with a compiled library runs on the dynamic runtime.
+ void nativeRuntime(){
+  for(int at:runtimeAt){
+   uint64_t x;memcpy(&x,&b[at],8);
+   for(auto& pair:runtime_native_map)if(pair[0]==x){memcpy(&b[at],&pair[1],8);break;}
+  }
+ }
  void u32(uint32_t x){for(int i=0;i<4;i++)b.push_back(x>>(8*i));} void u64(uint64_t x){for(int i=0;i<8;i++)b.push_back(x>>(8*i));}
  int label(){labels.push_back(-1);return labels.size()-1;} void mark(int l){if(labels[l]!=-1)throw runtime_error("rotulo duplicado");labels[l]=b.size();}
  void patch(int p,int32_t x){for(int i=0;i<4;i++)b[p+i]=uint32_t(x)>>(i*8);}
@@ -162,11 +180,11 @@ struct Compiler: Libraries {
   append(main,s);
  }
  // With imports, the runtime also needs the file. R10 and R11 are free here.
- void location(){if(modules.size()>1){a.emit({0x4c,0x8d,0x1d});a.rel(module->source);a.emit({0x49,0xba});a.u64(AK_SOURCE);a.emit({0x4d,0x89,0x1a});}a.emit({0x49,0xba});a.u64(AK_LINE);a.emit({0x49,0xc7,0x02});a.u32(currentLine);}
+ void location(){if(modules.size()>1){a.emit({0x4c,0x8d,0x1d});a.rel(module->source);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x4d,0x89,0x1a});}a.emit({0x49,0xba});a.address(AK_LINE);a.emit({0x49,0xc7,0x02});a.u32(currentLine);}
  void point(){currentLine=t[p].line;
   // All live generated operands are in stack slots at statement boundaries.
   // Avoid the runtime call entirely unless the allocation threshold was met.
-  int skip=a.label();a.emit({0x49,0xba});a.u64(AK_GC_PENDING);a.emit({0x49,0x83,0x3a,0x00});a.jz(skip);a.emit({0x48,0x89,0xe7});rt(AK_GC_POINT);a.mark(skip);
+  int skip=a.label();a.emit({0x49,0xba});a.address(AK_GC_PENDING);a.emit({0x49,0x83,0x3a,0x00});a.jz(skip);a.emit({0x48,0x89,0xe7});rt(AK_GC_POINT);a.mark(skip);
   // The debugger protocol has line numbers only, so it follows the main file.
   if(!debug||module->imported)return;debugLines.insert(currentLine);string desc=functionName+"\n";for(auto& kv:vars)describe(desc,kv.first,kv.second);strlit(desc);rsi();a.emit({0x48,0x89,0xea});arg(7,currentLine);rt(AK_DEBUG_POINT);}
 
@@ -221,6 +239,8 @@ struct Compiler: Libraries {
  // The program has one namespace. A file sees its own names and those of the
  // files that it imports directly.
  deque<Module> modules; // the main file comes first
+ deque<Native> natives; // compiled libraries of the program
+ map<string,pair<const Native*,string>> nativeCalls; // akdLang function and its symbol
  vector<Module*> order,loading; // dependencies first; files whose header is open
  const Module* module=nullptr; // file being compiled
  map<string,size_t> origin;
@@ -673,7 +693,7 @@ struct Compiler: Libraries {
  void arg(int reg,uint64_t v){a.emit({0x48,0xb8+reg});a.u64(v);} // rdi=7, rsi=6, rdx=2, rcx=1
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
-  location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.u64(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
+  location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.address(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
  string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(Ty((ty-ARRAY)%3))+(ty-ARRAY>=3?"[][]":"[]");if(isStruct(ty)||isLive(ty))return record(ty).name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
  void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to|| (from==N&&(to==H||isLive(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
@@ -1400,10 +1420,91 @@ struct Compiler: Libraries {
  }
  // A library ends in ::ELIB, any other file in <EOF>.
  bool atEnd(){return is("<EOF>")||(!module->library.empty()&&is("::")&&is("ELIB",1));}
- void signatures(){size_t start=p;while(!atEnd()){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(s=="Fcc_MAIN"&&(module->imported||!module->library.empty()))errAt(p-1,string(module->library.empty()?"arquivo importado":"LIB")+" nao pode ter Fcc_MAIN");unique(p-1);if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||libraryFunction(s))err("funcao duplicada ou reservada");origin.emplace(s,p-1);vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}
+ void signatures(){size_t start=p;while(!atEnd()){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(s=="Fcc_MAIN"&&(module->imported||!module->library.empty()))errAt(p-1,string(module->library.empty()?"arquivo importado":"LIB")+" nao pode ter Fcc_MAIN");unique(p-1);if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||libraryFunction(s))err("funcao duplicada ou reservada");origin.emplace(s,p-1);vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");if(take("=")){nativeSignature(s,ty,args,result,argAt);funcs.emplace(s,Func{a.label(),ty,args,result,argAt});continue;}need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}
   if(!module->library.empty()){need("::");need("ELIB");if(!is("<EOF>"))err("nada pode vir depois de ::ELIB");}
   p=start;}
- void function(){size_t start=p;enter(*t[p].module);temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
+ // Type Fcc_NAME(parameters) = "symbol"; inside a LIB.
+ void nativeSignature(const string& name,Ty ty,const vector<Ty>& args,size_t result,const vector<size_t>& argAt){
+  if(module->library.empty())errAt(p-1,"funcao de biblioteca compilada so vale dentro de LIB");
+  auto accept=[&](Ty x,size_t at){
+   if(x!=I&&x!=D&&x!=BOOL&&x!=BYTE&&x!=S)errAt(at,"tipo nao aceito em funcao de biblioteca compilada: "+tyName(x));
+  };
+  if(ty!=VOID_RETURN)accept(ty,result);
+  for(size_t i=0;i<args.size();i++)accept(args[i],argAt[i]);
+  if(!t[p].literal||t[p].scalar>=0||t[p].s.empty())err("esperado nome da funcao compilada entre aspas");
+  if(module->natives.empty())err("LIB sem biblioteca compilada: falta IMPORT_LIB de um arquivo .so");
+  const string symbol=t[p].s;
+  Native* owner=nullptr;
+  for(size_t i:module->natives)if(natives[i].exported.count(symbol)){
+   if(owner)err("funcao em mais de uma biblioteca compilada: "+symbol+" em "+owner->name+" e "+natives[i].name);
+   owner=&natives[i];
+  }
+  if(!owner)err("funcao ausente na biblioteca compilada: "+symbol);
+  owner->used.emplace(symbol,0);
+  nativeCalls[name]={owner,symbol};
+  ++p;need(";");
+ }
+ // Runs before Fcc_MAIN, so a missing library never stops a program halfway.
+ void loadNatives(){
+  int count=0;
+  currentLine=0;
+  for(Native& n:natives){
+   strlit(n.path);rsi();strlit(n.name);rdi();rt(AK_NATIVE_OPEN);
+   for(auto& f:n.used){f.second=count++;strlit(f.first);rdi();rt(AK_NATIVE_FUNCTION);}
+  }
+ }
+ // An ordinary akdLang function whose body is one call in the C convention of
+ // x86-64. The arguments arrive on the stack, the last one at rbp+16.
+ void nativeFunction(const Func& f,size_t start){
+  const auto& [library,symbol]=nativeCalls.at(functionName);
+  p+=2;need(";");
+  if(!tracked)starts[f.label]=start;
+  currentLine=t[start].line;
+  a.mark(tracked?variants.at(f.label):f.label);
+  const int n=f.args.size();
+  auto at=[&](int i){return 16+8*(n-1-i);};
+  vector<int> stack; // arguments beyond the registers
+  int whole=0,real=0;
+  for(int i=0;i<n;i++)if(f.args[i]==D?real++>=8:whole++>=6)stack.push_back(i);
+  a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});a.u32(16+(8*stack.size()+15&~15)); // rbp-8 holds the mark
+  a.emit({0x48,0x83,0xe4,0xf0}); // and rsp,-16
+  if(tracked){
+   a.emit({0x31,0xd2});
+   for(int i=0;i<n;i++){a.emit({0x41,0x0a,0x92});a.u32(i);} // or dl,[r10+i]
+   a.emit({0x88,0x55,0xf8});
+   rt(AK_NATIVE_BEGIN);
+  }else location();
+  for(int i=0;i<n;i++)if(f.args[i]==S){ // a Str without value is empty, not NULL
+   int ready=a.label();
+   a.emit({0x48,0x83,0xbd});a.u32(at(i));a.emit({0});a.jnz(ready);
+   strlit("");a.store(at(i));a.mark(ready);
+  }
+  for(size_t i=0;i<stack.size();i++){a.load(at(stack[i]));a.emit({0x48,0x89,0x84,0x24});a.u32(8*i);}
+  static const int registers[6][3]={{0x48,0x8b,0xbd},{0x48,0x8b,0xb5},{0x48,0x8b,0x95},{0x48,0x8b,0x8d},{0x4c,0x8b,0x85},{0x4c,0x8b,0x8d}};
+  whole=real=0;
+  for(int i=0;i<n;i++){
+   if(f.args[i]==D){
+    if(real>=8)continue;
+    a.emit({0xf3,0x0f,0x7e,0x85+8*real++}); // movq xmm,[rbp+at]
+   }else{
+    if(whole>=6)continue;
+    auto& load=registers[whole++];
+    a.emit({load[0],load[1],load[2]});
+   }
+   a.u32(at(i));
+  }
+  a.emit({0x49,0xba});a.address(AK_NATIVE_FUNCTIONS);
+  a.emit({0x4d,0x8b,0x12,0xb8});a.u32(real); // al = vector registers, for variadic functions
+  a.emit({0x41,0xff,0x92});a.u32(8*library->used.at(symbol));
+  if(f.ty==D)a.emit({0x66,0x48,0x0f,0x7e,0xc0});
+  else if(f.ty==BYTE)a.emit({0x0f,0xb6,0xc0});
+  else if(f.ty==BOOL){a.emit({0x84,0xc0});a.boolean(0x95);}
+  if(tracked){rdi();rt(AK_NATIVE_END);a.emit({0x08,0x55,0xf8});}
+  if(f.ty==S){a.emit({0x50,0x50});strlit(symbol);rsi();a.emit({0x5f,0x5f});rt(AK_NATIVE_STR);}
+  if(tracked)a.emit({0x0f,0xb6,0x55,0xf8});
+  a.emit({0xc9,0xc3});
+ }
+ void function(){size_t start=p;enter(*t[p].module);temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");if(is("=")){nativeFunction(f,start);return;}need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
   int at=0; // word of the argument, counted from the first one
   for(size_t i=0;i<params.size();at+=words(f.args[i++])){
    int n=words(f.args[i]),from=16+8*(argWords-at-n);
@@ -1447,6 +1548,48 @@ struct Compiler: Libraries {
   m.libs=*this;m.body=p;
   order.push_back(&m);
  }
+ // The functions that a compiled library offers, read without loading it.
+ static void exportedFunctions(const string& file,set<string>& names){
+  auto get=[&](uint64_t at,auto& value){
+   if(at>file.size()||file.size()-at<sizeof value)return false;
+   memcpy(&value,file.data()+at,sizeof value);return true;
+  };
+  Elf64_Ehdr h;
+  if(!get(0,h)||memcmp(h.e_ident,ELFMAG,SELFMAG)||h.e_ident[EI_CLASS]!=ELFCLASS64||h.e_machine!=EM_X86_64||h.e_type!=ET_DYN)return;
+  for(int i=0;i<h.e_shnum;i++){
+   Elf64_Shdr table,text;Elf64_Sym symbol;
+   if(!get(h.e_shoff+uint64_t(i)*sizeof table,table)||table.sh_type!=SHT_DYNSYM)continue;
+   if(!get(h.e_shoff+uint64_t(table.sh_link)*sizeof text,text))continue;
+   for(uint64_t at=0;at+sizeof symbol<=table.sh_size&&get(table.sh_offset+at,symbol);at+=sizeof symbol){
+    const int type=ELF64_ST_TYPE(symbol.st_info);
+    const uint64_t name=text.sh_offset+symbol.st_name;
+    if(symbol.st_shndx!=SHN_UNDEF&&(type==STT_FUNC||type==STT_GNU_IFUNC)&&name<file.size())
+     names.insert(file.substr(name,file.find('\0',name)-name));
+   }
+  }
+ }
+ void importNative(Module& from,size_t at){
+  const string written=t[at].s;
+  Native n;
+  const filesystem::path path=(filesystem::path(from.path).parent_path()/written).lexically_normal();
+  n.path=path.string();n.name=path.filename().string();
+  error_code ec;
+  n.file=filesystem::canonical(path,ec);
+  if(ec==errc::no_such_file_or_directory)errAt(at,"biblioteca compilada inexistente: "+written);
+  if(from.natives.empty())from.nativeAt=at;
+  for(size_t i=0;i<natives.size();i++){
+   if(natives[i].file==n.file){from.natives.insert(i);return;}
+   // Both would be looked up by the same name beside the executable.
+   if(natives[i].name==n.name)errAt(at,"bibliotecas compiladas com o mesmo nome: "+natives[i].path+" e "+n.path);
+  }
+  ifstream input;
+  if(!ec&&filesystem::is_regular_file(n.file,ec))input.open(n.file,ios::binary);
+  if(!input.is_open())errAt(at,"biblioteca compilada ilegivel: "+written);
+  exportedFunctions(string((istreambuf_iterator<char>(input)),{}),n.exported);
+  if(n.exported.empty())errAt(at,"biblioteca compilada invalida ou sem funcoes para Linux x86-64: "+written);
+  from.natives.insert(natives.size());
+  natives.push_back(n);
+ }
  void importFile(Module& from){
   const string command=t[p++].s;
   const bool library=command=="IMPORT_LIB";
@@ -1455,7 +1598,11 @@ struct Compiler: Libraries {
   if(!t[p].literal||t[p].scalar>=0||written.empty()||filesystem::path(written).is_absolute())err(command+" requer caminho relativo entre aspas");
   ++p;need(";");
   const string name=filesystem::path(written).filename().string();
-  if(library&&(filesystem::path(name).extension()==".so"||name.find(".so.")!=string::npos))errAt(at,"biblioteca compilada ainda nao suportada: "+written);
+  if(filesystem::path(name).extension()==".so"||name.find(".so.")!=string::npos){
+   if(!library)errAt(at,"biblioteca compilada: use IMPORT_LIB \""+written+"\" em um arquivo com LIB");
+   importNative(from,at);
+   return;
+  }
   // Each command has its own kind of file.
   auto check=[&](const Module& m){
    // A misplaced LIB or ELIB has a better message of its own, further on.
@@ -1506,6 +1653,7 @@ struct Compiler: Libraries {
    enter(*m);p=m->body;
    libraryConflicts();
    scanLive();definitions();
+   if(m->library.empty()&&!m->natives.empty())errAt(m->nativeAt,"IMPORT_LIB de biblioteca compilada so vale em arquivo com LIB");
    m->functions=p;
    signatures();
   }
@@ -1517,14 +1665,14 @@ struct Compiler: Libraries {
    m.source=a.label();
    a.data.push_back({m.source,(m.imported?m.path:sourceName)+'\0'});
   }
-  if(program){strlit(sourceName);a.emit({0x49,0xba});a.u64(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.u64(AK_STACK_TOP);a.emit({0x49,0x89,0x22});a.jmp(funcs.at("Fcc_MAIN").label);}
+  if(program){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();a.jmp(funcs.at("Fcc_MAIN").label);}
   for(Module* m:order){enter(*m);p=m->functions;while(!atEnd())function();}
   if(!program)errAt(main.libraryAt,"LIB nao e um programa: use IMPORT_LIB em um arquivo com Fcc_MAIN");
   tracked=true;
   for(size_t i=0;i<pending.size();i++){p=starts.at(pending[i]);function();}
-  a.finish();return a.b;}
+  a.finish();if(!natives.empty())a.nativeRuntime();return a.b;}
 };
-void elf(const string& out,const vector<uint8_t>& code){vector<uint8_t> b(runtime_blob,runtime_blob+sizeof(runtime_blob));Elf64_Ehdr h;memcpy(&h,b.data(),sizeof h);size_t off=(b.size()+4095)&~size_t(4095);bool found=false;for(int i=0;i<h.e_phnum;i++){size_t pos=h.e_phoff+i*h.e_phentsize;Elf64_Phdr ph;memcpy(&ph,b.data()+pos,sizeof ph);if(ph.p_type==PT_NOTE){ph={};ph.p_type=PT_LOAD;ph.p_flags=PF_R|PF_X;ph.p_offset=off;ph.p_vaddr=ph.p_paddr=0x10000000;ph.p_filesz=ph.p_memsz=code.size();ph.p_align=4096;memcpy(b.data()+pos,&ph,sizeof ph);found=true;break;}}if(!found)throw runtime_error("runtime ELF sem segmento disponivel");b.resize(off);b.insert(b.end(),code.begin(),code.end());ofstream f(out,ios::binary|ios::trunc);if(!f)throw runtime_error("nao foi possivel criar executavel");f.write((const char*)b.data(),b.size());f.close();if(!f||chmod(out.c_str(),0755))throw runtime_error("falha ao gravar ou tornar executavel");}
+void elf(const string& out,const vector<uint8_t>& code,bool native){vector<uint8_t> b(runtime_blob,runtime_blob+sizeof(runtime_blob));if(native)b.assign(runtime_native_blob,runtime_native_blob+sizeof(runtime_native_blob));Elf64_Ehdr h;memcpy(&h,b.data(),sizeof h);size_t off=(b.size()+4095)&~size_t(4095);bool found=false;for(int i=0;i<h.e_phnum;i++){size_t pos=h.e_phoff+i*h.e_phentsize;Elf64_Phdr ph;memcpy(&ph,b.data()+pos,sizeof ph);if(ph.p_type==PT_NOTE){ph={};ph.p_type=PT_LOAD;ph.p_flags=PF_R|PF_X;ph.p_offset=off;ph.p_vaddr=ph.p_paddr=0x10000000;ph.p_filesz=ph.p_memsz=code.size();ph.p_align=4096;memcpy(b.data()+pos,&ph,sizeof ph);found=true;break;}}if(!found)throw runtime_error("runtime ELF sem segmento disponivel");b.resize(off);b.insert(b.end(),code.begin(),code.end());ofstream f(out,ios::binary|ios::trunc);if(!f)throw runtime_error("nao foi possivel criar executavel");f.write((const char*)b.data(),b.size());f.close();if(!f||chmod(out.c_str(),0755))throw runtime_error("falha ao gravar ou tornar executavel");}
 string jsonstr(const string& s){string o="\"";const char* hex="0123456789abcdef";for(unsigned char c:s){if(c=='"'||c=='\\'){o+='\\';o+=c;}else if(c<32){o+="\\u00";o+=hex[c>>4];o+=hex[c&15];}else o+=c;}return o+'"';}
 void printDiag(const SourceError& e,bool structured){cerr<<"akdLang: erro: "<<e.what()<<"\n";if(structured)cerr<<"AKD_DIAG {\"line\":"<<e.token.line<<",\"offset\":"<<e.token.offset<<",\"length\":"<<e.token.length<<",\"token\":"<<jsonstr(e.token.s)<<",\"message\":"<<jsonstr(e.detail)<<(e.token.imported()?",\"file\":"+jsonstr(e.token.module->path):"")<<"}\n";}
 int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||string(argv[1])=="--check-all"),all=check&&string(argv[1])=="--check-all",debug=argc==5&&string(argv[1])=="--debug";try{
@@ -1537,5 +1685,6 @@ int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||s
  if(!check){
   error_code ec;const string target=filesystem::weakly_canonical(out,ec).string();
   for(auto& m:c.modules)if(m.imported&&m.path==target)throw runtime_error("saida igual a arquivo importado");
-  elf(out,code);if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
+  for(auto& n:c.natives)if(n.file==target)throw runtime_error("saida igual a arquivo importado");
+  elf(out,code,!c.natives.empty());if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
  }catch(const SourceError& e){printDiag(e,check);return 1;}catch(const exception& e){cerr<<"akdLang: erro: "<<e.what()<<"\n";return 1;}}

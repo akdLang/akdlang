@@ -3,7 +3,7 @@
 | Comando | Responsabilidade |
 |---|---|
 | [`IMPORT`](#import) | Importar arquivos de código-fonte `.akdl` |
-| [`IMPORT_LIB`](#lib-e-import_lib) | Importar uma biblioteca escrita em akdLang |
+| [`IMPORT_LIB`](#lib-e-import_lib) | Importar uma biblioteca escrita em akdLang (`.akdl`) ou [compilada](#bibliotecas-compiladas) (`.so`) |
 | [`LIB`](#lib-e-import_lib) | Declarar e implementar uma biblioteca |
 | `CALL_LIB` | Disponibilizar uma biblioteca nativa, como AKMATH |
 
@@ -125,10 +125,84 @@ O programa tem um único espaço de nomes, que inclui as partes internas das bib
 
 ### Fora da entrega da LIB
 
-- Bibliotecas compiladas, como `.so`. `IMPORT_LIB "x.so";` é rejeitado com `biblioteca compilada ainda nao suportada`. Consulte o [TECH-007](backlog-tecnico.md).
+- Bibliotecas compiladas, que vieram na [entrega seguinte](#bibliotecas-compiladas).
 - Chamada com o nome da biblioteca e biblioteca akdLang pré-compilada. A distribuição é pelo código-fonte.
 - Editor e depurador, com os mesmos limites do [IMPORT](#fora-desta-entrega).
 
 ### Compatibilidade da LIB
 
 `LIB`, `ELIB` e `IMPORT_LIB` passam a ser palavras reservadas. Um programa que usava uma delas como nome de DEFINITION, ENUM, valor de ENUM, STRUCT ou FBACK precisa trocar esse nome. Os demais programas válidos não mudam.
+
+## Bibliotecas compiladas
+
+`IMPORT_LIB` também importa uma biblioteca `.so` com funções em convenção C. Uma `LIB` declara as funções dela, e os programas usam essa `LIB` como qualquer outra. O [exemplo executável](../examples/nativa.akdl) tem os três arquivos. A [validação](testes/nativa.md) lista os casos por regra.
+
+```c
+/* financeiro.c: cc -shared -fPIC financeiro.c -o libfinanceiro.so */
+double juros(double capital, double taxa) { return capital * taxa; }
+```
+
+```akdl
+// financeiro.akdl
+IMPORT_LIB "libfinanceiro.so";
+
+LIB FINANCEIRO ::
+    Double Fcc_JUROS(Double $VR_CAPITAL, Double $VR_TAXA) = "juros";
+::ELIB
+```
+
+```akdl
+// principal.akdl
+IMPORT_LIB "financeiro.akdl";
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_JUROS(1000.0, 0.10) \L;      // 100
+    ret 0;
+::EFcc
+```
+
+### Declaração
+
+- `= "nome";` ocupa o lugar do corpo e indica o nome da função em C. A mesma LIB pode ter funções comuns.
+- `IMPORT_LIB` de `.so` e funções com `= "nome"` só valem em arquivo com LIB. O caminho é relativo ao arquivo que importa, e o nome termina em `.so` ou em `.so` com versão, como `libx.so.1`.
+- A função declarada é uma função comum para o resto do programa. Ela pode ser passada como FBACK e usada por AKSOLVER e AKFLUX. Nesses métodos, um underflow dentro da biblioteca conta como underflow da amostra.
+
+| akdLang | C | Parâmetro | Retorno |
+|---|---|---|---|
+| `Int` | `int64_t` | Sim | Sim |
+| `Double` | `double` | Sim | Sim |
+| `Bool` | `bool` | Sim | Sim |
+| `Byte` | `uint8_t` | Sim | Sim |
+| `Str` | `const char*` | Sim, só leitura | Sim, copiado |
+| `VOID` | `void` | – | Sim |
+
+Os demais tipos, inclusive `REF`, arrays e FBACK, são erro de compilação.
+
+### Memória
+
+- A biblioteca não pode alterar um `Str` recebido nem guardar o ponteiro depois de retornar.
+- O `Str` devolvido é copiado na hora. A akdLang não libera o original, que continua sob responsabilidade da biblioteca.
+- `NULL` no retorno de `Str` termina o programa com erro. Um `Str` sem valor chega ao C como texto vazio.
+
+### Conferência na compilação
+
+O compilador lê a `.so` sem executá-la. São erros, com arquivo e linha: biblioteca inexistente, inválida ou sem funções para Linux x86-64, função ausente, a mesma função em duas bibliotecas importadas pela LIB e bibliotecas diferentes com o mesmo nome de arquivo.
+
+### Carregamento na execução
+
+O programa procura cada biblioteca, pelo nome do arquivo, na pasta do executável. Se não houver, usa o caminho da compilação. Biblioteca não encontrada, dependência ausente ou função removida terminam o programa com erro antes de `Fcc_MAIN`.
+
+Para distribuir, coloque a `.so` na mesma pasta do executável.
+
+### Limites
+
+- **A assinatura não é conferida.** A `.so` não informa os tipos. Uma declaração diferente do C dá resultado errado ou derruba o programa.
+- **`int` do C tem 32 bits, e `Int`, 64.** Uma função que devolve `int` negativo é lida como um número positivo grande. Escreva em C uma função intermediária que use `int64_t`.
+- **Uma falha dentro da biblioteca derruba o programa**, sem indicar a linha.
+- C++ participa com `extern "C"` e sem deixar exceções saírem da função.
+
+### Executável
+
+Só os programas que usam `.so` mudam de formato. Eles passam a usar o carregador dinâmico e a glibc do sistema. Com o binário versionado, isso exige glibc 2.35 ou mais nova. Os demais continuam estáticos e idênticos aos anteriores.
+
+O runtime base não mudou. O carregamento está em `runtime_native.c`, que o inclui, e o compilador embute as duas versões.

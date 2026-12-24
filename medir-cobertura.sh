@@ -9,16 +9,9 @@ trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 mkdir -p qa-results/cobertura
 cc -std=c11 -O0 -g --coverage -fno-pie -c "$root/runtime.c" -o "$tmp/runtime.o"
 cc --coverage -static -fno-pie -no-pie "$tmp/runtime.o" -lgmp -lm -o "$tmp/runtime"
-python3 - "$tmp/runtime" > "$tmp/runtime_blob.h" <<'PY'
-import sys,subprocess
-p=sys.argv[1]
-for s in subprocess.check_output(['nm','--defined-only',p],text=True).splitlines():
-    v=s.split()
-    if len(v)==3 and v[2].startswith('ak_'): print(f'constexpr uint64_t {v[2].upper()} = 0x{int(v[0],16):x}ULL;')
-b=open(p,'rb').read();print('static const unsigned char runtime_blob[] = {')
-for i in range(0,len(b),32): print(','.join(map(str,b[i:i+32]))+',')
-print('};')
-PY
+cc -std=c11 -O0 -g --coverage -fno-pie -c "$root/runtime_native.c" -o "$tmp/runtime_native.o"
+cc --coverage -fno-pie -no-pie "$tmp/runtime_native.o" -l:libgmp.a -lm -ldl -o "$tmp/runtime-native"
+python3 "$root/embutir-runtime.py" "$tmp/runtime" "$tmp/runtime-native" > "$tmp/runtime_blob.h"
 c++ -std=c++17 -O0 -g --coverage -I"$tmp" -c "$root/akdlangc.cpp" -o "$tmp/akdlangc.o"
 c++ --coverage "$tmp/akdlangc.o" -o "$tmp/akdlangc-cov"
 # Both measurements use identical compiler instrumentation and cumulative counters.
@@ -238,6 +231,9 @@ CHECK
 (cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cp akdlangc.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
+# The same runtime inside programs that use a compiled library, apart from the totals above.
+(cd "$tmp"; gcov -b -c -o "$tmp/runtime_native.o" "$root/runtime_native.c" > runtime_native.log; cp runtime_native.c.gcov "$root/qa-results/cobertura/runtime_native.gcov"; cp runtime_native.log "$root/qa-results/cobertura/runtime_native.log")
+sed -n "/runtime_native.c'/,/^$/p" qa-results/cobertura/runtime_native.log
 python3 - <<'PY'
 from pathlib import Path
 import re,json
