@@ -23,6 +23,7 @@ Acesso a SQLite, PostgreSQL, MySQL/MariaDB, MongoDB e Redis pelos clientes de ca
 **Segurança**
 
 - Não escreva senhas no código. Leia-as com `Fcc_ENV`, da AKSYS.
+- Homologado com o MySQL Community Server 8.4 da Oracle: `qa/test-mysql.py` roda nele os casos da suíte, que usa MariaDB, com a autenticação `caching_sha2_password`.
 - MySQL só usa TLS, com verificação do certificado, quando `sslca` é informado. No PostgreSQL, use `sslmode=verify-full`. No MongoDB, `tls=true` no endereço.
 - **O Redis é acessado sem TLS.** Use-o em rede local confiável.
 

@@ -58,7 +58,7 @@ As duas funções já existem. Não há nada a implementar.
 
 ## Pendências das bibliotecas para a Beta
 
-- **AKDB:** testar com um servidor MySQL da Oracle, ler linha a linha, `BLOB` como bytes e TLS no Redis.
+- **AKDB:** ler linha a linha, `BLOB` como bytes e TLS no Redis.
 - **AKNET:** testar IPv6 em uma máquina que o tenha e atender várias conexões ao mesmo tempo.
 - **AKASTRO:** precessão e órbitas parabólicas e hiperbólicas.
 - **AKODE:** método implícito para problemas rígidos.

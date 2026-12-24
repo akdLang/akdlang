@@ -180,9 +180,24 @@ def postgres(d, env):
     env['AKD_PG_ERRADO'] = f'host=127.0.0.1 port={port} user=akd dbname=postgres password=errada-{password}'
 
 
+def oracle(image, home, port, password, env):
+    """MySQL of Oracle, in a container. The same cases run on it."""
+    settings = home/'senha'
+    settings.touch(0o600)
+    settings.write_text(f'MYSQL_RANDOM_ROOT_PASSWORD=1\nMYSQL_DATABASE=akd\nMYSQL_USER=akd\nMYSQL_PASSWORD={password}\n')
+    for name in ['certo.pem', 'certo.key']:
+        shutil.copy(home.parent/name, home/name)
+        shutil.chown(home/name, 999, 999)  # the user mysql of the image
+    launch(['docker', 'run', '--rm', '--network', 'host', '--env-file', str(settings), '-v', f'{home}:/certos:ro', image, f'--port={port}',
+            '--mysqlx=OFF', '--bind-address=127.0.0.1', '--ssl-cert=/certos/certo.pem', '--ssl-key=/certos/certo.key'], port, home.parent/'my.log')
+    env['AKD_MYSQL'] = f'host=127.0.0.1 port={port} user=akd dbname=akd password={password}'
+
+
 def mysql(d, env):
     port, password, home = free_port(), secrets.token_hex(16), d/'my'
     home.mkdir()
+    if os.environ.get('AKD_MYSQL_IMAGEM'):
+        return oracle(os.environ['AKD_MYSQL_IMAGEM'], home, port, password, env)
     (home/'inicio.sql').write_text("CREATE DATABASE akd CHARACTER SET utf8mb4;\n" + ' '.join(f"CREATE USER 'akd'@'{h}' IDENTIFIED BY '{password}';\nGRANT ALL ON akd.* TO 'akd'@'{h}';\n" for h in ['localhost', '127.0.0.1']))
     user = []
     for name in ['certo.pem', 'certo.key']:
