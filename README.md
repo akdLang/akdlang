@@ -20,7 +20,7 @@
 
 [Sprint 07 · REF](docs/SPRINT-07.md) · [Exemplo](examples/ref.akdl) · [Validação](docs/testes/ref.md) · [FBACK](docs/SPRINT-07.md#fback) · [Exemplo](examples/fback.akdl) · [Validação](docs/testes/fback.md)
 
-[Sprint 08 · IMPORT](docs/SPRINT-08.md) · [Exemplo](examples/import.akdl) · [Validação](docs/testes/import.md)
+[Sprint 08 · IMPORT](docs/SPRINT-08.md) · [Exemplo](examples/import.akdl) · [Validação](docs/testes/import.md) · [LIB e IMPORT_LIB](docs/SPRINT-08.md#lib-e-import_lib) · [Exemplo](examples/biblioteca.akdl) · [Validação](docs/testes/lib.md)
 
 [CORE-004 · Literais hexadecimais e binários](docs/CORE-004-O4.md) · [Exemplo](examples/literals.akdl) · [Validação](docs/testes/literals.md)
 

@@ -296,6 +296,17 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  for(const target of ['util.akdl','link.akdl'])assert.match(failing(importMain,'-o',path.join(importDir,target)),/saida igual a arquivo importado/);
  assert.equal(await fs.readFile(importUtil,'utf8'),utilText);
  pass('IMPORT output never overwrites an imported file');
+ const libUtil=path.join(importDir,'lib.akdl'),libMain=path.join(importDir,'uselib.akd');
+ await fs.writeFile(libUtil,'LIB UTIL ::\nInt Fcc_DOBRO(Int $VR_X) ::\n $VR_Y = 1;\n ret $VR_Z;\n::EFcc\n::ELIB\n');
+ await fs.writeFile(libMain,'IMPORT_LIB "lib.akdl";\nInt Fcc_MAIN() ::\n Psh >> Fcc_DOBRO(4);\n ret 0;\n::EFcc\n');
+ const realLib=await fs.realpath(libUtil);
+ assert.deepEqual(importDiags('--check-all',libMain),[[realLib,3,'$VR_Y'],[realLib,4,'$VR_Z']]);
+ assert.deepEqual(importDiags('--check-all',libUtil),[[undefined,3,'$VR_Y'],[undefined,4,'$VR_Z'],[undefined,1,'UTIL']]);
+ await fs.writeFile(libUtil,'LIB UTIL ::\nInt Fcc_DOBRO(Int $VR_X) ::\n ret 2*$VR_X;\n::EFcc\n::ELIB\n');
+ execFileSync(compiler,['--debug',libMain,'-o',importBin]);
+ assert.equal(await fs.readFile(importBin+'.lines','utf8'),'3\n4\n');
+ assert.match(failing(libMain,'-o',libUtil),/saida igual a arquivo importado/);
+ pass('LIB diagnostics debug lines and output protection');
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

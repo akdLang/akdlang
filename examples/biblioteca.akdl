@@ -1,0 +1,9 @@
+// Usa uma biblioteca escrita em akdLang. Execute na raiz do repositório:
+//   ./akdlangc examples/biblioteca.akdl -o /tmp/biblioteca && /tmp/biblioteca
+IMPORT_LIB "modulos/financeiro.akdl";
+
+Int Fcc_MAIN () ::
+    Psh >> "Juros: " >> Fcc_JUROS(1000.0, 0.10) \L;
+    Psh >> "Com desconto: " >> Fcc_DESCONTO(200.0, 0.25) \L;
+    ret 0;
+::EFcc

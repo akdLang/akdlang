@@ -1,0 +1,11 @@
+LIB FINANCEIRO ::
+
+    Double Fcc_JUROS(Double $VR_CAPITAL, Double $VR_TAXA) ::
+        ret $VR_CAPITAL * $VR_TAXA;
+    ::EFcc
+
+    Double Fcc_DESCONTO(Double $VR_VALOR, Double $VR_TAXA) ::
+        ret $VR_VALOR * (1.0 - $VR_TAXA);
+    ::EFcc
+
+::ELIB
