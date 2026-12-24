@@ -1562,6 +1562,7 @@ runpy.run_path(str(ROOT/'qa/live.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/asserts.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/arrays.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/refs.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/fback.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/names.py'))['register'](case)
 
 

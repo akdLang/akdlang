@@ -235,6 +235,23 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('REF symbols and native debug preview');
  await req('disconnect');
  adapter.dispose();
+ const fbackSource='ENUM Cor :: AZUL ::EENUM\nFBACK Int Acao(Int $VR_A, REF Int $VR_B);\nDEFINITION Idade = Int;\nInt Fcc_F(Acao $VR_F, Idade $VR_N) ::\n ret $VR_N;\n::EFcc\nInt Fcc_G(Int $VR_A, REF Int $VR_B) :: ret 1; ::EFcc\nInt Fcc_MAIN() ::\n Psh >> Fcc_F(Fcc_G,2);\n ret 0;\n::EFcc\n';
+ const fbackSymbols=symbols(fbackSource,fbackSource.indexOf(' ret $VR_N'));
+ assert.deepEqual(fbackSymbols.variables.map(v=>[v.name,v.type]),[['$VR_F','Acao'],['$VR_N','Idade']]);
+ assert.deepEqual(fbackSymbols.aliases.map(v=>[v.name,v.type,fbackSource.slice(v.offset,v.offset+v.name.length)]),[['Cor','ENUM','Cor'],['Acao','FBACK','Acao'],['Idade','Int','Idade']]);
+ const fbackPath=path.join(tmp,'fback.akd');
+ await fs.writeFile(fbackPath,fbackSource);
+ init();
+ await req('launch',{program:fbackPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:fbackPath},breakpoints:[{line:5}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_F','FBACK','<referencia>'],['$VR_N','Int','2']]);
+ pass('FBACK symbols and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

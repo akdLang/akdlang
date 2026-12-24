@@ -276,5 +276,16 @@
       "::EFcc"
     ],
     "description": "Função que altera a variável de quem chama. Use Fcc_NOME(REF variável);"
+  },
+  "akdLang FBACK type": {
+    "prefix": [
+      "fback",
+      "FBACK"
+    ],
+    "body": [
+      "FBACK ${1|Int,Double,Bool,Str,VOID|} ${2:Operacao}(Int \\$VR_${3:A}, Int \\$VR_${4:B});",
+      "$0"
+    ],
+    "description": "Assinatura de uma função recebida como parâmetro. Declare antes das funções e use Operacao $VR_F"
   }
 }

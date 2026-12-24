@@ -149,4 +149,11 @@ PASS: REF constant
 PASS: REF argument type
 PASS: REF symbols and native debug preview
 PASS akdLang REF function
-PASS: function name repeats prefix
+PASS: FBACK valid
+PASS: FBACK quoted name
+PASS: FBACK signature
+PASS: FBACK local variable
+PASS: FBACK stored
+PASS: FBACK semicolon
+PASS: FBACK symbols and native debug preview
+PASS akdLang FBACK type

@@ -1,17 +1,23 @@
 'use strict';
 const catalog=require('./catalog.json');
 const types=['Int','Float','Double','Str','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
-const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','VOID','CALL_LIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
+const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','VOID','CALL_LIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
 // Preserve positions, ignoring quoted text and comments. Single-file language.
 function mask(text){return text.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g,s=>s.replace(/[^\r\n]/g,' '));}
 function symbols(text,offset){const clean=mask(text);
  const aliases=[],values=[],structs=new Map(),bases=new Map(types.map(name=>[name,name]));
- const header=/\s*(?:CALL_LIB\s+\w+\s*;|DEFINITION\s+([A-Z]\w*)\s*=\s*([A-Z]\w*)\s*;|ENUM\s+([A-Z]\w*)\s*::([\w\s,]*)::\s*EENUM\b|(LIVE\s+)?STRUCT\s+([A-Z]\w*)\s*::([\w\s$;]*)::\s*ESTRUCT\b)/y;
+ const header=/\s*(?:CALL_LIB\s+\w+\s*;|DEFINITION\s+([A-Z]\w*)\s*=\s*([A-Z]\w*)\s*;|ENUM\s+([A-Z]\w*)\s*::([\w\s,]*)::\s*EENUM\b|(LIVE\s+)?STRUCT\s+([A-Z]\w*)\s*::([\w\s$;]*)::\s*ESTRUCT\b|FBACK\s+[A-Z]\w*\s+([A-Z]\w*)\s*\([^()]*\)\s*;)/y;
  // Fields may use a LIVE STRUCT that is declared later.
  const live=new Set([...clean.matchAll(/\bLIVE\s+STRUCT\s+([A-Z]\w*)/g)].map(x=>x[1]));
  let match;
  while((match=header.exec(clean))){
-  const [,name,base,own,list,shared,record,body]=match;
+  const [,name,base,own,list,shared,record,body,fback]=match;
+  if(fback){
+   if(bases.has(fback))continue;
+   bases.set(fback,fback);
+   aliases.push({name:fback,type:'FBACK',offset:match.index+match[0].lastIndexOf(fback,match[0].indexOf('('))});
+   continue;
+  }
   if(record){
    if(bases.has(record))continue;
    const from=match.index+match[0].indexOf('::')+2,fields=[];
