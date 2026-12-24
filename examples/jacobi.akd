@@ -1,0 +1,9 @@
+CALL_LIB AKSOLVER;
+Int Fcc_MAIN () ::
+    Matrix $VT_A[3][3] = {{10,-1,2},{-1,11,-1},{2,-1,10}};
+    Vector $VT_B[3] = {14,18,30};
+    Vector $VT_X0[3] = {0,0,0};
+    Vector $VT_X = Fcc_JACOBI($VT_A,$VT_B,$VT_X0,1e-12,1000);
+    Psh >> $VT_X \L;
+    ret 0;
+::EFcc

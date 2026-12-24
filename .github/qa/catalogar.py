@@ -1,0 +1,271 @@
+"""Adds to docs/testes the checks of a campaign that are not there yet.
+
+usage: catalogar.py CAMPAIGN THEME TITLE REVISION [NOTES]
+
+CAMPAIGN is the folder that executar.sh wrote for REVISION. The files of the
+catalog that already exist only grow: no card is changed or renumbered. What a
+card expects comes from the test, never from the output."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+out, theme, title, revision = Path(sys.argv[1]), *sys.argv[2:5]
+notes = Path(sys.argv[5]).read_text() if len(sys.argv) > 5 else ''
+docs = Path('docs/testes')
+proof = docs/'evidencias'
+# Number of the scenario: name and what it checks.
+SCENARIOS = {
+    415: ('AKSTR', 'texto Unicode, busca, troca e listas'), 416: ('AKCONVERT', 'conversões, bases e limites'), 417: ('AKFORMAT', 'formatação de números e textos'),
+    418: ('AKTIME', 'datas, fusos e durações'), 419: ('AKFILE', 'arquivos, pastas e dados binários'), 420: ('AKJSON', 'leitura, escrita e edição de JSON'),
+    421: ('AKCSV', 'leitura, escrita e edição de CSV'), 422: ('AKREGEX', 'expressões regulares'), 423: ('AKDB', 'SQLite, PostgreSQL, MySQL/MariaDB, MongoDB e Redis'),
+    424: ('AKNET', 'TCP, UDP, DNS, HTTP e HTTPS em endereços locais'), 425: ('AKCRYPTO', 'vetores publicados e recusas'), 426: ('AKSYS', 'informações do sistema e do processo'),
+    427: ('AKGEOMATH', 'geometria, coordenadas e rotações'), 428: ('AKUNIT', 'unidades e dimensões'), 429: ('AKPHYS', 'fórmulas e constantes físicas'),
+    430: ('AKASTRO', 'órbitas, coordenadas e distâncias'), 431: ('AKOPT', 'otimização e convergência'), 432: ('AKODE', 'equações diferenciais'),
+    433: ('AKFFT', 'transformadas e espectros'), 434: ('AKSIGNAL', 'sinais, janelas e filtros'), 435: ('AKPIXEL', 'imagens, filtros e formatos'),
+    436: ('IMPORT_LIB', 'protótipo C e int de 32 bits'), 437: ('Editor', 'arquivos que importam outros'), 438: ('Editor', 'bibliotecas da Sprint 09'), 439: ('Bibliotecas', 'ASan, UBSan e LeakSanitizer'),
+    440: ('Runtime', 'falhas de memória, entrada, arquivos e limites numéricos'), 441: ('Bibliotecas', 'falhas em textos, datas, arquivos e dados'), 442: ('Bibliotecas', 'domínios e limites de ciência e sinais'),
+    443: ('Bibliotecas', 'falhas de rede, bancos, criptografia e componentes'), 444: ('Compilador', 'programas inválidos, arquivos e falta de memória'),
+    445: ('AKMATH', 'arredondamento com casas decimais'), 446: ('Idiomas e comando', 'catálogos, escolha do idioma, mensagens, exec e códigos de saída')}
+# Harnesses of simulated failures, by scenario.
+FAILURES = {440: ['qa/test-falhas.c'], 441: ['qa/test-falhas-bibliotecas.c'], 442: ['qa/test-falhas-ciencia.c'], 443: ['qa/test-falhas-nativas.c'], 444: ['qa/test-comando.py', 'qa/test-falhas-compilador.cpp']}
+RUN = {'ampliada': 'python3 qa/suite.py --seed 20261215', 'editor': 'node qa/test-tools.js ./akdlangc', 'sanitizers': './testar-memoria-sanitizada.sh'}
+
+
+def fence(text, language=''):
+    ticks = '`'*max(3, 1+max((len(x) for x in re.findall('`+', text)), default=0))
+    return f'{ticks}{language}\n{text.rstrip(chr(10))}\n{ticks}'
+
+
+def quoted(text, limit=1500):
+    if isinstance(text, dict):  # the captures keep bytes in hexadecimal
+        try:
+            text = bytes.fromhex(text['hex']).decode()
+        except UnicodeDecodeError:
+            return f'em hexadecimal `{text["hex"][:limit]}`'
+    shown = json.dumps(text[:limit], ensure_ascii=False)
+    return f'`{shown}`' + (f', início de {len(text)} caracteres; o restante está na captura' if len(text) > limit else '')
+
+
+def content(data):
+    """A file of the case, as text or in hexadecimal."""
+    raw = bytes.fromhex(data['hex']) if isinstance(data, dict) else data.encode()
+    if len(raw) > 1500:
+        return f'{len(raw)} bytes, SHA-256 `{hashlib.sha256(raw).hexdigest()}`. O conteúdo está na captura.'
+    try:
+        text = raw.decode()
+        if text and all(c.isprintable() or c == '\n' for c in text):
+            return fence(text)
+    except UnicodeDecodeError:
+        pass
+    return f'Hexadecimal: `{raw.hex()}`' if raw else 'Vazio.'
+
+
+def expected(case):
+    if case['compile_error']:
+        return 'Compilação recusada, código 1' + (f', com a mensagem `{case["err"]}`.' if case['err'] else '.')
+    parts = [f'Compilação aceita, código de execução {case["rc"]}']
+    if case['number'] is not None:
+        parts.append(f'stdout com o número `{case["number"]!r}`')
+    elif case['expected'] is not None:
+        parts.append(f'stdout {quoted(case["expected"])}')
+    parts.append(f'stderr com `{case["err"].strip()}`' if case['err'] else 'stderr vazio' if case['rc'] == 0 else 'mensagem em stderr')
+    text = ', '.join(parts) + '.'
+    for name, data in case['after'].items():
+        text += f'\n\nArquivo `{name}` depois da execução:\n\n{content(data)}'
+    return text
+
+
+def suite_card(record):
+    case = record['case']
+    text = f'`stdin = {json.dumps(case["stdin"], ensure_ascii=False)}`. Arquivo principal `case.akd`:\n\n{fence(case["source"], "akdl")}'
+    for name, data in {**case['files'], **case['native']}.items():
+        text += f'\n\nArquivo `{name}`:\n\n{content(data)}'
+    got = f'Fase {record["phase"]}, código {record["code"]}, stdout {quoted(record["stdout"])}, stderr {quoted(record["stderr"])}.'
+    exact = 'Comparação exata.' if case['number'] is None else 'Margem relativa de `math.isclose` em qa/suite.py.'
+    if 'ASSERT Fcc_ABS(' in case['source']:
+        exact = 'Margem absoluta escrita em cada ASSERT do programa.'
+    return text, expected(case), got, exact
+
+
+def suite_line(group, name):
+    """Where the test is: its name in the module of the group, or the group."""
+    for file in sorted(Path('qa').rglob('*.py')):
+        lines = file.read_text().splitlines()
+        starts = [i for i, x in enumerate(lines) if re.search(rf"\(case, {group},|'LIB{group}'|check\({group},", x)]
+        if starts:
+            found = [i for i, x in enumerate(lines) if i >= starts[0] and f"'{name}'" in x]
+            return f'{file}#L{(found or starts)[0]+1}'
+    raise SystemExit(f'teste de LIB{group} ausente')
+
+
+def block(file, label, start):
+    """The code of a check that is only one PASS: from the previous one to it."""
+    lines = file.read_text().splitlines()
+    end = next(i for i, x in enumerate(lines) if label in x and re.search(r'pass\(|done\(|puts\(|group\(|printf\("PASS', x))
+    first = end
+    while first and not re.search(start, lines[first-1]):
+        first -= 1
+    return f'{file}#L{end+1}', '\n'.join(lines[first:end+1]).strip('\n')
+
+
+def failure(label):
+    """Scenario, file and name of a group of simulated failures."""
+    name = re.sub(r'^PASS FALHAS | \(\d+ verificacoes\)$', '', label)
+    for number, files in FAILURES.items():
+        for file in map(Path, files):
+            if re.search(r'''(done|group)\(["']''' + re.escape(name) + r'''["']\)|printf\("PASS FALHAS ''' + re.escape(name), file.read_text()):
+                return number, file, name
+    raise SystemExit('origem ausente: ' + label)
+
+
+groups = {}
+suite = {'PASS: '+r['case']['cat']+'/'+r['case']['name']: r for r in map(json.loads, (out/'suite.jsonl').read_text().splitlines())}
+for log in RUN:
+    known = Counter(x for x in (proof/(log+'.txt')).read_text().splitlines() if x.startswith('PASS'))
+    for label in (out/(log+'.log')).read_text().splitlines():
+        if not label.startswith('PASS'):
+            continue
+        if known[label]:
+            known[label] -= 1
+            continue
+        if log == 'ampliada':
+            number = int(re.match(r'PASS: LIB(\d+)/', label)[1])
+        elif 'FALHAS textos de terceiros' in label:
+            number = 446
+        elif label.startswith('PASS FALHAS '):
+            number = failure(label)[0]
+        elif label.startswith('PASS IDIOMAS '):
+            number = 446
+        else:
+            number = 439 if log == 'sanitizers' else 437 if 'MODULES' in label else 438
+        groups.setdefault(number, []).append((log, label))
+    if +known:
+        raise SystemExit(f'{log}: verificações ausentes da campanha: {+known}')
+
+table = proof/'rastreabilidade.tsv'
+rows = table.read_text().splitlines()
+last = max(int(x.split('\t')[1][3:]) for x in rows[1:])
+before = len(rows)-1
+index, captures = [], []
+for number in sorted(groups):
+    scenario = f'CEN-{number}'
+    name, what = SCENARIOS[number]
+    page = docs/'cenarios'/(scenario+'.md')
+    if page.exists():
+        raise SystemExit(f'{scenario} já existe')
+    cards = [f'# {scenario} · {name} · {what}\n']
+    for log, label in groups[number]:
+        last += 1
+        case = f'CT-{last}'
+        short = re.sub(r'^PASS:? ?(LIB\d+/)?', '', label)
+        with (proof/(log+'.txt')).open('a') as stream:
+            stream.write(label+'\n')
+        line = len((proof/(log+'.txt')).read_text().splitlines())
+        if log == 'ampliada':
+            record = suite[label]
+            code = suite_line(number, short)
+            given, wanted, got, margin = suite_card(record)
+        else:
+            if log == 'editor':
+                file = Path('qa/test-modules.js' if number == 437 else 'qa/test-libraries.js')
+                code, source = block(file, short, r"pass\('|module\.exports")
+                given = 'Trecho do teste, em pasta temporária:\n\n'+fence(source, 'js')
+            elif label.startswith('PASS FALHAS '):
+                _, file, key = failure(label)
+                code, source = block(file, key, r'done\("|^group\(|^static void|^extern "C" int __wrap|^int main')
+                given = 'Trecho do teste, com o código do produto compilado com ASan e UBSan:\n\n'+fence(source, {'.c': 'c', '.cpp': 'cpp', '.py': 'python'}[file.suffix])
+            elif label.startswith('PASS IDIOMAS '):
+                file = Path('qa/test-idiomas.py')
+                key = re.sub(r'^PASS IDIOMAS | \(\d+ verificacoes\)$', '', label)
+                code, source = block(file, f"group('{key}')", r'^group\(')
+                given = 'Trecho do teste, com o compilador instrumentado com ASan e UBSan:\n\n'+fence(source, 'python')
+            else:
+                file = Path('qa/test-libraries-sanitized.c')
+                key = short.removeprefix('LIBS ')
+                code, source = block(file, key, r'done\("|^static void|^int main')
+                given = 'Trecho do teste, compilado com ASan e UBSan:\n\n'+fence(source, 'c')
+            wanted = 'Todas as asserções do trecho verdadeiras' + ('.' if log != 'sanitizers' else ', sem erro de memória ou comportamento indefinido.' if re.search('FALHAS|IDIOMAS', label) else ', sem erro de memória, comportamento indefinido ou vazamento.')
+            got = f'Asserções conjuntas aprovadas, registro {quoted(label)}. O teste só emite PASS ou encerra com erro.'
+            margin = 'A que consta no trecho.'
+            record = {'name': label, 'source': source}
+        captures.append(json.dumps(record, ensure_ascii=False))
+        path, at = code.split('#')
+        capture = f'{theme}.jsonl#L{len(captures)}'
+        cards.append(f'''## {case}
+
+{scenario} · {log} · `{short}` · Status **Aprovado**
+
+- Descrição · {name} · {short}
+- Funcionalidade · akdLang · {name}
+- Objetivo · Conferir {what}, em `{short}`.
+- Pré-condições · Linux x86-64, GCC, GMP, Python 3, Node.js, componentes de docs/SPRINT-09.md e compilação isolada de `{revision}`.
+- Reprodução · `./build.sh` e `{RUN[log]}`. Procure `{label}`.
+- Código · [{code}](../../../{path}#{at})
+- Evidências · [{log}.txt#L{line}](../evidencias/{log}.txt#L{line}) e [{capture}](../evidencias/{capture})
+- Tolerância · {margin}
+
+### Entrada
+
+{given}
+
+### Saída esperada
+
+{wanted}
+
+### Saída obtida
+
+{got}
+''')
+        rows.append('\t'.join([scenario, case, f'cenarios/{scenario}.md#{case.lower()}', code, f'{log}.txt#L{line}', capture]))
+        index.append(f'| [{case}](cenarios/{scenario}.md#{case.lower()}) | {scenario} | {log} | `{short}` |')
+    page.write_text('\n'.join(cards))
+if not captures:
+    raise SystemExit('nenhuma verificação nova')
+table.write_text('\n'.join(rows)+'\n')
+(proof/(theme+'.jsonl')).write_text('\n'.join(captures)+'\n')
+with (docs/'indice.md').open('a') as stream:
+    stream.write('\n'.join(index)+'\n')
+
+dots = lambda n: f'{n:,}'.replace(',', '.')
+total, scenarios = len(rows)-1, len({x.split('\t')[0] for x in rows[1:]})
+first = last-len(captures)+1
+anchor = re.sub(r'[^\w\s-]', '', title.lower()).replace(' ', '-')
+readme = docs/'README.md'
+text, changed = re.subn(r'^\*\*[\d.]+ cenários e [\d.]+ verificações\.\*\*', f'**{dots(scenarios)} cenários e {dots(total)} verificações.** [{title}](#{anchor}) acrescenta {len(captures)} casos à base de {dots(before)}.', readme.read_text(), count=1, flags=re.M)
+if changed != 1:
+    raise SystemExit('total ausente em docs/testes/README.md')
+listing = '\n'.join(f'- [CEN-{n} · {SCENARIOS[n][0]} · {SCENARIOS[n][1]}](cenarios/CEN-{n}.md) · {len(groups[n])}' for n in sorted(groups))
+readme.write_text(text.rstrip('\n')+f'\n\n## {title}\n\n[Relatório]({theme}.md) · [Capturas](evidencias/{theme}.jsonl)\n\n{listing}\n')
+
+metrics = {}
+for which in ('base', 'pr'):
+    report = json.loads((out/f'cobertura-{which}'/'resumo.json').read_text())
+    for key, source in (('depois', 'akdlangc.cpp'), ('runtime', 'runtime.c')):
+        for kind, prefix in (('linhas', 'Lines executed'), ('branches', 'Taken at least once')):
+            metrics[f'{source} {kind}', which] = float(re.search(rf'^{prefix}:([0-9.]+)%', report[key], re.M)[1])
+names = [k for k, which in metrics if which == 'base']
+percent = lambda v: f'{v:.2f}%'.replace('.', ',')
+coverage = '| Cobertura | Base | Esta entrega |\n|---|---:|---:|\n'+'\n'.join(f'| {k} | {percent(metrics[k, "base"])} | {percent(metrics[k, "pr"])} |' for k in names)
+cases = '| Cenário | Casos | O que confere |\n|---|---:|---|\n'+'\n'.join(f'| [CEN-{n}](cenarios/CEN-{n}.md) · {SCENARIOS[n][0]} | {len(groups[n])} | {SCENARIOS[n][1].capitalize() if SCENARIOS[n][1][0].islower() else SCENARIOS[n][1]} |' for n in sorted(groups))
+(docs/(theme+'.md')).write_text(f'''# {title} · Evidências
+
+Compilação isolada de `{revision}`, com {dots(before)} verificações antes desta entrega. As [capturas](evidencias/{theme}.jsonl) vão de CT-{first} a CT-{last}. O [catálogo](README.md#{anchor}) passa a {dots(total)} verificações em {dots(scenarios)} cenários. Consulte a [rastreabilidade](evidencias/rastreabilidade.tsv).
+
+{cases}
+
+{coverage}
+
+{notes}'''.rstrip('\n')+'\n')
+drops = [k for k in names if metrics[k, 'pr'] < metrics[k, 'base']]
+if drops:
+    print('Quedas de cobertura que exigem relatório em docs/testes/cobertura:', drops)
+
+sums = proof/'SHA256SUMS'
+digests = dict(reversed(x.split('  ', 1)) for x in sums.read_text().splitlines())
+for name in ['ampliada.txt', 'editor.txt', 'sanitizers.txt', 'rastreabilidade.tsv', theme+'.jsonl']:
+    digests[name] = hashlib.sha256((proof/name).read_bytes()).hexdigest()
+sums.write_text(''.join(f'{v}  {k}\n' for k, v in digests.items()))
+print(f'CT-{first} a CT-{last}: {total} verificações em {scenarios} cenários')

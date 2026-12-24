@@ -1,0 +1,47 @@
+/* LIVE STRUCT compartilha a instância. Declarar a variável cria o objeto. */
+LIVE STRUCT Particula ::
+    Double $VR_X;
+    Double $VR_Y;
+    Double $VR_Z;
+    Double $VR_MASSA;
+::ESTRUCT
+
+/* Dois tipos podem apontar um para o outro. */
+LIVE STRUCT Planeta ::
+    Str $VR_NOME;
+    Satelite $VR_LUA;
+    Vector $VT_POSICAO;
+::ESTRUCT
+
+LIVE STRUCT Satelite ::
+    Str $VR_NOME;
+    Planeta $VR_ORBITA;
+::ESTRUCT
+
+VOID Fcc_MOVE(Particula $VR_P, Double $VR_DX) ::
+    $VR_P.$VR_X += $VR_DX;
+::EFcc
+
+Int Fcc_MAIN () ::
+    Particula $VR_A;
+    Particula $VR_B = $VR_A;
+    $VR_B.$VR_X = 10;
+    Fcc_MOVE($VR_A, 5);
+    Psh >> $VR_A.$VR_X >> " " >> $VR_B.$VR_X >> " " >> ($VR_A == $VR_B) \L;
+
+    Particula $VR_C = NULL;
+    IF $VR_C == NULL ::
+        Psh >> "sem partícula" \L;
+    ::EIF
+
+    Planeta $VR_TERRA;
+    Satelite $VR_LUA;
+    Vector $VT_P[3] = {1, 0, 0};
+    $VR_TERRA.$VR_NOME = "Terra";
+    $VR_TERRA.$VT_POSICAO = $VT_P;
+    $VR_LUA.$VR_NOME = "Lua";
+    $VR_TERRA.$VR_LUA = $VR_LUA;
+    $VR_LUA.$VR_ORBITA = $VR_TERRA;
+    Psh >> $VR_TERRA.$VR_LUA.$VR_NOME >> " orbita " >> $VR_LUA.$VR_ORBITA.$VR_NOME >> " em " >> $VR_TERRA.$VT_POSICAO[0] \L;
+    ret 0;
+::EFcc

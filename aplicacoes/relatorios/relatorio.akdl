@@ -1,0 +1,128 @@
+// Gerador de relatórios: agrupa um CSV e resume uma coluna numérica.
+//   relatorio dados.csv COLUNA_GRUPO COLUNA_VALOR saida.md [SEPARADOR]
+// Grava uma tabela em Markdown e, na tela, o resumo.
+CALL_LIB AKSYS;
+CALL_LIB AKCSV;
+CALL_LIB AKCONVERT;
+CALL_LIB AKSTAT;
+CALL_LIB AKTRIX;
+CALL_LIB AKFORMAT;
+CALL_LIB AKSTR;
+CALL_LIB AKFILE;
+
+LIVE STRUCT Grupo ::
+    Str $VR_NOME;
+    Int $VR_N;
+    Double $VR_SOMA;
+    Double $VR_MENOR;
+    Double $VR_MAIOR;
+    Grupo $VR_PROXIMO;
+::ESTRUCT
+
+// Em ordem alfabética. Devolve o início da lista.
+Grupo Fcc_SOMAR(Grupo $VR_INICIO, Str $VR_NOME, Double $VR_X) ::
+    Grupo $VR_ANTES = NULL;
+    Grupo $VR_G = $VR_INICIO;
+    WHILE $VR_G != NULL ::
+        IF Fcc_STRCMP($VR_G.$VR_NOME, $VR_NOME) >= 0 ::
+            BREAK;
+        ::EIF
+        $VR_ANTES = $VR_G;
+        $VR_G = $VR_G.$VR_PROXIMO;
+    ::EWHILE
+    Bool $VR_ACHOU = FALSE;
+    IF $VR_G != NULL ::
+        $VR_ACHOU = $VR_G.$VR_NOME == $VR_NOME;
+    ::EIF
+    IF !$VR_ACHOU ::
+        Grupo $VR_NOVO; // declarar cria o objeto
+        $VR_NOVO.$VR_NOME = $VR_NOME;
+        $VR_NOVO.$VR_MENOR = $VR_X;
+        $VR_NOVO.$VR_MAIOR = $VR_X;
+        $VR_NOVO.$VR_PROXIMO = $VR_G;
+        IF $VR_ANTES == NULL ::
+            $VR_INICIO = $VR_NOVO;
+        ELSE ::
+            $VR_ANTES.$VR_PROXIMO = $VR_NOVO;
+        ::EIF
+        $VR_G = $VR_NOVO;
+    ::EIF
+    $VR_G.$VR_N++;
+    $VR_G.$VR_SOMA += $VR_X;
+    IF $VR_X < $VR_G.$VR_MENOR ::
+        $VR_G.$VR_MENOR = $VR_X;
+    ::EIF
+    IF $VR_X > $VR_G.$VR_MAIOR ::
+        $VR_G.$VR_MAIOR = $VR_X;
+    ::EIF
+    ret $VR_INICIO;
+::EFcc
+
+Str Fcc_CELULA(Double $VR_X) ::
+    ret " " + Fcc_PADLEFT(Fcc_FMTNUM($VR_X, 2, ",", "."), 12, " ") + " |";
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_ARGS = Fcc_ARGCOUNT();
+    IF $VR_ARGS != 4 && $VR_ARGS != 5 ::
+        Psh >> "Uso: relatorio dados.csv COLUNA_GRUPO COLUNA_VALOR saida.md [SEPARADOR]" \L;
+        ret 1;
+    ::EIF
+    Str $VR_SEP = ",";
+    IF $VR_ARGS == 5 ::
+        $VR_SEP = Fcc_ARG(4);
+        IF Fcc_STRBYTES($VR_SEP) != 1 || $VR_SEP == "\"" ::
+            Psh >> "Separador invalido" \L;
+            ret 1;
+        ::EIF
+    ::EIF
+    Csv $VR_T = Fcc_CSVREAD(Fcc_ARG(0), $VR_SEP, TRUE);
+    IF $VR_T == NULL ::
+        Psh >> "Erro: " >> Fcc_CSVERR() \L;
+        ret 1;
+    ::EIF
+    Int $VR_CG = Fcc_CSVCOLUMN($VR_T, Fcc_ARG(1));
+    Int $VR_CV = Fcc_CSVCOLUMN($VR_T, Fcc_ARG(2));
+    IF $VR_CG < 0 || $VR_CV < 0 ::
+        Psh >> "Coluna inexistente" \L;
+        ret 1;
+    ::EIF
+    Int $VR_N = Fcc_CSVROWS($VR_T);
+    IF $VR_N < 1 || $VR_N > 8192 ::
+        Psh >> "Use de 1 a 8192 linhas" \L;
+        ret 1;
+    ::EIF
+    Grupo $VR_LISTA = NULL;
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < $VR_N; $VR_I++ ::
+        IF !Fcc_CANDOUBLE(Fcc_CSVCELL($VR_T, $VR_I, $VR_CV)) ::
+            Psh >> "Linha " >> $VR_I + 2 >> ": valor nao numerico: " >> Fcc_CSVCELL($VR_T, $VR_I, $VR_CV) \L;
+            ret 1;
+        ::EIF
+        $VR_LISTA = Fcc_SOMAR($VR_LISTA, Fcc_CSVCELL($VR_T, $VR_I, $VR_CG), Fcc_CSVDOUBLE($VR_T, $VR_I, $VR_CV));
+    ::EFOR
+    Vector $VT_X[1];
+    $VT_X = Fcc_CSVVECTOR($VR_T, $VR_CV);
+
+    File $VR_F = Fcc_OPEN(Fcc_ARG(3), "w");
+    IF $VR_F == NULL ::
+        Psh >> "Nao foi possivel gravar " >> Fcc_ARG(3) \L;
+        ret 1;
+    ::EIF
+    Fcc_WRITE($VR_F, "# " + Fcc_ARG(2) + " por " + Fcc_ARG(1) + "\n\n");
+    Fcc_WRITE($VR_F, "| " + Fcc_ARG(1) + " | Registros | Soma | Média | Menor | Maior |\n|---|---:|---:|---:|---:|---:|\n");
+    Grupo $VR_G = $VR_LISTA;
+    Int $VR_GRUPOS = 0;
+    WHILE $VR_G != NULL ::
+        Fcc_WRITE($VR_F, "| " + Fcc_STRREPLACE($VR_G.$VR_NOME, "|", "\\|") + " | " + Str($VR_G.$VR_N) + " |" + Fcc_CELULA($VR_G.$VR_SOMA) + Fcc_CELULA($VR_G.$VR_SOMA/$VR_G.$VR_N) + Fcc_CELULA($VR_G.$VR_MENOR) + Fcc_CELULA($VR_G.$VR_MAIOR) + "\n");
+        $VR_GRUPOS++;
+        $VR_G = $VR_G.$VR_PROXIMO;
+    ::EWHILE
+    Fcc_CLOSE($VR_F);
+    Psh >> $VR_N >> " registros em " >> $VR_GRUPOS >> " grupos" \L;
+    Psh >> "Soma    " >> Fcc_FMTNUM(Fcc_SUM($VT_X), 2, ",", ".") \L;
+    Psh >> "Media   " >> Fcc_FMTNUM(Fcc_MEAN($VT_X), 2, ",", ".") \L;
+    Psh >> "Mediana " >> Fcc_FMTNUM(Fcc_MEDIAN($VT_X), 2, ",", ".") \L;
+    Psh >> "Desvio  " >> Fcc_FMTNUM(Fcc_STDDEV($VT_X), 2, ",", ".") \L;
+    ret 0;
+::EFcc

@@ -1,0 +1,16 @@
+// Usa Unidade e Fcc_CONVERTER, então importa o arquivo que os declara.
+// O caminho é relativo a este arquivo.
+IMPORT "unidades.akdl";
+
+STRUCT Retangulo ::
+    Double $VR_LARGURA;
+    Double $VR_ALTURA;
+::ESTRUCT
+
+Double Fcc_AREA(Retangulo $VR_R) ::
+    ret $VR_R.$VR_LARGURA * $VR_R.$VR_ALTURA;
+::EFcc
+
+Double Fcc_AREA_EM(Retangulo $VR_R, Unidade $VR_U) ::
+    ret Fcc_CONVERTER($VR_R.$VR_LARGURA, $VR_U) * Fcc_CONVERTER($VR_R.$VR_ALTURA, $VR_U);
+::EFcc

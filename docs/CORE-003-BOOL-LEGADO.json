@@ -1,0 +1,202 @@
+[
+  {
+    "id": "LEG-01",
+    "caso": "literal",
+    "fonte": "Int Fcc_MAIN() ::\nPsh >> (TRUE + TRUE);\nret 0;\n::EFcc\n",
+    "esperado": "2",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "2",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-02",
+    "caso": "negacao",
+    "fonte": "Int Fcc_MAIN() ::\nPsh >> (-TRUE);\nret 0;\n::EFcc\n",
+    "esperado": "-1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "-1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-03",
+    "caso": "atribuicao",
+    "fonte": "Int Fcc_MAIN() ::\nInt $VR_X=10>5; Psh >> $VR_X;\nret 0;\n::EFcc\n",
+    "esperado": "1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-04",
+    "caso": "misto",
+    "fonte": "Int Fcc_MAIN() ::\nPsh >> ((10>5)+0.25);\nret 0;\n::EFcc\n",
+    "esperado": "1.25",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1.25",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-05",
+    "caso": "resto",
+    "fonte": "Int Fcc_MAIN() ::\nPsh >> ((10>5)%2);\nret 0;\n::EFcc\n",
+    "esperado": "1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-06",
+    "caso": "encadeada",
+    "fonte": "Int Fcc_MAIN() ::\nPsh >> (3<2<1);\nret 0;\n::EFcc\n",
+    "esperado": "1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-07",
+    "caso": "curto_e",
+    "fonte": "Int Fcc_MAIN() ::\nPsh >> (FALSE && (1/0));\nret 0;\n::EFcc\n",
+    "esperado": "0",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "0",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-08",
+    "caso": "curto_ou",
+    "fonte": "Int Fcc_MAIN() ::\nPsh >> (TRUE || (1/0));\nret 0;\n::EFcc\n",
+    "esperado": "1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-09",
+    "caso": "nan",
+    "fonte": "Int Fcc_MAIN() ::\nIF 0.0/0.0 :: Psh >> 1; ::EIF\nret 0;\n::EFcc\n",
+    "esperado": "1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-10",
+    "caso": "indice",
+    "fonte": "Int Fcc_MAIN() ::\nInt $VR_A[2]={7,9}; Psh >> $VR_A[10>5];\nret 0;\n::EFcc\n",
+    "esperado": "9",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "9",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-11",
+    "caso": "vetor",
+    "fonte": "Int Fcc_MAIN() ::\nVector $VT_V[2]={FALSE,TRUE}; Psh >> $VT_V[TRUE];\nret 0;\n::EFcc\n",
+    "esperado": "1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-12",
+    "caso": "texto",
+    "fonte": "Int Fcc_MAIN() ::\nPsh >> ((\"a\"==\"a\")+1);\nret 0;\n::EFcc\n",
+    "esperado": "2",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "2",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-13",
+    "caso": "arquivo",
+    "fonte": "Int Fcc_MAIN() ::\nFile $VR_H=NULL; Psh >> ($VR_H==NULL);\nret 0;\n::EFcc\n",
+    "esperado": "1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-14",
+    "caso": "abs",
+    "fonte": "CALL_LIB AKMATH;\nInt Fcc_MAIN() ::\nPsh >> (Fcc_ABS(TRUE)%2);\nret 0;\n::EFcc\n",
+    "esperado": "1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-15",
+    "caso": "parametro",
+    "fonte": "Int Fcc_F(Int $VR_I) :: ret $VR_I+1; ::EFcc\nInt Fcc_MAIN() ::\nPsh >> (Fcc_F(4>2));\nret 0;\n::EFcc\n",
+    "esperado": "2",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "2",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-16",
+    "caso": "retorno",
+    "fonte": "Int Fcc_F(Int $VR_I) :: ret $VR_I>0; ::EFcc\nInt Fcc_MAIN() ::\nPsh >> (Fcc_F(3));\nret 0;\n::EFcc\n",
+    "esperado": "1",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "1",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-17",
+    "caso": "iteracoes",
+    "fonte": "CALL_LIB AKSOLVER; Double Fcc_F(Double $VR_X) :: ret $VR_X; ::EFcc\nInt Fcc_MAIN() ::\nPsh >> (Fcc_NEWTON(\"Fcc_F\",0.0,1e-8,TRUE));\nret 0;\n::EFcc\n",
+    "esperado": "0",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "0",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-18",
+    "caso": "trapezios",
+    "fonte": "CALL_LIB AKFLUX; Double Fcc_F(Double $VR_X) :: ret $VR_X; ::EFcc\nInt Fcc_MAIN() ::\nPsh >> (Fcc_TRAPEZOID(\"Fcc_F\",0.0,1.0,TRUE));\nret 0;\n::EFcc\n",
+    "esperado": "0.5",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "0.5",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-19",
+    "caso": "while",
+    "fonte": "Int Fcc_MAIN() ::\nInt $VR_I=2; WHILE $VR_I :: Psh >> $VR_I; $VR_I--; ::EWHILE\nret 0;\n::EFcc\n",
+    "esperado": "21",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "21",
+    "stderr": ""
+  },
+  {
+    "id": "LEG-20",
+    "caso": "for",
+    "fonte": "Int Fcc_MAIN() ::\nFOR Int $VR_I=2; $VR_I; $VR_I-- :: Psh >> $VR_I; ::EFOR\nret 0;\n::EFcc\n",
+    "esperado": "21",
+    "rc_compilador": 0,
+    "rc_programa": 0,
+    "stdout": "21",
+    "stderr": ""
+  }
+]

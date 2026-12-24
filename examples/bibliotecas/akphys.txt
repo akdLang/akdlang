@@ -1,0 +1,3 @@
+alcance 40.79 m
+velocidade terminal 42.8 m/s
+c = 299792458 m/s

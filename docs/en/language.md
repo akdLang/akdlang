@@ -1,0 +1,223 @@
+# Language reference
+
+akdLang is procedural, compiled and statically typed. It is case-sensitive. Source files are UTF-8, with the extension `.akdl`; `.akd` is also accepted.
+
+## Structure of a file
+
+In this order: `CALL_LIB`, `IMPORT` and `IMPORT_LIB`; then `DEFINITION`, `ENUM`, `STRUCT` and `FBACK`; then the functions. `Int Fcc_MAIN()` takes no parameters and is where the program starts.
+
+Comments are `// to the end of the line` and `/* in a block */`. Blocks of comments do not nest.
+
+## Types
+
+| Type | Content |
+|---|---|
+| `Int` | 64-bit signed integer. Overflow stops the program |
+| `Double`, `Float` | IEEE 754, with 64 and 32 bits |
+| `Bool` | `TRUE` or `FALSE`. `Psh` shows 1 or 0 |
+| `Byte` | 0 to 255 |
+| `Char` | One Unicode character, such as `'ç'` |
+| `Str` | UTF-8 text |
+| `Vector`, `Matrix` | `Double` elements, up to 8192 |
+| `File`, `Complex`, `BigInt`, `BigRat` and others | Created by the libraries |
+
+Literals: `42`, `0xFF`, `0b1010`, `3.14`, `1.2e-3`, `"text"`, `'c'`, `TRUE`, `FALSE`, `NULL`, `PI` and `E`. In texts, use `\n`, `\t`, `\"` and `\\`; `\L` after `Psh` ends the line.
+
+Convert with the name of the type: `Int(3.0)`, `Double("2.5")`, `Str(7)`, `Byte(255)`. A conversion that does not fit stops the program. **Storing a `Double` in an `Int` drops the decimal part without a warning**: `Int $VR_X = 2.7;` stores 2.
+
+`CONST` gives a name to a literal, inside a function. `DEFINITION` gives another name to a type.
+
+## Names
+
+| Prefix | For |
+|---|---|
+| `Fcc_` | Functions |
+| `$VR_` | Variables, arrays and fields |
+| `$VT_` | `Matrix` and `Vector`, in upper case |
+
+## Operators
+
+From the first applied to the last:
+
+| Operators | Meaning |
+|---|---|
+| `!` `-` | Not, negative |
+| `*` `/` `%` | Product, division, remainder |
+| `+` `-` | Sum, difference. `+` also joins two `Str` |
+| `<` `<=` `>` `>=` | Order |
+| `==` `!=` | Equality |
+| `&&` | And |
+| <code>&#124;&#124;</code> | Or |
+
+`=`, `+=`, `-=`, `*=`, `/=`, `%=`, `++` and `--` are statements, not expressions. **The division of two `Int` is an `Int`**: `7/2` is 3 and `7/2.0` is 3.5. A division of `Int` by zero stops the program.
+
+```akdlang
+Int Fcc_MAIN() ::
+    CONST Int $VR_LIMIT = 10;
+    Int $VR_A = 0x0F;
+    $VR_A -= $VR_LIMIT;
+    Psh >> 7/2 >> " " >> 7/2.0 >> " " >> 7 % 2 >> " " >> $VR_A >> " " >> "ab" + "cd" >> " " >> Int(3.0) \L;
+    ret 0;
+::EFcc
+```
+```output
+3 3.5 1 5 abcd 3
+```
+
+## Decisions and loops
+
+```akdlang
+ENUM Color ::
+    RED,
+    GREEN,
+    BLUE
+::EENUM
+
+Int Fcc_MAIN() ::
+    Color $VR_C = GREEN;
+    SWITCH $VR_C ::
+        CASE RED, GREEN ::
+            Psh >> "warm or green" \L;
+        ::ECASE
+        DEFAULT ::
+            Psh >> "other" \L;
+        ::ECASE
+    ::ESWITCH
+
+    Int $VR_N = 3;
+    WHILE TRUE ::
+        $VR_N--;
+        IF $VR_N == 1 ::
+            CONTINUE;
+        ::EIF
+        IF $VR_N < 0 ::
+            BREAK;
+        ::EIF
+        Psh >> $VR_N >> " ";
+    ::EWHILE
+
+    DO ::
+        $VR_N++;
+    ::EDO WHILE $VR_N < 5;
+    Psh >> $VR_N \L;
+    ret 0;
+::EFcc
+```
+```output
+warm or green
+2 0 5
+```
+
+`SWITCH` accepts `Int`, `Char` and `ENUM`. A case never falls into the next one.
+
+## Functions
+
+A function returns a value with `ret`. `VOID` is for a function that returns none. Arguments are copies; `REF`, in the declaration and in the call, lets the function change the variable. A whole array is always shared.
+
+```akdlang
+VOID Fcc_SWAP(REF Int $VR_A, REF Int $VR_B) ::
+    Int $VR_T = $VR_A;
+    $VR_A = $VR_B;
+    $VR_B = $VR_T;
+::EFcc
+
+Int Fcc_TOTAL(Int $VR_LIST[]) ::
+    Int $VR_S = 0;
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < Fcc_LEN($VR_LIST); $VR_I++ ::
+        $VR_S += $VR_LIST[$VR_I];
+    ::EFOR
+    ret $VR_S;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_X = 1;
+    Int $VR_Y = 2;
+    Fcc_SWAP(REF $VR_X, REF $VR_Y);
+    Int $VR_L[3] = {10, 20, 30};
+    Psh >> $VR_X >> $VR_Y >> " " >> Fcc_TOTAL($VR_L) \L;
+    ret 0;
+::EFcc
+```
+```output
+21 60
+```
+
+`FBACK` declares the form of a function that another one receives:
+
+```akdlang
+FBACK Double Rule(Double $VR_X);
+
+Double Fcc_HALF(Double $VR_X) ::
+    ret $VR_X/2;
+::EFcc
+
+Double Fcc_TWICE(Rule $VR_F, Double $VR_X) ::
+    ret $VR_F($VR_F($VR_X));
+::EFcc
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_TWICE(Fcc_HALF, 10) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.5
+```
+
+## Arrays
+
+`Int $VR_A[10];` and `Double $VR_T[3][4];` hold numbers in one or two dimensions, starting at 0. The size can be an `Int` expression. An index outside the array stops the program.
+
+## Structures
+
+A variable of a `STRUCT` is a value: an assignment copies it. A variable of a `LIVE STRUCT` is a reference: an assignment shares the same object. Declaring the variable creates the object; to start with none, write `= NULL`.
+
+```akdlang
+STRUCT Point ::
+    Int $VR_X;
+::ESTRUCT
+
+LIVE STRUCT Node ::
+    Int $VR_VALUE;
+    Node $VR_NEXT;
+::ESTRUCT
+
+Int Fcc_MAIN() ::
+    Point $VR_P;
+    $VR_P.$VR_X = 1;
+    Point $VR_Q = $VR_P;
+    $VR_Q.$VR_X = 9;
+
+    Node $VR_FIRST;
+    $VR_FIRST.$VR_VALUE = 1;
+    Node $VR_SAME = $VR_FIRST;
+    $VR_SAME.$VR_VALUE = 9;
+    Psh >> $VR_P.$VR_X >> $VR_FIRST.$VR_VALUE >> " " >> ($VR_FIRST.$VR_NEXT == NULL) \L;
+    ret 0;
+::EFcc
+```
+```output
+19 1
+```
+
+## Checks
+
+`ASSERT condition, "message";` stops the program with exit code 2 when the condition is false. The message is a literal text.
+
+## More than one file
+
+`IMPORT "file.akdl";` brings the functions and types of another file. `IMPORT_LIB "file.akdl";` brings a library, which is a file whose functions are inside `LIB NAME :: … ::ELIB`. The path is relative to the file that imports. Each file imports directly what it uses, without cycles. There is a complete library in [aplicacoes/biblioteca-propria](../../aplicacoes/biblioteca-propria/boletim.akdl).
+
+`IMPORT_LIB` also declares functions of a compiled `.so` library: see [examples/nativa.akdl](../../examples/nativa.akdl).
+
+## Memory
+
+Texts, matrices and other objects are released automatically. Close files with `Fcc_CLOSE` and connections with `Fcc_DBCLOSE` or `Fcc_NETCLOSE`.
+
+## Exit codes of a program
+
+| Code | Meaning |
+|---|---|
+| The value of `ret` in `Fcc_MAIN` | Normal end |
+| 2 | A runtime error: the message and the source line go to standard error |

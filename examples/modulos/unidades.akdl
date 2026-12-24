@@ -1,0 +1,6 @@
+ENUM Unidade :: CENTIMETRO, METRO ::EENUM
+
+Double Fcc_CONVERTER(Double $VR_CM, Unidade $VR_U) ::
+    IF $VR_U == METRO :: ret $VR_CM / 100; ::EIF
+    ret $VR_CM;
+::EFcc

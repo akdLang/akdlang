@@ -1,0 +1,17 @@
+// Raiz quadrada inteira, com as condicoes conferidas por ASSERT.
+Int Fcc_RAIZ(Int $VR_N) ::
+    ASSERT $VR_N >= 0, "N nao pode ser negativo";
+    Int $VR_R = 0;
+    WHILE ($VR_R + 1) * ($VR_R + 1) <= $VR_N ::
+        $VR_R++;
+    ::EWHILE
+    ASSERT $VR_R * $VR_R <= $VR_N;
+    ret $VR_R;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RAIZ(17) \L;
+    // Encerra com o codigo 2 e a linha 3, onde esta o ASSERT.
+    Psh >> Fcc_RAIZ(-1) \L;
+    ret 0;
+::EFcc

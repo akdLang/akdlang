@@ -1,0 +1,2 @@
+periodo 92.4 min
+impulsos 2399 e 1457 m/s

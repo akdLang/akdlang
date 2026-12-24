@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Run from the repository root. Both revisions come from Git, never the working tree.
+set -euo pipefail
+export LC_ALL=C PYTHONUTF8=1
+base=$(git rev-parse --verify "$1^{commit}")
+tested=$(git rev-parse HEAD)
+out=$(realpath -m "$2")
+mkdir "$out"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+{
+  printf 'base=%s\nhead=%s\ntested=%s\nrun=%s\nattempt=%s\n' "$base" "${HEAD_SHA:-$tested}" "$tested" "${GITHUB_RUN_ID:-local}" "${GITHUB_RUN_ATTEMPT:-1}"
+  python3 --version
+  node --version
+  gcc --version
+  gcov --version
+} > "$out/revisao.txt"
+test "$tested" = "${GITHUB_SHA:-$tested}"
+for which in base pr; do
+  revision=$base
+  if [[ $which == pr ]]; then revision=$tested; fi
+  mkdir "$tmp/$which"
+  git archive "$revision" -- . ':(exclude)qa-results' | tar -x -C "$tmp/$which"
+done
+git diff --name-only "$base" "$tested" > "$out/alteracoes.txt"
+cd "$tmp/pr"
+status=0
+run() {
+  local log=$1
+  shift
+  echo "Executando $log"
+  if ! "$@" > "$out/$log.log" 2>&1; then
+    tail -n 25 "$out/$log.log"
+    status=1
+  fi
+}
+# Never fall back to the checked-in compiler if the build fails.
+./build.sh > "$out/build.log" 2>&1 || { cat "$out/build.log"; exit 1; }
+sha256sum akdlangc > "$out/binario.sha256"
+run regressao ./testar-regressao.sh
+run ampliada python3 .github/qa/capturar.py qa/suite.py "$out" --seed 20261215 --report "$out/ampliada"
+run memoria python3 .github/qa/capturar.py qa/test-memory.py "$out"
+run editor ./testar-ferramentas.sh
+run sanitizers ./testar-memoria-sanitizada.sh
+run estresse env AKDLANG_GC_STRESS=1 python3 qa/suite.py --seed 20261215 --report "$out/estresse"
+# Deliveries of the Sprint 10. Each one ends with an error if a check fails.
+run idiomas sh -c 'python3 idiomas/gerar.py --check && python3 qa/test-idiomas.py ./akdlangc'
+run aplicacoes python3 aplicacoes/testar.py ./akdlangc
+run documentacao python3 qa/test-docs.py ./akdlangc
+for which in base pr; do
+  cd "$tmp/$which"
+  run "cobertura-$which" ./medir-cobertura.sh
+  if [[ -d qa-results/cobertura ]]; then
+    cp -R qa-results/cobertura "$out/cobertura-$which"
+  fi
+done
+cd "$tmp/pr"
+run validacao python3 .github/qa/validar.py "$out" "$tmp/base"
+cat "$out/validacao.log"
+exit "$status"

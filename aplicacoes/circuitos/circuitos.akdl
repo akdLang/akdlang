@@ -1,0 +1,187 @@
+// Simulador de circuitos: resistores, fontes e capacitores.
+//   circuitos circuito.csv [tempo_s passos nó]
+// Monta o sistema da análise nodal modificada e o resolve por LU. Com tempo,
+// calcula o transitório pelo método de Euler implícito.
+// O arquivo tem tipo,a,b,valor. O nó 0 é o terra. Tipos: R, C, V e I.
+CALL_LIB AKSYS;
+CALL_LIB AKCSV;
+CALL_LIB AKCONVERT;
+CALL_LIB AKSOLVER;
+CALL_LIB AKTRIX;
+CALL_LIB AKFORMAT;
+CALL_LIB AKSTR;
+
+// Soma uma condutância entre dois nós.
+Matrix Fcc_CONDUTANCIA(Matrix $VT_A, Int $VR_P, Int $VR_N, Double $VR_G) ::
+    IF $VR_P > 0 ::
+        $VT_A[$VR_P - 1][$VR_P - 1] += $VR_G;
+    ::EIF
+    IF $VR_N > 0 ::
+        $VT_A[$VR_N - 1][$VR_N - 1] += $VR_G;
+    ::EIF
+    IF $VR_P > 0 && $VR_N > 0 ::
+        $VT_A[$VR_P - 1][$VR_N - 1] -= $VR_G;
+        $VT_A[$VR_N - 1][$VR_P - 1] -= $VR_G;
+    ::EIF
+    ret $VT_A;
+::EFcc
+
+// Devolve o motivo do erro, ou texto vazio.
+Str Fcc_CONFERIR(Csv $VR_T) ::
+    Int $VR_I;
+    IF Fcc_CSVCOLS($VR_T) != 4 ::
+        ret "o arquivo precisa das colunas tipo,a,b,valor";
+    ::EIF
+    FOR $VR_I = 0; $VR_I < Fcc_CSVROWS($VR_T); $VR_I++ ::
+        Str $VR_LINHA = "componente " + Str($VR_I + 1) + ": ";
+        Str $VR_TIPO = Fcc_CSVCELL($VR_T, $VR_I, 0);
+        IF $VR_TIPO != "R" && $VR_TIPO != "C" && $VR_TIPO != "V" && $VR_TIPO != "I" ::
+            ret $VR_LINHA + "tipo desconhecido " + $VR_TIPO;
+        ::EIF
+        IF !Fcc_CANINT(Fcc_CSVCELL($VR_T, $VR_I, 1), 10) || !Fcc_CANINT(Fcc_CSVCELL($VR_T, $VR_I, 2), 10) || !Fcc_CANDOUBLE(Fcc_CSVCELL($VR_T, $VR_I, 3)) ::
+            ret $VR_LINHA + "valor nao numerico";
+        ::EIF
+        IF Fcc_CSVINT($VR_T, $VR_I, 1) < 0 || Fcc_CSVINT($VR_T, $VR_I, 2) < 0 || Fcc_CSVINT($VR_T, $VR_I, 1) == Fcc_CSVINT($VR_T, $VR_I, 2) ::
+            ret $VR_LINHA + "nos invalidos";
+        ::EIF
+        IF ($VR_TIPO == "R" || $VR_TIPO == "C") && Fcc_CSVDOUBLE($VR_T, $VR_I, 3) <= 0 ::
+            ret $VR_LINHA + "o valor deve ser positivo";
+        ::EIF
+    ::EFOR
+    ret "";
+::EFcc
+
+// Resolve o circuito. $VT_ANTES tem as tensões do instante anterior e
+// $VR_DT o passo. Com $VR_DT igual a zero, o capacitor é um circuito aberto.
+// Com $VR_CONFERIR, devolve um só elemento se não houver solução única.
+Vector Fcc_RESOLVER(Csv $VR_T, Int $VR_NOS, Int $VR_FONTES, Double $VR_DT, Vector $VT_ANTES, Bool $VR_CONFERIR) ::
+    Int $VR_ORDEM = $VR_NOS + $VR_FONTES;
+    Matrix $VT_A[40][40]; // as posições sem uso formam a identidade
+    Vector $VT_B[40];
+    Int $VR_I;
+    FOR $VR_I = $VR_ORDEM; $VR_I < 40; $VR_I++ ::
+        $VT_A[$VR_I][$VR_I] = 1;
+    ::EFOR
+    Int $VR_F = $VR_NOS;
+    FOR $VR_I = 0; $VR_I < Fcc_CSVROWS($VR_T); $VR_I++ ::
+        Str $VR_TIPO = Fcc_CSVCELL($VR_T, $VR_I, 0);
+        Int $VR_P = Fcc_CSVINT($VR_T, $VR_I, 1);
+        Int $VR_N = Fcc_CSVINT($VR_T, $VR_I, 2);
+        Double $VR_X = Fcc_CSVDOUBLE($VR_T, $VR_I, 3);
+        Double $VR_CORRENTE = 0;
+        IF $VR_TIPO == "R" ::
+            $VT_A = Fcc_CONDUTANCIA($VT_A, $VR_P, $VR_N, 1/$VR_X);
+        ::EIF
+        IF $VR_TIPO == "C" && $VR_DT > 0 ::
+            $VT_A = Fcc_CONDUTANCIA($VT_A, $VR_P, $VR_N, $VR_X/$VR_DT);
+            Double $VR_TENSAO = 0;
+            IF $VR_P > 0 ::
+                $VR_TENSAO += $VT_ANTES[$VR_P - 1];
+            ::EIF
+            IF $VR_N > 0 ::
+                $VR_TENSAO -= $VT_ANTES[$VR_N - 1];
+            ::EIF
+            $VR_CORRENTE = $VR_TENSAO*$VR_X/$VR_DT;
+        ::EIF
+        IF $VR_TIPO == "I" ::
+            $VR_CORRENTE = $VR_X;
+        ::EIF
+        IF $VR_P > 0 ::
+            $VT_B[$VR_P - 1] += $VR_CORRENTE;
+        ::EIF
+        IF $VR_N > 0 ::
+            $VT_B[$VR_N - 1] -= $VR_CORRENTE;
+        ::EIF
+        IF $VR_TIPO == "V" ::
+            IF $VR_P > 0 ::
+                $VT_A[$VR_P - 1][$VR_F] = 1;
+                $VT_A[$VR_F][$VR_P - 1] = 1;
+            ::EIF
+            IF $VR_N > 0 ::
+                $VT_A[$VR_N - 1][$VR_F] = -1;
+                $VT_A[$VR_F][$VR_N - 1] = -1;
+            ::EIF
+            $VT_B[$VR_F] = $VR_X;
+            $VR_F++;
+        ::EIF
+    ::EFOR
+    IF $VR_CONFERIR ::
+        IF Fcc_RANK($VT_A) < 40 ::
+            Vector $VT_NADA[1];
+            ret $VT_NADA;
+        ::EIF
+    ::EIF
+    ret Fcc_LUSOLVE(Fcc_LU($VT_A), $VT_B);
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_ARGS = Fcc_ARGCOUNT();
+    IF $VR_ARGS != 1 && $VR_ARGS != 4 ::
+        Psh >> "Uso: circuitos circuito.csv [tempo_s passos no]" \L;
+        ret 1;
+    ::EIF
+    Csv $VR_T = Fcc_CSVREAD(Fcc_ARG(0), ",", TRUE);
+    IF $VR_T == NULL ::
+        Psh >> "Erro: " >> Fcc_CSVERR() \L;
+        ret 1;
+    ::EIF
+    Str $VR_ERRO = Fcc_CONFERIR($VR_T);
+    IF $VR_ERRO != "" ::
+        Psh >> "Erro: " >> $VR_ERRO \L;
+        ret 1;
+    ::EIF
+    Int $VR_NOS = 0;
+    Int $VR_FONTES = 0;
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < Fcc_CSVROWS($VR_T); $VR_I++ ::
+        $VR_NOS = Fcc_CLAMP($VR_NOS, Fcc_CSVINT($VR_T, $VR_I, 1), 1000000);
+        $VR_NOS = Fcc_CLAMP($VR_NOS, Fcc_CSVINT($VR_T, $VR_I, 2), 1000000);
+        IF Fcc_CSVCELL($VR_T, $VR_I, 0) == "V" ::
+            $VR_FONTES++;
+        ::EIF
+    ::EFOR
+    IF $VR_NOS < 1 || $VR_NOS + $VR_FONTES > 40 ::
+        Psh >> "Erro: o circuito precisa de 1 a 40 incognitas" \L;
+        ret 1;
+    ::EIF
+    Vector $VT_X[40];
+    IF $VR_ARGS == 1 ::
+        $VT_X = Fcc_RESOLVER($VR_T, $VR_NOS, $VR_FONTES, 0, $VT_X, TRUE);
+        IF Fcc_LEN($VT_X) == 1 ::
+            Psh >> "Erro: circuito sem solucao unica; ha um no solto ou fontes em paralelo" \L;
+            ret 1;
+        ::EIF
+        FOR $VR_I = 0; $VR_I < $VR_NOS; $VR_I++ ::
+            Psh >> "V(" >> $VR_I + 1 >> ") = " >> Fcc_FMTFIXED($VT_X[$VR_I], 6) >> " V" \L;
+        ::EFOR
+        FOR $VR_I = 0; $VR_I < $VR_FONTES; $VR_I++ ::
+            Psh >> "I(fonte " >> $VR_I + 1 >> ") = " >> Fcc_FMTFIXED(-1000*$VT_X[$VR_NOS + $VR_I], 6) >> " mA" \L;
+        ::EFOR
+        ret 0;
+    ::EIF
+    IF !Fcc_CANDOUBLE(Fcc_ARG(1)) || !Fcc_CANINT(Fcc_ARG(2), 10) || !Fcc_CANINT(Fcc_ARG(3), 10) ::
+        Psh >> "Erro: tempo, passos e no devem ser numeros" \L;
+        ret 1;
+    ::EIF
+    Double $VR_TOTAL = Double(Fcc_ARG(1));
+    Int $VR_PASSOS = Fcc_PARSEINT(Fcc_ARG(2), 10);
+    Int $VR_NO = Fcc_PARSEINT(Fcc_ARG(3), 10);
+    IF $VR_TOTAL <= 0 || $VR_PASSOS < 10 || $VR_PASSOS > 100000 || $VR_NO < 1 || $VR_NO > $VR_NOS ::
+        Psh >> "Erro: tempo positivo, de 10 a 100000 passos e um no do circuito" \L;
+        ret 1;
+    ::EIF
+    Psh >> "tempo_s,tensao_v" \L;
+    FOR $VR_I = 0; $VR_I <= $VR_PASSOS; $VR_I++ ::
+        IF $VR_I > 0 ::
+            $VT_X = Fcc_RESOLVER($VR_T, $VR_NOS, $VR_FONTES, $VR_TOTAL/$VR_PASSOS, $VT_X, $VR_I == 1);
+            IF Fcc_LEN($VT_X) == 1 ::
+                Psh >> "Erro: circuito sem solucao unica; ha um no solto ou fontes em paralelo" \L;
+                ret 1;
+            ::EIF
+        ::EIF
+        IF $VR_I % ($VR_PASSOS/10) == 0 ::
+            Psh >> Fcc_FMTFIXED($VR_TOTAL*$VR_I/$VR_PASSOS, 6) >> "," >> Fcc_FMTFIXED($VT_X[$VR_NO - 1], 4) \L;
+        ::EIF
+    ::EFOR
+    ret 0;
+::EFcc

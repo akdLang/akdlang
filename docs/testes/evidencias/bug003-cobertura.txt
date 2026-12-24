@@ -1,0 +1,18 @@
+ANTES — akadec.cpp
+Lines executed:62.01% of 279
+Branches executed:63.86% of 4513
+Taken at least once:38.07% of 4513
+Calls executed:53.99% of 3393
+Creating 'akadec.cpp.gcov'
+DEPOIS — akadec.cpp
+Lines executed:97.13% of 279
+Branches executed:84.89% of 4513
+Taken at least once:55.20% of 4513
+Calls executed:74.01% of 3393
+Creating 'akadec.cpp.gcov'
+RUNTIME — runtime.c
+Lines executed:97.17% of 919
+Branches executed:95.32% of 1837
+Taken at least once:84.81% of 1837
+Calls executed:86.43% of 737
+Creating 'runtime.c.gcov'

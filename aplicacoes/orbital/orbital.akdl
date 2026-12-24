@@ -1,0 +1,115 @@
+// Simulador orbital: um satélite em volta de um corpo do Sistema Solar.
+//   orbital CORPO PERIGEU_KM APOGEU_KM PASSOS [saida.csv]
+// Integra as equações do movimento e confere com a solução de Kepler.
+CALL_LIB AKSYS;
+CALL_LIB AKCONVERT;
+CALL_LIB AKODE;
+CALL_LIB AKASTRO;
+CALL_LIB AKTRIX;
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKCSV;
+
+// O estado leva GM na última posição, porque a função não tem variáveis globais.
+Vector Fcc_GRAVIDADE(Double $VR_T, Vector $VT_Y) ::
+    Double $VR_R = Fcc_SQRT($VT_Y[0]*$VT_Y[0] + $VT_Y[1]*$VT_Y[1]);
+    Double $VR_K = -$VT_Y[4]/($VR_R*$VR_R*$VR_R);
+    Vector $VT_D[5];
+    $VT_D[0] = $VT_Y[2];
+    $VT_D[1] = $VT_Y[3];
+    $VT_D[2] = $VR_K*$VT_Y[0];
+    $VT_D[3] = $VR_K*$VT_Y[1];
+    $VT_D[4] = 0;
+    ret $VT_D;
+::EFcc
+
+Double Fcc_ENERGIA(Vector $VT_Y) ::
+    ret ($VT_Y[2]*$VT_Y[2] + $VT_Y[3]*$VT_Y[3])/2 - $VT_Y[4]/Fcc_SQRT($VT_Y[0]*$VT_Y[0] + $VT_Y[1]*$VT_Y[1]);
+::EFcc
+
+Bool Fcc_CONHECIDO(Str $VR_CORPO) ::
+    ret $VR_CORPO == "mercurio" || $VR_CORPO == "venus" || $VR_CORPO == "terra" || $VR_CORPO == "lua" || $VR_CORPO == "marte" || $VR_CORPO == "jupiter" || $VR_CORPO == "saturno";
+::EFcc
+
+VOID Fcc_LINHA(Str $VR_NOME, Str $VR_VALOR) ::
+    Psh >> Fcc_PADRIGHT($VR_NOME, 26, " ") >> $VR_VALOR \L;
+::EFcc
+
+Int Fcc_MAIN() ::
+    IF Fcc_ARGCOUNT() < 4 ::
+        Psh >> "Uso: orbital CORPO PERIGEU_KM APOGEU_KM PASSOS [saida.csv]" \L;
+        ret 1;
+    ::EIF
+    Str $VR_CORPO = Fcc_ARG(0);
+    IF !Fcc_CONHECIDO($VR_CORPO) ::
+        Psh >> "Corpo desconhecido: " >> $VR_CORPO \L;
+        ret 1;
+    ::EIF
+    IF !Fcc_CANDOUBLE(Fcc_ARG(1)) || !Fcc_CANDOUBLE(Fcc_ARG(2)) || !Fcc_CANINT(Fcc_ARG(3), 10) ::
+        Psh >> "Altitudes e passos devem ser numeros" \L;
+        ret 1;
+    ::EIF
+    Double $VR_BAIXO = Double(Fcc_ARG(1))*1000;
+    Double $VR_ALTO = Double(Fcc_ARG(2))*1000;
+    Int $VR_PASSOS = Fcc_PARSEINT(Fcc_ARG(3), 10);
+    IF $VR_BAIXO < 0 || $VR_ALTO < $VR_BAIXO || $VR_PASSOS < 8 || $VR_PASSOS > 1600 ::
+        Psh >> "Use 0 <= perigeu <= apogeu e de 8 a 1600 passos" \L;
+        ret 1;
+    ::EIF
+
+    Double $VR_GM = Fcc_BODYGM($VR_CORPO);
+    Double $VR_RP = Fcc_BODYRADIUS($VR_CORPO) + $VR_BAIXO;
+    Double $VR_RA = Fcc_BODYRADIUS($VR_CORPO) + $VR_ALTO;
+    Double $VR_A = ($VR_RP + $VR_RA)/2;
+    Double $VR_EXC = ($VR_RA - $VR_RP)/($VR_RA + $VR_RP);
+    Double $VR_PERIODO = Fcc_ORBITPERIOD($VR_A, $VR_GM);
+    Vector $VT_Y0[5];
+    $VT_Y0[0] = $VR_RP;
+    $VT_Y0[3] = Fcc_VISVIVA($VR_RP, $VR_A, $VR_GM);
+    $VT_Y0[4] = $VR_GM;
+
+    Matrix $VT_M[1][1];
+    $VT_M = Fcc_ODEPATH(Fcc_GRAVIDADE, 0, $VT_Y0, $VR_PERIODO, $VR_PASSOS);
+    // Meia volta: Kepler diz que o satélite está no apogeu, do outro lado.
+    Vector $VT_MEIO[1];
+    $VT_MEIO = Fcc_ODEADAPT(Fcc_GRAVIDADE, 0, $VT_Y0, $VR_PERIODO/2, 1e-12, 100000);
+    Vector $VT_FIM[1];
+    $VT_FIM = Fcc_ODEADAPT(Fcc_GRAVIDADE, 0, $VT_Y0, $VR_PERIODO, 1e-12, 100000);
+
+    Fcc_LINHA("Semieixo maior (km)", Fcc_FMTFIXED($VR_A/1000, 3));
+    Fcc_LINHA("Excentricidade", Fcc_FMTFIXED($VR_EXC, 6));
+    Fcc_LINHA("Periodo (min)", Fcc_FMTFIXED($VR_PERIODO/60, 3));
+    Fcc_LINHA("Velocidade no perigeu", Fcc_FMTFIXED($VT_Y0[3], 2) + " m/s");
+    Fcc_LINHA("Velocidade no apogeu", Fcc_FMTFIXED(Fcc_ABS($VT_MEIO[3]), 2) + " m/s");
+    Double $VR_ERROA = Fcc_ABS($VT_MEIO[0] + $VR_RA);
+    Double $VR_DX = $VT_FIM[0] - $VR_RP;
+    Double $VR_ERROP = Fcc_SQRT($VR_DX*$VR_DX + $VT_FIM[1]*$VT_FIM[1]);
+    Double $VR_ERROE = Fcc_ABS(Fcc_ENERGIA($VT_FIM)/Fcc_ENERGIA($VT_Y0) - 1);
+    Fcc_LINHA("Erro no apogeu < 1 m", Fcc_BOOLSTR($VR_ERROA < 1));
+    Fcc_LINHA("Volta fechada < 1 m", Fcc_BOOLSTR($VR_ERROP < 1));
+    Fcc_LINHA("Energia conservada", Fcc_BOOLSTR($VR_ERROE < 1e-10));
+
+    IF Fcc_ARGCOUNT() > 4 ::
+        Csv $VR_TABELA = Fcc_CSVNEW(3);
+        Fcc_CSVSETHEADER($VR_TABELA, 0, "tempo_s");
+        Fcc_CSVSETHEADER($VR_TABELA, 1, "x_km");
+        Fcc_CSVSETHEADER($VR_TABELA, 2, "y_km");
+        Int $VR_I;
+        FOR $VR_I = 0; $VR_I <= $VR_PASSOS; $VR_I++ ::
+            Fcc_CSVADDROW($VR_TABELA);
+            Fcc_CSVSETCELL($VR_TABELA, $VR_I, 0, Fcc_FMTFIXED($VT_M[$VR_I][0], 1));
+            Fcc_CSVSETCELL($VR_TABELA, $VR_I, 1, Fcc_FMTFIXED($VT_M[$VR_I][1]/1000, 3));
+            Fcc_CSVSETCELL($VR_TABELA, $VR_I, 2, Fcc_FMTFIXED($VT_M[$VR_I][2]/1000, 3));
+        ::EFOR
+        IF !Fcc_CSVWRITE($VR_TABELA, Fcc_ARG(4), ",") ::
+            Psh >> "Nao foi possivel gravar: " >> Fcc_CSVERR() \L;
+            ret 1;
+        ::EIF
+        Fcc_LINHA("Trajetoria", Fcc_ARG(4));
+    ::EIF
+    IF $VR_ERROA < 1 && $VR_ERROP < 1 && $VR_ERROE < 1e-10 ::
+        ret 0;
+    ::EIF
+    Psh >> "A simulacao nao confere com Kepler" \L;
+    ret 3;
+::EFcc

@@ -1,0 +1,10 @@
+CALL_LIB AKSOLVER;
+Double Fcc_F(Double $VR_X) ::
+    ret $VR_X * $VR_X - 2;
+::EFcc
+Int Fcc_MAIN () ::
+    Psh >> Fcc_NEWTON("Fcc_F", 1, 1e-12, 50) \L;
+    Psh >> Fcc_BISECTION("Fcc_F", 0, 2, 1e-12, 100) \L;
+    Psh >> Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100) \L;
+    ret 0;
+::EFcc

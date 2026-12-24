@@ -1,9 +1,44 @@
-/* Direct runtime harness, independent of generated ELF stack integration. */
-#define main akade_runtime_entry_unused
+#define AK_LU_TEST /* Count actual LU factorizations in this direct harness only. */
+#define AK_JACOBI_TEST
+#define AK_SYSTEM_TEST
+#define main akdlang_runtime_entry_unused
 #include "../runtime.c"
 #undef main
 #include <assert.h>
+static uint64_t flux_square(uint64_t x){return bits(d(x)*d(x));}
+static uint64_t solver_poly(uint64_t x){return bits(d(x)*d(x)-2);}
+static uintptr_t ns_roots[3];
+static uint64_t ns_circle(uint64_t h){
+ // Force collection while the isolated callback input is only a native root.
+ ak_gc_point((uintptr_t)ns_roots);
+ double x=mg(mat(h),0,0),y=mg(mat(h),1,0);
+ Mat*f=mat_new(2,1);
+ ms(f,0,0,x*x+y*y-25);ms(f,1,0,x-y-1);
+ return mh(f);
+}
+static uint64_t flag_noise(uint64_t value){
+ assert(!fetestexcept(FE_UNDERFLOW));
+ assert(feraiseexcept(FE_UNDERFLOW)==0);
+ return bits(1);
+}
+static uint64_t flag_zero(uint64_t value){
+ assert(!fetestexcept(FE_UNDERFLOW));
+ return bits(0);
+}
 int main(void){
+ double sec=d(ak_solver(solver_poly,bits(0),bits(2),100,2,bits(1e-12)));
+ assert(fabs(sec-sqrt(2))<1e-12 && fabs(sec*sec-2)<1e-12 && !flux_depth);
+ puts("PASS AKSOLVER secant");
+ for(unsigned op=0;op<2;op++){
+  double root=d(ak_solver(solver_poly,bits(1),bits(op?2:1e-12),100,op,bits(1e-12)));
+  assert(fabs(root-sqrt(2))<1e-12 && fabs(root*root-2)<1e-12);
+  assert(!flux_depth);
+  puts(op?"PASS AKSOLVER bisection":"PASS AKSOLVER Newton");
+ }
+ assert(d(ak_flux(flux_square,bits(2),bits(0.125),0,0))==4);
+ assert(d(ak_flux(flux_square,bits(0),bits(1),2,1))==1.0/3);
+ assert(d(ak_flux(flux_square,bits(0),bits(1),1,2))==0.5);
+ puts("PASS AKFLUX numerical kernels");
  uintptr_t roots[8]={0};ak_stack_top=(uintptr_t)(roots+8);gc_stress=1;
  roots[0]=ak_matnew(2,2);
  roots[0]=ak_mataddr(roots[0],1,1); /* only interior pointer survives */
@@ -32,5 +67,343 @@ int main(void){
  puts("PASS complete unreachable reclamation");
  (void)ak_adv((uintptr_t)"123",0,32);(void)ak_adv((uintptr_t)"2/7",0,48);
  gc_finish();assert(!gc_count&&!gc_cap&&!gc_bytes&&!adv_count&&gc_allocated==gc_freed);
- puts("PASS normal exit cleanup");return 0;
+ puts("PASS normal exit cleanup");
+ // Keep both operands rooted while repeatedly allocating solution vectors.
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);
+ Mat *a=mat(roots[0]),*b=mat(roots[1]);
+ ms(a,0,1,2);ms(a,1,0,1);ms(a,1,1,3);ms(b,0,0,4);ms(b,1,0,7);
+ for(int i=0;i<1000;i++){
+  roots[2]=ak_matop(roots[0],roots[1],15);
+  ak_gc_point((uintptr_t)roots);
+  Mat *x=mat(roots[2]);
+  assert(mg(x,0,0)==1 && mg(x,1,0)==2 && gc_count==3);
+ }
+ gc_finish();assert(gc_allocated==gc_freed && !mat_bytes);
+ puts("PASS Gauss pivot and GC");
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);
+ a=mat(roots[0]);b=mat(roots[1]);
+ ms(a,0,1,2);ms(a,1,0,1);ms(a,1,1,3);ms(b,0,0,4);ms(b,1,0,7);
+ for(int i=0;i<1000;i++){
+  roots[2]=ak_matop(roots[0],roots[1],16);
+  roots[3]=ak_matop(roots[0],0,17);
+  assert(ak_matop(roots[0],0,18)==2);
+  ak_gc_point((uintptr_t)roots);
+  Mat *x=mat(roots[2]),*r=mat(roots[3]);
+  assert(mg(x,0,0)==1 && mg(x,1,0)==2 && gc_count==4);
+  assert(mg(r,0,0)==1 && mg(r,1,1)==1 && mg(r,0,1)==0 && mg(r,1,0)==0);
+ }
+ gc_finish();assert(gc_allocated==gc_freed && !mat_bytes);
+ puts("PASS Jordan pivot RREF rank and GC");
+ // LU: one factorization for a thousand solves with changing right-hand sides.
+ memset(roots,0,sizeof roots);
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);
+ a=mat(roots[0]);b=mat(roots[1]);
+ ms(a,0,1,2);ms(a,1,0,1);ms(a,1,1,3);
+ roots[2]=ak_luop(roots[0],0,19);
+ assert(lu_factorizations==1 && gc_objects[gc_count-1].kind==GC_LU);
+ assert(gc_objects[gc_count-1].size==lu_size(2));
+ assert(mat_bytes==gc_bytes && mat_bytes==lu_size(2)+2*sizeof(Mat)+6*sizeof(uint64_t));
+ LuView view=lu_checked(mat(roots[2]));
+ assert((uintptr_t)view.f%_Alignof(long double)==0 && *view.odd==1);
+ roots[0]=0;
+ for(int i=0;i<1000;i++){
+  ms(b,0,0,4);ms(b,1,0,i+6);
+  roots[3]=ak_luop(roots[2],roots[1],20);
+  ak_gc_point((uintptr_t)roots);
+  assert(gc_count==3 && mg(mat(roots[3]),0,0)==i && mg(mat(roots[3]),1,0)==2);
+  assert(d(ak_luop(roots[2],0,21))==-2 && lu_factorizations==1);
+ }
+ roots[3]=roots[2];roots[2]=0;
+ for(int i=0;i<1000;i++){
+  roots[0]=ak_matop(2,0,6);
+  roots[2]=ak_luop(roots[0],0,19);
+  ak_gc_point((uintptr_t)roots);
+  assert(d(ak_luop(roots[2],0,21))==1 && d(ak_luop(roots[3],0,21))==-2);
+ }
+ assert(lu_factorizations==1001);
+ memset(roots,0,sizeof roots);ak_gc_pending=1;ak_gc_point((uintptr_t)roots);
+ assert(!gc_count && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ gc_finish();
+ puts("PASS LU reuse identity alignment and GC");
+ // A lower triangle distinguishes synchronous updates from in-place sweeps.
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);roots[2]=ak_matnew(2,1);
+ a=mat(roots[0]);b=mat(roots[1]);
+ Mat *x0=mat(roots[2]);
+ ms(a,0,0,1);ms(a,1,0,1);ms(a,1,1,1);
+ ms(b,0,0,1);ms(b,1,0,2);
+ long double scratch[6];
+ Jacobi w={scratch,scratch+2,scratch+4,0};
+ const char *error=jacobi_iterate(&w,a,b,x0,1e-12,1);
+ assert(error && strstr(error,"MaxIter") && w.updates==1);
+ assert(w.prev[0]==1 && w.prev[1]==2);
+ for(int t=0;t<1000;t++){
+  roots[3]=ak_jacobi(roots[0],roots[1],roots[2],bits(1e-12),2);
+  assert(jacobi_updates==2 && mg(mat(roots[3]),1,0)==1);
+  ak_gc_point((uintptr_t)roots);
+  assert(gc_count==4 && gc_bytes==mat_bytes);
+ }
+ roots[4]=ak_jacobi(roots[0],roots[1],roots[3],bits(1e-12),1);
+ assert(jacobi_updates==0 && roots[4]!=roots[3]);
+ ms(mat(roots[3]),0,0,1+0x1p-42);
+ roots[4]=ak_jacobi(roots[0],roots[1],roots[3],bits(1e-12),1);
+ assert(jacobi_updates==0 && mg(mat(roots[4]),0,0)==1+0x1p-42);
+ roots[0]=ak_matnew(3,3);roots[1]=ak_matnew(3,1);roots[2]=ak_matnew(3,1);
+ const int example[3][4]={{10,-1,2,14},{-1,11,-1,18},{2,-1,10,30}};
+ for(int i=0;i<3;i++){
+  for(int j=0;j<3;j++)ms(mat(roots[0]),i,j,example[i][j]);
+  ms(mat(roots[1]),i,0,example[i][3]);
+ }
+ roots[3]=ak_jacobi(roots[0],roots[1],roots[2],bits(1e-12),1000);
+ assert(jacobi_updates==22);
+ for(int i=0;i<3;i++)assert(fabs(mg(mat(roots[3]),i,0)-(i+1))<1e-12);
+ memset(roots,0,sizeof roots);ak_gc_pending=1;ak_gc_point((uintptr_t)roots);
+ assert(!gc_count && !mat_bytes && !gc_bytes && gc_allocated==gc_freed);
+ gc_finish();
+ puts("PASS Jacobi synchronous updates and GC");
+ // BUG-AKSOLVER-001: distinguish the second and third complete sweeps.
+ roots[0]=ak_matnew(3,3);roots[1]=ak_matnew(3,1);roots[2]=ak_matnew(3,1);
+ for(int i=0;i<3;i++){
+  ms(mat(roots[0]),i,i,1);
+  if(i<2)ms(mat(roots[0]),i,i+1,1);
+ }
+ ms(mat(roots[1]),2,0,1);
+ ms(mat(roots[2]),0,0,1e100);ms(mat(roots[2]),1,0,1e30);
+ long double buffers[9];
+ Jacobi probe={buffers,buffers+3,buffers+6,0};
+ error=jacobi_iterate(&probe,mat(roots[0]),mat(roots[1]),mat(roots[2]),1e-12,2);
+ assert(error && strstr(error,"MaxIter") && probe.updates==2);
+ assert(probe.prev[0]==0 && probe.prev[1]==-1 && probe.prev[2]==1);
+ roots[3]=ak_jacobi(roots[0],roots[1],roots[2],bits(1e-12),100);
+ ak_gc_point((uintptr_t)roots);
+ assert(jacobi_updates==3 && gc_count==4);
+ assert(mg(mat(roots[3]),0,0)==1 && mg(mat(roots[3]),1,0)==-1 && mg(mat(roots[3]),2,0)==1);
+ gc_finish();assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS BUG001 Jacobi forced block and sweep count");
+ // Gauss-Seidel: compare first sweeps and exercise the two-step history.
+ memset(roots,0,sizeof roots);
+ roots[0]=ak_matnew(2,2);roots[1]=ak_matnew(2,1);roots[2]=ak_matnew(2,1);
+ a=mat(roots[0]);b=mat(roots[1]);x0=mat(roots[2]);
+ ms(a,0,0,1);ms(a,1,0,1);ms(a,1,1,1);
+ ms(b,0,0,1);ms(b,1,0,2);
+ error=jacobi_iterate(&w,a,b,x0,1e-12,1);
+ assert(error && w.updates==1 && w.prev[0]==1 && w.prev[1]==2);
+ for(int t=0;t<1000;t++){
+  roots[3]=ak_gaussseidel(roots[0],roots[1],roots[2],bits(1e-12),1);
+  ak_gc_point((uintptr_t)roots);
+  assert(gaussseidel_updates==1 && gc_count==4 && gc_bytes==mat_bytes);
+  assert(mg(mat(roots[3]),0,0)==1 && mg(mat(roots[3]),1,0)==1);
+ }
+ roots[4]=ak_gaussseidel(roots[0],roots[1],roots[3],bits(1e-12),1);
+ assert(!gaussseidel_updates && roots[4]!=roots[3]);
+ ms(a,0,1,1);ms(a,1,0,-1);
+ ms(b,0,0,0);ms(b,1,0,0);ms(x0,0,0,1);ms(x0,1,0,1);
+ error=iterate_system(&w,a,b,x0,1e-12,2,SEQUENTIAL);
+ assert(error && strstr(error,"oscilacao") && w.updates==2);
+ assert(w.prev[0]==1 && w.prev[1]==1 && w.next[0]==-1 && w.next[1]==-1);
+ gc_finish();assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS GaussSeidel sweeps cycle and GC");
+ // Compare all four partials at a non-root with the analytic Jacobian.
+ ak_stack_top=(uintptr_t)(ns_roots+3);
+ numerical_enter(1);
+ NewtonSystem test={.n=2,.fn=ns_circle};
+ long double point[]={3,2},fx[2],jac[4],scale[2],plus[2],minus[2];
+ system_sample(&test,point,fx);
+ system_jacobian(&test,point,fx,jac,scale,plus,minus);
+ const long double want[]={6,4,1,-1};
+ for(int k=0;k<4;k++)assert(fabsl(jac[k]-want[k])<1e-8L);
+ assert(point[0]==3 && point[1]==2 && test.samples==5 && test.jacobians==1);
+ flux_depth--;
+ puts("PASS NewtonSystem analytic Jacobian");
+ ns_roots[0]=ak_matnew(2,1);
+ ms(mat(ns_roots[0]),0,0,3);ms(mat(ns_roots[0]),1,0,2);
+ for(int i=0;i<1000;i++){
+  ns_roots[1]=ak_newtonsystem(ns_circle,ns_roots[0],bits(1e-12),100);
+  ak_gc_point((uintptr_t)ns_roots);
+  assert(system_counts[0]==5 && system_counts[1]==26);
+  assert(system_counts[2]==5 && system_counts[3]==5);
+  assert(gc_count==2 && gc_bytes==mat_bytes && !flux_depth);
+  assert(mg(mat(ns_roots[1]),0,0)==4 && mg(mat(ns_roots[1]),1,0)==3);
+ }
+ ns_roots[2]=ak_newtonsystem(ns_circle,ns_roots[1],bits(1e-12),1);
+ assert(ns_roots[1]!=ns_roots[2] && !system_counts[0] && system_counts[1]==1);
+ assert(!system_counts[2] && !system_counts[3]);
+ gc_finish();
+ assert(!gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS NewtonSystem evaluation counts and stress");
+ // BUG-AKSOLVER-002: verify both directions of isolation with real flags.
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ assert(feraiseexcept(FE_UNDERFLOW|FE_DIVBYZERO)==0);
+ int initial_flags=fetestexcept(FE_ALL_EXCEPT);
+ assert(d(ak_solver(flag_zero,bits(1),bits(1e-12),1,0,0))==1);
+ assert(fetestexcept(FE_ALL_EXCEPT)==initial_flags);
+ puts("PASS UF214 caller flags preserved");
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ assert(d(ak_flux(flag_noise,bits(0),bits(1),2,1))==1);
+ assert(!fetestexcept(FE_UNDERFLOW));
+ assert(d(ak_solver(flag_zero,bits(2),bits(1e-12),1,0,0))==2);
+ assert(!flux_depth && flux_budget==1000000);
+ puts("PASS UF214 independent samples isolated");
+ // Active weights, caller flags, repeated evaluation and map lifetime.
+ memset(roots,0,sizeof roots);
+ ak_stack_top=(uintptr_t)(roots+8);
+ roots[0]=ak_matnew(3,1);roots[1]=ak_matnew(3,1);
+ Mat *ix=mat(roots[0]),*iy=mat(roots[1]);
+ for(int i=0;i<3;i++){ms(ix,i,0,i);ms(iy,i,0,i-1);}
+ mark_cell(iy,2,1);
+ assert(feraiseexcept(FE_UNDERFLOW|FE_DIVBYZERO)==0);
+ int flags=fetestexcept(FE_ALL_EXCEPT);
+ size_t allocated=gc_allocated,bytes=gc_bytes;
+ for(int i=0;i<1000;i++){
+  ak_gc_point((uintptr_t)roots);
+  TaggedResult v=ak_interplin_tagged(roots[0],roots[1],bits(.5));
+  assert(!v.marked && d(v.value)==-.5);
+  assert(ak_interplin_tagged(roots[0],roots[1],bits(1.5)).marked);
+  assert(fetestexcept(FE_ALL_EXCEPT)==flags);
+ }
+ assert(gc_allocated==allocated && gc_bytes==bytes);
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ gc_finish();assert(!maps && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS IL242 interpolation flags and GC");
+ // Exact midpoint comparison must preserve both the mark and prior flags.
+ Mat *axis=mat_new(2,1),*values=mat_new(2,1);
+ ms(axis,0,0,0);ms(axis,1,0,1.3);
+ ms(values,0,0,1.9);ms(values,1,0,nextafter(1.9,INFINITY));
+ mark_cell(values,1,1);
+ assert(feraiseexcept(FE_UNDERFLOW|FE_DIVBYZERO)==0);
+ flags=fetestexcept(FE_ALL_EXCEPT);
+ TaggedResult mid=ak_interplin_tagged(mh(axis),mh(values),bits(.64999999999933389));
+ assert(mid.marked && mid.value==bits(1.9));
+ assert(fetestexcept(FE_ALL_EXCEPT)==flags);
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ gc_finish();assert(!maps && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS IL245 marked midpoint and caller flags");
+ // Lagrange recovery, ties, subnormals, metadata and GC.
+ memset(roots,0,sizeof roots);
+ roots[0]=ak_matnew(3,1);roots[1]=ak_matnew(3,1);
+ Mat *lx=mat(roots[0]),*ly=mat(roots[1]);
+ for(int i=0;i<3;i++){ms(lx,i,0,2*i);ms(ly,i,0,1+i*DBL_EPSILON);}
+ assert(feraiseexcept(FE_UNDERFLOW|FE_DIVBYZERO)==0);
+ flags=fetestexcept(FE_ALL_EXCEPT);
+ for(int i=0;i<128;i++){
+  ak_gc_point((uintptr_t)roots);
+  assert(ak_lagrange(roots[0],roots[1],bits(1))==bits(1));
+  assert(ak_lagrange(roots[0],roots[1],bits(3))==bits(1+2*DBL_EPSILON));
+  assert(fetestexcept(FE_ALL_EXCEPT)==flags);
+ }
+ assert(feclearexcept(FE_ALL_EXCEPT)==0);
+ assert(gc_count==2);
+ puts("PASS LG262 exact ties flags and GC");
+ for(int i=0;i<3;i++)ms(ly,i,0,i*DBL_TRUE_MIN);
+ TaggedResult tiny_lag=ak_lagrange_tagged(roots[0],roots[1],bits(.25));
+ assert(tiny_lag.marked && tiny_lag.value==bits(0));
+ mark_cell(ly,2,1);
+ assert(!ak_lagrange_tagged(roots[0],roots[1],bits(0)).marked);
+ assert(ak_lagrange_tagged(roots[0],roots[1],bits(.5)).marked);
+ gc_finish();assert(!maps && !gc_bytes && !mat_bytes && gc_allocated==gc_freed);
+ puts("PASS LG262 subnormal and remote marks");
+ Mat *large_axis=mat_new(256,1);
+ for(int i=0;i<256;i++)ms(large_axis,i,0,ldexp(1.,-1022+8*i));
+ TaggedResult limited={0};
+ assert(lag_exact(large_axis,large_axis,1.1,&limited)==2);
+ gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS LG262 precision limit cleanup");
+ // Byte uses the scalar ABI and must not add GC allocations.
+ size_t before_byte=gc_allocated;
+ for(uint64_t octet=0;octet<=255;octet++)assert(ak_byte(octet)==octet);
+ assert(before_byte==gc_allocated && !gc_bytes);
+ puts("PASS BYTE284 scalar domain and GC");
+ // Check every Unicode scalar in the codec, independently of libc locale.
+ size_t valid_count=0;
+ for(uint32_t u=0;u<=0x10ffff;u++){
+  if(u>=0xd800 && u<=0xdfff) continue;
+  unsigned char encoded[4];
+  size_t count=char_encode(encoded,ak_char(u));
+  assert(count==(u<128?1:u<2048?2:u<65536?3:4));
+  uint32_t scalar;
+  assert(char_decode(encoded,count,&scalar)==(int)count && scalar==u);
+  valid_count++;
+ }
+ assert(valid_count==1112064 && before_byte==gc_allocated);
+ assert(strcmp(str(ak_char_str(0x1f600)),"\xf0\x9f\x98\x80")==0);
+ gc_finish();
+ assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS CHAR294 Unicode scalars round trip and Str cleanup");
+ // Longest texts, exact limits and a long mantissa beyond any local buffer.
+ assert(strcmp(str(ak_num_str((uint64_t)INT64_MIN,0)),"-9223372036854775808")==0);
+ assert(ak_str_num(ak_num_str((uint64_t)INT64_MIN,0),0)==(uint64_t)INT64_MIN);
+ assert(strcmp(str(ak_num_str(bits(-DBL_MIN),2)),"-2.2250738585072014e-308")==0);
+ assert(ak_str_num(ak_num_str(bits(-DBL_MAX),2),2)==bits(-DBL_MAX));
+ assert(ak_str_num(ak_num_str(bits(FLT_MAX),1),1)==bits(FLT_MAX));
+ char *mantissa=str_alloc(5002);
+ memset(mantissa,'0',5001);mantissa[1]='.';mantissa[0]='1';mantissa[5001]=0;
+ assert(ak_str_num((uintptr_t)mantissa,2)==bits(1));
+ const char names[]="A\0LONGO\0Z";
+ assert(!strcmp(str(ak_enum_str(0,names)),"A") && !strcmp(str(ak_enum_str(1,names)),"LONGO") && !strcmp(str(ak_enum_str(2,names)),"Z"));
+ gc_finish();
+ assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS CONV346 number text and ENUM names");
+ // LIVE STRUCT with four words: Live, Str, Matrix and an Int. The descriptor
+ // is unaligned, as in a generated image.
+ {
+ static unsigned char raw[41];
+ const uint64_t layout[]={4,3,0,1,2};
+ memcpy(raw+1,layout,sizeof layout);
+ Live *a,*b;
+#define NEW_LIVE() ((Live*)(uintptr_t)ak_live_new(raw+1))
+#define COLLECT_FROM(low) (ak_gc_pending=1,ak_gc_point(low))
+#define COLLECT() (ak_gc_pending=1,ak_gc_point((uintptr_t)live_roots))
+ uintptr_t live_roots[2]={0};
+ ak_stack_top=(uintptr_t)(live_roots+2);
+ a=NEW_LIVE();b=NEW_LIVE();
+ for(int i=0;i<4;i++)assert(!a->v[i]);
+ a->v[0]=(uintptr_t)b;b->v[0]=(uintptr_t)a;
+ b->v[1]=(uintptr_t)str_alloc(9);b->v[2]=mh(mat_new(2,2));
+ b->v[3]=ak_live_new(raw+1); // an Int is not a reference
+ live_roots[0]=(uintptr_t)&a->v[3];
+ COLLECT();assert(gc_count==4 && b->v[0]==(uintptr_t)a);
+ COLLECT();assert(gc_count==4);
+ live_roots[0]=(uintptr_t)a+sizeof(Live)+35; // last mark byte
+ COLLECT();assert(gc_count==4);
+ live_roots[0]=(uintptr_t)a+sizeof(Live)+36; // one past the end
+ COLLECT();assert(!gc_count && !gc_bytes && !str_bytes && !mat_bytes && !live_bytes);
+ puts("PASS LIVE365 cycle interior roots and fields");
+ gc_stress=0; // the real threshold, which grows with the survivors
+ for(int i=0;i<200000;i++){
+  a=NEW_LIVE();a->v[0]=live_roots[0]*(i>0);live_roots[0]=(uintptr_t)a;
+  if(!i)COLLECT();else ak_gc_point((uintptr_t)live_roots);
+ }
+ COLLECT();assert(gc_count==200000 && gc_live_kept==200000);
+ live_roots[0]=0;
+ COLLECT();assert(!gc_count && !live_bytes && !gc_live_kept);
+ gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS LIVE365 long list without recursion");
+ // Numeric arrays: shapes, marks and the collection before an allocation that
+ // only fits after the previous array is released.
+ {
+ static uint64_t frame[8];
+ uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+8);
+ ak_array_new(3,5,low,frame,1);
+ unsigned char*marks=(unsigned char*)(uintptr_t)frame[3];
+ assert(frame[1]==3 && frame[2]==5 && ak_array_len(frame)==15 && array_bytes==135);
+ for(uint64_t i=0;i<3;i++)for(uint64_t j=0;j<5;j++){
+  uint64_t*x=(uint64_t*)(uintptr_t)ak_array_at(i,j,frame);
+  assert(!*x && !marks[i*5+j] && x==(uint64_t*)(uintptr_t)frame[0]+i*5+j);
+  *x=i*5+j;marks[i*5+j]=1;
+ }
+ ak_array_new(1,1,low,frame+4,0);
+ assert(!frame[7] && array_bytes==143);
+ COLLECT_FROM(low);assert(gc_count==2);
+ frame[0]=frame[3]=0;
+ COLLECT_FROM(low);assert(gc_count==1 && array_bytes==8);
+ for(int i=0;i<3;i++){
+  frame[4]=0;
+  ak_array_new(ARRAY_LIMIT/8,1,low,frame+4,0);
+  *(uint64_t*)(uintptr_t)ak_array_init(ARRAY_LIMIT/8-1,0,frame+4)=1;
+  assert(gc_count==1 && array_bytes==ARRAY_LIMIT);
+ }
+ gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
+ puts("PASS ARR377 shapes marks and release before allocation");
+ }
+ }
 }

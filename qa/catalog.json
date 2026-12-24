@@ -15,7 +15,7 @@
     "args": [
       "Number"
     ],
-    "description": "Trigonometria em radianos"
+    "description": "Seno de um ângulo em radianos"
   },
   {
     "name": "Fcc_COS",
@@ -24,7 +24,7 @@
     "args": [
       "Number"
     ],
-    "description": "Trigonometria em radianos"
+    "description": "Cosseno de um ângulo em radianos"
   },
   {
     "name": "Fcc_TAN",
@@ -33,7 +33,7 @@
     "args": [
       "Number"
     ],
-    "description": "Trigonometria em radianos"
+    "description": "Tangente de um ângulo em radianos"
   },
   {
     "name": "Fcc_LN",
@@ -97,7 +97,7 @@
     "args": [
       "Number"
     ],
-    "description": "Arredondamento para baixo/cima (Double)"
+    "description": "Arredonda para baixo (Double)"
   },
   {
     "name": "Fcc_CEIL",
@@ -106,7 +106,7 @@
     "args": [
       "Number"
     ],
-    "description": "Arredondamento para baixo/cima (Double)"
+    "description": "Arredonda para cima (Double)"
   },
   {
     "name": "Fcc_ISFINITE",
@@ -114,7 +114,8 @@
     "ret": "Int",
     "args": [
       "Number"
-    ]
+    ],
+    "description": "Informa se o valor é finito"
   },
   {
     "name": "Fcc_ISNAN",
@@ -122,7 +123,8 @@
     "ret": "Int",
     "args": [
       "Number"
-    ]
+    ],
+    "description": "Informa se o valor é NaN"
   },
   {
     "name": "Fcc_OPEN",
@@ -275,6 +277,88 @@
     "description": "Traço de matriz quadrada: Double"
   },
   {
+    "name": "Fcc_LUDET",
+    "lib": "AKSOLVER",
+    "ret": "Double",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Calcula o determinante a partir de Fcc_LU, incluindo o sinal das permutações."
+  },
+  {
+    "name": "Fcc_LUSOLVE",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Matrix",
+      "Vector"
+    ],
+    "description": "Resolve Ax=b reutilizando a matriz de fatores retornada por Fcc_LU."
+  },
+  {
+    "name": "Fcc_JACOBI",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Matrix A",
+      "Vector B",
+      "Vector X0",
+      "Double Tol",
+      "Int MaxIter"
+    ],
+    "description": "Resolve Ax=B por Jacobi a partir de X0. Exige tolerância positiva finita, MaxIter positivo e diagonal segura. Verifica o resíduo em Double."
+  },
+  {
+    "name": "Fcc_GAUSSSEIDEL",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Matrix A",
+      "Vector B",
+      "Vector X0",
+      "Double Tol",
+      "Int MaxIter"
+    ],
+    "description": "Resolve Ax=B por Gauss-Seidel sequencial a partir de X0. Exige tolerância positiva finita, MaxIter positivo e diagonal segura. Verifica o resíduo em Double."
+  },
+  {
+    "name": "Fcc_LU",
+    "lib": "AKSOLVER",
+    "ret": "Matrix",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Fatora PA=LU com pivotamento parcial. A última coluna guarda a permutação."
+  },
+  {
+    "name": "Fcc_RANK",
+    "lib": "AKSOLVER",
+    "ret": "Int",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Posto numérico com corte relativo por coluna."
+  },
+  {
+    "name": "Fcc_RREF",
+    "lib": "AKSOLVER",
+    "ret": "Matrix",
+    "args": [
+      "Matrix"
+    ],
+    "description": "Forma escalonada reduzida de matriz quadrada ou retangular."
+  },
+  {
+    "name": "Fcc_GAUSSJORDAN",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Matrix",
+      "Vector"
+    ],
+    "description": "Resolve Ax=b por Gauss-Jordan com pivoteamento parcial e solução única."
+  },
+  {
     "name": "Fcc_SOLVE",
     "lib": "AKTRIX",
     "ret": "Vector",
@@ -282,7 +366,8 @@
       "Matrix",
       "Vector"
     ],
-    "description": "Solução de Ax=b com A quadrada: Vector"
+    "also": "AKSOLVER",
+    "description": "Solução de Ax=b por Gauss com pivotamento parcial. Disponível em AKTRIX ou AKSOLVER."
   },
   {
     "name": "Fcc_DOT",
@@ -338,7 +423,7 @@
     "args": [
       "Vector"
     ],
-    "description": "Tamanho: Int"
+    "description": "Tamanho: Int. Também aceita um array numérico, sem biblioteca, e devolve o total de elementos"
   },
   {
     "name": "Fcc_MEAN",
@@ -958,5 +1043,5035 @@
       "BigRat"
     ],
     "description": "Denominador positivo reduzido"
+  },
+  {
+    "name": "Fcc_LAGRANGE",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": [
+      "Vector X",
+      "Vector Y",
+      "Double XQ"
+    ],
+    "description": "Interpolação polinomial global com 2 a 256 nós, sem extrapolação"
+  },
+  {
+    "name": "Fcc_INTERPLIN",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": [
+      "Vector X",
+      "Vector Y",
+      "Double XQ"
+    ],
+    "description": "Interpolação linear em X estritamente crescente, sem extrapolação"
+  },
+  {
+    "name": "Fcc_DERIV",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number"
+    ],
+    "description": "Derivada central com nome literal de função Double(Double)"
+  },
+  {
+    "name": "Fcc_SIMPSON",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Simpson composto com nome literal de função Double(Double)"
+  },
+  {
+    "name": "Fcc_TRAPEZOID",
+    "lib": "AKFLUX",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Trapézios compostos com nome literal de função Double(Double)"
+  },
+  {
+    "name": "Fcc_NEWTONSYSTEM",
+    "lib": "AKSOLVER",
+    "ret": "Vector",
+    "args": [
+      "Str Func",
+      "Vector X0",
+      "Double Tol",
+      "Int MaxIter"
+    ],
+    "description": "Newton multivariável com nome literal de função Vector(Vector), Jacobiana centrada e tolerância absoluta por equação."
+  },
+  {
+    "name": "Fcc_NEWTON",
+    "lib": "AKSOLVER",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Newton-Raphson com função Double(Double), tolerância e limite de iterações"
+  },
+  {
+    "name": "Fcc_BISECTION",
+    "lib": "AKSOLVER",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Bisseção com função Double(Double), tolerância e limite de iterações"
+  },
+  {
+    "name": "Fcc_SECANT",
+    "lib": "AKSOLVER",
+    "ret": "Double",
+    "args": [
+      "Str",
+      "Number",
+      "Number",
+      "Number",
+      "Int"
+    ],
+    "description": "Secante com função Double(Double), duas estimativas, tolerância e limite de iterações"
+  },
+  {
+    "name": "Fcc_STRLEN",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Quantidade de caracteres Unicode"
+  },
+  {
+    "name": "Fcc_STRBYTES",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Quantidade de bytes em UTF-8"
+  },
+  {
+    "name": "Fcc_STRVALID",
+    "lib": "AKSTR",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se o texto é UTF-8 válido"
+  },
+  {
+    "name": "Fcc_STRCAT",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "Concatena dois textos"
+  },
+  {
+    "name": "Fcc_SUBSTR",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Inicio",
+      "Int Quantidade"
+    ],
+    "description": "Parte do texto, limitada ao fim"
+  },
+  {
+    "name": "Fcc_STRAT",
+    "lib": "AKSTR",
+    "ret": "Char",
+    "args": [
+      "Str Texto",
+      "Int Posicao"
+    ],
+    "description": "Caractere na posição, a partir de 0"
+  },
+  {
+    "name": "Fcc_STRFIND",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Str Procurado",
+      "Int Inicio"
+    ],
+    "description": "Posição da primeira ocorrência a partir de Inicio, ou -1"
+  },
+  {
+    "name": "Fcc_STRRFIND",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Str Procurado"
+    ],
+    "description": "Posição da última ocorrência, ou -1"
+  },
+  {
+    "name": "Fcc_STRCOUNT",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Str Procurado"
+    ],
+    "description": "Quantidade de ocorrências sem sobreposição"
+  },
+  {
+    "name": "Fcc_STRREPLACE",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Str Antigo",
+      "Str Novo"
+    ],
+    "description": "Substitui todas as ocorrências"
+  },
+  {
+    "name": "Fcc_UPPER",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Maiúsculas, inclusive com acentos"
+  },
+  {
+    "name": "Fcc_LOWER",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Minúsculas, inclusive com acentos"
+  },
+  {
+    "name": "Fcc_TRIM",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Remove espaços das duas pontas"
+  },
+  {
+    "name": "Fcc_LTRIM",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Remove espaços do início"
+  },
+  {
+    "name": "Fcc_RTRIM",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Remove espaços do fim"
+  },
+  {
+    "name": "Fcc_SPLIT",
+    "lib": "AKSTR",
+    "ret": "StrList",
+    "args": [
+      "Str Texto",
+      "Str Separador"
+    ],
+    "description": "Divide o texto. Separador vazio divide por caractere"
+  },
+  {
+    "name": "Fcc_JOIN",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "StrList Lista",
+      "Str Separador"
+    ],
+    "description": "Junta os itens da lista"
+  },
+  {
+    "name": "Fcc_LISTNEW",
+    "lib": "AKSTR",
+    "ret": "StrList",
+    "args": [],
+    "description": "Lista de textos vazia"
+  },
+  {
+    "name": "Fcc_LISTLEN",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "StrList Lista"
+    ],
+    "description": "Quantidade de itens"
+  },
+  {
+    "name": "Fcc_LISTGET",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "StrList Lista",
+      "Int Indice"
+    ],
+    "description": "Item da lista, a partir de 0"
+  },
+  {
+    "name": "Fcc_LISTSET",
+    "lib": "AKSTR",
+    "ret": "VOID",
+    "args": [
+      "StrList Lista",
+      "Int Indice",
+      "Str Texto"
+    ],
+    "description": "Troca um item da lista"
+  },
+  {
+    "name": "Fcc_LISTADD",
+    "lib": "AKSTR",
+    "ret": "VOID",
+    "args": [
+      "StrList Lista",
+      "Str Texto"
+    ],
+    "description": "Acrescenta um item ao fim"
+  },
+  {
+    "name": "Fcc_STRCMP",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "-1, 0 ou 1 pela ordem dos códigos Unicode"
+  },
+  {
+    "name": "Fcc_STRICMP",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "Comparação sem diferenciar maiúsculas"
+  },
+  {
+    "name": "Fcc_STARTSWITH",
+    "lib": "AKSTR",
+    "ret": "Bool",
+    "args": [
+      "Str Texto",
+      "Str Prefixo"
+    ],
+    "description": "Informa se o texto começa com Prefixo"
+  },
+  {
+    "name": "Fcc_ENDSWITH",
+    "lib": "AKSTR",
+    "ret": "Bool",
+    "args": [
+      "Str Texto",
+      "Str Sufixo"
+    ],
+    "description": "Informa se o texto termina com Sufixo"
+  },
+  {
+    "name": "Fcc_STRREPEAT",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Vezes"
+    ],
+    "description": "Repete o texto"
+  },
+  {
+    "name": "Fcc_STRREVERSE",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Inverte a ordem dos caracteres"
+  },
+  {
+    "name": "Fcc_CANINT",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Str Texto",
+      "Int Base"
+    ],
+    "description": "Informa se o texto é um Int válido na base"
+  },
+  {
+    "name": "Fcc_PARSEINT",
+    "lib": "AKCONVERT",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Int Base"
+    ],
+    "description": "Texto para Int em base de 2 a 36, com prefixo 0x, 0b ou 0o opcional"
+  },
+  {
+    "name": "Fcc_CANDOUBLE",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se Double(Texto) é aceito"
+  },
+  {
+    "name": "Fcc_TOBASE",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Base"
+    ],
+    "description": "Int com sinal em base de 2 a 36"
+  },
+  {
+    "name": "Fcc_TOHEX",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Digitos"
+    ],
+    "description": "Hexadecimal dos 64 bits, com zeros até Digitos"
+  },
+  {
+    "name": "Fcc_TOBIN",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Digitos"
+    ],
+    "description": "Binário dos 64 bits, com zeros até Digitos"
+  },
+  {
+    "name": "Fcc_TOOCT",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Digitos"
+    ],
+    "description": "Octal dos 64 bits, com zeros até Digitos"
+  },
+  {
+    "name": "Fcc_CANBOOL",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se o texto é TRUE, FALSE, true, false, 1 ou 0"
+  },
+  {
+    "name": "Fcc_PARSEBOOL",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Texto para Bool"
+  },
+  {
+    "name": "Fcc_BOOLSTR",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Bool Valor"
+    ],
+    "description": "TRUE ou FALSE"
+  },
+  {
+    "name": "Fcc_FITSINT",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Informa se o Double é inteiro e cabe em Int"
+  },
+  {
+    "name": "Fcc_FITSBYTE",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Int Valor"
+    ],
+    "description": "Informa se o Int cabe em Byte"
+  },
+  {
+    "name": "Fcc_FITSCHAR",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Int Valor"
+    ],
+    "description": "Informa se o Int é um caractere Unicode"
+  },
+  {
+    "name": "Fcc_ISEXACT",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Int Valor"
+    ],
+    "description": "Informa se o Int cabe em Double sem perda"
+  },
+  {
+    "name": "Fcc_ROUNDINT",
+    "lib": "AKCONVERT",
+    "ret": "Int",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Int mais próximo. Metades se afastam de zero"
+  },
+  {
+    "name": "Fcc_CLAMP",
+    "lib": "AKCONVERT",
+    "ret": "Int",
+    "args": [
+      "Int Valor",
+      "Int Minimo",
+      "Int Maximo"
+    ],
+    "description": "Limita o valor ao intervalo"
+  },
+  {
+    "name": "Fcc_DOUBLESTR",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Double Valor",
+      "Int Digitos"
+    ],
+    "description": "Texto com Digitos significativos. Com 0, o menor que recupera o valor"
+  },
+  {
+    "name": "Fcc_DOUBLEBITS",
+    "lib": "AKCONVERT",
+    "ret": "Int",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Os 64 bits IEEE 754 do Double"
+  },
+  {
+    "name": "Fcc_BITSDOUBLE",
+    "lib": "AKCONVERT",
+    "ret": "Double",
+    "args": [
+      "Int Bits"
+    ],
+    "description": "Double com os 64 bits indicados"
+  },
+  {
+    "name": "Fcc_FMTFIXED",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Double Valor",
+      "Int Casas"
+    ],
+    "description": "Número com casas decimais fixas"
+  },
+  {
+    "name": "Fcc_FMTSCI",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Double Valor",
+      "Int Casas"
+    ],
+    "description": "Notação científica"
+  },
+  {
+    "name": "Fcc_FMTINT",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Str Milhar"
+    ],
+    "description": "Int com separador de milhar"
+  },
+  {
+    "name": "Fcc_FMTNUM",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Double Valor",
+      "Int Casas",
+      "Str Decimal",
+      "Str Milhar"
+    ],
+    "description": "Número com os separadores indicados"
+  },
+  {
+    "name": "Fcc_FMTPERCENT",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Double Fracao",
+      "Int Casas"
+    ],
+    "description": "Percentual: 0.125 com 1 casa é 12.5%"
+  },
+  {
+    "name": "Fcc_FMTMONEY",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Int Centavos",
+      "Str Simbolo",
+      "Str Decimal",
+      "Str Milhar"
+    ],
+    "description": "Valor monetário exato, em centavos"
+  },
+  {
+    "name": "Fcc_PADLEFT",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Largura",
+      "Str Caractere"
+    ],
+    "description": "Alinha à direita, preenchendo o início"
+  },
+  {
+    "name": "Fcc_PADRIGHT",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Largura",
+      "Str Caractere"
+    ],
+    "description": "Alinha à esquerda, preenchendo o fim"
+  },
+  {
+    "name": "Fcc_CENTER",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Largura",
+      "Str Caractere"
+    ],
+    "description": "Centraliza o texto"
+  },
+  {
+    "name": "Fcc_ZEROFILL",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Digitos"
+    ],
+    "description": "Int com zeros à esquerda"
+  },
+  {
+    "name": "Fcc_NOW",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [],
+    "description": "Instante atual em segundos Unix"
+  },
+  {
+    "name": "Fcc_NOWMS",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [],
+    "description": "Instante atual em milissegundos Unix"
+  },
+  {
+    "name": "Fcc_MONOTONIC",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [],
+    "description": "Relógio monotônico em nanossegundos, para medir intervalos"
+  },
+  {
+    "name": "Fcc_DATEUTC",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Ano",
+      "Int Mes",
+      "Int Dia",
+      "Int Hora",
+      "Int Minuto",
+      "Int Segundo"
+    ],
+    "description": "Instante de uma data UTC"
+  },
+  {
+    "name": "Fcc_DATELOCAL",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Ano",
+      "Int Mes",
+      "Int Dia",
+      "Int Hora",
+      "Int Minuto",
+      "Int Segundo"
+    ],
+    "description": "Instante de uma data no fuso local"
+  },
+  {
+    "name": "Fcc_TIMEPART",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Instante",
+      "Str Parte",
+      "Bool Utc"
+    ],
+    "description": "year, month, day, hour, minute, second, weekday (0 é domingo) ou yearday"
+  },
+  {
+    "name": "Fcc_TIMEFORMAT",
+    "lib": "AKTIME",
+    "ret": "Str",
+    "args": [
+      "Int Instante",
+      "Str Formato",
+      "Bool Utc"
+    ],
+    "description": "Texto com %Y %m %d %H %M %S %j %w %z"
+  },
+  {
+    "name": "Fcc_TIMEISO",
+    "lib": "AKTIME",
+    "ret": "Str",
+    "args": [
+      "Int Instante"
+    ],
+    "description": "Texto ISO 8601 em UTC"
+  },
+  {
+    "name": "Fcc_TIMEVALID",
+    "lib": "AKTIME",
+    "ret": "Bool",
+    "args": [
+      "Str Texto",
+      "Str Formato"
+    ],
+    "description": "Informa se o texto é uma data válida no formato"
+  },
+  {
+    "name": "Fcc_TIMEPARSE",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Str Formato",
+      "Bool Utc"
+    ],
+    "description": "Instante de um texto com %Y %m %d %H %M %S %z"
+  },
+  {
+    "name": "Fcc_TIMEDIFF",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Fim",
+      "Int Inicio"
+    ],
+    "description": "Diferença em segundos"
+  },
+  {
+    "name": "Fcc_DAYDIFF",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Fim",
+      "Int Inicio"
+    ],
+    "description": "Diferença em dias de calendário UTC"
+  },
+  {
+    "name": "Fcc_ADDDAYS",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Instante",
+      "Int Dias"
+    ],
+    "description": "Soma dias de 24 horas"
+  },
+  {
+    "name": "Fcc_ADDMONTHS",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Instante",
+      "Int Meses"
+    ],
+    "description": "Soma meses em UTC, limitando o dia ao fim do mês"
+  },
+  {
+    "name": "Fcc_ISLEAP",
+    "lib": "AKTIME",
+    "ret": "Bool",
+    "args": [
+      "Int Ano"
+    ],
+    "description": "Informa se o ano é bissexto"
+  },
+  {
+    "name": "Fcc_DAYSINMONTH",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Ano",
+      "Int Mes"
+    ],
+    "description": "Quantidade de dias do mês"
+  },
+  {
+    "name": "Fcc_UTCOFFSET",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Instante"
+    ],
+    "description": "Diferença do fuso local para UTC, em segundos"
+  },
+  {
+    "name": "Fcc_SLEEP",
+    "lib": "AKTIME",
+    "ret": "VOID",
+    "args": [
+      "Int Milissegundos"
+    ],
+    "description": "Suspende o programa"
+  },
+  {
+    "name": "Fcc_FILEERR",
+    "lib": "AKFILE",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha da AKFILE"
+  },
+  {
+    "name": "Fcc_FILESIZE",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Tamanho em bytes, ou -1"
+  },
+  {
+    "name": "Fcc_FILETIME",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Instante da última alteração, ou -1"
+  },
+  {
+    "name": "Fcc_FILEMODE",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Bits de permissão, ou -1"
+  },
+  {
+    "name": "Fcc_CHMOD",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho",
+      "Int Modo"
+    ],
+    "description": "Altera as permissões"
+  },
+  {
+    "name": "Fcc_CANREAD",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Informa se o caminho pode ser lido"
+  },
+  {
+    "name": "Fcc_CANWRITE",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Informa se o caminho pode ser alterado"
+  },
+  {
+    "name": "Fcc_FILECOPY",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Origem",
+      "Str Destino"
+    ],
+    "description": "Copia um arquivo, substituindo o destino"
+  },
+  {
+    "name": "Fcc_FILEMOVE",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Origem",
+      "Str Destino"
+    ],
+    "description": "Move um arquivo, também entre discos"
+  },
+  {
+    "name": "Fcc_RENAME",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Antigo",
+      "Str Novo"
+    ],
+    "description": "Renomeia um arquivo ou uma pasta"
+  },
+  {
+    "name": "Fcc_ISDIR",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Informa se o caminho é uma pasta"
+  },
+  {
+    "name": "Fcc_MKDIR",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Cria uma pasta"
+  },
+  {
+    "name": "Fcc_RMDIR",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Remove uma pasta vazia"
+  },
+  {
+    "name": "Fcc_DIRLIST",
+    "lib": "AKFILE",
+    "ret": "StrList",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Nomes da pasta em ordem, ou NULL. O tipo StrList vem da AKSTR"
+  },
+  {
+    "name": "Fcc_FILEOPEN",
+    "lib": "AKFILE",
+    "ret": "File",
+    "args": [
+      "Str Caminho",
+      "Str Modo"
+    ],
+    "description": "Abre com r, w, a, r+, w+ ou a+. NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_READBYTES",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File Arquivo",
+      "Int[] Bytes"
+    ],
+    "description": "Lê até encher o array Int. Devolve a quantidade, 0 no fim ou -1"
+  },
+  {
+    "name": "Fcc_WRITEBYTES",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File Arquivo",
+      "Int[] Bytes",
+      "Int Quantidade"
+    ],
+    "description": "Escreve os primeiros bytes do array Int, ou devolve -1"
+  },
+  {
+    "name": "Fcc_SEEK",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "File Arquivo",
+      "Int Posicao"
+    ],
+    "description": "Vai para a posição em bytes"
+  },
+  {
+    "name": "Fcc_TELL",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File Arquivo"
+    ],
+    "description": "Posição atual em bytes, ou -1"
+  },
+  {
+    "name": "Fcc_FLUSH",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "File Arquivo"
+    ],
+    "description": "Entrega ao sistema os dados pendentes"
+  },
+  {
+    "name": "Fcc_JSONPARSE",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Documento do texto, ou NULL se for inválido"
+  },
+  {
+    "name": "Fcc_JSONVALID",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se o texto é JSON válido"
+  },
+  {
+    "name": "Fcc_JSONERR",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [],
+    "description": "Linha, coluna e motivo da última falha"
+  },
+  {
+    "name": "Fcc_JSONSTR",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Documento"
+    ],
+    "description": "Texto JSON compacto"
+  },
+  {
+    "name": "Fcc_JSONPRETTY",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Documento",
+      "Int Recuo"
+    ],
+    "description": "Texto JSON com recuo"
+  },
+  {
+    "name": "Fcc_JSONOBJECT",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [],
+    "description": "Objeto vazio"
+  },
+  {
+    "name": "Fcc_JSONARRAY",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [],
+    "description": "Array vazio"
+  },
+  {
+    "name": "Fcc_JSONNULL",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [],
+    "description": "Valor null"
+  },
+  {
+    "name": "Fcc_JSONFROMSTR",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Valor de texto"
+  },
+  {
+    "name": "Fcc_JSONFROMINT",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Int Valor"
+    ],
+    "description": "Valor inteiro"
+  },
+  {
+    "name": "Fcc_JSONFROMDOUBLE",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Valor real finito"
+  },
+  {
+    "name": "Fcc_JSONFROMBOOL",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Bool Valor"
+    ],
+    "description": "Valor booleano"
+  },
+  {
+    "name": "Fcc_JSONTYPE",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "null, bool, int, double, string, array ou object"
+  },
+  {
+    "name": "Fcc_JSONISNULL",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Informa se é null ou ausente"
+  },
+  {
+    "name": "Fcc_JSONTEXT",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Conteúdo de um texto"
+  },
+  {
+    "name": "Fcc_JSONINT",
+    "lib": "AKJSON",
+    "ret": "Int",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Conteúdo de um inteiro"
+  },
+  {
+    "name": "Fcc_JSONDOUBLE",
+    "lib": "AKJSON",
+    "ret": "Double",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Conteúdo de um número"
+  },
+  {
+    "name": "Fcc_JSONBOOL",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Conteúdo de um booleano"
+  },
+  {
+    "name": "Fcc_JSONLEN",
+    "lib": "AKJSON",
+    "ret": "Int",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Quantidade de itens ou propriedades"
+  },
+  {
+    "name": "Fcc_JSONHAS",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Objeto",
+      "Str Nome"
+    ],
+    "description": "Informa se a propriedade existe"
+  },
+  {
+    "name": "Fcc_JSONGET",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Json Objeto",
+      "Str Nome"
+    ],
+    "description": "Cópia da propriedade, ou NULL se não existir"
+  },
+  {
+    "name": "Fcc_JSONAT",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Json Array",
+      "Int Indice"
+    ],
+    "description": "Cópia do item"
+  },
+  {
+    "name": "Fcc_JSONKEY",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Objeto",
+      "Int Indice"
+    ],
+    "description": "Nome da propriedade na posição"
+  },
+  {
+    "name": "Fcc_JSONFIND",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Json Documento",
+      "Str Caminho"
+    ],
+    "description": "Cópia da parte indicada por um caminho /nome/0 (RFC 6901), ou NULL"
+  },
+  {
+    "name": "Fcc_JSONSET",
+    "lib": "AKJSON",
+    "ret": "VOID",
+    "args": [
+      "Json Objeto",
+      "Str Nome",
+      "Json Valor"
+    ],
+    "description": "Cria ou altera uma propriedade"
+  },
+  {
+    "name": "Fcc_JSONDELETE",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Objeto",
+      "Str Nome"
+    ],
+    "description": "Remove uma propriedade"
+  },
+  {
+    "name": "Fcc_JSONPUSH",
+    "lib": "AKJSON",
+    "ret": "VOID",
+    "args": [
+      "Json Array",
+      "Json Valor"
+    ],
+    "description": "Acrescenta um item ao fim"
+  },
+  {
+    "name": "Fcc_JSONPUT",
+    "lib": "AKJSON",
+    "ret": "VOID",
+    "args": [
+      "Json Array",
+      "Int Indice",
+      "Json Valor"
+    ],
+    "description": "Troca um item"
+  },
+  {
+    "name": "Fcc_JSONREMOVE",
+    "lib": "AKJSON",
+    "ret": "VOID",
+    "args": [
+      "Json Array",
+      "Int Indice"
+    ],
+    "description": "Remove um item"
+  },
+  {
+    "name": "Fcc_JSONEQUAL",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json A",
+      "Json B"
+    ],
+    "description": "Compara os valores. A ordem das propriedades não importa"
+  },
+  {
+    "name": "Fcc_JSONREAD",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Lê um documento, ou NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_JSONWRITE",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Documento",
+      "Str Caminho"
+    ],
+    "description": "Grava o documento com recuo"
+  },
+  {
+    "name": "Fcc_CSVPARSE",
+    "lib": "AKCSV",
+    "ret": "Csv",
+    "args": [
+      "Str Texto",
+      "Str Separador",
+      "Bool Cabecalho"
+    ],
+    "description": "Tabela do texto, ou NULL se for inválido"
+  },
+  {
+    "name": "Fcc_CSVREAD",
+    "lib": "AKCSV",
+    "ret": "Csv",
+    "args": [
+      "Str Caminho",
+      "Str Separador",
+      "Bool Cabecalho"
+    ],
+    "description": "Lê uma tabela, ou NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_CSVERR",
+    "lib": "AKCSV",
+    "ret": "Str",
+    "args": [],
+    "description": "Linha e motivo da última falha"
+  },
+  {
+    "name": "Fcc_CSVNEW",
+    "lib": "AKCSV",
+    "ret": "Csv",
+    "args": [
+      "Int Colunas"
+    ],
+    "description": "Tabela vazia"
+  },
+  {
+    "name": "Fcc_CSVSTR",
+    "lib": "AKCSV",
+    "ret": "Str",
+    "args": [
+      "Csv Tabela",
+      "Str Separador"
+    ],
+    "description": "Texto CSV, com aspas onde necessário"
+  },
+  {
+    "name": "Fcc_CSVWRITE",
+    "lib": "AKCSV",
+    "ret": "Bool",
+    "args": [
+      "Csv Tabela",
+      "Str Caminho",
+      "Str Separador"
+    ],
+    "description": "Grava a tabela"
+  },
+  {
+    "name": "Fcc_CSVROWS",
+    "lib": "AKCSV",
+    "ret": "Int",
+    "args": [
+      "Csv Tabela"
+    ],
+    "description": "Quantidade de linhas, sem o cabeçalho"
+  },
+  {
+    "name": "Fcc_CSVCOLS",
+    "lib": "AKCSV",
+    "ret": "Int",
+    "args": [
+      "Csv Tabela"
+    ],
+    "description": "Quantidade de colunas"
+  },
+  {
+    "name": "Fcc_CSVADDROW",
+    "lib": "AKCSV",
+    "ret": "VOID",
+    "args": [
+      "Csv Tabela"
+    ],
+    "description": "Acrescenta uma linha vazia"
+  },
+  {
+    "name": "Fcc_CSVCELL",
+    "lib": "AKCSV",
+    "ret": "Str",
+    "args": [
+      "Csv Tabela",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Texto da célula"
+  },
+  {
+    "name": "Fcc_CSVSETCELL",
+    "lib": "AKCSV",
+    "ret": "VOID",
+    "args": [
+      "Csv Tabela",
+      "Int Linha",
+      "Int Coluna",
+      "Str Texto"
+    ],
+    "description": "Altera a célula"
+  },
+  {
+    "name": "Fcc_CSVHEADER",
+    "lib": "AKCSV",
+    "ret": "Str",
+    "args": [
+      "Csv Tabela",
+      "Int Coluna"
+    ],
+    "description": "Nome da coluna"
+  },
+  {
+    "name": "Fcc_CSVSETHEADER",
+    "lib": "AKCSV",
+    "ret": "VOID",
+    "args": [
+      "Csv Tabela",
+      "Int Coluna",
+      "Str Nome"
+    ],
+    "description": "Altera o nome da coluna"
+  },
+  {
+    "name": "Fcc_CSVCOLUMN",
+    "lib": "AKCSV",
+    "ret": "Int",
+    "args": [
+      "Csv Tabela",
+      "Str Nome"
+    ],
+    "description": "Posição da coluna com o nome, ou -1"
+  },
+  {
+    "name": "Fcc_CSVINT",
+    "lib": "AKCSV",
+    "ret": "Int",
+    "args": [
+      "Csv Tabela",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula como Int"
+  },
+  {
+    "name": "Fcc_CSVDOUBLE",
+    "lib": "AKCSV",
+    "ret": "Double",
+    "args": [
+      "Csv Tabela",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula como Double"
+  },
+  {
+    "name": "Fcc_CSVVECTOR",
+    "lib": "AKCSV",
+    "ret": "Vector",
+    "args": [
+      "Csv Tabela",
+      "Int Coluna"
+    ],
+    "description": "Coluna numérica como Vector, para a AKSTAT"
+  },
+  {
+    "name": "Fcc_OSNAME",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Nome do sistema operacional"
+  },
+  {
+    "name": "Fcc_OSVERSION",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Versão do núcleo"
+  },
+  {
+    "name": "Fcc_OSARCH",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Arquitetura da máquina"
+  },
+  {
+    "name": "Fcc_HOSTNAME",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Nome da máquina"
+  },
+  {
+    "name": "Fcc_CPUCOUNT",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Processadores ativos"
+  },
+  {
+    "name": "Fcc_PAGESIZE",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Bytes de uma página de memória"
+  },
+  {
+    "name": "Fcc_MEMTOTAL",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Bytes de memória da máquina"
+  },
+  {
+    "name": "Fcc_MEMFREE",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Bytes de memória disponíveis"
+  },
+  {
+    "name": "Fcc_MEMUSED",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Bytes de memória do programa"
+  },
+  {
+    "name": "Fcc_DISKFREE",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Bytes livres no disco do caminho, ou -1"
+  },
+  {
+    "name": "Fcc_UPTIME",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Segundos desde o início da máquina"
+  },
+  {
+    "name": "Fcc_CPUTIME",
+    "lib": "AKSYS",
+    "ret": "Double",
+    "args": [],
+    "description": "Segundos de processador usados pelo programa"
+  },
+  {
+    "name": "Fcc_PID",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Número do processo"
+  },
+  {
+    "name": "Fcc_PARENTPID",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Número do processo pai"
+  },
+  {
+    "name": "Fcc_USERID",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Número do usuário"
+  },
+  {
+    "name": "Fcc_PROGRAMPATH",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Caminho do programa"
+  },
+  {
+    "name": "Fcc_ARGCOUNT",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Quantidade de argumentos, sem o nome do programa"
+  },
+  {
+    "name": "Fcc_ARG",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [
+      "Int Indice"
+    ],
+    "description": "Argumento na posição, a partir de 0"
+  },
+  {
+    "name": "Fcc_HASENV",
+    "lib": "AKSYS",
+    "ret": "Bool",
+    "args": [
+      "Str Nome"
+    ],
+    "description": "Informa se a variável de ambiente existe"
+  },
+  {
+    "name": "Fcc_ENV",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [
+      "Str Nome"
+    ],
+    "description": "Variável de ambiente, ou texto vazio"
+  },
+  {
+    "name": "Fcc_SETENV",
+    "lib": "AKSYS",
+    "ret": "Bool",
+    "args": [
+      "Str Nome",
+      "Str Valor"
+    ],
+    "description": "Altera a variável só neste programa"
+  },
+  {
+    "name": "Fcc_CWD",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Pasta atual"
+  },
+  {
+    "name": "Fcc_CHDIR",
+    "lib": "AKSYS",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Muda a pasta atual"
+  },
+  {
+    "name": "Fcc_SYSERR",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
+    "name": "Fcc_DEG2RAD",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Graus"
+    ],
+    "description": "Graus para radianos"
+  },
+  {
+    "name": "Fcc_RAD2DEG",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Radianos"
+    ],
+    "description": "Radianos para graus"
+  },
+  {
+    "name": "Fcc_WRAPANGLE",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Mesmo ângulo entre -PI e PI"
+  },
+  {
+    "name": "Fcc_POINT2",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y"
+    ],
+    "description": "Ponto do plano"
+  },
+  {
+    "name": "Fcc_POINT3",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y",
+      "Double Z"
+    ],
+    "description": "Ponto do espaço"
+  },
+  {
+    "name": "Fcc_DISTANCE",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector A",
+      "Vector B"
+    ],
+    "description": "Distância entre pontos"
+  },
+  {
+    "name": "Fcc_MIDPOINT",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector A",
+      "Vector B"
+    ],
+    "description": "Ponto médio"
+  },
+  {
+    "name": "Fcc_ANGLEBETWEEN",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector U",
+      "Vector V"
+    ],
+    "description": "Ângulo entre dois vetores, de 0 a PI"
+  },
+  {
+    "name": "Fcc_LINEDIST",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector Ponto",
+      "Vector A",
+      "Vector B"
+    ],
+    "description": "Distância até a reta por A e B"
+  },
+  {
+    "name": "Fcc_SEGMENTDIST",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector Ponto",
+      "Vector A",
+      "Vector B"
+    ],
+    "description": "Distância até o segmento de A a B"
+  },
+  {
+    "name": "Fcc_PLANE",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C"
+    ],
+    "description": "Plano por três pontos: normal unitária e deslocamento"
+  },
+  {
+    "name": "Fcc_PLANEDIST",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector Ponto",
+      "Vector Plano"
+    ],
+    "description": "Distância até o plano"
+  },
+  {
+    "name": "Fcc_LINEPLANE",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector Plano"
+    ],
+    "description": "Encontro da reta com o plano"
+  },
+  {
+    "name": "Fcc_PARALLEL",
+    "lib": "AKGEOMATH",
+    "ret": "Bool",
+    "args": [
+      "Vector U",
+      "Vector V"
+    ],
+    "description": "Informa se os vetores são paralelos"
+  },
+  {
+    "name": "Fcc_LINECROSS",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C",
+      "Vector D"
+    ],
+    "description": "Encontro das retas AB e CD no plano"
+  },
+  {
+    "name": "Fcc_SEGMENTCROSS",
+    "lib": "AKGEOMATH",
+    "ret": "Bool",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C",
+      "Vector D"
+    ],
+    "description": "Informa se os segmentos AB e CD se tocam"
+  },
+  {
+    "name": "Fcc_CIRCLEHITS",
+    "lib": "AKGEOMATH",
+    "ret": "Int",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector Centro",
+      "Double Raio"
+    ],
+    "description": "Quantidade de encontros da reta com a circunferência ou esfera"
+  },
+  {
+    "name": "Fcc_LINECIRCLE",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector Centro",
+      "Double Raio"
+    ],
+    "description": "Encontros da reta com a circunferência ou esfera, um por linha"
+  },
+  {
+    "name": "Fcc_CIRCLEAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio"
+    ],
+    "description": "Área do círculo"
+  },
+  {
+    "name": "Fcc_CIRCLELENGTH",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio"
+    ],
+    "description": "Comprimento da circunferência"
+  },
+  {
+    "name": "Fcc_SECTORAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Angulo"
+    ],
+    "description": "Área do setor circular"
+  },
+  {
+    "name": "Fcc_ELLIPSEAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double SemieixoA",
+      "Double SemieixoB"
+    ],
+    "description": "Área da elipse"
+  },
+  {
+    "name": "Fcc_TRAPAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double BaseMaior",
+      "Double BaseMenor",
+      "Double Altura"
+    ],
+    "description": "Área do trapézio"
+  },
+  {
+    "name": "Fcc_HERON",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double A",
+      "Double B",
+      "Double C"
+    ],
+    "description": "Área do triângulo pelos lados"
+  },
+  {
+    "name": "Fcc_TRIANGLEAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C"
+    ],
+    "description": "Área do triângulo pelos vértices"
+  },
+  {
+    "name": "Fcc_POLYGONAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Matrix Vertices"
+    ],
+    "description": "Área do polígono simples, com um vértice por linha"
+  },
+  {
+    "name": "Fcc_POLYGONLENGTH",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Matrix Vertices"
+    ],
+    "description": "Perímetro do polígono"
+  },
+  {
+    "name": "Fcc_POLYGONCENTER",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Matrix Vertices"
+    ],
+    "description": "Centroide do polígono"
+  },
+  {
+    "name": "Fcc_INPOLYGON",
+    "lib": "AKGEOMATH",
+    "ret": "Bool",
+    "args": [
+      "Matrix Vertices",
+      "Vector Ponto"
+    ],
+    "description": "Informa se o ponto está no polígono ou na borda"
+  },
+  {
+    "name": "Fcc_SPHEREAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio"
+    ],
+    "description": "Superfície da esfera"
+  },
+  {
+    "name": "Fcc_SPHEREVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio"
+    ],
+    "description": "Volume da esfera"
+  },
+  {
+    "name": "Fcc_CYLINDERAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Altura"
+    ],
+    "description": "Superfície total do cilindro"
+  },
+  {
+    "name": "Fcc_CYLINDERVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Altura"
+    ],
+    "description": "Volume do cilindro"
+  },
+  {
+    "name": "Fcc_CONEAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Altura"
+    ],
+    "description": "Superfície total do cone"
+  },
+  {
+    "name": "Fcc_CONEVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Altura"
+    ],
+    "description": "Volume do cone"
+  },
+  {
+    "name": "Fcc_BOXAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double A",
+      "Double B",
+      "Double C"
+    ],
+    "description": "Superfície do paralelepípedo"
+  },
+  {
+    "name": "Fcc_BOXVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double A",
+      "Double B",
+      "Double C"
+    ],
+    "description": "Volume do paralelepípedo"
+  },
+  {
+    "name": "Fcc_PYRAMIDVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double AreaBase",
+      "Double Altura"
+    ],
+    "description": "Volume da pirâmide"
+  },
+  {
+    "name": "Fcc_TETRAVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C",
+      "Vector D"
+    ],
+    "description": "Volume do tetraedro"
+  },
+  {
+    "name": "Fcc_TORUSVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double RaioMaior",
+      "Double RaioTubo"
+    ],
+    "description": "Volume do toro"
+  },
+  {
+    "name": "Fcc_POLAR2CART",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double R",
+      "Double Teta"
+    ],
+    "description": "Polares para cartesianas"
+  },
+  {
+    "name": "Fcc_CART2POLAR",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y"
+    ],
+    "description": "Cartesianas para polares"
+  },
+  {
+    "name": "Fcc_SPHERE2CART",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double R",
+      "Double Polar",
+      "Double Azimute"
+    ],
+    "description": "Esféricas para cartesianas. O ângulo polar parte do eixo z"
+  },
+  {
+    "name": "Fcc_CART2SPHERE",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y",
+      "Double Z"
+    ],
+    "description": "Cartesianas para esféricas"
+  },
+  {
+    "name": "Fcc_CYL2CART",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double R",
+      "Double Teta",
+      "Double Z"
+    ],
+    "description": "Cilíndricas para cartesianas"
+  },
+  {
+    "name": "Fcc_CART2CYL",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y",
+      "Double Z"
+    ],
+    "description": "Cartesianas para cilíndricas"
+  },
+  {
+    "name": "Fcc_ROT2",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Rotação do plano"
+  },
+  {
+    "name": "Fcc_ROTX",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Rotação em torno de x"
+  },
+  {
+    "name": "Fcc_ROTY",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Rotação em torno de y"
+  },
+  {
+    "name": "Fcc_ROTZ",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Rotação em torno de z"
+  },
+  {
+    "name": "Fcc_ROTAXIS",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Vector Eixo",
+      "Double Angulo"
+    ],
+    "description": "Rotação em torno de um eixo"
+  },
+  {
+    "name": "Fcc_ROTEULER",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Guinada",
+      "Double Arfagem",
+      "Double Rolagem"
+    ],
+    "description": "Rotação Rz Ry Rx"
+  },
+  {
+    "name": "Fcc_SCALEMATRIX",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double X",
+      "Double Y",
+      "Double Z"
+    ],
+    "description": "Escala por eixo"
+  },
+  {
+    "name": "Fcc_AFFINE",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Matrix Matriz",
+      "Vector Translacao"
+    ],
+    "description": "Transformação 4x4: matriz 3x3 e depois translação"
+  },
+  {
+    "name": "Fcc_TRANSFORM",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Matrix Matriz",
+      "Vector Ponto"
+    ],
+    "description": "Aplica a transformação 2x2, 3x3 ou 4x4"
+  },
+  {
+    "name": "Fcc_QUATAXIS",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector Eixo",
+      "Double Angulo"
+    ],
+    "description": "Quaternion [w, x, y, z] da rotação"
+  },
+  {
+    "name": "Fcc_QUATMUL",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector P",
+      "Vector Q"
+    ],
+    "description": "Produto de quaternions: primeiro Q, depois P"
+  },
+  {
+    "name": "Fcc_QUATROTATE",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector Quaternion",
+      "Vector Ponto"
+    ],
+    "description": "Gira o ponto"
+  },
+  {
+    "name": "Fcc_UNITCONVERT",
+    "lib": "AKUNIT",
+    "ret": "Double",
+    "args": [
+      "Double Valor",
+      "Str De",
+      "Str Para"
+    ],
+    "description": "Converte entre unidades da mesma grandeza"
+  },
+  {
+    "name": "Fcc_UNITCOMPATIBLE",
+    "lib": "AKUNIT",
+    "ret": "Bool",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "Informa se as unidades medem a mesma grandeza"
+  },
+  {
+    "name": "Fcc_UNITVALID",
+    "lib": "AKUNIT",
+    "ret": "Bool",
+    "args": [
+      "Str Unidade"
+    ],
+    "description": "Informa se a unidade é reconhecida"
+  },
+  {
+    "name": "Fcc_UNITFACTOR",
+    "lib": "AKUNIT",
+    "ret": "Double",
+    "args": [
+      "Str Unidade"
+    ],
+    "description": "Valor da unidade no SI"
+  },
+  {
+    "name": "Fcc_UNITDIMENSION",
+    "lib": "AKUNIT",
+    "ret": "Str",
+    "args": [
+      "Str Unidade"
+    ],
+    "description": "Unidades de base do SI, como m*kg*s^-2"
+  },
+  {
+    "name": "Fcc_UNITERR",
+    "lib": "AKUNIT",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última unidade inválida"
+  },
+  {
+    "name": "Fcc_PHYSCONST",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Str Nome"
+    ],
+    "description": "Constante CODATA 2022: c, G, h, hbar, k, e, NA, R, F, eps0, mu0, sigma, wien, me, mp, mn, u, a0, Rinf, alpha, g ou atm"
+  },
+  {
+    "name": "Fcc_POSITIONAT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double X0",
+      "Double V0",
+      "Double A",
+      "Double T"
+    ],
+    "description": "Posição no movimento uniformemente variado"
+  },
+  {
+    "name": "Fcc_VELOCITYAT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V0",
+      "Double A",
+      "Double T"
+    ],
+    "description": "Velocidade no movimento uniformemente variado"
+  },
+  {
+    "name": "Fcc_TORRICELLI",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V0",
+      "Double A",
+      "Double Deslocamento"
+    ],
+    "description": "Velocidade depois do deslocamento"
+  },
+  {
+    "name": "Fcc_LAUNCHRANGE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V",
+      "Double Angulo",
+      "Double G"
+    ],
+    "description": "Alcance do lançamento sem arrasto"
+  },
+  {
+    "name": "Fcc_LAUNCHHEIGHT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V",
+      "Double Angulo",
+      "Double G"
+    ],
+    "description": "Altura máxima do lançamento"
+  },
+  {
+    "name": "Fcc_LAUNCHTIME",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V",
+      "Double Angulo",
+      "Double G"
+    ],
+    "description": "Tempo de voo do lançamento"
+  },
+  {
+    "name": "Fcc_LAUNCHAT",
+    "lib": "AKPHYS",
+    "ret": "Vector",
+    "args": [
+      "Double V",
+      "Double Angulo",
+      "Double G",
+      "Double T"
+    ],
+    "description": "Posição [x, y] do lançamento"
+  },
+  {
+    "name": "Fcc_FORCE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double Aceleracao"
+    ],
+    "description": "Força resultante, ou peso com a gravidade"
+  },
+  {
+    "name": "Fcc_FRICTION",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Coeficiente",
+      "Double Normal"
+    ],
+    "description": "Força de atrito"
+  },
+  {
+    "name": "Fcc_INCLINE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Angulo",
+      "Double Atrito",
+      "Double G"
+    ],
+    "description": "Aceleração no plano inclinado"
+  },
+  {
+    "name": "Fcc_MOMENTUM",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double Velocidade"
+    ],
+    "description": "Quantidade de movimento"
+  },
+  {
+    "name": "Fcc_SPRINGFORCE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double K",
+      "Double Deformacao"
+    ],
+    "description": "Força da mola"
+  },
+  {
+    "name": "Fcc_DRAG",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Densidade",
+      "Double Velocidade",
+      "Double Coeficiente",
+      "Double Area"
+    ],
+    "description": "Arrasto quadrático"
+  },
+  {
+    "name": "Fcc_TERMINALSPEED",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double G",
+      "Double Densidade",
+      "Double Coeficiente",
+      "Double Area"
+    ],
+    "description": "Velocidade terminal"
+  },
+  {
+    "name": "Fcc_ELASTIC",
+    "lib": "AKPHYS",
+    "ret": "Vector",
+    "args": [
+      "Double M1",
+      "Double V1",
+      "Double M2",
+      "Double V2"
+    ],
+    "description": "Velocidades depois do choque elástico"
+  },
+  {
+    "name": "Fcc_INELASTIC",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double M1",
+      "Double V1",
+      "Double M2",
+      "Double V2"
+    ],
+    "description": "Velocidade depois do choque totalmente inelástico"
+  },
+  {
+    "name": "Fcc_KINETIC",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double Velocidade"
+    ],
+    "description": "Energia cinética"
+  },
+  {
+    "name": "Fcc_POTENTIAL",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double G",
+      "Double Altura"
+    ],
+    "description": "Energia potencial gravitacional"
+  },
+  {
+    "name": "Fcc_SPRINGENERGY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double K",
+      "Double Deformacao"
+    ],
+    "description": "Energia elástica"
+  },
+  {
+    "name": "Fcc_MASSENERGY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa"
+    ],
+    "description": "Energia de repouso"
+  },
+  {
+    "name": "Fcc_WORK",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Forca",
+      "Double Deslocamento",
+      "Double Angulo"
+    ],
+    "description": "Trabalho"
+  },
+  {
+    "name": "Fcc_POWER",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Trabalho",
+      "Double Tempo"
+    ],
+    "description": "Potência média"
+  },
+  {
+    "name": "Fcc_GRAVITY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double M1",
+      "Double M2",
+      "Double Distancia"
+    ],
+    "description": "Força gravitacional"
+  },
+  {
+    "name": "Fcc_GRAVFIELD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double Distancia"
+    ],
+    "description": "Campo gravitacional"
+  },
+  {
+    "name": "Fcc_GRAVENERGY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double M1",
+      "Double M2",
+      "Double Distancia"
+    ],
+    "description": "Energia potencial entre duas massas"
+  },
+  {
+    "name": "Fcc_CENTRIPETAL",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Velocidade",
+      "Double Raio"
+    ],
+    "description": "Aceleração centrípeta"
+  },
+  {
+    "name": "Fcc_ANGULARSPEED",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Periodo"
+    ],
+    "description": "Velocidade angular"
+  },
+  {
+    "name": "Fcc_SPRINGPERIOD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double K"
+    ],
+    "description": "Período do oscilador"
+  },
+  {
+    "name": "Fcc_PENDULUMPERIOD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Comprimento",
+      "Double G"
+    ],
+    "description": "Período do pêndulo em pequenas oscilações"
+  },
+  {
+    "name": "Fcc_HYDROSTATIC",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double P0",
+      "Double Densidade",
+      "Double G",
+      "Double Profundidade"
+    ],
+    "description": "Pressão no líquido"
+  },
+  {
+    "name": "Fcc_BUOYANCY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Densidade",
+      "Double Volume",
+      "Double G"
+    ],
+    "description": "Empuxo"
+  },
+  {
+    "name": "Fcc_IDEALGAS",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Mols",
+      "Double Temperatura",
+      "Double Volume"
+    ],
+    "description": "Pressão do gás ideal"
+  },
+  {
+    "name": "Fcc_HEAT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double CalorEspecifico",
+      "Double Variacao"
+    ],
+    "description": "Calor sensível"
+  },
+  {
+    "name": "Fcc_EXPANSION",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Comprimento",
+      "Double Coeficiente",
+      "Double Variacao"
+    ],
+    "description": "Comprimento depois da dilatação"
+  },
+  {
+    "name": "Fcc_CARNOT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Quente",
+      "Double Fria"
+    ],
+    "description": "Rendimento máximo entre temperaturas absolutas"
+  },
+  {
+    "name": "Fcc_CONDUCTION",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Condutividade",
+      "Double Area",
+      "Double Variacao",
+      "Double Espessura"
+    ],
+    "description": "Fluxo de calor"
+  },
+  {
+    "name": "Fcc_RADIATION",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Emissividade",
+      "Double Area",
+      "Double Temperatura"
+    ],
+    "description": "Potência irradiada"
+  },
+  {
+    "name": "Fcc_GASSPEED",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Temperatura",
+      "Double MassaMolar"
+    ],
+    "description": "Velocidade média quadrática"
+  },
+  {
+    "name": "Fcc_ADIABATIC",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double P1",
+      "Double V1",
+      "Double V2",
+      "Double Gama"
+    ],
+    "description": "Pressão depois da transformação adiabática"
+  },
+  {
+    "name": "Fcc_ISOTHERMALWORK",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Mols",
+      "Double Temperatura",
+      "Double V1",
+      "Double V2"
+    ],
+    "description": "Trabalho do gás na transformação isotérmica"
+  },
+  {
+    "name": "Fcc_ENTROPY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Calor",
+      "Double Temperatura"
+    ],
+    "description": "Variação de entropia"
+  },
+  {
+    "name": "Fcc_COULOMB",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Q1",
+      "Double Q2",
+      "Double Distancia"
+    ],
+    "description": "Força elétrica. Positiva na repulsão"
+  },
+  {
+    "name": "Fcc_ELECTRICFIELD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Carga",
+      "Double Distancia"
+    ],
+    "description": "Campo elétrico"
+  },
+  {
+    "name": "Fcc_ELECTRICPOTENTIAL",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Carga",
+      "Double Distancia"
+    ],
+    "description": "Potencial elétrico"
+  },
+  {
+    "name": "Fcc_OHM",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Resistencia",
+      "Double Corrente"
+    ],
+    "description": "Tensão"
+  },
+  {
+    "name": "Fcc_JOULE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Resistencia",
+      "Double Corrente"
+    ],
+    "description": "Potência dissipada"
+  },
+  {
+    "name": "Fcc_RSERIES",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Vector Resistencias"
+    ],
+    "description": "Resistência em série"
+  },
+  {
+    "name": "Fcc_RPARALLEL",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Vector Resistencias"
+    ],
+    "description": "Resistência em paralelo"
+  },
+  {
+    "name": "Fcc_CAPENERGY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Capacitancia",
+      "Double Tensao"
+    ],
+    "description": "Energia do capacitor"
+  },
+  {
+    "name": "Fcc_PLATECAP",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Permissividade",
+      "Double Area",
+      "Double Distancia"
+    ],
+    "description": "Capacitância de placas paralelas"
+  },
+  {
+    "name": "Fcc_CAPCHARGE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double R",
+      "Double C",
+      "Double Tensao",
+      "Double T"
+    ],
+    "description": "Tensão do capacitor em carga"
+  },
+  {
+    "name": "Fcc_WIREFIELD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Corrente",
+      "Double Distancia"
+    ],
+    "description": "Campo magnético do fio reto"
+  },
+  {
+    "name": "Fcc_SOLENOIDFIELD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double EspirasPorMetro",
+      "Double Corrente"
+    ],
+    "description": "Campo magnético do solenoide"
+  },
+  {
+    "name": "Fcc_FARADAY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Espiras",
+      "Double VariacaoFluxo",
+      "Double Tempo"
+    ],
+    "description": "Força eletromotriz induzida"
+  },
+  {
+    "name": "Fcc_LORENTZ",
+    "lib": "AKPHYS",
+    "ret": "Vector",
+    "args": [
+      "Double Carga",
+      "Vector E",
+      "Vector V",
+      "Vector B"
+    ],
+    "description": "Força sobre a carga"
+  },
+  {
+    "name": "Fcc_PHOTON",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Frequencia"
+    ],
+    "description": "Energia do fóton"
+  },
+  {
+    "name": "Fcc_WAVELENGTH",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Velocidade",
+      "Double Frequencia"
+    ],
+    "description": "Comprimento de onda"
+  },
+  {
+    "name": "Fcc_LORENTZFACTOR",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Velocidade"
+    ],
+    "description": "Fator de Lorentz"
+  },
+  {
+    "name": "Fcc_BODYGM",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Str Corpo"
+    ],
+    "description": "Parâmetro gravitacional: sol, mercurio, venus, terra, lua, marte, jupiter, saturno, urano ou netuno"
+  },
+  {
+    "name": "Fcc_BODYMASS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Str Corpo"
+    ],
+    "description": "Massa"
+  },
+  {
+    "name": "Fcc_BODYRADIUS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Str Corpo"
+    ],
+    "description": "Raio médio"
+  },
+  {
+    "name": "Fcc_BODYAXIS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Str Corpo"
+    ],
+    "description": "Semieixo maior da órbita"
+  },
+  {
+    "name": "Fcc_PARALLAX",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Segundos"
+    ],
+    "description": "Distância em parsecs pela paralaxe em segundos de arco"
+  },
+  {
+    "name": "Fcc_MAGDIST",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Aparente",
+      "Double Absoluta"
+    ],
+    "description": "Distância em parsecs pelas magnitudes"
+  },
+  {
+    "name": "Fcc_ABSMAG",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Aparente",
+      "Double Parsecs"
+    ],
+    "description": "Magnitude absoluta"
+  },
+  {
+    "name": "Fcc_REDSHIFTSPEED",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Z"
+    ],
+    "description": "Velocidade radial relativística"
+  },
+  {
+    "name": "Fcc_ORBITPERIOD",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double GM"
+    ],
+    "description": "Período orbital"
+  },
+  {
+    "name": "Fcc_ORBITSPEED",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double GM"
+    ],
+    "description": "Velocidade da órbita circular"
+  },
+  {
+    "name": "Fcc_ESCAPESPEED",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double GM"
+    ],
+    "description": "Velocidade de escape"
+  },
+  {
+    "name": "Fcc_VISVIVA",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Semieixo",
+      "Double GM"
+    ],
+    "description": "Velocidade em um ponto da órbita"
+  },
+  {
+    "name": "Fcc_ORBITAXIS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Periodo",
+      "Double GM"
+    ],
+    "description": "Semieixo maior pelo período"
+  },
+  {
+    "name": "Fcc_PERIAPSIS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double Excentricidade"
+    ],
+    "description": "Menor distância"
+  },
+  {
+    "name": "Fcc_APOAPSIS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double Excentricidade"
+    ],
+    "description": "Maior distância"
+  },
+  {
+    "name": "Fcc_SYNODIC",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double T1",
+      "Double T2"
+    ],
+    "description": "Período sinódico"
+  },
+  {
+    "name": "Fcc_HILL",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double Excentricidade",
+      "Double Massa",
+      "Double MassaCentral"
+    ],
+    "description": "Raio da esfera de Hill"
+  },
+  {
+    "name": "Fcc_ROCHE",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Densidade",
+      "Double DensidadeSatelite"
+    ],
+    "description": "Limite de Roche do satélite rígido"
+  },
+  {
+    "name": "Fcc_SCHWARZSCHILD",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Massa"
+    ],
+    "description": "Raio de Schwarzschild"
+  },
+  {
+    "name": "Fcc_KEPLER",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double AnomaliaMedia",
+      "Double Excentricidade"
+    ],
+    "description": "Anomalia excêntrica"
+  },
+  {
+    "name": "Fcc_TRUEANOMALY",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double AnomaliaExcentrica",
+      "Double Excentricidade"
+    ],
+    "description": "Anomalia verdadeira"
+  },
+  {
+    "name": "Fcc_MEANANOMALY",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Tempo",
+      "Double Periodo"
+    ],
+    "description": "Anomalia média desde o periastro"
+  },
+  {
+    "name": "Fcc_ORBITRADIUS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double Excentricidade",
+      "Double AnomaliaVerdadeira"
+    ],
+    "description": "Distância ao foco"
+  },
+  {
+    "name": "Fcc_HOHMANN",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double R1",
+      "Double R2",
+      "Double GM"
+    ],
+    "description": "Duas variações de velocidade e o tempo da transferência"
+  },
+  {
+    "name": "Fcc_ORBITSTATE",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Vector Elementos",
+      "Double GM"
+    ],
+    "description": "Posição e velocidade a partir de [a, e, i, nodo, argumento, anomalia]"
+  },
+  {
+    "name": "Fcc_ORBITELEMENTS",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Vector Estado",
+      "Double GM"
+    ],
+    "description": "Elementos orbitais a partir da posição e velocidade"
+  },
+  {
+    "name": "Fcc_JULIANDATE",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double SegundosUnix"
+    ],
+    "description": "Data juliana"
+  },
+  {
+    "name": "Fcc_SIDEREAL",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double DataJuliana",
+      "Double Longitude"
+    ],
+    "description": "Tempo sideral médio local em radianos"
+  },
+  {
+    "name": "Fcc_EQ2ECL",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Ascensao",
+      "Double Declinacao"
+    ],
+    "description": "Equatoriais para eclípticas J2000"
+  },
+  {
+    "name": "Fcc_ECL2EQ",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Longitude",
+      "Double Latitude"
+    ],
+    "description": "Eclípticas para equatoriais J2000"
+  },
+  {
+    "name": "Fcc_EQ2GAL",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Ascensao",
+      "Double Declinacao"
+    ],
+    "description": "Equatoriais para galácticas"
+  },
+  {
+    "name": "Fcc_GAL2EQ",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Longitude",
+      "Double Latitude"
+    ],
+    "description": "Galácticas para equatoriais"
+  },
+  {
+    "name": "Fcc_EQ2HOR",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Ascensao",
+      "Double Declinacao",
+      "Double Latitude",
+      "Double TempoSideral"
+    ],
+    "description": "Azimute, do norte para leste, e altura"
+  },
+  {
+    "name": "Fcc_HOR2EQ",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Azimute",
+      "Double Altura",
+      "Double Latitude",
+      "Double TempoSideral"
+    ],
+    "description": "Ascensão reta e declinação"
+  },
+  {
+    "name": "Fcc_SKYDIST",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double A1",
+      "Double D1",
+      "Double A2",
+      "Double D2"
+    ],
+    "description": "Separação angular"
+  },
+  {
+    "name": "Fcc_HMS2RAD",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Horas",
+      "Double Minutos",
+      "Double Segundos"
+    ],
+    "description": "Ascensão reta em radianos"
+  },
+  {
+    "name": "Fcc_DMS2RAD",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Graus",
+      "Double Minutos",
+      "Double Segundos"
+    ],
+    "description": "Ângulo em radianos. O sinal é o dos graus"
+  },
+  {
+    "name": "Fcc_MINIMIZE1",
+    "lib": "AKOPT",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double) Funcao",
+      "Double A",
+      "Double B",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo no intervalo pelo método de Brent"
+  },
+  {
+    "name": "Fcc_MAXIMIZE1",
+    "lib": "AKOPT",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double) Funcao",
+      "Double A",
+      "Double B",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Máximo no intervalo pelo método de Brent"
+  },
+  {
+    "name": "Fcc_GOLDEN",
+    "lib": "AKOPT",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double) Funcao",
+      "Double A",
+      "Double B",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo no intervalo pela seção áurea"
+  },
+  {
+    "name": "Fcc_MINIMIZE",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "Vector Inicio",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo sem derivadas pelo método de Nelder-Mead"
+  },
+  {
+    "name": "Fcc_MAXIMIZE",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "Vector Inicio",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Máximo sem derivadas pelo método de Nelder-Mead"
+  },
+  {
+    "name": "Fcc_GRADMIN",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "Vector Inicio",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo por BFGS com gradiente numérico"
+  },
+  {
+    "name": "Fcc_GRADMINWITH",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "FBACK Vector(Vector) Gradiente",
+      "Vector Inicio",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo por BFGS com o gradiente do programa"
+  },
+  {
+    "name": "Fcc_GRADIENT",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "Vector Ponto"
+    ],
+    "description": "Gradiente numérico"
+  },
+  {
+    "name": "Fcc_OPTCONVERGED",
+    "lib": "AKOPT",
+    "ret": "Bool",
+    "args": [],
+    "description": "Informa se a última busca atingiu a tolerância"
+  },
+  {
+    "name": "Fcc_OPTITER",
+    "lib": "AKOPT",
+    "ret": "Int",
+    "args": [],
+    "description": "Iterações da última busca"
+  },
+  {
+    "name": "Fcc_OPTVALUE",
+    "lib": "AKOPT",
+    "ret": "Double",
+    "args": [],
+    "description": "Valor da função no ponto encontrado"
+  },
+  {
+    "name": "Fcc_OPTSTATUS",
+    "lib": "AKOPT",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo do fim da última busca"
+  },
+  {
+    "name": "Fcc_ODEEULER",
+    "lib": "AKODE",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double, Double) Funcao",
+      "Double T0",
+      "Double Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Solução em T1 pelo método de Euler"
+  },
+  {
+    "name": "Fcc_ODEHEUN",
+    "lib": "AKODE",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double, Double) Funcao",
+      "Double T0",
+      "Double Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Solução em T1 pelo método de Euler melhorado"
+  },
+  {
+    "name": "Fcc_ODERK4",
+    "lib": "AKODE",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double, Double) Funcao",
+      "Double T0",
+      "Double Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Solução em T1 por Runge-Kutta de quarta ordem"
+  },
+  {
+    "name": "Fcc_ODEEULERSYS",
+    "lib": "AKODE",
+    "ret": "Vector",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Sistema pelo método de Euler"
+  },
+  {
+    "name": "Fcc_ODEHEUNSYS",
+    "lib": "AKODE",
+    "ret": "Vector",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Sistema pelo método de Euler melhorado"
+  },
+  {
+    "name": "Fcc_ODERK4SYS",
+    "lib": "AKODE",
+    "ret": "Vector",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Sistema por Runge-Kutta de quarta ordem"
+  },
+  {
+    "name": "Fcc_ODEPATH",
+    "lib": "AKODE",
+    "ret": "Matrix",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Trajetória por Runge-Kutta: t e estado em cada linha"
+  },
+  {
+    "name": "Fcc_ODEADAPT",
+    "lib": "AKODE",
+    "ret": "Vector",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Sistema com passo automático (Dormand-Prince 5(4))"
+  },
+  {
+    "name": "Fcc_ODESTEPS",
+    "lib": "AKODE",
+    "ret": "Int",
+    "args": [],
+    "description": "Passos aceitos na última solução"
+  },
+  {
+    "name": "Fcc_ODEREFUSED",
+    "lib": "AKODE",
+    "ret": "Int",
+    "args": [],
+    "description": "Passos refeitos pela última solução adaptativa"
+  },
+  {
+    "name": "Fcc_FFT",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Espectro de um sinal real de até 4096 amostras"
+  },
+  {
+    "name": "Fcc_FFTCOMPLEX",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Matrix Sinal"
+    ],
+    "description": "Espectro de um sinal complexo de duas colunas"
+  },
+  {
+    "name": "Fcc_IFFT",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Transformada inversa, com duas colunas"
+  },
+  {
+    "name": "Fcc_IFFTREAL",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Sinal real do espectro"
+  },
+  {
+    "name": "Fcc_DFT",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Espectro pela definição"
+  },
+  {
+    "name": "Fcc_MAGNITUDE",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Magnitude de cada frequência"
+  },
+  {
+    "name": "Fcc_PHASE",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Fase de cada frequência em radianos"
+  },
+  {
+    "name": "Fcc_POWERSPECTRUM",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Quadrado da magnitude dividido por N"
+  },
+  {
+    "name": "Fcc_FFTFREQ",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Taxa"
+    ],
+    "description": "Frequência de cada linha do espectro"
+  },
+  {
+    "name": "Fcc_FFTSHIFT",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Põe a frequência zero no centro"
+  },
+  {
+    "name": "Fcc_FFTBIN",
+    "lib": "AKFFT",
+    "ret": "Complex",
+    "args": [
+      "Matrix Espectro",
+      "Int Indice"
+    ],
+    "description": "Valor Complex da frequência"
+  },
+  {
+    "name": "Fcc_FFTSETBIN",
+    "lib": "AKFFT",
+    "ret": "VOID",
+    "args": [
+      "Matrix Espectro",
+      "Int Indice",
+      "Complex Valor"
+    ],
+    "description": "Altera o valor da frequência"
+  },
+  {
+    "name": "Fcc_SINEWAVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Frequencia",
+      "Double Taxa",
+      "Double Amplitude"
+    ],
+    "description": "Onda senoidal"
+  },
+  {
+    "name": "Fcc_SQUAREWAVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Frequencia",
+      "Double Taxa",
+      "Double Amplitude"
+    ],
+    "description": "Onda quadrada"
+  },
+  {
+    "name": "Fcc_SAWWAVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Frequencia",
+      "Double Taxa",
+      "Double Amplitude"
+    ],
+    "description": "Onda dente de serra"
+  },
+  {
+    "name": "Fcc_TRIANGLEWAVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Frequencia",
+      "Double Taxa",
+      "Double Amplitude"
+    ],
+    "description": "Onda triangular"
+  },
+  {
+    "name": "Fcc_CHIRP",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double F0",
+      "Double F1",
+      "Double Taxa"
+    ],
+    "description": "Senoide com frequência crescente de F0 a F1"
+  },
+  {
+    "name": "Fcc_SAMPLE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Double) Funcao",
+      "Double T0",
+      "Double Taxa",
+      "Int Amostras"
+    ],
+    "description": "Amostras de uma função do programa"
+  },
+  {
+    "name": "Fcc_PEAK",
+    "lib": "AKSIGNAL",
+    "ret": "Double",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Maior valor absoluto"
+  },
+  {
+    "name": "Fcc_NORMALIZE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Sinal com pico 1"
+  },
+  {
+    "name": "Fcc_REMOVEMEAN",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Sinal com média zero"
+  },
+  {
+    "name": "Fcc_ENERGY",
+    "lib": "AKSIGNAL",
+    "ret": "Double",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Soma dos quadrados"
+  },
+  {
+    "name": "Fcc_RMS",
+    "lib": "AKSIGNAL",
+    "ret": "Double",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Raiz da média dos quadrados"
+  },
+  {
+    "name": "Fcc_CONVOLVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector X",
+      "Vector Y"
+    ],
+    "description": "Convolução completa"
+  },
+  {
+    "name": "Fcc_CORRELATE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector X",
+      "Vector Y"
+    ],
+    "description": "Correlação cruzada completa. O atraso 0 fica na posição N de Y menos 1"
+  },
+  {
+    "name": "Fcc_WINDOW",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Str Nome",
+      "Int Amostras"
+    ],
+    "description": "Janela rect, hann, hamming ou blackman"
+  },
+  {
+    "name": "Fcc_FIRLOW",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Coeficientes",
+      "Double Corte",
+      "Double Taxa"
+    ],
+    "description": "Filtro FIR passa-baixas"
+  },
+  {
+    "name": "Fcc_FIRHIGH",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Coeficientes",
+      "Double Corte",
+      "Double Taxa"
+    ],
+    "description": "Filtro FIR passa-altas"
+  },
+  {
+    "name": "Fcc_FIRBAND",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Coeficientes",
+      "Double Inicio",
+      "Double Fim",
+      "Double Taxa"
+    ],
+    "description": "Filtro FIR passa-faixa"
+  },
+  {
+    "name": "Fcc_FILTERFIR",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector B",
+      "Vector Sinal"
+    ],
+    "description": "Aplica o filtro FIR"
+  },
+  {
+    "name": "Fcc_FILTERIIR",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector B",
+      "Vector A",
+      "Vector Sinal"
+    ],
+    "description": "Aplica o filtro IIR"
+  },
+  {
+    "name": "Fcc_BIQUADLOW",
+    "lib": "AKSIGNAL",
+    "ret": "Matrix",
+    "args": [
+      "Double Corte",
+      "Double Taxa",
+      "Double Q"
+    ],
+    "description": "Coeficientes de segunda ordem passa-baixas"
+  },
+  {
+    "name": "Fcc_BIQUADHIGH",
+    "lib": "AKSIGNAL",
+    "ret": "Matrix",
+    "args": [
+      "Double Corte",
+      "Double Taxa",
+      "Double Q"
+    ],
+    "description": "Coeficientes de segunda ordem passa-altas"
+  },
+  {
+    "name": "Fcc_FILTERBIQUAD",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Matrix Coeficientes",
+      "Vector Sinal"
+    ],
+    "description": "Aplica o filtro de segunda ordem"
+  },
+  {
+    "name": "Fcc_MOVINGAVG",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal",
+      "Int Janela"
+    ],
+    "description": "Média móvel centrada"
+  },
+  {
+    "name": "Fcc_MEDIANFILTER",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal",
+      "Int Janela"
+    ],
+    "description": "Mediana móvel centrada"
+  },
+  {
+    "name": "Fcc_RESAMPLE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal",
+      "Int Amostras"
+    ],
+    "description": "Nova quantidade de amostras por interpolação linear"
+  },
+  {
+    "name": "Fcc_DECIMATE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal",
+      "Int Fator"
+    ],
+    "description": "Mantém uma amostra a cada Fator"
+  },
+  {
+    "name": "Fcc_RGB",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Int R",
+      "Int G",
+      "Int B"
+    ],
+    "description": "Cor opaca 0xRRGGBBAA"
+  },
+  {
+    "name": "Fcc_RGBA",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Int R",
+      "Int G",
+      "Int B",
+      "Int A"
+    ],
+    "description": "Cor com transparência"
+  },
+  {
+    "name": "Fcc_COLORCHANNEL",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Int Cor",
+      "Int Canal"
+    ],
+    "description": "Canal da cor: 0 R, 1 G, 2 B, 3 A"
+  },
+  {
+    "name": "Fcc_IMGNEW",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Int Largura",
+      "Int Altura",
+      "Int Cor"
+    ],
+    "description": "Imagem preenchida com uma cor"
+  },
+  {
+    "name": "Fcc_IMGCOPY",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Cópia independente"
+  },
+  {
+    "name": "Fcc_IMGWIDTH",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Largura"
+  },
+  {
+    "name": "Fcc_IMGHEIGHT",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Altura"
+  },
+  {
+    "name": "Fcc_IMGPIXEL",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Image Imagem",
+      "Int X",
+      "Int Y"
+    ],
+    "description": "Cor do pixel"
+  },
+  {
+    "name": "Fcc_IMGSET",
+    "lib": "AKPIXEL",
+    "ret": "VOID",
+    "args": [
+      "Image Imagem",
+      "Int X",
+      "Int Y",
+      "Int Cor"
+    ],
+    "description": "Altera o pixel"
+  },
+  {
+    "name": "Fcc_IMGGRAY",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Tons de cinza (BT.601)"
+  },
+  {
+    "name": "Fcc_IMGINVERT",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Negativo"
+  },
+  {
+    "name": "Fcc_IMGBRIGHT",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Double Soma"
+    ],
+    "description": "Brilho"
+  },
+  {
+    "name": "Fcc_IMGCONTRAST",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Double Fator"
+    ],
+    "description": "Contraste"
+  },
+  {
+    "name": "Fcc_IMGTHRESHOLD",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int Limite"
+    ],
+    "description": "Preto e branco"
+  },
+  {
+    "name": "Fcc_IMGCROP",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int X",
+      "Int Y",
+      "Int Largura",
+      "Int Altura"
+    ],
+    "description": "Recorte"
+  },
+  {
+    "name": "Fcc_IMGRESIZE",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int Largura",
+      "Int Altura"
+    ],
+    "description": "Redimensiona com interpolação ou média de área"
+  },
+  {
+    "name": "Fcc_IMGNEAREST",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int Largura",
+      "Int Altura"
+    ],
+    "description": "Redimensiona pelo pixel mais próximo"
+  },
+  {
+    "name": "Fcc_IMGROTATE",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int Quartos"
+    ],
+    "description": "Gira quartos de volta no sentido horário"
+  },
+  {
+    "name": "Fcc_IMGTURN",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Double Angulo",
+      "Int Fundo"
+    ],
+    "description": "Gira qualquer ângulo em radianos, no sentido horário"
+  },
+  {
+    "name": "Fcc_IMGFLIPH",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Espelha na horizontal"
+  },
+  {
+    "name": "Fcc_IMGFLIPV",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Espelha na vertical"
+  },
+  {
+    "name": "Fcc_IMGFILTER",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Matrix Nucleo"
+    ],
+    "description": "Aplica um núcleo de dimensões ímpares"
+  },
+  {
+    "name": "Fcc_IMGBLUR",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Double Desvio"
+    ],
+    "description": "Desfoque gaussiano"
+  },
+  {
+    "name": "Fcc_IMGSHARPEN",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Nitidez"
+  },
+  {
+    "name": "Fcc_IMGEDGES",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Bordas (Sobel)"
+  },
+  {
+    "name": "Fcc_IMGMATRIX",
+    "lib": "AKPIXEL",
+    "ret": "Matrix",
+    "args": [
+      "Image Imagem",
+      "Int Canal"
+    ],
+    "description": "Canal como Matrix"
+  },
+  {
+    "name": "Fcc_IMGFROMMATRIX",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Matrix Valores"
+    ],
+    "description": "Imagem em tons de cinza"
+  },
+  {
+    "name": "Fcc_IMGERR",
+    "lib": "AKPIXEL",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
+    "name": "Fcc_ROUND",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor",
+      "Int Casas"
+    ],
+    "description": "Double mais próximo do valor com Casas decimais, como em Fcc_FMTFIXED"
+  },
+  {
+    "name": "Fcc_ASIN",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Arco seno em radianos, de -PI/2 a PI/2"
+  },
+  {
+    "name": "Fcc_ACOS",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Arco cosseno em radianos, de 0 a PI"
+  },
+  {
+    "name": "Fcc_ATAN",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Arco tangente em radianos, de -PI/2 a PI/2"
+  },
+  {
+    "name": "Fcc_ATAN2",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Y",
+      "Double X"
+    ],
+    "description": "Ângulo do ponto (X, Y) em radianos, de -PI a PI"
+  },
+  {
+    "name": "Fcc_REGEXVALID",
+    "lib": "AKREGEX",
+    "ret": "Bool",
+    "args": [
+      "Str Expressao"
+    ],
+    "description": "Informa se a expressão é válida"
+  },
+  {
+    "name": "Fcc_REGEXERR",
+    "lib": "AKREGEX",
+    "ret": "Str",
+    "args": [],
+    "description": "Posição e motivo da última expressão inválida"
+  },
+  {
+    "name": "Fcc_REGEXTEST",
+    "lib": "AKREGEX",
+    "ret": "Bool",
+    "args": [
+      "Str Expressao",
+      "Str Texto"
+    ],
+    "description": "Informa se a expressão ocorre no texto"
+  },
+  {
+    "name": "Fcc_REGEXMATCH",
+    "lib": "AKREGEX",
+    "ret": "Bool",
+    "args": [
+      "Str Expressao",
+      "Str Texto"
+    ],
+    "description": "Informa se a expressão descreve o texto inteiro"
+  },
+  {
+    "name": "Fcc_REGEXFIND",
+    "lib": "AKREGEX",
+    "ret": "Int",
+    "args": [
+      "Str Expressao",
+      "Str Texto",
+      "Int Inicio"
+    ],
+    "description": "Posição da primeira ocorrência, ou -1"
+  },
+  {
+    "name": "Fcc_REGEXGROUPS",
+    "lib": "AKREGEX",
+    "ret": "StrList",
+    "args": [
+      "Str Expressao",
+      "Str Texto"
+    ],
+    "description": "Ocorrência inteira e seus grupos, ou NULL"
+  },
+  {
+    "name": "Fcc_REGEXALL",
+    "lib": "AKREGEX",
+    "ret": "StrList",
+    "args": [
+      "Str Expressao",
+      "Str Texto"
+    ],
+    "description": "Todas as ocorrências"
+  },
+  {
+    "name": "Fcc_REGEXREPLACE",
+    "lib": "AKREGEX",
+    "ret": "Str",
+    "args": [
+      "Str Expressao",
+      "Str Texto",
+      "Str Novo"
+    ],
+    "description": "Substitui as ocorrências. $1 é o primeiro grupo e $$ um cifrão"
+  },
+  {
+    "name": "Fcc_SHA256",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "SHA-256 do texto, em hexadecimal"
+  },
+  {
+    "name": "Fcc_SHA512",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "SHA-512 do texto, em hexadecimal"
+  },
+  {
+    "name": "Fcc_SHA256HEX",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Hex"
+    ],
+    "description": "SHA-256 de bytes em hexadecimal"
+  },
+  {
+    "name": "Fcc_SHA256FILE",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "SHA-256 de um arquivo, ou texto vazio em caso de falha"
+  },
+  {
+    "name": "Fcc_HMACSHA256",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str Texto"
+    ],
+    "description": "HMAC-SHA-256"
+  },
+  {
+    "name": "Fcc_HMACSHA512",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str Texto"
+    ],
+    "description": "HMAC-SHA-512"
+  },
+  {
+    "name": "Fcc_RANDOMHEX",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Int Bytes"
+    ],
+    "description": "Bytes aleatórios seguros, em hexadecimal"
+  },
+  {
+    "name": "Fcc_PBKDF2",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Senha",
+      "Str SalHex",
+      "Int Iteracoes",
+      "Int Bytes"
+    ],
+    "description": "Chave derivada com PBKDF2-HMAC-SHA-256"
+  },
+  {
+    "name": "Fcc_SCRYPT",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Senha",
+      "Str SalHex",
+      "Int N",
+      "Int R",
+      "Int P",
+      "Int Bytes"
+    ],
+    "description": "Chave derivada com scrypt"
+  },
+  {
+    "name": "Fcc_HKDF",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str SalHex",
+      "Str Contexto",
+      "Int Bytes"
+    ],
+    "description": "Chave derivada com HKDF-SHA-256"
+  },
+  {
+    "name": "Fcc_AESENCRYPT",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str Texto",
+      "Str Contexto"
+    ],
+    "description": "AES-GCM com nonce aleatório: nonce, dados e autenticação em hexadecimal"
+  },
+  {
+    "name": "Fcc_AESVERIFY",
+    "lib": "AKCRYPTO",
+    "ret": "Bool",
+    "args": [
+      "Str ChaveHex",
+      "Str Cifrado",
+      "Str Contexto"
+    ],
+    "description": "Informa se chave, dados e contexto conferem"
+  },
+  {
+    "name": "Fcc_AESDECRYPT",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str Cifrado",
+      "Str Contexto"
+    ],
+    "description": "Texto original. Para o programa se a autenticação falhar"
+  },
+  {
+    "name": "Fcc_HASHEQUAL",
+    "lib": "AKCRYPTO",
+    "ret": "Bool",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "Compara resumos em tempo constante"
+  },
+  {
+    "name": "Fcc_CRYPTOERR",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
+    "name": "Fcc_DBOPEN",
+    "lib": "AKDB",
+    "ret": "Database",
+    "args": [
+      "Str Banco",
+      "Str Conexao",
+      "Int Milissegundos"
+    ],
+    "description": "Abre sqlite, postgresql, mysql, mariadb, mongodb ou redis. NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_DBCLOSE",
+    "lib": "AKDB",
+    "ret": "VOID",
+    "args": [
+      "Database Banco"
+    ],
+    "description": "Fecha a conexão e desfaz a transação aberta"
+  },
+  {
+    "name": "Fcc_DBAVAILABLE",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "Str Banco"
+    ],
+    "description": "Informa se o cliente do banco está instalado"
+  },
+  {
+    "name": "Fcc_DBERR",
+    "lib": "AKDB",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
+    "name": "Fcc_DBEXEC",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "Database Banco",
+      "Str Sql",
+      "Json Parametros"
+    ],
+    "description": "Executa um comando SQL e devolve as linhas alteradas, ou -1"
+  },
+  {
+    "name": "Fcc_DBQUERY",
+    "lib": "AKDB",
+    "ret": "DbResult",
+    "args": [
+      "Database Banco",
+      "Str Sql",
+      "Json Parametros"
+    ],
+    "description": "Executa uma consulta SQL, ou devolve NULL"
+  },
+  {
+    "name": "Fcc_DBCOMMAND",
+    "lib": "AKDB",
+    "ret": "Json",
+    "args": [
+      "Database Banco",
+      "Json Comando"
+    ],
+    "description": "Comando MongoDB em objeto ou Redis em array, ou NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_DBBEGIN",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "Database Banco"
+    ],
+    "description": "Inicia uma transação"
+  },
+  {
+    "name": "Fcc_DBCOMMIT",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "Database Banco"
+    ],
+    "description": "Confirma a transação"
+  },
+  {
+    "name": "Fcc_DBROLLBACK",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "Database Banco"
+    ],
+    "description": "Desfaz a transação"
+  },
+  {
+    "name": "Fcc_DBROWS",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "DbResult Resultado"
+    ],
+    "description": "Quantidade de linhas"
+  },
+  {
+    "name": "Fcc_DBCOLS",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "DbResult Resultado"
+    ],
+    "description": "Quantidade de colunas"
+  },
+  {
+    "name": "Fcc_DBCOLNAME",
+    "lib": "AKDB",
+    "ret": "Str",
+    "args": [
+      "DbResult Resultado",
+      "Int Coluna"
+    ],
+    "description": "Nome da coluna"
+  },
+  {
+    "name": "Fcc_DBCOLUMN",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "DbResult Resultado",
+      "Str Nome"
+    ],
+    "description": "Posição da coluna com o nome, ou -1"
+  },
+  {
+    "name": "Fcc_DBISNULL",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "DbResult Resultado",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Informa se a célula é NULL"
+  },
+  {
+    "name": "Fcc_DBTEXT",
+    "lib": "AKDB",
+    "ret": "Str",
+    "args": [
+      "DbResult Resultado",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula como texto"
+  },
+  {
+    "name": "Fcc_DBINT",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "DbResult Resultado",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula inteira"
+  },
+  {
+    "name": "Fcc_DBDOUBLE",
+    "lib": "AKDB",
+    "ret": "Double",
+    "args": [
+      "DbResult Resultado",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula numérica"
+  },
+  {
+    "name": "Fcc_DBJSON",
+    "lib": "AKDB",
+    "ret": "Json",
+    "args": [
+      "DbResult Resultado"
+    ],
+    "description": "Array com um objeto por linha"
+  },
+  {
+    "name": "Fcc_NETERR",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
+    "name": "Fcc_TCPCONNECT",
+    "lib": "AKNET",
+    "ret": "Socket",
+    "args": [
+      "Str Servidor",
+      "Int Porta",
+      "Int Milissegundos"
+    ],
+    "description": "Conecta por IPv4 ou IPv6, ou devolve NULL"
+  },
+  {
+    "name": "Fcc_TCPLISTEN",
+    "lib": "AKNET",
+    "ret": "Socket",
+    "args": [
+      "Str Endereco",
+      "Int Porta",
+      "Int Milissegundos"
+    ],
+    "description": "Abre um servidor. A porta 0 escolhe uma livre"
+  },
+  {
+    "name": "Fcc_TCPACCEPT",
+    "lib": "AKNET",
+    "ret": "Socket",
+    "args": [
+      "Socket Servidor"
+    ],
+    "description": "Espera um cliente, ou devolve NULL"
+  },
+  {
+    "name": "Fcc_NETSEND",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Socket Conexao",
+      "Str Texto"
+    ],
+    "description": "Envia o texto inteiro"
+  },
+  {
+    "name": "Fcc_NETRECV",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Socket Conexao",
+      "Int Limite"
+    ],
+    "description": "Recebe o que chegou. Texto vazio no fim ou em caso de falha"
+  },
+  {
+    "name": "Fcc_NETRECVLINE",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Socket Conexao",
+      "Int Limite"
+    ],
+    "description": "Recebe uma linha sem o fim de linha"
+  },
+  {
+    "name": "Fcc_NETSENDBYTES",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Socket Conexao",
+      "Int[] Bytes",
+      "Int Quantidade"
+    ],
+    "description": "Envia os primeiros bytes do array Int"
+  },
+  {
+    "name": "Fcc_NETRECVBYTES",
+    "lib": "AKNET",
+    "ret": "Int",
+    "args": [
+      "Socket Conexao",
+      "Int[] Bytes"
+    ],
+    "description": "Recebe bytes no array Int. Devolve a quantidade, 0 no fim ou -1"
+  },
+  {
+    "name": "Fcc_NETEOF",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Socket Conexao"
+    ],
+    "description": "Informa se o outro lado encerrou"
+  },
+  {
+    "name": "Fcc_NETTIMEOUT",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Socket Socket",
+      "Int Milissegundos"
+    ],
+    "description": "Altera o tempo limite"
+  },
+  {
+    "name": "Fcc_NETPORT",
+    "lib": "AKNET",
+    "ret": "Int",
+    "args": [
+      "Socket Socket"
+    ],
+    "description": "Porta local"
+  },
+  {
+    "name": "Fcc_NETPEER",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Socket Socket"
+    ],
+    "description": "Endereço e porta do outro lado"
+  },
+  {
+    "name": "Fcc_NETCLOSE",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Socket Socket"
+    ],
+    "description": "Fecha o socket"
+  },
+  {
+    "name": "Fcc_UDPOPEN",
+    "lib": "AKNET",
+    "ret": "Socket",
+    "args": [
+      "Str Endereco",
+      "Int Porta",
+      "Int Milissegundos"
+    ],
+    "description": "Abre um socket UDP. A porta 0 escolhe uma livre"
+  },
+  {
+    "name": "Fcc_UDPSEND",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Socket Socket",
+      "Str Servidor",
+      "Int Porta",
+      "Str Texto"
+    ],
+    "description": "Envia um datagrama"
+  },
+  {
+    "name": "Fcc_UDPRECV",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Socket Socket"
+    ],
+    "description": "Recebe um datagrama. Fcc_NETERR fica vazio se não houve falha e Fcc_NETPEER tem o remetente"
+  },
+  {
+    "name": "Fcc_DNSLOOKUP",
+    "lib": "AKNET",
+    "ret": "StrList",
+    "args": [
+      "Str Nome"
+    ],
+    "description": "Endereços do nome, ou NULL"
+  },
+  {
+    "name": "Fcc_ISIPV4",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se é um endereço IPv4"
+  },
+  {
+    "name": "Fcc_ISIPV6",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se é um endereço IPv6"
+  },
+  {
+    "name": "Fcc_HTTPREQUEST",
+    "lib": "AKNET",
+    "ret": "HttpResponse",
+    "args": [
+      "Str Metodo",
+      "Str Url",
+      "Json Cabecalhos",
+      "Str Corpo",
+      "Int Milissegundos"
+    ],
+    "description": "Requisição HTTP ou HTTPS, ou NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_HTTPGET",
+    "lib": "AKNET",
+    "ret": "HttpResponse",
+    "args": [
+      "Str Url",
+      "Int Milissegundos"
+    ],
+    "description": "GET sem cabeçalhos próprios"
+  },
+  {
+    "name": "Fcc_HTTPSTATUS",
+    "lib": "AKNET",
+    "ret": "Int",
+    "args": [
+      "HttpResponse Resposta"
+    ],
+    "description": "Código da resposta"
+  },
+  {
+    "name": "Fcc_HTTPSIZE",
+    "lib": "AKNET",
+    "ret": "Int",
+    "args": [
+      "HttpResponse Resposta"
+    ],
+    "description": "Bytes do corpo"
+  },
+  {
+    "name": "Fcc_HTTPBODY",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "HttpResponse Resposta"
+    ],
+    "description": "Corpo como texto"
+  },
+  {
+    "name": "Fcc_HTTPJSON",
+    "lib": "AKNET",
+    "ret": "Json",
+    "args": [
+      "HttpResponse Resposta"
+    ],
+    "description": "Corpo como Json, ou NULL se for inválido"
+  },
+  {
+    "name": "Fcc_HTTPHEADER",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "HttpResponse Resposta",
+      "Str Nome"
+    ],
+    "description": "Cabeçalho da resposta, ou texto vazio"
+  },
+  {
+    "name": "Fcc_HTTPSAVE",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "HttpResponse Resposta",
+      "Str Caminho"
+    ],
+    "description": "Grava o corpo, também binário"
+  },
+  {
+    "name": "Fcc_HTTPLIMIT",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Int Bytes"
+    ],
+    "description": "Tamanho máximo das próximas respostas. O inicial é 16 MiB"
+  },
+  {
+    "name": "Fcc_HTTPREDIRECTS",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Int Quantidade"
+    ],
+    "description": "Redirecionamentos seguidos nas próximas requisições. O inicial é 0"
+  },
+  {
+    "name": "Fcc_HTTPCA",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Arquivo PEM com as autoridades aceitas, ou vazio para as do sistema"
+  },
+  {
+    "name": "Fcc_URLENCODE",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Texto codificado para uma URL"
+  },
+  {
+    "name": "Fcc_IMGLOAD",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Lê PNG, JPEG, BMP, PPM ou PGM, ou devolve NULL"
+  },
+  {
+    "name": "Fcc_IMGSAVE",
+    "lib": "AKPIXEL",
+    "ret": "Bool",
+    "args": [
+      "Image Imagem",
+      "Str Caminho"
+    ],
+    "description": "Grava PNG, JPEG, BMP ou PPM, conforme a extensão"
   }
 ]

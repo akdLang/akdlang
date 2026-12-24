@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {validate,parseError,sourceOffsets,explain,suggestedFix}=require('./diagnostics');
-const compiler=path.resolve(process.argv[2]||'./akadec');
+const compiler=path.resolve(process.argv[2]||'./akdlangc');
 const program=body=>`Int Fcc_MAIN () ::\n    ${body}\n    ret 0;\n::EFcc\n`;
 const cases=[
  ['valid',program('Psh >> 5 \\L;'),null],
@@ -30,7 +30,90 @@ const cases=[
  ['unknown function',program('Psh >> Fcc_UNKNOWN(1);'),'AKD303','Fcc_UNKNOWN'],
  ['non-ASCII unexpected',program('Psh >> 1; é'),'AKD101','é']
 ];
+cases.push(
+ ['radix valid',program('Psh >> 0xDEAD >> 0B10;'),null],
+ ['radix invalid digit',program('Psh >> "ação 😀" >> 0b102;'),'AKD105','0b102'],
+ ['radix invalid suffix',program('Psh >> 0xF.F;'),'AKD105','0xF.F'],
+ ['radix empty',program('Psh >> 0X;'),'AKD105','0X'],
+ ['radix overflow',program('Psh >> 0x8000000000000000;'),'AKD106','0x8000000000000000'],
+);
+cases.push(
+ ['control flow valid',program("DO :: SWITCH 'a' :: CASE 'a', 'b' :: BREAK; ::ECASE DEFAULT :: CONTINUE; ::ECASE ::ESWITCH ::EDO WHILE 1;"),null],
+ ['BREAK outside loop',program('Psh >> "ação 😀"; BREAK;'),'AKD309','BREAK'],
+ ['SWITCH type',program('SWITCH 1.5 :: ::ESWITCH'),'AKD310','1.5'],
+ ['duplicate CASE',program('SWITCH 1 :: CASE 1 :: ::ECASE CASE 2, 0x1 :: ::ECASE ::ESWITCH'),'AKD310','0x1'],
+ ['ECASE delimiter',program('SWITCH 1 :: CASE 1 :: Psh >> 1; :ECASE ::ESWITCH'),'AKD101',':','::'],
+ ['EDO semicolon',program('DO :: Psh >> 1; ::EDO WHILE 0'),'AKD201','',';'],
+);
+const cor='ENUM Cor :: VERDE, AZUL ::EENUM\n';
+cases.push(
+ ['Sprint 02 valid',cor+program('/* a\n b */ CONST Cor $VR_K=AZUL; SWITCH VERDE :: CASE $VR_K :: ::ECASE ::ESWITCH'),null],
+ ['unterminated comment',program('Psh >> "ação 😀"; /* Psh > 1; @ "'),'AKD107','/*'],
+ ['CONST changed',program('CONST Int $VR_K=1; $VR_K=2;'),'AKD311','$VR_K'],
+ ['CONST expression',program('CONST Int $VR_K=1+1;'),'AKD311','1'],
+ ['CONST semicolon',program('CONST Int $VR_K=1'),'AKD201','',';'],
+ ['ENUM repeated value',cor+'ENUM Tom :: AZUL ::EENUM\n'+program(''),'AKD312','AZUL'],
+ ['ENUM to Int',cor+program('Int $VR_I=VERDE;'),'AKD304','VERDE'],
+ ['ENUM CASE type',cor+program('SWITCH VERDE :: CASE 1 :: ::ECASE ::ESWITCH'),'AKD310','1'],
+ ['EENUM delimiter',cor.replace('::EENUM',':EENUM')+program(''),'AKD101',':','::'],
+);
+cases.push(
+ ['conversions valid',cor+program('Psh >> Int("1") >> Str(VERDE) >> Double(1) >> Float("2") >> Bool(3);'),null],
+ ['conversion source',cor+program('Psh >> Bool("ação");'),'AKD304','"ação"'],
+ ['conversion source ENUM',cor+program('Psh >> Double(VERDE);'),'AKD304','VERDE'],
+);
+const live='LIVE STRUCT No :: Int $VR_V; No $VR_P; ::ESTRUCT\n';
+const aluno='STRUCT Aluno :: Str $VR_NOME; Int $VR_IDADE; ::ESTRUCT\n';
+cases.push(
+ ['STRUCT valid',aluno+program('Aluno $VR_A; $VR_A.$VR_NOME="ação"; Aluno $VR_B=$VR_A; Psh >> $VR_B.$VR_IDADE;'),null],
+ ['STRUCT unknown field',aluno+program('Aluno $VR_A; Psh >> "ação" >> $VR_A.$VR_X;'),'AKD313','$VR_X'],
+ ['STRUCT printed',aluno+program('Aluno $VR_A; Psh >> $VR_A;'),'AKD313',';'],
+ ['STRUCT field type','STRUCT X :: File $VR_A; ::ESTRUCT\n'+program(''),'AKD313','File'],
+ ['STRUCT to Int',aluno+program('Aluno $VR_A; Int $VR_I=$VR_A;'),'AKD304','$VR_A'],
+ ['STRUCT field semicolon',aluno.replace('IDADE;','IDADE')+program(''),'AKD201','',';'],
+ ['LIVE STRUCT valid',live+program('No $VR_A; No $VR_B=$VR_A; $VR_A.$VR_P=$VR_B; Psh >> ($VR_A==$VR_B);'),null],
+ ['LIVE STRUCT unknown field',live+program('No $VR_A; Psh >> $VR_A.$VR_X;'),'AKD313','$VR_X'],
+ ['LIVE STRUCT printed',live+program('No $VR_A; Psh >> $VR_A;'),'AKD313',';'],
+ ['LIVE STRUCT field type','LIVE STRUCT X :: File $VR_A; ::ESTRUCT\n'+program(''),'AKD313','File'],
+ ['LIVE STRUCT field semicolon',live.replace('$VR_P;','$VR_P')+program(''),'AKD201','',';'],
+ ['ESTRUCT delimiter',aluno.replace('::ESTRUCT',':ESTRUCT')+program(''),'AKD101',':','::'],
+);
+cases.push(
+ ['ASSERT valid',program('Int $VR_X=1; ASSERT $VR_X>0; ASSERT $VR_X, "ação 😀";'),null],
+ ['ASSERT message',program('Str $VR_S="ação 😀"; ASSERT 1, $VR_S;'),'AKD314','$VR_S'],
+ ['ASSERT semicolon',program('ASSERT 1, "ação 😀"'),'AKD201','',';'],
+);
+const recebe='VOID Fcc_F(Int $VR_X[]) :: ::EFcc\n';
+cases.push(
+ ['ARRAY valid',recebe+program('Int $VR_N=2; Int $VR_A[$VR_N]; Double $VR_M[3][4]; Fcc_F($VR_A); Psh >> "ação" >> Fcc_LEN($VR_M);'),null],
+ ['ARRAY size type',program('Psh >> "ação 😀"; Int $VR_A[2.5];'),'AKD305','2.5'],
+ ['ARRAY three dimensions',program('Int $VR_A[2][2][2];'),'AKD305','['],
+ ['ARRAY extra index',program('Int $VR_A[1+1]; Psh >> $VR_A[0][1];'),'AKD305','['],
+ ['ARRAY sized parameter','VOID Fcc_F(Int $VR_X[2]) :: ::EFcc\n'+program(''),'AKD305','2'],
+ ['ARRAY element argument',recebe+program('Fcc_F(1);'),'AKD304','1'],
+ ['ARRAY argument type',recebe+program('Double $VR_D[2]; Fcc_F($VR_D);'),'AKD304','$VR_D'],
+);
+const dobrar='VOID Fcc_DOBRAR(REF Int $VR_X) :: $VR_X=$VR_X*2; ::EFcc\n';
+cases.push(
+ ['REF valid',dobrar+program('Int $VR_A=5; Fcc_DOBRAR(REF $VR_A); Psh >> "ação" >> $VR_A;'),null],
+ ['REF missing in call',dobrar+program('Int $VR_A; Psh >> "ação 😀"; Fcc_DOBRAR($VR_A);'),'AKD315','$VR_A'],
+ ['REF literal',dobrar+program('Fcc_DOBRAR(REF 5);'),'AKD315','5'],
+ ['REF local variable',program('Int $VR_A; REF Int $VR_B=$VR_A;'),'AKD315','REF'],
+ ['REF array parameter','VOID Fcc_F(REF Int $VR_X[]) :: ::EFcc\n'+program(''),'AKD315','['],
+ ['REF constant',dobrar+program('CONST Int $VR_K=5; Fcc_DOBRAR(REF $VR_K);'),'AKD311','$VR_K'],
+ ['REF argument type',dobrar+program('Double $VR_D; Fcc_DOBRAR(REF $VR_D);'),'AKD304','$VR_D'],
+);
+const acao='FBACK Int Acao(Int $VR_A);\nInt Fcc_ECO(Int $VR_A) :: ret $VR_A; ::EFcc\nInt Fcc_F(Acao $VR_F) :: ret $VR_F(1); ::EFcc\n';
+cases.push(
+ ['FBACK valid',acao+program('Psh >> "ação" >> Fcc_F(Fcc_ECO);'),null],
+ ['FBACK quoted name',acao+program('Psh >> "ação 😀" >> Fcc_F("Fcc_ECO");'),'AKD316','"Fcc_ECO"'],
+ ['FBACK signature',acao+program('Psh >> Fcc_F(Fcc_F);'),'AKD316','Fcc_F'],
+ ['FBACK local variable',acao+program('Acao $VR_X;'),'AKD316','Acao'],
+ ['FBACK stored',acao+'Int Fcc_H(Acao $VR_F) :: Int $VR_N=$VR_F; ret 0; ::EFcc\n'+program(''),'AKD316','$VR_F'],
+ ['FBACK semicolon','FBACK Int Acao()\n'+program(''),'AKD201','',';'],
+);
+cases.push(['function name repeats prefix','Int Fcc_Fcc() :: ret 1; ::EFcc\n'+program('Psh >> "ação";'),'AKD202','Fcc_Fcc']);
 (async()=>{let passed=0;for(const [name,src,code,fragment,replacement] of cases){try{const r=await validate(compiler,src);if(!code){assert.equal(r.error,null);}else{assert.equal(r.error.code,1);const d=r.diagnostic;assert.ok(d&&d.structured);assert.equal(explain(d).code,code);const range=sourceOffsets(src,d);assert.ok(range);assert.equal(src.slice(...range),fragment);if(replacement!==undefined){const f=suggestedFix(src,d);assert.ok(f);assert.equal(f.replacement,replacement);const fixed=src.slice(0,f.start)+f.replacement+src.slice(f.end);const check=await validate(compiler,fixed);assert.equal(check.error,null,check.stderr);}else assert.equal(suggestedFix(src,d),null);}console.log('PASS:',name);passed++;}catch(e){console.error('FAIL:',name,e);process.exitCode=1;}}
-try{const d=parseError('Akade: erro: linha 3: esperado \'>>\' (encontrado: >)\n');assert.equal(d.line,2);assert.equal(d.token,'>');assert.equal(d.structured,false);assert.equal(sourceOffsets('abc',d),null);console.log('PASS: legacy parser');passed++;}catch(e){console.error(e);process.exitCode=1;}
+try{for(const prefix of ['akdLang','Akade']){const d=parseError(prefix+': erro: linha 3: esperado \'>>\' (encontrado: >)\n');assert.equal(d.line,2);assert.equal(d.token,'>');assert.equal(d.structured,false);assert.equal(sourceOffsets('abc',d),null);}console.log('PASS: legacy parser');passed++;}catch(e){console.error(e);process.exitCode=1;}
 if(process.argv[3]){try{const r=await validate(path.resolve(process.argv[3]),program('Psh > 1;'));assert.equal(r.error.code,1);assert.equal(r.diagnostic.structured,false);assert.equal(explain(r.diagnostic).code,'AKD201');console.log('PASS: previous compiler fallback');passed++;}catch(e){console.error(e);process.exitCode=1;}}
 console.log(`${passed}/${cases.length+1+(process.argv[3]?1:0)} diagnostic tests passed`);})();

@@ -1,0 +1,54 @@
+# Installation
+
+You need Linux on x86-64. The package is tested on Ubuntu 24.04.
+
+**There is no public download yet.** The project has not chosen its licence, so there is no PPA and no public release. For now, build the package from the source, or use a file given to you by the project.
+
+## From the package
+
+```bash
+sudo apt install ./akdlang_1.0.0~alpha.1_amd64.deb
+```
+
+The installer asks for the language of the messages. English is already selected. An installation without questions also uses English:
+
+```bash
+sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0~alpha.1_amd64.deb
+```
+
+SQLite comes with the package. The libraries for HTTP, images, cryptography and regular expressions are recommended packages, which `apt` installs by default. The clients of the other databases are only suggested: install the one that you use. **No database server is installed.**
+
+| Library | Needs |
+|---|---|
+| AKDB with SQLite | `libsqlite3-0`, always installed |
+| AKDB with other databases | `libpq5`, `libmariadb3`, `libmongoc-1.0-0t64` or `libhiredis1.1.0` |
+| AKNET, for HTTP | `libcurl4t64` |
+| AKREGEX | `libpcre2-8-0` |
+| AKCRYPTO | `libssl3t64` |
+| AKPIXEL, for PNG and JPEG | `libpng16-16t64`, `libturbojpeg` |
+
+Check the installation:
+
+```bash
+akdlangc --version
+```
+
+## From the source
+
+You need `g++`, `python3` and the GMP development files (`libgmp-dev`).
+
+```bash
+./build.sh
+```
+
+This writes `akdlangc` in the same folder. It is one file and needs no other file to run. To build the package itself, install `debhelper` and `po-debconf` and run `./empacotar.sh`.
+
+## Update and removal
+
+An update keeps the language that you chose.
+
+```bash
+sudo apt remove akdlang
+```
+
+`apt purge akdlang` also removes `/etc/akdlang`. Your own choice, in `~/.config/akdlang`, is never touched by the package.

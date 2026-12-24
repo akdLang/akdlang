@@ -1,0 +1,291 @@
+{
+  "akdLang main": {
+    "prefix": "main",
+    "body": [
+      "Int Fcc_MAIN () ::",
+      "    $0",
+      "    ret 0;",
+      "::EFcc"
+    ],
+    "description": "Main function"
+  },
+  "akdLang output": {
+    "prefix": "psh",
+    "body": [
+      "Psh >> ${1:\"Texto\"} \\\\L;"
+    ],
+    "description": "Print with newline"
+  },
+  "akdLang while": {
+    "prefix": [
+      "while",
+      "WHILE"
+    ],
+    "body": [
+      "WHILE ${1:TRUE} ::",
+      "    $0",
+      "::EWHILE"
+    ],
+    "description": "While loop"
+  },
+  "akdLang math": {
+    "prefix": "math",
+    "body": [
+      "CALL_LIB AKMATH;"
+    ],
+    "description": "Import AKMATH"
+  },
+  "akdLang input": {
+    "prefix": "scn",
+    "body": [
+      "Scn << \\$VR_${1:VALOR};"
+    ],
+    "description": "Read a numeric variable"
+  },
+  "akdLang array": {
+    "prefix": "akdarray",
+    "body": [
+      "Double \\$VR_${1:VALORES}[${2:3}] = {${3:1, 2, 3}};"
+    ],
+    "description": "Numeric array (alpha.3)"
+  },
+  "akdLang file reading": {
+    "prefix": "akdfile",
+    "body": [
+      "File \\$VR_ARQ = Fcc_OPEN(\"${1:dados.txt}\", \"r\");",
+      "Str \\$VR_LINHA;",
+      "IF \\$VR_ARQ == NULL ::",
+      "    ret 1;",
+      "::EIF",
+      "WHILE Fcc_READLINE(\\$VR_ARQ, \\$VR_LINHA) ::",
+      "    Psh >> \\$VR_LINHA \\\\L;",
+      "::EWHILE",
+      "Fcc_CLOSE(\\$VR_ARQ);"
+    ],
+    "description": "Read text file (add CALL_LIB AKFILE;)"
+  },
+  "akdLang matrix": {
+    "prefix": [
+      "akdmatrix",
+      "matrix"
+    ],
+    "body": [
+      "Matrix \\$VT_${1:A}[2][2] = {{1, 2}, {3, 4}};"
+    ],
+    "description": "Matrix declaration (alpha.4.1)"
+  },
+  "akdLang vector": {
+    "prefix": [
+      "akdvector",
+      "vector"
+    ],
+    "body": [
+      "Vector \\$VT_${1:V}[3] = {1, 2, 3};"
+    ],
+    "description": "Vector declaration (alpha.4.1)"
+  },
+  "akdLang linear algebra": {
+    "prefix": "akdtrix",
+    "body": [
+      "CALL_LIB AKTRIX;"
+    ],
+    "description": "Import AKTRIX"
+  },
+  "akdLang statistics": {
+    "prefix": "akstat",
+    "body": [
+      "CALL_LIB AKSTAT;",
+      "",
+      "Int Fcc_MAIN () ::",
+      "    Vector \\$VT_DADOS[3] = {1, 2, 3};",
+      "    Psh >> Fcc_MEAN(\\$VT_DADOS) \\\\L;",
+      "    ret 0;",
+      "::EFcc"
+    ],
+    "description": "AKSTAT: arithmetic mean"
+  },
+  "akdLang if": {
+    "prefix": [
+      "if",
+      "IF"
+    ],
+    "body": [
+      "IF ${1:TRUE} ::",
+      "    $0",
+      "::EIF"
+    ],
+    "description": "Condição"
+  },
+  "akdLang if else": {
+    "prefix": "ifelse",
+    "body": [
+      "IF ${1:TRUE} ::",
+      "    ${2:// verdadeiro}",
+      "ELSE ::",
+      "    $0",
+      "::EIF"
+    ],
+    "description": "Condição com alternativa"
+  },
+  "akdLang for": {
+    "prefix": [
+      "for",
+      "FOR"
+    ],
+    "body": [
+      "Int \\$VR_${1:I} = 0;",
+      "FOR \\$VR_${1:I} = 0; \\$VR_${1:I} < ${2:10}; \\$VR_${1:I}++ ::",
+      "    $0",
+      "::EFOR"
+    ],
+    "description": "Laço com contador declarado"
+  },
+  "akdLang function": {
+    "prefix": [
+      "fcc",
+      "func"
+    ],
+    "body": [
+      "${1:Int} Fcc_${2:CALCULAR} (${3:Int \\$VR_X}) ::",
+      "    $0",
+      "    ret ${4:0};",
+      "::EFcc"
+    ],
+    "description": "Função com retorno"
+  },
+  "akdLang import": {
+    "prefix": [
+      "lib",
+      "call_lib"
+    ],
+    "body": [
+      "CALL_LIB ${1|AKMATH,AKFILE,AKTRIX,AKSTAT,AKRAND,AKPROB|};",
+      "$0"
+    ],
+    "description": "Importar biblioteca implementada"
+  },
+  "akdLang do while": {
+    "prefix": [
+      "do",
+      "DO"
+    ],
+    "body": [
+      "DO ::",
+      "    $0",
+      "::EDO WHILE ${1:FALSE};"
+    ],
+    "description": "Laço com teste no final"
+  },
+  "akdLang switch": {
+    "prefix": [
+      "switch",
+      "SWITCH"
+    ],
+    "body": [
+      "SWITCH ${1:1} ::",
+      "    CASE ${2:1} ::",
+      "        $0",
+      "    ::ECASE",
+      "    DEFAULT ::",
+      "    ::ECASE",
+      "::ESWITCH"
+    ],
+    "description": "Seleção por constantes Int, Char ou ENUM"
+  },
+  "akdLang const": {
+    "prefix": [
+      "const",
+      "CONST"
+    ],
+    "body": [
+      "CONST ${1:Int} \\$VR_${2:MAX} = ${3:10};"
+    ],
+    "description": "Constante com valor literal"
+  },
+  "akdLang enum": {
+    "prefix": [
+      "enum",
+      "ENUM"
+    ],
+    "body": [
+      "ENUM ${1:Cor} ::",
+      "    ${2:VERMELHO, VERDE, AZUL}",
+      "::EENUM",
+      "$0"
+    ],
+    "description": "Tipo enumerado, antes das funções"
+  },
+  "akdLang struct": {
+    "prefix": [
+      "struct",
+      "STRUCT"
+    ],
+    "body": [
+      "STRUCT ${1:Aluno} ::",
+      "    ${2:Str} \\$VR_${3:NOME};",
+      "    ${4:Int} \\$VR_${5:IDADE};",
+      "::ESTRUCT",
+      "$0"
+    ],
+    "description": "Estrutura copiada por valor, antes das funções"
+  },
+  "akdLang live struct": {
+    "prefix": [
+      "live",
+      "LIVE"
+    ],
+    "body": [
+      "LIVE STRUCT ${1:Particula} ::",
+      "    ${2:Double} \\$VR_${3:X};",
+      "    ${1:Particula} \\$VR_${4:PROXIMA};",
+      "::ESTRUCT",
+      "$0"
+    ],
+    "description": "Estrutura compartilhada por referência, antes das funções"
+  },
+  "akdLang assert": {
+    "prefix": [
+      "assert",
+      "ASSERT"
+    ],
+    "body": [
+      "ASSERT ${1:1 == 1}, \"${2:mensagem}\";",
+      "$0"
+    ],
+    "description": "Encerra o programa se a condição for falsa"
+  },
+  "akdLang two dimensional array": {
+    "prefix": [
+      "array2d",
+      "ARRAY2D"
+    ],
+    "body": [
+      "${1|Int,Float,Double|} \\$VR_${2:A}[${3:3}][${4:4}];",
+      "$0"
+    ],
+    "description": "Array numérico de duas dimensões. O tamanho pode ser uma expressão Int"
+  },
+  "akdLang REF function": {
+    "prefix": [
+      "ref",
+      "REF"
+    ],
+    "body": [
+      "VOID Fcc_${1:NOME}(REF ${2|Int,Float,Double,Str|} \\$VR_${3:X}) ::",
+      "    $0",
+      "::EFcc"
+    ],
+    "description": "Função que altera a variável de quem chama. Use Fcc_NOME(REF variável);"
+  },
+  "akdLang FBACK type": {
+    "prefix": [
+      "fback",
+      "FBACK"
+    ],
+    "body": [
+      "FBACK ${1|Int,Double,Bool,Str,VOID|} ${2:Operacao}(Int \\$VR_${3:A}, Int \\$VR_${4:B});",
+      "$0"
+    ],
+    "description": "Assinatura de uma função recebida como parâmetro. Declare antes das funções e use Operacao $VR_F"
+  }
+}

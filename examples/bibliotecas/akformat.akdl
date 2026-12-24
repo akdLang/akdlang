@@ -1,0 +1,10 @@
+// AKFORMAT: uma pequena tabela de preços.
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_PADRIGHT("Produto", 12, ".") >> Fcc_PADLEFT("Preco", 12, ".") \L;
+    Psh >> Fcc_PADRIGHT("Cafe", 12, ".") >> Fcc_PADLEFT(Fcc_FMTMONEY(1890, "R$ ", ",", "."), 12, ".") \L;
+    Psh >> Fcc_PADRIGHT("Moinho", 12, ".") >> Fcc_PADLEFT(Fcc_FMTMONEY(123450, "R$ ", ",", "."), 12, ".") \L;
+    Psh >> Fcc_FMTPERCENT(0.125, 1) >> " de desconto, pedido " >> Fcc_ZEROFILL(42, 6) \L;
+    ret 0;
+::EFcc

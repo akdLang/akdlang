@@ -1,0 +1,136 @@
+PASS AKSOLVER secant
+PASS AKSOLVER Newton
+PASS AKSOLVER bisection
+PASS AKFLUX numerical kernels
+PASS interior pointer retained
+PASS string alias retained
+PASS GMP limbs reclaimed during repeated collection
+PASS complete unreachable reclamation
+PASS normal exit cleanup
+
+Campanha Gauss 34482f49fbc5253c7f2c385f749bc1e0a7bf14bb (somente novos casos)
+PASS Gauss pivot and GC
+
+Gauss-Jordan b5a23f2a8d5b7399e2c4fdb06b871c1599346112 (novos casos)
+PASS Jordan pivot RREF rank and GC
+
+Decomposição LU f9d9db3d4ec7588b28872ad57daedc39da58477d (novos casos)
+PASS LU reuse identity alignment and GC
+
+Jacobi 26ce0f7f98be28c106749713b69b13a27582c26b (novos casos)
+PASS Jacobi synchronous updates and GC
+
+BUG-AKSOLVER-001 3be226ef4e0d9ad29a9e7014a0005d96df39ee1d (novos casos)
+PASS BUG001 Jacobi forced block and sweep count
+
+Gauss-Seidel af8caf4bbe61ebb8f45af7bdf06746a79adee423 (novos casos)
+PASS GaussSeidel sweeps cycle and GC
+
+Newton multivariável 76f80a242a1c5432a31c05a1dc224b9c523a617a (novos casos)
+PASS NewtonSystem analytic Jacobian
+PASS NewtonSystem evaluation counts and stress
+
+BUG-AKSOLVER-002 f8324e98953ff673ee19f3ac95012beaae435612 (novos casos)
+PASS UF214 caller flags preserved
+PASS UF214 independent samples isolated
+PASS UF215 fenv save
+PASS UF215 fenv restore
+PASS UF215 fenv sample_save
+PASS UF215 fenv sample_clear
+PASS UF215 fenv sample_restore
+PASS UF221 legacy C underflow
+PASS UF221 map ownership and signed zero
+PASS UF227 opaque nonzero sample
+PASS UF228 isolation
+PASS UF228 save
+PASS UF228 clear
+PASS UF228 restore
+PASS UF228 nested
+PASS UF228 unscoped
+PASS IL242 interpolation flags and GC
+PASS IL245 marked midpoint and caller flags
+PASS LG262 exact ties flags and GC
+PASS LG262 subnormal and remote marks
+PASS LG262 precision limit cleanup
+PASS BYTE284 scalar domain and GC
+PASS CHAR294 Unicode scalars round trip and Str cleanup
+PASS CONV346 number text and ENUM names
+PASS LIVE365 cycle interior roots and fields
+PASS LIVE365 long list without recursion
+PASS ARR377 shapes marks and release before allocation
+PASS LIBS AKSTR
+PASS LIBS AKCONVERT
+PASS LIBS AKFORMAT
+PASS LIBS AKTIME
+PASS LIBS AKFILE
+PASS LIBS AKJSON
+PASS LIBS AKCSV
+PASS LIBS AKREGEX
+PASS LIBS AKCRYPTO
+PASS LIBS AKDB
+PASS LIBS AKNET
+PASS LIBS AKSYS
+PASS LIBS AKGEOMATH
+PASS LIBS AKUNIT
+PASS LIBS AKPHYS
+PASS LIBS AKASTRO
+PASS LIBS AKOPT
+PASS LIBS AKODE
+PASS LIBS AKFFT
+PASS LIBS AKSIGNAL
+PASS LIBS AKPIXEL
+PASS LIBS all memory returned
+PASS FALHAS memoria e coletor (24 verificacoes)
+PASS FALHAS marcas de precisao (7 verificacoes)
+PASS FALHAS fim do programa (5 verificacoes)
+PASS FALHAS depurador (30 verificacoes)
+PASS FALHAS FILE e entrada (26 verificacoes)
+PASS FALHAS numeros e AKSCI (51 verificacoes)
+PASS FALHAS AKCOMPLEX e AKMAG (46 verificacoes)
+PASS FALHAS AKSOLVER e AKFLUX (22 verificacoes)
+PASS FALHAS Newton de sistemas (17 verificacoes)
+PASS FALHAS AKTRIX, LU e interpolacao (78 verificacoes)
+PASS FALHAS objetos, leitura e escrita de arquivos (27 verificacoes)
+PASS FALHAS AKSTR e UTF-8 (28 verificacoes)
+PASS FALHAS AKCONVERT e AKFORMAT (61 verificacoes)
+PASS FALHAS AKTIME (68 verificacoes)
+PASS FALHAS AKFILE (45 verificacoes)
+PASS FALHAS AKSYS (14 verificacoes)
+PASS FALHAS AKJSON (71 verificacoes)
+PASS FALHAS AKCSV (40 verificacoes)
+PASS FALHAS dominios de AKPHYS (109 verificacoes)
+PASS FALHAS dominios de AKASTRO (68 verificacoes)
+PASS FALHAS dominios de AKGEOMATH (76 verificacoes)
+PASS FALHAS AKUNIT (22 verificacoes)
+PASS FALHAS AKOPT (200 verificacoes)
+PASS FALHAS AKODE (23 verificacoes)
+PASS FALHAS AKFFT e AKSIGNAL (38 verificacoes)
+PASS FALHAS AKPIXEL no runtime estatico (38 verificacoes)
+PASS FALHAS bibliotecas .so do usuario (6 verificacoes)
+PASS FALHAS AKREGEX (15 verificacoes)
+PASS FALHAS AKCRYPTO (45 verificacoes)
+PASS FALHAS AKNET: TCP real em loopback (48 verificacoes)
+PASS FALHAS AKNET: UDP real em loopback (6 verificacoes)
+PASS FALHAS AKNET: HTTP com libcurl substituida (25 verificacoes)
+PASS FALHAS arquivos de AKPIXEL (48 verificacoes)
+PASS FALHAS AKDB: componentes e SQLite real (29 verificacoes)
+PASS FALHAS AKDB: respostas simuladas da libpq (38 verificacoes)
+PASS FALHAS AKDB: respostas simuladas do MariaDB Connector/C (37 verificacoes)
+PASS FALHAS AKDB: respostas simuladas da hiredis (17 verificacoes)
+PASS FALHAS AKDB: respostas simuladas da libmongoc (23 verificacoes)
+PASS FALHAS palavras no fim do arquivo (53 verificacoes)
+PASS FALHAS varios erros em uma chamada (16 verificacoes)
+PASS FALHAS gramatica (115 verificacoes)
+PASS FALHAS comando e arquivos (44 verificacoes)
+PASS FALHAS bibliotecas compiladas invalidas (41 verificacoes)
+PASS FALHAS dados para o depurador (10 verificacoes)
+PASS FALHAS memoria do compilador
+PASS FALHAS textos de terceiros (1 verificacoes)
+PASS IDIOMAS catalogos (11 verificacoes)
+PASS IDIOMAS ordem da escolha (16 verificacoes)
+PASS IDIOMAS config (38 verificacoes)
+PASS IDIOMAS ajuda, bibliotecas e versao (39 verificacoes)
+PASS IDIOMAS erros do compilador (96 verificacoes)
+PASS IDIOMAS erros dos programas (192 verificacoes)
+PASS IDIOMAS mesmos resultados nos 7 idiomas (61 verificacoes)
+PASS IDIOMAS exec e codigos de saida (22 verificacoes)

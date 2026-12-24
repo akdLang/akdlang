@@ -1,0 +1,2 @@
+café
+{"cliente":"Ana","itens":[{"nome":"café","qtd":2}],"pago":true}

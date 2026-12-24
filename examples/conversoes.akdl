@@ -1,0 +1,14 @@
+/* Conversões explícitas: Tipo(valor). */
+ENUM Cor ::
+    VERMELHO, VERDE, AZUL
+::EENUM
+
+Int Fcc_MAIN() ::
+    CONST Cor $VR_C = VERDE;
+    Str $VR_TEXTO = "12";
+    Int $VR_N = Int($VR_TEXTO) + Int(2.9);
+    Psh >> "Total: " + Str($VR_N) \L;
+    Psh >> Str($VR_C) >> " = " >> Int($VR_C) \L;
+    Psh >> Double(1) / 2 >> " " >> Double("2.5e1") >> " " >> Bool(0.0) \L;
+    ret 0;
+::EFcc

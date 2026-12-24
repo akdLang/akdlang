@@ -1,0 +1,123 @@
+  normal: AKD_GC cycles=588 allocated=10000 reclaimed=9995 live=5 payload_bytes=324080 peak_payload_bytes=1166688
+PASS matrix_10000 [normal]
+  normal: AKD_GC cycles=625 allocated=10000 reclaimed=9999 live=1 payload_bytes=65552 peak_payload_bytes=1114384
+PASS vector_10000 [normal]
+  normal: AKD_GC cycles=390 allocated=100002 reclaimed=99838 live=164 payload_bytes=2624 peak_payload_bytes=4128
+PASS bigint_100000 [normal]
+  normal: AKD_GC cycles=97 allocated=25002 reclaimed=24830 live=172 payload_bytes=5504 peak_payload_bytes=8256
+PASS rat_25000 [normal]
+  normal: AKD_GC cycles=97 allocated=25002 reclaimed=24830 live=172 payload_bytes=2752 peak_payload_bytes=4128
+PASS complex_25000 [normal]
+  normal: AKD_GC cycles=390 allocated=100000 reclaimed=99839 live=161 payload_bytes=165186 peak_payload_bytes=263682
+PASS string_100000 [normal]
+  normal: AKD_GC cycles=273 allocated=70000 reclaimed=69887 live=113 payload_bytes=115825 peak_payload_bytes=263425
+PASS file_70000 [normal]
+  normal: AKD_GC cycles=0 allocated=2 reclaimed=0 live=2 payload_bytes=136 peak_payload_bytes=136
+PASS matrix_alias [normal]
+  stress: AKD_GC cycles=2 allocated=2 reclaimed=0 live=2 payload_bytes=136 peak_payload_bytes=136
+PASS matrix_alias [stress]
+  normal: AKD_GC cycles=0 allocated=8 reclaimed=0 live=8 payload_bytes=134 peak_payload_bytes=134
+PASS aliases_all [normal]
+  stress: AKD_GC cycles=8 allocated=8 reclaimed=0 live=8 payload_bytes=134 peak_payload_bytes=134
+PASS aliases_all [stress]
+  normal: AKD_GC cycles=0 allocated=3 reclaimed=0 live=3 payload_bytes=11 peak_payload_bytes=11
+PASS temporary_str_argument [normal]
+  stress: AKD_GC cycles=3 allocated=3 reclaimed=3 live=0 payload_bytes=0 peak_payload_bytes=11
+PASS temporary_str_argument [stress]
+  normal: AKD_GC cycles=0 allocated=3 reclaimed=0 live=3 payload_bytes=48 peak_payload_bytes=48
+PASS temporary_big_argument [normal]
+  stress: AKD_GC cycles=3 allocated=3 reclaimed=3 live=0 payload_bytes=0 peak_payload_bytes=48
+PASS temporary_big_argument [stress]
+  normal: AKD_GC cycles=0 allocated=2 reclaimed=0 live=2 payload_bytes=264 peak_payload_bytes=264
+PASS nested_assignment [normal]
+  stress: AKD_GC cycles=2 allocated=2 reclaimed=0 live=2 payload_bytes=264 peak_payload_bytes=264
+PASS nested_assignment [stress]
+  normal: AKD_GC cycles=0 allocated=2 reclaimed=0 live=2 payload_bytes=264 peak_payload_bytes=264
+PASS nested_initializer [normal]
+  stress: AKD_GC cycles=2 allocated=2 reclaimed=0 live=2 payload_bytes=264 peak_payload_bytes=264
+PASS nested_initializer [stress]
+  normal: AKD_GC cycles=2 allocated=1001 reclaimed=1001 live=0 payload_bytes=0 peak_payload_bytes=16016
+PASS recursive_return [normal]
+  stress: AKD_GC cycles=502 allocated=1001 reclaimed=1001 live=0 payload_bytes=0 peak_payload_bytes=16016
+PASS recursive_return [stress]
+  normal: AKD_GC cycles=7 allocated=2001 reclaimed=1792 live=209 payload_bytes=3344 peak_payload_bytes=4112
+PASS loop_for [normal]
+  stress: AKD_GC cycles=1001 allocated=2001 reclaimed=2000 live=1 payload_bytes=16 peak_payload_bytes=48
+PASS loop_for [stress]
+PASS live_matrix_limit [normal]
+PASS live_advanced_limit [normal]
+  normal: AKD_GC cycles=39 allocated=10001 reclaimed=9982 live=19 payload_bytes=1886 peak_payload_bytes=26503
+PASS decimal_temporaries [normal]
+  normal: AKD_GC cycles=195 allocated=50002 reclaimed=49918 live=84 payload_bytes=1344 peak_payload_bytes=4128
+PASS gmp_large_integer_limbs [normal]
+  normal: AKD_GC cycles=195 allocated=50004 reclaimed=49917 live=87 payload_bytes=2752 peak_payload_bytes=8256
+PASS gmp_large_rational_limbs [normal]
+  normal: AKD_GC cycles=0 allocated=0 reclaimed=0 live=0 payload_bytes=0 peak_payload_bytes=0
+PASS no_alloc [normal]
+  stress: AKD_GC cycles=0 allocated=0 reclaimed=0 live=0 payload_bytes=0 peak_payload_bytes=0
+PASS no_alloc [stress]
+  normal: AKD_GC cycles=7 allocated=2002 reclaimed=1790 live=212 payload_bytes=10176 peak_payload_bytes=12384
+PASS flux_roots [normal]
+  stress: AKD_GC cycles=2002 allocated=2002 reclaimed=2000 live=2 payload_bytes=96 peak_payload_bytes=144
+PASS flux_roots [stress]
+  normal: AKD_GC cycles=5 allocated=1501 reclaimed=1278 live=223 payload_bytes=10704 peak_payload_bytes=12384
+PASS solver_NEWTON [normal]
+  stress: AKD_GC cycles=1501 allocated=1501 reclaimed=1499 live=2 payload_bytes=96 peak_payload_bytes=144
+PASS solver_NEWTON [stress]
+  normal: AKD_GC cycles=17 allocated=4501 reclaimed=4350 live=151 payload_bytes=7248 peak_payload_bytes=12384
+PASS solver_BISECTION [normal]
+  stress: AKD_GC cycles=4501 allocated=4501 reclaimed=4499 live=2 payload_bytes=96 peak_payload_bytes=144
+PASS solver_BISECTION [stress]
+  normal: AKD_GC cycles=17 allocated=4501 reclaimed=4350 live=151 payload_bytes=7248 peak_payload_bytes=12384
+PASS solver_SECANT [normal]
+  stress: AKD_GC cycles=4501 allocated=4501 reclaimed=4499 live=2 payload_bytes=96 peak_payload_bytes=144
+PASS solver_SECANT [stress]
+Memory: 38 passed, 0 failed; 0 baseline comparisons
+  normal: AKD_GC cycles=0 allocated=5 reclaimed=0 live=5 payload_bytes=147 peak_payload_bytes=147
+PASS live_abandono_simples [normal]
+  stress: AKD_GC cycles=5 allocated=5 reclaimed=4 live=1 payload_bytes=3 peak_payload_bytes=147
+PASS live_abandono_simples [stress]
+  normal: AKD_GC cycles=0 allocated=5 reclaimed=0 live=5 payload_bytes=147 peak_payload_bytes=147
+PASS live_abandono_proprio [normal]
+  stress: AKD_GC cycles=5 allocated=5 reclaimed=4 live=1 payload_bytes=3 peak_payload_bytes=147
+PASS live_abandono_proprio [stress]
+  normal: AKD_GC cycles=0 allocated=6 reclaimed=0 live=6 payload_bytes=200 peak_payload_bytes=200
+PASS live_abandono_par [normal]
+  stress: AKD_GC cycles=6 allocated=6 reclaimed=5 live=1 payload_bytes=3 peak_payload_bytes=200
+PASS live_abandono_par [stress]
+  normal: AKD_GC cycles=1 allocated=304 reclaimed=0 live=304 payload_bytes=15994 peak_payload_bytes=15994
+PASS live_abandono_anel [normal]
+  stress: AKD_GC cycles=304 allocated=304 reclaimed=303 live=1 payload_bytes=3 peak_payload_bytes=15994
+PASS live_abandono_anel [stress]
+  normal: AKD_GC cycles=0 allocated=2 reclaimed=0 live=2 payload_bytes=38 peak_payload_bytes=38
+PASS live_abandono_por_struct [normal]
+  stress: AKD_GC cycles=2 allocated=2 reclaimed=1 live=1 payload_bytes=3 peak_payload_bytes=38
+PASS live_abandono_por_struct [stress]
+  normal: AKD_GC cycles=0 allocated=7 reclaimed=0 live=7 payload_bytes=195 peak_payload_bytes=195
+PASS live_abandono_null [normal]
+  stress: AKD_GC cycles=7 allocated=7 reclaimed=4 live=3 payload_bytes=51 peak_payload_bytes=195
+PASS live_abandono_null [stress]
+  normal: AKD_GC cycles=1171 allocated=300000 reclaimed=299775 live=225 payload_bytes=8400 peak_payload_bytes=9632
+PASS live_ciclos_200000 [normal]
+  normal: AKD_GC cycles=16 allocated=200000 reclaimed=0 live=200000 payload_bytes=10600000 peak_payload_bytes=10600000
+PASS live_lista_200000 [normal]
+PASS live_limite [normal]
+  normal: AKD_GC cycles=333 allocated=5000 reclaimed=4994 live=6 payload_bytes=442416 peak_payload_bytes=1179776
+PASS live_limite_simultaneo [normal]
+  normal: AKD_GC cycles=625 allocated=10000 reclaimed=9999 live=1 payload_bytes=65536 peak_payload_bytes=1114112
+PASS array_laco_10000 [normal]
+  normal: AKD_GC cycles=0 allocated=3 reclaimed=0 live=3 payload_bytes=75 peak_payload_bytes=75
+PASS array_abandono [normal]
+  stress: AKD_GC cycles=3 allocated=3 reclaimed=2 live=1 payload_bytes=3 peak_payload_bytes=75
+PASS array_abandono [stress]
+  normal: AKD_GC cycles=0 allocated=0 reclaimed=0 live=0 payload_bytes=0 peak_payload_bytes=0
+PASS array_fixo_sem_alocacao [normal]
+  stress: AKD_GC cycles=0 allocated=0 reclaimed=0 live=0 payload_bytes=0 peak_payload_bytes=0
+PASS array_fixo_sem_alocacao [stress]
+PASS array_limite [normal]
+  normal: AKD_GC cycles=0 allocated=0 reclaimed=0 live=0 payload_bytes=0 peak_payload_bytes=0
+PASS ref_sem_alocacao [normal]
+  stress: AKD_GC cycles=0 allocated=0 reclaimed=0 live=0 payload_bytes=0 peak_payload_bytes=0
+PASS ref_sem_alocacao [stress]
+  normal: AKD_GC cycles=390 allocated=100000 reclaimed=99839 live=161 payload_bytes=483 peak_payload_bytes=771
+PASS ref_str_100000 [normal]

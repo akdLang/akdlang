@@ -1,0 +1,178 @@
+PASS: valid
+PASS: Psh operator
+PASS: Scn operator
+PASS: end delimiter
+PASS: missing semicolon
+PASS: missing import
+PASS: missing AKSTAT
+PASS: missing AKFILE
+PASS: type assignment
+PASS: type argument
+PASS: undeclared variable
+PASS: wrong prefix
+PASS: lowercase vector
+PASS: bad dimension
+PASS: bad library
+PASS: unterminated string
+PASS: invalid escape
+PASS: invalid exponent
+PASS: accent before token
+PASS: CRLF
+PASS: duplicate token
+PASS: missing terminator
+PASS: unknown function
+PASS: non-ASCII unexpected
+PASS: legacy parser
+25/25 diagnostic tests passed
+PASS: 3 independent compile diagnostics
+PASS: missing semicolon recovery
+PASS: multiple lexical errors with original offsets
+PASS: valid source no diagnostics
+PASS: scope and native function catalog
+PASS: comments and imports
+PASS: completion and hover providers
+PASS: definition and signature providers
+PASS: library completion provider
+PASS: runtime error source line
+PASS: runtime error inside called function
+PASS: breakpoint validation
+PASS: debug stop on entry
+PASS: step and inspect local
+PASS: step into native function
+PASS: step out and breakpoint
+PASS: continue native execution and termination
+PASS: debugger program input separate from debug commands
+PASS: debug runtime linked error location
+PASS: array vector matrix and string previews
+PASS: step over native call
+PASS: new type symbols and imports
+PASS: AKMAG documentation and completion
+PASS: debugger complex and exact number previews
+24/24 tooling integration tests passed
+PASS akdLang main
+PASS akdLang output
+PASS akdLang while
+PASS akdLang math
+PASS akdLang input
+PASS akdLang array
+PASS akdLang file reading
+PASS akdLang matrix
+PASS akdLang vector
+PASS akdLang linear algebra
+PASS akdLang statistics
+PASS akdLang if
+PASS akdLang if else
+PASS akdLang for
+PASS akdLang function
+PASS akdLang import
+20/20 snippet and empty document tests passed
+
+Jacobi 26ce0f7f98be28c106749713b69b13a27582c26b (novos casos)
+PASS: Jacobi completion hover and signature
+
+Gauss-Seidel af8caf4bbe61ebb8f45af7bdf06746a79adee423 (novos casos)
+PASS: GaussSeidel completion hover and signature
+
+Newton multivariável 76f80a242a1c5432a31c05a1dc224b9c523a617a (novos casos)
+PASS: NewtonSystem completion hover and signature
+PASS: Bool symbols completion and native debug preview
+PASS: Byte symbols completion and native debug preview
+PASS: Char symbols completion and native debug preview
+PASS: VOID function signature and completion
+PASS: DEFINITION canonical completion and navigation
+PASS: radix valid
+PASS: radix invalid digit
+PASS: radix invalid suffix
+PASS: radix empty
+PASS: radix overflow
+PASS: control flow valid
+PASS: BREAK outside loop
+PASS: SWITCH type
+PASS: duplicate CASE
+PASS: ECASE delimiter
+PASS: EDO semicolon
+PASS akdLang do while
+PASS akdLang switch
+PASS: Sprint 02 valid
+PASS: unterminated comment
+PASS: CONST changed
+PASS: CONST expression
+PASS: CONST semicolon
+PASS: ENUM repeated value
+PASS: ENUM to Int
+PASS: ENUM CASE type
+PASS: EENUM delimiter
+PASS: ENUM CONST and block comment symbols
+PASS akdLang const
+PASS akdLang enum
+PASS: conversions valid
+PASS: conversion source
+PASS: conversion source ENUM
+PASS: STRUCT valid
+PASS: STRUCT unknown field
+PASS: STRUCT printed
+PASS: STRUCT field type
+PASS: STRUCT to Int
+PASS: STRUCT field semicolon
+PASS: ESTRUCT delimiter
+PASS: STRUCT field completion hover and navigation
+PASS: STRUCT fields in native debug preview
+PASS akdLang struct
+PASS: LIVE STRUCT valid
+PASS: LIVE STRUCT unknown field
+PASS: LIVE STRUCT printed
+PASS: LIVE STRUCT field type
+PASS: LIVE STRUCT field semicolon
+PASS: LIVE STRUCT field completion and navigation
+PASS: LIVE STRUCT reference in native debug preview
+PASS akdLang live struct
+PASS: ASSERT valid
+PASS: ASSERT message
+PASS: ASSERT semicolon
+PASS: ASSERT failure linked in run and debug
+PASS akdLang assert
+PASS: ARRAY valid
+PASS: ARRAY size type
+PASS: ARRAY three dimensions
+PASS: ARRAY extra index
+PASS: ARRAY sized parameter
+PASS: ARRAY element argument
+PASS: ARRAY argument type
+PASS: ARRAY symbols and native debug preview
+PASS akdLang two dimensional array
+PASS: REF valid
+PASS: REF missing in call
+PASS: REF literal
+PASS: REF local variable
+PASS: REF array parameter
+PASS: REF constant
+PASS: REF argument type
+PASS: REF symbols and native debug preview
+PASS akdLang REF function
+PASS: FBACK valid
+PASS: FBACK quoted name
+PASS: FBACK signature
+PASS: FBACK local variable
+PASS: FBACK stored
+PASS: FBACK semicolon
+PASS: FBACK symbols and native debug preview
+PASS akdLang FBACK type
+PASS: function name repeats prefix
+PASS: IMPORT debugger stays in the main file
+PASS: IMPORT structured diagnostics name the imported file
+PASS: IMPORT output never overwrites an imported file
+PASS: LIB diagnostics debug lines and output protection
+PASS: compiled library diagnostics debug lines and output protection
+PASS: MODULES relative imports and unsaved text
+PASS: MODULES open module and LIB without Fcc_MAIN
+PASS: MODULES error of an indirect module marks the IMPORT
+PASS: MODULES import errors and quick fix
+PASS: MODULES completion of imported names and fields
+PASS: MODULES completion of paths in IMPORT and IMPORT_LIB
+PASS: MODULES definition hover signature and refresh
+PASS: MODULES breakpoints and steps inside imported files
+PASS: LIBRARIES completion of libraries and types
+PASS: LIBRARIES hover and signature
+PASS: LIBRARIES diagnostics
+PASS: LIBRARIES glibc 2.35 is enough
+PASS: LIBRARIES objects in the debugger

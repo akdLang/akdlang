@@ -1,0 +1,30 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: akdLang
+Source: https://github.com/thiagoalanjs/akade-lang
+Comment: akdLang has no license yet. Its owner has not chosen one, so nobody
+ else may copy, change or distribute it. This package is for tests of the
+ owner. It must not be published before the owner chooses a license.
+
+Files: *
+Copyright: the owner of akdLang (name to be confirmed)
+License: not-chosen
+ No license has been granted. All rights reserved.
+
+Files: licenses/*
+Copyright: Free Software Foundation, Inc. and the authors named in each file
+License: LGPL-3+ or GPL-2+
+Comment: Texts of the components inside the binary. The compiler and the
+ programs that it writes contain parts of the GNU C Library (LGPL-2.1+), of
+ the GNU MP library (LGPL-3+ or GPL-2+) and of the GCC runtime libraries
+ (GPL-3+ with the GCC Runtime Library Exception). The exact versions are in the
+ field Built-Using of the package, and their source is in the Ubuntu archive.
+ .
+ On Debian systems, the full texts are in /usr/share/common-licenses/LGPL-2.1,
+ /usr/share/common-licenses/LGPL-3, /usr/share/common-licenses/GPL-2 and
+ /usr/share/common-licenses/GPL-3.
+
+License: LGPL-3+
+ The text is in /usr/share/common-licenses/LGPL-3.
+
+License: GPL-2+
+ The text is in /usr/share/common-licenses/GPL-2.

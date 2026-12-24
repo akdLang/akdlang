@@ -1,0 +1,29 @@
+// DO/WHILE, SWITCH/CASE, BREAK e CONTINUE.
+Int Fcc_MAIN() ::
+    Int $VR_N = 0;
+    DO ::
+        $VR_N++;
+        SWITCH $VR_N ::
+            CASE 1 ::
+                Psh >> "um" \L;
+            ::ECASE
+            CASE 2, 3 ::
+                CONTINUE; // volta ao teste do DO
+            ::ECASE
+            CASE 5 ::
+                BREAK; // sai do DO, nao apenas do SWITCH
+            ::ECASE
+            DEFAULT ::
+                Psh >> "outro: " >> $VR_N \L;
+            ::ECASE
+        ::ESWITCH
+    ::EDO WHILE $VR_N < 10;
+
+    Char $VR_C = 'b';
+    SWITCH $VR_C ::
+        CASE 'a', 'b' ::
+            Psh >> "parou em " >> $VR_N >> ", letra " >> $VR_C \L;
+        ::ECASE
+    ::ESWITCH
+    ret 0;
+::EFcc

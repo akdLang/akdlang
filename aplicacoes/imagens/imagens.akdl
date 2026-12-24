@@ -1,0 +1,163 @@
+// Processador de imagens. Aplica as operações na ordem e grava o resultado.
+//   imagens entrada saida OPERACAO [OPERACAO ...]
+//   imagens --teste saida         grava uma imagem de teste
+// Operações: cinza, inverter, bordas, nitidez, espelhar, virar, girar=QUARTOS,
+// brilho=SOMA, contraste=FATOR, limiar=NIVEL, desfocar=DESVIO,
+// tamanho=LARGURAxALTURA, recortar=X,Y,LARGURA,ALTURA
+CALL_LIB AKSYS;
+CALL_LIB AKPIXEL;
+CALL_LIB AKSTR;
+CALL_LIB AKCONVERT;
+CALL_LIB AKFORMAT;
+
+Image Fcc_TESTE() ::
+    Image $VR_I = Fcc_IMGNEW(96, 64, Fcc_RGB(20, 40, 90));
+    Int $VR_X;
+    Int $VR_Y;
+    FOR $VR_Y = 0; $VR_Y < 64; $VR_Y++ ::
+        FOR $VR_X = 0; $VR_X < 96; $VR_X++ ::
+            Int $VR_DX = $VR_X - 48;
+            Int $VR_DY = $VR_Y - 32;
+            IF $VR_DX*$VR_DX + $VR_DY*$VR_DY < 400 ::
+                Fcc_IMGSET($VR_I, $VR_X, $VR_Y, Fcc_RGB(250, 200, 40));
+            ::EIF
+        ::EFOR
+    ::EFOR
+    ret $VR_I;
+::EFcc
+
+// Quantos números tem o texto, separados por $VR_SEP, ou -1 se um for inválido.
+Int Fcc_QUANTOS(Str $VR_TEXTO, Str $VR_SEP) ::
+    StrList $VR_L = Fcc_SPLIT($VR_TEXTO, $VR_SEP);
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < Fcc_LISTLEN($VR_L); $VR_I++ ::
+        IF !Fcc_CANDOUBLE(Fcc_LISTGET($VR_L, $VR_I)) ::
+            ret -1;
+        ::EIF
+    ::EFOR
+    ret Fcc_LISTLEN($VR_L);
+::EFcc
+
+Int Fcc_NUMERO(Str $VR_TEXTO, Str $VR_SEP, Int $VR_I) ::
+    ret Fcc_ROUNDINT(Fcc_CLAMP(Fcc_ROUNDINT(Double(Fcc_LISTGET(Fcc_SPLIT($VR_TEXTO, $VR_SEP), $VR_I))), -100000, 100000));
+::EFcc
+
+// Devolve a imagem nova, ou NULL se a operação for inválida.
+Image Fcc_APLICAR(Image $VR_I, Str $VR_OP) ::
+    Image $VR_NADA;
+    IF $VR_OP == "cinza" ::
+        ret Fcc_IMGGRAY($VR_I);
+    ::EIF
+    IF $VR_OP == "inverter" ::
+        ret Fcc_IMGINVERT($VR_I);
+    ::EIF
+    IF $VR_OP == "bordas" ::
+        ret Fcc_IMGEDGES($VR_I);
+    ::EIF
+    IF $VR_OP == "nitidez" ::
+        ret Fcc_IMGSHARPEN($VR_I);
+    ::EIF
+    IF $VR_OP == "espelhar" ::
+        ret Fcc_IMGFLIPH($VR_I);
+    ::EIF
+    IF $VR_OP == "virar" ::
+        ret Fcc_IMGFLIPV($VR_I);
+    ::EIF
+    Int $VR_P = Fcc_STRFIND($VR_OP, "=", 0);
+    IF $VR_P < 1 ::
+        ret $VR_NADA;
+    ::EIF
+    Str $VR_NOME = Fcc_SUBSTR($VR_OP, 0, $VR_P);
+    Str $VR_V = Fcc_SUBSTR($VR_OP, $VR_P + 1, Fcc_STRLEN($VR_OP) - $VR_P - 1);
+    IF $VR_NOME == "tamanho" ::
+        IF Fcc_QUANTOS($VR_V, "x") != 2 ::
+            ret $VR_NADA;
+        ::EIF
+        Int $VR_L = Fcc_NUMERO($VR_V, "x", 0);
+        Int $VR_A = Fcc_NUMERO($VR_V, "x", 1);
+        IF $VR_L < 1 || $VR_A < 1 || $VR_L > 8000 || $VR_A > 8000 ::
+            ret $VR_NADA;
+        ::EIF
+        ret Fcc_IMGRESIZE($VR_I, $VR_L, $VR_A);
+    ::EIF
+    IF $VR_NOME == "recortar" ::
+        IF Fcc_QUANTOS($VR_V, ",") != 4 ::
+            ret $VR_NADA;
+        ::EIF
+        Int $VR_X = Fcc_NUMERO($VR_V, ",", 0);
+        Int $VR_Y = Fcc_NUMERO($VR_V, ",", 1);
+        Int $VR_W = Fcc_NUMERO($VR_V, ",", 2);
+        Int $VR_H = Fcc_NUMERO($VR_V, ",", 3);
+        IF $VR_X < 0 || $VR_Y < 0 || $VR_W < 1 || $VR_H < 1 || $VR_X + $VR_W > Fcc_IMGWIDTH($VR_I) || $VR_Y + $VR_H > Fcc_IMGHEIGHT($VR_I) ::
+            ret $VR_NADA;
+        ::EIF
+        ret Fcc_IMGCROP($VR_I, $VR_X, $VR_Y, $VR_W, $VR_H);
+    ::EIF
+    IF !Fcc_CANDOUBLE($VR_V) ::
+        ret $VR_NADA;
+    ::EIF
+    Double $VR_N = Double($VR_V);
+    IF $VR_NOME == "girar" && Fcc_FITSINT($VR_N) ::
+        ret Fcc_IMGROTATE($VR_I, Fcc_ROUNDINT($VR_N));
+    ::EIF
+    IF $VR_NOME == "brilho" ::
+        ret Fcc_IMGBRIGHT($VR_I, $VR_N);
+    ::EIF
+    IF $VR_NOME == "contraste" && $VR_N >= 0 ::
+        ret Fcc_IMGCONTRAST($VR_I, $VR_N);
+    ::EIF
+    IF $VR_NOME == "limiar" && $VR_N >= 0 && $VR_N <= 255 ::
+        ret Fcc_IMGTHRESHOLD($VR_I, Fcc_ROUNDINT($VR_N));
+    ::EIF
+    IF $VR_NOME == "desfocar" && $VR_N > 0 && $VR_N <= 10 ::
+        ret Fcc_IMGBLUR($VR_I, $VR_N);
+    ::EIF
+    ret $VR_NADA;
+::EFcc
+
+Double Fcc_CLAREZA(Image $VR_I) ::
+    Double $VR_S = 0;
+    Int $VR_X;
+    Int $VR_Y;
+    Image $VR_G = Fcc_IMGGRAY($VR_I);
+    FOR $VR_Y = 0; $VR_Y < Fcc_IMGHEIGHT($VR_G); $VR_Y++ ::
+        FOR $VR_X = 0; $VR_X < Fcc_IMGWIDTH($VR_G); $VR_X++ ::
+            $VR_S += Fcc_COLORCHANNEL(Fcc_IMGPIXEL($VR_G, $VR_X, $VR_Y), 0);
+        ::EFOR
+    ::EFOR
+    ret $VR_S/(Fcc_IMGWIDTH($VR_G)*Fcc_IMGHEIGHT($VR_G));
+::EFcc
+
+Int Fcc_GRAVAR(Image $VR_I, Str $VR_SAIDA) ::
+    IF !Fcc_IMGSAVE($VR_I, $VR_SAIDA) ::
+        Psh >> "Nao foi possivel gravar: " >> Fcc_IMGERR() \L;
+        ret 1;
+    ::EIF
+    Psh >> $VR_SAIDA >> ": " >> Fcc_IMGWIDTH($VR_I) >> "x" >> Fcc_IMGHEIGHT($VR_I) >> ", clareza media " >> Fcc_FMTFIXED(Fcc_CLAREZA($VR_I), 1) \L;
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_N = Fcc_ARGCOUNT();
+    IF $VR_N < 2 ::
+        Psh >> "Uso: imagens entrada saida OPERACAO ... | imagens --teste saida" \L;
+        ret 1;
+    ::EIF
+    IF Fcc_ARG(0) == "--teste" ::
+        ret Fcc_GRAVAR(Fcc_TESTE(), Fcc_ARG(1));
+    ::EIF
+    Image $VR_I = Fcc_IMGLOAD(Fcc_ARG(0));
+    IF $VR_I == NULL ::
+        Psh >> "Nao foi possivel ler: " >> Fcc_IMGERR() \L;
+        ret 1;
+    ::EIF
+    Int $VR_K;
+    FOR $VR_K = 2; $VR_K < $VR_N; $VR_K++ ::
+        $VR_I = Fcc_APLICAR($VR_I, Fcc_ARG($VR_K));
+        IF $VR_I == NULL ::
+            Psh >> "Operacao invalida: " >> Fcc_ARG($VR_K) \L;
+            ret 1;
+        ::EIF
+    ::EFOR
+    ret Fcc_GRAVAR($VR_I, Fcc_ARG(1));
+::EFcc

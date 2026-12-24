@@ -1,0 +1,34 @@
+# akdLang debconf translation.
+msgid ""
+msgstr ""
+"Project-Id-Version: akdlang\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: akdLang <noreply@akdlang.invalid>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Type: select
+#. Description
+#: ../akdlang.templates:1001
+msgid "Language of the akdLang messages:"
+msgstr "akdLang のメッセージの言語:"
+
+#. Type: select
+#. Description
+#: ../akdlang.templates:1001
+msgid ""
+"The compiler, the programs and the libraries show their messages in this "
+"language. The words of the language, the types and the functions are the "
+"same in every language."
+msgstr "コンパイラー、プログラム、ライブラリはこの言語でメッセージを表示します。言語のキーワード、型、関数はどの言語でも同じです。"
+
+#. Type: select
+#. Description
+#: ../akdlang.templates:1001
+msgid ""
+"Each user can choose another language later, without administrator rights: "
+"akdlangc config set language pt-BR"
+msgstr "各ユーザーは管理者権限なしで後から別の言語を選べます: akdlangc config set language ja-JP"

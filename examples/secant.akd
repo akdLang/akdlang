@@ -1,0 +1,9 @@
+CALL_LIB AKSOLVER;
+CALL_LIB AKMATH;
+Double Fcc_F(Double $VR_X) ::
+    ret Fcc_EXP($VR_X) - 2;
+::EFcc
+Int Fcc_MAIN () ::
+    Psh >> Fcc_SECANT("Fcc_F", 1, 2, 1e-12, 50) \L;
+    ret 0;
+::EFcc

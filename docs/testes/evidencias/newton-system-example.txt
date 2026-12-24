@@ -1,0 +1,2 @@
+AKD_GC cycles=54 allocated=54 reclaimed=52 live=2 payload_bytes=64 peak_payload_bytes=128
+[4, 3]

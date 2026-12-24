@@ -1,0 +1,6 @@
+# The compiler carries the runtime that it copies into every program. A static
+# file makes the program that it writes independent of the version of the
+# libraries of each computer. The versions inside are in Built-Using, so an
+# update of glibc or GMP is followed by a new build of this package.
+statically-linked-binary [usr/bin/akdlangc]
+embedded-library gmp [usr/bin/akdlangc]

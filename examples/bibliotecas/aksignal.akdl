@@ -1,0 +1,15 @@
+// AKSIGNAL: um filtro passa-baixas separa 5 Hz de 200 Hz.
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_H[1];
+    Vector $VT_A[1];
+    Vector $VT_B[1];
+    $VT_H = Fcc_FIRLOW(101, 50, 1000);
+    $VT_A = Fcc_FILTERFIR($VT_H, Fcc_SINEWAVE(2000, 5, 1000, 1));
+    $VT_B = Fcc_FILTERFIR($VT_H, Fcc_SINEWAVE(2000, 200, 1000, 1));
+    Psh >> "5 Hz: " >> Fcc_FMTFIXED(Fcc_RMS($VT_A), 2) >> ", 200 Hz: " >> Fcc_FMTFIXED(Fcc_RMS($VT_B), 2) \L;
+    ret 0;
+::EFcc

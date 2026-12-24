@@ -1,0 +1,13 @@
+// AKSTR: texto Unicode e listas.
+CALL_LIB AKSTR;
+
+Int Fcc_MAIN() ::
+    StrList $VR_NOMES = Fcc_SPLIT("Ana, Émile, João", ",");
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < Fcc_LISTLEN($VR_NOMES); $VR_I++ ::
+        Fcc_LISTSET($VR_NOMES, $VR_I, Fcc_UPPER(Fcc_TRIM(Fcc_LISTGET($VR_NOMES, $VR_I))));
+    ::EFOR
+    Psh >> Fcc_JOIN($VR_NOMES, " | ") \L;
+    Psh >> Fcc_STRLEN("João") >> " caracteres em " >> Fcc_STRBYTES("João") >> " bytes" \L;
+    ret 0;
+::EFcc
