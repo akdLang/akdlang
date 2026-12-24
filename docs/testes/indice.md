@@ -7437,3 +7437,80 @@
 | [CT-7432](cenarios/CEN-368.md#ct-7432) | CEN-368 | editor | `LIVE STRUCT field completion and navigation` |
 | [CT-7433](cenarios/CEN-368.md#ct-7433) | CEN-368 | editor | `LIVE STRUCT reference in native debug preview` |
 | [CT-7434](cenarios/CEN-368.md#ct-7434) | CEN-368 | editor | `akdLang live struct` |
+| [CT-7435](cenarios/CEN-369.md#ct-7435) | CEN-369 | ampliada | `int` |
+| [CT-7436](cenarios/CEN-369.md#ct-7436) | CEN-369 | ampliada | `double` |
+| [CT-7437](cenarios/CEN-369.md#ct-7437) | CEN-369 | ampliada | `float` |
+| [CT-7438](cenarios/CEN-369.md#ct-7438) | CEN-369 | ampliada | `bool` |
+| [CT-7439](cenarios/CEN-369.md#ct-7439) | CEN-369 | ampliada | `byte` |
+| [CT-7440](cenarios/CEN-369.md#ct-7440) | CEN-369 | ampliada | `comparacao` |
+| [CT-7441](cenarios/CEN-369.md#ct-7441) | CEN-369 | ampliada | `logica` |
+| [CT-7442](cenarios/CEN-369.md#ct-7442) | CEN-369 | ampliada | `str` |
+| [CT-7443](cenarios/CEN-369.md#ct-7443) | CEN-369 | ampliada | `char` |
+| [CT-7444](cenarios/CEN-369.md#ct-7444) | CEN-369 | ampliada | `enum` |
+| [CT-7445](cenarios/CEN-369.md#ct-7445) | CEN-369 | ampliada | `null` |
+| [CT-7446](cenarios/CEN-369.md#ct-7446) | CEN-369 | ampliada | `parenteses` |
+| [CT-7447](cenarios/CEN-369.md#ct-7447) | CEN-369 | ampliada | `avaliada-uma-vez` |
+| [CT-7448](cenarios/CEN-369.md#ct-7448) | CEN-369 | ampliada | `curto-circuito` |
+| [CT-7449](cenarios/CEN-369.md#ct-7449) | CEN-369 | ampliada | `em-blocos` |
+| [CT-7450](cenarios/CEN-369.md#ct-7450) | CEN-369 | ampliada | `nao-executado` |
+| [CT-7451](cenarios/CEN-369.md#ct-7451) | CEN-369 | ampliada | `gc` |
+| [CT-7452](cenarios/CEN-369.md#ct-7452) | CEN-369 | ampliada | `callback` |
+| [CT-7453](cenarios/CEN-370.md#ct-7453) | CEN-370 | ampliada | `falsa-int` |
+| [CT-7454](cenarios/CEN-370.md#ct-7454) | CEN-370 | ampliada | `falsa-double` |
+| [CT-7455](cenarios/CEN-370.md#ct-7455) | CEN-370 | ampliada | `falsa-float` |
+| [CT-7456](cenarios/CEN-370.md#ct-7456) | CEN-370 | ampliada | `falsa-bool` |
+| [CT-7457](cenarios/CEN-370.md#ct-7457) | CEN-370 | ampliada | `falsa-byte` |
+| [CT-7458](cenarios/CEN-370.md#ct-7458) | CEN-370 | ampliada | `falsa-comparacao` |
+| [CT-7459](cenarios/CEN-370.md#ct-7459) | CEN-370 | ampliada | `falsa-logica` |
+| [CT-7460](cenarios/CEN-370.md#ct-7460) | CEN-370 | ampliada | `falsa-str` |
+| [CT-7461](cenarios/CEN-370.md#ct-7461) | CEN-370 | ampliada | `falsa-char` |
+| [CT-7462](cenarios/CEN-370.md#ct-7462) | CEN-370 | ampliada | `falsa-enum` |
+| [CT-7463](cenarios/CEN-370.md#ct-7463) | CEN-370 | ampliada | `falsa-null` |
+| [CT-7464](cenarios/CEN-370.md#ct-7464) | CEN-370 | ampliada | `falsa-parenteses` |
+| [CT-7465](cenarios/CEN-370.md#ct-7465) | CEN-370 | ampliada | `sem-mensagem` |
+| [CT-7466](cenarios/CEN-370.md#ct-7466) | CEN-370 | ampliada | `mensagem-vazia` |
+| [CT-7467](cenarios/CEN-370.md#ct-7467) | CEN-370 | ampliada | `utf8` |
+| [CT-7468](cenarios/CEN-370.md#ct-7468) | CEN-370 | ampliada | `escapes` |
+| [CT-7469](cenarios/CEN-370.md#ct-7469) | CEN-370 | ampliada | `quebra-de-linha` |
+| [CT-7470](cenarios/CEN-370.md#ct-7470) | CEN-370 | ampliada | `mensagem-longa` |
+| [CT-7471](cenarios/CEN-370.md#ct-7471) | CEN-370 | ampliada | `parece-delimitador` |
+| [CT-7472](cenarios/CEN-370.md#ct-7472) | CEN-370 | ampliada | `varias-linhas` |
+| [CT-7473](cenarios/CEN-370.md#ct-7473) | CEN-370 | ampliada | `linha-depois-de-chamada` |
+| [CT-7474](cenarios/CEN-370.md#ct-7474) | CEN-370 | ampliada | `em-funcao` |
+| [CT-7475](cenarios/CEN-370.md#ct-7475) | CEN-370 | ampliada | `em-laco` |
+| [CT-7476](cenarios/CEN-370.md#ct-7476) | CEN-370 | ampliada | `primeira-falha` |
+| [CT-7477](cenarios/CEN-370.md#ct-7477) | CEN-370 | ampliada | `entrada` |
+| [CT-7478](cenarios/CEN-370.md#ct-7478) | CEN-370 | ampliada | `callback` |
+| [CT-7479](cenarios/CEN-370.md#ct-7479) | CEN-370 | ampliada | `erro-na-condicao` |
+| [CT-7480](cenarios/CEN-371.md#ct-7480) | CEN-371 | ampliada | `condicao-str` |
+| [CT-7481](cenarios/CEN-371.md#ct-7481) | CEN-371 | ampliada | `condicao-str-mensagem` |
+| [CT-7482](cenarios/CEN-371.md#ct-7482) | CEN-371 | ampliada | `condicao-char` |
+| [CT-7483](cenarios/CEN-371.md#ct-7483) | CEN-371 | ampliada | `condicao-null` |
+| [CT-7484](cenarios/CEN-371.md#ct-7484) | CEN-371 | ampliada | `condicao-ausente` |
+| [CT-7485](cenarios/CEN-371.md#ct-7485) | CEN-371 | ampliada | `so-mensagem` |
+| [CT-7486](cenarios/CEN-371.md#ct-7486) | CEN-371 | ampliada | `mensagem-variavel` |
+| [CT-7487](cenarios/CEN-371.md#ct-7487) | CEN-371 | ampliada | `mensagem-const` |
+| [CT-7488](cenarios/CEN-371.md#ct-7488) | CEN-371 | ampliada | `mensagem-int` |
+| [CT-7489](cenarios/CEN-371.md#ct-7489) | CEN-371 | ampliada | `mensagem-char` |
+| [CT-7490](cenarios/CEN-371.md#ct-7490) | CEN-371 | ampliada | `mensagem-parenteses` |
+| [CT-7491](cenarios/CEN-371.md#ct-7491) | CEN-371 | ampliada | `mensagem-conversao` |
+| [CT-7492](cenarios/CEN-371.md#ct-7492) | CEN-371 | ampliada | `mensagem-ausente` |
+| [CT-7493](cenarios/CEN-371.md#ct-7493) | CEN-371 | ampliada | `mensagem-concatenada` |
+| [CT-7494](cenarios/CEN-371.md#ct-7494) | CEN-371 | ampliada | `mensagem-dupla` |
+| [CT-7495](cenarios/CEN-371.md#ct-7495) | CEN-371 | ampliada | `sem-virgula` |
+| [CT-7496](cenarios/CEN-371.md#ct-7496) | CEN-371 | ampliada | `sem-ponto-e-virgula` |
+| [CT-7497](cenarios/CEN-371.md#ct-7497) | CEN-371 | ampliada | `minusculas` |
+| [CT-7498](cenarios/CEN-371.md#ct-7498) | CEN-371 | ampliada | `como-expressao` |
+| [CT-7499](cenarios/CEN-371.md#ct-7499) | CEN-371 | ampliada | `mensagem-nul` |
+| [CT-7500](cenarios/CEN-371.md#ct-7500) | CEN-371 | ampliada | `condicao-enum` |
+| [CT-7501](cenarios/CEN-371.md#ct-7501) | CEN-371 | ampliada | `condicao-live` |
+| [CT-7502](cenarios/CEN-371.md#ct-7502) | CEN-371 | ampliada | `condicao-matrix` |
+| [CT-7503](cenarios/CEN-371.md#ct-7503) | CEN-371 | ampliada | `condicao-void` |
+| [CT-7504](cenarios/CEN-371.md#ct-7504) | CEN-371 | ampliada | `fora-de-funcao` |
+| [CT-7505](cenarios/CEN-371.md#ct-7505) | CEN-371 | ampliada | `alias-reservado` |
+| [CT-7506](cenarios/CEN-371.md#ct-7506) | CEN-371 | ampliada | `nao-substitui-retorno` |
+| [CT-7507](cenarios/CEN-372.md#ct-7507) | CEN-372 | editor | `ASSERT valid` |
+| [CT-7508](cenarios/CEN-372.md#ct-7508) | CEN-372 | editor | `ASSERT message` |
+| [CT-7509](cenarios/CEN-372.md#ct-7509) | CEN-372 | editor | `ASSERT semicolon` |
+| [CT-7510](cenarios/CEN-372.md#ct-7510) | CEN-372 | editor | `ASSERT failure linked in run and debug` |
+| [CT-7511](cenarios/CEN-372.md#ct-7511) | CEN-372 | editor | `akdLang assert` |
