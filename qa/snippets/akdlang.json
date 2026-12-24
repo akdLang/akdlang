@@ -214,5 +214,19 @@
       "$0"
     ],
     "description": "Tipo enumerado, antes das funções"
+  },
+  "akdLang struct": {
+    "prefix": [
+      "struct",
+      "STRUCT"
+    ],
+    "body": [
+      "STRUCT ${1:Aluno} ::",
+      "    ${2:Str} \\$VR_${3:NOME};",
+      "    ${4:Int} \\$VR_${5:IDADE};",
+      "::ESTRUCT",
+      "$0"
+    ],
+    "description": "Estrutura copiada por valor, antes das funções"
   }
 }

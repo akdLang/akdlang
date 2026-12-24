@@ -1,0 +1,31 @@
+/* STRUCT é copiada por valor: na atribuição, no parâmetro e no retorno. */
+STRUCT Endereco ::
+    Str $VR_RUA;
+    Int $VR_NUMERO;
+::ESTRUCT
+
+STRUCT Aluno ::
+    Str $VR_NOME;
+    Int $VR_IDADE;
+    Endereco $VR_CASA;
+::ESTRUCT
+
+Aluno Fcc_ANIVERSARIO(Aluno $VR_A) ::
+    $VR_A.$VR_IDADE++;
+    ret $VR_A;
+::EFcc
+
+Int Fcc_MAIN () ::
+    Aluno $VR_A;
+    $VR_A.$VR_NOME = "Ana";
+    $VR_A.$VR_IDADE = 20;
+    $VR_A.$VR_CASA.$VR_RUA = "Rua das Flores";
+
+    Aluno $VR_B = $VR_A;
+    $VR_B.$VR_IDADE = 30;
+    $VR_B = Fcc_ANIVERSARIO($VR_B);
+
+    Psh >> $VR_A.$VR_NOME >> " " >> $VR_A.$VR_IDADE \L;
+    Psh >> $VR_B.$VR_NOME >> " " >> $VR_B.$VR_IDADE >> ", " >> $VR_B.$VR_CASA.$VR_RUA \L;
+    ret 0;
+::EFcc
