@@ -253,5 +253,16 @@
       "$0"
     ],
     "description": "Encerra o programa se a condição for falsa"
+  },
+  "akdLang two dimensional array": {
+    "prefix": [
+      "array2d",
+      "ARRAY2D"
+    ],
+    "body": [
+      "${1|Int,Float,Double|} \\$VR_${2:A}[${3:3}][${4:4}];",
+      "$0"
+    ],
+    "description": "Array numérico de duas dimensões. O tamanho pode ser uma expressão Int"
   }
 }

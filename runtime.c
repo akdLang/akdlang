@@ -27,12 +27,13 @@ typedef struct { size_t r,c; uint64_t v[]; } Mat;
    Only LIVE STRUCT instances hold akdLang heap references, at the words that
    their descriptor lists. GMP owns its internal limbs.
    Interior roots keep a matrix alive during nested indexed assignments. */
-enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE };
+enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY };
 #define STR_LIMIT (64UL*1024*1024)
 #define MAT_LIMIT (64UL*1024*1024)
 #define ADV_MAX 8192u
 #define LIVE_LIMIT (64UL*1024*1024)
-static size_t str_bytes,mat_bytes,adv_count,live_bytes;
+#define ARRAY_LIMIT (64UL*1024*1024)
+static size_t str_bytes,mat_bytes,adv_count,live_bytes,array_bytes;
 typedef struct { uintptr_t base; size_t size,next; unsigned kind,mark; } GcObject;
 // Marked instances whose fields were not followed yet, linked by table index.
 #define GC_NONE SIZE_MAX
@@ -72,8 +73,7 @@ static void gc_trace(void){
   for(size_t i=0,n=live_type(x->type,1);i<n;i++)gc_mark(x->v[live_type(x->type,2+i)]);
  }
 }
-uint64_t ak_gc_point(uintptr_t low){
- if(!ak_gc_pending)return 0;
+static void gc_collect(uintptr_t low){
  if(!ak_stack_top||low>ak_stack_top||((low|ak_stack_top)&7))fail("pilha GC invalida");
  qsort(gc_objects,gc_count,sizeof *gc_objects,gc_compare);
  for(size_t i=0;i<NUMERICAL_DEPTH;i++)if(system_inputs[i])gc_mark(system_inputs[i]);
@@ -81,8 +81,9 @@ uint64_t ak_gc_point(uintptr_t low){
  for(uintptr_t p=low;p<ak_stack_top;p+=sizeof(uintptr_t)){uintptr_t v;memcpy(&v,(const void*)p,sizeof v);gc_mark(v);}
  gc_trace();gc_live_kept=0;
  size_t keep=0;for(size_t i=0;i<gc_count;i++){GcObject*o=&gc_objects[i];if(o->mark){o->mark=0;gc_live_kept+=o->kind==GC_LIVE;gc_objects[keep++]=*o;}else gc_destroy(o);}
- gc_count=keep;gc_cycles++;gc_debt=gc_new=0;ak_gc_pending=0;return 0;
+ gc_count=keep;gc_cycles++;gc_debt=gc_new=0;ak_gc_pending=0;
 }
+uint64_t ak_gc_point(uintptr_t low){if(ak_gc_pending)gc_collect(low);return 0;}
 static void gc_finish(void){
  const char*stats=getenv("AKDLANG_GC_STATS");if(stats&&strcmp(stats,"1")==0)
   fprintf(stderr,"AKD_GC cycles=%zu allocated=%zu reclaimed=%zu live=%zu payload_bytes=%zu peak_payload_bytes=%zu\n",gc_cycles,gc_allocated,gc_freed,gc_count,gc_bytes,gc_peak);
@@ -98,7 +99,12 @@ uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
  fprintf(evt,"STOP\t%" PRIu64 "\t%" PRIuPTR "\t%.*s\n",line,frame,(int)(nl-desc),desc);
  const char* p=nl+1;while(*p){char name[256];int off,ty,count,n=0;if(sscanf(p,"%255s %d %d %d%n",name,&off,&ty,&count,&n)!=4||n<=0)break;
  uint64_t v=0;memcpy(&v,(const void*)(frame+off),8);fprintf(evt,"VAR\t%s\t%d\t",name,ty);
- if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
+ if(count<0){ /* array descriptor: elements, rows, columns */
+  uint64_t a[3];memcpy(a,(const void*)(frame+off),sizeof a);const uint64_t* x=(const uint64_t*)(uintptr_t)a[0];size_t n=a[1]*a[2];
+  if(!x)fputs("<nulo>",evt);
+  else if(count==-1)fprintf(evt,"[%" PRIu64 "] {",a[1]);else fprintf(evt,"[%" PRIu64 " x %" PRIu64 "] {",a[1],a[2]);
+  for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,x[i],ty);}if(x)fputs(n>8?", ...}":"}",evt);}
+ else if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
  else if(ty==13)fprintf(evt,"U+%04" PRIX64,v); /* Char */
  else if(ty==11||ty==12||ty==15)debug_number(evt,v,0); /* Bool, Byte, ENUM ordinal */
  else if(ty<=2)debug_number(evt,v,ty);
@@ -130,6 +136,30 @@ void ak_live_null(const char* field){
  snprintf(text,sizeof text,"acesso a campo de LIVE STRUCT NULL: %.255s",field);
  fail(text);}
 uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de array fora dos limites");return x;}
+// Numeric array in the heap. The descriptor lives in the frame of its owner and
+// is copied to each function that receives the array: elements, rows, columns
+// (1 for one dimension) and, inside a numerical callback, one underflow mark
+// byte per element. Elements hold no references, so the collector only needs
+// the address found in the frames.
+void ak_array_new(int64_t rows,int64_t cols,uintptr_t low,uint64_t* a,uint64_t marked){
+ if(rows<1||cols<1)fail("tamanho de array menor que 1");
+ size_t width=marked?9:8;
+ if((uint64_t)rows>ARRAY_LIMIT/width/(uint64_t)cols)fail("limite de memoria de arrays excedido");
+ size_t n=(size_t)rows*(size_t)cols,size=n*width;
+ // A declaration in a loop has already released the array of the last pass.
+ if(size>ARRAY_LIMIT-array_bytes)gc_collect(low);
+ if(size>ARRAY_LIMIT-array_bytes)fail("limite de memoria de arrays excedido");
+ uint64_t*p=gc_alloc(size,GC_ARRAY);array_bytes+=size;
+ a[0]=(uintptr_t)p;a[1]=(uint64_t)rows;a[2]=(uint64_t)cols;a[3]=marked?(uintptr_t)(p+n):0;
+}
+static uint64_t array_at(uint64_t i,uint64_t j,const uint64_t* a,const char* error){
+ if(!a[0])fail("array nao inicializado"); // the declaration did not run
+ if(i>=a[1]||j>=a[2])fail(error);
+ return a[0]+8*(i*a[2]+j);
+}
+uint64_t ak_array_at(uint64_t i,uint64_t j,const uint64_t* a){return array_at(i,j,a,"indice de array fora dos limites");}
+uint64_t ak_array_init(uint64_t i,uint64_t j,const uint64_t* a){return array_at(i,j,a,"inicializadores excedem tamanho do array");}
+uint64_t ak_array_len(const uint64_t* a){if(!a[0])fail("array nao inicializado");return a[1]*a[2];}
 static const char* str(uint64_t p){return p?(const char*)(uintptr_t)p:"";}
 static char* str_alloc(size_t n){if(n>STR_LIMIT-str_bytes)fail("limite de memoria Str excedido");char*p=gc_alloc(n,GC_STR);str_bytes+=n;return p;}
 static uint64_t str_copy(const char*s,size_t n){if(memchr(s,0,n))fail("FILE contem byte NUL; apenas texto");char*p=str_alloc(n+1);memcpy(p,s,n);p[n]=0;return (uintptr_t)p;}
@@ -851,7 +881,7 @@ typedef struct { mpz_t z; } AkBig;
 typedef struct { mpq_t q; } AkRat;
 static void gc_destroy(GcObject*o){
  void*p=(void*)o->base;
- switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
+ switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_ARRAY:array_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;default:fail("tipo GC invalido");}
  gc_bytes-=o->size;gc_freed++;free(p);
 }
 static void* adv_alloc(size_t n,unsigned kind){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=gc_alloc(n,kind);adv_count++;return p;}

@@ -1,0 +1,40 @@
+// Leia a quantidade de notas e as notas. Exemplo de entrada: 3 7 8.5 10
+VOID Fcc_LER(Double $VR_NOTAS[]) ::
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < Fcc_LEN($VR_NOTAS); $VR_I++ ::
+        Scn << $VR_NOTAS[$VR_I];
+    ::EFOR
+::EFcc
+
+Double Fcc_MEDIA(Double $VR_NOTAS[]) ::
+    Double $VR_SOMA;
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < Fcc_LEN($VR_NOTAS); $VR_I++ ::
+        $VR_SOMA += $VR_NOTAS[$VR_I];
+    ::EFOR
+    ret $VR_SOMA / Fcc_LEN($VR_NOTAS);
+::EFcc
+
+// Fcc_LEN devolve o total, por isso as dimensoes vao como parametros.
+VOID Fcc_TABUADA(Int $VR_T[][], Int $VR_LINHAS, Int $VR_COLUNAS) ::
+    Int $VR_I;
+    Int $VR_J;
+    FOR $VR_I = 0; $VR_I < $VR_LINHAS; $VR_I++ ::
+        FOR $VR_J = 0; $VR_J < $VR_COLUNAS; $VR_J++ ::
+            $VR_T[$VR_I][$VR_J] = ($VR_I + 1) * ($VR_J + 1);
+        ::EFOR
+    ::EFOR
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_N;
+    Scn << $VR_N;
+    Double $VR_NOTAS[$VR_N];
+    Fcc_LER($VR_NOTAS);
+    Psh >> "Media de " >> Fcc_LEN($VR_NOTAS) >> " notas: " >> Fcc_MEDIA($VR_NOTAS) \L;
+
+    Int $VR_T[3][4];
+    Fcc_TABUADA($VR_T, 3, 4);
+    Psh >> "3 x 4 = " >> $VR_T[2][3] \L;
+    ret 0;
+::EFcc

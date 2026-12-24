@@ -125,6 +125,21 @@ EOF
 printf 'go\ngo\ngo\ngo\n' | "$tmp/live-debug" 3<&0 4>qa-results/cobertura/live-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_A\t16\t<referencia>')" qa-results/cobertura/live-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_B\t16\t<nulo>')" qa-results/cobertura/live-debug.events
+# An array in the heap shows its shape. One that was not created is null.
+cat > "$tmp/array-debug.akd" <<'EOF'
+Int Fcc_MAIN() ::
+ Int $VR_N = 2;
+ IF 0 :: Int $VR_X[$VR_N]; ::EIF
+ Int $VR_A[$VR_N] = {3, 4};
+ Double $VR_M[3][4] = {{0.5}};
+ ret 0;
+::EFcc
+EOF
+"$tmp/akdlangc-cov" --debug "$tmp/array-debug.akd" -o "$tmp/array-debug" > qa-results/cobertura/array-debug.log
+printf 'go\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/array-debug" 3<&0 4>qa-results/cobertura/array-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_X\t0\t<nulo>')" qa-results/cobertura/array-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_A\t0\t[2] {3, 4}')" qa-results/cobertura/array-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_M\t2\t[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}')" qa-results/cobertura/array-debug.events
 # VOID returns to the same caller frame after both ret; and fallthrough.
 "$tmp/akdlangc-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"

@@ -193,6 +193,26 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  assert.ok(messages.some(m=>m.event==='exited'&&m.body.exitCode===2));
  pass('ASSERT failure linked in run and debug');
  adapter.dispose();
+ const arraySource='Int Fcc_MAIN() ::\n Int $VR_N=2; Int $VR_A[$VR_N]={3,4}; Double $VR_M[3][4]={{0.5}};\n Int $VR_B[2]={5,6};\n Fcc_F($VR_A,$VR_M);\n ret 0;\n::EFcc\nVOID Fcc_F(Int $VR_X[], Double $VR_Y[][]) ::\n Int $VR_Z[1+0];\n $VR_X[0]=1;\n::EFcc\n';
+ assert.deepEqual(symbols(arraySource,arraySource.indexOf(' $VR_X[0]')).variables.map(v=>[v.name,v.type]),[['$VR_X','Int'],['$VR_Y','Double'],['$VR_Z','Int']]);
+ const arrayPath=path.join(tmp,'array.akd');
+ await fs.writeFile(arrayPath,arraySource);
+ init();
+ await req('launch',{program:arrayPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:arrayPath},breakpoints:[{line:4},{line:9}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_A','Int','[2] {3, 4}'],['$VR_B','Int','[2] {5, 6}'],['$VR_M','Double','[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}'],['$VR_N','Int','2']]);
+ i=messages.length;
+ await req('continue');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_X','Int','[2] {3, 4}'],['$VR_Y','Double','[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}'],['$VR_Z','Int','[1] {0}']]);
+ pass('ARRAY symbols and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

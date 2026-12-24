@@ -83,6 +83,16 @@ cases.push(
  ['ASSERT message',program('Str $VR_S="ação 😀"; ASSERT 1, $VR_S;'),'AKD314','$VR_S'],
  ['ASSERT semicolon',program('ASSERT 1, "ação 😀"'),'AKD201','',';'],
 );
+const recebe='VOID Fcc_F(Int $VR_X[]) :: ::EFcc\n';
+cases.push(
+ ['ARRAY valid',recebe+program('Int $VR_N=2; Int $VR_A[$VR_N]; Double $VR_M[3][4]; Fcc_F($VR_A); Psh >> "ação" >> Fcc_LEN($VR_M);'),null],
+ ['ARRAY size type',program('Psh >> "ação 😀"; Int $VR_A[2.5];'),'AKD305','2.5'],
+ ['ARRAY three dimensions',program('Int $VR_A[2][2][2];'),'AKD305','['],
+ ['ARRAY extra index',program('Int $VR_A[1+1]; Psh >> $VR_A[0][1];'),'AKD305','['],
+ ['ARRAY sized parameter','VOID Fcc_F(Int $VR_X[2]) :: ::EFcc\n'+program(''),'AKD305','2'],
+ ['ARRAY element argument',recebe+program('Fcc_F(1);'),'AKD304','1'],
+ ['ARRAY argument type',recebe+program('Double $VR_D[2]; Fcc_F($VR_D);'),'AKD304','$VR_D'],
+);
 (async()=>{let passed=0;for(const [name,src,code,fragment,replacement] of cases){try{const r=await validate(compiler,src);if(!code){assert.equal(r.error,null);}else{assert.equal(r.error.code,1);const d=r.diagnostic;assert.ok(d&&d.structured);assert.equal(explain(d).code,code);const range=sourceOffsets(src,d);assert.ok(range);assert.equal(src.slice(...range),fragment);if(replacement!==undefined){const f=suggestedFix(src,d);assert.ok(f);assert.equal(f.replacement,replacement);const fixed=src.slice(0,f.start)+f.replacement+src.slice(f.end);const check=await validate(compiler,fixed);assert.equal(check.error,null,check.stderr);}else assert.equal(suggestedFix(src,d),null);}console.log('PASS:',name);passed++;}catch(e){console.error('FAIL:',name,e);process.exitCode=1;}}
 try{for(const prefix of ['akdLang','Akade']){const d=parseError(prefix+': erro: linha 3: esperado \'>>\' (encontrado: >)\n');assert.equal(d.line,2);assert.equal(d.token,'>');assert.equal(d.structured,false);assert.equal(sourceOffsets('abc',d),null);}console.log('PASS: legacy parser');passed++;}catch(e){console.error(e);process.exitCode=1;}
 if(process.argv[3]){try{const r=await validate(path.resolve(process.argv[3]),program('Psh > 1;'));assert.equal(r.error.code,1);assert.equal(r.diagnostic.structured,false);assert.equal(explain(r.diagnostic).code,'AKD201');console.log('PASS: previous compiler fallback');passed++;}catch(e){console.error(e);process.exitCode=1;}}

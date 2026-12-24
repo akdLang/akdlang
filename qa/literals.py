@@ -47,8 +47,9 @@ def register(case):
         check(320,key,body,out)
     check(320,'alias','Valor $VR_X=Fcc_ID(0XFF); Psh >> $VR_X;','255',
           header='DEFINITION Valor = Int;\n',helper='Valor Fcc_ID(Valor $VR_X) :: ret $VR_X; ::EFcc')
+    # Rejected until Sprint 06, which accepts any Int expression as the size.
+    check(321,'dim-array','Int $VR_A[0x2]; Psh >> Fcc_LEN($VR_A);','2')
     for key, body, message in [
-        ('dim-array','Int $VR_A[0x2];','tamanho de array'),
         ('dim-vector','Vector $VT_V[0b10];','dimensao'),
         ('dim-matrix','Matrix $VT_M[2][0X2];','dimensao'),
         ('implicit-byte','Byte $VR_B=0xFF;','esperado Byte, recebido Int'),

@@ -113,15 +113,23 @@ struct Asm {
 };
 struct Compiler {
  // Each ENUM of the program is the type ENUM+k, each STRUCT is STRUCT+k and
- // each LIVE STRUCT is LIVE+k, in declaration order.
- enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,STRUCT=1<<24,LIVE=1<<25};
+ // each LIVE STRUCT is LIVE+k, in declaration order. ARRAY+k is only the type
+ // of a parameter: the element type, plus 3 for two dimensions.
+ enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,STRUCT=1<<24,LIVE=1<<25,ARRAY=1<<26};
  static bool isEnum(Ty ty){return ty>=ENUM&&ty<STRUCT;}
  static bool isStruct(Ty ty){return ty>=STRUCT&&ty<LIVE;}
- static bool isLive(Ty ty){return ty>=LIVE;}
+ static bool isLive(Ty ty){return ty>=LIVE&&ty<ARRAY;}
+ static bool isArray(Ty ty){return ty>=ARRAY;}
+ static Ty arrayOf(Ty element,int dims){return Ty(ARRAY+3*(dims-1)+element);}
  struct Var{int off;Ty ty;int count=0;size_t typeAt=string::npos;size_t literalAt=string::npos;bool constant()const{return literalAt!=string::npos;}
   // For a field of an instance, off counts from the instance in RAX, and marks
   // is the distance from the field to its underflow mark. Zero for a local.
-  int marks=0;};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
+  int marks=0;
+  // Dimensions of an array reached through a descriptor of four words at off:
+  // elements, rows, columns and marks. Zero for any other variable, including
+  // an array of literal size, which has its elements in the frame and count.
+  int dims=0;
+  bool array()const{return count||dims;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
  vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;bool solver=false,flux=false,math=false,files=false,trix=false,statlib=false,randlib=false,problib=false,complexlib=false,maglib=false;
  bool recover=false,debug=false; int currentLine=1; string sourceName,functionName; vector<SourceError> errors; set<int> debugLines;
  Compiler(string s,bool recovery=false,bool debugging=false,string source=""):recover(recovery),debug(debugging),sourceName(source){t=lex(s,recovery?&errors:nullptr);}
@@ -140,7 +148,7 @@ struct Compiler {
     describe(desc,name+"."+field.name,Var{v.off+8*field.offset,field.ty});
    return;
   }
-  desc+=name+" "+to_string(v.off)+" "+to_string(isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.count)+"\n";
+  desc+=name+" "+to_string(v.off)+" "+to_string(isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+"\n";
  }
 
  bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
@@ -171,7 +179,8 @@ struct Compiler {
    if(!t[i].literal&&t[i].s=="LIVE"&&!t[i+1].literal&&t[i+1].s=="STRUCT"&&!t[i+2].literal&&
       liveNames.emplace(t[i+2].s,Ty(LIVE+lives.size())).second)lives.push_back({t[i+2].s,{}});
  }
- int words(Ty ty){return isStruct(ty)?structs[ty-STRUCT].words:1;}
+ static constexpr int descriptor=4;
+ int words(Ty ty){return isStruct(ty)?structs[ty-STRUCT].words:isArray(ty)?descriptor:1;}
  const Ty* resolveType(){
   static const map<string,Ty> types={{"Char",CHAR},{"Byte",BYTE},{"Bool",BOOL},{"Int",I},{"Float",F},{"Double",D},{"Str",S},{"File",H},{"Matrix",M},{"Vector",V},{"Complex",C},{"BigInt",B},{"BigRat",Q}};
   if(t[p].literal)return nullptr;
@@ -286,11 +295,17 @@ struct Compiler {
  Var writable(string s){Var v=variable(s);if(v.constant())errAt(p-1,"CONST nao pode ser alterada: "+s);return v;}
  int reserve(int size){if(slots+size>16384)err("limite de memoria local excedido");slots+=size;return -8*slots;}
  Var declare(string s,Ty ty,int count=0,size_t at=string::npos){if(vars.count(s))err("variavel duplicada: "+s);int off=reserve(count?count:words(ty));return vars[s]={off,ty,count,at};}
+ // The type of an array becomes its element type and dims in the variable.
+ Var declareParameter(string s,Ty ty,size_t at){
+  Var v=declare(s,ty,0,at);
+  if(isArray(ty)){v.ty=Ty((ty-ARRAY)%3);v.dims=1+(ty-ARRAY)/3;vars[s]=v;}
+  return v;
+ }
  // Follow .campo from a variable. The offset is known at compile time, except
  // that each LIVE STRUCT on the way is loaded and checked, and stays in RAX.
  Var field(Var v){
   while(is(".")){
-   if(!isStruct(v.ty)&&!isLive(v.ty))err("acesso a campo requer STRUCT, recebido "+(v.count?"array":tyName(v.ty)));
+   if(!isStruct(v.ty)&&!isLive(v.ty))err("acesso a campo requer STRUCT, recebido "+(v.array()?"array":tyName(v.ty)));
    ++p;
    string name=varToken()?varIdent():ident("$VR_");
    const StructType& type=record(v.ty);
@@ -387,17 +402,27 @@ struct Compiler {
   a.emit({0x42,store?0x88:0x8a,0x94,0x1d});
   locals.emplace_back(a.b.size(),0);a.u32(0);
  }
- void readValue(bool cell,int marks=0){
+ // R11 = address of the mark of an array element. The address of the element
+ // is in RAX, or in RCX for a store.
+ void elementMark(const Var& v,bool store){
+  a.emit({0x49,0x89,store?0xcb:0xc3,0x4c,0x2b,0x9d});a.u32(v.off);
+  a.emit({0x49,0xc1,0xfb,3,0x4c,0x03,0x9d});a.u32(v.off+24);
+ }
+ void readValue(bool cell,const Var& v){
+  int marks=v.marks;
   if(tracked && cell){rdi();rt(AK_CELL_LOAD);putTag();return;}
   if(tracked && marks){a.emit({0x0f,0xb6,0x90});a.u32(marks);putTag();} // edx=[rax+marks]
+  else if(tracked && v.dims){elementMark(v,false);a.emit({0x41,0x8a,0x13});putTag();} // dl=[r11]
   else if(tracked){localTag(false);putTag();}
   deref();
  }
- void writeValue(bool cell,int marks=0){
+ void writeValue(bool cell,const Var& v){
+  int marks=v.marks;
   if(tracked && cell){
    rsi();a.emit({0x5f});getTag();rt(AK_CELL_STORE);return;
   }
   if(tracked && marks){getTag();a.emit({0x59,0x88,0x91});a.u32(marks);a.emit({0x48,0x89,0x01});} // [rcx+marks]=dl
+  else if(tracked && v.dims){getTag();a.emit({0x59});elementMark(v,true);a.emit({0x41,0x88,0x13,0x48,0x89,0x01});} // [r11]=dl
   else if(tracked){getTag();a.emit({0x59});localTag(true);a.emit({0x48,0x89,0x01});}
   else storeptr();
  }
@@ -480,7 +505,16 @@ struct Compiler {
  bool varToken(){return !t[p].literal&&(t[p].s.rfind("$VR_",0)==0||t[p].s.rfind("$VT_",0)==0);}
  string varIdent(){return ident(t[p].s.rfind("$VT_",0)==0?"$VT_":"$VR_");}
  string typedIdent(Ty ty){if(!aggregate(ty))return ident("$VR_");string s=ident("$VT_");for(char c:s.substr(4))if(c>='a'&&c<='z')errAt(p-1,"identificador $VT_ deve usar maiusculas");return s;}
- Ty address(Var v){if(aggregate(v.ty)&&is("[")){loadSlot(v);a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");if(v.ty==M){a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");a.emit({0x48,0x89,0xc2,0x5e,0x5f});}else{rsi();a.emit({0x5f});arg(2,0);}rt(AK_MATADDR);return D;}if(v.count){need("[");Ty t=expr();if(promoted(t)!=I)err("indice deve ser Int");guard();need("]");rdi();arg(6,v.count);rt(AK_INDEX);a.emit({0x48,0x8d,0x84,0xc5});a.u32(v.off);}else{if(is("["))err("variavel nao e array");slotAddress(v);}return v.ty;}
+ Ty address(Var v){if(aggregate(v.ty)&&is("[")){loadSlot(v);a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");if(v.ty==M){a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");a.emit({0x48,0x89,0xc2,0x5e,0x5f});}else{rsi();a.emit({0x5f});arg(2,0);}rt(AK_MATADDR);return D;}if(v.dims)elementAddress(v);else if(v.count){need("[");Ty t=expr();if(promoted(t)!=I)err("indice deve ser Int");guard();need("]");rdi();arg(6,v.count);rt(AK_INDEX);a.emit({0x48,0x8d,0x84,0xc5});a.u32(v.off);}else{if(is("["))err("variavel nao e array");slotAddress(v);}if(v.array()&&is("["))err("indice a mais para array "+tyName(arrayOf(v.ty,v.dims?v.dims:1)));return v.ty;}
+ void descriptorAddress(int off){a.emit({0x48,0x8d,0x95});a.u32(off);} // rdx=rbp+off
+ void elementAddress(const Var& v){
+  for(int i=0;i<v.dims;i++){
+   need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");
+   if(!i)a.emit({0x50});
+  }
+  if(v.dims==1)a.emit({0x31,0xc0}); // column 0
+  rsi();a.emit({0x5f});descriptorAddress(v.off);rt(AK_ARRAY_AT);
+ }
  void deref(){a.emit({0x48,0x8b,0x00});}
  void storeptr(){a.emit({0x59,0x48,0x89,0x01});}
  void strlit(const string& s){if(s.find('\0')!=string::npos)err("Str nao aceita byte NUL");int l=a.label();a.data.push_back({l,s+string(1,'\0')});a.emit({0x48,0x8d,0x05});a.rel(l);}
@@ -490,7 +524,7 @@ struct Compiler {
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
   location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.u64(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
- string tyName(Ty ty){if(isStruct(ty)||isLive(ty))return record(ty).name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
+ string tyName(Ty ty){if(isArray(ty))return tyName(Ty((ty-ARRAY)%3))+(ty-ARRAY>=3?"[][]":"[]");if(isStruct(ty)||isLive(ty))return record(ty).name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
  void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to|| (from==N&&(to==H||isLive(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
    if(start<p && !t[start].literal){
@@ -609,6 +643,25 @@ struct Compiler {
  }
  // The caller consumes the name and opening parenthesis. Arguments use
  // the existing ABI. A procedure has no result slot or shadow byte.
+ // The whole array, without index. The function receives a descriptor, never a
+ // copy of the elements. Arrays cannot be returned or stored, so one in the
+ // frame of the caller outlives every use of its address.
+ void pushArray(Ty expected){
+  size_t start=p;
+  Var v{0,I};
+  if(varToken())v=variable(varIdent());
+  if(!v.array()||is("["))errAt(start,"parametro requer array "+tyName(expected)+", sem indice");
+  Ty actual=arrayOf(v.ty,v.dims?v.dims:1);
+  if(actual!=expected)errAt(start,"tipos incompativeis: esperado "+tyName(expected)+", recebido "+tyName(actual));
+  if(v.dims)for(int i=descriptor;i--;){a.emit({0xff,0xb5});a.u32(v.off+8*i);} // push [rbp+off+8*i]
+  else{
+   if(tracked){a.emit({0x48,0x8d,0x85});locals.emplace_back(a.b.size(),v.off/8);a.u32(0);a.emit({0x50});}
+   else a.emit({0x6a,0});
+   a.emit({0x6a,1,0x68});a.u32(v.count);
+   a.emit({0x48,0x8d,0x85});a.u32(v.off);a.emit({0x50});
+  }
+  if(tracked){depth+=descriptor;temps=max(temps,depth);} // the descriptor has no marks of its own
+ }
  void userCall(const Func& f){
   int size=0,result=0,hidden=0;
   for(Ty ty:f.args)size+=words(ty);
@@ -620,6 +673,7 @@ struct Compiler {
   }
   for(size_t i=0;i<f.args.size();i++){
    if(i)need(",");
+   if(isArray(f.args[i])){pushArray(f.args[i]);continue;}
    size_t pos=p;
    Ty x=expr();
    convert(x,f.args[i],pos,f.argAt[i]);
@@ -716,8 +770,17 @@ struct Compiler {
     size_t next=p;p=v.literalAt;constantValue(v);p=next;
     return v.ty;
    }
-   Ty ty=address(v);if(!isStruct(ty))readValue(aggregate(v.ty)&&ty==D,v.marks);else if(v.marks)localStruct(v);return ty;}
-  if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=field(writable(ident("$VR_")));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
+   Ty ty=address(v);if(!isStruct(ty))readValue(aggregate(v.ty)&&ty==D,v);else if(v.marks)localStruct(v);return ty;}
+  if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");
+   // Needs no library. With any other argument, or a function of the program
+   // with this name, the call follows the usual path.
+   if(s=="Fcc_LEN"&&!funcs.count(s)&&varToken()&&is(")",1)&&vars.count(t[p].s)&&vars.at(t[p].s).array()){
+    const Var& v=vars.at(t[p].s);p+=2;
+    if(v.count)a.imm(v.count);
+    else{a.emit({0x48,0x8d,0xbd});a.u32(v.off);rt(AK_ARRAY_LEN);} // rdi=rbp+off
+    return I;
+   }
+   if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=field(writable(ident("$VR_")));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
    if(flux&&(s=="Fcc_INTERPLIN"||s=="Fcc_LAGRANGE"))return interpolationCall(s=="Fcc_LAGRANGE");
    if(flux&&fluxOps.count(s))return numericalCall(fluxOps.at(s),false);
    if(solver&&s=="Fcc_NEWTONSYSTEM")return systemCall();
@@ -802,7 +865,7 @@ struct Compiler {
  int dimension(){string n=t[p].s;if(t[p].literal||n.empty()||n.find_first_not_of("0123456789")!=string::npos||n.size()>5)err("dimensao deve ser inteiro constante");int k=stoi(n);if(k<1||k>8192)err("dimensao entre 1 e 8192");p++;need("]");return k;}
  void matinit(Var v,int r,int c){arg(7,r);arg(6,c);rt(AK_MATNEW);a.store(v.off);
   if(!take("="))return;need("{");int row=0,col=0;
-  auto element=[&](int i,int j){a.load(v.off);rdi();arg(6,i);arg(2,j);rt(AK_MATADDR);a.emit({0x50});size_t exprpos=p;Ty x=expr();convert(x,D,exprpos);writeValue(true);};
+  auto element=[&](int i,int j){a.load(v.off);rdi();arg(6,i);arg(2,j);rt(AK_MATADDR);a.emit({0x50});size_t exprpos=p;Ty x=expr();convert(x,D,exprpos);writeValue(true,v);};
   if(v.ty==V){if(!is("}")){do{if(row>=r)err("inicializadores excedem dimensao");element(row++,0);}while(take(","));}}
   else if(!is("}")){do{if(row>=r)err("inicializadores excedem linhas");need("{");col=0;if(!is("}")){do{if(col>=c)err("inicializadores excedem colunas");element(row,col++);}while(take(","));}need("}");row++;}while(take(","));}need("}");}
  void compoundAssignment(const Var& v,bool cell,bool decl,bool forInit){
@@ -812,7 +875,7 @@ struct Compiler {
   string op=t[p++].s.substr(0,1);
   // The checked address stays on the native stack (also an interior GC root).
   // Read once before evaluating a potentially mutating right operand.
-  readValue(cell,v.marks);
+  readValue(cell,v);
   a.emit({0x50});
   if(tracked)++depth;
   size_t start=p;
@@ -820,11 +883,58 @@ struct Compiler {
   merge();
   Ty result=binary(op,v.ty,right);
   convert(result,v.ty,start,v.typeAt);
-  writeValue(cell,v.marks);
+  writeValue(cell,v);
+ }
+ // Value of a size written as one literal, or -1 for any other expression.
+ int64_t literalSize(){
+  const Token& token=t[p];
+  if(token.literal||!is("]",1)||!isdigit((unsigned char)token.s[0]))return -1;
+  if(token.radixValue>=0)return token.radixValue;
+  int64_t value;
+  const char* end=token.s.data()+token.s.size();
+  auto result=from_chars(token.s.data(),end,value);
+  return result.ec==errc()&&result.ptr==end?value:-1;
+ }
+ // Leaves the size on the native stack.
+ int64_t arraySize(){
+  if(is("]"))err("tamanho de array obrigatorio na declaracao");
+  size_t at=p;
+  int64_t known=literalSize();
+  if(!known)err("tamanho de array deve ser maior que zero");
+  if(expr()!=I)errAt(at,"tamanho de array deve ser Int");
+  guard();need("]");a.emit({0x50});
+  return known;
+ }
+ // Array in the heap: two dimensions, or a size that is not a literal up to
+ // 8192. Sizes are evaluated before the name exists.
+ void arrayDeclaration(const string& s,Ty ty,size_t declAt){
+  int64_t rows=arraySize(),cols=1;
+  int dims=1;
+  if(take("[")){dims=2;cols=arraySize();}
+  else a.emit({0x6a,1});
+  if(is("["))err("array aceita no maximo duas dimensoes");
+  Var v=declareParameter(s,arrayOf(ty,dims),declAt);
+  // Release the array of the previous pass of a loop before the allocation.
+  a.imm(0);a.store(v.off);
+  a.emit({0x5e,0x5f,0x48,0x89,0xe2,0x48,0x8d,0x8d});a.u32(v.off); // rsi, rdi, rdx=rsp, rcx=descriptor
+  a.emit({0x41,0xb8});a.u32(tracked);rt(AK_ARRAY_NEW);
+  if(!take("="))return;
+  auto element=[&](int i,int j){
+   arg(7,i);arg(6,j);descriptorAddress(v.off);rt(AK_ARRAY_INIT);a.emit({0x50});
+   size_t start=p;Ty x=expr();convert(x,ty,start,declAt);writeValue(false,v);
+  };
+  // Without a literal size, the runtime checks each position.
+  auto list=[&](int64_t limit,const string& error,auto item){
+   need("{");
+   if(!is("}")){int i=0;do{if(limit>=0&&i>=limit)err(error);item(i++);}while(take(","));}
+   need("}");
+  };
+  if(dims==1)list(rows,"inicializadores excedem tamanho do array",[&](int i){element(i,0);});
+  else list(rows,"inicializadores excedem linhas",[&](int i){list(cols,"inicializadores excedem colunas",[&](int j){element(i,j);});});
  }
  void assignment(bool forInit=false){size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
   if(decl&&aggregate(ty)&&take("[")){int r=dimension(),c=1;if(ty==M){need("[");c=dimension();}if(r*c>8192)err("limite de 8192 elementos Matrix/Vector");Var v=declare(s,ty,0,declAt);matinit(v,r,c);return;}
-  if(decl&&take("[")){if(!numeric(ty))err("array deve ter tipo numerico");string n=t[p].s;if(t[p].literal||n.empty()||n.find_first_not_of("0123456789")!=string::npos||n.size()>5)err("tamanho de array deve ser inteiro constante");int count=stoi(n);if(count<1||count>8192)err("tamanho de array entre 1 e 8192");p++;need("]");Var v=declare(s,ty,count,declAt);
+  if(decl&&take("[")){if(!numeric(ty))err("array deve ter tipo numerico");int64_t size=literalSize();if(size<1||size>8192||is("[",2)){arrayDeclaration(s,ty,declAt);return;}int count=size;p++;need("]");Var v=declare(s,ty,count,declAt);
    a.emit({0x48,0x8d,0xbd});a.u32(v.off);a.emit({0x31,0xc0,0xb9});a.u32(count);a.emit({0xf3,0x48,0xab});
    if(tracked){
     // A declaration can run again inside a loop. Clear all shadow bytes,
@@ -835,7 +945,7 @@ struct Compiler {
    if(take("=")){need("{");int i=0;if(!is("}")){do{if(i>=count)err("inicializadores excedem tamanho do array");size_t exprpos=p;Ty x=expr();convert(x,ty,exprpos,declAt);directTag(v.off+8*i);a.store(v.off+8*i++);}while(take(","));}need("}");}return;}
   Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
   if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
-  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v.ty,v.marks);else writeValue(cell,v.marks);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v.marks);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v.marks);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell);}else err("atribuicao esperada");}
+  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v.ty,v.marks);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");}
  // Innermost loop last. SWITCH does not add an entry, so BREAK inside a CASE
  // leaves the enclosing loop. Statements keep the native stack balanced, so a
  // plain jump is enough.
@@ -993,7 +1103,7 @@ struct Compiler {
    a.emit({0x50});
    if(v.ty==CHAR)rt(AK_CHAR_INPUT);
    else{arg(7,v.ty);rt(AK_INPUT);}
-   clean();writeValue(cell,v.marks);}while(take("<<"));need(";");return false;}
+   clean();writeValue(cell,v);}while(take("<<"));need(";");return false;}
   if(take("ret")){
    if(retTy==VOID_RETURN){
     if(!take(";"))err("ret em VOID exige apenas ';'");
@@ -1019,14 +1129,26 @@ struct Compiler {
   err("instrucao nao suportada");
  }
  Ty returnType(){if(is("DEFINITION")||is("ENUM")||is("STRUCT")||is("LIVE"))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
- void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=ident("Fcc_");if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||(solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p);Ty argTy=type();args.push_back(argTy);typedIdent(argTy);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
- void function(){size_t start=p;temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{Ty ty=type();params.push_back(declare(typedIdent(ty),ty,0,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(auto& param:params)argWords+=words(param.ty);
+ // Tipo $VR_NOME, followed by [] or [][] for an array.
+ pair<string,Ty> parameter(){
+  Ty ty=type();
+  string name=typedIdent(ty);
+  int dims=0;
+  while(take("[")){
+   if(!numeric(ty))err("array deve ter tipo numerico");
+   if(!take("]"))err("parametro array usa [] sem tamanho");
+   if(++dims>2)err("array aceita no maximo duas dimensoes");
+  }
+  return {name,dims?arrayOf(ty,dims):ty};
+ }
+ void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=ident("Fcc_");if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||(solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p);args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
+ void function(){size_t start=p;temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
   int at=0; // word of the argument, counted from the first one
-  for(size_t i=0;i<params.size();at+=words(params[i++].ty)){
-   int n=words(params[i].ty),from=16+8*(argWords-at-n);
-   if(isStruct(params[i].ty)){
+  for(size_t i=0;i<params.size();at+=words(f.args[i++])){
+   int n=words(f.args[i]),from=16+8*(argWords-at-n);
+   if(isStruct(params[i].ty)||params[i].dims){
     a.emit({0x48,0x8d,0xb5});a.u32(from);a.emit({0x48,0x8d,0xbd});a.u32(params[i].off);copyWords(n);
-    if(tracked){a.emit({0x49,0x8d,0xb2});a.u32(at);localTags(true,params[i].off);copyBytes(n);} // rsi=R10+at
+    if(tracked&&!params[i].dims){a.emit({0x49,0x8d,0xb2});a.u32(at);localTags(true,params[i].off);copyBytes(n);} // rsi=R10+at
     continue;
    }
    a.load(from);a.store(params[i].off);
