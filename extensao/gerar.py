@@ -22,6 +22,7 @@ out.mkdir(parents=True, exist_ok=True)
 (out/'snippets').mkdir(exist_ok=True)
 for name in ['extension.js', 'language-configuration.json', 'README.md']:
     shutil.copy(HERE/name, out/name)
+shutil.copy(ROOT/'LICENSE', out/'LICENSE')
 for name in ['debugger.js', 'diagnostics.js', 'intellisense.js', 'textos.js', 'textos.json', 'catalog.json', 'snippets/akdlang.json']:
     shutil.copy(QA/name, out/name)
 for i, (code, suffix) in enumerate(CODES.items()):
@@ -30,7 +31,7 @@ for i, (code, suffix) in enumerate(CODES.items()):
 languages = re.findall(r"\['([\w-]+)','([^']+)','([^']+)'\]", (QA/'textos.js').read_text())
 command = lambda name, icon=None: {'command': 'akdlang.'+name, 'title': f'%{name}%', 'category': 'akdLang', **({'icon': icon} if icon else {})}
 package = {
-    'name': 'akdlang', 'displayName': 'akdLang', 'description': '%description%', 'version': number, 'publisher': 'akdlang',
+    'name': 'akdlang', 'displayName': 'akdLang', 'description': '%description%', 'version': number, 'publisher': 'akdlang', 'license': 'Apache-2.0',
     'preview': bool(version[2]), 'engines': {'vscode': '^1.85.0'}, 'categories': ['Programming Languages', 'Debuggers', 'Snippets'],
     'main': './extension.js', 'activationEvents': ['onLanguage:akdlang', 'onDebug'], 'extensionKind': ['workspace'],
     'capabilities': {'untrustedWorkspaces': {'supported': 'limited', 'description': '%untrusted%', 'restrictedConfigurations': ['akdlang.compilerPath']},

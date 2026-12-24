@@ -2,7 +2,7 @@
 
 You need Linux on x86-64. The package is tested on Ubuntu 24.04.
 
-**There is no public download yet.** The project has not chosen its licence, so there is no PPA and no public release. For now, build the package from the source, or use a file given to you by the project.
+**There is no public download yet.** There is no PPA and no public release. For now, build the package from the source, or use a file given to you by the project.
 
 ## From the package
 

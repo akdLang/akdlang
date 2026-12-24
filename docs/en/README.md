@@ -12,6 +12,7 @@
 8. [Message languages](languages.md)
 9. [Known limitations](limitations.md)
 10. [Applications](../../aplicacoes/README.md), nine complete programs (in Portuguese)
-11. [How to contribute](../../CONTRIBUTING.md) (in Portuguese)
+11. [Licensing](licensing.md), also for the programs that you distribute
+12. [How to contribute](../../CONTRIBUTING.md) (in Portuguese)
 
 Every program in these pages is compiled and run by `qa/test-docs.py`.
