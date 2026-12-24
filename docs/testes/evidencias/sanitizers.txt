@@ -54,3 +54,4 @@ PASS LG262 subnormal and remote marks
 PASS LG262 precision limit cleanup
 PASS BYTE284 scalar domain and GC
 PASS CHAR294 Unicode scalars round trip and Str cleanup
+PASS CONV346 number text and ENUM names
