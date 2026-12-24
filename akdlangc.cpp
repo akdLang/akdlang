@@ -1195,7 +1195,15 @@ struct Compiler {
   }
   return {name,ref?Ty(REF+ty):dims?arrayOf(ty,dims):ty};
  }
- void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=ident("Fcc_");if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||(solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
+ // The prefix belongs to the language, so a name cannot start by repeating it
+ // or the end delimiter, in any case: Fcc_Fcc, Fcc_FCC_X, Fcc_EFcc.
+ string newFunctionName(){
+  string s=ident("Fcc_"),first=s.substr(4,s.find('_',4)-4);
+  for(char& c:first)c=tolower((unsigned char)c);
+  if(first=="fcc"||first=="efcc")errAt(p-1,"nome de funcao nao pode repetir o prefixo Fcc_: "+s);
+  return s;
+ }
+ void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||(solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
  void function(){size_t start=p;temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
   int at=0; // word of the argument, counted from the first one
   for(size_t i=0;i<params.size();at+=words(f.args[i++])){

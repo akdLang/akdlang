@@ -51,6 +51,7 @@ function explain(d) {
     else if(/\bCONST\b/.test(m)){code='AKD311';category='Semantica';hint='Declare CONST dentro da funcao, com um literal do proprio tipo, e nao a altere depois.';}
     else if(/\bENUM\b/.test(m)){code='AKD312';category='Semantica';hint='Declare ENUM antes das funcoes, com nomes unicos no arquivo. Os valores so se comparam com == e != dentro do mesmo ENUM.';}
     else if(/\bREF\b/.test(m)){code='AKD315';category='Semantica';hint='Escreva REF no parametro e na chamada: VOID Fcc_F(REF Int $VR_X) e Fcc_F(REF $VR_A). O argumento e uma variavel, um campo ou um elemento de array, sem expressao. Array inteiro ja e compartilhado, sem REF.';}
+    else if(m.startsWith('nome de funcao')){code='AKD202';category='Sintaxe';hint='O prefixo Fcc_ e exclusivo da linguagem. Escolha outro nome depois dele, por exemplo Fcc_SOMAR.';}
     else if(m.includes('identificador')){code='AKD202';category='Sintaxe';hint='Use $VR_ para escalares/arrays legados, $VT_ (maiusculas) para Matrix/Vector e Fcc_ para funcoes.';}
     else if(m.includes('instrucao nao suportada')||m.includes('expressao numerica esperada')||m.includes('tipo esperado')){code='AKD203';category='Sintaxe';hint='Verifique palavras-chave, operadores e delimitadores; a akdLang diferencia maiusculas e minusculas.';}
     else if(m.includes('variavel nao declarada')){code='AKD301';category='Semantica';hint='Declare a variavel antes do uso e confira sua grafia e seu prefixo.';}
