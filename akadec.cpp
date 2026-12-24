@@ -444,20 +444,54 @@ struct Compiler {
    a.u32(8*f.args.size());
   }
  }
+ // Explicit Tipo(valor). The operand is already in RAX and was evaluated once.
+ void construct(Ty dest,Ty source,size_t start){
+  auto reject=[&](const string& accepted){
+   errAt(start,tyName(dest)+" requer "+accepted+", recebido "+tyName(source));
+  };
+  bool number=numeric(promoted(source));
+  if(dest==CHAR){
+   if(source!=I)errAt(start,"Char requer Int");
+   rdi();rt(AK_CHAR);
+  }else if(dest==BOOL){
+   if(!number||source==BOOL)reject("Int, Float, Double ou Byte");
+   truth(source);a.boolean(0x95);
+  }else if(dest==S){
+   if(source==CHAR){rdi();rt(AK_CHAR_STR);}
+   else if(number){rdi();arg(6,promoted(source));rt(AK_NUM_STR);}
+   else if(source>=ENUM)enumName(source);
+   else reject("Char, Int, Float, Double, Bool, Byte ou ENUM");
+  }else if(source==S){
+   rdi();arg(6,dest);rt(AK_STR_NUM);
+  }else if(dest==I){
+   if(source==I||!(number||source==CHAR||source>=ENUM))reject("Char, Float, Double, Bool, Byte, Str ou ENUM");
+   if(number)convert(source,I); // Char and ENUM already hold the ordinal
+  }else{
+   if(!number)reject("Int, Float, Double, Bool, Byte ou Str");
+   convert(source,dest);
+  }
+ }
+ // Names in ordinal order, each one closed by NUL.
+ void enumName(Ty ty){
+  vector<string> names;
+  for(auto& value:enumValues)if(value.second.ty==ty){
+   if(names.size()<=size_t(value.second.ordinal))names.resize(value.second.ordinal+1);
+   names[value.second.ordinal]=value.first;
+  }
+  string table;
+  for(auto& name:names)table+=name+'\0';
+  int l=a.label();a.data.push_back({l,table});
+  rdi();a.emit({0x48,0x8d,0x35});a.rel(l); // rsi=table
+  rt(AK_ENUM_STR);
+ }
  Ty primary(){clean();
   if(!t[p].literal && aliases.count(t[p].s))err("alias nao e construtor: "+displayType(aliases.at(t[p].s).base,p));
   if(t[p].radixValue>=0){a.imm(t[p++].radixValue);return I;}
   if(t[p].scalar>=0){a.imm(t[p++].scalar);return CHAR;}
-  if(is("Char")||is("Int")||is("Str")){
+  if(is("Char")||is("Int")||is("Str")||is("Float")||is("Double")||is("Bool")){
    Ty dest=type();need("(");size_t start=p;
    Ty source=expr();need(")");
-   if(dest==CHAR){
-    if(source!=I)errAt(start,"Char requer Int");
-    rdi();rt(AK_CHAR);
-   }else{
-    if(source!=CHAR)errAt(start,tyName(dest)+" requer Char");
-    if(dest==S){rdi();rt(AK_CHAR_STR);}
-   }
+   construct(dest,source,start);
    // Same expression slot, including the caller's underflow mark.
    return dest;
   }

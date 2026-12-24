@@ -8,6 +8,8 @@
 
 [Sprint 02 · Comentários de bloco, CONST e ENUM](docs/SPRINT-02.md) · [Exemplo](examples/const-enum.akdl) · [Validação](docs/testes/constenum.md)
 
+[Sprint 02 · Conversões explícitas](docs/SPRINT-02.md#conversões) · [Exemplo](examples/conversoes.akdl) · [Validação](docs/testes/conversions.md)
+
 [Sprint 03 · DO/WHILE, SWITCH, BREAK e CONTINUE](docs/SPRINT-03.md) · [Exemplo](examples/controle-fluxo.akdl) · [Validação](docs/testes/controlflow.md)
 
 [CORE-004 · Literais hexadecimais e binários](docs/CORE-004-O4.md) · [Exemplo](examples/literals.akdl) · [Validação](docs/testes/literals.md)

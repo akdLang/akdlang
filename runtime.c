@@ -156,6 +156,39 @@ uint64_t ak_readline(uint64_t h,uint64_t* out){FILE*f=handles[handle(h)].f;size_
 
 uint64_t ak_truth(uint64_t x,uint64_t type){return type?d(x)!=0.0:x!=0;}
 uint64_t ak_print(uint64_t x,uint64_t type){if(type==3)fputs(str(x),stdout);else if(type==0)printf("%" PRId64,(int64_t)x);else printf(type==1?"%.9g":"%.17g",d(x));return 0;}
+// Same text as ak_print.
+uint64_t ak_num_str(uint64_t x,uint64_t type){
+ char text[32];
+ int n=type==0?snprintf(text,sizeof text,"%" PRId64,(int64_t)x):snprintf(text,sizeof text,type==1?"%.9g":"%.17g",d(x));
+ return str_copy(text,(size_t)n);
+}
+// Whole text: sign, then the decimal digits of an Akade literal. No spaces,
+// radix prefix, inf or nan, which strtod alone would accept.
+uint64_t ak_str_num(uint64_t x,uint64_t type){
+ const char *s=str(x),*p=s;
+ size_t digits=0;
+ if(*p=='+'||*p=='-')p++;
+ for(;*p>='0'&&*p<='9';p++)digits++;
+ if(type){
+  if(*p=='.')for(p++;*p>='0'&&*p<='9';p++)digits++;
+  if(digits&&(*p=='e'||*p=='E')){
+   p++;
+   if(*p=='+'||*p=='-')p++;
+   for(digits=0;*p>='0'&&*p<='9';p++)digits++;
+  }
+ }
+ if(!digits||*p)fail(type?"texto decimal invalido":"texto Int invalido");
+ errno=0;
+ uint64_t value;
+ if(type)value=bits(type==1?(double)strtof(s,NULL):strtod(s,NULL));
+ else value=(uint64_t)strtoll(s,NULL,10);
+ if(errno)fail(type?"texto decimal fora do intervalo":"texto Int fora do intervalo");
+ return value;
+}
+uint64_t ak_enum_str(uint64_t ordinal,const char* names){
+ while(ordinal--)names+=strlen(names)+1;
+ return (uintptr_t)names;
+}
 uint64_t ak_text(const char*s,uint64_t n){if(fwrite(s,1,n,stdout)!=n)fail("erro de escrita");return 0;}
 uint64_t ak_input(uint64_t type){char s[256],*end;fflush(stdout);if(scanf("%255s",s)!=1)fail("entrada ausente");if(strlen(s)==255)fail("entrada muito longa");errno=0;if(type==0){long long x=strtoll(s,&end,10);if(errno||end==s||*end)fail("entrada Int invalida");return (uint64_t)x;}double x=type==1?(double)strtof(s,&end):strtod(s,&end);if(errno||end==s||*end||!isfinite(x))fail("entrada decimal invalida");return bits(x);}
 typedef uint64_t (*FluxFn)(uint64_t);

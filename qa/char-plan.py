@@ -101,11 +101,14 @@ def cases():
         yield planned('scn-'+key,program('Char $VR_C; Scn << $VR_C;'),phase='runtime',stdin=data)
     for key, raw in [('forbidden',r'\L'),('backslash','\\'),('cr','\r'),('rawquote',"'")]:
         yield planned('literal-'+key,program(f"Psh >> '{raw}';"),phase='compile')
-    for key, body in [('str-int','Psh >> Str(1);'),('int-double','Psh >> Int(1.5);'),
-                      ('char-array','Char $VR_C[2];'),('negate',"Psh >> (!'x');"),
+    for key, body in [('char-array','Char $VR_C[2];'),('negate',"Psh >> (!'x');"),
                       ('char-str',"Psh >> ('x'+\"y\");"),('arith',"Psh >> (-'x');"),
                       ('cast-char',"Psh >> Char('x');"),('cmp-int',"Psh >> ('A'==65);")]:
         yield planned('reject-'+key,program(body),phase='compile')
+    # The conversion contract of Sprint 02 now accepts these two sources. The
+    # historical IDs stay. The values come from the contract.
+    yield planned('reject-str-int',program('Psh >> Str(1);'),b'1')
+    yield planned('reject-int-double',program('Psh >> Int(1.5);'),b'1')
     yield planned('scn-chain',program('Char $VR_A; Char $VR_B; Scn << $VR_A << $VR_B; Psh >> $VR_B >> $VR_A;'),
                   '😀é'.encode(),stdin='é😀'.encode())
     yield planned('scn-char-int',program('Char $VR_C; Int $VR_I; Scn << $VR_C << $VR_I; Psh >> $VR_C >> $VR_I;'),

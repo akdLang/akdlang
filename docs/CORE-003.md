@@ -168,6 +168,8 @@ A linha fornece o tipo da expressão já resolvida e a coluna fornece o tipo exi
 - **P** promove Bool ou Byte a Int antes da regra numérica do destino. **N** converte a sentinela NULL em File nulo.
 - **E** rejeita a forma implícita e admite uma expressão explícita. **X** rejeita a transferência direta e não oferece conversão direta nova. Predicados e funções especializadas existentes continuam sujeitos aos seus próprios contratos.
 
+A [Sprint 02](SPRINT-02.md#conversões) amplia as formas explícitas. O texto a seguir registra o contrato original.
+
 As quatro formas explícitas propostas são `Byte(Int)`, `Char(Int)`, `Int(Char)` e `Str(Char)`, com o nome do tipo do operando usado aqui como notação. Exigem o tipo canônico exato e avaliam o operando uma única vez. Sem encadeamento automático de construtores. Por exemplo, `Byte(Int('A'))` produz 65 e `Byte('A')` falha. Após a construção, aplicar a matriz ao tipo do resultado. As quatro formas exigem testes positivos e negativos próprios, inclusive nos três contextos.
 
 **Contagem sem duplicação.** Os dez tipos históricos mais Bool, Byte e Char fornecem 13 destinos. NULL acrescenta uma origem. São 14 × 13 = 182 pares dirigidos, cada um em três contextos, totalizando **546 combinações**. Por contexto há 13 identidades, seis conversões entre números históricos, seis promoções e uma conversão de NULL. As 26 aceitações e 156 rejeições por contexto somam **78 aceitações e 468 rejeições implícitas**. As 12 posições E já integram as rejeições. Os testes com construtor explícito exercitam outra expressão.
