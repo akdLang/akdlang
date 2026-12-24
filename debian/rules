@@ -17,6 +17,7 @@ ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	./testar-regressao.sh
 	python3 idiomas/gerar.py --check
 	python3 qa/test-idiomas.py ./akdlangc
+	python3 qa/test-docs.py ./akdlangc
 endif
 
 override_dh_auto_clean:
