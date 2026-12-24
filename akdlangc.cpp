@@ -9,6 +9,7 @@
 #include <cctype>
 #include <cstdint>
 #include <cstring>
+#include <deque>
 #include <elf.h>
 #include <fstream>
 #include <filesystem>
@@ -22,10 +23,21 @@
 #include <sys/stat.h>
 #include <vector>
 using namespace std;
-struct Token { string s; int line; bool literal=false; size_t offset=0,length=0; int scalar=-1; int64_t radixValue=-1; };
+// What the CALL_LIB lines of one file enable.
+struct Libraries { bool solver=false,flux=false,math=false,files=false,trix=false,statlib=false,randlib=false,problib=false,complexlib=false,maglib=false; set<string> imports; };
+// One source file. Its tokens are a run of the token vector, closed by <EOF>.
+struct Module {
+ string path;
+ bool imported=false; // false for the file given on the command line
+ Libraries libs;
+ map<const Module*,size_t> direct; // imported file and the token of its path
+ size_t body=0,functions=0; // tokens after the header and after the types
+ int source=-1; // label of the path, for runtime errors
+};
+struct Token { string s; int line; bool literal=false; size_t offset=0,length=0; int scalar=-1; int64_t radixValue=-1; const Module* module=nullptr; bool imported()const{return module&&module->imported;} };
 struct SourceError: runtime_error {
  Token token; string detail;
- SourceError(Token t,string msg,bool found=true):runtime_error("linha "+to_string(t.line)+": "+msg+(found?" (encontrado: "+t.s+")":"")),token(t),detail(msg){}
+ SourceError(Token t,string msg,bool found=true):runtime_error((t.imported()?t.module->path+": ":"")+"linha "+to_string(t.line)+": "+msg+(found?" (encontrado: "+t.s+")":"")),token(t),detail(msg){}
 };
 static bool compoundToken(const string& s){
  return s.size()==2 && s[1]=='=' && string_view("+-*/%^").find(s[0])!=string_view::npos;
@@ -111,7 +123,7 @@ struct Asm {
  void write(const string& s){if(s.empty())return;int l=label();data.push_back({l,s});emit({0xb8,1,0,0,0,0xbf,1,0,0,0,0x48,0x8d,0x35});rel(l);emit({0xba});u32(s.size());emit({0x0f,0x05});}
  void finish(){for(auto& d:data){mark(d.first);b.insert(b.end(),d.second.begin(),d.second.end());}for(auto f:fix){if(labels[f.id]<0)throw runtime_error("rotulo nao resolvido");patch(f.at,labels[f.id]-f.at-4);}}
 };
-struct Compiler {
+struct Compiler: Libraries {
  // Each ENUM of the program is the type ENUM+k, each STRUCT is STRUCT+k and
  // each LIVE STRUCT is LIVE+k, in declaration order. ARRAY+k is only the type
  // of a parameter: the element type, plus 3 for two dimensions. REF+k is only
@@ -138,15 +150,23 @@ struct Compiler {
   // of its underflow mark, and off counts from that address. Zero otherwise.
   int ref=0;
   bool array()const{return count||dims;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
- vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;bool solver=false,flux=false,math=false,files=false,trix=false,statlib=false,randlib=false,problib=false,complexlib=false,maglib=false;
+ vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;
  bool recover=false,debug=false; int currentLine=1; string sourceName,functionName; vector<SourceError> errors; set<int> debugLines;
- Compiler(string s,bool recovery=false,bool debugging=false,string source=""):recover(recovery),debug(debugging),sourceName(source){t=lex(s,recovery?&errors:nullptr);}
- void location(){a.emit({0x49,0xba});a.u64(AK_LINE);a.emit({0x49,0xc7,0x02});a.u32(currentLine);}
+ Compiler(string s,bool recovery=false,bool debugging=false,string source=""):recover(recovery),debug(debugging),sourceName(source){
+  Module& main=modules.emplace_back();
+  error_code ec;
+  main.path=filesystem::canonical(source,ec).string();
+  if(ec)main.path=source;
+  append(main,s);
+ }
+ // With imports, the runtime also needs the file. R10 and R11 are free here.
+ void location(){if(modules.size()>1){a.emit({0x4c,0x8d,0x1d});a.rel(module->source);a.emit({0x49,0xba});a.u64(AK_SOURCE);a.emit({0x4d,0x89,0x1a});}a.emit({0x49,0xba});a.u64(AK_LINE);a.emit({0x49,0xc7,0x02});a.u32(currentLine);}
  void point(){currentLine=t[p].line;
   // All live generated operands are in stack slots at statement boundaries.
   // Avoid the runtime call entirely unless the allocation threshold was met.
   int skip=a.label();a.emit({0x49,0xba});a.u64(AK_GC_PENDING);a.emit({0x49,0x83,0x3a,0x00});a.jz(skip);a.emit({0x48,0x89,0xe7});rt(AK_GC_POINT);a.mark(skip);
-  if(!debug)return;debugLines.insert(currentLine);string desc=functionName+"\n";for(auto& kv:vars)describe(desc,kv.first,kv.second);strlit(desc);rsi();a.emit({0x48,0x89,0xea});arg(7,currentLine);rt(AK_DEBUG_POINT);}
+  // The debugger protocol has line numbers only, so it follows the main file.
+  if(!debug||module->imported)return;debugLines.insert(currentLine);string desc=functionName+"\n";for(auto& kv:vars)describe(desc,kv.first,kv.second);strlit(desc);rsi();a.emit({0x48,0x89,0xea});arg(7,currentLine);rt(AK_DEBUG_POINT);}
 
  // A STRUCT appears in the debugger as its fields. The runtime reads names of
  // up to 255 bytes, so a longer path is left out.
@@ -165,7 +185,6 @@ struct Compiler {
  void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err("esperado '"+s+"'");}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size())err("identificador esperado: "+prefix);string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
  struct Alias { Ty base; size_t declaration; };
  map<string,Alias> aliases;
- set<string> imports;
  vector<string> enums;
  struct EnumValue { Ty ty; int64_t ordinal; };
  map<string,EnumValue> enumValues;
@@ -190,9 +209,70 @@ struct Compiler {
  vector<FbackType> fbacks;
  map<string,Ty> fbackTypes;
  void scanLive(){
-  for(size_t i=0;i+2<t.size();i++)
-   if(!t[i].literal&&t[i].s=="LIVE"&&!t[i+1].literal&&t[i+1].s=="STRUCT"&&!t[i+2].literal&&
-      liveNames.emplace(t[i+2].s,Ty(LIVE+lives.size())).second)lives.push_back({t[i+2].s,{}});
+  for(size_t i=p;i+2<t.size()&&t[i+2].module==module;i++)
+   if(!t[i].literal&&t[i].s=="LIVE"&&!t[i+1].literal&&t[i+1].s=="STRUCT"&&!t[i+2].literal){
+    unique(i+2);
+    if(liveNames.emplace(t[i+2].s,Ty(LIVE+lives.size())).second)lives.push_back({t[i+2].s,{}});
+   }
+ }
+ // Every name declared at the top of a file, with the token that declares it.
+ // The program has one namespace. A file sees its own names and those of the
+ // files that it imports directly.
+ deque<Module> modules; // the main file comes first
+ vector<Module*> order,loading; // dependencies first; files whose header is open
+ const Module* module=nullptr; // file being compiled
+ map<string,size_t> origin;
+ void append(Module& m,const string& text){
+  vector<SourceError> found;
+  vector<Token> tokens;
+  auto own=[&](const SourceError& e){Token at=e.token;at.module=&m;return SourceError(at,e.detail,false);};
+  try{tokens=lex(text,recover?&found:nullptr);}catch(const SourceError& e){throw own(e);}
+  for(auto& e:found)errors.push_back(own(e));
+  for(auto& token:tokens){token.module=&m;t.push_back(std::move(token));}
+ }
+ void enter(const Module& m){module=&m;static_cast<Libraries&>(*this)=m.libs;}
+ static string relative(const Module& m,const Module& from){
+  return filesystem::path(m.path).lexically_relative(filesystem::path(from.path).parent_path()).string();
+ }
+ string place(size_t at){return relative(*t[at].module,modules.front())+":"+to_string(t[at].line);}
+ void unique(size_t at){
+  auto first=origin.find(t[at].s);
+  if(!t[at].literal&&first!=origin.end()&&t[first->second].module!=t[at].module)
+   errAt(at,"nome repetido entre modulos: "+t[at].s+" em "+place(first->second)+" e "+place(at));
+ }
+ static bool reaches(const Module* from,const Module* to,set<const Module*>& visited){
+  if(from==to)return true;
+  if(!visited.insert(from).second)return false;
+  for(auto& next:from->direct)if(reaches(next.first,to,visited))return true;
+  return false;
+ }
+ [[noreturn]] void unseen(const Module& owner,size_t at){
+  set<const Module*> visited;
+  errAt(at,t[at].s+" esta em "+relative(owner,modules.front())+
+    (reaches(&owner,module,visited)?", que importa este arquivo":"; importe \""+relative(owner,*module)+"\""));
+ }
+ bool sees(const Module* owner){return owner==module||module->direct.count(owner);}
+ bool sees(const string& name){auto at=origin.find(name);return at==origin.end()||sees(t[at->second].module);}
+ // For a name already found: reject it if this file does not import its owner.
+ void require(size_t at){if(!sees(t[at].s))unseen(*t[origin.at(t[at].s)].module,at);}
+ // A type not found may belong to a file that was not reached yet.
+ void typeElsewhere(){
+  if(t[p].literal)return;
+  for(size_t i=2;i<t.size();i++)
+   if(!t[i].literal&&t[i].s==t[p].s&&!sees(t[i].module)&&
+      (t[i-1].s=="DEFINITION"||t[i-1].s=="ENUM"||t[i-1].s=="STRUCT"||t[i-2].s=="FBACK"))unseen(*t[i].module,p);
+ }
+ const Func* findFunction(size_t at){
+  auto it=funcs.find(t[at].s);
+  if(it==funcs.end())return nullptr;
+  require(at);
+  return &it->second;
+ }
+ const EnumValue* findEnumValue(){
+  auto it=enumValues.find(t[p].s);
+  if(t[p].literal||it==enumValues.end())return nullptr;
+  require(p);
+  return &it->second;
  }
  static constexpr int descriptor=4;
  int words(Ty ty){return isStruct(ty)?structs[ty-STRUCT].words:isArray(ty)?descriptor:isRef(ty)?2:1;}
@@ -217,34 +297,39 @@ struct Compiler {
   if(is("VOID"))err("VOID apenas como retorno de funcao");
   rejectRef();
   const Ty* ty=resolveType();
-  if(!ty)err("tipo esperado");
+  if(!ty){typeElsewhere();err("tipo esperado");}
+  require(p);
   if(isFback(*ty)&&!fback)err("FBACK apenas como tipo de parametro");
   ++p;
   return *ty;
  }
+ bool libraryName(const string& name){
+  return imports.count(name) || (math && (name=="MATH"||name=="AKMATH"||name=="PI"||name=="E")) || (files && (name=="FILE"||name=="AKFILE"));
+ }
  // Shared by DEFINITION, ENUM, STRUCT and the ENUM values: one namespace, one spelling.
  string newName(const string& kind){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","EFcc","DEFINITION"};
   const string& name=t[p].s;
   bool valid=!t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos;
-  if(!valid || isType() || enumValues.count(name) || reserved.count(name) || name.rfind("Fcc_",0)==0 || imports.count(name) ||
-     (math && (is("MATH")||is("AKMATH")||is("PI")||is("E"))) || (files && (is("FILE")||is("AKFILE"))))
+  if(!valid || isType() || enumValues.count(name) || reserved.count(name) || name.rfind("Fcc_",0)==0 || libraryName(name))
    err("nome de "+kind+" invalido ou reservado: "+name);
-  ++p;
+  origin.emplace(name,p++);
   return name;
  }
  void definition(){
   size_t at=p;
+  unique(p);
   if(aliases.count(t[p].s))err("alias duplicado: "+t[p].s);
   string name=newName("DEFINITION");
   need("=");
-  if(!isType())err("base de DEFINITION deve ser tipo declaravel ou alias anterior");
+  if(!isType()){typeElsewhere();err("base de DEFINITION deve ser tipo declaravel ou alias anterior");}
   Ty base=type();
   need(";");
   aliases.emplace(name,Alias{base,at});
  }
  void enumeration(){
+  unique(p);
   if(enumTypes.count(t[p].s))err("ENUM duplicado: "+t[p].s);
   string name=newName("ENUM");
   Ty ty=Ty(ENUM+enums.size());
@@ -253,6 +338,7 @@ struct Compiler {
   need("::");
   int64_t ordinal=0;
   do{
+   unique(p);
    if(enumValues.count(t[p].s))err("valor de ENUM repetido: "+t[p].s);
    string value=newName("valor de ENUM");
    enumValues.emplace(value,EnumValue{ty,ordinal++});
@@ -260,6 +346,7 @@ struct Compiler {
   need("::");need("EENUM");
  }
  void structure(bool live){
+  unique(p);
   if(structTypes.count(t[p].s))err("STRUCT duplicada: "+t[p].s);
   StructType record;
   record.name=newName("STRUCT");
@@ -297,6 +384,7 @@ struct Compiler {
  void fbackDeclaration(){
   size_t result=p;
   Ty ty=take("VOID")?VOID_RETURN:type();
+  unique(p);
   if(fbackTypes.count(t[p].s))err("FBACK duplicado: "+t[p].s);
   FbackType fback{newName("FBACK"),Func{-1,ty,{},result,{}}};
   set<string> names;
@@ -321,6 +409,7 @@ struct Compiler {
    else break;
   }
   if(is("CALL_LIB"))err("CALL_LIB antes de DEFINITION e ENUM ou STRUCT");
+  if(is("IMPORT"))err("IMPORT antes de DEFINITION, ENUM, STRUCT, FBACK e funcoes");
  }
  string displayType(Ty ty,size_t at){
   if(at<t.size()){
@@ -637,7 +726,11 @@ struct Compiler {
    // provenance in RDX. Publish only to the current invocation.
    a.emit({0x6a,0,0x49,0x89,0xe2,0x57});a.call(variant(target));
    a.emit({0x48,0x83,0xc4,16,0x48,0x89,0xd6});rdi();rt(AK_PUBLISH);a.emit({0xc3});
-  }else{a.emit({0x57});a.call(target);a.emit({0x59,0xc3});}
+  }else{
+   a.emit({0x57});a.call(target);
+   if(modules.size()>1)location(); // the callback may be in another file
+   a.emit({0x59,0xc3});
+  }
   a.mark(resume);
   return bridge;
  }
@@ -653,9 +746,8 @@ struct Compiler {
   return D;
  }
  Ty systemCall(){
-  auto fn=funcs.find(t[p].s);
-  if(fn==funcs.end() || fn->second.ty!=V ||
-     fn->second.args.size()!=1 || fn->second.args.front()!=V)
+  const Func* fn=findFunction(p);
+  if(!fn || fn->ty!=V || fn->args.size()!=1 || fn->args.front()!=V)
    err("AKSOLVER requer nome literal de funcao Vector(Vector)");
   ++p;
   for(Ty expected:{V,D}){
@@ -664,7 +756,7 @@ struct Compiler {
   }
   need(",");if(promoted(expr())!=I)err("AKSOLVER requer Int para MaxIter");guard();
   need(")");
-  int bridge=callbackBridge(fn->second.label);
+  int bridge=callbackBridge(fn->label);
   // rcx=limit, rdx=tolerance, rsi=initial vector, rdi=callback.
   a.emit({0x48,0x89,0xc1,0x5a,0x5e,0x48,0x8d,0x3d});a.rel(bridge);
   rt(AK_NEWTONSYSTEM);clean();return V;
@@ -672,9 +764,8 @@ struct Compiler {
  Ty numericalCall(int op,bool solving){
   bool third=solving && op;
   // Resolve the name, quoted or not, at compile time. No runtime symbol lookup.
-  auto it=funcs.find(t[p].s);
-  if(it==funcs.end() || it->second.ty!=D ||
-     it->second.args.size()!=1 || it->second.args.front()!=D)
+  const Func* fn=findFunction(p);
+  if(!fn || fn->ty!=D || fn->args.size()!=1 || fn->args.front()!=D)
    err(string(solving?"AKSOLVER":"AKFLUX")+" requer nome literal de funcao Double(Double)");
   ++p;
   for(int i=0;i<(third?3:2);i++){
@@ -685,7 +776,7 @@ struct Compiler {
    a.emit({0x48,0x89,0xc1}); // rcx = n
   }else arg(1,0);
   need(")");
-  int bridge=callbackBridge(it->second.label,solving);
+  int bridge=callbackBridge(fn->label,solving);
   if(third)a.emit({0x41,0x59}); // pop r9 (tolerance)
   a.emit({0x5a,0x5e,0x48,0x8d,0x3d});a.rel(bridge); // rdx, rsi, rdi
   a.emit({0x41,0xb8});a.u32(op);
@@ -763,8 +854,8 @@ struct Compiler {
    v=variable(varIdent());
    if(isFback(v.ty))f=&fbacks[v.ty-FBACK].sign;
   }else if(!t[p].literal&&t[p].s!="Fcc_MAIN"){
-   auto it=funcs.find(t[p].s);
-   if(it!=funcs.end()){f=&it->second;++p;}
+   f=findFunction(p);
+   if(f)++p;
   }
   if(!f||(!is(",")&&!is(")")))errAt(start,accepted);
   const Func& want=fbacks[expected-FBACK].sign;
@@ -886,10 +977,10 @@ struct Compiler {
   if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");if((isStruct(x)||isLive(x))&&is("."))err("acesso a campo requer variavel STRUCT");return x;}if(take("TRUE")){a.imm(1);return BOOL;}if(take("FALSE")){a.imm(0);return BOOL;}
   if(math&&(is("PI")||is("E"))){bool pi=take("PI");if(!pi)need("E");a.imm(bits(pi?3.14159265358979323846:2.71828182845904523536));return D;}
   if(!t[p].literal&&!t[p].s.empty()&&(isdigit((unsigned char)t[p].s[0])||t[p].s[0]=='.')){string s=t[p++].s;size_t n=0;if(s.find_first_of(".eE")!=string::npos){double x;try{x=stod(s,&n);}catch(...){err("decimal fora do intervalo");}if(n!=s.size()||!isfinite(x))err("decimal invalido");a.imm(bits(x));return D;}long long x;try{x=stoll(s,&n);}catch(...){err("inteiro fora do intervalo");}if(n!=s.size())err("inteiro invalido");a.imm(x);return I;}
-  if(!t[p].literal && enumValues.count(t[p].s)){
-   const EnumValue& value=enumValues.at(t[p++].s);
-   a.imm(value.ordinal);
-   return value.ty;
+  if(const EnumValue* value=findEnumValue()){
+   ++p;
+   a.imm(value->ordinal);
+   return value->ty;
   }
   if(varToken()){size_t at=p;Var base=variable(varIdent());
    if(isFback(base.ty)){
@@ -906,7 +997,7 @@ struct Compiler {
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");
    // Needs no library. With any other argument, or a function of the program
    // with this name, the call follows the usual path.
-   if(s=="Fcc_LEN"&&!funcs.count(s)&&varToken()&&is(")",1)&&vars.count(t[p].s)&&vars.at(t[p].s).array()){
+   if(s=="Fcc_LEN"&&!(funcs.count(s)&&sees(s))&&varToken()&&is(")",1)&&vars.count(t[p].s)&&vars.at(t[p].s).array()){
     const Var& v=vars.at(t[p].s);p+=2;
     if(v.count)a.imm(v.count);
     else{a.emit({0x48,0x8d,0xbd});a.u32(v.off);rt(AK_ARRAY_LEN);} // rdi=rbp+off
@@ -924,10 +1015,10 @@ struct Compiler {
    if(advEnabled(s)){const auto& f=ab.at(s);for(size_t i=0;i<f.args.size();i++){if(i)need(",");size_t exprpos=p;Ty x=expr();convert(x,f.args[i],exprpos);a.emit({0x50});if(tracked)++depth;}need(")");if(f.args.size()==2)a.emit({0x5e});else arg(6,0);a.emit({0x5f});arg(2,f.op);if(tracked)--depth;numericRt(AK_ADV,AK_ADV_TAGGED);merge(f.args.size());return f.ret;}
    if(sciEnabled(s)){const auto& f=sb.at(s);for(size_t i=0;i<f.args.size();i++){if(i)need(",");size_t exprpos=p;Ty x=expr();convert(x,f.args[i],exprpos);checked(f.args[i]);a.emit({0x50});}need(")");if(f.args.size()==3)a.emit({0x5a});else arg(2,0);if(f.args.size()>=2)a.emit({0x5e});else arg(6,0);if(f.args.size()>=1)a.emit({0x5f});else arg(7,0);arg(1,f.op);numericRt(AK_SCI,AK_SCI_TAGGED);return f.ret;}
    if(math&&built.count(s)){auto [op,n]=built.at(s);Ty x=expr();if(op==7&&promoted(x)==I){need(")");rdi();rt(AK_IABS);return I;}convert(x,D);if(n==2){a.emit({0x50});if(tracked)++depth;need(",");size_t exprpos=p;Ty y=expr();convert(y,D,exprpos);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,op);numericRt(AK_MATH,AK_MATH_TAGGED);merge(n);return op>=11?I:D;}
-   auto it=funcs.find(s);if(it==funcs.end()){string lib;if(solverOps.count(s))lib="AKSOLVER";else if(fluxOps.count(s))lib="AKFLUX";else if(built.count(s))lib="AKMATH";else if(fb.count(s)||s=="Fcc_READLINE")lib="AKFILE";else if(mb.count(s))lib=mb.at(s).op>=16?"AKSOLVER":"AKTRIX";else if(ab.count(s))lib=ab.at(s).op<32?"AKCOMPLEX":"AKMAG";else if(sb.count(s))lib=sb.at(s).op<32?"AKSTAT":sb.at(s).op<64?"AKRAND":"AKPROB";errAt(fnpos,"funcao inexistente: "+s+(lib.empty()?"":"; importe CALL_LIB "+lib+";"));}const auto& f=it->second;
-   if(f.ty==VOID_RETURN)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
-   userCall(f);
-   return f.ty;
+   const Func* f=findFunction(fnpos);if(!f){string lib;if(solverOps.count(s))lib="AKSOLVER";else if(fluxOps.count(s))lib="AKFLUX";else if(built.count(s))lib="AKMATH";else if(fb.count(s)||s=="Fcc_READLINE")lib="AKFILE";else if(mb.count(s))lib=mb.at(s).op>=16?"AKSOLVER":"AKTRIX";else if(ab.count(s))lib=ab.at(s).op<32?"AKCOMPLEX":"AKMAG";else if(sb.count(s))lib=sb.at(s).op<32?"AKSTAT":sb.at(s).op<64?"AKRAND":"AKPROB";errAt(fnpos,"funcao inexistente: "+s+(lib.empty()?"":"; importe CALL_LIB "+lib+";"));}
+   if(f->ty==VOID_RETURN)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+   userCall(*f);
+   return f->ty;
   }
   err("expressao numerica esperada");}
  Ty power(){Ty x=primary();if(take("^")){a.emit({0x50});if(tracked)++depth;Ty y=unary();merge();return binary("^",x,y);}return x;}
@@ -948,8 +1039,8 @@ struct Compiler {
   else if(ty==CHAR)valid=token.scalar>=0;
   else if(ty==S)valid=token.literal&&token.scalar<0;
   else{
-   auto value=enumValues.find(token.s);
-   valid=!token.literal&&value!=enumValues.end()&&value->second.ty==ty;
+   const EnumValue* value=findEnumValue();
+   valid=value&&value->ty==ty;
   }
   if(!valid)errAt(at,"CONST exige valor literal "+tyName(ty));
   Ty from=primary();
@@ -1135,10 +1226,10 @@ struct Compiler {
    }
   }
   if(ty>=ENUM){
-   auto value=enumValues.find(t[p].s);
-   if(t[p].literal||value==enumValues.end()||value->second.ty!=ty)err("CASE requer valor de ENUM "+tyName(ty));
+   const EnumValue* value=findEnumValue();
+   if(!value||value->ty!=ty)err("CASE requer valor de ENUM "+tyName(ty));
    ++p;
-   return value->second.ordinal;
+   return value->ordinal;
   }
   if(ty==CHAR){
    if(t[p].scalar<0)err("CASE requer constante Char");
@@ -1223,7 +1314,11 @@ struct Compiler {
    if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";"))p++;if(is(";"))p++;if(p==start)throw;return false;
   }}
- bool stmtImpl(){if(is("DEFINITION")||is("ENUM")||is("STRUCT")||is("LIVE")||is("FBACK"))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
+ void rejectDeclaration(){
+  static const set<string> words={"IMPORT","DEFINITION","ENUM","STRUCT","LIVE","FBACK"};
+  if(word(words))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");
+ }
+ bool stmtImpl(){rejectDeclaration();if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
   if(is("WHILE")){int start=a.label(),end=a.label();a.mark(start);point();need("WHILE");Ty x=expr();need("::");guard();truth(x);a.jz(end);loopBody(start,end,"EWHILE");a.jmp(start);a.mark(end);return false;}
   if(take("FOR")){assignment(true);need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);loopBody(inc,end,"EFOR");a.jmp(inc);a.mark(end);return false;}
   if(take("DO")){need("::");return doLoop();}
@@ -1255,9 +1350,9 @@ struct Compiler {
   }
   if(isType()||varToken()){assignment();need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
-   auto it=funcs.find(t[p].s);
-   if(it!=funcs.end()&&it->second.ty==VOID_RETURN){
-    ++p;need("(");userCall(it->second);
+   const Func* f=findFunction(p);
+   if(f&&f->ty==VOID_RETURN){
+    ++p;need("(");userCall(*f);
    }else primary();
    need(";");
    return false;
@@ -1265,7 +1360,7 @@ struct Compiler {
   rejectRef();
   err("instrucao nao suportada");
  }
- Ty returnType(){if(is("DEFINITION")||is("ENUM")||is("STRUCT")||is("LIVE")||is("FBACK"))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
+ Ty returnType(){rejectDeclaration();if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
  // Tipo $VR_NOME, followed by [] or [][] for an array. REF comes before the type.
  pair<string,Ty> parameter(){
   bool ref=take("REF");
@@ -1291,8 +1386,11 @@ struct Compiler {
   if(first=="fcc"||first=="efcc")errAt(p-1,"nome de funcao nao pode repetir o prefixo Fcc_: "+s);
   return s;
  }
- void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||(solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
- void function(){size_t start=p;temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
+ bool libraryFunction(const string& s){
+  return (solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s);
+ }
+ void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(module->imported&&s=="Fcc_MAIN")errAt(p-1,"arquivo importado nao pode ter Fcc_MAIN");unique(p-1);if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||libraryFunction(s))err("funcao duplicada ou reservada");origin.emplace(s,p-1);vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
+ void function(){size_t start=p;enter(*t[p].module);temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
   int at=0; // word of the argument, counted from the first one
   for(size_t i=0;i<params.size();at+=words(f.args[i++])){
    int n=words(f.args[i]),from=16+8*(argWords-at-n);
@@ -1310,14 +1408,85 @@ struct Compiler {
   if((retTy==BOOL||retTy==BYTE||retTy==CHAR||retTy>=ENUM)&&!returns)errAt(start,"retorno "+displayType(retTy,start)+" obrigatorio em todos os caminhos");
   if(retTy!=VOID_RETURN){a.imm(0);if(tracked)a.emit({0x31,0xd2});}
   a.emit({0xc9,0xc3});int bytes=(slots*8+15)&~15;finishFrame(bytes);a.patch(frame,bytes);a.patch(zeroCount,bytes/8);}
- vector<uint8_t> compile(){if(!errors.empty())return {};while(take("CALL_LIB")){imports.insert(t[p].s);if(take("MATH")||take("AKMATH"))math=true;else if(take("FILE")||take("AKFILE"))files=true;else if(take("AKTRIX"))trix=true;else if(take("AKSOLVER"))solver=true;else if(take("AKFLUX"))flux=true;else if(take("AKSTAT"))statlib=true;else if(take("AKRAND"))randlib=true;else if(take("AKPROB"))problib=true;else if(take("AKCOMPLEX"))complexlib=true;else if(take("AKMAG"))maglib=true;else err("biblioteca desconhecida");need(";");}scanLive();definitions();signatures();if(!funcs.count("Fcc_MAIN")||funcs.at("Fcc_MAIN").ty!=I||!funcs.at("Fcc_MAIN").args.empty())err("Int Fcc_MAIN sem argumentos obrigatoria");strlit(sourceName);a.emit({0x49,0xba});a.u64(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.u64(AK_STACK_TOP);a.emit({0x49,0x89,0x22});a.jmp(funcs.at("Fcc_MAIN").label);while(!is("<EOF>"))function();
+ // CALL_LIB and IMPORT, in any order. An imported file is read here, so the
+ // files end up in order with every one after those that it imports.
+ void header(Module& m){
+  loading.push_back(&m);
+  for(;;){
+   if(take("CALL_LIB")){
+    imports.insert(t[p].s);if(take("MATH")||take("AKMATH"))math=true;else if(take("FILE")||take("AKFILE"))files=true;else if(take("AKTRIX"))trix=true;else if(take("AKSOLVER"))solver=true;else if(take("AKFLUX"))flux=true;else if(take("AKSTAT"))statlib=true;else if(take("AKRAND"))randlib=true;else if(take("AKPROB"))problib=true;else if(take("AKCOMPLEX"))complexlib=true;else if(take("AKMAG"))maglib=true;else err("biblioteca desconhecida");
+    need(";");
+   }else if(take("IMPORT"))importFile(m);
+   else break;
+  }
+  loading.pop_back();
+  m.libs=*this;m.body=p;
+  order.push_back(&m);
+ }
+ void importFile(Module& from){
+  size_t at=p;
+  const string written=t[p].s;
+  if(!t[p].literal||t[p].scalar>=0||written.empty()||filesystem::path(written).is_absolute())err("IMPORT requer caminho relativo entre aspas");
+  ++p;need(";");
+  error_code ec;
+  const auto file=filesystem::canonical(filesystem::path(from.path).parent_path()/written,ec);
+  if(ec==errc::no_such_file_or_directory)errAt(at,"arquivo importado inexistente: "+written);
+  ifstream input;
+  if(!ec&&filesystem::is_regular_file(file,ec))input.open(file,ios::binary);
+  if(!input.is_open())errAt(at,"arquivo importado ilegivel: "+written);
+  auto known=find_if(modules.begin(),modules.end(),[&](const Module& m){return m.path==file.string();});
+  auto open=find_if(loading.begin(),loading.end(),[&](const Module* m){return m->path==file.string();});
+  if(open!=loading.end()){
+   string chain;
+   for(auto m=open;m!=loading.end();++m)chain+=relative(**m,modules.front())+" -> ";
+   errAt(at,"importacao circular: "+chain+relative(**open,modules.front()));
+  }
+  if(known!=modules.end()){from.direct.emplace(&*known,at);return;}
+  Module& m=modules.emplace_back();
+  m.path=file.string();m.imported=true;
+  from.direct.emplace(&m,at);
+  const size_t next=p;
+  const Libraries mine=*this;
+  static_cast<Libraries&>(*this)={};
+  p=t.size();
+  append(m,string((istreambuf_iterator<char>(input)),{}));
+  header(m);
+  static_cast<Libraries&>(*this)=mine;
+  p=next;
+ }
+ // A library must not silently win over an imported declaration.
+ void libraryConflicts(){
+  for(auto& name:origin){
+   auto used=module->direct.find(t[name.second].module);
+   if(used!=module->direct.end()&&(libraryName(name.first)||libraryFunction(name.first)))
+    errAt(used->second,"nome importado conflita com CALL_LIB deste arquivo: "+name.first+" em "+place(name.second));
+  }
+ }
+ vector<uint8_t> compile(){
+  if(!errors.empty())return {};
+  header(modules.front());
+  if(!errors.empty())return {};
+  for(Module* m:order){
+   enter(*m);p=m->body;
+   libraryConflicts();
+   scanLive();definitions();
+   m->functions=p;
+   signatures();
+  }
+  if(!funcs.count("Fcc_MAIN")||funcs.at("Fcc_MAIN").ty!=I||!funcs.at("Fcc_MAIN").args.empty())err("Int Fcc_MAIN sem argumentos obrigatoria");
+  if(modules.size()>1)for(Module& m:modules){
+   m.source=a.label();
+   a.data.push_back({m.source,(m.imported?m.path:sourceName)+'\0'});
+  }
+  strlit(sourceName);a.emit({0x49,0xba});a.u64(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.u64(AK_STACK_TOP);a.emit({0x49,0x89,0x22});a.jmp(funcs.at("Fcc_MAIN").label);
+  for(Module* m:order){p=m->functions;while(!is("<EOF>"))function();}
   tracked=true;
   for(size_t i=0;i<pending.size();i++){p=starts.at(pending[i]);function();}
   a.finish();return a.b;}
 };
 void elf(const string& out,const vector<uint8_t>& code){vector<uint8_t> b(runtime_blob,runtime_blob+sizeof(runtime_blob));Elf64_Ehdr h;memcpy(&h,b.data(),sizeof h);size_t off=(b.size()+4095)&~size_t(4095);bool found=false;for(int i=0;i<h.e_phnum;i++){size_t pos=h.e_phoff+i*h.e_phentsize;Elf64_Phdr ph;memcpy(&ph,b.data()+pos,sizeof ph);if(ph.p_type==PT_NOTE){ph={};ph.p_type=PT_LOAD;ph.p_flags=PF_R|PF_X;ph.p_offset=off;ph.p_vaddr=ph.p_paddr=0x10000000;ph.p_filesz=ph.p_memsz=code.size();ph.p_align=4096;memcpy(b.data()+pos,&ph,sizeof ph);found=true;break;}}if(!found)throw runtime_error("runtime ELF sem segmento disponivel");b.resize(off);b.insert(b.end(),code.begin(),code.end());ofstream f(out,ios::binary|ios::trunc);if(!f)throw runtime_error("nao foi possivel criar executavel");f.write((const char*)b.data(),b.size());f.close();if(!f||chmod(out.c_str(),0755))throw runtime_error("falha ao gravar ou tornar executavel");}
 string jsonstr(const string& s){string o="\"";const char* hex="0123456789abcdef";for(unsigned char c:s){if(c=='"'||c=='\\'){o+='\\';o+=c;}else if(c<32){o+="\\u00";o+=hex[c>>4];o+=hex[c&15];}else o+=c;}return o+'"';}
-void printDiag(const SourceError& e,bool structured){cerr<<"akdLang: erro: "<<e.what()<<"\n";if(structured)cerr<<"AKD_DIAG {\"line\":"<<e.token.line<<",\"offset\":"<<e.token.offset<<",\"length\":"<<e.token.length<<",\"token\":"<<jsonstr(e.token.s)<<",\"message\":"<<jsonstr(e.detail)<<"}\n";}
+void printDiag(const SourceError& e,bool structured){cerr<<"akdLang: erro: "<<e.what()<<"\n";if(structured)cerr<<"AKD_DIAG {\"line\":"<<e.token.line<<",\"offset\":"<<e.token.offset<<",\"length\":"<<e.token.length<<",\"token\":"<<jsonstr(e.token.s)<<",\"message\":"<<jsonstr(e.detail)<<(e.token.imported()?",\"file\":"+jsonstr(e.token.module->path):"")<<"}\n";}
 int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||string(argv[1])=="--check-all"),all=check&&string(argv[1])=="--check-all",debug=argc==5&&string(argv[1])=="--debug";try{
  if(argc==2&&string(argv[1])=="--version"){cout<<"akdlangc 0.1-alpha.6.1 (Linux x86-64, automatic memory management)\n";return 0;}
  if(!check&&(!debug?(argc!=4||string(argv[2])!="-o"):string(argv[3])!="-o")){cerr<<"Uso: akdlangc arquivo.akd -o executavel | akdlangc --check arquivo.akd | akdlangc --check-all arquivo.akd | akdlangc --debug arquivo.akd -o executavel\n";return 2;}
@@ -1325,5 +1494,8 @@ int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||s
  Compiler c(s,all,debug,filesystem::absolute(src).lexically_normal().string());vector<uint8_t> code;
  try{code=c.compile();}catch(const SourceError& e){for(auto& d:c.errors)printDiag(d,check);if(c.errors.empty()||c.errors.back().token.offset!=e.token.offset||c.errors.back().detail!=e.detail)printDiag(e,check);return 1;}
  if(!c.errors.empty()){for(auto& d:c.errors)printDiag(d,check);return 1;}
- if(!check){elf(out,code);if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
+ if(!check){
+  error_code ec;const string target=filesystem::weakly_canonical(out,ec).string();
+  for(auto& m:c.modules)if(m.imported&&m.path==target)throw runtime_error("saida igual a arquivo importado");
+  elf(out,code);if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
  }catch(const SourceError& e){printDiag(e,check);return 1;}catch(const exception& e){cerr<<"akdLang: erro: "<<e.what()<<"\n";return 1;}}
