@@ -30,14 +30,11 @@ Pendente. Adiado na [Sprint 08](SPRINT-08.md) com aprovação do responsável.
 - O protocolo de depuração transmite só o número da linha. Para parar em módulos, ele e o mapa `.lines` precisam indicar o arquivo.
 - `LIB` e `IMPORT_LIB` têm os mesmos limites. Um arquivo de LIB aberto no editor mostra o erro de que não é um programa.
 
-## TECH-007 · IMPORT_LIB de bibliotecas compiladas
+## TECH-007 · Extensões de IMPORT_LIB para bibliotecas compiladas
 
-Pendente. Separado da [Sprint 08](SPRINT-08.md#lib-e-import_lib) com aprovação do responsável.
+Pendente. A base foi entregue na [Sprint 08](SPRINT-08.md#bibliotecas-compiladas). Ainda não há:
 
-O executável gerado é estático e não tem carregador dinâmico. Antes de implementar, é preciso definir:
-
-- o formato do executável e como a `.so` é localizada e carregada;
-- como o programa declara as assinaturas externas;
-- os tipos aceitos e a correspondência com C;
-- a ABI das chamadas, inclusive erros e exceções de C++;
-- quem libera a memória e como o coletor trata os valores que cruzam a fronteira.
+- tipos `Float`, `Char`, STRUCT, arrays, Matrix, Vector e `REF` na chamada;
+- callbacks da biblioteca para o programa;
+- inteiros C de outros tamanhos, como `int`;
+- geração automática das declarações a partir de um cabeçalho C.

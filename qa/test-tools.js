@@ -307,6 +307,22 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  assert.equal(await fs.readFile(importBin+'.lines','utf8'),'3\n4\n');
  assert.match(failing(libMain,'-o',libUtil),/saida igual a arquivo importado/);
  pass('LIB diagnostics debug lines and output protection');
+ const soFile=path.join(importDir,'libn.so'),soLib=path.join(importDir,'nat.akdl'),soMain=path.join(importDir,'usenat.akd');
+ await fs.writeFile(path.join(importDir,'n.c'),'#include <stdint.h>\nint64_t dobro(int64_t x){return 2*x;}\n');
+ execFileSync('cc',['-shared','-fPIC',path.join(importDir,'n.c'),'-o',soFile]);
+ await fs.writeFile(soLib,'IMPORT_LIB "libn.so";\nLIB NAT ::\nInt Fcc_DOBRO(Int $VR_X) = "dobro";\nInt Fcc_FALTA() = "falta";\n::ELIB\n');
+ await fs.writeFile(soMain,'IMPORT_LIB "nat.akdl";\nInt Fcc_MAIN() ::\n Psh >> Fcc_DOBRO(4);\n ret 0;\n::EFcc\n');
+ assert.deepEqual(importDiags('--check-all',soMain),[[await fs.realpath(soLib),4,'falta']]);
+ await fs.writeFile(soLib,'IMPORT_LIB "libn.so";\nLIB NAT ::\nInt Fcc_DOBRO(Int $VR_X) = "dobro";\n::ELIB\n');
+ assert.deepEqual(importDiags('--check-all',soLib),[[undefined,2,'NAT']]);
+ execFileSync(compiler,['--debug',soMain,'-o',importBin]);
+ assert.equal(await fs.readFile(importBin+'.lines','utf8'),'3\n4\n');
+ const soBytes=await fs.readFile(soFile);
+ assert.match(failing(soMain,'-o',soFile),/saida igual a arquivo importado/);
+ assert.deepEqual(await fs.readFile(soFile),soBytes);
+ execFileSync(compiler,[soMain,'-o',importBin]);
+ assert.equal(execFileSync(importBin,{cwd:'/',encoding:'utf8'}),'8');
+ pass('compiled library diagnostics debug lines and output protection');
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

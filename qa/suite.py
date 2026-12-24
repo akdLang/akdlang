@@ -13,8 +13,8 @@ def program(body,lib='',extra=''):
     return lib+'\nInt Fcc_MAIN () ::\n'+body+'\nret 0;\n::EFcc\n'+extra
 
 def expr(e): return 'Psh >> ('+e+') \\L;'
-def case(cat,name,body=None,*,source=None,lib='',extra='',expected=None,number=None,rc=0,err=None,compile_error=False,stdin='',files=None,after=None,links=None):
-    cases.append(dict(cat=cat,name=name,source=source if source is not None else program(body,lib,extra),expected=expected,number=number,rc=rc,err=err,compile_error=compile_error,stdin=stdin,files=files or {},after=after or {},links=links or {}))
+def case(cat,name,body=None,*,source=None,lib='',extra='',expected=None,number=None,rc=0,err=None,compile_error=False,stdin='',files=None,after=None,links=None,native=None,changed=None):
+    cases.append(dict(cat=cat,name=name,source=source if source is not None else program(body,lib,extra),expected=expected,number=number,rc=rc,err=err,compile_error=compile_error,stdin=stdin,files=files or {},after=after or {},links=links or {},native=native or {},changed=changed or {}))
 
 def exact(cat,name,e,val,lib=''): case(cat,name,expr(e),expected=str(val)+'\n',lib=lib)
 def num(cat,name,e,val,lib='CALL_LIB MATH;'): case(cat,name,expr(e),number=val,lib=lib)
@@ -1566,14 +1566,24 @@ runpy.run_path(str(ROOT/'qa/fback.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/names.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/imports.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/libraries.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/native.py'))['register'](case)
 
 
+def shared(path,code,built={}):
+    # Compiled library for IMPORT_LIB, built once per C source.
+    if code not in built:
+        with tempfile.TemporaryDirectory(prefix='akd-so-') as td:
+            (pathlib.Path(td)/'lib.c').write_text(code)
+            subprocess.run(['cc','-shared','-fPIC','-O2','lib.c','-o','lib.so'],cwd=td,check=True,capture_output=True)
+            built[code]=(pathlib.Path(td)/'lib.so').read_bytes()
+    path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(built[code])
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
         d=pathlib.Path(td); src=d/'case.akd'; exe=d/'case'; src.write_bytes(bytes.fromhex(c['source_hex']) if 'source_hex' in c else c['source'].encode('utf-8'))
         for name,data in c['files'].items(): (d/name).parent.mkdir(parents=True,exist_ok=True); (d/name).write_bytes(data)
         for name,target in c['links'].items(): (d/name).symlink_to(target)
+        for name,code in c['native'].items(): shared(d/name,code)
         try:
             p=subprocess.run([COMPILER,str(src),'-o',str(exe)],cwd=d,capture_output=True,timeout=8)
             stderr=p.stderr.decode(errors='replace')
@@ -1582,6 +1592,9 @@ def run(c):
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
             else:
                 assert p.returncode==0 and exe.is_file(), f'compile rc={p.returncode}: {stderr}'
+                for name,code in c['changed'].items(): # None removes the library after compiling
+                    if code is None: (d/name).unlink()
+                    else: shared(d/name,code)
                 phase='runtime'; p=subprocess.run([str(exe)],cwd=d,input=bytes.fromhex(c['stdin_hex']) if 'stdin_hex' in c else c['stdin'].encode(),capture_output=True,timeout=8)
                 stderr=p.stderr.decode(errors='replace'); out=p.stdout.decode(errors='replace')
                 assert p.returncode==c['rc'], f'rc {p.returncode}, expected {c["rc"]}; stderr={stderr!r}, stdout={out[:200]!r}'

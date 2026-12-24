@@ -1,0 +1,15 @@
+// Apresenta à akdLang as funções de libfinanceiro.so.
+IMPORT_LIB "libfinanceiro.so";
+
+LIB FINANCEIRO_NATIVO ::
+
+    Double Fcc_JUROS(Double $VR_CAPITAL, Double $VR_TAXA) = "juros";
+    Int Fcc_PARCELAS(Double $VR_TOTAL, Double $VR_VALOR) = "parcelas";
+    Str Fcc_SITUACAO(Bool $VR_PAGO) = "situacao";
+
+    // Uma função comum pode usar as compiladas.
+    Double Fcc_TOTAL(Double $VR_CAPITAL, Double $VR_TAXA) ::
+        ret $VR_CAPITAL + Fcc_JUROS($VR_CAPITAL, $VR_TAXA);
+    ::EFcc
+
+::ELIB
