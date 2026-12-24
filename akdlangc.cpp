@@ -1282,9 +1282,11 @@ struct Compiler {
   return {name,ref?Ty(REF+ty):dims?arrayOf(ty,dims):ty};
  }
  // The prefix belongs to the language, so a name cannot start by repeating it
- // or the end delimiter, in any case: Fcc_Fcc, Fcc_FCC_X, Fcc_EFcc.
+ // or the end delimiter, in any case or after extra underscores:
+ // Fcc_Fcc, Fcc_FCC_X, Fcc_EFcc, Fcc__Fcc.
  string newFunctionName(){
-  string s=ident("Fcc_"),first=s.substr(4,s.find('_',4)-4);
+  string s=ident("Fcc_"),first;size_t start=s.find_first_not_of('_',4);
+  if(start!=string::npos)first=s.substr(start,s.find('_',start)-start);
   for(char& c:first)c=tolower((unsigned char)c);
   if(first=="fcc"||first=="efcc")errAt(p-1,"nome de funcao nao pode repetir o prefixo Fcc_: "+s);
   return s;
