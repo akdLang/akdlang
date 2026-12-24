@@ -1,12 +1,12 @@
 # Licenciamento
 
-**Situação:** o responsável escolheu a [Apache 2.0](../LICENSE) em 2026-12-24. Ela vale para todo o repositório, inclusive documentação e exemplos. O titular do copyright é Thiago Alan. Este documento não é parecer jurídico.
+**Situação:** o responsável escolheu a [Apache 2.0 com a exceção do LLVM](../LICENSE) em 2026-12-24. Ela vale para todo o repositório, inclusive documentação e exemplos. O titular do copyright é Thiago Alan. Este documento não é parecer jurídico.
 
 ## O que é distribuído
 
 | Componente | Onde fica | Licença | Obrigação ao distribuir |
 |---|---|---|---|
-| Compilador, runtime e bibliotecas AK* | `akdlangc` e todo programa compilado | Apache 2.0 | Texto da licença e avisos de copyright |
+| Compilador, runtime e bibliotecas AK* | `akdlangc` e todo programa compilado | Apache 2.0 com a exceção do LLVM | Texto da licença e avisos de copyright. Nenhuma para as partes dentro de um programa compilado |
 | glibc | Dentro do `akdlangc` e dos programas estáticos | LGPL 2.1 ou posterior | Aviso, texto da licença, fonte e meio de religar com outra versão |
 | GMP 6.3 | Dentro do runtime, estático e dinâmico | LGPL 3 ou posterior, ou GPL 2 ou posterior | O mesmo |
 | libstdc++ e libgcc | Dentro do `akdlangc` e, a libgcc, dos programas | GPL 3 com a exceção de biblioteca de runtime do GCC | Nenhuma sobre o programa resultante |
@@ -18,7 +18,7 @@ As ferramentas de build e de teste (GCC, Python, Node.js e servidores de banco) 
 ## Pontos de atenção
 
 1. **Programas dos usuários levam glibc e GMP dentro.** Quem distribuir um programa fechado feito em akdLang precisa cumprir a LGPL, inclusive permitir a religação com outra versão dessas bibliotecas. O [manual](en/licensing.md) avisa.
-2. **Os programas também levam o runtime da akdLang.** Pela Apache 2.0, quem distribui o programa inclui o texto da licença e os avisos. O código do programa continua sob a licença que o autor quiser. O LLVM dispensa esse aviso com uma exceção escrita; adotar algo assim é decisão do responsável.
+2. **Os programas também levam o runtime da akdLang.** A exceção dispensa quem distribui o programa de incluir a licença e os avisos da akdLang. O texto é o do LLVM, sem mudanças, com o identificador SPDX `Apache-2.0 WITH LLVM-exception`. O segundo parágrafo dela também permite combinar a akdLang com código GPL 2. A exceção não alcança a glibc nem a GMP.
 3. **`licenses/` descreve pacotes do Debian**, mas o binário atual é construído no Ubuntu 24.04. O pacote `.deb` precisa citar as versões realmente usadas no build.
 
 ## Opções avaliadas
@@ -38,4 +38,4 @@ As ferramentas de build e de teste (GCC, Python, Node.js e servidores de banco) 
 - [x] Licença do código, da documentação e dos exemplos: Apache 2.0.
 - [x] Titular do copyright: Thiago Alan, 2026.
 - [ ] Confirmar se há instituição com direitos ou regras sobre o projeto. Não há registro disso no repositório.
-- [ ] Decidir se os programas compilados ficam dispensados de levar o aviso da Apache 2.0.
+- [x] Programas compilados dispensados do aviso, pela exceção do LLVM.

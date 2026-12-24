@@ -4,7 +4,7 @@
 
 ## O que falta decidir
 
-- [x] Licença Apache 2.0 e titular do copyright: [LICENCIAMENTO.md](LICENCIAMENTO.md).
+- [x] Licença Apache 2.0 com a exceção do LLVM e titular do copyright: [LICENCIAMENTO.md](LICENCIAMENTO.md).
 - [ ] Nome e e-mail do mantenedor. Hoje `debian/control` e `debian/changelog` usam `noreply@akdlang.invalid`, que o Launchpad recusa.
 - [ ] Conta no Launchpad, com a chave GPG registrada.
 - [ ] Nome da equipe. `ppa:akdlang/alpha` e `ppa:akdlang/stable` exigem que `akdlang` esteja livre no Launchpad.
