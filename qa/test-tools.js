@@ -167,6 +167,19 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  assert.deepEqual(liveLabels(liveAt('$VR_DE.',7)),['$VR_NOME','$VR_LUA','$VT_POS']);
  assert.equal(providers.definition.provideDefinition(liveDoc,liveAt('$VR_LUA.',5)).position.line,1);
  pass('LIVE STRUCT field completion and navigation');
+ const livePath=path.join(tmp,'live.akd');
+ await fs.writeFile(livePath,liveSource.replace(/ [^\n]*= "x";/,''));
+ init();
+ await req('launch',{program:livePath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:livePath},breakpoints:[{line:10}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_A','LIVE STRUCT','<referencia>'],['$VR_B','LIVE STRUCT','<nulo>']]);
+ pass('LIVE STRUCT reference in native debug preview');
+ await req('disconnect');
+ adapter.dispose();
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

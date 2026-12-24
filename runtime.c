@@ -128,8 +128,7 @@ uint64_t ak_live_new(const unsigned char* type){
 void ak_live_null(const char* field){
  char text[320];
  snprintf(text,sizeof text,"acesso a campo de LIVE STRUCT NULL: %.255s",field);
- fail(text);
-}
+ fail(text);}
 uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de array fora dos limites");return x;}
 static const char* str(uint64_t p){return p?(const char*)(uintptr_t)p:"";}
 static char* str_alloc(size_t n){if(n>STR_LIMIT-str_bytes)fail("limite de memoria Str excedido");char*p=gc_alloc(n,GC_STR);str_bytes+=n;return p;}
