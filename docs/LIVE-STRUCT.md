@@ -1,15 +1,6 @@
-# akdLang · LIVE STRUCT · Contrato e desenho do coletor
+# akdLang · LIVE STRUCT
 
-**Ainda não implementada.** Este documento registra o que o responsável aprovou em 24/12/2026 e propõe o desenho do coletor. O runtime só muda depois da aprovação desse desenho. A [STRUCT](STRUCT.md) é entregue primeiro. Hoje o compilador apenas reserva a palavra `LIVE`.
-
-## Situação
-
-| Parte | Estado |
-|---|---|
-| [Finalidade](#finalidade) e [critérios de aceite](#critérios-de-aceite) | Recebidos do responsável em 24/12/2026 |
-| [Regras](#regras) | Aprovadas, com duas aguardando confirmação |
-| [Desenho do coletor](#desenho-do-coletor) | Proposto, aguarda aprovação |
-| [Decisões em aberto](#decisões-em-aberto) | Aguardam resposta |
+O [exemplo executável](../examples/live-struct.akdl) combina compartilhamento, `NULL`, Vector e dois tipos que apontam um para o outro. A [validação](testes/live-struct.md) lista os casos por critério. O responsável aprovou as regras e o desenho do coletor em 24/12/2026. A [STRUCT](STRUCT.md) copia por valor.
 
 ## Finalidade
 
@@ -39,7 +30,7 @@ REF referencia uma variável existente. A LIVE STRUCT estabelece o compartilhame
 
 ## Regras
 
-### Aprovadas
+### Uso
 
 1. **Declaração.** `LIVE STRUCT Nome :: ... ::ESTRUCT`, com campos na forma da STRUCT.
 2. **Atribuição.** Compartilha a referência. Uma alteração feita por uma variável aparece na outra.
@@ -52,12 +43,31 @@ REF referencia uma variável existente. A LIVE STRUCT estabelece o compartilhame
 9. **Ciclos.** O coletor deve liberar ciclos abandonados. A primeira opção é evoluir o atual, sem criar outro só para a LIVE STRUCT.
 10. **Sem vazamentos.** Significa recolher os objetos abandonados nos cenários controlados de teste. Não é uma garantia para qualquer programa, pois o coletor é [conservador nas raízes](#limites).
 
-### Aguardam confirmação
-
-A decisão anterior previa criar a instância com `NEW` e iniciar a variável em `NULL`. O responsável observou que `NEW` não fazia parte do planejamento, e a proposta original não o contém. As duas regras abaixo o substituem:
+### Criação
 
 - **A declaração cria a instância.** `Particula $VR_A;` cria um objeto com o padrão de cada campo. `Particula $VR_B = $VR_A;` compartilha o objeto, sem criar outro. `Particula $VR_C = NULL;` não cria nenhum. Em um laço, a declaração sem valor cria um objeto a cada passagem.
 - **Um campo LIVE começa em `NULL`.** Se ele criasse um objeto, um campo do próprio tipo repetiria a criação sem fim. O `NULL` também marca o fim de uma lista.
+
+Esta regra substituiu a criação com `NEW`, por decisão do responsável.
+
+### Definidas na implementação
+
+O responsável aprovou o contrato sem responder a estas questões. Foi adotada a proposta de cada uma, e qualquer delas pode ser revista:
+
+| Questão | Comportamento |
+|---|---|
+| Parâmetro e retorno | Compartilham a referência, como a atribuição |
+| Dois tipos LIVE que apontam um para o outro | Aceitos. Um campo pode usar uma LIVE STRUCT declarada depois |
+| STRUCT como campo | Precisa estar declarada antes |
+| `!=` | Negação de `==`. Os dois valem com `NULL`, e só entre valores do mesmo tipo |
+| Campo Matrix ou Vector | Prefixo `$VT_`, sem dimensões. Começa sem objeto e recebe um existente, que passa a ser compartilhado |
+| File, Complex, BigInt, BigRat e array numérico | Rejeitados como campo |
+| Array de LIVE STRUCT e CONST | Rejeitados, como na STRUCT |
+| `Psh`, `Scn`, condição e conversão | Exigem um campo |
+| Limites | 8.192 campos por tipo, como na STRUCT, e 64 MiB de instâncias simultâneas |
+| Acesso a `NULL` | Código de saída 2, linha do fonte e `acesso a campo de LIVE STRUCT NULL: $VR_X` |
+
+O nome pode vir por DEFINITION, desde que a LIVE STRUCT já esteja declarada. O acesso parte sempre de uma variável, como na STRUCT.
 
 | | STRUCT | LIVE STRUCT |
 |---|---|---|
@@ -69,9 +79,9 @@ A decisão anterior previa criar a instância com `NEW` e iniciar a variável em
 
 ## Critérios de aceite
 
-Os textos da segunda coluna são os da proposta do responsável. A terceira coluna é a verificação sugerida.
+Os textos da segunda coluna são os da proposta do responsável. A terceira coluna resume a verificação.
 
-| Nº | Critério | Verificação sugerida |
+| Nº | Critério | Verificação |
 |---:|---|---|
 | 1 | Declaração e instanciação | Declaração, valores padrão, `NULL` explícito e rejeições na compilação |
 | 2 | Acesso e alteração de campos | As operações de campo já cobertas na STRUCT, aplicadas a uma instância |
@@ -84,9 +94,9 @@ Os textos da segunda coluna são os da proposta do responsável. A terceira colu
 | 9 | Referências aninhadas e circulares | Lista, instância que aponta para si, par, anel e ciclo por campo de STRUCT |
 | 10 | Ausência de coleta prematura | Objeto alcançado só por campo, operando, argumento ou endereço interno |
 | 11 | Ausência de vazamentos de memória nos testes essenciais | Contagem de objetos vivos após abandonar cada cenário |
-| 12 | Preservação integral do comportamento de STRUCT | Os 133 casos da STRUCT sem alteração e o mesmo executável para programas sem LIVE STRUCT, fora o runtime |
+| 12 | Preservação integral do comportamento de STRUCT | Os 133 casos da STRUCT sem alteração, e as rejeições da STRUCT em um programa com LIVE STRUCT |
 
-**Situação: 0 de 12.** Campanhas extensivas de memória, estresse e desempenho ficam para a Beta.
+A [validação](testes/live-struct.md) traz os casos e o resultado de cada critério. Campanhas extensivas de memória, estresse e desempenho ficam para a Beta.
 
 ### Exemplo de memória da proposta
 
@@ -99,9 +109,9 @@ O ganho da LIVE STRUCT aparece em estruturas com muitos campos e no compartilham
 
 ## Desenho do coletor
 
-### Situação atual
+### Ponto de partida
 
-O coletor marca e varre, não move objetos e roda só entre instruções. Ele procura endereços nas posições de 64 bits dos quadros ativos e marca os objetos encontrados. Não examina o conteúdo deles, pois hoje nenhum objeto guarda referência a outro. A LIVE STRUCT muda essa premissa.
+O coletor marca e varre, não move objetos e roda só entre instruções. Ele procura endereços nas posições de 64 bits dos quadros ativos e marca os objetos encontrados. Antes da LIVE STRUCT ele não examinava o conteúdo dos objetos, pois nenhum guardava referência a outro.
 
 ### Objeto e descritor
 
@@ -114,7 +124,7 @@ Cada instância é um objeto do novo tipo `GC_LIVE`:
 - As palavras seguem a mesma ordem da STRUCT, com as STRUCTs internas em sequência.
 - O descritor é uma tabela fixa que o compilador grava no executável, uma por tipo: quantidade de palavras e posições que guardam referência. São referências os campos Str, Matrix, Vector e LIVE, inclusive os que estão em uma STRUCT interna.
 - Com o descritor, um campo Int cujo valor coincide com um endereço não retém outro objeto.
-- As marcas de underflow dos callbacks numéricos ocupam um bit por palavra, no fim do objeto.
+- As marcas de underflow dos callbacks numéricos ocupam um byte por palavra, no fim do objeto. Assim o código gerado as lê como as marcas do quadro da função.
 
 ### Marcação
 
@@ -129,11 +139,11 @@ A lista usa um índice dentro da tabela de objetos que já existe. **Não há re
 
 ### Quando coletar
 
-Hoje a coleta ocorre após 256 alocações ou 1 MiB. Com muitas instâncias vivas, repetir a marcação completa a cada 256 alocações faz o custo crescer com o quadrado do tamanho da estrutura. A proposta é esperar o maior valor entre 256 e o número de instâncias LIVE que sobreviveram à última coleta. O critério de 1 MiB não muda. **Um programa sem LIVE STRUCT coleta nos mesmos momentos de hoje.**
+Com muitas instâncias vivas, repetir a marcação completa a cada 256 alocações faria o custo crescer com o quadrado do tamanho da estrutura. O coletor espera o maior valor entre 256 e o número de instâncias LIVE que sobreviveram à última coleta. O critério de 1 MiB não muda. **Um programa sem LIVE STRUCT coleta nos mesmos momentos de antes.**
 
 ### Medição do protótipo
 
-Protótipo descartável sobre uma cópia de `runtime.c`, compilado com `gcc -O2`. Cada caso cria uma lista encadeada, mantida viva até o fim. Uma execução por caso, só para comparar ordens de grandeza.
+Medição feita antes da implementação, em um protótipo descartável sobre uma cópia de `runtime.c`, compilado com `gcc -O2`. Cada caso cria uma lista encadeada, mantida viva até o fim. Uma execução por caso, só para comparar ordens de grandeza.
 
 | Instâncias | Limiar atual | Limiar proposto |
 |---:|---:|---:|
@@ -158,40 +168,6 @@ O protótipo também recolheu um objeto que aponta para si, um par e um anel de 
 - Uma variável mantém a instância até receber outro valor ou a função terminar, mesmo que não seja mais usada.
 - A coleta depende de novas alocações. O programa pode terminar sem recolher os últimos objetos abandonados. Nesse caso, a limpeza final os libera.
 
-### Mudanças previstas no runtime
+### Depurador e editor
 
-- Tipo `GC_LIVE`, índice da lista de trabalho e limiar proporcional.
-- Criação de instância com o padrão de cada campo, com limite próprio de memória.
-- Erro ao acessar um campo de `NULL`, com código de saída 2 e linha do fonte, como os demais erros de execução.
-- Leitura e gravação das marcas de underflow na instância.
-
-O formato de Str, Matrix, Vector e dos números exatos não muda.
-
-### Validação do coletor
-
-Cada cenário abandona os objetos em uma função que já retornou ou com `NULL`, força a coleta com `AKDLANG_GC_STRESS=1` e confere os objetos vivos com `AKDLANG_GC_STATS=1`:
-
-- instância que aponta para si, par e anel longo;
-- ciclo com Str, Matrix e Vector em campos;
-- ciclo que passa por um campo LIVE dentro de STRUCT;
-- ciclo em uso preservado, inclusive por um endereço interno;
-- lista longa com pilha reduzida;
-- muitos ciclos criados e abandonados, com pico de memória limitado;
-- os mesmos grupos no harness C, com ASan, UBSan e LeakSanitizer;
-- programas sem LIVE STRUCT com a mesma quantidade de coletas de antes.
-
-## Decisões em aberto
-
-A coluna da direita é uma proposta, não uma regra aprovada.
-
-| Questão | Proposta |
-|---|---|
-| Parâmetro e retorno | Compartilham a referência, como a atribuição. Os critérios 4 e 5 pedem a passagem e o retorno, sem dizer se compartilham |
-| Campo Matrix ou Vector sem valor | Começa sem instância, e o uso falha como em uma variável |
-| `!=` | Negação de `==`. Os dois valem com `NULL` |
-| Nome de campo Matrix e Vector | Prefixo `$VT_`, como nas variáveis |
-| Dimensões no campo, como `Matrix $VT_M[2][2];` | Rejeitadas. O campo recebe uma Matrix existente e compartilha a referência |
-| Dois tipos LIVE que apontam um para o outro | Exige aceitar um tipo declarado depois. Sem isso, só há ciclos no próprio tipo |
-| Campos File, Complex, BigInt e BigRat | Rejeitados nesta entrega |
-| Memória LIVE simultânea | 64 MiB, como Str e Matrix |
-| Mensagem do acesso a `NULL` | `acesso a campo de LIVE STRUCT NULL: $VR_X` |
+No depurador, uma variável LIVE aparece como `<referencia>` ou `<nulo>`, sem os campos. No editor, AKD313 indica erro de STRUCT e de LIVE STRUCT, e o ponto sugere os campos.

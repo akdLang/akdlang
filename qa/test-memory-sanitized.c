@@ -342,4 +342,39 @@ int main(void){
  gc_finish();
  assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS CONV346 number text and ENUM names");
+ // LIVE STRUCT with four words: Live, Str, Matrix and an Int. The descriptor
+ // is unaligned, as in a generated image.
+ {
+ static unsigned char raw[41];
+ const uint64_t layout[]={4,3,0,1,2};
+ memcpy(raw+1,layout,sizeof layout);
+ Live *a,*b;
+#define NEW_LIVE() ((Live*)(uintptr_t)ak_live_new(raw+1))
+#define COLLECT() (ak_gc_pending=1,ak_gc_point((uintptr_t)live_roots))
+ uintptr_t live_roots[2]={0};
+ ak_stack_top=(uintptr_t)(live_roots+2);
+ a=NEW_LIVE();b=NEW_LIVE();
+ for(int i=0;i<4;i++)assert(!a->v[i]);
+ a->v[0]=(uintptr_t)b;b->v[0]=(uintptr_t)a;
+ b->v[1]=(uintptr_t)str_alloc(9);b->v[2]=mh(mat_new(2,2));
+ b->v[3]=ak_live_new(raw+1); // an Int is not a reference
+ live_roots[0]=(uintptr_t)&a->v[3];
+ COLLECT();assert(gc_count==4 && b->v[0]==(uintptr_t)a);
+ COLLECT();assert(gc_count==4);
+ live_roots[0]=(uintptr_t)a+sizeof(Live)+35; // last mark byte
+ COLLECT();assert(gc_count==4);
+ live_roots[0]=(uintptr_t)a+sizeof(Live)+36; // one past the end
+ COLLECT();assert(!gc_count && !gc_bytes && !str_bytes && !mat_bytes && !live_bytes);
+ puts("PASS LIVE365 cycle interior roots and fields");
+ gc_stress=0; // the real threshold, which grows with the survivors
+ for(int i=0;i<200000;i++){
+  a=NEW_LIVE();a->v[0]=live_roots[0]*(i>0);live_roots[0]=(uintptr_t)a;
+  if(!i)COLLECT();else ak_gc_point((uintptr_t)live_roots);
+ }
+ COLLECT();assert(gc_count==200000 && gc_live_kept==200000);
+ live_roots[0]=0;
+ COLLECT();assert(!gc_count && !live_bytes && !gc_live_kept);
+ gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS LIVE365 long list without recursion");
+ }
 }

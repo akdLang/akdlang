@@ -2,7 +2,7 @@
 
 A linguagem se chamava Akade, e o compilador, `akadec`. As fichas e os logs de cada campanha mantêm o nome usado no commit que registram. Em commits atuais, use `./akdlangc`. Consulte a [renomeação](../RENOMEACAO.md).
 
-**354 cenários e 7.293 verificações.** [STRUCT](#struct) acrescenta 133 casos à base de 7.160. [Conversões](#sprint-02--conversões) acrescentam 167 casos à base de 6.993. [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**368 cenários e 7.434 verificações.** [LIVE STRUCT](#live-struct) acrescenta 141 casos à base de 7.293. [STRUCT](#struct) acrescenta 133 casos à base de 7.160. [Conversões](#sprint-02--conversões) acrescentam 167 casos à base de 6.993. [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -566,3 +566,22 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 - [CEN-352 · STRUCT · Rejeições na declaração](cenarios/CEN-352.md) · 28
 - [CEN-353 · STRUCT · Rejeições no uso](cenarios/CEN-353.md) · 37
 - [CEN-354 · STRUCT · Editor](cenarios/CEN-354.md) · 10
+
+## LIVE STRUCT
+
+[Relatório](live-struct.md) · [Capturas](evidencias/live-struct.jsonl)
+
+- [CEN-355 · LIVE STRUCT · Declaração e instanciação](cenarios/CEN-355.md) · 9
+- [CEN-356 · LIVE STRUCT · Acesso e alteração de campos](cenarios/CEN-356.md) · 19
+- [CEN-357 · LIVE STRUCT · Atribuição por referência](cenarios/CEN-357.md) · 7
+- [CEN-358 · LIVE STRUCT · Passagem para funções](cenarios/CEN-358.md) · 5
+- [CEN-359 · LIVE STRUCT · Retorno de funções](cenarios/CEN-359.md) · 6
+- [CEN-360 · LIVE STRUCT · Isolamento entre instâncias](cenarios/CEN-360.md) · 5
+- [CEN-361 · LIVE STRUCT · NULL](cenarios/CEN-361.md) · 11
+- [CEN-362 · LIVE STRUCT · Garbage Collector](cenarios/CEN-362.md) · 4
+- [CEN-363 · LIVE STRUCT · Referências aninhadas e circulares](cenarios/CEN-363.md) · 6
+- [CEN-364 · LIVE STRUCT · Ausência de coleta prematura](cenarios/CEN-364.md) · 6
+- [CEN-365 · LIVE STRUCT · Ausência de vazamentos](cenarios/CEN-365.md) · 18
+- [CEN-366 · LIVE STRUCT · Preservação de STRUCT](cenarios/CEN-366.md) · 6
+- [CEN-367 · LIVE STRUCT · Rejeições](cenarios/CEN-367.md) · 31
+- [CEN-368 · LIVE STRUCT · Editor](cenarios/CEN-368.md) · 8

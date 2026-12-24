@@ -118,3 +118,11 @@ PASS: ESTRUCT delimiter
 PASS: STRUCT field completion hover and navigation
 PASS: STRUCT fields in native debug preview
 PASS akdLang struct
+PASS: LIVE STRUCT valid
+PASS: LIVE STRUCT unknown field
+PASS: LIVE STRUCT printed
+PASS: LIVE STRUCT field type
+PASS: LIVE STRUCT field semicolon
+PASS: LIVE STRUCT field completion and navigation
+PASS: LIVE STRUCT reference in native debug preview
+PASS akdLang live struct

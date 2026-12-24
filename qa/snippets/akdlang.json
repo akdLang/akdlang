@@ -228,5 +228,19 @@
       "$0"
     ],
     "description": "Estrutura copiada por valor, antes das funções"
+  },
+  "akdLang live struct": {
+    "prefix": [
+      "live",
+      "LIVE"
+    ],
+    "body": [
+      "LIVE STRUCT ${1:Particula} ::",
+      "    ${2:Double} \\$VR_${3:X};",
+      "    ${1:Particula} \\$VR_${4:PROXIMA};",
+      "::ESTRUCT",
+      "$0"
+    ],
+    "description": "Estrutura compartilhada por referência, antes das funções"
   }
 }

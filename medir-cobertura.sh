@@ -112,6 +112,19 @@ grep -Fxq "$(printf 'VAR\t$VR_A.$VR_NOME\t3\t"Ana"')" qa-results/cobertura/struc
 grep -Fxq "$(printf 'VAR\t$VR_A.$VR_IDADE\t0\t20')" qa-results/cobertura/struct-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_Z\t0\t7')" qa-results/cobertura/struct-debug.events
 if grep -Fq "$long" qa-results/cobertura/struct-debug.events; then exit 1; fi
+# A LIVE STRUCT variable appears as a reference, without its fields.
+cat > "$tmp/live-debug.akd" <<EOF
+LIVE STRUCT No :: Int \$VR_V; No \$VR_P; ::ESTRUCT
+Int Fcc_MAIN() ::
+ No \$VR_A;
+ No \$VR_B = NULL;
+ ret 0;
+::EFcc
+EOF
+"$tmp/akdlangc-cov" --debug "$tmp/live-debug.akd" -o "$tmp/live-debug" > qa-results/cobertura/live-debug.log
+printf 'go\ngo\ngo\ngo\n' | "$tmp/live-debug" 3<&0 4>qa-results/cobertura/live-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_A\t16\t<referencia>')" qa-results/cobertura/live-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_B\t16\t<nulo>')" qa-results/cobertura/live-debug.events
 # VOID returns to the same caller frame after both ret; and fallthrough.
 "$tmp/akdlangc-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"

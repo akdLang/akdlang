@@ -1556,6 +1556,7 @@ reject('core005_parametro_duplicado',expr('Fcc_LOCAL(1)'),'variavel duplicada',e
 runpy.run_path(str(ROOT/'qa/constenum.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/conversions.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/structs.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/live.py'))['register'](case)
 
 
 def run(c):
