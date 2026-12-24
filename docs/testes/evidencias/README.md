@@ -86,3 +86,7 @@ CT-8265 a CT-8366. [Capturas individuais](textos.jsonl), uma linha JSON por caso
 ## Sprint 09 · Dados, bancos, rede, criptografia e sistema
 
 CT-8367 a CT-8551. [Capturas individuais](dados.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../dados.md).
+
+## Sprint 09 · Ciência, otimização e equações diferenciais
+
+CT-8552 a CT-8697. [Capturas individuais](ciencia.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../ciencia.md).

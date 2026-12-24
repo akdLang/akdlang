@@ -8,6 +8,7 @@ Base: `e7cde90`. As medições vêm de `medir-cobertura.sh`, com a base e a entr
 | [IMPORT no editor](../editor-modulos.md) | 100,00% | 65,45% | 98,82% | 88,87% |
 | [Textos, conversões, datas e arquivos](../textos.md) | 100,00% | 64,97% | 98,82% | 88,88% |
 | [Dados, bancos, rede, criptografia e sistema](../dados.md) | 100,00% | 65,06% | 98,82% | 88,88% |
+| [Ciência, otimização e equações diferenciais](../ciencia.md) | 100,00% | 65,13% | 98,82% | 88,92% |
 <!-- entregas -->
 
 ## Análise da queda em akdlangc.cpp branches
