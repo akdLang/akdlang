@@ -19,11 +19,11 @@ static int component_load(Component*c,const Import*imports,size_t count){
  c->tried=1;
  char names[256];snprintf(names,sizeof names,"%s",c->names);
  for(char*save,*name=strtok_r(names," ",&save);name&&!c->handle;name=strtok_r(NULL," ",&save))c->handle=dlopen(name,RTLD_NOW|RTLD_LOCAL);
- if(!c->handle){snprintf(c->problem,sizeof c->problem,"componente do sistema ausente: %.*s; instale o pacote %s",(int)strcspn(c->names," "),c->names,c->package);return 0;}
+ if(!c->handle){snprintf(c->problem,sizeof c->problem,tr("componente do sistema ausente: %.*s; instale o pacote %s"),(int)strcspn(c->names," "),c->names,c->package);return 0;}
  for(size_t i=0;i<count;i++){
   *imports[i].slot=dlsym(c->handle,imports[i].symbol);
   if(!*imports[i].slot){
-   snprintf(c->problem,sizeof c->problem,"versao incompativel de %.*s: falta %s",(int)strcspn(c->names," "),c->names,imports[i].symbol);
+   snprintf(c->problem,sizeof c->problem,tr("versao incompativel de %.*s: falta %s"),(int)strcspn(c->names," "),c->names,imports[i].symbol);
    dlclose(c->handle);c->handle=NULL;return 0;
   }
  }

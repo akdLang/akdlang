@@ -1,0 +1,107 @@
+// Analisador de sinais: lê amostras de um CSV, mede, mostra as frequências
+// mais fortes e grava o sinal filtrado.
+//   sinais dados.csv COLUNA TAXA_HZ [CORTE_HZ filtrado.csv]
+CALL_LIB AKSYS;
+CALL_LIB AKCSV;
+CALL_LIB AKCONVERT;
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFFT;
+CALL_LIB AKSTAT;
+CALL_LIB AKTRIX;
+CALL_LIB AKFORMAT;
+
+VOID Fcc_LINHA(Str $VR_NOME, Double $VR_VALOR, Str $VR_UNIDADE) ::
+    Psh >> Fcc_PADRIGHT($VR_NOME, 14, " ") >> Fcc_FMTFIXED($VR_VALOR, 4) >> $VR_UNIDADE \L;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_ARGS = Fcc_ARGCOUNT();
+    IF $VR_ARGS != 3 && $VR_ARGS != 5 ::
+        Psh >> "Uso: sinais dados.csv COLUNA TAXA_HZ [CORTE_HZ filtrado.csv]" \L;
+        ret 1;
+    ::EIF
+    Csv $VR_T = Fcc_CSVREAD(Fcc_ARG(0), ",", TRUE);
+    IF $VR_T == NULL ::
+        Psh >> "Erro: " >> Fcc_CSVERR() \L;
+        ret 1;
+    ::EIF
+    Int $VR_C = Fcc_CSVCOLUMN($VR_T, Fcc_ARG(1));
+    Int $VR_N = Fcc_CSVROWS($VR_T);
+    IF $VR_C < 0 ::
+        Psh >> "Coluna inexistente: " >> Fcc_ARG(1) \L;
+        ret 1;
+    ::EIF
+    IF $VR_N < 8 || $VR_N > 4096 ::
+        Psh >> "Use de 8 a 4096 amostras" \L;
+        ret 1;
+    ::EIF
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < $VR_N; $VR_I++ ::
+        IF !Fcc_CANDOUBLE(Fcc_CSVCELL($VR_T, $VR_I, $VR_C)) ::
+            Psh >> "Amostra " >> $VR_I + 1 >> " nao numerica: " >> Fcc_CSVCELL($VR_T, $VR_I, $VR_C) \L;
+            ret 1;
+        ::EIF
+    ::EFOR
+    Double $VR_TAXA = 0;
+    IF Fcc_CANDOUBLE(Fcc_ARG(2)) ::
+        $VR_TAXA = Double(Fcc_ARG(2));
+    ::EIF
+    IF $VR_TAXA <= 0 ::
+        Psh >> "Taxa invalida: " >> Fcc_ARG(2) \L;
+        ret 1;
+    ::EIF
+    Vector $VT_X[1];
+    $VT_X = Fcc_CSVVECTOR($VR_T, $VR_C);
+    Psh >> Fcc_PADRIGHT("Amostras", 14, " ") >> $VR_N \L;
+    Fcc_LINHA("Duracao", $VR_N/$VR_TAXA, " s");
+    Fcc_LINHA("Media", Fcc_MEAN($VT_X), "");
+    Fcc_LINHA("Valor eficaz", Fcc_RMS($VT_X), "");
+    Fcc_LINHA("Pico", Fcc_PEAK($VT_X), "");
+
+    // Metade do espectro. A outra metade repete a primeira em um sinal real.
+    Vector $VT_M[1];
+    $VT_M = Fcc_MAGNITUDE(Fcc_FFT(Fcc_REMOVEMEAN($VT_X)));
+    Psh >> "Frequencias mais fortes:" \L;
+    Int $VR_K;
+    FOR $VR_K = 0; $VR_K < 3; $VR_K++ ::
+        Int $VR_MAIOR = 1;
+        FOR $VR_I = 2; $VR_I <= $VR_N/2; $VR_I++ ::
+            IF $VT_M[$VR_I] > $VT_M[$VR_MAIOR] ::
+                $VR_MAIOR = $VR_I;
+            ::EIF
+        ::EFOR
+        Double $VR_AMPLITUDE = 2*$VT_M[$VR_MAIOR]/$VR_N;
+        IF $VR_AMPLITUDE > 1e-6 ::
+            Psh >> "  " >> Fcc_PADLEFT(Fcc_FMTFIXED($VR_MAIOR*$VR_TAXA/$VR_N, 3), 10, " ") >> " Hz, amplitude " >> Fcc_FMTFIXED($VR_AMPLITUDE, 4) \L;
+        ::EIF
+        $VT_M[$VR_MAIOR] = 0;
+    ::EFOR
+    IF $VR_ARGS == 3 ::
+        ret 0;
+    ::EIF
+
+    Double $VR_CORTE = 0;
+    IF Fcc_CANDOUBLE(Fcc_ARG(3)) ::
+        $VR_CORTE = Double(Fcc_ARG(3));
+    ::EIF
+    IF $VR_CORTE <= 0 || $VR_CORTE >= $VR_TAXA/2 ::
+        Psh >> "O corte deve ficar entre 0 e metade da taxa" \L;
+        ret 1;
+    ::EIF
+    Vector $VT_Y[1];
+    $VT_Y = Fcc_FILTERFIR(Fcc_FIRLOW(101, $VR_CORTE, $VR_TAXA), $VT_X);
+    Csv $VR_S = Fcc_CSVNEW(2);
+    Fcc_CSVSETHEADER($VR_S, 0, "tempo_s");
+    Fcc_CSVSETHEADER($VR_S, 1, Fcc_ARG(1));
+    FOR $VR_I = 0; $VR_I < $VR_N; $VR_I++ ::
+        Fcc_CSVADDROW($VR_S);
+        Fcc_CSVSETCELL($VR_S, $VR_I, 0, Fcc_FMTFIXED($VR_I/$VR_TAXA, 6));
+        Fcc_CSVSETCELL($VR_S, $VR_I, 1, Fcc_FMTFIXED($VT_Y[$VR_I], 6));
+    ::EFOR
+    IF !Fcc_CSVWRITE($VR_S, Fcc_ARG(4), ",") ::
+        Psh >> "Nao foi possivel gravar: " >> Fcc_CSVERR() \L;
+        ret 1;
+    ::EIF
+    Fcc_LINHA("Filtrado", Fcc_RMS($VT_Y), "");
+    ret 0;
+::EFcc

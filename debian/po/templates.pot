@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the akdlang package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: akdlang\n"
+"Report-Msgid-Bugs-To: akdlang@packages.debian.org\n"
+"POT-Creation-Date: 2026-12-24 21:31+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Type: select
+#. Description
+#: ../akdlang.templates:1001
+msgid "Language of the akdLang messages:"
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../akdlang.templates:1001
+msgid ""
+"The compiler, the programs and the libraries show their messages in this "
+"language. The words of the language, the types and the functions are the "
+"same in every language."
+msgstr ""
+
+#. Type: select
+#. Description
+#: ../akdlang.templates:1001
+msgid ""
+"Each user can choose another language later, without administrator rights: "
+"akdlangc config set language pt-BR"
+msgstr ""

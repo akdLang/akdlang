@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+export AKDLANG_LANG=C # the tests check the reference texts
 # Failure campaign, linked with the instrumented objects of the calling script:
 #   qa/test-falhas.sh FOLDER FLAGS...
 # FOLDER has runtime.o, runtime_native.o and akdlangc.o, compiled with FLAGS.
@@ -39,11 +40,18 @@ for pid in $a $b $c $d; do wait "$pid" || status=1; done
   c++ $flags "$dir/compilador.o" "$objects/akdlangc.o" -Wl,--wrap=main -o "$dir/compilador"
   code=0
   python3 qa/test-comando.py "$dir/akdlangc" "$dir/fontes" || code=1
+  python3 qa/test-idiomas.py "$dir/akdlangc" || code=1
   set --
   for source in "$dir"/fontes/*/case.akdl; do
     set -- "$@" "o:$source" "check-all:$source" "check-editor:$source" "debug:$source"
   done
   for source in "$root"/examples/*.akd* "$root"/examples/bibliotecas/*.akdl; do set -- "$@" "o:$source"; done
+  for language in C de-DE ja-JP; do
+    for words in --help --libs --version '--lang xx' --nada 'config set language pt-BR' 'config set language xx' 'config get language' 'config reset language' "exec $root/examples/primos.akd" "--check-all $dir/fontes/0001/case.akdl" "$root/examples/bibliotecas/"nada.akdl; do
+      if [ $language != C ]; then words="--lang $language $words"; fi
+      set -- "$@" "command:$words"
+    done
+  done
   mkdir "$dir/memoria"
   cd "$dir/memoria"
   ../compilador "$@" || code=1

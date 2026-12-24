@@ -18,7 +18,7 @@ Não há atalho para os nomes antigos. Uma variável `AKADE_*` é ignorada **sem
 
 ## Extensão do VS Code
 
-O pacote da extensão não está neste repositório. Aqui ficam só os módulos em `qa/`, que já usam o nome novo:
+Desde a Sprint 10, a extensão completa é montada aqui, por [`extensao/empacotar.sh`](../extensao/empacotar.sh). Os módulos em `qa/` já usavam o nome novo:
 
 | Identificador | Antes | Agora |
 |---|---|---|
@@ -27,7 +27,7 @@ O pacote da extensão não está neste repositório. Aqui ficam só os módulos 
 | Comandos | `akade.debug`, `akade.debugInput` | `akdlang.debug`, `akdlang.debugInput` |
 | Snippets | `akade.json`, `Akade main` | `akdlang.json`, `akdLang main` |
 
-Para publicar uma versão com esses módulos, atualize também o `package.json`, a gramática e a busca do compilador na extensão. Até lá, a extensão 0.1.13 usa os identificadores antigos e pode não localizar o `akdlangc`. Indique o caminho em `akade.compilerPath`. Essa combinação não foi testada.
+Remova a extensão 0.1.13 antes de instalar a nova. Ela usa os identificadores antigos, e as duas disputariam os mesmos arquivos.
 
 Os módulos novos ainda entendem as mensagens de um compilador `akadec` antigo.
 

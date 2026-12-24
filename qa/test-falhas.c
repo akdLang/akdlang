@@ -88,6 +88,7 @@ static void marks(void){
  done("marcas de precisao");
 }
 // The entry point of a program, at the address of the compiled image.
+uint64_t ak_assert(const char*);
 static void program(const unsigned char*code,size_t n){
  unsigned char*p=mmap((void*)0x10000000,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE,-1,0);
  if(p!=(void*)0x10000000){perror("mmap");exit(1);}
@@ -103,6 +104,11 @@ static void ending(void){
  RUN_(2,"","akdLang runtime: overflow Int\n",ak_source="p.akd";ak_line=0;ak_intop(INT64_MAX,1,0));
  RUN_(2,"","akdLang runtime: overflow Int\nAKD_RUNTIME p.akd:12: overflow Int\n",ak_source="p.akd";ak_line=12;ak_intop(INT64_MAX,1,0));
  done("fim do programa");
+}
+static void foreign(void){
+ // A text that only looks like one of the libraries passes unchanged.
+ RUN_(2,"","akdLang runtime: AK-7 recusado\n",ak_source=NULL;setenv("AKDLANG_LANG","de-DE",1);ak_assert("AK-7 recusado"));
+ done("textos de terceiros");
 }
 static int channel(const char*commands){int p[2];if(pipe(p)||write(p[1],commands,strlen(commands))<0)exit(1);close(p[1]);return p[0];}
 // Runs one stop of the debugger and shows the events on stdout.
@@ -431,6 +437,6 @@ static void algebra(void){
  done("AKTRIX, LU e interpolacao");
 }
 int __wrap_main(void){
- memory();marks();ending();debugger();files();numbers();exact();callbacks();systems();algebra();
+ memory();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();
  return failures!=0;
 }

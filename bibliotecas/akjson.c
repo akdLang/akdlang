@@ -218,7 +218,7 @@ static Json*json_parse(const char*s,size_t n,LibError*error){
  if(ok)return x;
  size_t line=1,column=1;
  for(const char*p=s;p<j.p;p++){if(*p=='\n'){line++;column=1;}else if(((unsigned char)*p&0xc0)!=0x80)column++;}
- lib_error(error,"linha %zu, coluna %zu: %s",line,column,j.error);
+ lib_error(error,"linha %zu, coluna %zu: %s",line,column,tr(j.error));
  jfree(&x->o,&x->root);
  return NULL;
 }

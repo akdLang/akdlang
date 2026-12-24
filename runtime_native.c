@@ -13,7 +13,7 @@ static const char *native_name;
 
 static void native_fail(const char *problem,const char *detail){
  char message[2048];
- snprintf(message,sizeof message,"%s %s: %s",problem,native_name,detail);
+ snprintf(message,sizeof message,"%s %s: %s",tr(problem),native_name,detail);
  fail(message);
 }
 
@@ -45,7 +45,7 @@ void ak_native_function(const char *symbol){
 uint64_t ak_native_str(const char *s,const char *symbol){
  if(!s){
   char message[512];
-  snprintf(message,sizeof message,"funcao de biblioteca retornou Str nulo: %s",symbol);
+  snprintf(message,sizeof message,tr("funcao de biblioteca retornou Str nulo: %s"),symbol);
   fail(message);
  }
  return str_copy(s,strlen(s));
@@ -53,7 +53,7 @@ uint64_t ak_native_str(const char *s,const char *symbol){
 
 void ak_native_int(const char *symbol){
  char message[512];
- snprintf(message,sizeof message,"valor fora do int de 32 bits do C: %s",symbol);
+ snprintf(message,sizeof message,tr("valor fora do int de 32 bits do C: %s"),symbol);
  fail(message);
 }
 

@@ -1,0 +1,165 @@
+// Cliente REST para uma API de tarefas em JSON.
+//   rest URL listar
+//   rest URL criar TITULO
+//   rest URL concluir CODIGO
+//   rest URL excluir CODIGO
+// O token, se houver, vem da variável API_TOKEN e nunca é mostrado.
+CALL_LIB AKSYS;
+CALL_LIB AKNET;
+CALL_LIB AKJSON;
+CALL_LIB AKCONVERT;
+CALL_LIB AKSTR;
+CALL_LIB AKTIME;
+CALL_LIB AKFORMAT;
+
+Json Fcc_CABECALHOS() ::
+    Json $VR_C = Fcc_JSONOBJECT();
+    Fcc_JSONSET($VR_C, "Accept", Fcc_JSONFROMSTR("application/json"));
+    Fcc_JSONSET($VR_C, "Content-Type", Fcc_JSONFROMSTR("application/json; charset=utf-8"));
+    IF Fcc_HASENV("API_TOKEN") ::
+        Fcc_JSONSET($VR_C, "Authorization", Fcc_JSONFROMSTR("Bearer " + Fcc_ENV("API_TOKEN")));
+    ::EIF
+    ret $VR_C;
+::EFcc
+
+// Leituras são repetidas em falhas passageiras. As demais não, porque
+// repetir um POST pode criar duas tarefas.
+HttpResponse Fcc_PEDIR(Str $VR_METODO, Str $VR_URL, Str $VR_CORPO) ::
+    Int $VR_TENTATIVA;
+    HttpResponse $VR_R;
+    FOR $VR_TENTATIVA = 1; $VR_TENTATIVA <= 3; $VR_TENTATIVA++ ::
+        $VR_R = Fcc_HTTPREQUEST($VR_METODO, $VR_URL, Fcc_CABECALHOS(), $VR_CORPO, 5000);
+        IF $VR_METODO != "GET" ::
+            ret $VR_R;
+        ::EIF
+        IF $VR_R != NULL ::
+            IF Fcc_HTTPSTATUS($VR_R) < 500 ::
+                ret $VR_R;
+            ::EIF
+        ::EIF
+        IF $VR_TENTATIVA < 3 ::
+            Fcc_SLEEP(100*$VR_TENTATIVA);
+        ::EIF
+    ::EFOR
+    ret $VR_R;
+::EFcc
+
+// Mostra o problema e devolve FALSE, ou devolve TRUE.
+Bool Fcc_DEUCERTO(HttpResponse $VR_R) ::
+    IF $VR_R == NULL ::
+        Psh >> "Falha de rede: " >> Fcc_NETERR() \L;
+        ret FALSE;
+    ::EIF
+    Int $VR_S = Fcc_HTTPSTATUS($VR_R);
+    IF $VR_S >= 200 && $VR_S < 300 ::
+        ret TRUE;
+    ::EIF
+    Psh >> "O servidor respondeu " >> $VR_S;
+    Json $VR_J = Fcc_HTTPJSON($VR_R);
+    IF $VR_J != NULL ::
+        IF Fcc_JSONTYPE($VR_J) == "object" ::
+            IF Fcc_JSONHAS($VR_J, "erro") ::
+                Psh >> ": " >> Fcc_JSONTEXT(Fcc_JSONGET($VR_J, "erro"));
+            ::EIF
+        ::EIF
+    ::EIF
+    Psh >> "" \L;
+    ret FALSE;
+::EFcc
+
+Bool Fcc_TAREFAVALIDA(Json $VR_T) ::
+    IF Fcc_JSONTYPE($VR_T) != "object" ::
+        ret FALSE;
+    ::EIF
+    IF !Fcc_JSONHAS($VR_T, "id") || !Fcc_JSONHAS($VR_T, "titulo") || !Fcc_JSONHAS($VR_T, "feita") ::
+        ret FALSE;
+    ::EIF
+    ret Fcc_JSONTYPE(Fcc_JSONGET($VR_T, "id")) == "int" && Fcc_JSONTYPE(Fcc_JSONGET($VR_T, "titulo")) == "string" && Fcc_JSONTYPE(Fcc_JSONGET($VR_T, "feita")) == "bool";
+::EFcc
+
+Bool Fcc_MOSTRAR(Json $VR_T) ::
+    IF !Fcc_TAREFAVALIDA($VR_T) ::
+        Psh >> "Resposta em formato inesperado" \L;
+        ret FALSE;
+    ::EIF
+    Str $VR_MARCA = "[ ] ";
+    IF Fcc_JSONBOOL(Fcc_JSONGET($VR_T, "feita")) ::
+        $VR_MARCA = "[x] ";
+    ::EIF
+    Psh >> Fcc_PADLEFT(Str(Fcc_JSONINT(Fcc_JSONGET($VR_T, "id"))), 3, " ") >> " " >> $VR_MARCA >> Fcc_JSONTEXT(Fcc_JSONGET($VR_T, "titulo")) \L;
+    ret TRUE;
+::EFcc
+
+Int Fcc_UMA(HttpResponse $VR_R) ::
+    IF !Fcc_DEUCERTO($VR_R) ::
+        ret 1;
+    ::EIF
+    Json $VR_J = Fcc_HTTPJSON($VR_R);
+    IF $VR_J == NULL ::
+        Psh >> "Resposta invalida: " >> Fcc_JSONERR() \L;
+        ret 1;
+    ::EIF
+    IF Fcc_MOSTRAR($VR_J) ::
+        ret 0;
+    ::EIF
+    ret 1;
+::EFcc
+
+Int Fcc_LISTAR(Str $VR_URL) ::
+    HttpResponse $VR_R = Fcc_PEDIR("GET", $VR_URL + "/tarefas", "");
+    IF !Fcc_DEUCERTO($VR_R) ::
+        ret 1;
+    ::EIF
+    Json $VR_J = Fcc_HTTPJSON($VR_R);
+    IF $VR_J == NULL ::
+        Psh >> "Resposta invalida: " >> Fcc_JSONERR() \L;
+        ret 1;
+    ::EIF
+    IF Fcc_JSONTYPE($VR_J) != "array" ::
+        Psh >> "Resposta em formato inesperado" \L;
+        ret 1;
+    ::EIF
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < Fcc_JSONLEN($VR_J); $VR_I++ ::
+        IF !Fcc_MOSTRAR(Fcc_JSONAT($VR_J, $VR_I)) ::
+            ret 1;
+        ::EIF
+    ::EFOR
+    Psh >> Fcc_JSONLEN($VR_J) >> " tarefa(s)" \L;
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_N = Fcc_ARGCOUNT();
+    IF $VR_N == 2 ::
+        IF Fcc_ARG(1) == "listar" ::
+            ret Fcc_LISTAR(Fcc_ARG(0));
+        ::EIF
+    ::EIF
+    IF $VR_N == 3 ::
+        Str $VR_ACAO = Fcc_ARG(1);
+        Json $VR_J = Fcc_JSONOBJECT();
+        IF $VR_ACAO == "criar" ::
+            Fcc_JSONSET($VR_J, "titulo", Fcc_JSONFROMSTR(Fcc_ARG(2)));
+            ret Fcc_UMA(Fcc_PEDIR("POST", Fcc_ARG(0) + "/tarefas", Fcc_JSONSTR($VR_J)));
+        ::EIF
+        IF ($VR_ACAO == "concluir" || $VR_ACAO == "excluir") && !Fcc_CANINT(Fcc_ARG(2), 10) ::
+            Psh >> "Codigo invalido: " >> Fcc_ARG(2) \L;
+            ret 1;
+        ::EIF
+        Str $VR_TAREFA = Fcc_ARG(0) + "/tarefas/" + Fcc_URLENCODE(Fcc_ARG(2));
+        IF $VR_ACAO == "concluir" ::
+            Fcc_JSONSET($VR_J, "feita", Fcc_JSONFROMBOOL(TRUE));
+            ret Fcc_UMA(Fcc_PEDIR("PATCH", $VR_TAREFA, Fcc_JSONSTR($VR_J)));
+        ::EIF
+        IF $VR_ACAO == "excluir" ::
+            IF !Fcc_DEUCERTO(Fcc_PEDIR("DELETE", $VR_TAREFA, "")) ::
+                ret 1;
+            ::EIF
+            Psh >> "Tarefa excluida" \L;
+            ret 0;
+        ::EIF
+    ::EIF
+    Psh >> "Uso: rest URL listar | criar TITULO | concluir CODIGO | excluir CODIGO" \L;
+    ret 1;
+::EFcc

@@ -22,7 +22,7 @@ Na etapa futura, investigar separadamente custo de consulta a fenv, ponte e mani
 
 ## TECH-006 · IMPORT no editor e no depurador
 
-Resolvido na [Sprint 09](SPRINT-09.md#import-no-editor). A interface real do VS Code continua sem teste automatizado.
+Resolvido na [Sprint 09](SPRINT-09.md#import-no-editor). A interface real do VS Code tem teste automatizado desde a Sprint 10, em `extensao/teste/interface.js`.
 
 ## TECH-007 · Extensões de IMPORT_LIB para bibliotecas compiladas
 
@@ -42,13 +42,7 @@ Pendente. O limite homologado de 8.192 elementos restringe sinais a 8.192 amostr
 
 ## TECH-009 · Fcc_ROUND na AKMATH
 
-Aprovado pelo responsável para a Sprint 10. Ainda não implementado.
-
-`Fcc_ROUND(Double Valor, Int Casas)` devolve Double: `Fcc_ROUND(33.212, 2)` é o Double mais próximo de 33.21.
-
-- Arredonda como `Fcc_FMTFIXED`, pelo valor binário exato, para que o número e o texto concordem. Casas de 0 a 100.
-- O nome não é reservado, como nas funções novas da AKFILE. Um programa que já tem uma `Fcc_ROUND` continua usando a dele.
-- O texto que o `Psh` mostra é tratado no TECH-010.
+Resolvido na Sprint 10. `Fcc_ROUND(Double Valor, Int Casas)` devolve o Double mais próximo do texto de `Fcc_FMTFIXED`. Casas de 0 a 100. NaN e infinito passam sem mudança, como nas demais funções da AKMATH. O nome não é reservado.
 
 ## TECH-010 · Formato de números reais no Psh
 
@@ -64,9 +58,10 @@ As duas funções já existem. Não há nada a implementar.
 
 ## Pendências das bibliotecas para a Beta
 
-- **AKDB:** testar com um servidor MySQL da Oracle, ler linha a linha, `BLOB` como bytes e TLS no Redis.
+- **AKDB:** ler linha a linha, `BLOB` como bytes e TLS no Redis.
 - **AKNET:** testar IPv6 em uma máquina que o tenha e atender várias conexões ao mesmo tempo.
 - **AKASTRO:** precessão e órbitas parabólicas e hiperbólicas.
 - **AKODE:** método implícito para problemas rígidos.
 - **AKPIXEL:** orientação EXIF e PNG de 16 bits sem redução.
 - **Testes extensivos** de todas as bibliotecas, inclusive desempenho, conforme a [estratégia Alpha/Beta](../CONTRIBUTING.md).
+- **AKMATH:** seno, cosseno e tangente hiperbólicos. Hoje saem de `Fcc_EXP`, com perda de precisão perto de zero. Severidade baixa.

@@ -1,0 +1,29 @@
+#!/usr/bin/make -f
+# The compiler carries the runtime of the programs that it writes: that runtime
+# is static, without PIE, at the addresses that the code generator expects.
+export DEB_BUILD_MAINT_OPTIONS = hardening=-pie
+export LC_ALL = C.UTF-8
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	./build.sh
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	./testar-regressao.sh
+	python3 idiomas/gerar.py --check
+	python3 qa/test-idiomas.py ./akdlangc
+	python3 qa/test-docs.py ./akdlangc
+endif
+
+override_dh_auto_clean:
+
+override_dh_auto_install:
+
+# Both runtimes carry GMP, and all three files carry parts of the C library.
+override_dh_gencontrol:
+	dh_gencontrol -- -V'akdlang:Built-Using=$(shell dpkg-query -f '$${source:Package} (= $${source:Version}), ' -W libc6-dev libgmp-dev)'

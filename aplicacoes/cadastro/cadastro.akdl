@@ -1,0 +1,177 @@
+// Cadastro de clientes: criar, listar, buscar, alterar e excluir, em SQLite.
+//   cadastro banco.db criar NOME EMAIL SALDO_EM_CENTAVOS
+//   cadastro banco.db listar [TRECHO_DO_NOME]
+//   cadastro banco.db alterar CODIGO NOME EMAIL SALDO_EM_CENTAVOS
+//   cadastro banco.db transferir CODIGO_ORIGEM CODIGO_DESTINO CENTAVOS
+//   cadastro banco.db excluir CODIGO
+CALL_LIB AKSYS;
+CALL_LIB AKDB;
+CALL_LIB AKJSON;
+CALL_LIB AKSTR;
+CALL_LIB AKCONVERT;
+CALL_LIB AKFORMAT;
+
+VOID Fcc_USO() ::
+    Psh >> "Uso: cadastro banco.db criar|listar|alterar|transferir|excluir ..." \L;
+::EFcc
+
+Bool Fcc_NUMEROS(Int $VR_DE, Int $VR_ATE) ::
+    Int $VR_I;
+    FOR $VR_I = $VR_DE; $VR_I <= $VR_ATE; $VR_I++ ::
+        IF !Fcc_CANINT(Fcc_ARG($VR_I), 10) ::
+            Psh >> "Numero invalido: " >> Fcc_ARG($VR_I) \L;
+            ret FALSE;
+        ::EIF
+    ::EFOR
+    ret TRUE;
+::EFcc
+
+Bool Fcc_DADOSVALIDOS(Str $VR_NOME, Str $VR_EMAIL) ::
+    IF Fcc_TRIM($VR_NOME) == "" ::
+        Psh >> "O nome e obrigatorio" \L;
+        ret FALSE;
+    ::EIF
+    IF Fcc_STRFIND($VR_EMAIL, "@", 0) < 1 ::
+        Psh >> "E-mail invalido: " >> $VR_EMAIL \L;
+        ret FALSE;
+    ::EIF
+    ret TRUE;
+::EFcc
+
+// Os valores vão separados do comando, então um texto nunca vira SQL.
+Json Fcc_DADOS(Str $VR_NOME, Str $VR_EMAIL, Int $VR_SALDO) ::
+    Json $VR_J = Fcc_JSONARRAY();
+    Fcc_JSONPUSH($VR_J, Fcc_JSONFROMSTR(Fcc_TRIM($VR_NOME)));
+    Fcc_JSONPUSH($VR_J, Fcc_JSONFROMSTR($VR_EMAIL));
+    Fcc_JSONPUSH($VR_J, Fcc_JSONFROMINT($VR_SALDO));
+    ret $VR_J;
+::EFcc
+
+Json Fcc_DOIS(Int $VR_A, Int $VR_B) ::
+    Json $VR_J = Fcc_JSONARRAY();
+    Fcc_JSONPUSH($VR_J, Fcc_JSONFROMINT($VR_A));
+    Fcc_JSONPUSH($VR_J, Fcc_JSONFROMINT($VR_B));
+    ret $VR_J;
+::EFcc
+
+// O resultado de um comando que deve alterar uma linha.
+Int Fcc_CONCLUIR(Int $VR_LINHAS, Str $VR_FEITO) ::
+    IF $VR_LINHAS < 0 ::
+        Psh >> "Erro do banco: " >> Fcc_DBERR() \L;
+        ret 1;
+    ::EIF
+    IF $VR_LINHAS == 0 ::
+        Psh >> "Cliente nao encontrado" \L;
+        ret 1;
+    ::EIF
+    Psh >> $VR_FEITO \L;
+    ret 0;
+::EFcc
+
+Int Fcc_LISTAR(Database $VR_B, Str $VR_TRECHO) ::
+    Json $VR_FILTRO = Fcc_JSONARRAY();
+    Fcc_JSONPUSH($VR_FILTRO, Fcc_JSONFROMSTR($VR_TRECHO));
+    DbResult $VR_R = Fcc_DBQUERY($VR_B, "select codigo, nome, email, saldo from cliente where instr(lower(nome), lower(?)) > 0 order by nome, codigo", $VR_FILTRO);
+    IF $VR_R == NULL ::
+        Psh >> "Erro do banco: " >> Fcc_DBERR() \L;
+        ret 1;
+    ::EIF
+    Int $VR_I;
+    Int $VR_TOTAL = 0;
+    FOR $VR_I = 0; $VR_I < Fcc_DBROWS($VR_R); $VR_I++ ::
+        Psh >> Fcc_PADLEFT(Fcc_DBTEXT($VR_R, $VR_I, 0), 4, " ") >> "  " >> Fcc_PADRIGHT(Fcc_DBTEXT($VR_R, $VR_I, 1), 20, " ") >> Fcc_PADRIGHT(Fcc_DBTEXT($VR_R, $VR_I, 2), 24, " ") >> Fcc_PADLEFT(Fcc_FMTMONEY(Fcc_DBINT($VR_R, $VR_I, 3), "R$ ", ",", "."), 14, " ") \L;
+        $VR_TOTAL += Fcc_DBINT($VR_R, $VR_I, 3);
+    ::EFOR
+    Psh >> Fcc_DBROWS($VR_R) >> " cliente(s), saldo total " >> Fcc_FMTMONEY($VR_TOTAL, "R$ ", ",", ".") \L;
+    ret 0;
+::EFcc
+
+// Tira de um e põe no outro. As duas mudanças valem juntas ou nenhuma vale.
+Int Fcc_TRANSFERIR(Database $VR_B, Int $VR_DE, Int $VR_PARA, Int $VR_VALOR) ::
+    IF $VR_VALOR <= 0 || $VR_DE == $VR_PARA ::
+        Psh >> "Use um valor positivo e dois clientes diferentes" \L;
+        ret 1;
+    ::EIF
+    Json $VR_TIRAR = Fcc_DOIS($VR_VALOR, $VR_DE);
+    Fcc_JSONPUSH($VR_TIRAR, Fcc_JSONFROMINT($VR_VALOR));
+    IF !Fcc_DBBEGIN($VR_B) ::
+        Psh >> "Erro do banco: " >> Fcc_DBERR() \L;
+        ret 1;
+    ::EIF
+    Int $VR_A = Fcc_DBEXEC($VR_B, "update cliente set saldo = saldo - ? where codigo = ? and saldo >= ?", $VR_TIRAR);
+    Int $VR_C = Fcc_DBEXEC($VR_B, "update cliente set saldo = saldo + ? where codigo = ?", Fcc_DOIS($VR_VALOR, $VR_PARA));
+    IF $VR_A != 1 || $VR_C != 1 ::
+        Fcc_DBROLLBACK($VR_B);
+        Psh >> "Transferencia recusada: saldo insuficiente ou cliente inexistente" \L;
+        ret 1;
+    ::EIF
+    IF !Fcc_DBCOMMIT($VR_B) ::
+        Psh >> "Erro do banco: " >> Fcc_DBERR() \L;
+        ret 1;
+    ::EIF
+    Psh >> "Transferido " >> Fcc_FMTMONEY($VR_VALOR, "R$ ", ",", ".") \L;
+    ret 0;
+::EFcc
+
+Int Fcc_EXECUTAR(Database $VR_B, Str $VR_ACAO, Int $VR_N) ::
+    Json $VR_NADA;
+    IF $VR_ACAO == "listar" && $VR_N <= 3 ::
+        Str $VR_TRECHO = "";
+        IF $VR_N == 3 ::
+            $VR_TRECHO = Fcc_ARG(2);
+        ::EIF
+        ret Fcc_LISTAR($VR_B, $VR_TRECHO);
+    ::EIF
+    IF $VR_ACAO == "criar" && $VR_N == 5 ::
+        IF !Fcc_NUMEROS(4, 4) || !Fcc_DADOSVALIDOS(Fcc_ARG(2), Fcc_ARG(3)) ::
+            ret 1;
+        ::EIF
+        ret Fcc_CONCLUIR(Fcc_DBEXEC($VR_B, "insert into cliente(nome, email, saldo) values(?, ?, ?)", Fcc_DADOS(Fcc_ARG(2), Fcc_ARG(3), Fcc_PARSEINT(Fcc_ARG(4), 10))), "Cliente criado");
+    ::EIF
+    IF $VR_ACAO == "alterar" && $VR_N == 6 ::
+        IF !Fcc_NUMEROS(2, 2) || !Fcc_NUMEROS(5, 5) || !Fcc_DADOSVALIDOS(Fcc_ARG(3), Fcc_ARG(4)) ::
+            ret 1;
+        ::EIF
+        Json $VR_J = Fcc_DADOS(Fcc_ARG(3), Fcc_ARG(4), Fcc_PARSEINT(Fcc_ARG(5), 10));
+        Fcc_JSONPUSH($VR_J, Fcc_JSONFROMINT(Fcc_PARSEINT(Fcc_ARG(2), 10)));
+        ret Fcc_CONCLUIR(Fcc_DBEXEC($VR_B, "update cliente set nome = ?, email = ?, saldo = ? where codigo = ?", $VR_J), "Cliente alterado");
+    ::EIF
+    IF $VR_ACAO == "excluir" && $VR_N == 3 ::
+        IF !Fcc_NUMEROS(2, 2) ::
+            ret 1;
+        ::EIF
+        Json $VR_CODIGO = Fcc_JSONARRAY();
+        Fcc_JSONPUSH($VR_CODIGO, Fcc_JSONFROMINT(Fcc_PARSEINT(Fcc_ARG(2), 10)));
+        ret Fcc_CONCLUIR(Fcc_DBEXEC($VR_B, "delete from cliente where codigo = ?", $VR_CODIGO), "Cliente excluido");
+    ::EIF
+    IF $VR_ACAO == "transferir" && $VR_N == 5 ::
+        IF !Fcc_NUMEROS(2, 4) ::
+            ret 1;
+        ::EIF
+        ret Fcc_TRANSFERIR($VR_B, Fcc_PARSEINT(Fcc_ARG(2), 10), Fcc_PARSEINT(Fcc_ARG(3), 10), Fcc_PARSEINT(Fcc_ARG(4), 10));
+    ::EIF
+    Fcc_USO();
+    ret 1;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_N = Fcc_ARGCOUNT();
+    IF $VR_N < 2 ::
+        Fcc_USO();
+        ret 1;
+    ::EIF
+    Json $VR_NADA;
+    Database $VR_B = Fcc_DBOPEN("sqlite", Fcc_ARG(0), 5000);
+    IF $VR_B == NULL ::
+        Psh >> "Erro do banco: " >> Fcc_DBERR() \L;
+        ret 1;
+    ::EIF
+    Int $VR_CODIGO = 1;
+    IF Fcc_DBEXEC($VR_B, "create table if not exists cliente(codigo integer primary key, nome text not null, email text not null unique, saldo integer not null check(saldo >= 0))", $VR_NADA) < 0 ::
+        Psh >> "Erro do banco: " >> Fcc_DBERR() \L;
+    ELSE ::
+        $VR_CODIGO = Fcc_EXECUTAR($VR_B, Fcc_ARG(1), $VR_N);
+    ::EIF
+    Fcc_DBCLOSE($VR_B);
+    ret $VR_CODIGO;
+::EFcc

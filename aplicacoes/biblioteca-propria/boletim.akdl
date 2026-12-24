@@ -1,0 +1,31 @@
+// Boletim escolar feito com a biblioteca ESCOLAR.
+//   boletim NOME NOTA1 NOTA2 NOTA3        pesos 2, 3 e 5
+CALL_LIB AKSYS;
+CALL_LIB AKCONVERT;
+CALL_LIB AKFORMAT;
+IMPORT_LIB "estatistica-escolar.akdl";
+
+Int Fcc_MAIN() ::
+    IF Fcc_ARGCOUNT() != 4 ::
+        Psh >> "Uso: boletim NOME NOTA1 NOTA2 NOTA3" \L;
+        ret 1;
+    ::EIF
+    Double $VR_NOTAS[3];
+    Double $VR_PESOS[3] = {2, 3, 5};
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < 3; $VR_I++ ::
+        Str $VR_TEXTO = Fcc_ARG($VR_I + 1);
+        IF !Fcc_CANDOUBLE($VR_TEXTO) ::
+            Psh >> "Nota invalida: " >> $VR_TEXTO \L;
+            ret 1;
+        ::EIF
+        $VR_NOTAS[$VR_I] = Double($VR_TEXTO);
+        IF $VR_NOTAS[$VR_I] < 0 || $VR_NOTAS[$VR_I] > 10 ::
+            Psh >> "A nota deve ficar entre 0 e 10: " >> $VR_TEXTO \L;
+            ret 1;
+        ::EIF
+    ::EFOR
+    Double $VR_MEDIA = Fcc_MEDIAPONDERADA($VR_NOTAS, $VR_PESOS);
+    Psh >> Fcc_NOMEPROPRIO(Fcc_ARG(0)) >> ": media " >> Fcc_FMTFIXED($VR_MEDIA, 2) >> ", conceito " >> Fcc_CONCEITO($VR_MEDIA) \L;
+    ret 0;
+::EFcc

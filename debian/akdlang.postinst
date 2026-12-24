@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+. /usr/share/debconf/confmodule
+
+if [ "$1" = configure ]; then
+    db_get akdlang/language
+    code=${RET%% *}
+    case "$code" in
+        en-US|pt-BR|es-ES|fr-FR|de-DE|ja-JP|zh-CN) ;;
+        *) code=en-US ;;
+    esac
+    # Only the installation. The files of the users stay as they are.
+    mkdir -p /etc/akdlang
+    file=/etc/akdlang/config
+    if [ -f "$file" ]; then
+        { grep -v '^language=' "$file" || true; echo "language=$code"; } > "$file.new"
+    else
+        cat > "$file.new" <<END
+# Language of the akdLang messages for every user of this computer.
+# To change it: sudo dpkg-reconfigure akdlang
+# Each user can choose another one: akdlangc config set language pt-BR
+language=$code
+END
+    fi
+    chmod 644 "$file.new"
+    mv "$file.new" "$file"
+fi
+db_stop
+
+#DEBHELPER#

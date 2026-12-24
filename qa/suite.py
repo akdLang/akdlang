@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """akdLang alpha.5 black-box QA. Python is required only for these tests."""
 import argparse, collections, json, math, os, pathlib, random, struct, subprocess, sys, tempfile, time, xml.etree.ElementTree as ET
+os.environ['AKDLANG_LANG'] = 'C'  # the tests check the reference texts
 if not __debug__:
     raise SystemExit("Execute sem -O/PYTHONOPTIMIZE: os testes usam assert.")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -1569,7 +1570,7 @@ runpy.run_path(str(ROOT/'qa/libraries.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/native.py'))['register'](case)
 sys.path.insert(0,str(ROOT/'qa/bibliotecas'))
 import servidores
-for name in ['textos','dados','rede','ciencia','sinais','exemplos']: runpy.run_path(str(ROOT/f'qa/bibliotecas/{name}.py'))['register'](case)
+for name in ['textos','matematica','dados','rede','ciencia','sinais','exemplos']: runpy.run_path(str(ROOT/f'qa/bibliotecas/{name}.py'))['register'](case)
 
 
 def shared(path,code,built={}):

@@ -1,3 +1,5 @@
+> Relatório da alpha.6.1, mantido como registro. Os resultados atuais estão no [catálogo de testes](docs/testes/README.md).
+
 # QA — Akade SE 0.1-alpha.6.1
 
 Resultados desta execução em Linux x86-64, não no computador do usuário. A extensão VS Code 0.1.13 permanece inalterada.

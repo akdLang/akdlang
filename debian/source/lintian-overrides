@@ -1,0 +1,5 @@
+# These files are written by hand. Some lines are long, and nothing generates them.
+akdlang source: source-is-missing [qa/*]
+# The runtime of the programs is linked here, and loads system libraries with
+# the C library that it was built with. dpkg-shlibdeps does not see it.
+akdlang source: package-depends-on-hardcoded-libc *

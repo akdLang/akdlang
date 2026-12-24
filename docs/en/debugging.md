@@ -1,0 +1,36 @@
+# Debugging and the VS Code extension
+
+Install the file made by `extensao/empacotar.sh`:
+
+```bash
+code --install-extension akdlang-0.9.101.vsix
+```
+
+The extension looks for `akdlangc` in the `PATH`. To use another one, set `akdlang.compilerPath`.
+
+## While you write
+
+- Colours, snippets, completion and the parameters of each function.
+- Errors are underlined while you type, with an explanation. **Ctrl+.** offers a correction for the common ones.
+- Hold the mouse over a name to see what it is. **F12** goes to its definition, also in an imported file.
+
+## Run and debug
+
+**Run File** and **Debug File** are at the top right of the editor. To debug:
+
+1. Click to the left of a line number, or press **F9**, to set a breakpoint.
+2. Choose **akdLang: Debug File**. The program stops at the first statement.
+3. **F5** continues, **F10** runs one line, **F11** goes into a function and **Shift+F11** leaves it.
+4. The local variables are in **Variables**.
+
+If the program reads with `Scn`, type `input 42` in the Debug Console while it runs, or use **akdLang: Send Input to Scn**.
+
+## Language of the messages
+
+Click the flag in the status bar, or use **akdLang: Select Message Language**. The names of the commands follow the language of VS Code itself.
+
+## Limits
+
+- Linux x86-64, in a trusted workspace.
+- The stack shows only the current function, and variables cannot be changed while the program is stopped.
+- To stop inside an imported file, the launch configuration needs `"modules": true`, which is the default.

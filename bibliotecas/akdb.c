@@ -121,9 +121,10 @@ typedef struct { Object o; size_t cols,rows,cap; char**name; JNode*cell; } DbRes
 static void pipe_hold(struct sigaction*old){struct sigaction s={.sa_handler=SIG_IGN};sigaction(SIGPIPE,&s,old);}
 static void pipe_free(const struct sigaction*old){sigaction(SIGPIPE,old,NULL);}
 static int db_fail(const char*text){
+ text=tr(text);
  size_t n=strlen(text);
  while(n&&(text[n-1]=='\n'||text[n-1]==' '))n--;
- if(!n){text="falha sem descricao do cliente do banco";n=strlen(text);}
+ if(!n){text=tr("falha sem descricao do cliente do banco");n=strlen(text);}
  lib_error(&db_error,"%.*s",(int)(n>500?500:n),text);
  return 0;
 }

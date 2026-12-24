@@ -8954,3 +8954,29 @@
 | [CT-8949](cenarios/CEN-444.md#ct-8949) | CEN-444 | sanitizers | `FALHAS bibliotecas compiladas invalidas (41 verificacoes)` |
 | [CT-8950](cenarios/CEN-444.md#ct-8950) | CEN-444 | sanitizers | `FALHAS dados para o depurador (10 verificacoes)` |
 | [CT-8951](cenarios/CEN-444.md#ct-8951) | CEN-444 | sanitizers | `FALHAS memoria do compilador` |
+| [CT-8952](cenarios/CEN-445.md#ct-8952) | CEN-445 | ampliada | `casas-decimais` |
+| [CT-8953](cenarios/CEN-445.md#ct-8953) | CEN-445 | ampliada | `casas-no-limite` |
+| [CT-8954](cenarios/CEN-445.md#ct-8954) | CEN-445 | ampliada | `inteiro-aceito` |
+| [CT-8955](cenarios/CEN-445.md#ct-8955) | CEN-445 | ampliada | `sem-zero-negativo` |
+| [CT-8956](cenarios/CEN-445.md#ct-8956) | CEN-445 | ampliada | `nao-finito-passa` |
+| [CT-8957](cenarios/CEN-445.md#ct-8957) | CEN-445 | ampliada | `concorda-com-o-texto` |
+| [CT-8958](cenarios/CEN-445.md#ct-8958) | CEN-445 | ampliada | `rejeita-casas-negativas` |
+| [CT-8959](cenarios/CEN-445.md#ct-8959) | CEN-445 | ampliada | `rejeita-casas-demais` |
+| [CT-8960](cenarios/CEN-445.md#ct-8960) | CEN-445 | ampliada | `nome-livre` |
+| [CT-8961](cenarios/CEN-445.md#ct-8961) | CEN-445 | ampliada | `pelo-nome-antigo-math` |
+| [CT-8962](cenarios/CEN-445.md#ct-8962) | CEN-445 | ampliada | `rejeita-sem-importar` |
+| [CT-8963](cenarios/CEN-445.md#ct-8963) | CEN-445 | ampliada | `rejeita-tipo` |
+| [CT-8964](cenarios/CEN-445.md#ct-8964) | CEN-445 | ampliada | `inversas` |
+| [CT-8965](cenarios/CEN-445.md#ct-8965) | CEN-445 | ampliada | `quadrantes` |
+| [CT-8966](cenarios/CEN-445.md#ct-8966) | CEN-445 | ampliada | `fora-do-dominio` |
+| [CT-8967](cenarios/CEN-445.md#ct-8967) | CEN-445 | ampliada | `dentro-de-metodo` |
+| [CT-8968](cenarios/CEN-445.md#ct-8968) | CEN-445 | ampliada | `rejeita-underflow-em-metodo` |
+| [CT-8969](cenarios/CEN-446.md#ct-8969) | CEN-446 | sanitizers | `FALHAS textos de terceiros (1 verificacoes)` |
+| [CT-8970](cenarios/CEN-446.md#ct-8970) | CEN-446 | sanitizers | `IDIOMAS catalogos (11 verificacoes)` |
+| [CT-8971](cenarios/CEN-446.md#ct-8971) | CEN-446 | sanitizers | `IDIOMAS ordem da escolha (16 verificacoes)` |
+| [CT-8972](cenarios/CEN-446.md#ct-8972) | CEN-446 | sanitizers | `IDIOMAS config (38 verificacoes)` |
+| [CT-8973](cenarios/CEN-446.md#ct-8973) | CEN-446 | sanitizers | `IDIOMAS ajuda, bibliotecas e versao (39 verificacoes)` |
+| [CT-8974](cenarios/CEN-446.md#ct-8974) | CEN-446 | sanitizers | `IDIOMAS erros do compilador (96 verificacoes)` |
+| [CT-8975](cenarios/CEN-446.md#ct-8975) | CEN-446 | sanitizers | `IDIOMAS erros dos programas (192 verificacoes)` |
+| [CT-8976](cenarios/CEN-446.md#ct-8976) | CEN-446 | sanitizers | `IDIOMAS mesmos resultados nos 7 idiomas (61 verificacoes)` |
+| [CT-8977](cenarios/CEN-446.md#ct-8977) | CEN-446 | sanitizers | `IDIOMAS exec e codigos de saida (22 verificacoes)` |
