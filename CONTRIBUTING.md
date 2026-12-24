@@ -52,7 +52,7 @@ Atualize as fichas, os índices, a [matriz de rastreabilidade](docs/testes/evide
 
 ## Integração contínua e reprodução
 
-O [workflow de qualidade](.github/workflows/qualidade.yml) executa o job **akdLang QA** em PRs para `develop`, incluindo aberturas, novos commits e reaberturas. O job usa o SHA de integração do evento. O arquivo `revisao.txt` identifica a base, a ponta do PR e o commit realmente testado. Confira os três ao revisar o artefato.
+O [workflow de qualidade](.github/workflows/qualidade.yml) executa o job **akdLang QA** em PRs para `develop` e `main`, incluindo aberturas, novos commits e reaberturas. O job usa o SHA de integração do evento. O arquivo `revisao.txt` identifica a base, a ponta do PR e o commit realmente testado. Confira os três ao revisar o artefato.
 
 Para reproduzir a campanha local, use Linux x86-64, Bash, GCC/G++, binutils, gcov, libgmp-dev, Python 3.12 e Node.js. Na raiz do repositório, com a referência da base atualizada, execute os comandos abaixo.
 
@@ -76,7 +76,9 @@ A aprovação integral não demonstra cobertura funcional completa. O revisor de
 
 O administrador deve exigir PR, aprovação independente da última mudança e verificação obrigatória **akdLang QA** do GitHub Actions em base atualizada. Invalide aprovações antigas, exija resolução das discussões, impeça pushes diretos não autorizados, force pushes e exclusão da branch. Aplique a regra também a administradores, sem exceções de contorno. Restrinja alterações nessas regras e exija revisão dos arquivos de CI. Confirme o bloqueio na configuração efetiva da branch.
 
-O workflow e o checklist sozinhos não impõem a proteção no servidor. Enquanto qualquer proteção obrigatória estiver indisponível, **não autorize o merge**. A política também requer uma pessoa elegível para revisar o trabalho do autor.
+O workflow e o checklist sozinhos não impõem a proteção no servidor. Sem uma proteção obrigatória ativa, **só faça o merge se o responsável registrar a exceção no PR**, com a proteção que falta e a revisão autorizada. A exceção não dispensa o CI aprovado, a revisão cruzada por IA nem a autorização do responsável. Quando a proteção estiver disponível para o repositório, ative-a, e esta exceção deixa de valer. A política também requer uma pessoa elegível para revisar o trabalho do autor; sem ela, vale a exceção descrita em [Como a revisão técnica acontece](#como-a-revisão-técnica-acontece).
+
+**Situação em 2026-12-24:** a `develop` não está protegida.
 
 ## Definition of Done
 
