@@ -22,6 +22,8 @@
 
 [Sprint 08 · IMPORT](docs/SPRINT-08.md) · [Exemplo](examples/import.akdl) · [Validação](docs/testes/import.md) · [LIB e IMPORT_LIB](docs/SPRINT-08.md#lib-e-import_lib) · [Exemplo](examples/biblioteca.akdl) · [Validação](docs/testes/lib.md) · [Bibliotecas .so](docs/SPRINT-08.md#bibliotecas-compiladas) · [Exemplo](examples/nativa.akdl) · [Validação](docs/testes/nativa.md)
 
+[Sprint 09 · Expansão do ecossistema](docs/SPRINT-09.md)
+
 [CORE-004 · Literais hexadecimais e binários](docs/CORE-004-O4.md) · [Exemplo](examples/literals.akdl) · [Validação](docs/testes/literals.md)
 
 [CORE-004 · Atribuições compostas](docs/CORE-004-O3.md) · [Exemplo](examples/compound.akdl) · [Validação](docs/testes/compound.md)

@@ -163,3 +163,11 @@ PASS: IMPORT structured diagnostics name the imported file
 PASS: IMPORT output never overwrites an imported file
 PASS: LIB diagnostics debug lines and output protection
 PASS: compiled library diagnostics debug lines and output protection
+PASS: MODULES relative imports and unsaved text
+PASS: MODULES open module and LIB without Fcc_MAIN
+PASS: MODULES error of an indirect module marks the IMPORT
+PASS: MODULES import errors and quick fix
+PASS: MODULES completion of imported names and fields
+PASS: MODULES completion of paths in IMPORT and IMPORT_LIB
+PASS: MODULES definition hover signature and refresh
+PASS: MODULES breakpoints and steps inside imported files

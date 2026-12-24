@@ -8259,3 +8259,11 @@
 | [CT-8254](cenarios/CEN-413.md#ct-8254) | CEN-413 | ampliada | `com-bibliotecas-nativas` |
 | [CT-8255](cenarios/CEN-413.md#ct-8255) | CEN-413 | ampliada | `erro-depois-da-chamada` |
 | [CT-8256](cenarios/CEN-414.md#ct-8256) | CEN-414 | editor | `compiled library diagnostics debug lines and output protection` |
+| [CT-8257](cenarios/CEN-437.md#ct-8257) | CEN-437 | editor | `MODULES relative imports and unsaved text` |
+| [CT-8258](cenarios/CEN-437.md#ct-8258) | CEN-437 | editor | `MODULES open module and LIB without Fcc_MAIN` |
+| [CT-8259](cenarios/CEN-437.md#ct-8259) | CEN-437 | editor | `MODULES error of an indirect module marks the IMPORT` |
+| [CT-8260](cenarios/CEN-437.md#ct-8260) | CEN-437 | editor | `MODULES import errors and quick fix` |
+| [CT-8261](cenarios/CEN-437.md#ct-8261) | CEN-437 | editor | `MODULES completion of imported names and fields` |
+| [CT-8262](cenarios/CEN-437.md#ct-8262) | CEN-437 | editor | `MODULES completion of paths in IMPORT and IMPORT_LIB` |
+| [CT-8263](cenarios/CEN-437.md#ct-8263) | CEN-437 | editor | `MODULES definition hover signature and refresh` |
+| [CT-8264](cenarios/CEN-437.md#ct-8264) | CEN-437 | editor | `MODULES breakpoints and steps inside imported files` |

@@ -74,7 +74,7 @@ O compilador recusa gravar o executável sobre um arquivo importado.
 
 - LIB/ELIB e IMPORT_LIB, que vieram na [entrega seguinte](#lib-e-import_lib), e interoperabilidade.
 - **Depurador:** com `--debug`, a execução para só nas linhas do arquivo principal e passa direto pelos módulos.
-- **Editor:** a validação ao vivo ainda não resolve IMPORT. Consulte o [TECH-006](backlog-tecnico.md).
+- **Editor:** a validação ao vivo resolve IMPORT desde a [Sprint 09](SPRINT-09.md#import-no-editor).
 
 ## Compatibilidade
 

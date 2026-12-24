@@ -22,13 +22,7 @@ Na etapa futura, investigar separadamente custo de consulta a fenv, ponte e mani
 
 ## TECH-006 · IMPORT no editor e no depurador
 
-Pendente. Adiado na [Sprint 08](SPRINT-08.md) com aprovação do responsável.
-
-- `qa/diagnostics.js` valida uma cópia do texto em uma pasta temporária. Um IMPORT relativo aparece como arquivo inexistente, embora a compilação normal funcione.
-- A validação de um módulo sem `Fcc_MAIN` aponta a falta dela.
-- O editor ainda não usa o campo `file` do `AKD_DIAG`, não sugere nomes importados e não completa `IMPORT`.
-- O protocolo de depuração transmite só o número da linha. Para parar em módulos, ele e o mapa `.lines` precisam indicar o arquivo.
-- `LIB` e `IMPORT_LIB` têm os mesmos limites. Um arquivo de LIB aberto no editor mostra o erro de que não é um programa.
+Resolvido na [Sprint 09](SPRINT-09.md#import-no-editor). A interface real do VS Code continua sem teste automatizado.
 
 ## TECH-007 · Extensões de IMPORT_LIB para bibliotecas compiladas
 

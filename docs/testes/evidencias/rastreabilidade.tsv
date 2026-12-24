@@ -8255,3 +8255,11 @@ CEN-413	CT-8253	cenarios/CEN-413.md#ct-8253	qa/native.py#L160	ampliada.txt#L8020
 CEN-413	CT-8254	cenarios/CEN-413.md#ct-8254	qa/native.py#L168	ampliada.txt#L8021	nativa.jsonl#L91
 CEN-413	CT-8255	cenarios/CEN-413.md#ct-8255	qa/native.py#L170	ampliada.txt#L8022	nativa.jsonl#L92
 CEN-414	CT-8256	cenarios/CEN-414.md#ct-8256	qa/test-tools.js#L325	editor.txt#L165	nativa.jsonl#L93
+CEN-437	CT-8257	cenarios/CEN-437.md#ct-8257	qa/test-modules.js#L24	editor.txt#L166	editor-modulos.jsonl#L1
+CEN-437	CT-8258	cenarios/CEN-437.md#ct-8258	qa/test-modules.js#L34	editor.txt#L167	editor-modulos.jsonl#L2
+CEN-437	CT-8259	cenarios/CEN-437.md#ct-8259	qa/test-modules.js#L45	editor.txt#L168	editor-modulos.jsonl#L3
+CEN-437	CT-8260	cenarios/CEN-437.md#ct-8260	qa/test-modules.js#L56	editor.txt#L169	editor-modulos.jsonl#L4
+CEN-437	CT-8261	cenarios/CEN-437.md#ct-8261	qa/test-modules.js#L81	editor.txt#L170	editor-modulos.jsonl#L5
+CEN-437	CT-8262	cenarios/CEN-437.md#ct-8262	qa/test-modules.js#L87	editor.txt#L171	editor-modulos.jsonl#L6
+CEN-437	CT-8263	cenarios/CEN-437.md#ct-8263	qa/test-modules.js#L101	editor.txt#L172	editor-modulos.jsonl#L7
+CEN-437	CT-8264	cenarios/CEN-437.md#ct-8264	qa/test-modules.js#L121	editor.txt#L173	editor-modulos.jsonl#L8

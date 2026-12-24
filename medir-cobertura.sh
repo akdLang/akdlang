@@ -228,6 +228,20 @@ expected=[(2,"string sem fechamento"), (3,"caractere nao reconhecido: @"), (4,"c
 if [(d["line"],d["message"]) for d in items]!=expected:
     raise SystemExit("Diagnósticos léxicos divergentes: "+repr(items))
 CHECK
+# Stops inside imported files, and an error in one of them seen from the editor.
+mkdir -p "$tmp/modulos"
+printf 'Int Fcc_BASE() ::\n ret 2;\n::EFcc\n' > "$tmp/modulos/base.akdl"
+printf 'IMPORT "base.akdl";\nInt Fcc_DOBRO(Int $VR_N) ::\n ret Fcc_BASE()*$VR_N;\n::EFcc\n' > "$tmp/modulos/util.akdl"
+printf 'IMPORT "util.akdl";\nInt Fcc_MAIN() ::\n Psh >> Fcc_DOBRO(4);\n ret 0;\n::EFcc\n' > "$tmp/modulos/main.akdl"
+"$tmp/akdlangc-cov" --debug "$tmp/modulos/main.akdl" -o "$tmp/modulos/main" > qa-results/cobertura/module-debug.log
+printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/modulos/main" 3<&0 4>qa-results/cobertura/module-debug.events > "$tmp/module-stdout"
+test "$(cat "$tmp/module-stdout")" = 8
+grep -q "Fcc_BASE.*/modulos/base\.akdl" qa-results/cobertura/module-debug.events
+printf 'Int Fcc_BASE() ::\n ret $VR_X;\n::EFcc\n' > "$tmp/modulos/base.akdl"
+rc=0
+"$tmp/akdlangc-cov" --check-editor "$tmp/modulos/main.akdl" < "$tmp/modulos/main.akdl" >qa-results/cobertura/module-invalid.log 2>&1 || rc=$?
+test "$rc" = 1
+grep -q '"token":"$VR_X".*"import":{"line":1,' qa-results/cobertura/module-invalid.log
 (cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cp akdlangc.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
