@@ -1,0 +1,20 @@
+// AKOPT: mínimo de uma função de duas variáveis.
+CALL_LIB AKOPT;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Double Fcc_CUSTO(Vector $VT_X) ::
+    ret ($VT_X[0] - 3)^2 + 2*($VT_X[1] + 1)^2 + 5;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Vector $VT_X0[2] = {0, 0};
+    Vector $VT_R[1];
+    $VT_R = Fcc_GRADMIN(Fcc_CUSTO, $VT_X0, 1e-6, 100);
+    IF Fcc_OPTCONVERGED() ::
+        Psh >> Fcc_FMTFIXED($VT_R[0], 4) >> " " >> Fcc_FMTFIXED($VT_R[1], 4) >> " custo " >> Fcc_FMTFIXED(Fcc_OPTVALUE(), 4) \L;
+    ELSE ::
+        Psh >> Fcc_OPTSTATUS() \L;
+    ::EIF
+    ret 0;
+::EFcc

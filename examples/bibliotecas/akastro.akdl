@@ -1,0 +1,13 @@
+// AKASTRO: período orbital e transferência entre duas órbitas da Terra.
+CALL_LIB AKASTRO;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Double $VR_GM = Fcc_BODYGM("terra");
+    Psh >> "periodo " >> Fcc_FMTFIXED(Fcc_ORBITPERIOD(6771000, $VR_GM)/60, 1) >> " min" \L;
+    Vector $VT_H[1];
+    $VT_H = Fcc_HOHMANN(6771000, 42164000, $VR_GM);
+    Psh >> "impulsos " >> Fcc_FMTFIXED($VT_H[0], 0) >> " e " >> Fcc_FMTFIXED($VT_H[1], 0) >> " m/s" \L;
+    ret 0;
+::EFcc

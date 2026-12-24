@@ -2,6 +2,8 @@
    use a compiled library (.so). The base runtime is included unchanged. */
 #include "runtime.c"
 #include <dlfcn.h>
+// glibc 2.38 has another fmod. This one is also in the older versions.
+__asm__(".symver fmod,fmod@GLIBC_2.2.5");
 
 // Addresses in the order that the compiler assigned to the functions.
 void **ak_native_functions;

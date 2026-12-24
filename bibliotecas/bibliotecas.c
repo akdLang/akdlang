@@ -185,6 +185,12 @@ static uint64_t finite_out(Mat*m,const char*lib){for(size_t i=0;i<m->r*m->c;i++)
 #include "akjson.c"
 #include "akcsv.c"
 #include "aksys.c"
+#include "akgeomath.c"
+#include "akunit.c"
+#include "akphys.c"
+#include "akastro.c"
+#include "akopt.c"
+#include "akode.c"
 
 typedef struct { uint64_t (*function)(const uint64_t*); const char *ret,*args; } LibEntry;
 static const LibEntry lib_table[]={

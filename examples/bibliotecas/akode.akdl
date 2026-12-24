@@ -1,0 +1,24 @@
+// AKODE: resfriamento de um café e um oscilador.
+CALL_LIB AKODE;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Double Fcc_CAFE(Double $VR_T, Double $VR_Y) ::
+    ret -0.1*($VR_Y - 25);
+::EFcc
+
+Vector Fcc_MOLA(Double $VR_T, Vector $VT_Y) ::
+    Vector $VT_D[2];
+    $VT_D[0] = $VT_Y[1];
+    $VT_D[1] = -$VT_Y[0];
+    ret $VT_D;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ODERK4(Fcc_CAFE, 0, 90, 10, 100), 4) >> " graus" \L;
+    Vector $VT_Y0[2] = {1, 0};
+    Vector $VT_Y[1];
+    $VT_Y = Fcc_ODEADAPT(Fcc_MOLA, 0, $VT_Y0, 3, 1e-9, 1000);
+    Psh >> Fcc_FMTFIXED($VT_Y[0], 6) \L;
+    ret 0;
+::EFcc

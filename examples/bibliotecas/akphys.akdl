@@ -1,0 +1,12 @@
+// AKPHYS: lançamento oblíquo e queda com arrasto, em unidades do SI.
+CALL_LIB AKPHYS;
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Double $VR_G = 9.80665;
+    Psh >> "alcance " >> Fcc_FMTFIXED(Fcc_LAUNCHRANGE(20, PI/4, $VR_G), 2) >> " m" \L;
+    Psh >> "velocidade terminal " >> Fcc_FMTFIXED(Fcc_TERMINALSPEED(80, $VR_G, 1.225, 1, 0.7), 1) >> " m/s" \L;
+    Psh >> "c = " >> Fcc_PHYSCONST("c") >> " m/s" \L;
+    ret 0;
+::EFcc

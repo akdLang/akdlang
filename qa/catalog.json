@@ -2721,6 +2721,1900 @@
     "description": "Motivo da última falha"
   },
   {
+    "name": "Fcc_DEG2RAD",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Graus"
+    ],
+    "description": "Graus para radianos"
+  },
+  {
+    "name": "Fcc_RAD2DEG",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Radianos"
+    ],
+    "description": "Radianos para graus"
+  },
+  {
+    "name": "Fcc_WRAPANGLE",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Mesmo ângulo entre -PI e PI"
+  },
+  {
+    "name": "Fcc_POINT2",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y"
+    ],
+    "description": "Ponto do plano"
+  },
+  {
+    "name": "Fcc_POINT3",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y",
+      "Double Z"
+    ],
+    "description": "Ponto do espaço"
+  },
+  {
+    "name": "Fcc_DISTANCE",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector A",
+      "Vector B"
+    ],
+    "description": "Distância entre pontos"
+  },
+  {
+    "name": "Fcc_MIDPOINT",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector A",
+      "Vector B"
+    ],
+    "description": "Ponto médio"
+  },
+  {
+    "name": "Fcc_ANGLEBETWEEN",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector U",
+      "Vector V"
+    ],
+    "description": "Ângulo entre dois vetores, de 0 a PI"
+  },
+  {
+    "name": "Fcc_LINEDIST",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector Ponto",
+      "Vector A",
+      "Vector B"
+    ],
+    "description": "Distância até a reta por A e B"
+  },
+  {
+    "name": "Fcc_SEGMENTDIST",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector Ponto",
+      "Vector A",
+      "Vector B"
+    ],
+    "description": "Distância até o segmento de A a B"
+  },
+  {
+    "name": "Fcc_PLANE",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C"
+    ],
+    "description": "Plano por três pontos: normal unitária e deslocamento"
+  },
+  {
+    "name": "Fcc_PLANEDIST",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector Ponto",
+      "Vector Plano"
+    ],
+    "description": "Distância até o plano"
+  },
+  {
+    "name": "Fcc_LINEPLANE",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector Plano"
+    ],
+    "description": "Encontro da reta com o plano"
+  },
+  {
+    "name": "Fcc_PARALLEL",
+    "lib": "AKGEOMATH",
+    "ret": "Bool",
+    "args": [
+      "Vector U",
+      "Vector V"
+    ],
+    "description": "Informa se os vetores são paralelos"
+  },
+  {
+    "name": "Fcc_LINECROSS",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C",
+      "Vector D"
+    ],
+    "description": "Encontro das retas AB e CD no plano"
+  },
+  {
+    "name": "Fcc_SEGMENTCROSS",
+    "lib": "AKGEOMATH",
+    "ret": "Bool",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C",
+      "Vector D"
+    ],
+    "description": "Informa se os segmentos AB e CD se tocam"
+  },
+  {
+    "name": "Fcc_CIRCLEHITS",
+    "lib": "AKGEOMATH",
+    "ret": "Int",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector Centro",
+      "Double Raio"
+    ],
+    "description": "Quantidade de encontros da reta com a circunferência ou esfera"
+  },
+  {
+    "name": "Fcc_LINECIRCLE",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector Centro",
+      "Double Raio"
+    ],
+    "description": "Encontros da reta com a circunferência ou esfera, um por linha"
+  },
+  {
+    "name": "Fcc_CIRCLEAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio"
+    ],
+    "description": "Área do círculo"
+  },
+  {
+    "name": "Fcc_CIRCLELENGTH",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio"
+    ],
+    "description": "Comprimento da circunferência"
+  },
+  {
+    "name": "Fcc_SECTORAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Angulo"
+    ],
+    "description": "Área do setor circular"
+  },
+  {
+    "name": "Fcc_ELLIPSEAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double SemieixoA",
+      "Double SemieixoB"
+    ],
+    "description": "Área da elipse"
+  },
+  {
+    "name": "Fcc_TRAPAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double BaseMaior",
+      "Double BaseMenor",
+      "Double Altura"
+    ],
+    "description": "Área do trapézio"
+  },
+  {
+    "name": "Fcc_HERON",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double A",
+      "Double B",
+      "Double C"
+    ],
+    "description": "Área do triângulo pelos lados"
+  },
+  {
+    "name": "Fcc_TRIANGLEAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C"
+    ],
+    "description": "Área do triângulo pelos vértices"
+  },
+  {
+    "name": "Fcc_POLYGONAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Matrix Vertices"
+    ],
+    "description": "Área do polígono simples, com um vértice por linha"
+  },
+  {
+    "name": "Fcc_POLYGONLENGTH",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Matrix Vertices"
+    ],
+    "description": "Perímetro do polígono"
+  },
+  {
+    "name": "Fcc_POLYGONCENTER",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Matrix Vertices"
+    ],
+    "description": "Centroide do polígono"
+  },
+  {
+    "name": "Fcc_INPOLYGON",
+    "lib": "AKGEOMATH",
+    "ret": "Bool",
+    "args": [
+      "Matrix Vertices",
+      "Vector Ponto"
+    ],
+    "description": "Informa se o ponto está no polígono ou na borda"
+  },
+  {
+    "name": "Fcc_SPHEREAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio"
+    ],
+    "description": "Superfície da esfera"
+  },
+  {
+    "name": "Fcc_SPHEREVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio"
+    ],
+    "description": "Volume da esfera"
+  },
+  {
+    "name": "Fcc_CYLINDERAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Altura"
+    ],
+    "description": "Superfície total do cilindro"
+  },
+  {
+    "name": "Fcc_CYLINDERVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Altura"
+    ],
+    "description": "Volume do cilindro"
+  },
+  {
+    "name": "Fcc_CONEAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Altura"
+    ],
+    "description": "Superfície total do cone"
+  },
+  {
+    "name": "Fcc_CONEVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Altura"
+    ],
+    "description": "Volume do cone"
+  },
+  {
+    "name": "Fcc_BOXAREA",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double A",
+      "Double B",
+      "Double C"
+    ],
+    "description": "Superfície do paralelepípedo"
+  },
+  {
+    "name": "Fcc_BOXVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double A",
+      "Double B",
+      "Double C"
+    ],
+    "description": "Volume do paralelepípedo"
+  },
+  {
+    "name": "Fcc_PYRAMIDVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double AreaBase",
+      "Double Altura"
+    ],
+    "description": "Volume da pirâmide"
+  },
+  {
+    "name": "Fcc_TETRAVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Vector A",
+      "Vector B",
+      "Vector C",
+      "Vector D"
+    ],
+    "description": "Volume do tetraedro"
+  },
+  {
+    "name": "Fcc_TORUSVOLUME",
+    "lib": "AKGEOMATH",
+    "ret": "Double",
+    "args": [
+      "Double RaioMaior",
+      "Double RaioTubo"
+    ],
+    "description": "Volume do toro"
+  },
+  {
+    "name": "Fcc_POLAR2CART",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double R",
+      "Double Teta"
+    ],
+    "description": "Polares para cartesianas"
+  },
+  {
+    "name": "Fcc_CART2POLAR",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y"
+    ],
+    "description": "Cartesianas para polares"
+  },
+  {
+    "name": "Fcc_SPHERE2CART",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double R",
+      "Double Polar",
+      "Double Azimute"
+    ],
+    "description": "Esféricas para cartesianas. O ângulo polar parte do eixo z"
+  },
+  {
+    "name": "Fcc_CART2SPHERE",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y",
+      "Double Z"
+    ],
+    "description": "Cartesianas para esféricas"
+  },
+  {
+    "name": "Fcc_CYL2CART",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double R",
+      "Double Teta",
+      "Double Z"
+    ],
+    "description": "Cilíndricas para cartesianas"
+  },
+  {
+    "name": "Fcc_CART2CYL",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Double X",
+      "Double Y",
+      "Double Z"
+    ],
+    "description": "Cartesianas para cilíndricas"
+  },
+  {
+    "name": "Fcc_ROT2",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Rotação do plano"
+  },
+  {
+    "name": "Fcc_ROTX",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Rotação em torno de x"
+  },
+  {
+    "name": "Fcc_ROTY",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Rotação em torno de y"
+  },
+  {
+    "name": "Fcc_ROTZ",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Angulo"
+    ],
+    "description": "Rotação em torno de z"
+  },
+  {
+    "name": "Fcc_ROTAXIS",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Vector Eixo",
+      "Double Angulo"
+    ],
+    "description": "Rotação em torno de um eixo"
+  },
+  {
+    "name": "Fcc_ROTEULER",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double Guinada",
+      "Double Arfagem",
+      "Double Rolagem"
+    ],
+    "description": "Rotação Rz Ry Rx"
+  },
+  {
+    "name": "Fcc_SCALEMATRIX",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Double X",
+      "Double Y",
+      "Double Z"
+    ],
+    "description": "Escala por eixo"
+  },
+  {
+    "name": "Fcc_AFFINE",
+    "lib": "AKGEOMATH",
+    "ret": "Matrix",
+    "args": [
+      "Matrix Matriz",
+      "Vector Translacao"
+    ],
+    "description": "Transformação 4x4: matriz 3x3 e depois translação"
+  },
+  {
+    "name": "Fcc_TRANSFORM",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Matrix Matriz",
+      "Vector Ponto"
+    ],
+    "description": "Aplica a transformação 2x2, 3x3 ou 4x4"
+  },
+  {
+    "name": "Fcc_QUATAXIS",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector Eixo",
+      "Double Angulo"
+    ],
+    "description": "Quaternion [w, x, y, z] da rotação"
+  },
+  {
+    "name": "Fcc_QUATMUL",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector P",
+      "Vector Q"
+    ],
+    "description": "Produto de quaternions: primeiro Q, depois P"
+  },
+  {
+    "name": "Fcc_QUATROTATE",
+    "lib": "AKGEOMATH",
+    "ret": "Vector",
+    "args": [
+      "Vector Quaternion",
+      "Vector Ponto"
+    ],
+    "description": "Gira o ponto"
+  },
+  {
+    "name": "Fcc_UNITCONVERT",
+    "lib": "AKUNIT",
+    "ret": "Double",
+    "args": [
+      "Double Valor",
+      "Str De",
+      "Str Para"
+    ],
+    "description": "Converte entre unidades da mesma grandeza"
+  },
+  {
+    "name": "Fcc_UNITCOMPATIBLE",
+    "lib": "AKUNIT",
+    "ret": "Bool",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "Informa se as unidades medem a mesma grandeza"
+  },
+  {
+    "name": "Fcc_UNITVALID",
+    "lib": "AKUNIT",
+    "ret": "Bool",
+    "args": [
+      "Str Unidade"
+    ],
+    "description": "Informa se a unidade é reconhecida"
+  },
+  {
+    "name": "Fcc_UNITFACTOR",
+    "lib": "AKUNIT",
+    "ret": "Double",
+    "args": [
+      "Str Unidade"
+    ],
+    "description": "Valor da unidade no SI"
+  },
+  {
+    "name": "Fcc_UNITDIMENSION",
+    "lib": "AKUNIT",
+    "ret": "Str",
+    "args": [
+      "Str Unidade"
+    ],
+    "description": "Unidades de base do SI, como m*kg*s^-2"
+  },
+  {
+    "name": "Fcc_UNITERR",
+    "lib": "AKUNIT",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última unidade inválida"
+  },
+  {
+    "name": "Fcc_PHYSCONST",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Str Nome"
+    ],
+    "description": "Constante CODATA 2022: c, G, h, hbar, k, e, NA, R, F, eps0, mu0, sigma, wien, me, mp, mn, u, a0, Rinf, alpha, g ou atm"
+  },
+  {
+    "name": "Fcc_POSITIONAT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double X0",
+      "Double V0",
+      "Double A",
+      "Double T"
+    ],
+    "description": "Posição no movimento uniformemente variado"
+  },
+  {
+    "name": "Fcc_VELOCITYAT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V0",
+      "Double A",
+      "Double T"
+    ],
+    "description": "Velocidade no movimento uniformemente variado"
+  },
+  {
+    "name": "Fcc_TORRICELLI",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V0",
+      "Double A",
+      "Double Deslocamento"
+    ],
+    "description": "Velocidade depois do deslocamento"
+  },
+  {
+    "name": "Fcc_LAUNCHRANGE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V",
+      "Double Angulo",
+      "Double G"
+    ],
+    "description": "Alcance do lançamento sem arrasto"
+  },
+  {
+    "name": "Fcc_LAUNCHHEIGHT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V",
+      "Double Angulo",
+      "Double G"
+    ],
+    "description": "Altura máxima do lançamento"
+  },
+  {
+    "name": "Fcc_LAUNCHTIME",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double V",
+      "Double Angulo",
+      "Double G"
+    ],
+    "description": "Tempo de voo do lançamento"
+  },
+  {
+    "name": "Fcc_LAUNCHAT",
+    "lib": "AKPHYS",
+    "ret": "Vector",
+    "args": [
+      "Double V",
+      "Double Angulo",
+      "Double G",
+      "Double T"
+    ],
+    "description": "Posição [x, y] do lançamento"
+  },
+  {
+    "name": "Fcc_FORCE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double Aceleracao"
+    ],
+    "description": "Força resultante, ou peso com a gravidade"
+  },
+  {
+    "name": "Fcc_FRICTION",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Coeficiente",
+      "Double Normal"
+    ],
+    "description": "Força de atrito"
+  },
+  {
+    "name": "Fcc_INCLINE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Angulo",
+      "Double Atrito",
+      "Double G"
+    ],
+    "description": "Aceleração no plano inclinado"
+  },
+  {
+    "name": "Fcc_MOMENTUM",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double Velocidade"
+    ],
+    "description": "Quantidade de movimento"
+  },
+  {
+    "name": "Fcc_SPRINGFORCE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double K",
+      "Double Deformacao"
+    ],
+    "description": "Força da mola"
+  },
+  {
+    "name": "Fcc_DRAG",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Densidade",
+      "Double Velocidade",
+      "Double Coeficiente",
+      "Double Area"
+    ],
+    "description": "Arrasto quadrático"
+  },
+  {
+    "name": "Fcc_TERMINALSPEED",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double G",
+      "Double Densidade",
+      "Double Coeficiente",
+      "Double Area"
+    ],
+    "description": "Velocidade terminal"
+  },
+  {
+    "name": "Fcc_ELASTIC",
+    "lib": "AKPHYS",
+    "ret": "Vector",
+    "args": [
+      "Double M1",
+      "Double V1",
+      "Double M2",
+      "Double V2"
+    ],
+    "description": "Velocidades depois do choque elástico"
+  },
+  {
+    "name": "Fcc_INELASTIC",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double M1",
+      "Double V1",
+      "Double M2",
+      "Double V2"
+    ],
+    "description": "Velocidade depois do choque totalmente inelástico"
+  },
+  {
+    "name": "Fcc_KINETIC",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double Velocidade"
+    ],
+    "description": "Energia cinética"
+  },
+  {
+    "name": "Fcc_POTENTIAL",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double G",
+      "Double Altura"
+    ],
+    "description": "Energia potencial gravitacional"
+  },
+  {
+    "name": "Fcc_SPRINGENERGY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double K",
+      "Double Deformacao"
+    ],
+    "description": "Energia elástica"
+  },
+  {
+    "name": "Fcc_MASSENERGY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa"
+    ],
+    "description": "Energia de repouso"
+  },
+  {
+    "name": "Fcc_WORK",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Forca",
+      "Double Deslocamento",
+      "Double Angulo"
+    ],
+    "description": "Trabalho"
+  },
+  {
+    "name": "Fcc_POWER",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Trabalho",
+      "Double Tempo"
+    ],
+    "description": "Potência média"
+  },
+  {
+    "name": "Fcc_GRAVITY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double M1",
+      "Double M2",
+      "Double Distancia"
+    ],
+    "description": "Força gravitacional"
+  },
+  {
+    "name": "Fcc_GRAVFIELD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double Distancia"
+    ],
+    "description": "Campo gravitacional"
+  },
+  {
+    "name": "Fcc_GRAVENERGY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double M1",
+      "Double M2",
+      "Double Distancia"
+    ],
+    "description": "Energia potencial entre duas massas"
+  },
+  {
+    "name": "Fcc_CENTRIPETAL",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Velocidade",
+      "Double Raio"
+    ],
+    "description": "Aceleração centrípeta"
+  },
+  {
+    "name": "Fcc_ANGULARSPEED",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Periodo"
+    ],
+    "description": "Velocidade angular"
+  },
+  {
+    "name": "Fcc_SPRINGPERIOD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double K"
+    ],
+    "description": "Período do oscilador"
+  },
+  {
+    "name": "Fcc_PENDULUMPERIOD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Comprimento",
+      "Double G"
+    ],
+    "description": "Período do pêndulo em pequenas oscilações"
+  },
+  {
+    "name": "Fcc_HYDROSTATIC",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double P0",
+      "Double Densidade",
+      "Double G",
+      "Double Profundidade"
+    ],
+    "description": "Pressão no líquido"
+  },
+  {
+    "name": "Fcc_BUOYANCY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Densidade",
+      "Double Volume",
+      "Double G"
+    ],
+    "description": "Empuxo"
+  },
+  {
+    "name": "Fcc_IDEALGAS",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Mols",
+      "Double Temperatura",
+      "Double Volume"
+    ],
+    "description": "Pressão do gás ideal"
+  },
+  {
+    "name": "Fcc_HEAT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Massa",
+      "Double CalorEspecifico",
+      "Double Variacao"
+    ],
+    "description": "Calor sensível"
+  },
+  {
+    "name": "Fcc_EXPANSION",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Comprimento",
+      "Double Coeficiente",
+      "Double Variacao"
+    ],
+    "description": "Comprimento depois da dilatação"
+  },
+  {
+    "name": "Fcc_CARNOT",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Quente",
+      "Double Fria"
+    ],
+    "description": "Rendimento máximo entre temperaturas absolutas"
+  },
+  {
+    "name": "Fcc_CONDUCTION",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Condutividade",
+      "Double Area",
+      "Double Variacao",
+      "Double Espessura"
+    ],
+    "description": "Fluxo de calor"
+  },
+  {
+    "name": "Fcc_RADIATION",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Emissividade",
+      "Double Area",
+      "Double Temperatura"
+    ],
+    "description": "Potência irradiada"
+  },
+  {
+    "name": "Fcc_GASSPEED",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Temperatura",
+      "Double MassaMolar"
+    ],
+    "description": "Velocidade média quadrática"
+  },
+  {
+    "name": "Fcc_ADIABATIC",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double P1",
+      "Double V1",
+      "Double V2",
+      "Double Gama"
+    ],
+    "description": "Pressão depois da transformação adiabática"
+  },
+  {
+    "name": "Fcc_ISOTHERMALWORK",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Mols",
+      "Double Temperatura",
+      "Double V1",
+      "Double V2"
+    ],
+    "description": "Trabalho do gás na transformação isotérmica"
+  },
+  {
+    "name": "Fcc_ENTROPY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Calor",
+      "Double Temperatura"
+    ],
+    "description": "Variação de entropia"
+  },
+  {
+    "name": "Fcc_COULOMB",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Q1",
+      "Double Q2",
+      "Double Distancia"
+    ],
+    "description": "Força elétrica. Positiva na repulsão"
+  },
+  {
+    "name": "Fcc_ELECTRICFIELD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Carga",
+      "Double Distancia"
+    ],
+    "description": "Campo elétrico"
+  },
+  {
+    "name": "Fcc_ELECTRICPOTENTIAL",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Carga",
+      "Double Distancia"
+    ],
+    "description": "Potencial elétrico"
+  },
+  {
+    "name": "Fcc_OHM",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Resistencia",
+      "Double Corrente"
+    ],
+    "description": "Tensão"
+  },
+  {
+    "name": "Fcc_JOULE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Resistencia",
+      "Double Corrente"
+    ],
+    "description": "Potência dissipada"
+  },
+  {
+    "name": "Fcc_RSERIES",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Vector Resistencias"
+    ],
+    "description": "Resistência em série"
+  },
+  {
+    "name": "Fcc_RPARALLEL",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Vector Resistencias"
+    ],
+    "description": "Resistência em paralelo"
+  },
+  {
+    "name": "Fcc_CAPENERGY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Capacitancia",
+      "Double Tensao"
+    ],
+    "description": "Energia do capacitor"
+  },
+  {
+    "name": "Fcc_PLATECAP",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Permissividade",
+      "Double Area",
+      "Double Distancia"
+    ],
+    "description": "Capacitância de placas paralelas"
+  },
+  {
+    "name": "Fcc_CAPCHARGE",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double R",
+      "Double C",
+      "Double Tensao",
+      "Double T"
+    ],
+    "description": "Tensão do capacitor em carga"
+  },
+  {
+    "name": "Fcc_WIREFIELD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Corrente",
+      "Double Distancia"
+    ],
+    "description": "Campo magnético do fio reto"
+  },
+  {
+    "name": "Fcc_SOLENOIDFIELD",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double EspirasPorMetro",
+      "Double Corrente"
+    ],
+    "description": "Campo magnético do solenoide"
+  },
+  {
+    "name": "Fcc_FARADAY",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Espiras",
+      "Double VariacaoFluxo",
+      "Double Tempo"
+    ],
+    "description": "Força eletromotriz induzida"
+  },
+  {
+    "name": "Fcc_LORENTZ",
+    "lib": "AKPHYS",
+    "ret": "Vector",
+    "args": [
+      "Double Carga",
+      "Vector E",
+      "Vector V",
+      "Vector B"
+    ],
+    "description": "Força sobre a carga"
+  },
+  {
+    "name": "Fcc_PHOTON",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Frequencia"
+    ],
+    "description": "Energia do fóton"
+  },
+  {
+    "name": "Fcc_WAVELENGTH",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Velocidade",
+      "Double Frequencia"
+    ],
+    "description": "Comprimento de onda"
+  },
+  {
+    "name": "Fcc_LORENTZFACTOR",
+    "lib": "AKPHYS",
+    "ret": "Double",
+    "args": [
+      "Double Velocidade"
+    ],
+    "description": "Fator de Lorentz"
+  },
+  {
+    "name": "Fcc_BODYGM",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Str Corpo"
+    ],
+    "description": "Parâmetro gravitacional: sol, mercurio, venus, terra, lua, marte, jupiter, saturno, urano ou netuno"
+  },
+  {
+    "name": "Fcc_BODYMASS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Str Corpo"
+    ],
+    "description": "Massa"
+  },
+  {
+    "name": "Fcc_BODYRADIUS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Str Corpo"
+    ],
+    "description": "Raio médio"
+  },
+  {
+    "name": "Fcc_BODYAXIS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Str Corpo"
+    ],
+    "description": "Semieixo maior da órbita"
+  },
+  {
+    "name": "Fcc_PARALLAX",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Segundos"
+    ],
+    "description": "Distância em parsecs pela paralaxe em segundos de arco"
+  },
+  {
+    "name": "Fcc_MAGDIST",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Aparente",
+      "Double Absoluta"
+    ],
+    "description": "Distância em parsecs pelas magnitudes"
+  },
+  {
+    "name": "Fcc_ABSMAG",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Aparente",
+      "Double Parsecs"
+    ],
+    "description": "Magnitude absoluta"
+  },
+  {
+    "name": "Fcc_REDSHIFTSPEED",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Z"
+    ],
+    "description": "Velocidade radial relativística"
+  },
+  {
+    "name": "Fcc_ORBITPERIOD",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double GM"
+    ],
+    "description": "Período orbital"
+  },
+  {
+    "name": "Fcc_ORBITSPEED",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double GM"
+    ],
+    "description": "Velocidade da órbita circular"
+  },
+  {
+    "name": "Fcc_ESCAPESPEED",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double GM"
+    ],
+    "description": "Velocidade de escape"
+  },
+  {
+    "name": "Fcc_VISVIVA",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Semieixo",
+      "Double GM"
+    ],
+    "description": "Velocidade em um ponto da órbita"
+  },
+  {
+    "name": "Fcc_ORBITAXIS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Periodo",
+      "Double GM"
+    ],
+    "description": "Semieixo maior pelo período"
+  },
+  {
+    "name": "Fcc_PERIAPSIS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double Excentricidade"
+    ],
+    "description": "Menor distância"
+  },
+  {
+    "name": "Fcc_APOAPSIS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double Excentricidade"
+    ],
+    "description": "Maior distância"
+  },
+  {
+    "name": "Fcc_SYNODIC",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double T1",
+      "Double T2"
+    ],
+    "description": "Período sinódico"
+  },
+  {
+    "name": "Fcc_HILL",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double Excentricidade",
+      "Double Massa",
+      "Double MassaCentral"
+    ],
+    "description": "Raio da esfera de Hill"
+  },
+  {
+    "name": "Fcc_ROCHE",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Raio",
+      "Double Densidade",
+      "Double DensidadeSatelite"
+    ],
+    "description": "Limite de Roche do satélite rígido"
+  },
+  {
+    "name": "Fcc_SCHWARZSCHILD",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Massa"
+    ],
+    "description": "Raio de Schwarzschild"
+  },
+  {
+    "name": "Fcc_KEPLER",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double AnomaliaMedia",
+      "Double Excentricidade"
+    ],
+    "description": "Anomalia excêntrica"
+  },
+  {
+    "name": "Fcc_TRUEANOMALY",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double AnomaliaExcentrica",
+      "Double Excentricidade"
+    ],
+    "description": "Anomalia verdadeira"
+  },
+  {
+    "name": "Fcc_MEANANOMALY",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Tempo",
+      "Double Periodo"
+    ],
+    "description": "Anomalia média desde o periastro"
+  },
+  {
+    "name": "Fcc_ORBITRADIUS",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Semieixo",
+      "Double Excentricidade",
+      "Double AnomaliaVerdadeira"
+    ],
+    "description": "Distância ao foco"
+  },
+  {
+    "name": "Fcc_HOHMANN",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double R1",
+      "Double R2",
+      "Double GM"
+    ],
+    "description": "Duas variações de velocidade e o tempo da transferência"
+  },
+  {
+    "name": "Fcc_ORBITSTATE",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Vector Elementos",
+      "Double GM"
+    ],
+    "description": "Posição e velocidade a partir de [a, e, i, nodo, argumento, anomalia]"
+  },
+  {
+    "name": "Fcc_ORBITELEMENTS",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Vector Estado",
+      "Double GM"
+    ],
+    "description": "Elementos orbitais a partir da posição e velocidade"
+  },
+  {
+    "name": "Fcc_JULIANDATE",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double SegundosUnix"
+    ],
+    "description": "Data juliana"
+  },
+  {
+    "name": "Fcc_SIDEREAL",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double DataJuliana",
+      "Double Longitude"
+    ],
+    "description": "Tempo sideral médio local em radianos"
+  },
+  {
+    "name": "Fcc_EQ2ECL",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Ascensao",
+      "Double Declinacao"
+    ],
+    "description": "Equatoriais para eclípticas J2000"
+  },
+  {
+    "name": "Fcc_ECL2EQ",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Longitude",
+      "Double Latitude"
+    ],
+    "description": "Eclípticas para equatoriais J2000"
+  },
+  {
+    "name": "Fcc_EQ2GAL",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Ascensao",
+      "Double Declinacao"
+    ],
+    "description": "Equatoriais para galácticas"
+  },
+  {
+    "name": "Fcc_GAL2EQ",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Longitude",
+      "Double Latitude"
+    ],
+    "description": "Galácticas para equatoriais"
+  },
+  {
+    "name": "Fcc_EQ2HOR",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Ascensao",
+      "Double Declinacao",
+      "Double Latitude",
+      "Double TempoSideral"
+    ],
+    "description": "Azimute, do norte para leste, e altura"
+  },
+  {
+    "name": "Fcc_HOR2EQ",
+    "lib": "AKASTRO",
+    "ret": "Vector",
+    "args": [
+      "Double Azimute",
+      "Double Altura",
+      "Double Latitude",
+      "Double TempoSideral"
+    ],
+    "description": "Ascensão reta e declinação"
+  },
+  {
+    "name": "Fcc_SKYDIST",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double A1",
+      "Double D1",
+      "Double A2",
+      "Double D2"
+    ],
+    "description": "Separação angular"
+  },
+  {
+    "name": "Fcc_HMS2RAD",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Horas",
+      "Double Minutos",
+      "Double Segundos"
+    ],
+    "description": "Ascensão reta em radianos"
+  },
+  {
+    "name": "Fcc_DMS2RAD",
+    "lib": "AKASTRO",
+    "ret": "Double",
+    "args": [
+      "Double Graus",
+      "Double Minutos",
+      "Double Segundos"
+    ],
+    "description": "Ângulo em radianos. O sinal é o dos graus"
+  },
+  {
+    "name": "Fcc_MINIMIZE1",
+    "lib": "AKOPT",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double) Funcao",
+      "Double A",
+      "Double B",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo no intervalo pelo método de Brent"
+  },
+  {
+    "name": "Fcc_MAXIMIZE1",
+    "lib": "AKOPT",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double) Funcao",
+      "Double A",
+      "Double B",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Máximo no intervalo pelo método de Brent"
+  },
+  {
+    "name": "Fcc_GOLDEN",
+    "lib": "AKOPT",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double) Funcao",
+      "Double A",
+      "Double B",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo no intervalo pela seção áurea"
+  },
+  {
+    "name": "Fcc_MINIMIZE",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "Vector Inicio",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo sem derivadas pelo método de Nelder-Mead"
+  },
+  {
+    "name": "Fcc_MAXIMIZE",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "Vector Inicio",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Máximo sem derivadas pelo método de Nelder-Mead"
+  },
+  {
+    "name": "Fcc_GRADMIN",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "Vector Inicio",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo por BFGS com gradiente numérico"
+  },
+  {
+    "name": "Fcc_GRADMINWITH",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "FBACK Vector(Vector) Gradiente",
+      "Vector Inicio",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Mínimo por BFGS com o gradiente do programa"
+  },
+  {
+    "name": "Fcc_GRADIENT",
+    "lib": "AKOPT",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Vector) Funcao",
+      "Vector Ponto"
+    ],
+    "description": "Gradiente numérico"
+  },
+  {
+    "name": "Fcc_OPTCONVERGED",
+    "lib": "AKOPT",
+    "ret": "Bool",
+    "args": [],
+    "description": "Informa se a última busca atingiu a tolerância"
+  },
+  {
+    "name": "Fcc_OPTITER",
+    "lib": "AKOPT",
+    "ret": "Int",
+    "args": [],
+    "description": "Iterações da última busca"
+  },
+  {
+    "name": "Fcc_OPTVALUE",
+    "lib": "AKOPT",
+    "ret": "Double",
+    "args": [],
+    "description": "Valor da função no ponto encontrado"
+  },
+  {
+    "name": "Fcc_OPTSTATUS",
+    "lib": "AKOPT",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo do fim da última busca"
+  },
+  {
+    "name": "Fcc_ODEEULER",
+    "lib": "AKODE",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double, Double) Funcao",
+      "Double T0",
+      "Double Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Solução em T1 pelo método de Euler"
+  },
+  {
+    "name": "Fcc_ODEHEUN",
+    "lib": "AKODE",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double, Double) Funcao",
+      "Double T0",
+      "Double Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Solução em T1 pelo método de Euler melhorado"
+  },
+  {
+    "name": "Fcc_ODERK4",
+    "lib": "AKODE",
+    "ret": "Double",
+    "args": [
+      "FBACK Double(Double, Double) Funcao",
+      "Double T0",
+      "Double Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Solução em T1 por Runge-Kutta de quarta ordem"
+  },
+  {
+    "name": "Fcc_ODEEULERSYS",
+    "lib": "AKODE",
+    "ret": "Vector",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Sistema pelo método de Euler"
+  },
+  {
+    "name": "Fcc_ODEHEUNSYS",
+    "lib": "AKODE",
+    "ret": "Vector",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Sistema pelo método de Euler melhorado"
+  },
+  {
+    "name": "Fcc_ODERK4SYS",
+    "lib": "AKODE",
+    "ret": "Vector",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Sistema por Runge-Kutta de quarta ordem"
+  },
+  {
+    "name": "Fcc_ODEPATH",
+    "lib": "AKODE",
+    "ret": "Matrix",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Int Passos"
+    ],
+    "description": "Trajetória por Runge-Kutta: t e estado em cada linha"
+  },
+  {
+    "name": "Fcc_ODEADAPT",
+    "lib": "AKODE",
+    "ret": "Vector",
+    "args": [
+      "FBACK Vector(Double, Vector) Funcao",
+      "Double T0",
+      "Vector Y0",
+      "Double T1",
+      "Double Tolerancia",
+      "Int Limite"
+    ],
+    "description": "Sistema com passo automático (Dormand-Prince 5(4))"
+  },
+  {
+    "name": "Fcc_ODESTEPS",
+    "lib": "AKODE",
+    "ret": "Int",
+    "args": [],
+    "description": "Passos aceitos na última solução"
+  },
+  {
+    "name": "Fcc_ODEREFUSED",
+    "lib": "AKODE",
+    "ret": "Int",
+    "args": [],
+    "description": "Passos refeitos pela última solução adaptativa"
+  },
+  {
     "name": "Fcc_REGEXVALID",
     "lib": "AKREGEX",
     "ret": "Bool",
