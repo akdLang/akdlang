@@ -6,7 +6,7 @@ akdLang SV 1.0.0-alpha.1. **O desenvolvimento está concluído. A publicação e
 
 | Item | Situação | Onde |
 |---|---|---|
-| 10.0 Licença | Apache 2.0, escolhida pelo responsável em 2026-12-24 | [LICENCIAMENTO](LICENCIAMENTO.md) |
+| 10.0 Licença | Apache 2.0 com a exceção do LLVM, escolhida pelo responsável em 2026-12-24 | [LICENCIAMENTO](LICENCIAMENTO.md) |
 | 10.0 Política de revisão | Proposta escrita. **Falta a aprovação** | [CONTRIBUTING](../CONTRIBUTING.md#como-a-revisão-técnica-acontece) |
 | 10.1 Auditoria funcional | Concluída. `Fcc_ROUND` incluída, `Fcc_TRUNC` não | [Auditoria](SPRINT-10-COMPLETUDE.md) |
 | 10.9 Idiomas | Concluída. **Falta a revisão linguística humana** | [Guia](en/languages.md) |
@@ -69,7 +69,7 @@ O pacote tem 1,5 MB, e o compilador, 5,4 MB. Dois builds do mesmo commit, em pas
 
 ## Decisões do responsável
 
-- [x] Licença do projeto: Apache 2.0.
+- [x] Licença do projeto: Apache 2.0 com a exceção do LLVM.
 - [x] Titular do copyright: Thiago Alan.
 - [ ] Política de revisão proposta.
 - [ ] Logotipo e ícone oficiais.

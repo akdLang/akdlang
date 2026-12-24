@@ -12,4 +12,4 @@ The compiler only runs in a trusted workspace.
 
 ## Licence
 
-Copyright 2026 Thiago Alan. Apache License 2.0.
+Copyright 2026 Thiago Alan. Apache License 2.0 with the LLVM exception.
