@@ -73,3 +73,34 @@ PASS solver_SECANT [normal]
   stress: AKD_GC cycles=4501 allocated=4501 reclaimed=4499 live=2 payload_bytes=96 peak_payload_bytes=144
 PASS solver_SECANT [stress]
 Memory: 38 passed, 0 failed; 0 baseline comparisons
+  normal: AKD_GC cycles=0 allocated=5 reclaimed=0 live=5 payload_bytes=147 peak_payload_bytes=147
+PASS live_abandono_simples [normal]
+  stress: AKD_GC cycles=5 allocated=5 reclaimed=4 live=1 payload_bytes=3 peak_payload_bytes=147
+PASS live_abandono_simples [stress]
+  normal: AKD_GC cycles=0 allocated=5 reclaimed=0 live=5 payload_bytes=147 peak_payload_bytes=147
+PASS live_abandono_proprio [normal]
+  stress: AKD_GC cycles=5 allocated=5 reclaimed=4 live=1 payload_bytes=3 peak_payload_bytes=147
+PASS live_abandono_proprio [stress]
+  normal: AKD_GC cycles=0 allocated=6 reclaimed=0 live=6 payload_bytes=200 peak_payload_bytes=200
+PASS live_abandono_par [normal]
+  stress: AKD_GC cycles=6 allocated=6 reclaimed=5 live=1 payload_bytes=3 peak_payload_bytes=200
+PASS live_abandono_par [stress]
+  normal: AKD_GC cycles=1 allocated=304 reclaimed=0 live=304 payload_bytes=15994 peak_payload_bytes=15994
+PASS live_abandono_anel [normal]
+  stress: AKD_GC cycles=304 allocated=304 reclaimed=303 live=1 payload_bytes=3 peak_payload_bytes=15994
+PASS live_abandono_anel [stress]
+  normal: AKD_GC cycles=0 allocated=2 reclaimed=0 live=2 payload_bytes=38 peak_payload_bytes=38
+PASS live_abandono_por_struct [normal]
+  stress: AKD_GC cycles=2 allocated=2 reclaimed=1 live=1 payload_bytes=3 peak_payload_bytes=38
+PASS live_abandono_por_struct [stress]
+  normal: AKD_GC cycles=0 allocated=7 reclaimed=0 live=7 payload_bytes=195 peak_payload_bytes=195
+PASS live_abandono_null [normal]
+  stress: AKD_GC cycles=7 allocated=7 reclaimed=4 live=3 payload_bytes=51 peak_payload_bytes=195
+PASS live_abandono_null [stress]
+  normal: AKD_GC cycles=1171 allocated=300000 reclaimed=299775 live=225 payload_bytes=8400 peak_payload_bytes=9632
+PASS live_ciclos_200000 [normal]
+  normal: AKD_GC cycles=16 allocated=200000 reclaimed=0 live=200000 payload_bytes=10600000 peak_payload_bytes=10600000
+PASS live_lista_200000 [normal]
+PASS live_limite [normal]
+  normal: AKD_GC cycles=333 allocated=5000 reclaimed=4994 live=6 payload_bytes=442416 peak_payload_bytes=1179776
+PASS live_limite_simultaneo [normal]
