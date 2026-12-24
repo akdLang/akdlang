@@ -5281,6 +5281,53 @@
     "description": "Motivo da última falha"
   },
   {
+    "name": "Fcc_ROUND",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor",
+      "Int Casas"
+    ],
+    "description": "Double mais próximo do valor com Casas decimais, como em Fcc_FMTFIXED"
+  },
+  {
+    "name": "Fcc_ASIN",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Arco seno em radianos, de -PI/2 a PI/2"
+  },
+  {
+    "name": "Fcc_ACOS",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Arco cosseno em radianos, de 0 a PI"
+  },
+  {
+    "name": "Fcc_ATAN",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Arco tangente em radianos, de -PI/2 a PI/2"
+  },
+  {
+    "name": "Fcc_ATAN2",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Y",
+      "Double X"
+    ],
+    "description": "Ângulo do ponto (X, Y) em radianos, de -PI a PI"
+  },
+  {
     "name": "Fcc_REGEXVALID",
     "lib": "AKREGEX",
     "ret": "Bool",

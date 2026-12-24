@@ -194,6 +194,7 @@ static uint64_t finite_out(Mat*m,const char*lib){for(size_t i=0;i<m->r*m->c;i++)
 #include "akfft.c"
 #include "aksignal.c"
 #include "akpixel.c"
+#include "akmath.c"
 
 typedef struct { uint64_t (*function)(const uint64_t*); const char *ret,*args; } LibEntry;
 static const LibEntry lib_table[]={

@@ -970,13 +970,14 @@ struct Compiler: Libraries {
   return found==kinds.end()?nullptr:&found->second;
  }
  bool usesNative=false; // some library needs the dynamic runtime
- // The new functions of AKFILE do not reserve their names: a program written
- // before them may have its own.
+ // The new functions of AKFILE and AKMATH do not reserve their names: a
+ // program written before them may have its own.
+ static bool grown(const LibraryFunction& f){return !strcmp(f.lib,"AKFILE")||!strcmp(f.lib,"AKMATH");}
  bool tableEnabled(const string& s){
   const LibraryFunction* f=tableFunction(s);
-  return f&&(imports.count(f->lib)||(files&&!strcmp(f->lib,"AKFILE")));
+  return f&&(imports.count(f->lib)||(files&&!strcmp(f->lib,"AKFILE"))||(math&&!strcmp(f->lib,"AKMATH")));
  }
- bool tableReserved(const string& s){return tableEnabled(s)&&strcmp(tableFunction(s)->lib,"AKFILE");}
+ bool tableReserved(const string& s){return tableEnabled(s)&&!grown(*tableFunction(s));}
  // The caller consumes the name and the opening parenthesis. The arguments stay
  // on the stack, the first one at the highest address, and the runtime receives
  // the address of the first and the position in the table.
