@@ -1,7 +1,7 @@
 #define AK_LU_TEST /* Count actual LU factorizations in this direct harness only. */
 #define AK_JACOBI_TEST
 #define AK_SYSTEM_TEST
-#define main akade_runtime_entry_unused
+#define main akdlang_runtime_entry_unused
 #include "../runtime.c"
 #undef main
 #include <assert.h>

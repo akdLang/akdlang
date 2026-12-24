@@ -1,5 +1,5 @@
 // Build with -I pointing to the revision of runtime.c under measurement.
-#define main akade_main_unused
+#define main akdlang_main_unused
 #include <runtime.c>
 #undef main
 #include <time.h>

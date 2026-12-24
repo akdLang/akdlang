@@ -4,7 +4,7 @@
 #define SYSTEM_EVENT(event) event()
 static void sample_start(void),sample_end(void),jac_start(void),jac_end(void);
 static void solve_start(void),solve_end(void);
-#define main akade_entry_unused
+#define main akdlang_entry_unused
 #include "../runtime.c"
 #undef main
 #include <time.h>

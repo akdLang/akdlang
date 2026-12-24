@@ -19,14 +19,14 @@ b=open(p,'rb').read();print('static const unsigned char runtime_blob[] = {')
 for i in range(0,len(b),32): print(','.join(map(str,b[i:i+32]))+',')
 print('};')
 PY
-c++ -std=c++17 -O0 -g --coverage -I"$tmp" -c "$root/akadec.cpp" -o "$tmp/akadec.o"
-c++ --coverage "$tmp/akadec.o" -o "$tmp/akadec-cov"
+c++ -std=c++17 -O0 -g --coverage -I"$tmp" -c "$root/akdlangc.cpp" -o "$tmp/akdlangc.o"
+c++ --coverage "$tmp/akdlangc.o" -o "$tmp/akdlangc-cov"
 # Both measurements use identical compiler instrumentation and cumulative counters.
-AKADE_COMPILER="$tmp/akadec-cov" ./testar-regressao.sh > qa-results/cobertura/regressao.log 2>&1
-(cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > baseline.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/antes.gcov"; cp baseline.log "$root/qa-results/cobertura/antes.log")
+AKDLANG_COMPILER="$tmp/akdlangc-cov" ./testar-regressao.sh > qa-results/cobertura/regressao.log 2>&1
+(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > baseline.log; cp akdlangc.cpp.gcov "$root/qa-results/cobertura/antes.gcov"; cp baseline.log "$root/qa-results/cobertura/antes.log")
 status=0
-python3 qa/suite.py --compiler "$tmp/akadec-cov" --report qa-results/cobertura/execucao > qa-results/cobertura/ampliado.log || status=1
-python3 qa/test-memory.py --compiler "$tmp/akadec-cov" > qa-results/cobertura/memoria.log || status=1
+python3 qa/suite.py --compiler "$tmp/akdlangc-cov" --report qa-results/cobertura/execucao > qa-results/cobertura/ampliado.log || status=1
+python3 qa/test-memory.py --compiler "$tmp/akdlangc-cov" > qa-results/cobertura/memoria.log || status=1
 # Exercise the native debugger through normal process exit so gcov flushes
 # the runtime counters. The editor adapter can terminate a stopped process.
 cat > "$tmp/debug.akd" <<'EOF'
@@ -38,7 +38,7 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akadec-cov" --debug "$tmp/debug.akd" -o "$tmp/debug" > qa-results/cobertura/debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/debug.akd" -o "$tmp/debug" > qa-results/cobertura/debug.log
 printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/debug" 3<&0 4>qa-results/cobertura/debug.events > "$tmp/stdout"
 test "$(cat "$tmp/stdout")" = 1
 grep -Fxq "$(printf 'VAR\t$VR_B\t11\t0')" qa-results/cobertura/debug.events
@@ -54,7 +54,7 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akadec-cov" --debug "$tmp/byte-debug.akd" -o "$tmp/byte-debug" > qa-results/cobertura/byte-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/byte-debug.akd" -o "$tmp/byte-debug" > qa-results/cobertura/byte-debug.log
 printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/byte-debug" 3<&0 4>qa-results/cobertura/byte-debug.events > "$tmp/byte-stdout"
 test "$(cat "$tmp/byte-stdout")" = 255
 grep -Fxq "$(printf 'VAR\t$VR_B\t12\t0')" qa-results/cobertura/byte-debug.events
@@ -71,7 +71,7 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akadec-cov" --debug "$tmp/char-debug.akd" -o "$tmp/char-debug" > qa-results/cobertura/char-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/char-debug.akd" -o "$tmp/char-debug" > qa-results/cobertura/char-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\n' > "$tmp/commands"
 printf '😀' | "$tmp/char-debug" 3<"$tmp/commands" 4>qa-results/cobertura/char-debug.events > "$tmp/char-output"
 printf '😀' | cmp - "$tmp/char-output"
@@ -89,13 +89,13 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akadec-cov" --debug "$tmp/enum-debug.akd" -o "$tmp/enum-debug" > qa-results/cobertura/enum-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/enum-debug.akd" -o "$tmp/enum-debug" > qa-results/cobertura/enum-debug.log
 printf 'go\ngo\ngo\ngo\n' | "$tmp/enum-debug" 3<&0 4>qa-results/cobertura/enum-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_K\t0\t-5')" qa-results/cobertura/enum-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_C\t15\t0')" qa-results/cobertura/enum-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_C\t15\t2')" qa-results/cobertura/enum-debug.events
 # VOID returns to the same caller frame after both ret; and fallthrough.
-"$tmp/akadec-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
+"$tmp/akdlangc-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"
 printf 'AB!' | cmp - "$tmp/void-output"
 awk '$1=="STOP" && $4=="Fcc_MAIN" {if (++n==1) frame=$3; if (frame!=$3) exit 1}
@@ -113,7 +113,7 @@ Int Fcc_MAIN() ::
 ::EFcc
 EOF
 rc=0
-"$tmp/akadec-cov" --check-all "$tmp/void-invalid.akdl" >qa-results/cobertura/void-invalid.log 2>&1 || rc=$?
+"$tmp/akdlangc-cov" --check-all "$tmp/void-invalid.akdl" >qa-results/cobertura/void-invalid.log 2>&1 || rc=$?
 test "$rc" = 1
 python3 - <<'CHECK'
 import json
@@ -139,7 +139,7 @@ Int Fcc_MAIN() ::
 ::EFcc
 EOF
 rc=0
-"$tmp/akadec-cov" --check-all "$tmp/control-invalid.akdl" >qa-results/cobertura/control-invalid.log 2>&1 || rc=$?
+"$tmp/akdlangc-cov" --check-all "$tmp/control-invalid.akdl" >qa-results/cobertura/control-invalid.log 2>&1 || rc=$?
 test "$rc" = 1
 python3 - <<'CHECK'
 import json
@@ -160,7 +160,7 @@ Int Fcc_MAIN() ::
  Psh >> 3 @ "4;
 EOF
 rc=0
-"$tmp/akadec-cov" --check-all "$tmp/lex-invalid.akdl" >qa-results/cobertura/lex-invalid.log 2>&1 || rc=$?
+"$tmp/akdlangc-cov" --check-all "$tmp/lex-invalid.akdl" >qa-results/cobertura/lex-invalid.log 2>&1 || rc=$?
 test "$rc" = 1
 python3 - <<'CHECK'
 import json
@@ -171,7 +171,7 @@ expected=[(2,"string sem fechamento"), (3,"caractere nao reconhecido: @"), (4,"c
 if [(d["line"],d["message"]) for d in items]!=expected:
     raise SystemExit("Diagnósticos léxicos divergentes: "+repr(items))
 CHECK
-(cd "$tmp"; gcov -b -c -o "$tmp/akadec.o" "$root/akadec.cpp" > after.log; cp akadec.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
+(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cp akdlangc.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
 python3 - <<'PY'
@@ -180,9 +180,9 @@ import re,json
 p=Path('qa-results/cobertura'); result={}
 for tag in ['antes','depois']:
     s=(p/(tag+'.log')).read_text()
-    block=re.search(r"File '[^']*akadec\.cpp'\n(.*?)(?:\n\n|\Z)",s,re.S)
+    block=re.search(r"File '[^']*akdlangc\.cpp'\n(.*?)(?:\n\n|\Z)",s,re.S)
     if not block: raise SystemExit('Relatorio do compilador nao localizado')
-    print(tag.upper()+' — akadec.cpp\n'+block.group(1))
+    print(tag.upper()+' — akdlangc.cpp\n'+block.group(1))
     result[tag]=block.group(1)
 s=(p/'runtime.log').read_text()
 block=re.search(r"File '[^']*runtime\.c'\n(.*?)(?:\n\n|\Z)",s,re.S)

@@ -1,6 +1,6 @@
-# Akade Standard Edition 0.1-alpha.6.1 — gerenciamento de memória
+# akdLang Standard Edition 0.1-alpha.6.1 — gerenciamento de memória
 
-**akdLang — Academic Knowledge Development Language** · [CORE-003 · Byte](docs/CORE-003-BYTE.md). Após reconstruir com `./build.sh`, use `Byte $VR_B = Byte(255);`. A promoção aritmética produz Int e a construção verifica o intervalo 0 a 255. [Exemplo executável](examples/byte-default.akdl) · [Matriz de compatibilidade](docs/testes/byte-matriz.tsv).
+**akdLang — Academic Knowledge Development Language** · Antes chamada Akade. [O que mudou no nome](docs/RENOMEACAO.md) · [CORE-003 · Byte](docs/CORE-003-BYTE.md). Após reconstruir com `./build.sh`, use `Byte $VR_B = Byte(255);`. A promoção aritmética produz Int e a construção verifica o intervalo 0 a 255. [Exemplo executável](examples/byte-default.akdl) · [Matriz de compatibilidade](docs/testes/byte-matriz.tsv).
 
 [CORE-003 · Char](docs/CORE-003-CHAR.md) · [Exemplo de leitura UTF-8 nativa](examples/char-eco.akdl) · [Evidências](docs/testes/char.md)
 
@@ -41,36 +41,36 @@ Use `Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100)` com duas estimativas distintas. Veja
 ## Uso
 
 ```sh
-chmod +x akadec *.sh
-./akadec --version
-./akadec examples/precisao.akd -o precisao
+chmod +x akdlangc *.sh
+./akdlangc --version
+./akdlangc examples/precisao.akd -o precisao
 ./precisao
-./akadec examples/complexos.akd -o complexos
+./akdlangc examples/complexos.akd -o complexos
 ./complexos
 ./testar-completo.sh
 ./testar-ferramentas.sh
 ./testar-memoria.sh
 ```
 
-Extensão VS Code 0.1.13: mantém o ícone alfa roxo PNG, diagnósticos, snippets, autocomplete e debug. Novos tipos e 36 funções disponíveis no catálogo (102 no total). Instalação: `code --install-extension Akade-VSCode-0.1.13.vsix --force`. Interface real do VS Code ainda não validada.
+Extensão VS Code 0.1.13: mantém o ícone alfa roxo PNG, diagnósticos, snippets, autocomplete e debug. Novos tipos e 36 funções disponíveis no catálogo (102 no total). Instalação: `code --install-extension Akade-VSCode-0.1.13.vsix --force`. Interface real do VS Code ainda não validada. **Essa versão foi feita para o nome anterior.** Leia [Extensão do VS Code](docs/RENOMEACAO.md#extensão-do-vs-code) antes de usá-la com o `akdlangc`.
 
 ## Gerenciamento automático de memória — alpha.6.1
 
-O compilador insere pontos seguros entre instruções. O runtime usa um coletor conservador de marcação e varredura, não móvel, de uma única thread. São rastreados Str dinâmicos, Matrix, Vector, Complex, BigInt e BigRat. A coleta examina somente as palavras de 64 bits nos frames ativos gerados pela Akade, inclusive argumentos e operandos temporários empilhados. Um ponteiro interno também protege o objeto; os objetos atuais não contêm outras referências Akade. GMP libera seus membros por `mpz_clear` e `mpq_clear`. No retorno normal de MAIN, os objetos restantes e os metadados são liberados.
+O compilador insere pontos seguros entre instruções. O runtime usa um coletor conservador de marcação e varredura, não móvel, de uma única thread. São rastreados Str dinâmicos, Matrix, Vector, Complex, BigInt e BigRat. A coleta examina somente as palavras de 64 bits nos frames ativos gerados pela akdLang, inclusive argumentos e operandos temporários empilhados. Um ponteiro interno também protege o objeto; os objetos atuais não contêm outras referências akdLang. GMP libera seus membros por `mpz_clear` e `mpq_clear`. No retorno normal de MAIN, os objetos restantes e os metadados são liberados.
 
 A coleta fica pendente após 256 alocações ou 1 MiB de payload rastreado desde a última coleta; o próximo ponto seguro executa a coleta. O caminho sem alocações evita chamar o coletor. Os limites de 64 MiB para Str, 64 MiB para agregados e 8192 objetos AKMAG/AKCOMPLEX permanecem como limites de alocação simultânea, não cumulativa. Uma instrução enorme ou muitos objetos referenciados simultaneamente ainda podem alcançar esses limites. Não há coleta no meio de uma operação C do runtime. A coleta conservadora pode reter objetos por coincidência de bits com endereços. O desenho deve ser revisto se forem acrescentados objetos com referências internas, threads, FFI ou mudanças na convenção de chamadas. Não há garantia de que o alocador devolva imediatamente páginas ao SO; payload não equivale a RSS nem inclui limbs GMP, metadados, pilha ou buffers temporários. `File` continua exigindo `Fcc_CLOSE`; os arrays numéricos continuam na pilha. Não há garantia de tempo real nem proteção completa contra estouro de pilha. Em falhas fatais o SO recupera a memória do processo; não se promete finalização de todos os temporários C.
 
 ```sh
-./akadec examples/memoria.akd -o memoria
-AKADE_GC_STATS=1 ./memoria
+./akdlangc examples/memoria.akd -o memoria
+AKDLANG_GC_STATS=1 ./memoria
 ./testar-memoria.sh
 # Opcional: modo QA, solicita coleta no próximo ponto seguro após qualquer alocação.
-AKADE_GC_STRESS=1 ./memoria
+AKDLANG_GC_STRESS=1 ./memoria
 # Requer compilador C, headers GMP e sanitizers instalados; apenas QA.
 ./testar-memoria-sanitizada.sh
 ```
 
-`AKADE_GC_STATS=1` escreve em stderr, antes da limpeza final: ciclos, alocações, objetos recolhidos, objetos ainda registrados, payload atual e pico. Sem a variável, não há saída adicional. A extensão 0.1.13 é mantida sem alterações. Recompile os arquivos `.akd`: executáveis antigos incorporam o runtime antigo. Nenhuma mudança de gramática ou biblioteca nesta atualização.
+`AKDLANG_GC_STATS=1` escreve em stderr, antes da limpeza final: ciclos, alocações, objetos recolhidos, objetos ainda registrados, payload atual e pico. Sem a variável, não há saída adicional. A extensão 0.1.13 é mantida sem alterações. Recompile os arquivos `.akd`: executáveis antigos incorporam o runtime antigo. Nenhuma mudança de gramática ou biblioteca nesta atualização.
 
 ## AKMAG — números exatos
 
@@ -148,18 +148,18 @@ Preservados `CALL_LIB`, `Fcc_`, `$VR_` para escalares e `$VT_` para Matrix/Vecto
 
 ## QA e reconstrução
 
-2207/2207 testes da linguagem (40 legados + 2167 ampliados; 512 novos). 69/69 testes de ferramentas (25 diagnósticos + 24 integração + 20 snippets). Ver QA.md. Código-fonte e relatórios incluídos. Para automação QA: Python 3 e Node.js. Para reconstrução, GCC/G++, binutils, Python 3 e libgmp-dev; em Ubuntu, `sudo apt install build-essential libgmp-dev python3`, depois `./build.sh`. GMP e libm são ligados estaticamente ao runtime, sem transpilação. Consulte licenses/GMP-BUILD.txt. GMP não é uma implementação matemática criada pela Akade. Para cobertura, `./medir-cobertura.sh` usa GCC/GCOV e mede akadec.cpp e runtime.c, não internals de GMP ou libm. Não há testes abrangentes de memória, segurança ou benchmarks nesta entrega.
+2207/2207 testes da linguagem (40 legados + 2167 ampliados; 512 novos). 69/69 testes de ferramentas (25 diagnósticos + 24 integração + 20 snippets). Ver QA.md. Código-fonte e relatórios incluídos. Para automação QA: Python 3 e Node.js. Para reconstrução, GCC/G++, binutils, Python 3 e libgmp-dev; em Ubuntu, `sudo apt install build-essential libgmp-dev python3`, depois `./build.sh`. GMP e libm são ligados estaticamente ao runtime, sem transpilação. Consulte licenses/GMP-BUILD.txt. GMP não é uma implementação matemática criada pela akdLang. Para cobertura, `./medir-cobertura.sh` usa GCC/GCOV e mede akdlangc.cpp e runtime.c, não internals de GMP ou libm. Não há testes abrangentes de memória, segurança ou benchmarks nesta entrega.
 
 ---
 ## Histórico — referência da alpha.5.2 e versões anteriores (informações históricas)
 
-# Akade 0.1-alpha.5.2 — ferramentas de desenvolvimento
+# akdLang 0.1-alpha.5.2 — ferramentas de desenvolvimento
 
 Atualização sem alteração da gramática. Instale a extensão Akade Language 0.1.9 e use o compilador desta versão (ajuste `akade.compilerPath` se houver versões antigas no workspace). Linux x86-64. Não execute fontes não confiáveis.
 
-- `./akadec --check-all arquivo.akd`: diagnóstico múltiplo, sem executar ou criar binário. Limite de 20 erros por validação. Recuperação de erros léxicos e instruções simples; erros estruturais graves podem impedir a análise posterior. Se houver erros léxicos, a análise sintática aguarda sua correção. Diagnósticos subsequentes podem ser consequência de um erro anterior. `--check` mantém o comportamento anterior.
+- `./akdlangc --check-all arquivo.akd`: diagnóstico múltiplo, sem executar ou criar binário. Limite de 20 erros por validação. Recuperação de erros léxicos e instruções simples; erros estruturais graves podem impedir a análise posterior. Se houver erros léxicos, a análise sintática aguarda sua correção. Diagnósticos subsequentes podem ser consequência de um erro anterior. `--check` mantém o comportamento anterior.
 - IntelliSense: Ctrl+Espaço, documentação ao passar o mouse, parâmetros de função, F12 para declaração no mesmo arquivo. 66 funções nativas catalogadas. Análise textual de escopo, não um servidor LSP completo; arquivos incompletos podem limitar as sugestões.
-- F5 / comando **Akade: Debug Akade**: depuração nativa instrumentada, sem GDB. Abra um `.akd` salvo, marque um breakpoint na margem esquerda (F9) e execute. F10 passo sobre, F11 entra na função, Shift+F11 sai, F5 continua. As pausas são por instrução (não por máquina); breakpoints somente em linhas instrumentadas. A aba Variables mostra os locais disponíveis; arrays, matrizes e vetores mostram até 8 elementos, Str até 80 bytes. Watch aceita nomes de variáveis, não expressões arbitrárias. Apenas o frame atual é exibido; não há pilha completa, edição de valores, attach, depuração reversa ou pausa durante chamada bloqueante. O modo debug possui sobrecarga elevada e não serve para benchmarks. O binário debug utiliza pipes privados do adaptador VS Code. Para `Scn`, continue até o prompt e use Command Palette > **Akade: Send Debug Input (Scn)** ou `input 42` no Debug Console, se disponível. O botão Run Akade / Ctrl+F5 continua utilizando o terminal integrado normal.
+- F5 / comando **Akade: Debug Akade**: depuração nativa instrumentada, sem GDB. Abra um `.akd` salvo, marque um breakpoint na margem esquerda (F9) e execute. F10 passo sobre, F11 entra na função, Shift+F11 sai, F5 continua. As pausas são por instrução (não por máquina); breakpoints somente em linhas instrumentadas. A aba Variables mostra os locais disponíveis; arrays, matrizes e vetores mostram até 8 elementos, Str até 80 bytes. Watch aceita nomes de variáveis, não expressões arbitrárias. Apenas o frame atual é exibido; não há pilha completa, edição de valores, attach, depuração reversa ou pausa durante chamada bloqueante. O modo debug possui sobrecarga elevada e não serve para benchmarks. O binário debug utiliza pipes privados do adaptador VS Code. Para `Scn`, continue até o prompt e use Command Palette > **akdLang: Send Debug Input (Scn)** ou `input 42` no Debug Console, se disponível. O botão Run akdLang / Ctrl+F5 continua utilizando o terminal integrado normal.
 - Erros de runtime tratados pela biblioteca incluem `AKD_RUNTIME caminho:linha: mensagem`; na execução normal pelo VS Code o problem matcher os encaminha para Problems, e no debug o adaptador envia a localização para o Debug Console. A linha corresponde à instrução ou condição executada, não necessariamente ao operador exato. Não há captura geral de sinais ou stack overflow. O caminho absoluto de origem é incluído nos executáveis; evite caminhos sensíveis ao distribuí-los.
 
 Exemplo de teste: abra `examples/debug.akd`, coloque um breakpoint na linha 9, pressione F5, continue até ele e inspecione `$VR_N` (5 antes da chamada), depois F11 para entrar em `Fcc_DUPLICAR`. Após voltar, `$VR_N` será 10.
@@ -173,24 +173,24 @@ Exemplo de teste: abra `examples/debug.akd`, coloque um breakpoint na linha 9, p
 
 ## Referência anterior da linguagem (alpha.5.1, mantida para sintaxe e bibliotecas)
 
-# Akade 0.1-alpha.5.1
+# akdLang 0.1-alpha.5.1
 
 Compilador experimental de computação matemática para Linux x86-64 (Intel/AMD).
 Esta versão acrescenta AKSTAT, AKRAND e AKPROB à alpha.4.1, sem mudar a gramática. Os nomes oficiais de MATH e FILE passam a AKMATH e AKFILE, mantendo os aliases antigos. Não use em produção.
 
 ## Atualizacao 0.1-alpha.5.1 — diagnosticos
 
-Sem alteracao da gramatica, bibliotecas ou runtime. O novo comando `./akadec --check arquivo.akd` valida e gera codigo em memoria, sem gravar ou executar um binario. Em caso de erro de fonte, emite a mensagem tradicional e uma linha `AKD_DIAG` JSON com mensagem, token, linha (1-based), offset e comprimento em bytes UTF-8 (0-based). Erros de infraestrutura podem nao ter posicao de fonte. A extensao 0.1.8 converte offsets UTF-8 para UTF-16 do VS Code, classifica erros, fornece dicas e Quick Fix para casos selecionados. O compilador ainda para no primeiro erro; diagnosticos de runtime nao apontam linha de fonte. Nao ha alteracao na sintaxe original.
+Sem alteracao da gramatica, bibliotecas ou runtime. O novo comando `./akdlangc --check arquivo.akd` valida e gera codigo em memoria, sem gravar ou executar um binario. Em caso de erro de fonte, emite a mensagem tradicional e uma linha `AKD_DIAG` JSON com mensagem, token, linha (1-based), offset e comprimento em bytes UTF-8 (0-based). Erros de infraestrutura podem nao ter posicao de fonte. A extensao 0.1.8 converte offsets UTF-8 para UTF-16 do VS Code, classifica erros, fornece dicas e Quick Fix para casos selecionados. O compilador ainda para no primeiro erro; diagnosticos de runtime nao apontam linha de fonte. Nao ha alteracao na sintaxe original.
 
 ## Uso (Ubuntu 64 bits)
 
 Extraia o ZIP em uma pasta de sua escolha e abra o terminal em `akade-alpha5.1`.
 
 ```sh
-chmod +x akadec testar.sh
-./akadec --version
+chmod +x akdlangc testar.sh
+./akdlangc --version
 ./testar.sh
-./akadec examples/geometria.akd -o geometria
+./akdlangc examples/geometria.akd -o geometria
 ./geometria
 ```
 
@@ -266,7 +266,7 @@ Importe `CALL_LIB AKMATH;` (alias legado: `CALL_LIB MATH;`). Funções implement
 | PI, E | Constantes Double |
 
 Exceto ABS(Int), ISFINITE e ISNAN, as funções retornam Double. Fcc_ISFINITE(x) e Fcc_ISNAN(x) retornam Int 1/0. Resultados de domínio inválido
-podem ser NaN/Inf (por exemplo, sqrt(-1)); não há tratamento de exceções Akade.
+podem ser NaN/Inf (por exemplo, sqrt(-1)); não há tratamento de exceções akdLang.
 A saída usa até 9 dígitos significativos para Float e 17 para Double.
 
 ## Arrays numéricos
@@ -321,7 +321,7 @@ File começa como NULL; pode ser atribuído, passado ou retornado e comparado co
 
 Desde alpha.4.1, Matrix e Vector exigem `$VT_` em declarações, parâmetros e referências. Renomeie as variáveis Matrix/Vector antigas e seus usos; `$VR_` continua nos escalares e arrays numéricos legados da alpha.3. Dimensões, índices e inicializadores existentes foram preservados; nenhuma gramática nova de inicialização foi introduzida.
 
-```akade
+```akdlang
 CALL_LIB AKTRIX;
 Int Fcc_MAIN () ::
     Matrix $VT_A[2][2] = {{1, 2}, {3, 4}};
@@ -366,7 +366,7 @@ Determinante, inversa e resolução usam eliminação gaussiana com pivotamento 
 
 A gramática permanece a mesma: `CALL_LIB`, `$VR_`, `$VT_`, `Fcc_`, `::`, `::EFcc`, etc. As novas funções são reservadas somente quando sua biblioteca é importada. Um programa anterior com função própria de mesmo nome continua válido sem importar a nova biblioteca; não pode usar os dois nomes simultaneamente. Vetores contêm Double, com as mesmas regras de tamanho, inicialização e memória da AKTRIX. Os nomes MATH e FILE continuam como aliases legados.
 
-```akade
+```akdlang
 CALL_LIB AKSTAT;
 Int Fcc_MAIN () ::
     Vector $VT_DADOS[5] = {10, 20, 30, 40, 50};
@@ -441,13 +441,13 @@ As probabilidades e densidades retornam Double. Binomial e Poisson usam log-gama
 
 ## Arquitetura e recompilação opcional
 
-`akadec.cpp` contém lexer, parser, resolução de tipos e funções, emissor de
+`akdlangc.cpp` contém lexer, parser, resolução de tipos e funções, emissor de
 instruções x86-64 e montagem do ELF. O compilador gera instruções diretamente;
-não traduz o programa Akade para C/C++ nem chama compilador ou linker externo.
+não traduz o programa akdLang para C/C++ nem chama compilador ou linker externo.
 Esta versão usa um runtime nativo (`runtime.c`) com glibc/libm estaticamente
 ligadas para entrada, saída, conversões e matemática de ponto flutuante.
 O runtime é embutido no compilador na sua construção; cada executável recebe
-esse runtime mais um segmento RX com o código Akade gerado. Por isso cada
+esse runtime mais um segmento RX com o código akdLang gerado. Por isso cada
 executável tem cerca de 1 MB, mesmo para programas pequenos.
 
 Somente para reconstruir o compilador, em um Linux x86-64 com ferramentas de

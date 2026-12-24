@@ -4,7 +4,7 @@ A biblioteca resolve [sistemas não lineares](#sistemas-não-lineares) com Newto
 
 ## Uso
 
-```akade
+```akdlang
 CALL_LIB AKSOLVER;
 Double Fcc_F(Double $VR_X) ::
     ret $VR_X * $VR_X - 2;
@@ -20,8 +20,8 @@ Int Fcc_MAIN () ::
 Compile o [exemplo](examples/aksolver.akd) e habilite as estatísticas opcionais em stderr.
 
 ```sh
-./akadec examples/aksolver.akd -o /tmp/aksolver
-AKADE_SOLVER_STATS=1 /tmp/aksolver
+./akdlangc examples/aksolver.akd -o /tmp/aksolver
+AKDLANG_SOLVER_STATS=1 /tmp/aksolver
 ```
 
 | Chamada | Parâmetros | Retorno |
@@ -30,7 +30,7 @@ AKADE_SOLVER_STATS=1 /tmp/aksolver
 | Fcc_BISECTION(nome, a, b, tol, limite) | extremos ordenados a < b | Double |
 | Fcc_SECANT(nome, x0, x1, tol, limite) | duas estimativas distintas, em qualquer ordem | Double |
 
-Para os métodos escalares, o nome deve ser uma string literal que identifica uma função Akade Double(Double). Para usar AKMATH, escreva uma função que chame a operação desejada. Pontos e tolerância são convertidos para Double e devem ser finitos. A tolerância absoluta deve ser positiva. O limite é Int de 1 a 100.000. A importação da AKFLUX é dispensável.
+Para os métodos escalares, o nome deve ser uma string literal que identifica uma função akdLang Double(Double). Para usar AKMATH, escreva uma função que chame a operação desejada. Pontos e tolerância são convertidos para Double e devem ser finitos. A tolerância absoluta deve ser positiva. O limite é Int de 1 a 100.000. A importação da AKFLUX é dispensável.
 
 ## Matemática e critérios de parada
 
@@ -52,7 +52,7 @@ Nos três métodos, um valor calculado de f igual a zero permite retorno imediat
 
 ## Implementação e diagnósticos
 
-O compilador resolve o nome pela tabela de assinaturas e gera a mesma ponte SysV da AKFLUX, com argumento empilhado para Akade e retorno em RAX. O sexto argumento nativo transporta a tolerância da bisseção ou da secante em R9. A gramática permanece intacta. Arquivos .akd implementam as funções do usuário e exemplos. A linguagem atual não oferece parâmetros funcionais genéricos para encaminhar o callback. O runtime C permite compartilhar a diferença central, controlar o ambiente de ponto flutuante, usar long double em intermediários e preservar a localização de erros. Nenhum objeto gerenciado adicional é necessário para o método. O GC conservador percorre também os quadros intermediários e pode reter raízes temporárias.
+O compilador resolve o nome pela tabela de assinaturas e gera a mesma ponte SysV da AKFLUX, com argumento empilhado para akdLang e retorno em RAX. O sexto argumento nativo transporta a tolerância da bisseção ou da secante em R9. A gramática permanece intacta. Arquivos .akd implementam as funções do usuário e exemplos. A linguagem atual não oferece parâmetros funcionais genéricos para encaminhar o callback. O runtime C permite compartilhar a diferença central, controlar o ambiente de ponto flutuante, usar long double em intermediários e preservar a localização de erros. Nenhum objeto gerenciado adicional é necessário para o método. O GC conservador percorre também os quadros intermediários e pode reter raízes temporárias.
 
 Assinaturas inválidas, aridade, tipos e importações incorretas geram erro de compilação. O runtime encerra com código 2 e diagnóstico AKD_RUNTIME para parâmetros inválidos, amostras NaN ou infinitas, passo não representável, derivada mal condicionada, intervalo inválido, estagnação, divergência ou limite esgotado. Um candidato fora de Double ou arredondado de não zero para zero é rejeitado. Uma amostra zero com FE_UNDERFLOW ativo também é rejeitada. O indicador pode refletir outra operação do callback ou ser limpo por uma chamada interna. Não há rastreamento completo de perdas de precisão dentro da função.
 
@@ -60,7 +60,7 @@ AKFLUX e AKSOLVER compartilham até 1.000.001 avaliações e profundidade 32 por
 
 ## Validação
 
-Base develop 6d092a2. Execuções isoladas de medir-cobertura.sh, testar-ferramentas.sh e testar-memoria-sanitizada.sh. A regressão e a suíte ampliada também passaram com o binário otimizado em modo AKADE_GC_STRESS=1. Repetições não entram no total.
+Base develop 6d092a2. Execuções isoladas de medir-cobertura.sh, testar-ferramentas.sh e testar-memoria-sanitizada.sh. A regressão e a suíte ampliada também passaram com o binário otimizado em modo AKDLANG_GC_STRESS=1. Repetições não entram no total.
 
 | Verificações aprovadas | Base | AKSOLVER |
 |---|---:|---:|
@@ -111,7 +111,7 @@ Nestes quatro cenários a secante usou de 7 a 10 avaliações por raiz, contra 1
 
 `Fcc_SOLVE(Matrix A, Vector b) -> Vector` resolve Ax = b. Use somente `CALL_LIB AKSOLVER;` para aplicar as verificações de posto, intervalo e resíduo descritas abaixo. **Se AKTRIX estiver importada, prevalece a implementação histórica em Double**, inclusive quando as duas bibliotecas aparecem em qualquer ordem. Esse comportamento preserva os programas que já usavam ambas na develop. AKTRIX testa pivôs exatamente nulos, pode retornar soluções imprecisas e não distingue as causas de singularidade. Veja a [comparação e os benchmarks](docs/testes/gauss-compatibilidade.md). O resultado é independente das entradas, que permanecem intactas. Não há tolerância configurável.
 
-```akade
+```akdlang
 CALL_LIB AKSOLVER;
 Int Fcc_MAIN () ::
     Matrix $VT_A[3][3] = {{4,2,1},{2,1,3},{1,3,1}};
@@ -122,7 +122,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Execute `./akadec examples/gauss.akd -o /tmp/gauss-demo && /tmp/gauss-demo`. A segunda coluna exige uma troca de linhas. O resultado é `[1, -2, 3]`, pois os produtos das linhas por esse vetor são 3, 9 e −2.
+Execute `./akdlangc examples/gauss.akd -o /tmp/gauss-demo && /tmp/gauss-demo`. A segunda coluna exige uma troca de linhas. O resultado é `[1, -2, 3]`, pois os produtos das linhas por esse vetor são 3, 9 e −2.
 
 ### Algoritmo e limites
 
@@ -144,7 +144,7 @@ Importe `CALL_LIB AKSOLVER;`. Estas operações continuam disponíveis se AKTRIX
 | `Fcc_RREF(Matrix A) -> Matrix` | Forma escalonada reduzida numérica, com o mesmo formato da entrada, inclusive retangular. |
 | `Fcc_RANK(Matrix A) -> Int` | Quantidade de pivôs aceitos, entre zero e min(m,n). |
 
-```akade
+```akdlang
 CALL_LIB AKSOLVER;
 Int Fcc_MAIN () ::
     Matrix $VT_A[3][3] = {{4,2,1},{2,1,3},{1,3,1}};
@@ -157,7 +157,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Execute `./akadec examples/gauss-jordan.akd -o /tmp/jordan && /tmp/jordan`. O programa imprime [1, −2, 3], a identidade 3×3 e o posto 3.
+Execute `./akdlangc examples/gauss-jordan.akd -o /tmp/jordan && /tmp/jordan`. O programa imprime [1, −2, 3], a identidade 3×3 e o posto 3.
 
 A redução usa uma cópia em long double e seleciona o maior módulo ativo da coluna k. Seja d = max(m,n). Se esse módulo não exceder `8 d DBL_EPSILON maxᵢ |Aᵢₖ|`, a coluna é livre e os elementos ainda ativos são zerados. Nos demais casos a linha pivô é normalizada e eliminamos a coluna acima e abaixo dela. Os limites são 8192 elementos e ordem quadrada máxima 90. O tempo é O(m n min(m,n)) e o espaço adicional O(m n + m).
 
@@ -177,7 +177,7 @@ Importe `CALL_LIB AKSOLVER;`. Quando A é fixa e apenas b muda, guarde o resulta
 | `Fcc_LUSOLVE(Matrix F, Vector b) -> Vector` | Usa a permutação e os fatores já calculados para resolver Ly = Pb e Ux = y. Devolve um vetor novo de tamanho n. |
 | `Fcc_LUDET(Matrix F) -> Double` | Combina a paridade das trocas com o produto da diagonal de U. |
 
-```akade
+```akdlang
 CALL_LIB AKSOLVER;
 Int Fcc_MAIN () ::
     Matrix $VT_A[3][3] = {{4,2,1},{2,1,3},{1,3,1}};
@@ -192,7 +192,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Execute `./akadec examples/lu.akd -o /tmp/lu-demo && /tmp/lu-demo`. Saída do exemplo
+Execute `./akdlangc examples/lu.akd -o /tmp/lu-demo && /tmp/lu-demo`. Saída do exemplo
 
 ```text
 [[4, 2, 1, 0], [0.25, 2.5, 0.75, 2], [0.5, 0, 2.5, 1]]
@@ -223,7 +223,7 @@ O determinante acumula mantissa e expoente binário separadamente. Um resultado 
 
 Importe AKSOLVER. A deve ser quadrada, de ordem n entre 1 e 90. B e X0 devem ter n componentes. Todos os valores precisam ser finitos. Tol é positiva, MaxIter é um inteiro positivo. O resultado é um novo vetor, mesmo quando X0 já satisfaz a tolerância. As entradas permanecem intactas.
 
-```akade
+```akdlang
 CALL_LIB AKSOLVER;
 Int Fcc_MAIN () ::
     Matrix $VT_A[3][3] = {{10,-1,2},{-1,11,-1},{2,-1,10}};
@@ -235,7 +235,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Execute `./akadec examples/jacobi.akd -o /tmp/jacobi-demo && /tmp/jacobi-demo`. Na revisão 26ce0f7 o programa devolveu `[0.99999999999974076, 2.0000000000001763, 2.9999999999997398]` após 22 atualizações. A solução analítica é [1, 2, 3].
+Execute `./akdlangc examples/jacobi.akd -o /tmp/jacobi-demo && /tmp/jacobi-demo`. Na revisão 26ce0f7 o programa devolveu `[0.99999999999974076, 2.0000000000001763, 2.9999999999997398]` após 22 atualizações. A solução analítica é [1, 2, 3].
 
 ### Atualizações e convergência
 
@@ -269,7 +269,7 @@ Somas compensadas reduzem perdas por cancelamento, mas resíduo computado nulo n
 
 `Fcc_GAUSSSEIDEL(Matrix A, Vector B, Vector X0, Double Tol, Int MaxIter) -> Vector`
 
-```akade
+```akdlang
 CALL_LIB AKSOLVER;
 
 Int Fcc_MAIN () ::
@@ -282,7 +282,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Compile com `./akadec examples/gauss-seidel.akd -o /tmp/gs-demo && /tmp/gs-demo`. A primeira linha produz 1 e a segunda já usa esse valor, resultando em `[1, 1]`. Jacobi produziria internamente [1, 2] e sinalizaria MaxIter com o mesmo limite.
+Compile com `./akdlangc examples/gauss-seidel.akd -o /tmp/gs-demo && /tmp/gs-demo`. A primeira linha produz 1 e a segunda já usa esse valor, resultando em `[1, 1]`. Jacobi produziria internamente [1, 2] e sinalizaria MaxIter com o mesmo limite.
 
 Para i crescente, sem permutar linhas, cada atualização usa
 
@@ -302,9 +302,9 @@ Escrevendo A = D + L + U (diagonal, triangular inferior estrita e superior estri
 
 ## Sistemas não lineares
 
-`Fcc_NEWTONSYSTEM(Str Func, Vector X0, Double Tol, Int MaxIter) -> Vector` aplica Newton clássico a n equações reais em n incógnitas, com 1 ≤ n ≤ 90. O compilador exige um nome **literal** de função Akade definida com assinatura Vector(Vector). Não há busca de símbolos em execução. A declaração pode aparecer depois da chamada.
+`Fcc_NEWTONSYSTEM(Str Func, Vector X0, Double Tol, Int MaxIter) -> Vector` aplica Newton clássico a n equações reais em n incógnitas, com 1 ≤ n ≤ 90. O compilador exige um nome **literal** de função akdLang definida com assinatura Vector(Vector). Não há busca de símbolos em execução. A declaração pode aparecer depois da chamada.
 
-```akade
+```akdlang
 CALL_LIB AKSOLVER;
 Int Fcc_MAIN () ::
  Vector $VT_X0[2]={3,2};
@@ -320,7 +320,7 @@ Vector Fcc_SYSTEM(Vector $VT_X) ::
 ::EFcc
 ```
 
-Execute `./akadec examples/nonlinear-system.akd -o /tmp/newton-demo && /tmp/newton-demo`. Para [3,2] a saída é [4,3]. Para [−2,−3] a outra raiz é [−3,−4]. A partida influencia a solução e a convergência.
+Execute `./akdlangc examples/nonlinear-system.akd -o /tmp/newton-demo && /tmp/newton-demo`. Para [3,2] a saída é [4,3]. Para [−2,−3] a outra raiz é [−3,−4]. A partida influencia a solução e a convergência.
 
 ### Contrato do sistema
 

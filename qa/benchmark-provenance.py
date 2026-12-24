@@ -1,4 +1,4 @@
-"""Paired native AOT measurements. Pass two paths to akadec on Linux."""
+"""Paired native AOT measurements. Pass two paths to akdlangc on Linux."""
 import csv
 import os
 from pathlib import Path
@@ -57,7 +57,7 @@ ret 0;
             for index in [pair%2,1-pair%2]:
                 exe=exes[index]
                 start=time.perf_counter_ns()
-                run=subprocess.run([exe],env=dict(os.environ,AKADE_GC_STATS='1'),
+                run=subprocess.run([exe],env=dict(os.environ,AKDLANG_GC_STATS='1'),
                                    capture_output=True,text=True,check=True)
                 us=(time.perf_counter_ns()-start)/iterations/1000
                 assert run.stdout=='1\n',run

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {validate,parseError,sourceOffsets,explain,suggestedFix}=require('./diagnostics');
-const compiler=path.resolve(process.argv[2]||'./akadec');
+const compiler=path.resolve(process.argv[2]||'./akdlangc');
 const program=body=>`Int Fcc_MAIN () ::\n    ${body}\n    ret 0;\n::EFcc\n`;
 const cases=[
  ['valid',program('Psh >> 5 \\L;'),null],
@@ -63,6 +63,6 @@ cases.push(
  ['conversion source ENUM',cor+program('Psh >> Double(VERDE);'),'AKD304','VERDE'],
 );
 (async()=>{let passed=0;for(const [name,src,code,fragment,replacement] of cases){try{const r=await validate(compiler,src);if(!code){assert.equal(r.error,null);}else{assert.equal(r.error.code,1);const d=r.diagnostic;assert.ok(d&&d.structured);assert.equal(explain(d).code,code);const range=sourceOffsets(src,d);assert.ok(range);assert.equal(src.slice(...range),fragment);if(replacement!==undefined){const f=suggestedFix(src,d);assert.ok(f);assert.equal(f.replacement,replacement);const fixed=src.slice(0,f.start)+f.replacement+src.slice(f.end);const check=await validate(compiler,fixed);assert.equal(check.error,null,check.stderr);}else assert.equal(suggestedFix(src,d),null);}console.log('PASS:',name);passed++;}catch(e){console.error('FAIL:',name,e);process.exitCode=1;}}
-try{const d=parseError('Akade: erro: linha 3: esperado \'>>\' (encontrado: >)\n');assert.equal(d.line,2);assert.equal(d.token,'>');assert.equal(d.structured,false);assert.equal(sourceOffsets('abc',d),null);console.log('PASS: legacy parser');passed++;}catch(e){console.error(e);process.exitCode=1;}
+try{for(const prefix of ['akdLang','Akade']){const d=parseError(prefix+': erro: linha 3: esperado \'>>\' (encontrado: >)\n');assert.equal(d.line,2);assert.equal(d.token,'>');assert.equal(d.structured,false);assert.equal(sourceOffsets('abc',d),null);}console.log('PASS: legacy parser');passed++;}catch(e){console.error(e);process.exitCode=1;}
 if(process.argv[3]){try{const r=await validate(path.resolve(process.argv[3]),program('Psh > 1;'));assert.equal(r.error.code,1);assert.equal(r.diagnostic.structured,false);assert.equal(explain(r.diagnostic).code,'AKD201');console.log('PASS: previous compiler fallback');passed++;}catch(e){console.error(e);process.exitCode=1;}}
 console.log(`${passed}/${cases.length+1+(process.argv[3]?1:0)} diagnostic tests passed`);})();

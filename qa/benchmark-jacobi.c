@@ -1,6 +1,6 @@
 // cc -std=c11 -O2 -static -fno-pie -no-pie qa/benchmark-jacobi.c -lgmp -lm -o bench
 #define AK_JACOBI_TEST
-#define main akade_runtime_entry_unused
+#define main akdlang_runtime_entry_unused
 #include "../runtime.c"
 #undef main
 #include <time.h>

@@ -14,7 +14,7 @@ def program(tmp, name, body):
     src = tmp/'source.akdl'
     src.write_text(f'Int Fcc_MAIN() ::\n{body}\nret 0;\n::EFcc\n')
     exe = tmp/name
-    subprocess.run([ROOT/'akadec', src, '-o', exe], check=True, capture_output=True)
+    subprocess.run([ROOT/'akdlangc', src, '-o', exe], check=True, capture_output=True)
     return exe
 
 

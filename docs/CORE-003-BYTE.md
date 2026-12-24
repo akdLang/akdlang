@@ -2,7 +2,7 @@
 
 ## CORE-003 · Entrega 2 · Byte
 
-Referência `8d018e2`, após homologação de Bool no PR #21. A entrega segue [T02, T08 e T09](CORE-003.md). O nome do executável permanece `akadec`. Reconstrua com `./build.sh` em uma cópia de trabalho isolada com GCC, G++, binutils, Python e GMP de desenvolvimento. O binário histórico distribuído não contém esta entrega.
+Referência `8d018e2`, após homologação de Bool no PR #21. A entrega segue [T02, T08 e T09](CORE-003.md). O executável, então chamado `akadec`, hoje é [`akdlangc`](RENOMEACAO.md). Reconstrua com `./build.sh` em uma cópia de trabalho isolada com GCC, G++, binutils, Python e GMP de desenvolvimento. O binário histórico distribuído não contém esta entrega.
 
 ```akdl
 Byte Fcc_IDENTIDADE(Byte $VR_VALOR) ::
@@ -18,7 +18,7 @@ Int Fcc_MAIN() ::
 ::EFcc
 ```
 
-Saída `1 256 0` seguida de quebra de linha. Execute os [exemplos](../examples/byte-default.akdl) com `./akadec examples/byte-default.akdl -o /tmp/byte-default && /tmp/byte-default`. Há programas separados para [função identidade](../examples/byte-identity.akdl) e [comparação com resultado Bool](../examples/byte-bool.akdl).
+Saída `1 256 0` seguida de quebra de linha. Execute os [exemplos](../examples/byte-default.akdl) com `./akdlangc examples/byte-default.akdl -o /tmp/byte-default && /tmp/byte-default`. Há programas separados para [função identidade](../examples/byte-identity.akdl) e [comparação com resultado Bool](../examples/byte-bool.akdl).
 
 ## Decisões de linguagem
 

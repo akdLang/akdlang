@@ -14,4 +14,4 @@ print('static const unsigned char runtime_blob[] = {')
 for i in range(0,len(b),32): print(','.join(map(str,b[i:i+32]))+',')
 print('};')
 PY
-c++ -std=c++17 -O2 -static -s -I"$tmp" akadec.cpp -o akadec
+c++ -std=c++17 -O2 -static -s -I"$tmp" akdlangc.cpp -o akdlangc

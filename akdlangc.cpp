@@ -1,4 +1,4 @@
-// Akade 0.1-alpha.6.1 -- standalone x86-64 Linux machine-code compiler.
+// akdLang 0.1-alpha.6.1 -- standalone x86-64 Linux machine-code compiler.
 #include <algorithm>
 #include <charconv>
 #include <cmath>
@@ -357,7 +357,7 @@ struct Compiler {
  int callbackBridge(int target,bool solving=true){
   int bridge=a.label(),resume=a.label();
   a.jmp(resume);a.mark(bridge);
-  // SysV uint64_t(uint64_t) -> Akade stack argument, bits returned in RAX.
+  // SysV uint64_t(uint64_t) -> akdLang stack argument, bits returned in RAX.
   if(tracked || (solving && !recover)){
    // R10 points at clean argument metadata. Return bits in RAX,
    // provenance in RDX. Publish only to the current invocation.
@@ -820,13 +820,13 @@ struct Compiler {
 };
 void elf(const string& out,const vector<uint8_t>& code){vector<uint8_t> b(runtime_blob,runtime_blob+sizeof(runtime_blob));Elf64_Ehdr h;memcpy(&h,b.data(),sizeof h);size_t off=(b.size()+4095)&~size_t(4095);bool found=false;for(int i=0;i<h.e_phnum;i++){size_t pos=h.e_phoff+i*h.e_phentsize;Elf64_Phdr ph;memcpy(&ph,b.data()+pos,sizeof ph);if(ph.p_type==PT_NOTE){ph={};ph.p_type=PT_LOAD;ph.p_flags=PF_R|PF_X;ph.p_offset=off;ph.p_vaddr=ph.p_paddr=0x10000000;ph.p_filesz=ph.p_memsz=code.size();ph.p_align=4096;memcpy(b.data()+pos,&ph,sizeof ph);found=true;break;}}if(!found)throw runtime_error("runtime ELF sem segmento disponivel");b.resize(off);b.insert(b.end(),code.begin(),code.end());ofstream f(out,ios::binary|ios::trunc);if(!f)throw runtime_error("nao foi possivel criar executavel");f.write((const char*)b.data(),b.size());f.close();if(!f||chmod(out.c_str(),0755))throw runtime_error("falha ao gravar ou tornar executavel");}
 string jsonstr(const string& s){string o="\"";const char* hex="0123456789abcdef";for(unsigned char c:s){if(c=='"'||c=='\\'){o+='\\';o+=c;}else if(c<32){o+="\\u00";o+=hex[c>>4];o+=hex[c&15];}else o+=c;}return o+'"';}
-void printDiag(const SourceError& e,bool structured){cerr<<"Akade: erro: "<<e.what()<<"\n";if(structured)cerr<<"AKD_DIAG {\"line\":"<<e.token.line<<",\"offset\":"<<e.token.offset<<",\"length\":"<<e.token.length<<",\"token\":"<<jsonstr(e.token.s)<<",\"message\":"<<jsonstr(e.detail)<<"}\n";}
+void printDiag(const SourceError& e,bool structured){cerr<<"akdLang: erro: "<<e.what()<<"\n";if(structured)cerr<<"AKD_DIAG {\"line\":"<<e.token.line<<",\"offset\":"<<e.token.offset<<",\"length\":"<<e.token.length<<",\"token\":"<<jsonstr(e.token.s)<<",\"message\":"<<jsonstr(e.detail)<<"}\n";}
 int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||string(argv[1])=="--check-all"),all=check&&string(argv[1])=="--check-all",debug=argc==5&&string(argv[1])=="--debug";try{
- if(argc==2&&string(argv[1])=="--version"){cout<<"akadec 0.1-alpha.6.1 (Linux x86-64, automatic memory management)\n";return 0;}
- if(!check&&(!debug?(argc!=4||string(argv[2])!="-o"):string(argv[3])!="-o")){cerr<<"Uso: akadec arquivo.akd -o executavel | akadec --check arquivo.akd | akadec --check-all arquivo.akd | akadec --debug arquivo.akd -o executavel\n";return 2;}
+ if(argc==2&&string(argv[1])=="--version"){cout<<"akdlangc 0.1-alpha.6.1 (Linux x86-64, automatic memory management)\n";return 0;}
+ if(!check&&(!debug?(argc!=4||string(argv[2])!="-o"):string(argv[3])!="-o")){cerr<<"Uso: akdlangc arquivo.akd -o executavel | akdlangc --check arquivo.akd | akdlangc --check-all arquivo.akd | akdlangc --debug arquivo.akd -o executavel\n";return 2;}
  string src=argv[check||debug?2:1],out=check?"":argv[debug?4:3];ifstream f(src,ios::binary);if(!f)throw runtime_error("nao foi possivel abrir arquivo fonte");string s((istreambuf_iterator<char>(f)),{});if(!check&&filesystem::absolute(src).lexically_normal()==filesystem::absolute(out).lexically_normal())throw runtime_error("saida igual ao fonte");
  Compiler c(s,all,debug,filesystem::absolute(src).lexically_normal().string());vector<uint8_t> code;
  try{code=c.compile();}catch(const SourceError& e){for(auto& d:c.errors)printDiag(d,check);if(c.errors.empty()||c.errors.back().token.offset!=e.token.offset||c.errors.back().detail!=e.detail)printDiag(e,check);return 1;}
  if(!c.errors.empty()){for(auto& d:c.errors)printDiag(d,check);return 1;}
- if(!check){elf(out,code);if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");}cout<<"Akade: compilado para "<<out<<"\n";}return 0;
- }catch(const SourceError& e){printDiag(e,check);return 1;}catch(const exception& e){cerr<<"Akade: erro: "<<e.what()<<"\n";return 1;}}
+ if(!check){elf(out,code);if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
+ }catch(const SourceError& e){printDiag(e,check);return 1;}catch(const exception& e){cerr<<"akdLang: erro: "<<e.what()<<"\n";return 1;}}

@@ -1,4 +1,4 @@
-// Standalone only. The allocation observer is never installed by akadec.
+// Standalone only. The allocation observer is never installed by akdlangc.
 #define main unused_entry
 #include "../runtime.c"
 #undef main

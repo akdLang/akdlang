@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Akade alpha.5 black-box QA. Python is required only for these tests."""
+"""akdLang alpha.5 black-box QA. Python is required only for these tests."""
 import argparse, collections, json, math, os, pathlib, random, struct, subprocess, tempfile, time, xml.etree.ElementTree as ET
 if not __debug__:
     raise SystemExit("Execute sem -O/PYTHONOPTIMIZE: os testes usam assert.")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-P = argparse.ArgumentParser(); P.add_argument('--compiler', default=str(ROOT/'akadec')); P.add_argument('--report',default=str(ROOT/'qa-results')); P.add_argument('--seed',type=int,default=20261215); args=P.parse_args()
+P = argparse.ArgumentParser(); P.add_argument('--compiler', default=str(ROOT/'akdlangc')); P.add_argument('--report',default=str(ROOT/'qa-results')); P.add_argument('--seed',type=int,default=20261215); args=P.parse_args()
 COMPILER=str(pathlib.Path(args.compiler).resolve()); REPORT=pathlib.Path(args.report).resolve(); REPORT.mkdir(parents=True,exist_ok=True)
 rng=random.Random(args.seed); results=[]; cases=[]
 MIN=-(2**63); MAX=2**63-1
@@ -425,7 +425,7 @@ reject('secant_arity',solver_call('SECANT','0,1,1e-8'),lib=solver_lib,extra=squa
 reject('secant_callback',expr('Fcc_SECANT("Fcc_MAIN",0,1,1e-8,10)'),'Double(Double)',lib=solver_lib)
 
 # Linear systems: prescribe x, construct b independently with rational arithmetic.
-# Re-evaluate Ax-b on the printed Double vector, without calling any Akade matrix op.
+# Re-evaluate Ax-b on the printed Double vector, without calling any akdLang matrix op.
 GAUSS = 'CALL_LIB AKSOLVER;'
 
 def check_linear(data, output):
@@ -1566,7 +1566,7 @@ def run(c):
             p=subprocess.run([COMPILER,str(src),'-o',str(exe)],cwd=d,capture_output=True,timeout=8)
             stderr=p.stderr.decode(errors='replace')
             if c['compile_error']:
-                assert p.returncode==1 and not exe.exists() and 'Akade: erro:' in stderr, f'expected compiler rejection rc=1 and no binary, got rc={p.returncode}, binary={exe.exists()}, stderr={stderr!r}'
+                assert p.returncode==1 and not exe.exists() and 'akdLang: erro:' in stderr, f'expected compiler rejection rc=1 and no binary, got rc={p.returncode}, binary={exe.exists()}, stderr={stderr!r}'
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
             else:
                 assert p.returncode==0 and exe.is_file(), f'compile rc={p.returncode}: {stderr}'
@@ -1606,7 +1606,7 @@ def run(c):
 for c in cases: run(c)
 counts=collections.Counter(r['category'] for r in results); passed=collections.Counter(r['category'] for r in results if r['passed']); fails=sum(not r['passed'] for r in results)
 summary={'seed':args.seed,'total':len(results),'passed':len(results)-fails,'failed':fails,'categories':{k:{'total':v,'passed':passed[k]} for k,v in counts.items()},'results':results}; (REPORT/'results.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
-root=ET.Element('testsuite',name='akade-alpha6-extended',tests=str(len(results)),failures=str(fails),time=str(sum(r['seconds'] for r in results)))
+root=ET.Element('testsuite',name='akdlang-alpha6-extended',tests=str(len(results)),failures=str(fails),time=str(sum(r['seconds'] for r in results)))
 for r in results:
     el=ET.SubElement(root,'testcase',classname=r['category'],name=r['name'],time=str(r['seconds']))
     if not r['passed']: ET.SubElement(el,'failure',message=r['detail']).text=r['detail']

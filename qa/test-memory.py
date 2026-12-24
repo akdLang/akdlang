@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Native GC black-box tests; no changes to Akade syntax."""
+"""Native GC black-box tests; no changes to akdLang syntax."""
 import argparse, os, pathlib, re, resource, subprocess, tempfile
-p=argparse.ArgumentParser(); p.add_argument('--compiler',default='./akadec'); p.add_argument('--baseline'); a=p.parse_args()
+p=argparse.ArgumentParser(); p.add_argument('--compiler',default='./akdlangc'); p.add_argument('--baseline'); a=p.parse_args()
 compiler=str(pathlib.Path(a.compiler).resolve()); baseline=str(pathlib.Path(a.baseline).resolve()) if a.baseline else None
 libs='CALL_LIB AKTRIX;\nCALL_LIB AKMAG;\nCALL_LIB AKCOMPLEX;\nCALL_LIB AKFILE;\n'
 def program(body,extra=''): return libs+'Int Fcc_MAIN () ::\n'+body+'\nret 0;\n::EFcc\n'+extra
@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory() as tmp:
             subprocess.run([compiler,str(src),'-o',str(exe)],check=True,capture_output=True,timeout=20)
             modes=['normal'] if kw.get('error') or kw.get('limit') else ['normal','stress']
             for mode in modes:
-                env=dict(os.environ,AKADE_GC_STATS='1',AKADE_GC_STRESS='1' if mode=='stress' else '0')
+                env=dict(os.environ,AKDLANG_GC_STATS='1',AKDLANG_GC_STRESS='1' if mode=='stress' else '0')
                 def cap():
                     if kw.get('limit'): resource.setrlimit(resource.RLIMIT_AS,(kw['limit']*1024**2,)*2)
                 r=subprocess.run([str(exe)],cwd=d,env=env,preexec_fn=cap,capture_output=True,text=True,timeout=30)

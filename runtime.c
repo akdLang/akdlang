@@ -1,4 +1,4 @@
-/* Akade statically linked native runtime; built into each output ELF. */
+/* akdLang statically linked native runtime; built into each output ELF. */
 #define _POSIX_C_SOURCE 200809L
 #include <stdint.h>
 #include <sys/stat.h>
@@ -21,10 +21,10 @@ static uint64_t bits(double v){uint64_t x;memcpy(&x,&v,8);return x;}
 uint64_t ak_line=0;
 const char* ak_source=NULL;
 static void system_cleanup(void);
-static void fail(const char*s){system_cleanup();fprintf(stderr,"Akade runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
+static void fail(const char*s){system_cleanup();fprintf(stderr,"akdLang runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
 typedef struct { size_t r,c; uint64_t v[]; } Mat;
-/* Non-moving conservative collector for generated Akade frames only.
-   Objects contain no Akade heap references; GMP owns its internal limbs.
+/* Non-moving conservative collector for generated akdLang frames only.
+   Objects contain no akdLang heap references; GMP owns its internal limbs.
    Interior roots keep a matrix alive during nested indexed assignments. */
 enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU };
 #define STR_LIMIT (64UL*1024*1024)
@@ -62,7 +62,7 @@ uint64_t ak_gc_point(uintptr_t low){
  gc_count=keep;gc_cycles++;gc_debt=gc_new=0;ak_gc_pending=0;return 0;
 }
 static void gc_finish(void){
- const char*stats=getenv("AKADE_GC_STATS");if(stats&&strcmp(stats,"1")==0)
+ const char*stats=getenv("AKDLANG_GC_STATS");if(stats&&strcmp(stats,"1")==0)
   fprintf(stderr,"AKD_GC cycles=%zu allocated=%zu reclaimed=%zu live=%zu payload_bytes=%zu peak_payload_bytes=%zu\n",gc_cycles,gc_allocated,gc_freed,gc_count,gc_bytes,gc_peak);
  for(size_t i=0;i<gc_count;i++)gc_destroy(&gc_objects[i]);free(gc_objects);gc_objects=NULL;gc_count=gc_cap=0;
 }
@@ -71,7 +71,7 @@ static void debug_number(FILE* out,uint64_t v,int ty){if(ty==0)fprintf(out,"%" P
 /* Native statement-boundary debugger: private pipes 3 (commands), 4 (events). */
 uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
  static FILE *cmd,*evt; static int init;
- if(!init){init=1;cmd=fdopen(3,"r");evt=fdopen(4,"w");if(!cmd||!evt)fail("debug requer adaptador Akade no VS Code");}
+ if(!init){init=1;cmd=fdopen(3,"r");evt=fdopen(4,"w");if(!cmd||!evt)fail("debug requer adaptador akdLang no VS Code");}
  fflush(stdout);const char* nl=strchr(desc,'\n');if(!nl)fail("metadados debug invalidos");
  fprintf(evt,"STOP\t%" PRIu64 "\t%" PRIuPTR "\t%.*s\n",line,frame,(int)(nl-desc),desc);
  const char* p=nl+1;while(*p){char name[256];int off,ty,count,n=0;if(sscanf(p,"%255s %d %d %d%n",name,&off,&ty,&count,&n)!=4||n<=0)break;
@@ -162,7 +162,7 @@ uint64_t ak_num_str(uint64_t x,uint64_t type){
  int n=type==0?snprintf(text,sizeof text,"%" PRId64,(int64_t)x):snprintf(text,sizeof text,type==1?"%.9g":"%.17g",d(x));
  return str_copy(text,(size_t)n);
 }
-// Whole text: sign, then the decimal digits of an Akade literal. No spaces,
+// Whole text: sign, then the decimal digits of an akdLang literal. No spaces,
 // radix prefix, inf or nan, which strtod alone would accept.
 uint64_t ak_str_num(uint64_t x,uint64_t type){
  const char *s=str(x),*p=s;
@@ -402,7 +402,7 @@ uint64_t ak_solver(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op,
  if(op==0)root=newton(fn,a,tol,(int)n,&iterations);
  else if(op==1)root=bisect(fn,a,b,tol,(int)n,&iterations);
  else root=secant(fn,a,b,tol,(int)n,&iterations);
- const char *stats=getenv("AKADE_SOLVER_STATS");
+ const char *stats=getenv("AKDLANG_SOLVER_STATS");
  if(--flux_depth==0 && stats && strcmp(stats,"1")==0)
   fprintf(stderr,"AKSOLVER iterations=%d evaluations=%d\n",iterations,before-flux_budget);
  return numerical_return(saved,bits(root));
@@ -457,7 +457,7 @@ uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
 }
 
 uint64_t ak_math(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y),v=0;switch(op){case 0:v=sqrt(a);break;case 1:v=sin(a);break;case 2:v=cos(a);break;case 3:v=tan(a);break;case 4:v=log(a);break;case 5:v=log10(a);break;case 6:v=exp(a);break;case 7:v=fabs(a);break;case 8:v=pow(a,b);break;case 9:v=floor(a);break;case 10:v=ceil(a);break;case 11:return isfinite(a)!=0;case 12:return isnan(a)!=0;default:fail("funcao matematica invalida");}return bits(v);}
-int main(void){const char* stress=getenv("AKADE_GC_STRESS");gc_stress=stress&&strcmp(stress,"1")==0;int64_t (*entry)(void)=(void*)ENTRY;int rc=(int)entry();gc_finish();return rc;}
+int main(void){const char* stress=getenv("AKDLANG_GC_STRESS");gc_stress=stress&&strcmp(stress,"1")==0;int64_t (*entry)(void)=(void*)ENTRY;int rc=(int)entry();gc_finish();return rc;}
 
 /* AKTRIX: binary64, mutable reference semantics, garbage-collected allocations. */
 
@@ -470,7 +470,7 @@ static Mat* mat_new(uint64_t r,uint64_t c){
 static uint64_t mh(Mat*m){return (uintptr_t)m;}
 uint64_t ak_matnew(uint64_t r,uint64_t c){return mh(mat_new(r,c));}
 uint64_t ak_mataddr(uint64_t h,uint64_t i,uint64_t j){Mat*m=mat(h);if(i>=m->r||j>=m->c)fail("indice Matrix/Vector fora dos limites");return (uintptr_t)&m->v[i*m->c+j];}
-// Sparse maps own no Akade references. A GC sweep removes the map before
+// Sparse maps own no akdLang references. A GC sweep removes the map before
 // recycling the address. The payload and the private LU trailer are unchanged.
 typedef struct CellMarks {
  struct CellMarks *next;
@@ -1192,7 +1192,7 @@ uint64_t ak_gaussseidel(uint64_t a,uint64_t b,uint64_t x,uint64_t tol,int64_t li
 }
 
 // Newton systems. Only the isolated input and the callback result are
-// visible to Akade. All work arrays belong to the current numerical frame.
+// visible to akdLang. All work arrays belong to the current numerical frame.
 typedef struct {
  size_t n,bytes,updates,samples,jacobians,solves;
  FluxFn fn;

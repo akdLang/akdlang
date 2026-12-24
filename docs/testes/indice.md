@@ -2460,22 +2460,22 @@
 | [CT-2455](cenarios/CEN-131.md#ct-2455) | CEN-131 | Ferramentas | new type symbols and imports |
 | [CT-2456](cenarios/CEN-131.md#ct-2456) | CEN-131 | Ferramentas | AKMAG documentation and completion |
 | [CT-2457](cenarios/CEN-132.md#ct-2457) | CEN-132 | Ferramentas | debugger complex and exact number previews |
-| [CT-2458](cenarios/CEN-133.md#ct-2458) | CEN-133 | Snippets | Akade main |
-| [CT-2459](cenarios/CEN-133.md#ct-2459) | CEN-133 | Snippets | Akade output |
-| [CT-2460](cenarios/CEN-133.md#ct-2460) | CEN-133 | Snippets | Akade while |
-| [CT-2461](cenarios/CEN-133.md#ct-2461) | CEN-133 | Snippets | Akade math |
-| [CT-2462](cenarios/CEN-133.md#ct-2462) | CEN-133 | Snippets | Akade input |
-| [CT-2463](cenarios/CEN-133.md#ct-2463) | CEN-133 | Snippets | Akade array |
-| [CT-2464](cenarios/CEN-133.md#ct-2464) | CEN-133 | Snippets | Akade file reading |
-| [CT-2465](cenarios/CEN-133.md#ct-2465) | CEN-133 | Snippets | Akade matrix |
-| [CT-2466](cenarios/CEN-133.md#ct-2466) | CEN-133 | Snippets | Akade vector |
-| [CT-2467](cenarios/CEN-133.md#ct-2467) | CEN-133 | Snippets | Akade linear algebra |
-| [CT-2468](cenarios/CEN-133.md#ct-2468) | CEN-133 | Snippets | Akade statistics |
-| [CT-2469](cenarios/CEN-133.md#ct-2469) | CEN-133 | Snippets | Akade if |
-| [CT-2470](cenarios/CEN-133.md#ct-2470) | CEN-133 | Snippets | Akade if else |
-| [CT-2471](cenarios/CEN-133.md#ct-2471) | CEN-133 | Snippets | Akade for |
-| [CT-2472](cenarios/CEN-133.md#ct-2472) | CEN-133 | Snippets | Akade function |
-| [CT-2473](cenarios/CEN-133.md#ct-2473) | CEN-133 | Snippets | Akade import |
+| [CT-2458](cenarios/CEN-133.md#ct-2458) | CEN-133 | Snippets | akdLang main |
+| [CT-2459](cenarios/CEN-133.md#ct-2459) | CEN-133 | Snippets | akdLang output |
+| [CT-2460](cenarios/CEN-133.md#ct-2460) | CEN-133 | Snippets | akdLang while |
+| [CT-2461](cenarios/CEN-133.md#ct-2461) | CEN-133 | Snippets | akdLang math |
+| [CT-2462](cenarios/CEN-133.md#ct-2462) | CEN-133 | Snippets | akdLang input |
+| [CT-2463](cenarios/CEN-133.md#ct-2463) | CEN-133 | Snippets | akdLang array |
+| [CT-2464](cenarios/CEN-133.md#ct-2464) | CEN-133 | Snippets | akdLang file reading |
+| [CT-2465](cenarios/CEN-133.md#ct-2465) | CEN-133 | Snippets | akdLang matrix |
+| [CT-2466](cenarios/CEN-133.md#ct-2466) | CEN-133 | Snippets | akdLang vector |
+| [CT-2467](cenarios/CEN-133.md#ct-2467) | CEN-133 | Snippets | akdLang linear algebra |
+| [CT-2468](cenarios/CEN-133.md#ct-2468) | CEN-133 | Snippets | akdLang statistics |
+| [CT-2469](cenarios/CEN-133.md#ct-2469) | CEN-133 | Snippets | akdLang if |
+| [CT-2470](cenarios/CEN-133.md#ct-2470) | CEN-133 | Snippets | akdLang if else |
+| [CT-2471](cenarios/CEN-133.md#ct-2471) | CEN-133 | Snippets | akdLang for |
+| [CT-2472](cenarios/CEN-133.md#ct-2472) | CEN-133 | Snippets | akdLang function |
+| [CT-2473](cenarios/CEN-133.md#ct-2473) | CEN-133 | Snippets | akdLang import |
 | [CT-2474](cenarios/CEN-134.md#ct-2474) | CEN-134 | Snippets | Documento vazio |
 | [CT-2475](cenarios/CEN-134.md#ct-2475) | CEN-134 | Snippets | Somente espaços |
 | [CT-2476](cenarios/CEN-134.md#ct-2476) | CEN-134 | Snippets | Programa válido |
@@ -6848,8 +6848,8 @@
 | [CT-6843](cenarios/CEN-328.md#ct-6843) | CEN-328 | editor | `duplicate CASE` |
 | [CT-6844](cenarios/CEN-328.md#ct-6844) | CEN-328 | editor | `ECASE delimiter` |
 | [CT-6845](cenarios/CEN-328.md#ct-6845) | CEN-328 | editor | `EDO semicolon` |
-| [CT-6846](cenarios/CEN-328.md#ct-6846) | CEN-328 | editor | `Akade do while` |
-| [CT-6847](cenarios/CEN-328.md#ct-6847) | CEN-328 | editor | `Akade switch` |
+| [CT-6846](cenarios/CEN-328.md#ct-6846) | CEN-328 | editor | `akdLang do while` |
+| [CT-6847](cenarios/CEN-328.md#ct-6847) | CEN-328 | editor | `akdLang switch` |
 | [CT-6848](cenarios/CEN-329.md#ct-6848) | CEN-329 | ampliada | `entre-tokens` |
 | [CT-6849](cenarios/CEN-329.md#ct-6849) | CEN-329 | ampliada | `varias-linhas` |
 | [CT-6850](cenarios/CEN-329.md#ct-6850) | CEN-329 | ampliada | `nao-aninha` |
@@ -6994,8 +6994,8 @@
 | [CT-6989](cenarios/CEN-336.md#ct-6989) | CEN-336 | editor | `ENUM CASE type` |
 | [CT-6990](cenarios/CEN-336.md#ct-6990) | CEN-336 | editor | `EENUM delimiter` |
 | [CT-6991](cenarios/CEN-336.md#ct-6991) | CEN-336 | editor | `ENUM CONST and block comment symbols` |
-| [CT-6992](cenarios/CEN-336.md#ct-6992) | CEN-336 | editor | `Akade const` |
-| [CT-6993](cenarios/CEN-336.md#ct-6993) | CEN-336 | editor | `Akade enum` |
+| [CT-6992](cenarios/CEN-336.md#ct-6992) | CEN-336 | editor | `akdLang const` |
+| [CT-6993](cenarios/CEN-336.md#ct-6993) | CEN-336 | editor | `akdLang enum` |
 | [CT-6994](cenarios/CEN-337.md#ct-6994) | CEN-337 | ampliada | `double` |
 | [CT-6995](cenarios/CEN-337.md#ct-6995) | CEN-337 | ampliada | `double-negativo` |
 | [CT-6996](cenarios/CEN-337.md#ct-6996) | CEN-337 | ampliada | `double-zero-negativo` |

@@ -1,6 +1,6 @@
 # Critério de aceite de funcionalidades
 
-A atualização do [catálogo de testes](README.md) é obrigatória para aceitar uma funcionalidade da Akade. O autor deve incluir as fichas no mesmo pull request da mudança. A revisão deve conferir as evidências antes de aprovar. Esta é uma regra de revisão do projeto. A configuração de proteção das branches é independente.
+A atualização do [catálogo de testes](README.md) é obrigatória para aceitar uma funcionalidade da akdLang. O autor deve incluir as fichas no mesmo pull request da mudança. A revisão deve conferir as evidências antes de aprovar. Esta é uma regra de revisão do projeto. A configuração de proteção das branches é independente.
 
 ## Como atualizar
 

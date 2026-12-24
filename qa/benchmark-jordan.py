@@ -1,4 +1,4 @@
-"""Usage: python3 qa/benchmark-jordan.py /path/to/base/akadec ./akadec"""
+"""Usage: python3 qa/benchmark-jordan.py /path/to/base/akdlangc ./akdlangc"""
 import json
 from fractions import Fraction as F
 from pathlib import Path

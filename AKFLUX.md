@@ -5,7 +5,7 @@ Issue #1 · Linux x86-64 · versão oficial preservada.
 Importe `CALL_LIB AKFLUX;`. O [exemplo completo](examples/akflux.akd) calcula a derivada e duas aproximações da integral do quadrado.
 
 ```sh
-./akadec examples/akflux.akd -o /tmp/akflux-demo
+./akdlangc examples/akflux.akd -o /tmp/akflux-demo
 /tmp/akflux-demo
 ```
 
@@ -15,11 +15,11 @@ Importe `CALL_LIB AKFLUX;`. O [exemplo completo](examples/akflux.akd) calcula a 
 | `Fcc_SIMPSON("Fcc_QUAD", a, b, n)` | Simpson 1/3 composto, n par entre 2 e 1.000.000. |
 | `Fcc_TRAPEZOID("Fcc_QUAD", a, b, n)` | Trapézios compostos, n entre 1 e 1.000.000. |
 
-O primeiro argumento é uma string literal com o nome de uma função Akade declarada no programa com assinatura Double(Double). Para usar AKMATH, escreva uma função Akade que chame a operação desejada. Os pontos aceitam conversão numérica para Double. A quantidade de subdivisões exige Int. Intervalos invertidos trocam o sinal. Limites iguais retornam zero sem avaliar a função após validar n.
+O primeiro argumento é uma string literal com o nome de uma função akdLang declarada no programa com assinatura Double(Double). Para usar AKMATH, escreva uma função akdLang que chame a operação desejada. Os pontos aceitam conversão numérica para Double. A quantidade de subdivisões exige Int. Intervalos invertidos trocam o sinal. Limites iguais retornam zero sem avaliar a função após validar n.
 
 ## Implementação e limites
 
-A tabela de assinaturas resolve inclusive declarações posteriores. A ponte gerada recebe os bits em RDI pela ABI SysV, empilha um argumento, chama o rótulo Akade e devolve os bits em RAX. A chamada de entrada no runtime reutiliza o alinhamento de 16 bytes. Nenhum endereço é fornecido pelo programa fonte. Durante a coleta conservadora, quadros C intermediários também podem reter objetos temporariamente. O runtime é single-thread.
+A tabela de assinaturas resolve inclusive declarações posteriores. A ponte gerada recebe os bits em RDI pela ABI SysV, empilha um argumento, chama o rótulo akdLang e devolve os bits em RAX. A chamada de entrada no runtime reutiliza o alinhamento de 16 bytes. Nenhum endereço é fornecido pelo programa fonte. Durante a coleta conservadora, quadros C intermediários também podem reter objetos temporariamente. O runtime é single-thread.
 
 A quadratura usa soma compensada de Neumaier em long double e avalia n+1 pontos em ordem. O custo adicional é linear em n e o espaço é constante por chamada. O limite compartilhado é de 1.000.001 avaliações e 32 chamadas AKFLUX simultâneas. Isso não limita laços, recursão comum ou alocações dentro da função fornecida.
 
@@ -47,7 +47,7 @@ Base c753296 e implementação medidas com medir-cobertura.sh em cópias isolada
 | Harness C com ASan, UBSan e LeakSanitizer | 5 | 6 |
 | Total | 2311 | 2392 |
 
-Zero falhas e zero casos ignorados nas campanhas concluídas. Repetições não entram na soma. A suíte ampliada inclui 50 casos pseudoaleatórios de funções afins com oráculo analítico, semente padrão 20261215, e testes de limites, descontinuidade, tipos e chamadas aninhadas. O binário otimizado passou também em regressão, suíte ampliada e ferramentas com AKADE_GC_STRESS=1. O teste de raízes durante callbacks recuperou 2.000 de 2.002 objetos em estresse e preservou a matriz do chamador. Os sanitizers cobrem o harness C direto, sem instrumentar o código de máquina gerado ou GMP. O editor foi validado pelos testes Node com APIs simuladas, sem sessão real de VS Code.
+Zero falhas e zero casos ignorados nas campanhas concluídas. Repetições não entram na soma. A suíte ampliada inclui 50 casos pseudoaleatórios de funções afins com oráculo analítico, semente padrão 20261215, e testes de limites, descontinuidade, tipos e chamadas aninhadas. O binário otimizado passou também em regressão, suíte ampliada e ferramentas com AKDLANG_GC_STRESS=1. O teste de raízes durante callbacks recuperou 2.000 de 2.002 objetos em estresse e preservou a matriz do chamador. Os sanitizers cobrem o harness C direto, sem instrumentar o código de máquina gerado ou GMP. O editor foi validado pelos testes Node com APIs simuladas, sem sessão real de VS Code.
 
 A suíte usa tolerância relativa 2e−14 e absoluta 1e−300 em casos exatos ou com discretização suficientemente fina. Para trapézios grosseiros compara a regra discreta. Medições adicionais no binário otimizado incluem os seguintes erros absolutos aproximados.
 
@@ -78,7 +78,7 @@ Os intervalos interquartis dos dois integradores se sobrepõem para um milhão d
 
 Cada amostra de derivação ou integração inicia com FE_UNDERFLOW limpo. O runtime preserva os indicadores do chamador ao retornar do método. Uma amostra interna com underflow descartado não invalida o zero matemático devolvido por um callback externo de AKSOLVER. AKFLUX mantém sua política de validação de valores finitos e de faixa do resultado. Veja [testes de isolamento e medições](docs/testes/bug002.md).
 
-Dentro de um callback de AKSOLVER, cada operação monitorada pode marcar um resultado com FE_UNDERFLOW. A AKFLUX acumula as marcas recebidas, inclusive em amostras não nulas. Também verifica o arredondamento final para Double e conserva a verificação histórica de zero com FE_UNDERFLOW. O resultado leva uma marca auxiliar até o consumidor. Descartar o resultado no código Akade elimina essa dependência. Uma perda descartada dentro da própria amostra ainda pode marcar um zero devolvido por ela. Na ABI C antiga, uma chamada aninhada suspeita termina com código 2 por não haver canal para acompanhar o uso do resultado. A chamada isolada mantém o comportamento anterior. Consulte [BUG-AKSOLVER-003](docs/testes/bug003.md) e [perdas intermediárias](docs/testes/bug003-origem.md).
+Dentro de um callback de AKSOLVER, cada operação monitorada pode marcar um resultado com FE_UNDERFLOW. A AKFLUX acumula as marcas recebidas, inclusive em amostras não nulas. Também verifica o arredondamento final para Double e conserva a verificação histórica de zero com FE_UNDERFLOW. O resultado leva uma marca auxiliar até o consumidor. Descartar o resultado no código akdLang elimina essa dependência. Uma perda descartada dentro da própria amostra ainda pode marcar um zero devolvido por ela. Na ABI C antiga, uma chamada aninhada suspeita termina com código 2 por não haver canal para acompanhar o uso do resultado. A chamada isolada mantém o comportamento anterior. Consulte [BUG-AKSOLVER-003](docs/testes/bug003.md) e [perdas intermediárias](docs/testes/bug003-origem.md).
 
 ## Interpolação linear
 

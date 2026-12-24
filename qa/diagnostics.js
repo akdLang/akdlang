@@ -13,7 +13,7 @@ function parseError(stderr) {
                 return {...d,line:d.line-1,structured:true};
         } catch(_) { /* fallback to old compiler message */ }
     }
-    const match = stderr.match(/^Akade: erro: linha (\d+): (.*)$/m);
+    const match = stderr.match(/^(?:akdLang|Akade): erro: linha (\d+): (.*)$/m);
     if (!match) return null;
     const token = match[2].match(/ \(encontrado: (.*)\)$/);
     return {line:Number(match[1])-1, message:token?match[2].slice(0,token.index):match[2], token:token && token[1],structured:false};
@@ -33,7 +33,7 @@ function sourceOffsets(text,d) {
     return [bytes.subarray(0,d.offset).toString('utf8').length,bytes.subarray(0,d.offset+d.length).toString('utf8').length];
 }
 function explain(d) {
-    const m=d.message; let code='AKD199',category='Compilacao',hint='Revise a instrucao indicada e a sintaxe da Akade.';
+    const m=d.message; let code='AKD199',category='Compilacao',hint='Revise a instrucao indicada e a sintaxe da akdLang.';
     const expected=m.match(/^esperado '([^']+)'/);
     if(m.startsWith('caractere nao reconhecido')) {code='AKD101';category='Lexico';hint=d.token===':'?'Use :: para abertura/encerramento de blocos; por exemplo, ::EFcc.':'Remova o caractere invalido ou coloque-o dentro de uma string, se for texto.';}
     else if(m.includes('string sem fechamento')) {code='AKD102';category='Lexico';hint='Feche o texto com aspas duplas antes do fim da linha.';}
@@ -49,7 +49,7 @@ function explain(d) {
     else if(/\bCONST\b/.test(m)){code='AKD311';category='Semantica';hint='Declare CONST dentro da funcao, com um literal do proprio tipo, e nao a altere depois.';}
     else if(/\bENUM\b/.test(m)){code='AKD312';category='Semantica';hint='Declare ENUM antes das funcoes, com nomes unicos no arquivo. Os valores so se comparam com == e != dentro do mesmo ENUM.';}
     else if(m.includes('identificador')){code='AKD202';category='Sintaxe';hint='Use $VR_ para escalares/arrays legados, $VT_ (maiusculas) para Matrix/Vector e Fcc_ para funcoes.';}
-    else if(m.includes('instrucao nao suportada')||m.includes('expressao numerica esperada')||m.includes('tipo esperado')){code='AKD203';category='Sintaxe';hint='Verifique palavras-chave, operadores e delimitadores; a Akade diferencia maiusculas e minusculas.';}
+    else if(m.includes('instrucao nao suportada')||m.includes('expressao numerica esperada')||m.includes('tipo esperado')){code='AKD203';category='Sintaxe';hint='Verifique palavras-chave, operadores e delimitadores; a akdLang diferencia maiusculas e minusculas.';}
     else if(m.includes('variavel nao declarada')){code='AKD301';category='Semantica';hint='Declare a variavel antes do uso e confira sua grafia e seu prefixo.';}
     else if(m.includes('variavel duplicada')||m.includes('funcao duplicada')){code='AKD302';category='Semantica';hint='Use um nome diferente ou remova a declaracao repetida.';}
     else if(m.includes('funcao inexistente')){code='AKD303';category='Semantica';hint=m.includes('importe CALL_LIB')?'Importe a biblioteca indicada no inicio do arquivo.':'Verifique o nome da funcao, sua declaracao ou a biblioteca necessaria.';}
@@ -73,28 +73,28 @@ function suggestedFix(text,d) {
 }
 function invoke(compiler,args,dir){return new Promise(resolve=>execFile(compiler,args,{cwd:dir,timeout:5000,maxBuffer:256*1024},(error,stdout,stderr)=>resolve({error,stdout,stderr,diagnostic:parseError(stderr),diagnostics:parseAll(stderr)})));}
 async function validate(compiler, text) {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(),'akade-check-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(),'akdlang-check-'));
     try {
         const source = path.join(dir,'check.akd');
         await fs.writeFile(source,text,'utf8');
         let result=await invoke(compiler,['--check-all',source],dir);
-        if(result.error&&result.error.code===2&&/Uso: akadec/.test(result.stderr)) result=await invoke(compiler,['--check',source],dir);
-        if(result.error&&result.error.code===2&&/Uso: akadec/.test(result.stderr)) result=await invoke(compiler,[source,'-o',path.join(dir,'check.bin')],dir);
+        if(result.error&&result.error.code===2&&/Uso: (?:akdlangc|akadec)/.test(result.stderr)) result=await invoke(compiler,['--check',source],dir);
+        if(result.error&&result.error.code===2&&/Uso: (?:akdlangc|akadec)/.test(result.stderr)) result=await invoke(compiler,[source,'-o',path.join(dir,'check.bin')],dir);
         return result;
     } finally { await fs.rm(dir,{recursive:true,force:true}); }
 }
 function register(vscode, context, locateCompiler) {
-    const collection = vscode.languages.createDiagnosticCollection('akade');
-    const output = vscode.window.createOutputChannel('Akade Diagnostics');
+    const collection = vscode.languages.createDiagnosticCollection('akdlang');
+    const output = vscode.window.createOutputChannel('akdLang Diagnostics');
     const states = new Map(); const fixes=new WeakMap();
     let disposed = false;
-    const eligible = doc => doc.languageId==='akade' && doc.uri.scheme==='file' && vscode.workspace.isTrusted && process.platform==='linux' && process.arch==='x64' && vscode.workspace.getConfiguration('akade',doc.uri).get('liveDiagnostics',true);
+    const eligible = doc => doc.languageId==='akdlang' && doc.uri.scheme==='file' && vscode.workspace.isTrusted && process.platform==='linux' && process.arch==='x64' && vscode.workspace.getConfiguration('akdlang',doc.uri).get('liveDiagnostics',true);
     function clear(doc) {
         const key=doc.uri.toString(); const old=states.get(key);
         if(old) clearTimeout(old.timer);
         states.delete(key); collection.delete(doc.uri);
     }
-    function infrastructure(doc,message){const item=new vscode.Diagnostic(new vscode.Range(0,0,0,0),'Validacao indisponivel: '+message+'\nConsulte Output > Akade Diagnostics.',vscode.DiagnosticSeverity.Warning);item.source='Akade';item.code='AKD900';collection.set(doc.uri,[item]);}
+    function infrastructure(doc,message){const item=new vscode.Diagnostic(new vscode.Range(0,0,0,0),'Validacao indisponivel: '+message+'\nConsulte Output > akdLang Diagnostics.',vscode.DiagnosticSeverity.Warning);item.source='akdLang';item.code='AKD900';collection.set(doc.uri,[item]);}
     function schedule(doc) {
         clear(doc);
         if(disposed || !eligible(doc) || !doc.getText().trim()) return;
@@ -105,7 +105,7 @@ function register(vscode, context, locateCompiler) {
             try {
                 if(!current()) return;
                 const folder=vscode.workspace.getWorkspaceFolder(doc.uri);
-                const config=vscode.workspace.getConfiguration('akade',doc.uri).get('compilerPath','');
+                const config=vscode.workspace.getConfiguration('akdlang',doc.uri).get('compilerPath','');
                 const compiler=await locateCompiler(doc.uri.fsPath,folder && folder.uri.fsPath,config);
                 if(!current()) return;
                 const text=doc.getText(), result=await validate(compiler,text);
@@ -119,7 +119,7 @@ function register(vscode, context, locateCompiler) {
                     const info=explain(d), location=`Linha ${range.start.line+1}, coluna ${range.start.character+1}${span?'':' (estimada)'}`;
                     const found=d.token?`\nEncontrado: ${JSON.stringify(d.token)}`:'';
                     const item=new vscode.Diagnostic(range,`${info.category}: ${d.message}\n${location}${found}\nComo corrigir: ${info.hint}`,vscode.DiagnosticSeverity.Error);
-                    item.source='Akade';item.code=info.code;
+                    item.source='akdLang';item.code=info.code;
                     const fix=suggestedFix(text,d);if(fix)fixes.set(item,{...fix,version:doc.version});
                     // Store current fix by diagnostic code/range too: VS Code can clone diagnostic objects.
                     state.items.push({fix,code:info.code,range});items.push(item);
@@ -134,13 +134,13 @@ function register(vscode, context, locateCompiler) {
             }
         },550);
     }
-    const provider={provideCodeActions(doc,range,ctx){const state=states.get(doc.uri.toString());if(!state||state.version!==doc.version||!eligible(doc))return [];return ctx.diagnostics.flatMap(d=>{if(d.source!=='Akade')return [];const match=(state.items||[]).find(x=>x.code===d.code&&d.range.isEqual(x.range));if(!match)return [];const stored=fixes.get(d);const f=stored?.version===doc.version?stored:match.fix;if(!f)return [];const action=new vscode.CodeAction(f.title,vscode.CodeActionKind.QuickFix);action.diagnostics=[d];action.isPreferred=true;action.edit=new vscode.WorkspaceEdit();action.edit.replace(doc.uri,new vscode.Range(doc.positionAt(f.start),doc.positionAt(f.end)),f.replacement);return [action];});}};
+    const provider={provideCodeActions(doc,range,ctx){const state=states.get(doc.uri.toString());if(!state||state.version!==doc.version||!eligible(doc))return [];return ctx.diagnostics.flatMap(d=>{if(d.source!=='akdLang')return [];const match=(state.items||[]).find(x=>x.code===d.code&&d.range.isEqual(x.range));if(!match)return [];const stored=fixes.get(d);const f=stored?.version===doc.version?stored:match.fix;if(!f)return [];const action=new vscode.CodeAction(f.title,vscode.CodeActionKind.QuickFix);action.diagnostics=[d];action.isPreferred=true;action.edit=new vscode.WorkspaceEdit();action.edit.replace(doc.uri,new vscode.Range(doc.positionAt(f.start),doc.positionAt(f.end)),f.replacement);return [action];});}};
     const refresh=()=>vscode.workspace.textDocuments.forEach(schedule);
-    context.subscriptions.push(collection,output,vscode.languages.registerCodeActionsProvider({language:'akade',scheme:'file'},provider,{providedCodeActionKinds:[vscode.CodeActionKind.QuickFix]}),
+    context.subscriptions.push(collection,output,vscode.languages.registerCodeActionsProvider({language:'akdlang',scheme:'file'},provider,{providedCodeActionKinds:[vscode.CodeActionKind.QuickFix]}),
         vscode.workspace.onDidOpenTextDocument(schedule),
         vscode.workspace.onDidChangeTextDocument(event=>schedule(event.document)),
         vscode.workspace.onDidCloseTextDocument(clear),
-        vscode.workspace.onDidChangeConfiguration(event=>{if(event.affectsConfiguration('akade')) refresh();}),
+        vscode.workspace.onDidChangeConfiguration(event=>{if(event.affectsConfiguration('akdlang')) refresh();}),
         vscode.workspace.onDidGrantWorkspaceTrust(refresh),
         {dispose(){disposed=true; for(const state of states.values()) clearTimeout(state.timer); states.clear();}}
     );
