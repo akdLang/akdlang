@@ -16,6 +16,8 @@
 
 [Sprint 04 · ASSERT](docs/SPRINT-04.md) · [Exemplo](examples/assert.akdl) · [Validação](docs/testes/assert.md)
 
+[Sprint 06 · Arrays dinâmicos e de duas dimensões](docs/SPRINT-06.md) · [Exemplo](examples/arrays-dinamicos.akdl) · [Validação](docs/testes/arrays.md)
+
 [CORE-004 · Literais hexadecimais e binários](docs/CORE-004-O4.md) · [Exemplo](examples/literals.akdl) · [Validação](docs/testes/literals.md)
 
 [CORE-004 · Atribuições compostas](docs/CORE-004-O3.md) · [Exemplo](examples/compound.akdl) · [Validação](docs/testes/compound.md)
@@ -62,7 +64,7 @@ Extensão VS Code 0.1.13: mantém o ícone alfa roxo PNG, diagnósticos, snippet
 
 O compilador insere pontos seguros entre instruções. O runtime usa um coletor conservador de marcação e varredura, não móvel, de uma única thread. São rastreados Str dinâmicos, Matrix, Vector, Complex, BigInt e BigRat. A coleta examina somente as palavras de 64 bits nos frames ativos gerados pela akdLang, inclusive argumentos e operandos temporários empilhados. Um ponteiro interno também protege o objeto; os objetos atuais não contêm outras referências akdLang. GMP libera seus membros por `mpz_clear` e `mpq_clear`. No retorno normal de MAIN, os objetos restantes e os metadados são liberados.
 
-A coleta fica pendente após 256 alocações ou 1 MiB de payload rastreado desde a última coleta; o próximo ponto seguro executa a coleta. O caminho sem alocações evita chamar o coletor. Os limites de 64 MiB para Str, 64 MiB para agregados e 8192 objetos AKMAG/AKCOMPLEX permanecem como limites de alocação simultânea, não cumulativa. Uma instrução enorme ou muitos objetos referenciados simultaneamente ainda podem alcançar esses limites. Não há coleta no meio de uma operação C do runtime. A coleta conservadora pode reter objetos por coincidência de bits com endereços. O desenho deve ser revisto se forem acrescentados objetos com referências internas, threads, FFI ou mudanças na convenção de chamadas. Não há garantia de que o alocador devolva imediatamente páginas ao SO; payload não equivale a RSS nem inclui limbs GMP, metadados, pilha ou buffers temporários. `File` continua exigindo `Fcc_CLOSE`; os arrays numéricos continuam na pilha. Não há garantia de tempo real nem proteção completa contra estouro de pilha. Em falhas fatais o SO recupera a memória do processo; não se promete finalização de todos os temporários C.
+A coleta fica pendente após 256 alocações ou 1 MiB de payload rastreado desde a última coleta; o próximo ponto seguro executa a coleta. O caminho sem alocações evita chamar o coletor. Os limites de 64 MiB para Str, 64 MiB para agregados e 8192 objetos AKMAG/AKCOMPLEX permanecem como limites de alocação simultânea, não cumulativa. Uma instrução enorme ou muitos objetos referenciados simultaneamente ainda podem alcançar esses limites. Não há coleta no meio de uma operação C do runtime. A coleta conservadora pode reter objetos por coincidência de bits com endereços. O desenho deve ser revisto se forem acrescentados objetos com referências internas, threads, FFI ou mudanças na convenção de chamadas. Não há garantia de que o alocador devolva imediatamente páginas ao SO; payload não equivale a RSS nem inclui limbs GMP, metadados, pilha ou buffers temporários. `File` continua exigindo `Fcc_CLOSE`. Arrays numéricos de tamanho literal até 8192 ficam na pilha; os demais ficam no heap, com limite próprio de 64 MiB. Não há garantia de tempo real nem proteção completa contra estouro de pilha. Em falhas fatais o SO recupera a memória do processo; não se promete finalização de todos os temporários C.
 
 ```sh
 ./akdlangc examples/memoria.akd -o memoria
@@ -282,11 +284,11 @@ $VR_VALORES[$VR_I] = 12.5;
 Psh >> $VR_VALORES[$VR_I] \L;
 ```
 
-- Tamanho fixo literal inteiro entre 1 e 8192; índice Int começando em zero.
+- O tamanho é qualquer expressão Int a partir de 1 e não muda depois. Aceita até duas dimensões, como `$VR_M[3][4]`; índice Int começando em zero. Veja a [Sprint 06](docs/SPRINT-06.md).
 - Tipos Int, Float, Double. Inicialização parcial ou ausente preenche com zero.
 - Atribuição, ++, --, Scn e leitura de elementos; índices são verificados em execução.
-- Arrays são locais à função; não podem ser passados inteiros como argumentos, retornados ou redimensionados. Arrays comuns continuam unidimensionais; use Matrix para matrizes. Não há arrays de Str/File.
-- Máximo de 16384 slots de 8 bytes por função (incluindo arrays e escalares). Recursão profunda pode esgotar a pilha.
+- Um array pode ser passado a uma função, que recebe os mesmos dados, sem cópia: `Int Fcc_SOMA(Int $VR_V[])`. `Fcc_LEN` devolve o total de elementos. Não pode ser retornado nem redimensionado. Não há arrays de Str, File ou STRUCT.
+- Máximo de 16384 slots de 8 bytes por função (incluindo escalares e arrays de tamanho literal até 8192). Recursão profunda pode esgotar a pilha.
 
 ## Str e File (AKFILE)
 
@@ -362,7 +364,7 @@ Saída: `[[19, 22], [43, 50]]` e `[1, 2]`.
 | Fcc_CROSS(Vector, Vector) | Produto vetorial de dois vetores de 3 elementos: Vector |
 | Fcc_NORM(Vector) | Norma euclidiana: Double |
 | Fcc_ROWS(Matrix), Fcc_COLS(Matrix) | Dimensões: Int |
-| Fcc_LEN(Vector) | Tamanho: Int |
+| Fcc_LEN(Vector) | Tamanho: Int. Também aceita array numérico, sem importar AKTRIX |
 
 Determinante, inversa e resolução usam eliminação gaussiana com pivotamento parcial e exigem entradas finitas. Fcc_SOLVE usa a política histórica de pivô nulo quando AKTRIX está importada. Com AKSOLVER sem AKTRIX, distingue sistemas incompatíveis, indeterminados e pivôs numericamente inseguros. Veja o [exemplo](examples/gauss.akd) e os [critérios numéricos](AKSOLVER.md#sistemas-lineares). Matrizes mal condicionadas podem apresentar resultados imprecisos; não há estimativa de condicionamento ou precisão garantida. Determinantes podem sofrer underflow/overflow intermediário; resultados não finitos da eliminação são rejeitados. As demais operações usam Double/IEEE 754, sem rejeição geral de NaN/Inf. Multiplicação é cúbica no caso quadrado, sem BLAS, SIMD ou paralelização. `AKGEOMATH`, `AKPHYS` e `AKPIXEL` continuam planejadas.
 
@@ -469,7 +471,7 @@ GNU; consulte os avisos de bibliotecas em `licenses/`.
 
 ## Limitações conhecidas
 
-- Ainda não implementados: Decimal, BigInt, arrays dinâmicos, passagem de arrays para funções, cálculo simbólico, orientação a objetos e tratamento de exceções.
+- Ainda não implementados: Decimal, BigInt, redimensionamento e retorno de arrays, cálculo simbólico, orientação a objetos e tratamento de exceções.
 - Float e Double são aproximações binárias, não adequadas a valores financeiros
   que exijam aritmética decimal exata; Float pode ter duplo arredondamento em
   casos extremos devido à representação interna. Não há garantia de precisão

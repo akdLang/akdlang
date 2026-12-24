@@ -131,3 +131,12 @@ PASS: ASSERT message
 PASS: ASSERT semicolon
 PASS: ASSERT failure linked in run and debug
 PASS akdLang assert
+PASS: ARRAY valid
+PASS: ARRAY size type
+PASS: ARRAY three dimensions
+PASS: ARRAY extra index
+PASS: ARRAY sized parameter
+PASS: ARRAY element argument
+PASS: ARRAY argument type
+PASS: ARRAY symbols and native debug preview
+PASS akdLang two dimensional array

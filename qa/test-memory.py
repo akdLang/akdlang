@@ -62,6 +62,11 @@ add('live_lista_200000','No $VR_L=NULL; Int $VR_I=0; WHILE $VR_I<200000 :: No $V
 libs='LIVE STRUCT G :: '+' '.join(f'Int $VR_F{i};' for i in range(8191))+' G $VR_P; ::ESTRUCT\n'
 add('live_limite','G $VR_L=NULL; Int $VR_I=0; WHILE $VR_I<1000 :: G $VR_A; $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria LIVE STRUCT excedido')
 add('live_limite_simultaneo','Int $VR_I=0; WHILE $VR_I<5000 :: G $VR_A; $VR_A.$VR_P=$VR_A; $VR_I++; ::EWHILE Psh >> $VR_I \\L;','5000\n',limit=32,reclaimed=4900)
+libs=''
+add('array_laco_10000','Int $VR_N=8192; Int $VR_I=0; WHILE $VR_I<10000 :: Double $VR_A[$VR_N]; $VR_A[8191]=9; $VR_I++; ::EWHILE Psh >> $VR_A[8191] \\L;','9\n',limit=32,reclaimed=9900)
+add('array_abandono','Fcc_F(3); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F(Int $VR_N) :: Int $VR_A[$VR_N]; Double $VR_B[$VR_N][2]; $VR_A[2]=1; $VR_B[2][1]=1; ::EFcc',objects=3,alive=1)
+add('array_fixo_sem_alocacao','Int $VR_A[3]={1,2,3}; Psh >> Fcc_F($VR_A) \\L;','33\n','Int Fcc_F(Int $VR_X[]) :: ret Fcc_LEN($VR_X)*10+$VR_X[2]; ::EFcc',noalloc=True)
+add('array_limite','Psh >> Fcc_F(1100);',None,'Int Fcc_F(Int $VR_N) :: Int $VR_A[8193]; IF $VR_N==0 :: ret 0; ::EIF ret Fcc_F($VR_N-1)+$VR_A[0]; ::EFcc',error='limite de memoria de arrays excedido')
 passed=0; failed=0; comparisons=0
 with tempfile.TemporaryDirectory() as tmp:
     d=pathlib.Path(tmp); (d/'input.txt').write_bytes((b'x'*1024+b'\n')*70000)

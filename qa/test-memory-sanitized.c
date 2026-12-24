@@ -350,6 +350,7 @@ int main(void){
  memcpy(raw+1,layout,sizeof layout);
  Live *a,*b;
 #define NEW_LIVE() ((Live*)(uintptr_t)ak_live_new(raw+1))
+#define COLLECT_FROM(low) (ak_gc_pending=1,ak_gc_point(low))
 #define COLLECT() (ak_gc_pending=1,ak_gc_point((uintptr_t)live_roots))
  uintptr_t live_roots[2]={0};
  ak_stack_top=(uintptr_t)(live_roots+2);
@@ -376,5 +377,33 @@ int main(void){
  COLLECT();assert(!gc_count && !live_bytes && !gc_live_kept);
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS LIVE365 long list without recursion");
+ // Numeric arrays: shapes, marks and the collection before an allocation that
+ // only fits after the previous array is released.
+ {
+ static uint64_t frame[8];
+ uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+8);
+ ak_array_new(3,5,low,frame,1);
+ unsigned char*marks=(unsigned char*)(uintptr_t)frame[3];
+ assert(frame[1]==3 && frame[2]==5 && ak_array_len(frame)==15 && array_bytes==135);
+ for(uint64_t i=0;i<3;i++)for(uint64_t j=0;j<5;j++){
+  uint64_t*x=(uint64_t*)(uintptr_t)ak_array_at(i,j,frame);
+  assert(!*x && !marks[i*5+j] && x==(uint64_t*)(uintptr_t)frame[0]+i*5+j);
+  *x=i*5+j;marks[i*5+j]=1;
+ }
+ ak_array_new(1,1,low,frame+4,0);
+ assert(!frame[7] && array_bytes==143);
+ COLLECT_FROM(low);assert(gc_count==2);
+ frame[0]=frame[3]=0;
+ COLLECT_FROM(low);assert(gc_count==1 && array_bytes==8);
+ for(int i=0;i<3;i++){
+  frame[4]=0;
+  ak_array_new(ARRAY_LIMIT/8,1,low,frame+4,0);
+  *(uint64_t*)(uintptr_t)ak_array_init(ARRAY_LIMIT/8-1,0,frame+4)=1;
+  assert(gc_count==1 && array_bytes==ARRAY_LIMIT);
+ }
+ gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
+ puts("PASS ARR377 shapes marks and release before allocation");
+ }
  }
 }

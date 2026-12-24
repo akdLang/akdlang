@@ -421,7 +421,7 @@
     "args": [
       "Vector"
     ],
-    "description": "Tamanho: Int"
+    "description": "Tamanho: Int. Também aceita um array numérico, sem biblioteca, e devolve o total de elementos"
   },
   {
     "name": "Fcc_MEAN",

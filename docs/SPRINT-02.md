@@ -22,7 +22,7 @@ CONST Int $VR_MAX = 10;
 - **(confirmada)** Os tipos aceitos são os que têm literal: Int, Float, Double, Bool, Char, Str e ENUM, inclusive por alias.
 - **(confirmada)** `CONST Int $VR_N = 2.5;` é rejeitado, sem o truncamento da atribuição comum.
 
-Uma CONST não serve como dimensão de array, Matrix ou Vector, que continua exigindo um número literal.
+Uma CONST Int serve como tamanho de array desde a [Sprint 06](SPRINT-06.md). Matrix e Vector continuam exigindo um número literal.
 
 ## ENUM
 
