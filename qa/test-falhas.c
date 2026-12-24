@@ -88,6 +88,7 @@ static void marks(void){
  done("marcas de precisao");
 }
 // The entry point of a program, at the address of the compiled image.
+uint64_t ak_assert(const char*);
 static void program(const unsigned char*code,size_t n){
  unsigned char*p=mmap((void*)0x10000000,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED_NOREPLACE,-1,0);
  if(p!=(void*)0x10000000){perror("mmap");exit(1);}
@@ -102,6 +103,8 @@ static void ending(void){
   ak_matnew(1,1);roots[0]=ak_matnew(1,1);roots[1]=ak_matnew(1,1);collect();exit(__real_main()));
  RUN_(2,"","akdLang runtime: overflow Int\n",ak_source="p.akd";ak_line=0;ak_intop(INT64_MAX,1,0));
  RUN_(2,"","akdLang runtime: overflow Int\nAKD_RUNTIME p.akd:12: overflow Int\n",ak_source="p.akd";ak_line=12;ak_intop(INT64_MAX,1,0));
+ // A text that only looks like one of the libraries passes unchanged.
+ RUN_(2,"","akdLang runtime: AK-7 recusado\n",ak_source=NULL;setenv("AKDLANG_LANG","de-DE",1);ak_assert("AK-7 recusado"));
  done("fim do programa");
 }
 static int channel(const char*commands){int p[2];if(pipe(p)||write(p[1],commands,strlen(commands))<0)exit(1);close(p[1]);return p[0];}

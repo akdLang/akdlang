@@ -204,6 +204,13 @@ for name, source, message, kept, _ in PROGRAMS:
         check(f'{name}: {code}', (rc, out, want in err, [k for k in kept if k not in err]), (2, '', True, []))
         seen.add(err)
     check(f'{name}: um texto por idioma', len(seen) >= (6 if name == 'matriz' else 7), True)
+# The text of a trigger of the user, which only looks like one of a library.
+p = write('programas/gatilho.akdl', main(''' Database $VR_D=Fcc_DBOPEN("sqlite",":memory:",1000);
+ Fcc_DBEXEC($VR_D,"CREATE TABLE T(N INTEGER)",NULL);
+ Fcc_DBEXEC($VR_D,"CREATE TRIGGER G BEFORE INSERT ON T BEGIN SELECT RAISE(ABORT,'AK-7 recusado'); END",NULL);
+ Psh >> Fcc_DBEXEC($VR_D,"INSERT INTO T VALUES(1)",NULL) >> Fcc_DBERR();''', 'CALL_LIB AKDB;\n'))
+for code in LANGUAGES:
+    check(f'texto do banco intacto em {code}', compiler('--lang', code, 'exec', p), (0, '-1AK-7 recusado', ''))
 program = TMP/'programas/divisao'
 wanted = lambda code: f"akdLang runtime: {TEXTS[code][IDS['R', 'divisao Int por zero']]}\n"
 compiler('config', 'set', 'language', 'ja-JP')
