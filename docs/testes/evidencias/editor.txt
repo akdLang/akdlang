@@ -157,3 +157,4 @@ PASS: FBACK stored
 PASS: FBACK semicolon
 PASS: FBACK symbols and native debug preview
 PASS akdLang FBACK type
+PASS: function name repeats prefix

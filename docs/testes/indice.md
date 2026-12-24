@@ -7929,3 +7929,20 @@
 | [CT-7924](cenarios/CEN-390.md#ct-7924) | CEN-390 | editor | `FBACK semicolon` |
 | [CT-7925](cenarios/CEN-390.md#ct-7925) | CEN-390 | editor | `FBACK symbols and native debug preview` |
 | [CT-7926](cenarios/CEN-390.md#ct-7926) | CEN-390 | editor | `akdLang FBACK type` |
+| [CT-7927](cenarios/CEN-391.md#ct-7927) | CEN-391 | ampliada | `rejeita-Fcc_Fcc` |
+| [CT-7928](cenarios/CEN-391.md#ct-7928) | CEN-391 | ampliada | `rejeita-Fcc_Fcc_` |
+| [CT-7929](cenarios/CEN-391.md#ct-7929) | CEN-391 | ampliada | `rejeita-Fcc_Fcc_SOMAR` |
+| [CT-7930](cenarios/CEN-391.md#ct-7930) | CEN-391 | ampliada | `rejeita-Fcc_FCC` |
+| [CT-7931](cenarios/CEN-391.md#ct-7931) | CEN-391 | ampliada | `rejeita-Fcc_fcc` |
+| [CT-7932](cenarios/CEN-391.md#ct-7932) | CEN-391 | ampliada | `rejeita-Fcc_fCC_X` |
+| [CT-7933](cenarios/CEN-391.md#ct-7933) | CEN-391 | ampliada | `rejeita-Fcc_EFcc` |
+| [CT-7934](cenarios/CEN-391.md#ct-7934) | CEN-391 | ampliada | `rejeita-Fcc_efcc_X` |
+| [CT-7935](cenarios/CEN-391.md#ct-7935) | CEN-391 | ampliada | `aceita-Fcc_MeuFcc` |
+| [CT-7936](cenarios/CEN-391.md#ct-7936) | CEN-391 | ampliada | `aceita-Fcc_FccX` |
+| [CT-7937](cenarios/CEN-391.md#ct-7937) | CEN-391 | ampliada | `aceita-Fcc_SOMAR_Fcc` |
+| [CT-7938](cenarios/CEN-391.md#ct-7938) | CEN-391 | ampliada | `aceita-Fcc_X_EFcc` |
+| [CT-7939](cenarios/CEN-391.md#ct-7939) | CEN-391 | ampliada | `aceita-Fcc__Fcc` |
+| [CT-7940](cenarios/CEN-391.md#ct-7940) | CEN-391 | ampliada | `aceita-Fcc_F` |
+| [CT-7941](cenarios/CEN-391.md#ct-7941) | CEN-391 | ampliada | `rejeita-em-void` |
+| [CT-7942](cenarios/CEN-391.md#ct-7942) | CEN-391 | ampliada | `chamada-sem-declaracao` |
+| [CT-7943](cenarios/CEN-391.md#ct-7943) | CEN-391 | editor | `function name repeats prefix` |
