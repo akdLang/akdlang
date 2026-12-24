@@ -8700,3 +8700,212 @@
 | [CT-8695](cenarios/CEN-432.md#ct-8695) | CEN-432 | ampliada | `rejeita-singular` |
 | [CT-8696](cenarios/CEN-432.md#ct-8696) | CEN-432 | ampliada | `rejeita-nan` |
 | [CT-8697](cenarios/CEN-432.md#ct-8697) | CEN-432 | ampliada | `exemplo` |
+| [CT-8698](cenarios/CEN-433.md#ct-8698) | CEN-433 | ampliada | `tamanho-1` |
+| [CT-8699](cenarios/CEN-433.md#ct-8699) | CEN-433 | ampliada | `tamanho-2` |
+| [CT-8700](cenarios/CEN-433.md#ct-8700) | CEN-433 | ampliada | `tamanho-3` |
+| [CT-8701](cenarios/CEN-433.md#ct-8701) | CEN-433 | ampliada | `tamanho-5` |
+| [CT-8702](cenarios/CEN-433.md#ct-8702) | CEN-433 | ampliada | `tamanho-7` |
+| [CT-8703](cenarios/CEN-433.md#ct-8703) | CEN-433 | ampliada | `tamanho-8` |
+| [CT-8704](cenarios/CEN-433.md#ct-8704) | CEN-433 | ampliada | `tamanho-12` |
+| [CT-8705](cenarios/CEN-433.md#ct-8705) | CEN-433 | ampliada | `tamanho-16` |
+| [CT-8706](cenarios/CEN-433.md#ct-8706) | CEN-433 | ampliada | `tamanho-31` |
+| [CT-8707](cenarios/CEN-433.md#ct-8707) | CEN-433 | ampliada | `complexa-4` |
+| [CT-8708](cenarios/CEN-433.md#ct-8708) | CEN-433 | ampliada | `espectro-4` |
+| [CT-8709](cenarios/CEN-433.md#ct-8709) | CEN-433 | ampliada | `complexa-9` |
+| [CT-8710](cenarios/CEN-433.md#ct-8710) | CEN-433 | ampliada | `espectro-9` |
+| [CT-8711](cenarios/CEN-433.md#ct-8711) | CEN-433 | ampliada | `frequencias` |
+| [CT-8712](cenarios/CEN-433.md#ct-8712) | CEN-433 | ampliada | `integracao-com-complex` |
+| [CT-8713](cenarios/CEN-433.md#ct-8713) | CEN-433 | ampliada | `senoide-1000` |
+| [CT-8714](cenarios/CEN-433.md#ct-8714) | CEN-433 | ampliada | `senoide-4093` |
+| [CT-8715](cenarios/CEN-433.md#ct-8715) | CEN-433 | ampliada | `senoide-4096` |
+| [CT-8716](cenarios/CEN-433.md#ct-8716) | CEN-433 | ampliada | `rejeita-nao-hermitiano` |
+| [CT-8717](cenarios/CEN-433.md#ct-8717) | CEN-433 | ampliada | `rejeita-colunas` |
+| [CT-8718](cenarios/CEN-433.md#ct-8718) | CEN-433 | ampliada | `rejeita-indice` |
+| [CT-8719](cenarios/CEN-433.md#ct-8719) | CEN-433 | ampliada | `rejeita-indice-negativo` |
+| [CT-8720](cenarios/CEN-433.md#ct-8720) | CEN-433 | ampliada | `rejeita-dft-grande` |
+| [CT-8721](cenarios/CEN-433.md#ct-8721) | CEN-433 | ampliada | `rejeita-fft-grande` |
+| [CT-8722](cenarios/CEN-433.md#ct-8722) | CEN-433 | ampliada | `rejeita-taxa` |
+| [CT-8723](cenarios/CEN-433.md#ct-8723) | CEN-433 | ampliada | `rejeita-overflow` |
+| [CT-8724](cenarios/CEN-433.md#ct-8724) | CEN-433 | ampliada | `exemplo` |
+| [CT-8725](cenarios/CEN-434.md#ct-8725) | CEN-434 | ampliada | `senoide` |
+| [CT-8726](cenarios/CEN-434.md#ct-8726) | CEN-434 | ampliada | `quadrada` |
+| [CT-8727](cenarios/CEN-434.md#ct-8727) | CEN-434 | ampliada | `dente-de-serra` |
+| [CT-8728](cenarios/CEN-434.md#ct-8728) | CEN-434 | ampliada | `triangular` |
+| [CT-8729](cenarios/CEN-434.md#ct-8729) | CEN-434 | ampliada | `chirp` |
+| [CT-8730](cenarios/CEN-434.md#ct-8730) | CEN-434 | ampliada | `amostragem` |
+| [CT-8731](cenarios/CEN-434.md#ct-8731) | CEN-434 | ampliada | `medidas` |
+| [CT-8732](cenarios/CEN-434.md#ct-8732) | CEN-434 | ampliada | `normalizacao` |
+| [CT-8733](cenarios/CEN-434.md#ct-8733) | CEN-434 | ampliada | `media-zero` |
+| [CT-8734](cenarios/CEN-434.md#ct-8734) | CEN-434 | ampliada | `convolucao-1x1` |
+| [CT-8735](cenarios/CEN-434.md#ct-8735) | CEN-434 | ampliada | `correlacao-1x1` |
+| [CT-8736](cenarios/CEN-434.md#ct-8736) | CEN-434 | ampliada | `convolucao-5x3` |
+| [CT-8737](cenarios/CEN-434.md#ct-8737) | CEN-434 | ampliada | `correlacao-5x3` |
+| [CT-8738](cenarios/CEN-434.md#ct-8738) | CEN-434 | ampliada | `convolucao-3x7` |
+| [CT-8739](cenarios/CEN-434.md#ct-8739) | CEN-434 | ampliada | `correlacao-3x7` |
+| [CT-8740](cenarios/CEN-434.md#ct-8740) | CEN-434 | ampliada | `convolucao-12x12` |
+| [CT-8741](cenarios/CEN-434.md#ct-8741) | CEN-434 | ampliada | `correlacao-12x12` |
+| [CT-8742](cenarios/CEN-434.md#ct-8742) | CEN-434 | ampliada | `convolucao-longa` |
+| [CT-8743](cenarios/CEN-434.md#ct-8743) | CEN-434 | ampliada | `correlacao-longa` |
+| [CT-8744](cenarios/CEN-434.md#ct-8744) | CEN-434 | ampliada | `janela-hann` |
+| [CT-8745](cenarios/CEN-434.md#ct-8745) | CEN-434 | ampliada | `janela-hamming` |
+| [CT-8746](cenarios/CEN-434.md#ct-8746) | CEN-434 | ampliada | `janela-blackman` |
+| [CT-8747](cenarios/CEN-434.md#ct-8747) | CEN-434 | ampliada | `ganho-passa-baixas` |
+| [CT-8748](cenarios/CEN-434.md#ct-8748) | CEN-434 | ampliada | `ganho-passa-altas` |
+| [CT-8749](cenarios/CEN-434.md#ct-8749) | CEN-434 | ampliada | `ganho-passa-faixa` |
+| [CT-8750](cenarios/CEN-434.md#ct-8750) | CEN-434 | ampliada | `fir` |
+| [CT-8751](cenarios/CEN-434.md#ct-8751) | CEN-434 | ampliada | `iir-0` |
+| [CT-8752](cenarios/CEN-434.md#ct-8752) | CEN-434 | ampliada | `iir-1` |
+| [CT-8753](cenarios/CEN-434.md#ct-8753) | CEN-434 | ampliada | `iir-2` |
+| [CT-8754](cenarios/CEN-434.md#ct-8754) | CEN-434 | ampliada | `segunda-ordem-passa-baixas` |
+| [CT-8755](cenarios/CEN-434.md#ct-8755) | CEN-434 | ampliada | `segunda-ordem-passa-altas` |
+| [CT-8756](cenarios/CEN-434.md#ct-8756) | CEN-434 | ampliada | `media-movel-1` |
+| [CT-8757](cenarios/CEN-434.md#ct-8757) | CEN-434 | ampliada | `mediana-movel-1` |
+| [CT-8758](cenarios/CEN-434.md#ct-8758) | CEN-434 | ampliada | `media-movel-3` |
+| [CT-8759](cenarios/CEN-434.md#ct-8759) | CEN-434 | ampliada | `mediana-movel-3` |
+| [CT-8760](cenarios/CEN-434.md#ct-8760) | CEN-434 | ampliada | `media-movel-5` |
+| [CT-8761](cenarios/CEN-434.md#ct-8761) | CEN-434 | ampliada | `mediana-movel-5` |
+| [CT-8762](cenarios/CEN-434.md#ct-8762) | CEN-434 | ampliada | `reamostragem` |
+| [CT-8763](cenarios/CEN-434.md#ct-8763) | CEN-434 | ampliada | `reducao` |
+| [CT-8764](cenarios/CEN-434.md#ct-8764) | CEN-434 | ampliada | `uma-amostra` |
+| [CT-8765](cenarios/CEN-434.md#ct-8765) | CEN-434 | ampliada | `rejeita-amostras` |
+| [CT-8766](cenarios/CEN-434.md#ct-8766) | CEN-434 | ampliada | `rejeita-taxa` |
+| [CT-8767](cenarios/CEN-434.md#ct-8767) | CEN-434 | ampliada | `rejeita-nulo` |
+| [CT-8768](cenarios/CEN-434.md#ct-8768) | CEN-434 | ampliada | `rejeita-janela` |
+| [CT-8769](cenarios/CEN-434.md#ct-8769) | CEN-434 | ampliada | `rejeita-par` |
+| [CT-8770](cenarios/CEN-434.md#ct-8770) | CEN-434 | ampliada | `rejeita-nyquist` |
+| [CT-8771](cenarios/CEN-434.md#ct-8771) | CEN-434 | ampliada | `rejeita-faixa` |
+| [CT-8772](cenarios/CEN-434.md#ct-8772) | CEN-434 | ampliada | `rejeita-a0` |
+| [CT-8773](cenarios/CEN-434.md#ct-8773) | CEN-434 | ampliada | `rejeita-instavel` |
+| [CT-8774](cenarios/CEN-434.md#ct-8774) | CEN-434 | ampliada | `rejeita-media-par` |
+| [CT-8775](cenarios/CEN-434.md#ct-8775) | CEN-434 | ampliada | `rejeita-longa` |
+| [CT-8776](cenarios/CEN-434.md#ct-8776) | CEN-434 | ampliada | `rejeita-fator` |
+| [CT-8777](cenarios/CEN-434.md#ct-8777) | CEN-434 | ampliada | `rejeita-q` |
+| [CT-8778](cenarios/CEN-434.md#ct-8778) | CEN-434 | ampliada | `exemplo` |
+| [CT-8779](cenarios/CEN-435.md#ct-8779) | CEN-435 | ampliada | `leitura-png` |
+| [CT-8780](cenarios/CEN-435.md#ct-8780) | CEN-435 | ampliada | `cinza` |
+| [CT-8781](cenarios/CEN-435.md#ct-8781) | CEN-435 | ampliada | `negativo` |
+| [CT-8782](cenarios/CEN-435.md#ct-8782) | CEN-435 | ampliada | `brilho` |
+| [CT-8783](cenarios/CEN-435.md#ct-8783) | CEN-435 | ampliada | `contraste` |
+| [CT-8784](cenarios/CEN-435.md#ct-8784) | CEN-435 | ampliada | `limiar` |
+| [CT-8785](cenarios/CEN-435.md#ct-8785) | CEN-435 | ampliada | `recorte` |
+| [CT-8786](cenarios/CEN-435.md#ct-8786) | CEN-435 | ampliada | `espelho-horizontal` |
+| [CT-8787](cenarios/CEN-435.md#ct-8787) | CEN-435 | ampliada | `espelho-vertical` |
+| [CT-8788](cenarios/CEN-435.md#ct-8788) | CEN-435 | ampliada | `giro-90` |
+| [CT-8789](cenarios/CEN-435.md#ct-8789) | CEN-435 | ampliada | `giro-180` |
+| [CT-8790](cenarios/CEN-435.md#ct-8790) | CEN-435 | ampliada | `giro-270` |
+| [CT-8791](cenarios/CEN-435.md#ct-8791) | CEN-435 | ampliada | `giro-360` |
+| [CT-8792](cenarios/CEN-435.md#ct-8792) | CEN-435 | ampliada | `giro-anti-horario` |
+| [CT-8793](cenarios/CEN-435.md#ct-8793) | CEN-435 | ampliada | `giro-livre-de-90-graus` |
+| [CT-8794](cenarios/CEN-435.md#ct-8794) | CEN-435 | ampliada | `giro-livre-nulo` |
+| [CT-8795](cenarios/CEN-435.md#ct-8795) | CEN-435 | ampliada | `giro-livre-com-fundo` |
+| [CT-8796](cenarios/CEN-435.md#ct-8796) | CEN-435 | ampliada | `vizinho-mais-proximo` |
+| [CT-8797](cenarios/CEN-435.md#ct-8797) | CEN-435 | ampliada | `mesmo-tamanho` |
+| [CT-8798](cenarios/CEN-435.md#ct-8798) | CEN-435 | ampliada | `reducao-por-area` |
+| [CT-8799](cenarios/CEN-435.md#ct-8799) | CEN-435 | ampliada | `ampliacao-bilinear` |
+| [CT-8800](cenarios/CEN-435.md#ct-8800) | CEN-435 | ampliada | `transparente-nao-mancha` |
+| [CT-8801](cenarios/CEN-435.md#ct-8801) | CEN-435 | ampliada | `nucleo` |
+| [CT-8802](cenarios/CEN-435.md#ct-8802) | CEN-435 | ampliada | `nitidez` |
+| [CT-8803](cenarios/CEN-435.md#ct-8803) | CEN-435 | ampliada | `bordas` |
+| [CT-8804](cenarios/CEN-435.md#ct-8804) | CEN-435 | ampliada | `desfoque-de-cor-uniforme` |
+| [CT-8805](cenarios/CEN-435.md#ct-8805) | CEN-435 | ampliada | `desfoque-gaussiano` |
+| [CT-8806](cenarios/CEN-435.md#ct-8806) | CEN-435 | ampliada | `cores` |
+| [CT-8807](cenarios/CEN-435.md#ct-8807) | CEN-435 | ampliada | `pixels` |
+| [CT-8808](cenarios/CEN-435.md#ct-8808) | CEN-435 | ampliada | `canais-como-matrix` |
+| [CT-8809](cenarios/CEN-435.md#ct-8809) | CEN-435 | ampliada | `png-cinza` |
+| [CT-8810](cenarios/CEN-435.md#ct-8810) | CEN-435 | ampliada | `png-cinza-alfa` |
+| [CT-8811](cenarios/CEN-435.md#ct-8811) | CEN-435 | ampliada | `png-rgb` |
+| [CT-8812](cenarios/CEN-435.md#ct-8812) | CEN-435 | ampliada | `png-paleta` |
+| [CT-8813](cenarios/CEN-435.md#ct-8813) | CEN-435 | ampliada | `png-um-bit` |
+| [CT-8814](cenarios/CEN-435.md#ct-8814) | CEN-435 | ampliada | `gravacao` |
+| [CT-8815](cenarios/CEN-435.md#ct-8815) | CEN-435 | ampliada | `leitura-ppm` |
+| [CT-8816](cenarios/CEN-435.md#ct-8816) | CEN-435 | ampliada | `leitura-ppm-comentario` |
+| [CT-8817](cenarios/CEN-435.md#ct-8817) | CEN-435 | ampliada | `leitura-bmp` |
+| [CT-8818](cenarios/CEN-435.md#ct-8818) | CEN-435 | ampliada | `leitura-bmp-de-cima-para-baixo` |
+| [CT-8819](cenarios/CEN-435.md#ct-8819) | CEN-435 | ampliada | `leitura-bmp-32` |
+| [CT-8820](cenarios/CEN-435.md#ct-8820) | CEN-435 | ampliada | `leitura-pgm` |
+| [CT-8821](cenarios/CEN-435.md#ct-8821) | CEN-435 | ampliada | `png-ida-e-volta` |
+| [CT-8822](cenarios/CEN-435.md#ct-8822) | CEN-435 | ampliada | `jpeg-rgb` |
+| [CT-8823](cenarios/CEN-435.md#ct-8823) | CEN-435 | ampliada | `jpeg-cinza` |
+| [CT-8824](cenarios/CEN-435.md#ct-8824) | CEN-435 | ampliada | `jpeg-ida-e-volta` |
+| [CT-8825](cenarios/CEN-435.md#ct-8825) | CEN-435 | ampliada | `recusa-ausente` |
+| [CT-8826](cenarios/CEN-435.md#ct-8826) | CEN-435 | ampliada | `recusa-vazio` |
+| [CT-8827](cenarios/CEN-435.md#ct-8827) | CEN-435 | ampliada | `recusa-texto` |
+| [CT-8828](cenarios/CEN-435.md#ct-8828) | CEN-435 | ampliada | `recusa-png-cortado` |
+| [CT-8829](cenarios/CEN-435.md#ct-8829) | CEN-435 | ampliada | `recusa-png-crc` |
+| [CT-8830](cenarios/CEN-435.md#ct-8830) | CEN-435 | ampliada | `recusa-png-gigante` |
+| [CT-8831](cenarios/CEN-435.md#ct-8831) | CEN-435 | ampliada | `recusa-jpeg-cortado` |
+| [CT-8832](cenarios/CEN-435.md#ct-8832) | CEN-435 | ampliada | `recusa-ppm-curto` |
+| [CT-8833](cenarios/CEN-435.md#ct-8833) | CEN-435 | ampliada | `recusa-ppm-16-bits` |
+| [CT-8834](cenarios/CEN-435.md#ct-8834) | CEN-435 | ampliada | `recusa-ppm-gigante` |
+| [CT-8835](cenarios/CEN-435.md#ct-8835) | CEN-435 | ampliada | `recusa-bmp-curto` |
+| [CT-8836](cenarios/CEN-435.md#ct-8836) | CEN-435 | ampliada | `recusa-bmp-comprimido` |
+| [CT-8837](cenarios/CEN-435.md#ct-8837) | CEN-435 | ampliada | `recusa-bmp-deslocamento` |
+| [CT-8838](cenarios/CEN-435.md#ct-8838) | CEN-435 | ampliada | `recusa-bmp-altura-minima` |
+| [CT-8839](cenarios/CEN-435.md#ct-8839) | CEN-435 | ampliada | `recusa-bmp-cabecalho` |
+| [CT-8840](cenarios/CEN-435.md#ct-8840) | CEN-435 | ampliada | `gravacao-recusada` |
+| [CT-8841](cenarios/CEN-435.md#ct-8841) | CEN-435 | ampliada | `coleta-de-imagens` |
+| [CT-8842](cenarios/CEN-435.md#ct-8842) | CEN-435 | ampliada | `rejeita-dimensoes` |
+| [CT-8843](cenarios/CEN-435.md#ct-8843) | CEN-435 | ampliada | `rejeita-gigante` |
+| [CT-8844](cenarios/CEN-435.md#ct-8844) | CEN-435 | ampliada | `rejeita-cor` |
+| [CT-8845](cenarios/CEN-435.md#ct-8845) | CEN-435 | ampliada | `rejeita-canal` |
+| [CT-8846](cenarios/CEN-435.md#ct-8846) | CEN-435 | ampliada | `rejeita-pixel` |
+| [CT-8847](cenarios/CEN-435.md#ct-8847) | CEN-435 | ampliada | `rejeita-pixel-negativo` |
+| [CT-8848](cenarios/CEN-435.md#ct-8848) | CEN-435 | ampliada | `rejeita-recorte` |
+| [CT-8849](cenarios/CEN-435.md#ct-8849) | CEN-435 | ampliada | `rejeita-recorte-enorme` |
+| [CT-8850](cenarios/CEN-435.md#ct-8850) | CEN-435 | ampliada | `rejeita-nucleo` |
+| [CT-8851](cenarios/CEN-435.md#ct-8851) | CEN-435 | ampliada | `rejeita-desvio` |
+| [CT-8852](cenarios/CEN-435.md#ct-8852) | CEN-435 | ampliada | `rejeita-nula` |
+| [CT-8853](cenarios/CEN-435.md#ct-8853) | CEN-435 | ampliada | `componente-ausente-png` |
+| [CT-8854](cenarios/CEN-435.md#ct-8854) | CEN-435 | ampliada | `componente-ausente-jpg` |
+| [CT-8855](cenarios/CEN-435.md#ct-8855) | CEN-435 | ampliada | `exemplo` |
+| [CT-8856](cenarios/CEN-436.md#ct-8856) | CEN-436 | ampliada | `int-negativo` |
+| [CT-8857](cenarios/CEN-436.md#ct-8857) | CEN-436 | ampliada | `int32` |
+| [CT-8858](cenarios/CEN-436.md#ct-8858) | CEN-436 | ampliada | `int-e-int64` |
+| [CT-8859](cenarios/CEN-436.md#ct-8859) | CEN-436 | ampliada | `int-na-pilha` |
+| [CT-8860](cenarios/CEN-436.md#ct-8860) | CEN-436 | ampliada | `todos-os-tipos` |
+| [CT-8861](cenarios/CEN-436.md#ct-8861) | CEN-436 | ampliada | `sem-parametros` |
+| [CT-8862](cenarios/CEN-436.md#ct-8862) | CEN-436 | ampliada | `retorno-void` |
+| [CT-8863](cenarios/CEN-436.md#ct-8863) | CEN-436 | ampliada | `fback` |
+| [CT-8864](cenarios/CEN-436.md#ct-8864) | CEN-436 | ampliada | `rejeita-acima` |
+| [CT-8865](cenarios/CEN-436.md#ct-8865) | CEN-436 | ampliada | `rejeita-abaixo` |
+| [CT-8866](cenarios/CEN-436.md#ct-8866) | CEN-436 | ampliada | `rejeita-longe` |
+| [CT-8867](cenarios/CEN-436.md#ct-8867) | CEN-436 | ampliada | `rejeita-prototipo-tipo` |
+| [CT-8868](cenarios/CEN-436.md#ct-8868) | CEN-436 | ampliada | `rejeita-prototipo-retorno` |
+| [CT-8869](cenarios/CEN-436.md#ct-8869) | CEN-436 | ampliada | `rejeita-prototipo-desconhecido` |
+| [CT-8870](cenarios/CEN-436.md#ct-8870) | CEN-436 | ampliada | `rejeita-prototipo-sem-sinal` |
+| [CT-8871](cenarios/CEN-436.md#ct-8871) | CEN-436 | ampliada | `rejeita-prototipo-ponteiro` |
+| [CT-8872](cenarios/CEN-436.md#ct-8872) | CEN-436 | ampliada | `rejeita-prototipo-faltando` |
+| [CT-8873](cenarios/CEN-436.md#ct-8873) | CEN-436 | ampliada | `rejeita-prototipo-sobrando` |
+| [CT-8874](cenarios/CEN-436.md#ct-8874) | CEN-436 | ampliada | `rejeita-prototipo-variadica` |
+| [CT-8875](cenarios/CEN-436.md#ct-8875) | CEN-436 | ampliada | `rejeita-prototipo-resto` |
+| [CT-8876](cenarios/CEN-436.md#ct-8876) | CEN-436 | ampliada | `rejeita-prototipo-aberto` |
+| [CT-8877](cenarios/CEN-436.md#ct-8877) | CEN-436 | ampliada | `rejeita-prototipo-sem-nome` |
+| [CT-8878](cenarios/CEN-436.md#ct-8878) | CEN-436 | ampliada | `rejeita-prototipo-sem-tipo` |
+| [CT-8879](cenarios/CEN-436.md#ct-8879) | CEN-436 | ampliada | `rejeita-prototipo-ausente` |
+| [CT-8880](cenarios/CEN-438.md#ct-8880) | CEN-438 | editor | `LIBRARIES completion of libraries and types` |
+| [CT-8881](cenarios/CEN-438.md#ct-8881) | CEN-438 | editor | `LIBRARIES hover and signature` |
+| [CT-8882](cenarios/CEN-438.md#ct-8882) | CEN-438 | editor | `LIBRARIES diagnostics` |
+| [CT-8883](cenarios/CEN-438.md#ct-8883) | CEN-438 | editor | `LIBRARIES glibc 2.35 is enough` |
+| [CT-8884](cenarios/CEN-438.md#ct-8884) | CEN-438 | editor | `LIBRARIES objects in the debugger` |
+| [CT-8885](cenarios/CEN-439.md#ct-8885) | CEN-439 | sanitizers | `LIBS AKSTR` |
+| [CT-8886](cenarios/CEN-439.md#ct-8886) | CEN-439 | sanitizers | `LIBS AKCONVERT` |
+| [CT-8887](cenarios/CEN-439.md#ct-8887) | CEN-439 | sanitizers | `LIBS AKFORMAT` |
+| [CT-8888](cenarios/CEN-439.md#ct-8888) | CEN-439 | sanitizers | `LIBS AKTIME` |
+| [CT-8889](cenarios/CEN-439.md#ct-8889) | CEN-439 | sanitizers | `LIBS AKFILE` |
+| [CT-8890](cenarios/CEN-439.md#ct-8890) | CEN-439 | sanitizers | `LIBS AKJSON` |
+| [CT-8891](cenarios/CEN-439.md#ct-8891) | CEN-439 | sanitizers | `LIBS AKCSV` |
+| [CT-8892](cenarios/CEN-439.md#ct-8892) | CEN-439 | sanitizers | `LIBS AKREGEX` |
+| [CT-8893](cenarios/CEN-439.md#ct-8893) | CEN-439 | sanitizers | `LIBS AKCRYPTO` |
+| [CT-8894](cenarios/CEN-439.md#ct-8894) | CEN-439 | sanitizers | `LIBS AKDB` |
+| [CT-8895](cenarios/CEN-439.md#ct-8895) | CEN-439 | sanitizers | `LIBS AKNET` |
+| [CT-8896](cenarios/CEN-439.md#ct-8896) | CEN-439 | sanitizers | `LIBS AKSYS` |
+| [CT-8897](cenarios/CEN-439.md#ct-8897) | CEN-439 | sanitizers | `LIBS AKGEOMATH` |
+| [CT-8898](cenarios/CEN-439.md#ct-8898) | CEN-439 | sanitizers | `LIBS AKUNIT` |
+| [CT-8899](cenarios/CEN-439.md#ct-8899) | CEN-439 | sanitizers | `LIBS AKPHYS` |
+| [CT-8900](cenarios/CEN-439.md#ct-8900) | CEN-439 | sanitizers | `LIBS AKASTRO` |
+| [CT-8901](cenarios/CEN-439.md#ct-8901) | CEN-439 | sanitizers | `LIBS AKOPT` |
+| [CT-8902](cenarios/CEN-439.md#ct-8902) | CEN-439 | sanitizers | `LIBS AKODE` |
+| [CT-8903](cenarios/CEN-439.md#ct-8903) | CEN-439 | sanitizers | `LIBS AKFFT` |
+| [CT-8904](cenarios/CEN-439.md#ct-8904) | CEN-439 | sanitizers | `LIBS AKSIGNAL` |
+| [CT-8905](cenarios/CEN-439.md#ct-8905) | CEN-439 | sanitizers | `LIBS AKPIXEL` |
+| [CT-8906](cenarios/CEN-439.md#ct-8906) | CEN-439 | sanitizers | `LIBS all memory returned` |
