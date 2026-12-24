@@ -7708,7 +7708,11 @@ PASS: NOM391/aceita-Fcc_MeuFcc
 PASS: NOM391/aceita-Fcc_FccX
 PASS: NOM391/aceita-Fcc_SOMAR_Fcc
 PASS: NOM391/aceita-Fcc_X_EFcc
-PASS: NOM391/aceita-Fcc__Fcc
+PASS: NOM391/rejeita-Fcc__Fcc
 PASS: NOM391/aceita-Fcc_F
 PASS: NOM391/rejeita-em-void
 PASS: NOM391/chamada-sem-declaracao
+PASS: NOM391/rejeita-Fcc___fcc_X
+PASS: NOM391/rejeita-Fcc__EFcc
+PASS: NOM391/aceita-Fcc__SOMAR
+PASS: NOM391/aceita-Fcc__
