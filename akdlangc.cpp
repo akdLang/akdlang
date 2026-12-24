@@ -33,6 +33,8 @@ struct Module {
  map<const Module*,size_t> direct; // imported file and the token of its path
  size_t body=0,functions=0; // tokens after the header and after the types
  int source=-1; // label of the path, for runtime errors
+ string library; // name in LIB, empty for a plain source file
+ size_t libraryAt=0; // token of that name
 };
 struct Token { string s; int line; bool literal=false; size_t offset=0,length=0; int scalar=-1; int64_t radixValue=-1; const Module* module=nullptr; bool imported()const{return module&&module->imported;} };
 struct SourceError: runtime_error {
@@ -249,7 +251,7 @@ struct Compiler: Libraries {
  [[noreturn]] void unseen(const Module& owner,size_t at){
   set<const Module*> visited;
   errAt(at,t[at].s+" esta em "+relative(owner,modules.front())+
-    (reaches(&owner,module,visited)?", que importa este arquivo":"; importe \""+relative(owner,*module)+"\""));
+    (reaches(&owner,module,visited)?", que importa este arquivo":string("; importe ")+(owner.library.empty()?"":"com IMPORT_LIB ")+"\""+relative(owner,*module)+"\""));
  }
  bool sees(const Module* owner){return owner==module||module->direct.count(owner);}
  bool sees(const string& name){auto at=origin.find(name);return at==origin.end()||sees(t[at->second].module);}
@@ -306,13 +308,17 @@ struct Compiler: Libraries {
  bool libraryName(const string& name){
   return imports.count(name) || (math && (name=="MATH"||name=="AKMATH"||name=="PI"||name=="E")) || (files && (name=="FILE"||name=="AKFILE"));
  }
+ // The spelling shared by types, ENUM values and libraries.
+ bool validName(){
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION"};
+  const string& name=t[p].s;
+  return !t[p].literal && name[0]>='A' && name[0]<='Z' &&
+    name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos && !isType() && !reserved.count(name) && name.rfind("Fcc_",0)!=0;
+ }
  // Shared by DEFINITION, ENUM, STRUCT and the ENUM values: one namespace, one spelling.
  string newName(const string& kind){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","EFcc","DEFINITION"};
   const string& name=t[p].s;
-  bool valid=!t[p].literal && name[0]>='A' && name[0]<='Z' &&
-    name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos;
-  if(!valid || isType() || enumValues.count(name) || reserved.count(name) || name.rfind("Fcc_",0)==0 || libraryName(name))
+  if(!validName() || enumValues.count(name) || libraryName(name))
    err("nome de "+kind+" invalido ou reservado: "+name);
   origin.emplace(name,p++);
   return name;
@@ -408,8 +414,11 @@ struct Compiler: Libraries {
    else if(take("FBACK"))fbackDeclaration();
    else break;
   }
+  static const set<string> headers={"CALL_LIB","IMPORT","IMPORT_LIB"};
+  if(!module->library.empty()&&word(headers))err(t[p].s+" antes de LIB");
+  if(is("LIB"))err("LIB unica no arquivo, depois de CALL_LIB, IMPORT e IMPORT_LIB e antes de qualquer declaracao");
   if(is("CALL_LIB"))err("CALL_LIB antes de DEFINITION e ENUM ou STRUCT");
-  if(is("IMPORT"))err("IMPORT antes de DEFINITION, ENUM, STRUCT, FBACK e funcoes");
+  if(word(headers))err(t[p].s+" antes de DEFINITION, ENUM, STRUCT, FBACK e funcoes");
  }
  string displayType(Ty ty,size_t at){
   if(at<t.size()){
@@ -1315,7 +1324,7 @@ struct Compiler: Libraries {
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";"))p++;if(is(";"))p++;if(p==start)throw;return false;
   }}
  void rejectDeclaration(){
-  static const set<string> words={"IMPORT","DEFINITION","ENUM","STRUCT","LIVE","FBACK"};
+  static const set<string> words={"IMPORT","IMPORT_LIB","LIB","DEFINITION","ENUM","STRUCT","LIVE","FBACK"};
   if(word(words))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");
  }
  bool stmtImpl(){rejectDeclaration();if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
@@ -1389,7 +1398,11 @@ struct Compiler: Libraries {
  bool libraryFunction(const string& s){
   return (solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s);
  }
- void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(module->imported&&s=="Fcc_MAIN")errAt(p-1,"arquivo importado nao pode ter Fcc_MAIN");unique(p-1);if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||libraryFunction(s))err("funcao duplicada ou reservada");origin.emplace(s,p-1);vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
+ // A library ends in ::ELIB, any other file in <EOF>.
+ bool atEnd(){return is("<EOF>")||(!module->library.empty()&&is("::")&&is("ELIB",1));}
+ void signatures(){size_t start=p;while(!atEnd()){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(s=="Fcc_MAIN"&&(module->imported||!module->library.empty()))errAt(p-1,string(module->library.empty()?"arquivo importado":"LIB")+" nao pode ter Fcc_MAIN");unique(p-1);if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||libraryFunction(s))err("funcao duplicada ou reservada");origin.emplace(s,p-1);vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}
+  if(!module->library.empty()){need("::");need("ELIB");if(!is("<EOF>"))err("nada pode vir depois de ::ELIB");}
+  p=start;}
  void function(){size_t start=p;enter(*t[p].module);temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
   int at=0; // word of the argument, counted from the first one
   for(size_t i=0;i<params.size();at+=words(f.args[i++])){
@@ -1408,7 +1421,17 @@ struct Compiler: Libraries {
   if((retTy==BOOL||retTy==BYTE||retTy==CHAR||retTy>=ENUM)&&!returns)errAt(start,"retorno "+displayType(retTy,start)+" obrigatorio em todos os caminhos");
   if(retTy!=VOID_RETURN){a.imm(0);if(tracked)a.emit({0x31,0xd2});}
   a.emit({0xc9,0xc3});int bytes=(slots*8+15)&~15;finishFrame(bytes);a.patch(frame,bytes);a.patch(zeroCount,bytes/8);}
- // CALL_LIB and IMPORT, in any order. An imported file is read here, so the
+ // LIB Nome :: declarations and functions ::ELIB. The names of libraries are
+ // apart from those of types, but unique in the program.
+ void library(Module& m){
+  static const set<string> native={"MATH","AKMATH","FILE","AKFILE","AKTRIX","AKSOLVER","AKFLUX","AKSTAT","AKRAND","AKPROB","AKCOMPLEX","AKMAG"};
+  if(!validName()||native.count(t[p].s))err("nome de LIB invalido ou reservado: "+t[p].s);
+  for(auto& other:modules)if(other.library==t[p].s)
+   err("LIB repetida: "+t[p].s+" em "+place(other.libraryAt)+" e "+place(p));
+  m.libraryAt=p;m.library=t[p++].s;
+  need("::");
+ }
+ // CALL_LIB, IMPORT and IMPORT_LIB, in any order. An imported file is read here, so the
  // files end up in order with every one after those that it imports.
  void header(Module& m){
   loading.push_back(&m);
@@ -1416,18 +1439,30 @@ struct Compiler: Libraries {
    if(take("CALL_LIB")){
     imports.insert(t[p].s);if(take("MATH")||take("AKMATH"))math=true;else if(take("FILE")||take("AKFILE"))files=true;else if(take("AKTRIX"))trix=true;else if(take("AKSOLVER"))solver=true;else if(take("AKFLUX"))flux=true;else if(take("AKSTAT"))statlib=true;else if(take("AKRAND"))randlib=true;else if(take("AKPROB"))problib=true;else if(take("AKCOMPLEX"))complexlib=true;else if(take("AKMAG"))maglib=true;else err("biblioteca desconhecida");
     need(";");
-   }else if(take("IMPORT"))importFile(m);
+   }else if(is("IMPORT")||is("IMPORT_LIB"))importFile(m);
    else break;
   }
+  if(take("LIB"))library(m);
   loading.pop_back();
   m.libs=*this;m.body=p;
   order.push_back(&m);
  }
  void importFile(Module& from){
+  const string command=t[p++].s;
+  const bool library=command=="IMPORT_LIB";
   size_t at=p;
   const string written=t[p].s;
-  if(!t[p].literal||t[p].scalar>=0||written.empty()||filesystem::path(written).is_absolute())err("IMPORT requer caminho relativo entre aspas");
+  if(!t[p].literal||t[p].scalar>=0||written.empty()||filesystem::path(written).is_absolute())err(command+" requer caminho relativo entre aspas");
   ++p;need(";");
+  const string name=filesystem::path(written).filename().string();
+  if(library&&(filesystem::path(name).extension()==".so"||name.find(".so.")!=string::npos))errAt(at,"biblioteca compilada ainda nao suportada: "+written);
+  // Each command has its own kind of file.
+  auto check=[&](const Module& m){
+   // A misplaced LIB or ELIB has a better message of its own, further on.
+   auto misplaced=[&](const Token& x){return x.module==&m&&!x.literal&&(x.s=="LIB"||x.s=="ELIB");};
+   if(library&&m.library.empty()&&none_of(t.begin(),t.end(),misplaced))errAt(at,"arquivo sem LIB: use IMPORT \""+written+"\"");
+   if(!library&&!m.library.empty())errAt(at,"arquivo com LIB "+m.library+": use IMPORT_LIB \""+written+"\"");
+  };
   error_code ec;
   const auto file=filesystem::canonical(filesystem::path(from.path).parent_path()/written,ec);
   if(ec==errc::no_such_file_or_directory)errAt(at,"arquivo importado inexistente: "+written);
@@ -1441,7 +1476,7 @@ struct Compiler: Libraries {
    for(auto m=open;m!=loading.end();++m)chain+=relative(**m,modules.front())+" -> ";
    errAt(at,"importacao circular: "+chain+relative(**open,modules.front()));
   }
-  if(known!=modules.end()){from.direct.emplace(&*known,at);return;}
+  if(known!=modules.end()){check(*known);from.direct.emplace(&*known,at);return;}
   Module& m=modules.emplace_back();
   m.path=file.string();m.imported=true;
   from.direct.emplace(&m,at);
@@ -1453,6 +1488,7 @@ struct Compiler: Libraries {
   header(m);
   static_cast<Libraries&>(*this)=mine;
   p=next;
+  check(m);
  }
  // A library must not silently win over an imported declaration.
  void libraryConflicts(){
@@ -1473,13 +1509,17 @@ struct Compiler: Libraries {
    m->functions=p;
    signatures();
   }
-  if(!funcs.count("Fcc_MAIN")||funcs.at("Fcc_MAIN").ty!=I||!funcs.at("Fcc_MAIN").args.empty())err("Int Fcc_MAIN sem argumentos obrigatoria");
+  // A library given on the command line is checked in full, then rejected.
+  const Module& main=modules.front();
+  const bool program=main.library.empty();
+  if(program&&(!funcs.count("Fcc_MAIN")||funcs.at("Fcc_MAIN").ty!=I||!funcs.at("Fcc_MAIN").args.empty()))err("Int Fcc_MAIN sem argumentos obrigatoria");
   if(modules.size()>1)for(Module& m:modules){
    m.source=a.label();
    a.data.push_back({m.source,(m.imported?m.path:sourceName)+'\0'});
   }
-  strlit(sourceName);a.emit({0x49,0xba});a.u64(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.u64(AK_STACK_TOP);a.emit({0x49,0x89,0x22});a.jmp(funcs.at("Fcc_MAIN").label);
-  for(Module* m:order){p=m->functions;while(!is("<EOF>"))function();}
+  if(program){strlit(sourceName);a.emit({0x49,0xba});a.u64(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.u64(AK_STACK_TOP);a.emit({0x49,0x89,0x22});a.jmp(funcs.at("Fcc_MAIN").label);}
+  for(Module* m:order){enter(*m);p=m->functions;while(!atEnd())function();}
+  if(!program)errAt(main.libraryAt,"LIB nao e um programa: use IMPORT_LIB em um arquivo com Fcc_MAIN");
   tracked=true;
   for(size_t i=0;i<pending.size();i++){p=starts.at(pending[i]);function();}
   a.finish();return a.b;}
