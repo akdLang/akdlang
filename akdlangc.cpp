@@ -297,7 +297,8 @@ struct Compiler: Libraries {
  void append(Module& m,const string& text){
   vector<SourceError> found;
   vector<Token> tokens;
-  auto own=[&](const SourceError& e){Token at=e.token;at.module=&m;return SourceError(at,e.detail,false);};
+  // An error in the main file leaves the constructor, and its module is gone by then.
+  auto own=[&](const SourceError& e){Token at=e.token;at.module=m.imported?&m:nullptr;return SourceError(at,e.detail,false);};
   try{tokens=lex(text,recover?&found:nullptr);}catch(const SourceError& e){throw own(e);}
   for(auto& e:found)errors.push_back(own(e));
   for(auto& token:tokens){token.module=&m;t.push_back(std::move(token));}
