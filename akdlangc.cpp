@@ -248,7 +248,7 @@ struct Compiler: Libraries {
   desc+=name+" "+to_string(v.ref?v.ref:v.off)+" "+to_string(isOpaque(v.ty)?ENUM+3:isFback(v.ty)?ENUM+2:isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+" "+to_string(v.ref?v.off:-1)+"\n";
  }
 
- bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
+ bool is(string_view s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string_view s){if(is(s)){p++;return true;}return false;}
  [[noreturn]] void errAt(size_t pos,string s){throw SourceError(t.at(min(pos,t.size()-1)),s);}
  [[noreturn]] void err(string s){errAt(p,s);}
  void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err("esperado '"+s+"'");}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size())err("identificador esperado: "+prefix);string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
