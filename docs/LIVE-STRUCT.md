@@ -6,36 +6,96 @@
 
 | Parte | Estado |
 |---|---|
-| [Regras](#regras-aprovadas) | Aprovadas |
-| [Critérios de aceite](#critérios-de-aceite) | **Pendentes.** O anexo com os 12 critérios não foi recebido |
+| [Finalidade](#finalidade) e [critérios de aceite](#critérios-de-aceite) | Recebidos do responsável em 24/12/2026 |
+| [Regras](#regras) | Aprovadas, com duas aguardando confirmação |
 | [Desenho do coletor](#desenho-do-coletor) | Proposto, aguarda aprovação |
 | [Decisões em aberto](#decisões-em-aberto) | Aguardam resposta |
 
-## Regras aprovadas
+## Finalidade
 
-1. **Instância.** `NEW` cria a instância. Uma variável sem instância vale `NULL`.
+Representar entidades com identidade própria, estado mutável e referências compartilhadas, sem que o programador manipule ponteiros. A linguagem continua procedural, sem orientação a objetos. A LIVE STRUCT é obrigatória na V1.
+
+```akdl
+LIVE STRUCT Particula ::
+    Double $VR_X;
+    Double $VR_Y;
+    Double $VR_Z;
+    Double $VR_MASSA;
+::ESTRUCT
+```
+
+São usos previstos: simulações astronômicas, robótica, jogos, grafos, computação científica, automação industrial e monitoramento.
+
+| Característica | STRUCT | LIVE STRUCT | REF |
+|---|---|---|---|
+| Representa uma estrutura | Sim | Sim | Não necessariamente |
+| Semântica de valor | Sim | Não | Não |
+| Referência compartilhada | Não | Sim | Sim |
+| Identidade própria do objeto | Não compartilhada | Sim | Depende do objeto |
+| Alteração indireta | Não por simples cópia | Sim | Sim |
+| Manipulação de endereços brutos | Não | Não | Não |
+
+REF referencia uma variável existente. A LIVE STRUCT estabelece o compartilhamento na declaração do tipo. **REF fica para outra entrega.**
+
+## Regras
+
+### Aprovadas
+
+1. **Declaração.** `LIVE STRUCT Nome :: ... ::ESTRUCT`, com campos na forma da STRUCT.
 2. **Atribuição.** Compartilha a referência. Uma alteração feita por uma variável aparece na outra.
-3. **NULL.** Uma LIVE STRUCT aceita `NULL`. Acessar um campo de `NULL` encerra o programa com mensagem de erro.
-4. **Igualdade.** `==` compara a identidade: é verdadeiro quando os dois lados indicam a mesma instância, e não quando os campos são iguais.
-5. **Próprio tipo.** Uma LIVE STRUCT pode ter campo do próprio tipo.
-6. **Campo LIVE em STRUCT.** É permitido. Copiar a STRUCT compartilha a instância, e os demais campos são copiados por valor.
-7. **Matrix e Vector.** São permitidos como campo só na LIVE STRUCT. Na STRUCT continuam rejeitados.
-8. **Ciclos.** O coletor libera ciclos de instâncias abandonadas.
-9. **Sem vazamentos.** Significa recolher os objetos abandonados nos cenários controlados de teste. Não é uma garantia para qualquer programa, pois o coletor é [conservador nas raízes](#limites).
-10. **REF.** Fica para outra entrega.
+3. **Funções.** Instâncias podem ser passadas a funções e retornadas por elas.
+4. **NULL.** Uma LIVE STRUCT aceita `NULL`. Acessar um campo de `NULL` encerra o programa com mensagem de erro.
+5. **Igualdade.** `==` compara a identidade: é verdadeiro quando os dois lados indicam a mesma instância, e não quando os campos são iguais.
+6. **Próprio tipo.** Uma LIVE STRUCT pode ter campo do próprio tipo.
+7. **Campo LIVE em STRUCT.** É permitido. Copiar a STRUCT compartilha a instância, e os demais campos são copiados por valor.
+8. **Matrix e Vector.** São permitidos como campo só na LIVE STRUCT. Na STRUCT continuam rejeitados.
+9. **Ciclos.** O coletor deve liberar ciclos abandonados. A primeira opção é evoluir o atual, sem criar outro só para a LIVE STRUCT.
+10. **Sem vazamentos.** Significa recolher os objetos abandonados nos cenários controlados de teste. Não é uma garantia para qualquer programa, pois o coletor é [conservador nas raízes](#limites).
+
+### Aguardam confirmação
+
+A decisão anterior previa criar a instância com `NEW` e iniciar a variável em `NULL`. O responsável observou que `NEW` não fazia parte do planejamento, e a proposta original não o contém. As duas regras abaixo o substituem:
+
+- **A declaração cria a instância.** `Particula $VR_A;` cria um objeto com o padrão de cada campo. `Particula $VR_B = $VR_A;` compartilha o objeto, sem criar outro. `Particula $VR_C = NULL;` não cria nenhum. Em um laço, a declaração sem valor cria um objeto a cada passagem.
+- **Um campo LIVE começa em `NULL`.** Se ele criasse um objeto, um campo do próprio tipo repetiria a criação sem fim. O `NULL` também marca o fim de uma lista.
 
 | | STRUCT | LIVE STRUCT |
 |---|---|---|
-| Criação | Na declaração | `NEW` |
-| Sem valor inicial | Padrão de cada campo | `NULL` |
 | Atribuição | Copia os campos | Compartilha a instância |
 | `==` | Só nos campos | Identidade |
+| `NULL` | Não | Sim |
 | Campo do próprio tipo | Não | Sim |
 | Campo Matrix ou Vector | Não | Sim |
 
 ## Critérios de aceite
 
-**Pendentes.** Os 12 critérios constam de um anexo que não chegou à sessão. Eles serão transcritos aqui, sem reformulação, quando o documento for recebido. As regras acima e a [validação do coletor](#validação-do-coletor) não os substituem. Se algum critério contrariar este documento, a divergência será apresentada antes da implementação.
+Os textos da segunda coluna são os da proposta do responsável. A terceira coluna é a verificação sugerida.
+
+| Nº | Critério | Verificação sugerida |
+|---:|---|---|
+| 1 | Declaração e instanciação | Declaração, valores padrão, `NULL` explícito e rejeições na compilação |
+| 2 | Acesso e alteração de campos | As operações de campo já cobertas na STRUCT, aplicadas a uma instância |
+| 3 | Atribuição por referência compartilhada | Alteração visível pelas duas variáveis, nos dois sentidos |
+| 4 | Passagem de instâncias para funções | Alteração feita na função visível em quem chamou |
+| 5 | Retorno de instâncias por funções | Mesma identidade antes e depois da chamada |
+| 6 | Isolamento entre instâncias distintas | Duas declarações e um laço, sem efeito de uma instância em outra |
+| 7 | Integração com NULL | Variável, campo, parâmetro, retorno, comparação e erro de acesso |
+| 8 | Integração com o Garbage Collector | Coleta normal e com `AKDLANG_GC_STRESS=1`, com Str, Matrix e Vector em campos |
+| 9 | Referências aninhadas e circulares | Lista, instância que aponta para si, par, anel e ciclo por campo de STRUCT |
+| 10 | Ausência de coleta prematura | Objeto alcançado só por campo, operando, argumento ou endereço interno |
+| 11 | Ausência de vazamentos de memória nos testes essenciais | Contagem de objetos vivos após abandonar cada cenário |
+| 12 | Preservação integral do comportamento de STRUCT | Os 133 casos da STRUCT sem alteração e o mesmo executável para programas sem LIVE STRUCT, fora o runtime |
+
+**Situação: 0 de 12.** Campanhas extensivas de memória, estresse e desempenho ficam para a Beta.
+
+### Exemplo de memória da proposta
+
+A proposta compara dez cópias de uma estrutura com Matrix de 1.000 × 1.000, 80 MB, com uma instância compartilhada, 8 MB. É uma estimativa teórica, e a linguagem atual não a reproduz por dois motivos:
+
+- Uma Matrix aceita no máximo 8.192 elementos, e o exemplo tem 1.000.000.
+- Matrix já é compartilhada na atribuição, e a STRUCT não a aceita como campo. Portanto, as dez cópias não existiriam.
+
+O ganho da LIVE STRUCT aparece em estruturas com muitos campos e no compartilhamento do estado. Ampliar o limite de Matrix seria outra entrega.
 
 ## Desenho do coletor
 
@@ -101,7 +161,7 @@ O protótipo também recolheu um objeto que aponta para si, um par e um anel de 
 ### Mudanças previstas no runtime
 
 - Tipo `GC_LIVE`, índice da lista de trabalho e limiar proporcional.
-- Criação de instância zerada, com limite próprio de memória.
+- Criação de instância com o padrão de cada campo, com limite próprio de memória.
 - Erro ao acessar um campo de `NULL`, com código de saída 2 e linha do fonte, como os demais erros de execução.
 - Leitura e gravação das marcas de underflow na instância.
 
@@ -122,13 +182,12 @@ Cada cenário abandona os objetos em uma função que já retornou ou com `NULL`
 
 ## Decisões em aberto
 
-O anexo pode já responder a algumas. A coluna da direita é uma proposta, não uma regra aprovada.
+A coluna da direita é uma proposta, não uma regra aprovada.
 
 | Questão | Proposta |
 |---|---|
-| Sintaxe | `LIVE STRUCT No :: ... ::ESTRUCT` e `No $VR_A = NEW No;` |
-| Parâmetro e retorno | Compartilham a referência, como a atribuição |
-| Valor dos campos após `NEW` | Padrão de cada tipo. Campo LIVE, Matrix ou Vector começa sem instância |
+| Parâmetro e retorno | Compartilham a referência, como a atribuição. Os critérios 4 e 5 pedem a passagem e o retorno, sem dizer se compartilham |
+| Campo Matrix ou Vector sem valor | Começa sem instância, e o uso falha como em uma variável |
 | `!=` | Negação de `==`. Os dois valem com `NULL` |
 | Nome de campo Matrix e Vector | Prefixo `$VT_`, como nas variáveis |
 | Dimensões no campo, como `Matrix $VT_M[2][2];` | Rejeitadas. O campo recebe uma Matrix existente e compartilha a referência |
@@ -136,4 +195,3 @@ O anexo pode já responder a algumas. A coluna da direita é uma proposta, não 
 | Campos File, Complex, BigInt e BigRat | Rejeitados nesta entrega |
 | Memória LIVE simultânea | 64 MiB, como Str e Matrix |
 | Mensagem do acesso a `NULL` | `acesso a campo de LIVE STRUCT NULL: $VR_X` |
-| Palavra `NEW` | Reservar já na entrega da STRUCT, para quebrar a compatibilidade uma vez só |
