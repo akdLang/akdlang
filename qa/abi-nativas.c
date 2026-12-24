@@ -2,8 +2,8 @@
    comparison is made by the compiler, so there is nothing to run:
      cc -fsyntax-only $(pkg-config --cflags libmongoc-1.0) qa/abi-nativas.c
    Needs libpcre2-dev, libcurl4-openssl-dev, libsqlite3-dev, libpq-dev,
-   libssl-dev, libmariadb-dev, libhiredis-dev and libmongoc-dev.
-   The program and its tests do not need any of them. */
+   libssl-dev, libmariadb-dev, libhiredis-dev, libmongoc-dev, libpng-dev and
+   libturbojpeg0-dev. The program and its tests do not need any of them. */
 #define PCRE2_CODE_UNIT_WIDTH 8
 #include <stddef.h>
 #include <stdio.h>
@@ -15,6 +15,8 @@
 #include <mariadb/mysql.h>
 #include <hiredis/hiredis.h>
 #include <mongoc/mongoc.h>
+#include <png.h>
+#include <turbojpeg.h>
 #define IS(x,value) _Static_assert((long)(x)==(long)(value),#x);
 #define AT(type,field,offset) _Static_assert(offsetof(type,field)==(offset),#type "." #field);
 // akregex.c
@@ -37,3 +39,6 @@ AT(redisContext,err,8) AT(redisContext,errstr,12) AT(redisReply,type,0) AT(redis
 IS(sizeof(bson_t),128) IS(_Alignof(bson_t),128) IS(sizeof(bson_error_t),512) AT(bson_error_t,message,8)
 // akcrypto.c
 IS(EVP_PKEY_HKDF,1036) IS(EVP_CTRL_GCM_GET_TAG,0x10) IS(EVP_CTRL_GCM_SET_TAG,0x11)
+// akpixel-arquivos.c
+IS(sizeof(png_image),104) AT(png_image,opaque,0) AT(png_image,version,8) AT(png_image,width,12) AT(png_image,height,16) AT(png_image,format,20) AT(png_image,flags,24) AT(png_image,colormap_entries,28) AT(png_image,warning_or_error,32) AT(png_image,message,36)
+IS(PNG_IMAGE_VERSION,1) IS(PNG_FORMAT_RGBA,3) IS(TJPF_RGBA,7) IS(TJSAMP_444,0)

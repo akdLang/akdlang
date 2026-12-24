@@ -178,6 +178,27 @@ Int Fcc_MAIN() ::
 
 Os demais tipos, inclusive `REF`, arrays e FBACK, são erro de compilação.
 
+### Protótipo C
+
+Desde a [Sprint 09](SPRINT-09.md#int-do-c-em-import_lib), o nome pode vir com o protótipo, copiado do cabeçalho da biblioteca:
+
+```akdl
+Int Fcc_SOMA(Int $VR_A, Int $VR_B) = "int soma(int a, int b)";
+```
+
+| Protótipo | Declaração |
+|---|---|
+| `int`, `int32_t`, `int64_t`, `long` | `Int` |
+| `double` | `Double` |
+| `bool`, `_Bool` | `Bool` |
+| `unsigned char`, `uint8_t` | `Byte` |
+| `const char *` | `Str` |
+| `void` | `VOID`, só no retorno |
+
+- O compilador confere os tipos e a quantidade de parâmetros com a declaração em akdLang.
+- Um valor que não cabe no `int` de 32 bits termina o programa antes da chamada.
+- Os demais tipos do C são erro de compilação.
+
 ### Memória
 
 - A biblioteca não pode alterar um `Str` recebido nem guardar o ponteiro depois de retornar.
@@ -196,8 +217,8 @@ Para distribuir, coloque a `.so` na mesma pasta do executável.
 
 ### Limites
 
-- **A assinatura não é conferida.** A `.so` não informa os tipos. Uma declaração diferente do C dá resultado errado ou derruba o programa.
-- **`int` do C tem 32 bits, e `Int`, 64.** Uma função que devolve `int` negativo é lida como um número positivo grande. Escreva em C uma função intermediária que use `int64_t`.
+- **A assinatura não é conferida com a `.so`**, que não informa os tipos. Uma declaração diferente do C dá resultado errado ou derruba o programa.
+- **`int` do C tem 32 bits, e `Int`, 64.** Só com o nome, uma função que devolve `int` negativo é lida como um número positivo grande. Declare-a com o [protótipo C](#protótipo-c).
 - **Uma falha dentro da biblioteca derruba o programa**, sem indicar a linha.
 - C++ participa com `extern "C"` e sem deixar exceções saírem da função.
 

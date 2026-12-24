@@ -1,0 +1,20 @@
+// AKFFT: descobre a frequência de um sinal.
+CALL_LIB AKFFT;
+CALL_LIB AKSIGNAL;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_S[1];
+    Vector $VT_M[1];
+    Vector $VT_F[1];
+    $VT_S = Fcc_SINEWAVE(500, 60, 1000, 1);
+    $VT_M = Fcc_MAGNITUDE(Fcc_FFT($VT_S));
+    $VT_F = Fcc_FFTFREQ(500, 1000);
+    Int $VR_I;
+    Int $VR_MAIOR = 0;
+    FOR $VR_I = 1; $VR_I < 250; $VR_I++ ::
+        IF $VT_M[$VR_I] > $VT_M[$VR_MAIOR] :: $VR_MAIOR = $VR_I; ::EIF
+    ::EFOR
+    Psh >> $VT_F[$VR_MAIOR] >> " Hz" \L;
+    ret 0;
+::EFcc

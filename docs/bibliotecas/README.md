@@ -1,6 +1,6 @@
 # Bibliotecas da akdLang
 
-São 27. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcadas com ● são da Sprint 09, assim como a expansão da AKFILE.
+São 30. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcadas com ● são da Sprint 09, assim como a expansão da AKFILE.
 
 | Área | Bibliotecas |
 |---|---|
@@ -8,16 +8,17 @@ São 27. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcada
 | Sistema e comunicação | [AKFILE](AKFILE.md) · [AKTIME](AKTIME.md) ● · [AKSYS](AKSYS.md) ● · [AKDB](AKDB.md) ● · [AKNET](AKNET.md) ● · [AKCRYPTO](AKCRYPTO.md) ● |
 | Matemática | [AKMATH](AKMATH.md) · [AKTRIX](AKTRIX.md) · [AKSOLVER](AKSOLVER.md) · [AKFLUX](AKFLUX.md) · [AKMAG](AKMAG.md) · [AKCOMPLEX](AKCOMPLEX.md) · [AKSTAT](AKSTAT.md) · [AKPROB](AKPROB.md) · [AKRAND](AKRAND.md) · [AKOPT](AKOPT.md) ● · [AKODE](AKODE.md) ● |
 | Ciência | [AKGEOMATH](AKGEOMATH.md) ● · [AKUNIT](AKUNIT.md) ● · [AKPHYS](AKPHYS.md) ● · [AKASTRO](AKASTRO.md) ● |
+| Sinais e imagens | [AKFFT](AKFFT.md) ● · [AKSIGNAL](AKSIGNAL.md) ● · [AKPIXEL](AKPIXEL.md) ● |
 
 ## Convenções das bibliotecas novas
 
 - **Erro de programação** (índice fora dos limites, argumento sem sentido) termina o programa com mensagem e linha, como no resto da linguagem.
 - **Falha que depende do ambiente ou dos dados** (arquivo ausente, JSON inválido, banco fora do ar) devolve `NULL`, `FALSE`, -1 ou texto vazio. A função terminada em `ERR` diz o motivo.
 - Ângulos são em radianos.
-- `Csv`, `Database`, `DbResult`, `HttpResponse`, `Json`, `Socket` e `StrList` são tipos das bibliotecas. O nome só existe em um arquivo que importa uma delas.
+- `Csv`, `Database`, `DbResult`, `HttpResponse`, `Image`, `Json`, `Socket` e `StrList` são tipos das bibliotecas. O nome só existe em um arquivo que importa uma delas.
 - Esses objetos são liberados pelo coletor. Juntos, têm limite de 256 MiB. Feche conexões com `DBCLOSE` e `NETCLOSE` para não depender da coleta.
 - Um callback é o nome de uma função do programa ou um parâmetro FBACK.
-- Matrix e Vector têm até 8.192 elementos. Esse limite é anterior e vale para AKODE e `CSVVECTOR`.
+- Matrix e Vector têm até 8.192 elementos. Esse limite é anterior e vale para AKFFT, AKSIGNAL, AKODE, `CSVVECTOR` e `IMGMATRIX`.
 
 ## Dependências na execução
 
@@ -33,5 +34,7 @@ Um programa que não usa as bibliotecas desta tabela continua estático e indepe
 | AKDB, MySQL e MariaDB | MariaDB Connector/C 3 | `libmariadb3` | LGPL 2.1 |
 | AKDB, MongoDB | libmongoc e libbson 1 | `libmongoc-1.0-0t64` | Apache 2.0 |
 | AKDB, Redis | hiredis 1 | `libhiredis1.1.0` | BSD de 3 cláusulas |
+| AKPIXEL, PNG | libpng 1.6 | `libpng16-16t64` | libpng |
+| AKPIXEL, JPEG | libjpeg-turbo | `libturbojpeg` | BSD de 3 cláusulas e IJG |
 
 Nenhum desses componentes é distribuído com a akdLang nem ligado ao programa. As versões usadas nos testes e a avaliação estão na [Sprint 09](../SPRINT-09.md#dependências).

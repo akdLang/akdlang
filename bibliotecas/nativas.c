@@ -38,6 +38,7 @@ static int64_t clock_ms(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t
 #include "akcrypto.c"
 #include "akdb.c"
 #include "aknet.c"
+#include "akpixel-arquivos.c"
 
 static const LibEntry native_lib_table[]={
 #define AK(lib,name,function,ret,args,...) {function,ret,args},

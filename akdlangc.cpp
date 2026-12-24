@@ -289,7 +289,8 @@ struct Compiler: Libraries {
  // files that it imports directly.
  deque<Module> modules; // the main file comes first
  deque<Native> natives; // compiled libraries of the program
- map<string,pair<const Native*,string>> nativeCalls; // akdLang function and its symbol
+ struct NativeCall { const Native* library; string symbol; vector<bool> narrow; }; // C int in each argument, then in the result
+ map<string,NativeCall> nativeCalls; // by akdLang function
  vector<Module*> order,loading; // dependencies first; files whose header is open
  const Module* module=nullptr; // file being compiled
  map<string,size_t> origin;
@@ -1546,6 +1547,45 @@ struct Compiler: Libraries {
  void signatures(){size_t start=p;while(!atEnd()){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(s=="Fcc_MAIN"&&(module->imported||!module->library.empty()))errAt(p-1,string(module->library.empty()?"arquivo importado":"LIB")+" nao pode ter Fcc_MAIN");unique(p-1);if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||libraryFunction(s))err("funcao duplicada ou reservada");origin.emplace(s,p-1);vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");if(take("=")){nativeSignature(s,ty,args,result,argAt);funcs.emplace(s,Func{a.label(),ty,args,result,argAt});continue;}need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}
   if(!module->library.empty()){need("::");need("ELIB");if(!is("<EOF>"))err("nada pode vir depois de ::ELIB");}
   p=start;}
+ // "symbol" or the C prototype "int symbol(double, int n)", which tells int from
+ // int64_t and is checked against the akdLang declaration. Returns the symbol.
+ string prototype(const string& text,Ty ty,const vector<Ty>& args,vector<bool>& narrow){
+  narrow.assign(args.size()+1,false);
+  if(text.find('(')==string::npos)return text;
+  static const map<string,Ty> types={{"int",I},{"int32_t",I},{"int64_t",I},{"long",I},{"double",D},{"bool",BOOL},{"_Bool",BOOL},{"uint8_t",BYTE},{"unsigned char",BYTE},{"const char *",S},{"void",VOID_RETURN}};
+  vector<string> words;
+  for(size_t i=0;i<text.size();){
+   size_t n=i;
+   while(n<text.size()&&(isalnum((unsigned char)text[n])||text[n]=='_'))++n;
+   if(text[i]!=' ')words.push_back(text.substr(i,max(n-i,size_t(1))));
+   i=max(n,i+1);
+  }
+  size_t at=0;
+  auto word=[&](const char* x){return at<words.size()&&words[at]==x&&++at;};
+  auto name=[&]{return at<words.size()&&(isalpha((unsigned char)words[at][0])||words[at][0]=='_');};
+  auto type=[&](Ty wanted,size_t i){
+   string s;
+   if(name())s=words[at++];
+   if(s=="const"||s=="unsigned")if(name())s+=" "+words[at++];
+   if(word("*"))s+=" *";
+   auto known=types.find(s);
+   if(known==types.end())err("tipo C nao aceito no prototipo: "+(s.empty()?text:s));
+   if(known->second!=wanted)err("prototipo C diferente da declaracao: "+s+" para "+(wanted==VOID_RETURN?"VOID":tyName(wanted)));
+   narrow[i]=s=="int"||s=="int32_t";
+  };
+  type(ty,args.size());
+  if(!name())err("prototipo C invalido: "+text);
+  const string symbol=words[at++];
+  bool good=word("(");
+  if(args.empty())word("void");
+  for(size_t i=0;good&&i<args.size();i++){
+   if(i&&!(good=word(",")))break;
+   type(args[i],i);
+   if(name())++at; // name of the parameter
+  }
+  if(!good||!word(")")||at!=words.size())err("prototipo C invalido ou com outra quantidade de parametros: "+text);
+  return symbol;
+ }
  // Type Fcc_NAME(parameters) = "symbol"; inside a LIB.
  void nativeSignature(const string& name,Ty ty,const vector<Ty>& args,size_t result,const vector<size_t>& argAt){
   if(module->library.empty())errAt(p-1,"funcao de biblioteca compilada so vale dentro de LIB");
@@ -1556,7 +1596,8 @@ struct Compiler: Libraries {
   for(size_t i=0;i<args.size();i++)accept(args[i],argAt[i]);
   if(!t[p].literal||t[p].scalar>=0||t[p].s.empty())err("esperado nome da funcao compilada entre aspas");
   if(module->natives.empty())err("LIB sem biblioteca compilada: falta IMPORT_LIB de um arquivo .so");
-  const string symbol=t[p].s;
+  vector<bool> narrow;
+  const string symbol=prototype(t[p].s,ty,args,narrow);
   Native* owner=nullptr;
   for(size_t i:module->natives)if(natives[i].exported.count(symbol)){
    if(owner)err("funcao em mais de uma biblioteca compilada: "+symbol+" em "+owner->name+" e "+natives[i].name);
@@ -1564,7 +1605,7 @@ struct Compiler: Libraries {
   }
   if(!owner)err("funcao ausente na biblioteca compilada: "+symbol);
   owner->used.emplace(symbol,0);
-  nativeCalls[name]={owner,symbol};
+  nativeCalls[name]={owner,symbol,narrow};
   ++p;need(";");
  }
  // Runs before Fcc_MAIN, so a missing library never stops a program halfway.
@@ -1579,7 +1620,7 @@ struct Compiler: Libraries {
  // An ordinary akdLang function whose body is one call in the C convention of
  // x86-64. The arguments arrive on the stack, the last one at rbp+16.
  void nativeFunction(const Func& f,size_t start){
-  const auto& [library,symbol]=nativeCalls.at(functionName);
+  const auto& [library,symbol,narrow]=nativeCalls.at(functionName);
   p+=2;need(";");
   if(!tracked)starts[f.label]=start;
   currentLine=t[start].line;
@@ -1602,6 +1643,11 @@ struct Compiler: Libraries {
    a.emit({0x48,0x83,0xbd});a.u32(at(i));a.emit({0});a.jnz(ready);
    strlit("");a.store(at(i));a.mark(ready);
   }
+  for(int i=0;i<n;i++)if(narrow[i]){ // the value must fit in a C int
+   int fits=a.label();
+   a.load(at(i));a.emit({0x48,0x63,0xc8,0x48,0x39,0xc1});a.jz(fits); // movsxd rcx,eax; cmp rcx,rax
+   strlit(symbol);rdi();rt(AK_NATIVE_INT);a.mark(fits);
+  }
   for(size_t i=0;i<stack.size();i++){a.load(at(stack[i]));a.emit({0x48,0x89,0x84,0x24});a.u32(8*i);}
   static const int registers[6][3]={{0x48,0x8b,0xbd},{0x48,0x8b,0xb5},{0x48,0x8b,0x95},{0x48,0x8b,0x8d},{0x4c,0x8b,0x85},{0x4c,0x8b,0x8d}};
   whole=real=0;
@@ -1620,6 +1666,7 @@ struct Compiler: Libraries {
   a.emit({0x4d,0x8b,0x12,0xb8});a.u32(real); // al = vector registers, for variadic functions
   a.emit({0x41,0xff,0x92});a.u32(8*library->used.at(symbol));
   if(f.ty==D)a.emit({0x66,0x48,0x0f,0x7e,0xc0});
+  else if(narrow[n])a.emit({0x48,0x98}); // cdqe
   else if(f.ty==BYTE)a.emit({0x0f,0xb6,0xc0});
   else if(f.ty==BOOL){a.emit({0x84,0xc0});a.boolean(0x95);}
   if(tracked){rdi();rt(AK_NATIVE_END);a.emit({0x08,0x55,0xf8});}

@@ -1569,7 +1569,7 @@ runpy.run_path(str(ROOT/'qa/libraries.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/native.py'))['register'](case)
 sys.path.insert(0,str(ROOT/'qa/bibliotecas'))
 import servidores
-for name in ['textos','dados','rede','ciencia','exemplos']: runpy.run_path(str(ROOT/f'qa/bibliotecas/{name}.py'))['register'](case)
+for name in ['textos','dados','rede','ciencia','sinais','exemplos']: runpy.run_path(str(ROOT/f'qa/bibliotecas/{name}.py'))['register'](case)
 
 
 def shared(path,code,built={}):

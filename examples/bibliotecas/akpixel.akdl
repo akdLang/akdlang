@@ -1,0 +1,18 @@
+// AKPIXEL: desenha, transforma e grava uma imagem.
+CALL_LIB AKPIXEL;
+
+Int Fcc_MAIN() ::
+    Image $VR_I = Fcc_IMGNEW(64, 32, Fcc_RGB(255, 255, 255));
+    Int $VR_X;
+    FOR $VR_X = 0; $VR_X < 64; $VR_X++ ::
+        Fcc_IMGSET($VR_I, $VR_X, $VR_X/2, Fcc_RGB(200, 0, 0));
+    ::EFOR
+    Image $VR_G = Fcc_IMGROTATE(Fcc_IMGGRAY(Fcc_IMGRESIZE($VR_I, 32, 16)), 1);
+    IF !Fcc_IMGSAVE($VR_G, "akd-exemplo.ppm") ::
+        Psh >> Fcc_IMGERR() \L;
+        ret 1;
+    ::EIF
+    Image $VR_L = Fcc_IMGLOAD("akd-exemplo.ppm");
+    Psh >> Fcc_IMGWIDTH($VR_L) >> "x" >> Fcc_IMGHEIGHT($VR_L) >> ", canto " >> Fcc_COLORCHANNEL(Fcc_IMGPIXEL($VR_L, 0, 0), 0) \L;
+    ret 0;
+::EFcc

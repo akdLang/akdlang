@@ -168,3 +168,45 @@ def register(case):
     check(413, 'com-bibliotecas-nativas', main('Matrix $VT_A[2][2]={{4,1},{2,3}}; File $VR_F=Fcc_OPEN("libx.so","r"); Fcc_CLOSE($VR_F); Psh >> $VT_A[0][0] >> Fcc_METADE($VT_A[1][1]) >> " " >> Fcc_BIGINT("99999999999999999999");', everything+'CALL_LIB AKMAG;\n'),
           {'util.akdl': lib(declare('Double', 'METADE', 'Double'))}, '41.5 99999999999999999999', native={'libx.so': TYPES})
     check(413, 'erro-depois-da-chamada', '\n'+main('Int $VR_Z=0;\nPsh >> Fcc_MENOS(1,1) >> 1/$VR_Z;'), {'util.akdl': lib(declare('Int', 'MENOS', 'Int,Int'))}, '0', 'case.akd:5: divisao Int por zero', 2, native={'libx.so': TYPES})
+
+    # A C prototype in place of the name: int has 32 bits and the types are compared.
+    narrow = '''#include <stdint.h>
+#include <stdbool.h>
+int soma(int a, int b) { return a + b; }
+int32_t nega(int32_t a) { return -a; }
+int64_t largo(int a, int64_t b) { return a + b; }
+int nove(int a, int b, int c, int d, int e, int f, int g, int h, double x, int i) { return a - b + c - d + e - f + g * 10 + h * 100 + i * 1000 + (int)x; }
+int letra(const char *s, bool maior, unsigned char passo) { return maior ? -(s[0] + passo) : s[0]; }
+int sem(void) { return -7; }
+int chamadas;
+void conta(int n) { chamadas += n; }
+'''
+
+    def proto(name, declaration, body, expected='', error=None, rc=0):
+        check(436, name, main(body), {'util.akdl': lib(declaration)}, expected, error, rc, native={'libx.so': narrow})
+    soma = 'Int Fcc_SOMA(Int $VR_A, Int $VR_B) = "int soma(int a, int b)";\n'
+    proto('int-negativo', soma, 'Psh >> Fcc_SOMA(-5,2) >> " " >> Fcc_SOMA(2147483647,-2147483648) >> " " >> Fcc_SOMA(-2147483648,0);', '-3 -1 -2147483648')
+    proto('int32', 'Int Fcc_NEGA(Int $VR_A) = "int32_t nega(int32_t)";\n', 'Psh >> Fcc_NEGA(8);', '-8')
+    proto('int-e-int64', 'Int Fcc_LARGO(Int $VR_A, Int $VR_B) = "int64_t largo(int, int64_t valor)";\n', 'Psh >> Fcc_LARGO(-1,9000000000);', '8999999999')
+    proto('int-na-pilha', 'Int Fcc_NOVE('+', '.join(f'{"Double" if i == 8 else "Int"} $VR_P{i}' for i in range(10))+') = "int nove(int,int,int,int,int,int,int,int,double,int)";\n', 'Psh >> Fcc_NOVE(1,2,3,4,5,6,-7,-8,2.5,-9);', str(1-2+3-4+5-6-70-800-9000+2))
+    proto('todos-os-tipos', 'Int Fcc_LETRA(Str $VR_S, Bool $VR_B, Byte $VR_P) = "int letra(const char *s, bool maior, unsigned char passo)";\n', 'Psh >> Fcc_LETRA("a",TRUE,Byte(3)) >> Fcc_LETRA("a",FALSE,Byte(3));', '-10097')
+    proto('sem-parametros', 'Int Fcc_SEM() = "int sem(void)";\n', 'Psh >> Fcc_SEM();', '-7')
+    proto('retorno-void', 'VOID Fcc_CONTA(Int $VR_N) = "void conta(int)";\n', 'Fcc_CONTA(3); Psh >> "ok";', 'ok')
+    proto('fback', 'FBACK Int Conta(Int $VR_A, Int $VR_B);\nInt Fcc_AP(Conta $VR_F) :: ret $VR_F(-9,4); ::EFcc\n'+soma, 'Psh >> Fcc_AP(Fcc_SOMA);', '-5')
+    for name, value in [('acima', '2147483648'), ('abaixo', '-2147483649'), ('longe', '4294967296')]:
+        proto('rejeita-'+name, soma, f'Psh >> "a"; Fcc_SOMA(1,{value});', 'a', 'valor fora do int de 32 bits do C: soma\nAKD_RUNTIME ', 2)
+    for name, text, error in [
+            ('tipo', 'int soma(int, double)', 'prototipo C diferente da declaracao: double para Int'),
+            ('retorno', 'double soma(int, int)', 'prototipo C diferente da declaracao: double para Int'),
+            ('desconhecido', 'int soma(int, float)', 'tipo C nao aceito no prototipo: float'),
+            ('sem-sinal', 'int soma(int, unsigned int)', 'tipo C nao aceito no prototipo: unsigned int'),
+            ('ponteiro', 'int soma(int, int *)', 'tipo C nao aceito no prototipo: int *'),
+            ('faltando', 'int soma(int)', 'prototipo C invalido ou com outra quantidade'),
+            ('sobrando', 'int soma(int, int, int)', 'prototipo C invalido ou com outra quantidade'),
+            ('variadica', 'int soma(int, int, ...)', 'prototipo C invalido ou com outra quantidade'),
+            ('resto', 'int soma(int, int);', 'prototipo C invalido ou com outra quantidade'),
+            ('aberto', 'int soma(int, int', 'prototipo C invalido ou com outra quantidade'),
+            ('sem-nome', 'int (int, int)', 'prototipo C invalido: '),
+            ('sem-tipo', '(int, int)', 'tipo C nao aceito no prototipo: '),
+            ('ausente', 'int falta(int, int)', 'funcao ausente na biblioteca compilada: falta')]:
+        proto('rejeita-prototipo-'+name, soma.replace('int soma(int a, int b)', text), 'Psh >> Fcc_SOMA(1,2);', '', error, 1)

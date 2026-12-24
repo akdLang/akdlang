@@ -16,7 +16,7 @@ O comando `akdlangc --check-editor arquivo.akdl` lê o texto da entrada padrão 
 
 ## Bibliotecas
 
-As [bibliotecas](bibliotecas/README.md) têm uma página cada, com contrato, limites, exemplo e todas as funções.
+As [30 bibliotecas](bibliotecas/README.md) têm uma página cada, com contrato, limites, exemplo e todas as funções.
 
 A assinatura, a documentação e o editor vêm da mesma tabela, `bibliotecas/libs.def` ou, para as que usam componentes do sistema, `bibliotecas/libs_nativas.def`. `python3 qa/catalogo.py` atualiza `qa/catalog.json` e as páginas a partir dela, e os testes conferem a sincronia.
 
@@ -54,6 +54,8 @@ A lista por biblioteca, com pacote e licença, está em [Dependências na execu�
 | MariaDB Connector/C e MariaDB | 10.11.14 |
 | libmongoc e MongoDB | 1.26.0 e 8.0.40 |
 | hiredis e Redis | 1.2.0 e 7.0.15 |
+| libpng | 1.6.43 |
+| libjpeg-turbo | 2.1.5 |
 
 O MySQL usa o mesmo cliente do MariaDB. **Um servidor MySQL da Oracle não foi testado.**
 
@@ -62,3 +64,24 @@ O MySQL usa o mesmo cliente do MariaDB. **Um servidor MySQL da Oracle não foi t
 `qa/bibliotecas/servidores.py` inicia servidores reais em portas livres de `127.0.0.1`, com dados temporários e senhas sorteadas a cada execução, e os encerra no fim. Nenhum teste usa serviços públicos, e nenhuma senha vai para as evidências. Um servidor ausente reprova os casos dele, não os ignora.
 
 Para reproduzir no Ubuntu 24.04, instale os pacotes do passo "Preparar dependências" do [workflow](../.github/workflows/qualidade.yml). O `mongod` não está no Ubuntu. Indique o caminho dele em `AKD_MONGOD`.
+
+## `int` do C em IMPORT_LIB
+
+Uma função de `.so` pode ser declarada com o protótipo C. Assim, `int` tem 32 bits e o retorno negativo chega certo. [Contrato](SPRINT-08.md#bibliotecas-compiladas).
+
+```akdl
+LIB CONTAS ::
+    Int Fcc_SOMA(Int $VR_A, Int $VR_B) = "int soma(int a, int b)";
+::ELIB
+```
+
+O TECH-007 foi avaliado item a item. As bibliotecas da Sprint são escritas em C dentro do runtime e não dependem dos demais, que ficam no [backlog](backlog-tecnico.md#tech-007--extensões-de-import_lib-para-bibliotecas-compiladas).
+
+## Limitações conhecidas
+
+- Sinais até 8.192 amostras e espectros até 4.096, por causa do limite de Matrix e Vector.
+- AKASTRO só atende órbitas elípticas e não aplica precessão.
+- AKNET atende uma conexão por vez. O Redis é acessado sem TLS.
+- O resultado de uma consulta fica inteiro na memória.
+- IPv6 foi implementado, mas o ambiente de teste não tem IPv6. Só o diagnóstico foi conferido.
+- Os sanitizers cobrem o runtime em C, não o código emitido pelo compilador nem os componentes do sistema.

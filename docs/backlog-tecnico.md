@@ -26,13 +26,47 @@ Resolvido na [Sprint 09](SPRINT-09.md#import-no-editor). A interface real do VS 
 
 ## TECH-007 · Extensões de IMPORT_LIB para bibliotecas compiladas
 
-Pendente. A base foi entregue na [Sprint 08](SPRINT-08.md#bibliotecas-compiladas). Ainda não há:
+Parcial. A base foi entregue na [Sprint 08](SPRINT-08.md#bibliotecas-compiladas) e o `int` de 32 bits, na [Sprint 09](SPRINT-09.md#int-do-c-em-import_lib). As bibliotecas da Sprint 09 não dependem do que falta:
 
-- tipos `Float`, `Char`, STRUCT, arrays, Matrix, Vector e `REF` na chamada;
-- callbacks da biblioteca para o programa;
-- inteiros C de outros tamanhos, como `int`;
-- geração automática das declarações a partir de um cabeçalho C.
+| Prioridade | Item | Uso |
+|---|---|---|
+| 1 | Arrays e Vector na chamada, como ponteiro e quantidade | Bibliotecas numéricas em C |
+| 2 | STRUCT, por ponteiro | Bibliotecas com opções em estruturas |
+| 3 | Callbacks da biblioteca para o programa | Ordenação, eventos |
+| 4 | Declarações geradas a partir de um cabeçalho C | Conveniência |
+| 5 | `Float`, `Char`, Matrix, `REF` e inteiros sem sinal | Casos isolados |
 
 ## TECH-008 · Tamanho de Matrix e Vector
 
 Pendente. O limite homologado de 8.192 elementos restringe sinais a 8.192 amostras, espectros a 4.096 e trajetórias de AKODE. Ampliá-lo muda um contrato, mensagens e testes existentes. Requer aprovação do responsável.
+
+## TECH-009 · Fcc_ROUND na AKMATH
+
+Aprovado pelo responsável para a Sprint 10. Ainda não implementado.
+
+`Fcc_ROUND(Double Valor, Int Casas)` devolve Double: `Fcc_ROUND(33.212, 2)` é o Double mais próximo de 33.21.
+
+- Arredonda como `Fcc_FMTFIXED`, pelo valor binário exato, para que o número e o texto concordem. Casas de 0 a 100.
+- O nome não é reservado, como nas funções novas da AKFILE. Um programa que já tem uma `Fcc_ROUND` continua usando a dele.
+- O texto que o `Psh` mostra é tratado no TECH-010.
+
+## TECH-010 · Formato de números reais no Psh
+
+Decidido pelo responsável: o formato é opcional. `Psh` e `Str` continuam como estão, e o programa pede outro formato quando quiser:
+
+| Pedido | Resultado |
+|---|---|
+| `Psh >> 33.21` | `33.210000000000001` |
+| `Psh >> Fcc_FMTFIXED(33.212, 2)`, da AKFORMAT | `33.21`, com duas casas |
+| `Psh >> Fcc_DOUBLESTR(33.21, 0)`, da AKCONVERT | `33.21`, o menor texto exato |
+
+As duas funções já existem. Não há nada a implementar.
+
+## Pendências das bibliotecas para a Beta
+
+- **AKDB:** testar com um servidor MySQL da Oracle, ler linha a linha, `BLOB` como bytes e TLS no Redis.
+- **AKNET:** testar IPv6 em uma máquina que o tenha e atender várias conexões ao mesmo tempo.
+- **AKASTRO:** precessão e órbitas parabólicas e hiperbólicas.
+- **AKODE:** método implícito para problemas rígidos.
+- **AKPIXEL:** orientação EXIF e PNG de 16 bits sem redução.
+- **Testes extensivos** de todas as bibliotecas, inclusive desempenho, conforme a [estratégia Alpha/Beta](../CONTRIBUTING.md).

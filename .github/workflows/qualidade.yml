@@ -37,7 +37,7 @@ jobs:
           MONGO: mongo@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c
         run: |
           sudo --preserve-env=DEBIAN_FRONTEND apt-get install -y \
-            libpcre2-8-0 libssl3t64 libcurl4t64 libsqlite3-0 libpq5 libmariadb3 libmongoc-1.0-0t64 libhiredis1.1.0 \
+            libpcre2-8-0 libssl3t64 libcurl4t64 libsqlite3-0 libpq5 libmariadb3 libmongoc-1.0-0t64 libhiredis1.1.0 libpng16-16t64 libturbojpeg \
             openssl postgresql mariadb-server redis-server
           id=$(docker create "$MONGO")
           docker cp "$id:/usr/bin/mongod" "$RUNNER_TEMP/mongod"

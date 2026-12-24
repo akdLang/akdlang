@@ -171,3 +171,8 @@ PASS: MODULES completion of imported names and fields
 PASS: MODULES completion of paths in IMPORT and IMPORT_LIB
 PASS: MODULES definition hover signature and refresh
 PASS: MODULES breakpoints and steps inside imported files
+PASS: LIBRARIES completion of libraries and types
+PASS: LIBRARIES hover and signature
+PASS: LIBRARIES diagnostics
+PASS: LIBRARIES glibc 2.35 is enough
+PASS: LIBRARIES objects in the debugger
