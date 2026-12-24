@@ -248,7 +248,7 @@ struct Compiler: Libraries {
   desc+=name+" "+to_string(v.ref?v.ref:v.off)+" "+to_string(isOpaque(v.ty)?ENUM+3:isFback(v.ty)?ENUM+2:isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+" "+to_string(v.ref?v.off:-1)+"\n";
  }
 
- bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
+ bool is(string_view s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string_view s){if(is(s)){p++;return true;}return false;}
  [[noreturn]] void errAt(size_t pos,string s){throw SourceError(t.at(min(pos,t.size()-1)),s);}
  [[noreturn]] void err(string s){errAt(p,s);}
  void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err("esperado '"+s+"'");}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size())err("identificador esperado: "+prefix);string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
@@ -297,7 +297,8 @@ struct Compiler: Libraries {
  void append(Module& m,const string& text){
   vector<SourceError> found;
   vector<Token> tokens;
-  auto own=[&](const SourceError& e){Token at=e.token;at.module=&m;return SourceError(at,e.detail,false);};
+  // An error in the main file leaves the constructor, and its module is gone by then.
+  auto own=[&](const SourceError& e){Token at=e.token;at.module=m.imported?&m:nullptr;return SourceError(at,e.detail,false);};
   try{tokens=lex(text,recover?&found:nullptr);}catch(const SourceError& e){throw own(e);}
   for(auto& e:found)errors.push_back(own(e));
   for(auto& token:tokens){token.module=&m;t.push_back(std::move(token));}
@@ -1123,7 +1124,7 @@ struct Compiler: Libraries {
   }
   if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");if((isStruct(x)||isLive(x))&&is("."))err("acesso a campo requer variavel STRUCT");return x;}if(take("TRUE")){a.imm(1);return BOOL;}if(take("FALSE")){a.imm(0);return BOOL;}
   if(math&&(is("PI")||is("E"))){bool pi=take("PI");if(!pi)need("E");a.imm(bits(pi?3.14159265358979323846:2.71828182845904523536));return D;}
-  if(!t[p].literal&&!t[p].s.empty()&&(isdigit((unsigned char)t[p].s[0])||t[p].s[0]=='.')){string s=t[p++].s;size_t n=0;if(s.find_first_of(".eE")!=string::npos){double x;try{x=stod(s,&n);}catch(...){err("decimal fora do intervalo");}if(n!=s.size()||!isfinite(x))err("decimal invalido");a.imm(bits(x));return D;}long long x;try{x=stoll(s,&n);}catch(...){err("inteiro fora do intervalo");}if(n!=s.size())err("inteiro invalido");a.imm(x);return I;}
+  if(!t[p].literal&&!t[p].s.empty()&&(isdigit((unsigned char)t[p].s[0])||t[p].s[0]=='.')){string s=t[p++].s;size_t n=0;if(s.find_first_of(".eE")!=string::npos){double x;try{x=stod(s,&n);}catch(const logic_error&){err("decimal fora do intervalo");}if(n!=s.size()||!isfinite(x))err("decimal invalido");a.imm(bits(x));return D;}long long x;try{x=stoll(s,&n);}catch(const logic_error&){err("inteiro fora do intervalo");}if(n!=s.size())err("inteiro invalido");a.imm(x);return I;}
   if(const EnumValue* value=findEnumValue()){
    ++p;
    a.imm(value->ordinal);
@@ -1867,5 +1868,5 @@ int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||s
   error_code ec;const string target=filesystem::weakly_canonical(out,ec).string();
   for(auto& m:c.modules)if(m.imported&&m.path==target)throw runtime_error("saida igual a arquivo importado");
   for(auto& n:c.natives)if(n.file==target)throw runtime_error("saida igual a arquivo importado");
-  elf(out,code,c.dynamic());if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");ofstream others(out+".modules");for(auto& m:c.moduleLines)others<<m.second<<"\t"<<m.first<<"\n";if(!others)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
+  elf(out,code,c.dynamic());if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";map.close();if(!map)throw runtime_error("falha ao gravar mapa de debug");ofstream others(out+".modules");for(auto& m:c.moduleLines)others<<m.second<<"\t"<<m.first<<"\n";others.close();if(!others)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
  }catch(const SourceError& e){printDiag(e,check);return 1;}catch(const exception& e){cerr<<"akdLang: erro: "<<e.what()<<"\n";return 1;}}

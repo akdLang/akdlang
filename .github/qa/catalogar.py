@@ -25,7 +25,11 @@ SCENARIOS = {
     427: ('AKGEOMATH', 'geometria, coordenadas e rotações'), 428: ('AKUNIT', 'unidades e dimensões'), 429: ('AKPHYS', 'fórmulas e constantes físicas'),
     430: ('AKASTRO', 'órbitas, coordenadas e distâncias'), 431: ('AKOPT', 'otimização e convergência'), 432: ('AKODE', 'equações diferenciais'),
     433: ('AKFFT', 'transformadas e espectros'), 434: ('AKSIGNAL', 'sinais, janelas e filtros'), 435: ('AKPIXEL', 'imagens, filtros e formatos'),
-    436: ('IMPORT_LIB', 'protótipo C e int de 32 bits'), 437: ('Editor', 'arquivos que importam outros'), 438: ('Editor', 'bibliotecas da Sprint 09'), 439: ('Bibliotecas', 'ASan, UBSan e LeakSanitizer')}
+    436: ('IMPORT_LIB', 'protótipo C e int de 32 bits'), 437: ('Editor', 'arquivos que importam outros'), 438: ('Editor', 'bibliotecas da Sprint 09'), 439: ('Bibliotecas', 'ASan, UBSan e LeakSanitizer'),
+    440: ('Runtime', 'falhas de memória, entrada, arquivos e limites numéricos'), 441: ('Bibliotecas', 'falhas em textos, datas, arquivos e dados'), 442: ('Bibliotecas', 'domínios e limites de ciência e sinais'),
+    443: ('Bibliotecas', 'falhas de rede, bancos, criptografia e componentes'), 444: ('Compilador', 'programas inválidos, arquivos e falta de memória')}
+# Harnesses of simulated failures, by scenario.
+FAILURES = {440: ['qa/test-falhas.c'], 441: ['qa/test-falhas-bibliotecas.c'], 442: ['qa/test-falhas-ciencia.c'], 443: ['qa/test-falhas-nativas.c'], 444: ['qa/test-comando.py', 'qa/test-falhas-compilador.cpp']}
 RUN = {'ampliada': 'python3 qa/suite.py --seed 20261215', 'editor': 'node qa/test-tools.js ./akdlangc', 'sanitizers': './testar-memoria-sanitizada.sh'}
 
 
@@ -99,11 +103,21 @@ def suite_line(group, name):
 def block(file, label, start):
     """The code of a check that is only one PASS: from the previous one to it."""
     lines = file.read_text().splitlines()
-    end = next(i for i, x in enumerate(lines) if label in x and re.search(r'pass\(|done\(|puts\(', x))
+    end = next(i for i, x in enumerate(lines) if label in x and re.search(r'pass\(|done\(|puts\(|group\(|printf\("PASS', x))
     first = end
     while first and not re.search(start, lines[first-1]):
         first -= 1
     return f'{file}#L{end+1}', '\n'.join(lines[first:end+1]).strip('\n')
+
+
+def failure(label):
+    """Scenario, file and name of a group of simulated failures."""
+    name = re.sub(r'^PASS FALHAS | \(\d+ verificacoes\)$', '', label)
+    for number, files in FAILURES.items():
+        for file in map(Path, files):
+            if re.search(r'''(done|group)\(["']''' + re.escape(name) + r'''["']\)|printf\("PASS FALHAS ''' + re.escape(name), file.read_text()):
+                return number, file, name
+    raise SystemExit('origem ausente: ' + label)
 
 
 groups = {}
@@ -118,6 +132,8 @@ for log in RUN:
             continue
         if log == 'ampliada':
             number = int(re.match(r'PASS: LIB(\d+)/', label)[1])
+        elif label.startswith('PASS FALHAS '):
+            number = failure(label)[0]
         else:
             number = 439 if log == 'sanitizers' else 437 if 'MODULES' in label else 438
         groups.setdefault(number, []).append((log, label))
@@ -152,12 +168,16 @@ for number in sorted(groups):
                 file = Path('qa/test-modules.js' if number == 437 else 'qa/test-libraries.js')
                 code, source = block(file, short, r"pass\('|module\.exports")
                 given = 'Trecho do teste, em pasta temporária:\n\n'+fence(source, 'js')
+            elif label.startswith('PASS FALHAS '):
+                _, file, key = failure(label)
+                code, source = block(file, key, r'done\("|^group\(|^static void|^extern "C" int __wrap|^int main')
+                given = 'Trecho do teste, com o código do produto compilado com ASan e UBSan:\n\n'+fence(source, {'.c': 'c', '.cpp': 'cpp', '.py': 'python'}[file.suffix])
             else:
                 file = Path('qa/test-libraries-sanitized.c')
                 key = short.removeprefix('LIBS ')
                 code, source = block(file, key, r'done\("|^static void|^int main')
                 given = 'Trecho do teste, compilado com ASan e UBSan:\n\n'+fence(source, 'c')
-            wanted = 'Todas as asserções do trecho verdadeiras' + (', sem erro de memória, comportamento indefinido ou vazamento.' if log == 'sanitizers' else '.')
+            wanted = 'Todas as asserções do trecho verdadeiras' + ('.' if log != 'sanitizers' else ', sem erro de memória ou comportamento indefinido.' if 'FALHAS' in label else ', sem erro de memória, comportamento indefinido ou vazamento.')
             got = f'Asserções conjuntas aprovadas, registro {quoted(label)}. O teste só emite PASS ou encerra com erro.'
             margin = 'A que consta no trecho.'
             record = {'name': label, 'source': source}

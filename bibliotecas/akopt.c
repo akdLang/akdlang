@@ -126,21 +126,20 @@ static uint64_t descent(uint64_t function,uint64_t gradient,uint64_t start,uint6
   if(fresh)for(size_t j=0;j<n*n;j++)h[j]=j%(n+1)?0:1/fmax(1,norm);
   for(size_t j=0;j<n;j++){s[j]=0;for(size_t k=0;k<n;k++)s[j]-=h[j*n+k]*q[k];down+=s[j]*q[j];}
   if(!(down<0)){if(fresh){status="direcao de descida nao encontrada";break;}fresh=1;continue;}
-  double lo=0,hi=INFINITY,t=1,fz=fx,curve=0;int found=0;
+  double lo=0,hi=INFINITY,t=1,fz=fx,curve=0,took=0; // took: last accepted step
   for(int k=0;k<60;k++){
    for(size_t j=0;j<n;j++)z[j]=x[j]+t*s[j];
    fz=sample(&g,z);
    if(!(fz<=fx+1e-4*t*down)){hi=t;t=lo+(hi-lo)/2;continue;}
    slope(&g,z,u);curve=0;for(size_t j=0;j<n;j++)curve+=u[j]*s[j];
-   found=1;
+   took=t;
    if(curve<0.9*down){lo=t;t=isinf(hi)?2*t:lo+(hi-lo)/2;if(isfinite(t)&&t<1e30)continue;}
    break;
   }
-  if(!found){if(fresh){status="sem reducao do valor na precisao disponivel";break;}fresh=1;continue;}
+  if(!(took>0)){if(fresh){status="sem reducao do valor na precisao disponivel";break;}fresh=1;continue;}
   double sy=0,yy=0;int same=1;
-  // u is the slope at the last accepted point, which may not be z.
-  for(size_t j=0;j<n;j++)z[j]=x[j]+(fz<=fx+1e-4*t*down?t:lo)*s[j];
-  double took=fz<=fx+1e-4*t*down?t:lo;
+  // The last trial may not be the accepted one.
+  for(size_t j=0;j<n;j++)z[j]=x[j]+took*s[j];
   fz=sample(&g,z);slope(&g,z,u);
   for(size_t j=0;j<n;j++){if(z[j]!=x[j])same=0;s[j]=took*s[j];y[j]=u[j]-q[j];sy+=s[j]*y[j];yy+=y[j]*y[j];x[j]=z[j];q[j]=u[j];}
   fx=fz;

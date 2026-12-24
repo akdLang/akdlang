@@ -8909,3 +8909,48 @@
 | [CT-8904](cenarios/CEN-439.md#ct-8904) | CEN-439 | sanitizers | `LIBS AKSIGNAL` |
 | [CT-8905](cenarios/CEN-439.md#ct-8905) | CEN-439 | sanitizers | `LIBS AKPIXEL` |
 | [CT-8906](cenarios/CEN-439.md#ct-8906) | CEN-439 | sanitizers | `LIBS all memory returned` |
+| [CT-8907](cenarios/CEN-440.md#ct-8907) | CEN-440 | sanitizers | `FALHAS memoria e coletor (24 verificacoes)` |
+| [CT-8908](cenarios/CEN-440.md#ct-8908) | CEN-440 | sanitizers | `FALHAS marcas de precisao (7 verificacoes)` |
+| [CT-8909](cenarios/CEN-440.md#ct-8909) | CEN-440 | sanitizers | `FALHAS fim do programa (5 verificacoes)` |
+| [CT-8910](cenarios/CEN-440.md#ct-8910) | CEN-440 | sanitizers | `FALHAS depurador (30 verificacoes)` |
+| [CT-8911](cenarios/CEN-440.md#ct-8911) | CEN-440 | sanitizers | `FALHAS FILE e entrada (26 verificacoes)` |
+| [CT-8912](cenarios/CEN-440.md#ct-8912) | CEN-440 | sanitizers | `FALHAS numeros e AKSCI (51 verificacoes)` |
+| [CT-8913](cenarios/CEN-440.md#ct-8913) | CEN-440 | sanitizers | `FALHAS AKCOMPLEX e AKMAG (46 verificacoes)` |
+| [CT-8914](cenarios/CEN-440.md#ct-8914) | CEN-440 | sanitizers | `FALHAS AKSOLVER e AKFLUX (22 verificacoes)` |
+| [CT-8915](cenarios/CEN-440.md#ct-8915) | CEN-440 | sanitizers | `FALHAS Newton de sistemas (17 verificacoes)` |
+| [CT-8916](cenarios/CEN-440.md#ct-8916) | CEN-440 | sanitizers | `FALHAS AKTRIX, LU e interpolacao (78 verificacoes)` |
+| [CT-8917](cenarios/CEN-441.md#ct-8917) | CEN-441 | sanitizers | `FALHAS objetos, leitura e escrita de arquivos (27 verificacoes)` |
+| [CT-8918](cenarios/CEN-441.md#ct-8918) | CEN-441 | sanitizers | `FALHAS AKSTR e UTF-8 (28 verificacoes)` |
+| [CT-8919](cenarios/CEN-441.md#ct-8919) | CEN-441 | sanitizers | `FALHAS AKCONVERT e AKFORMAT (61 verificacoes)` |
+| [CT-8920](cenarios/CEN-441.md#ct-8920) | CEN-441 | sanitizers | `FALHAS AKTIME (68 verificacoes)` |
+| [CT-8921](cenarios/CEN-441.md#ct-8921) | CEN-441 | sanitizers | `FALHAS AKFILE (45 verificacoes)` |
+| [CT-8922](cenarios/CEN-441.md#ct-8922) | CEN-441 | sanitizers | `FALHAS AKSYS (14 verificacoes)` |
+| [CT-8923](cenarios/CEN-441.md#ct-8923) | CEN-441 | sanitizers | `FALHAS AKJSON (71 verificacoes)` |
+| [CT-8924](cenarios/CEN-441.md#ct-8924) | CEN-441 | sanitizers | `FALHAS AKCSV (40 verificacoes)` |
+| [CT-8925](cenarios/CEN-442.md#ct-8925) | CEN-442 | sanitizers | `FALHAS dominios de AKPHYS (109 verificacoes)` |
+| [CT-8926](cenarios/CEN-442.md#ct-8926) | CEN-442 | sanitizers | `FALHAS dominios de AKASTRO (68 verificacoes)` |
+| [CT-8927](cenarios/CEN-442.md#ct-8927) | CEN-442 | sanitizers | `FALHAS dominios de AKGEOMATH (76 verificacoes)` |
+| [CT-8928](cenarios/CEN-442.md#ct-8928) | CEN-442 | sanitizers | `FALHAS AKUNIT (22 verificacoes)` |
+| [CT-8929](cenarios/CEN-442.md#ct-8929) | CEN-442 | sanitizers | `FALHAS AKOPT (200 verificacoes)` |
+| [CT-8930](cenarios/CEN-442.md#ct-8930) | CEN-442 | sanitizers | `FALHAS AKODE (23 verificacoes)` |
+| [CT-8931](cenarios/CEN-442.md#ct-8931) | CEN-442 | sanitizers | `FALHAS AKFFT e AKSIGNAL (38 verificacoes)` |
+| [CT-8932](cenarios/CEN-442.md#ct-8932) | CEN-442 | sanitizers | `FALHAS AKPIXEL no runtime estatico (38 verificacoes)` |
+| [CT-8933](cenarios/CEN-443.md#ct-8933) | CEN-443 | sanitizers | `FALHAS bibliotecas .so do usuario (6 verificacoes)` |
+| [CT-8934](cenarios/CEN-443.md#ct-8934) | CEN-443 | sanitizers | `FALHAS AKREGEX (15 verificacoes)` |
+| [CT-8935](cenarios/CEN-443.md#ct-8935) | CEN-443 | sanitizers | `FALHAS AKCRYPTO (45 verificacoes)` |
+| [CT-8936](cenarios/CEN-443.md#ct-8936) | CEN-443 | sanitizers | `FALHAS AKNET: TCP real em loopback (48 verificacoes)` |
+| [CT-8937](cenarios/CEN-443.md#ct-8937) | CEN-443 | sanitizers | `FALHAS AKNET: UDP real em loopback (6 verificacoes)` |
+| [CT-8938](cenarios/CEN-443.md#ct-8938) | CEN-443 | sanitizers | `FALHAS AKNET: HTTP com libcurl substituida (25 verificacoes)` |
+| [CT-8939](cenarios/CEN-443.md#ct-8939) | CEN-443 | sanitizers | `FALHAS arquivos de AKPIXEL (48 verificacoes)` |
+| [CT-8940](cenarios/CEN-443.md#ct-8940) | CEN-443 | sanitizers | `FALHAS AKDB: componentes e SQLite real (29 verificacoes)` |
+| [CT-8941](cenarios/CEN-443.md#ct-8941) | CEN-443 | sanitizers | `FALHAS AKDB: respostas simuladas da libpq (38 verificacoes)` |
+| [CT-8942](cenarios/CEN-443.md#ct-8942) | CEN-443 | sanitizers | `FALHAS AKDB: respostas simuladas do MariaDB Connector/C (37 verificacoes)` |
+| [CT-8943](cenarios/CEN-443.md#ct-8943) | CEN-443 | sanitizers | `FALHAS AKDB: respostas simuladas da hiredis (17 verificacoes)` |
+| [CT-8944](cenarios/CEN-443.md#ct-8944) | CEN-443 | sanitizers | `FALHAS AKDB: respostas simuladas da libmongoc (23 verificacoes)` |
+| [CT-8945](cenarios/CEN-444.md#ct-8945) | CEN-444 | sanitizers | `FALHAS palavras no fim do arquivo (53 verificacoes)` |
+| [CT-8946](cenarios/CEN-444.md#ct-8946) | CEN-444 | sanitizers | `FALHAS varios erros em uma chamada (16 verificacoes)` |
+| [CT-8947](cenarios/CEN-444.md#ct-8947) | CEN-444 | sanitizers | `FALHAS gramatica (115 verificacoes)` |
+| [CT-8948](cenarios/CEN-444.md#ct-8948) | CEN-444 | sanitizers | `FALHAS comando e arquivos (44 verificacoes)` |
+| [CT-8949](cenarios/CEN-444.md#ct-8949) | CEN-444 | sanitizers | `FALHAS bibliotecas compiladas invalidas (41 verificacoes)` |
+| [CT-8950](cenarios/CEN-444.md#ct-8950) | CEN-444 | sanitizers | `FALHAS dados para o depurador (10 verificacoes)` |
+| [CT-8951](cenarios/CEN-444.md#ct-8951) | CEN-444 | sanitizers | `FALHAS memoria do compilador` |

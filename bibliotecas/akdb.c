@@ -123,7 +123,8 @@ static void pipe_free(const struct sigaction*old){sigaction(SIGPIPE,old,NULL);}
 static int db_fail(const char*text){
  size_t n=strlen(text);
  while(n&&(text[n-1]=='\n'||text[n-1]==' '))n--;
- lib_error(&db_error,"%.*s",(int)(n>500?500:n),n?text:"falha sem descricao do cliente do banco");
+ if(!n){text="falha sem descricao do cliente do banco";n=strlen(text);}
+ lib_error(&db_error,"%.*s",(int)(n>500?500:n),text);
  return 0;
 }
 static int db_kind(uint64_t s){
@@ -165,7 +166,7 @@ static Database*db_get(uint64_t h){Database*x=object_get(h,OBJ_DB,"Database");if
 
 /* Connection text of PostgreSQL, MySQL and Redis: name=value pairs, with single
    quotes around a value that has spaces and \ before a quote or another \. */
-typedef struct { const char*name[33],*value[33]; int count; char*text; size_t size; } Options;
+typedef struct { const char*name[34],*value[34]; int count; /* 30, three of PostgreSQL and the end */ char*text; size_t size; } Options;
 static int options_parse(Options*o,const char*s){
  *o=(Options){.size=strlen(s)+1};
  char*p=o->text=memory(o->size),*w=p;
