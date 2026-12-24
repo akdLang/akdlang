@@ -323,16 +323,23 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  execFileSync(compiler,[soMain,'-o',importBin]);
  assert.equal(execFileSync(importBin,{cwd:'/',encoding:'utf8'}),'8');
  pass('compiled library diagnostics debug lines and output protection');
- await require('./test-modules')({compiler,tmp,pass,session(){
+ const session=()=>{
   init();
   return {req,launch:args=>req('launch',args),
    async stop(command){const from=messages.length;await req(command);await stoppedAfter(from);},
    async close(){await req('disconnect');adapter.dispose();}};
- }});
+ };
+ await require('./test-modules')({compiler,tmp,pass,session});
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
 function checkSolverCatalog() {
+ // The functions of bibliotecas/*.def come after the 119 written by hand.
+ execFileSync('python3',[path.join(__dirname,'catalogo.py'),'--check']);
+ checkBaseCatalog(catalog.slice(0,119));
+}
+
+function checkBaseCatalog(catalog) {
  assert.equal(catalog.length,119);
  assert.deepEqual(catalog.filter(f=>f.name==='Fcc_LAGRANGE').map(f=>[f.lib,f.ret,f.args]),
                   [['AKFLUX','Double',['Vector X','Vector Y','Double XQ']]]);

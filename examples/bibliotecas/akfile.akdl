@@ -1,0 +1,24 @@
+// AKFILE: pasta, cópia e leitura de bytes.
+CALL_LIB AKFILE;
+CALL_LIB AKSTR;
+
+Int Fcc_MAIN() ::
+    IF !Fcc_MKDIR("akd-exemplo") ::
+        Psh >> Fcc_FILEERR() \L;
+        ret 1;
+    ::EIF
+    File $VR_A = Fcc_FILEOPEN("akd-exemplo/a.txt", "w");
+    Fcc_WRITE($VR_A, "akdLang");
+    Fcc_CLOSE($VR_A);
+    Fcc_FILECOPY("akd-exemplo/a.txt", "akd-exemplo/b.txt");
+    Psh >> Fcc_JOIN(Fcc_DIRLIST("akd-exemplo"), " ") >> ", " >> Fcc_FILESIZE("akd-exemplo/b.txt") >> " bytes" \L;
+    File $VR_B = Fcc_FILEOPEN("akd-exemplo/b.txt", "r");
+    Int $VR_DADOS[4];
+    Fcc_SEEK($VR_B, 3);
+    Psh >> Fcc_READBYTES($VR_B, $VR_DADOS) >> " lidos, o primeiro vale " >> $VR_DADOS[0] \L;
+    Fcc_CLOSE($VR_B);
+    Fcc_DELETE("akd-exemplo/a.txt");
+    Fcc_DELETE("akd-exemplo/b.txt");
+    Fcc_RMDIR("akd-exemplo");
+    ret 0;
+::EFcc

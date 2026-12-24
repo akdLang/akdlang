@@ -1046,14 +1046,22 @@
     "name": "Fcc_LAGRANGE",
     "lib": "AKFLUX",
     "ret": "Double",
-    "args": ["Vector X", "Vector Y", "Double XQ"],
+    "args": [
+      "Vector X",
+      "Vector Y",
+      "Double XQ"
+    ],
     "description": "Interpolação polinomial global com 2 a 256 nós, sem extrapolação"
   },
   {
     "name": "Fcc_INTERPLIN",
     "lib": "AKFLUX",
     "ret": "Double",
-    "args": ["Vector X", "Vector Y", "Double XQ"],
+    "args": [
+      "Vector X",
+      "Vector Y",
+      "Double XQ"
+    ],
     "description": "Interpolação linear em X estritamente crescente, sem extrapolação"
   },
   {
@@ -1140,5 +1148,928 @@
       "Int"
     ],
     "description": "Secante com função Double(Double), duas estimativas, tolerância e limite de iterações"
+  },
+  {
+    "name": "Fcc_STRLEN",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Quantidade de caracteres Unicode"
+  },
+  {
+    "name": "Fcc_STRBYTES",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Quantidade de bytes em UTF-8"
+  },
+  {
+    "name": "Fcc_STRVALID",
+    "lib": "AKSTR",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se o texto é UTF-8 válido"
+  },
+  {
+    "name": "Fcc_STRCAT",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "Concatena dois textos"
+  },
+  {
+    "name": "Fcc_SUBSTR",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Inicio",
+      "Int Quantidade"
+    ],
+    "description": "Parte do texto, limitada ao fim"
+  },
+  {
+    "name": "Fcc_STRAT",
+    "lib": "AKSTR",
+    "ret": "Char",
+    "args": [
+      "Str Texto",
+      "Int Posicao"
+    ],
+    "description": "Caractere na posição, a partir de 0"
+  },
+  {
+    "name": "Fcc_STRFIND",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Str Procurado",
+      "Int Inicio"
+    ],
+    "description": "Posição da primeira ocorrência a partir de Inicio, ou -1"
+  },
+  {
+    "name": "Fcc_STRRFIND",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Str Procurado"
+    ],
+    "description": "Posição da última ocorrência, ou -1"
+  },
+  {
+    "name": "Fcc_STRCOUNT",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Str Procurado"
+    ],
+    "description": "Quantidade de ocorrências sem sobreposição"
+  },
+  {
+    "name": "Fcc_STRREPLACE",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Str Antigo",
+      "Str Novo"
+    ],
+    "description": "Substitui todas as ocorrências"
+  },
+  {
+    "name": "Fcc_UPPER",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Maiúsculas, inclusive com acentos"
+  },
+  {
+    "name": "Fcc_LOWER",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Minúsculas, inclusive com acentos"
+  },
+  {
+    "name": "Fcc_TRIM",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Remove espaços das duas pontas"
+  },
+  {
+    "name": "Fcc_LTRIM",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Remove espaços do início"
+  },
+  {
+    "name": "Fcc_RTRIM",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Remove espaços do fim"
+  },
+  {
+    "name": "Fcc_SPLIT",
+    "lib": "AKSTR",
+    "ret": "StrList",
+    "args": [
+      "Str Texto",
+      "Str Separador"
+    ],
+    "description": "Divide o texto. Separador vazio divide por caractere"
+  },
+  {
+    "name": "Fcc_JOIN",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "StrList Lista",
+      "Str Separador"
+    ],
+    "description": "Junta os itens da lista"
+  },
+  {
+    "name": "Fcc_LISTNEW",
+    "lib": "AKSTR",
+    "ret": "StrList",
+    "args": [],
+    "description": "Lista de textos vazia"
+  },
+  {
+    "name": "Fcc_LISTLEN",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "StrList Lista"
+    ],
+    "description": "Quantidade de itens"
+  },
+  {
+    "name": "Fcc_LISTGET",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "StrList Lista",
+      "Int Indice"
+    ],
+    "description": "Item da lista, a partir de 0"
+  },
+  {
+    "name": "Fcc_LISTSET",
+    "lib": "AKSTR",
+    "ret": "VOID",
+    "args": [
+      "StrList Lista",
+      "Int Indice",
+      "Str Texto"
+    ],
+    "description": "Troca um item da lista"
+  },
+  {
+    "name": "Fcc_LISTADD",
+    "lib": "AKSTR",
+    "ret": "VOID",
+    "args": [
+      "StrList Lista",
+      "Str Texto"
+    ],
+    "description": "Acrescenta um item ao fim"
+  },
+  {
+    "name": "Fcc_STRCMP",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "-1, 0 ou 1 pela ordem dos códigos Unicode"
+  },
+  {
+    "name": "Fcc_STRICMP",
+    "lib": "AKSTR",
+    "ret": "Int",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "Comparação sem diferenciar maiúsculas"
+  },
+  {
+    "name": "Fcc_STARTSWITH",
+    "lib": "AKSTR",
+    "ret": "Bool",
+    "args": [
+      "Str Texto",
+      "Str Prefixo"
+    ],
+    "description": "Informa se o texto começa com Prefixo"
+  },
+  {
+    "name": "Fcc_ENDSWITH",
+    "lib": "AKSTR",
+    "ret": "Bool",
+    "args": [
+      "Str Texto",
+      "Str Sufixo"
+    ],
+    "description": "Informa se o texto termina com Sufixo"
+  },
+  {
+    "name": "Fcc_STRREPEAT",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Vezes"
+    ],
+    "description": "Repete o texto"
+  },
+  {
+    "name": "Fcc_STRREVERSE",
+    "lib": "AKSTR",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Inverte a ordem dos caracteres"
+  },
+  {
+    "name": "Fcc_CANINT",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Str Texto",
+      "Int Base"
+    ],
+    "description": "Informa se o texto é um Int válido na base"
+  },
+  {
+    "name": "Fcc_PARSEINT",
+    "lib": "AKCONVERT",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Int Base"
+    ],
+    "description": "Texto para Int em base de 2 a 36, com prefixo 0x, 0b ou 0o opcional"
+  },
+  {
+    "name": "Fcc_CANDOUBLE",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se Double(Texto) é aceito"
+  },
+  {
+    "name": "Fcc_TOBASE",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Base"
+    ],
+    "description": "Int com sinal em base de 2 a 36"
+  },
+  {
+    "name": "Fcc_TOHEX",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Digitos"
+    ],
+    "description": "Hexadecimal dos 64 bits, com zeros até Digitos"
+  },
+  {
+    "name": "Fcc_TOBIN",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Digitos"
+    ],
+    "description": "Binário dos 64 bits, com zeros até Digitos"
+  },
+  {
+    "name": "Fcc_TOOCT",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Digitos"
+    ],
+    "description": "Octal dos 64 bits, com zeros até Digitos"
+  },
+  {
+    "name": "Fcc_CANBOOL",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se o texto é TRUE, FALSE, true, false, 1 ou 0"
+  },
+  {
+    "name": "Fcc_PARSEBOOL",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Texto para Bool"
+  },
+  {
+    "name": "Fcc_BOOLSTR",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Bool Valor"
+    ],
+    "description": "TRUE ou FALSE"
+  },
+  {
+    "name": "Fcc_FITSINT",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Informa se o Double é inteiro e cabe em Int"
+  },
+  {
+    "name": "Fcc_FITSBYTE",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Int Valor"
+    ],
+    "description": "Informa se o Int cabe em Byte"
+  },
+  {
+    "name": "Fcc_FITSCHAR",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Int Valor"
+    ],
+    "description": "Informa se o Int é um caractere Unicode"
+  },
+  {
+    "name": "Fcc_ISEXACT",
+    "lib": "AKCONVERT",
+    "ret": "Bool",
+    "args": [
+      "Int Valor"
+    ],
+    "description": "Informa se o Int cabe em Double sem perda"
+  },
+  {
+    "name": "Fcc_ROUNDINT",
+    "lib": "AKCONVERT",
+    "ret": "Int",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Int mais próximo. Metades se afastam de zero"
+  },
+  {
+    "name": "Fcc_CLAMP",
+    "lib": "AKCONVERT",
+    "ret": "Int",
+    "args": [
+      "Int Valor",
+      "Int Minimo",
+      "Int Maximo"
+    ],
+    "description": "Limita o valor ao intervalo"
+  },
+  {
+    "name": "Fcc_DOUBLESTR",
+    "lib": "AKCONVERT",
+    "ret": "Str",
+    "args": [
+      "Double Valor",
+      "Int Digitos"
+    ],
+    "description": "Texto com Digitos significativos. Com 0, o menor que recupera o valor"
+  },
+  {
+    "name": "Fcc_DOUBLEBITS",
+    "lib": "AKCONVERT",
+    "ret": "Int",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Os 64 bits IEEE 754 do Double"
+  },
+  {
+    "name": "Fcc_BITSDOUBLE",
+    "lib": "AKCONVERT",
+    "ret": "Double",
+    "args": [
+      "Int Bits"
+    ],
+    "description": "Double com os 64 bits indicados"
+  },
+  {
+    "name": "Fcc_FMTFIXED",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Double Valor",
+      "Int Casas"
+    ],
+    "description": "Número com casas decimais fixas"
+  },
+  {
+    "name": "Fcc_FMTSCI",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Double Valor",
+      "Int Casas"
+    ],
+    "description": "Notação científica"
+  },
+  {
+    "name": "Fcc_FMTINT",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Str Milhar"
+    ],
+    "description": "Int com separador de milhar"
+  },
+  {
+    "name": "Fcc_FMTNUM",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Double Valor",
+      "Int Casas",
+      "Str Decimal",
+      "Str Milhar"
+    ],
+    "description": "Número com os separadores indicados"
+  },
+  {
+    "name": "Fcc_FMTPERCENT",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Double Fracao",
+      "Int Casas"
+    ],
+    "description": "Percentual: 0.125 com 1 casa é 12.5%"
+  },
+  {
+    "name": "Fcc_FMTMONEY",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Int Centavos",
+      "Str Simbolo",
+      "Str Decimal",
+      "Str Milhar"
+    ],
+    "description": "Valor monetário exato, em centavos"
+  },
+  {
+    "name": "Fcc_PADLEFT",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Largura",
+      "Str Caractere"
+    ],
+    "description": "Alinha à direita, preenchendo o início"
+  },
+  {
+    "name": "Fcc_PADRIGHT",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Largura",
+      "Str Caractere"
+    ],
+    "description": "Alinha à esquerda, preenchendo o fim"
+  },
+  {
+    "name": "Fcc_CENTER",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Str Texto",
+      "Int Largura",
+      "Str Caractere"
+    ],
+    "description": "Centraliza o texto"
+  },
+  {
+    "name": "Fcc_ZEROFILL",
+    "lib": "AKFORMAT",
+    "ret": "Str",
+    "args": [
+      "Int Valor",
+      "Int Digitos"
+    ],
+    "description": "Int com zeros à esquerda"
+  },
+  {
+    "name": "Fcc_NOW",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [],
+    "description": "Instante atual em segundos Unix"
+  },
+  {
+    "name": "Fcc_NOWMS",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [],
+    "description": "Instante atual em milissegundos Unix"
+  },
+  {
+    "name": "Fcc_MONOTONIC",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [],
+    "description": "Relógio monotônico em nanossegundos, para medir intervalos"
+  },
+  {
+    "name": "Fcc_DATEUTC",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Ano",
+      "Int Mes",
+      "Int Dia",
+      "Int Hora",
+      "Int Minuto",
+      "Int Segundo"
+    ],
+    "description": "Instante de uma data UTC"
+  },
+  {
+    "name": "Fcc_DATELOCAL",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Ano",
+      "Int Mes",
+      "Int Dia",
+      "Int Hora",
+      "Int Minuto",
+      "Int Segundo"
+    ],
+    "description": "Instante de uma data no fuso local"
+  },
+  {
+    "name": "Fcc_TIMEPART",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Instante",
+      "Str Parte",
+      "Bool Utc"
+    ],
+    "description": "year, month, day, hour, minute, second, weekday (0 é domingo) ou yearday"
+  },
+  {
+    "name": "Fcc_TIMEFORMAT",
+    "lib": "AKTIME",
+    "ret": "Str",
+    "args": [
+      "Int Instante",
+      "Str Formato",
+      "Bool Utc"
+    ],
+    "description": "Texto com %Y %m %d %H %M %S %j %w %z"
+  },
+  {
+    "name": "Fcc_TIMEISO",
+    "lib": "AKTIME",
+    "ret": "Str",
+    "args": [
+      "Int Instante"
+    ],
+    "description": "Texto ISO 8601 em UTC"
+  },
+  {
+    "name": "Fcc_TIMEVALID",
+    "lib": "AKTIME",
+    "ret": "Bool",
+    "args": [
+      "Str Texto",
+      "Str Formato"
+    ],
+    "description": "Informa se o texto é uma data válida no formato"
+  },
+  {
+    "name": "Fcc_TIMEPARSE",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Str Texto",
+      "Str Formato",
+      "Bool Utc"
+    ],
+    "description": "Instante de um texto com %Y %m %d %H %M %S %z"
+  },
+  {
+    "name": "Fcc_TIMEDIFF",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Fim",
+      "Int Inicio"
+    ],
+    "description": "Diferença em segundos"
+  },
+  {
+    "name": "Fcc_DAYDIFF",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Fim",
+      "Int Inicio"
+    ],
+    "description": "Diferença em dias de calendário UTC"
+  },
+  {
+    "name": "Fcc_ADDDAYS",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Instante",
+      "Int Dias"
+    ],
+    "description": "Soma dias de 24 horas"
+  },
+  {
+    "name": "Fcc_ADDMONTHS",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Instante",
+      "Int Meses"
+    ],
+    "description": "Soma meses em UTC, limitando o dia ao fim do mês"
+  },
+  {
+    "name": "Fcc_ISLEAP",
+    "lib": "AKTIME",
+    "ret": "Bool",
+    "args": [
+      "Int Ano"
+    ],
+    "description": "Informa se o ano é bissexto"
+  },
+  {
+    "name": "Fcc_DAYSINMONTH",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Ano",
+      "Int Mes"
+    ],
+    "description": "Quantidade de dias do mês"
+  },
+  {
+    "name": "Fcc_UTCOFFSET",
+    "lib": "AKTIME",
+    "ret": "Int",
+    "args": [
+      "Int Instante"
+    ],
+    "description": "Diferença do fuso local para UTC, em segundos"
+  },
+  {
+    "name": "Fcc_SLEEP",
+    "lib": "AKTIME",
+    "ret": "VOID",
+    "args": [
+      "Int Milissegundos"
+    ],
+    "description": "Suspende o programa"
+  },
+  {
+    "name": "Fcc_FILEERR",
+    "lib": "AKFILE",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha da AKFILE"
+  },
+  {
+    "name": "Fcc_FILESIZE",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Tamanho em bytes, ou -1"
+  },
+  {
+    "name": "Fcc_FILETIME",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Instante da última alteração, ou -1"
+  },
+  {
+    "name": "Fcc_FILEMODE",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Bits de permissão, ou -1"
+  },
+  {
+    "name": "Fcc_CHMOD",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho",
+      "Int Modo"
+    ],
+    "description": "Altera as permissões"
+  },
+  {
+    "name": "Fcc_CANREAD",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Informa se o caminho pode ser lido"
+  },
+  {
+    "name": "Fcc_CANWRITE",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Informa se o caminho pode ser alterado"
+  },
+  {
+    "name": "Fcc_FILECOPY",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Origem",
+      "Str Destino"
+    ],
+    "description": "Copia um arquivo, substituindo o destino"
+  },
+  {
+    "name": "Fcc_FILEMOVE",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Origem",
+      "Str Destino"
+    ],
+    "description": "Move um arquivo, também entre discos"
+  },
+  {
+    "name": "Fcc_RENAME",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Antigo",
+      "Str Novo"
+    ],
+    "description": "Renomeia um arquivo ou uma pasta"
+  },
+  {
+    "name": "Fcc_ISDIR",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Informa se o caminho é uma pasta"
+  },
+  {
+    "name": "Fcc_MKDIR",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Cria uma pasta"
+  },
+  {
+    "name": "Fcc_RMDIR",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Remove uma pasta vazia"
+  },
+  {
+    "name": "Fcc_DIRLIST",
+    "lib": "AKFILE",
+    "ret": "StrList",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Nomes da pasta em ordem, ou NULL. O tipo StrList vem da AKSTR"
+  },
+  {
+    "name": "Fcc_FILEOPEN",
+    "lib": "AKFILE",
+    "ret": "File",
+    "args": [
+      "Str Caminho",
+      "Str Modo"
+    ],
+    "description": "Abre com r, w, a, r+, w+ ou a+. NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_READBYTES",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File Arquivo",
+      "Int[] Bytes"
+    ],
+    "description": "Lê até encher o array Int. Devolve a quantidade, 0 no fim ou -1"
+  },
+  {
+    "name": "Fcc_WRITEBYTES",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File Arquivo",
+      "Int[] Bytes",
+      "Int Quantidade"
+    ],
+    "description": "Escreve os primeiros bytes do array Int, ou devolve -1"
+  },
+  {
+    "name": "Fcc_SEEK",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "File Arquivo",
+      "Int Posicao"
+    ],
+    "description": "Vai para a posição em bytes"
+  },
+  {
+    "name": "Fcc_TELL",
+    "lib": "AKFILE",
+    "ret": "Int",
+    "args": [
+      "File Arquivo"
+    ],
+    "description": "Posição atual em bytes, ou -1"
+  },
+  {
+    "name": "Fcc_FLUSH",
+    "lib": "AKFILE",
+    "ret": "Bool",
+    "args": [
+      "File Arquivo"
+    ],
+    "description": "Entrega ao sistema os dados pendentes"
   }
 ]

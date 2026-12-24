@@ -1,0 +1,11 @@
+// AKTIME: datas em UTC, sem depender do fuso da máquina.
+CALL_LIB AKTIME;
+
+Int Fcc_MAIN() ::
+    Int $VR_INICIO = Fcc_DATEUTC(2024, 1, 31, 9, 0, 0);
+    Int $VR_FIM = Fcc_ADDMONTHS($VR_INICIO, 1);
+    Psh >> Fcc_TIMEISO($VR_FIM) \L;
+    Psh >> Fcc_DAYDIFF($VR_FIM, $VR_INICIO) >> " dias" \L;
+    Psh >> Fcc_TIMEFORMAT($VR_FIM, "%d/%m/%Y as %H:%M", TRUE) \L;
+    ret 0;
+::EFcc

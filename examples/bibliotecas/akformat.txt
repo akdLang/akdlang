@@ -1,0 +1,4 @@
+Produto............Preco
+Cafe............R$ 18,90
+Moinho.......R$ 1.234,50
+12.5% de desconto, pedido 000042
