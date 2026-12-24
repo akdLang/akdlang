@@ -244,7 +244,7 @@ Int Fcc_MAIN () ::
   retornos fazem conversões implícitas; converter para Int trunca em direção a zero
   e encerra com código 2 se o valor for não finito ou estiver fora do intervalo.
 - Variáveis escalares e arrays numéricos legados `$VR_`; Matrix e Vector `$VT_` (sufixo em maiúsculas); funções `Fcc_`, parâmetros e retornos numéricos; `Int Fcc_MAIN()`
-- O prefixo `Fcc_` é exclusivo da linguagem e não pode ser repetido no início do nome da função. Depois dele, a primeira parte, até o próximo `_`, não pode ser `Fcc` nem `EFcc`, em maiúsculas ou minúsculas. `Fcc_Fcc`, `Fcc_FCC_X` e `Fcc_EFcc` são rejeitados. `Fcc_SOMAR` e `Fcc_MeuFcc` são aceitos. [Validação](docs/testes/nomes.md)
+- O prefixo `Fcc_` é exclusivo da linguagem e não pode ser repetido no início do nome da função. Depois dele e de eventuais `_` extras, a primeira parte, até o próximo `_`, não pode ser `Fcc` nem `EFcc`, em maiúsculas ou minúsculas. `Fcc_Fcc`, `Fcc_FCC_X`, `Fcc_EFcc` e `Fcc__Fcc` são rejeitados. `Fcc_SOMAR` e `Fcc_MeuFcc` são aceitos. [Validação](docs/testes/nomes.md)
   obrigatório. Escopo de variáveis por função; slots inicializados com zero.
 - `+ - * / % ^`; `%` apenas Int. Divisão Int trunca para zero; use `4.0 / 3.0`
   para obter resultado fracionário. `^` é potência, associa à direita, tem

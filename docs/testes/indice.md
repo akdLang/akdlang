@@ -7941,8 +7941,12 @@
 | [CT-7936](cenarios/CEN-391.md#ct-7936) | CEN-391 | ampliada | `aceita-Fcc_FccX` |
 | [CT-7937](cenarios/CEN-391.md#ct-7937) | CEN-391 | ampliada | `aceita-Fcc_SOMAR_Fcc` |
 | [CT-7938](cenarios/CEN-391.md#ct-7938) | CEN-391 | ampliada | `aceita-Fcc_X_EFcc` |
-| [CT-7939](cenarios/CEN-391.md#ct-7939) | CEN-391 | ampliada | `aceita-Fcc__Fcc` |
+| [CT-7939](cenarios/CEN-391.md#ct-7939) | CEN-391 | ampliada | `rejeita-Fcc__Fcc` |
 | [CT-7940](cenarios/CEN-391.md#ct-7940) | CEN-391 | ampliada | `aceita-Fcc_F` |
 | [CT-7941](cenarios/CEN-391.md#ct-7941) | CEN-391 | ampliada | `rejeita-em-void` |
 | [CT-7942](cenarios/CEN-391.md#ct-7942) | CEN-391 | ampliada | `chamada-sem-declaracao` |
 | [CT-7943](cenarios/CEN-391.md#ct-7943) | CEN-391 | editor | `function name repeats prefix` |
+| [CT-7944](cenarios/CEN-391.md#ct-7944) | CEN-391 | ampliada | `rejeita-Fcc___fcc_X` |
+| [CT-7945](cenarios/CEN-391.md#ct-7945) | CEN-391 | ampliada | `rejeita-Fcc__EFcc` |
+| [CT-7946](cenarios/CEN-391.md#ct-7946) | CEN-391 | ampliada | `aceita-Fcc__SOMAR` |
+| [CT-7947](cenarios/CEN-391.md#ct-7947) | CEN-391 | ampliada | `aceita-Fcc__` |
