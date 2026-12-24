@@ -71,7 +71,7 @@ O pacote tem 1,5 MB, e o compilador, 5,4 MB. Dois builds do mesmo commit, em pas
 
 - [x] Licença do projeto: Apache 2.0 com a exceção do LLVM.
 - [x] Titular do copyright: Thiago Alan.
-- [x] Política de revisão. Os PRs da Sprint 10 abertos antes dela não tiveram revisão cruzada por IA.
+- [x] Política de revisão. Vale a partir do PR 69. Os PRs 60 a 68 não tiveram revisão cruzada por IA registrada.
 - [ ] Logotipo e ícone oficiais.
 - [ ] Nome e e-mail do mantenedor do pacote, conta no Launchpad e nome do publicador da extensão.
 - [ ] Revisão linguística humana, ou aceite das traduções como estão na Alpha.
