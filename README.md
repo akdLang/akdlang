@@ -462,7 +462,8 @@ ligadas para entrada, saída, conversões e matemática de ponto flutuante.
 O runtime é embutido no compilador na sua construção; cada executável recebe
 esse runtime mais um segmento RX com o código akdLang gerado. Por isso cada
 executável tem cerca de 1 MB, mesmo para programas pequenos.
-Programas que importam uma biblioteca `.so` recebem a variante dinâmica do
+Programas que importam uma biblioteca `.so`, usam AKREGEX, AKCRYPTO, AKDB ou
+AKNET recebem a variante dinâmica do
 runtime (`runtime_native.c`) e usam a glibc do sistema.
 
 Somente para reconstruir o compilador, em um Linux x86-64 com ferramentas de

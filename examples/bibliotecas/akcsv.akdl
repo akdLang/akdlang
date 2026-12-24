@@ -1,0 +1,16 @@
+// AKCSV: uma coluna numérica vira Vector e segue para a AKSTAT.
+CALL_LIB AKCSV;
+CALL_LIB AKSTAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Csv $VR_T = Fcc_CSVPARSE("cidade;temp\nBelém;31.5\n\"São Paulo; SP\";22.5\n", ";", TRUE);
+    IF $VR_T == NULL ::
+        Psh >> Fcc_CSVERR() \L;
+        ret 1;
+    ::EIF
+    Vector $VT_TEMP[1];
+    $VT_TEMP = Fcc_CSVVECTOR($VR_T, Fcc_CSVCOLUMN($VR_T, "temp"));
+    Psh >> Fcc_CSVCELL($VR_T, 1, 0) >> ", media " >> Fcc_MEAN($VT_TEMP) \L;
+    ret 0;
+::EFcc

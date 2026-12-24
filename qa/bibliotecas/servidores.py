@@ -1,0 +1,266 @@
+"""Real servers for the tests of AKDB and AKNET, only on the loopback address and
+in a temporary directory. Passwords are random and reach the programs through the
+environment, so none appears in a source, a report or a log."""
+import atexit
+import http.server
+import json
+import os
+import pathlib
+import secrets
+import shutil
+import socket
+import socketserver
+import ssl
+import subprocess
+import tempfile
+import threading
+import time
+
+lock = threading.Lock()
+ready = None
+processes = []
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(('127.0.0.1', 0))
+        return s.getsockname()[1]
+
+
+def tool(name, *places):
+    found = os.environ.get('AKD_' + name.upper().replace('-', '_')) or shutil.which(name) or next((p for p in places if os.path.exists(p)), None)
+    if not found:
+        raise AssertionError(f'servidor de teste ausente: {name}')
+    return found
+
+
+def quiet(command, **kw):
+    p = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60, **kw)
+    if p.returncode:
+        raise AssertionError(f'{command[0]}: {p.stdout.decode(errors="replace")[-600:]}')
+
+
+def launch(command, port, log, **kw):
+    with open(log, 'wb') as out:
+        p = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=out, stderr=out, **kw)
+    processes.append(p)
+    end = time.monotonic() + 40
+    while time.monotonic() < end:
+        if p.poll() is not None:
+            break
+        try:
+            socket.create_connection(('127.0.0.1', port), 1).close()
+            return
+        except OSError:
+            time.sleep(.05)
+    raise AssertionError(f'{command[0]} nao iniciou: {pathlib.Path(log).read_text(errors="replace")[-600:]}')
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+
+    def log_message(self, *_):
+        pass
+
+    def reply(self, code, body=b'', **headers):
+        self.send_response(code)
+        for name, value in headers.items():
+            self.send_header(name.replace('_', '-'), value)
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            self.wfile.write(body)
+
+    def answer(self):
+        body = self.rfile.read(int(self.headers.get('Content-Length', 0)))
+        path = self.path
+        if path.startswith('/echo'):
+            self.reply(200, json.dumps({'method': self.command, 'path': path, 'x': self.headers.get('X-Teste'), 'type': self.headers.get('Content-Type'), 'body': body.decode()}, ensure_ascii=False).encode(), Content_Type='application/json', X_Eco='  sim ')
+        elif path.startswith('/status/'):
+            self.reply(int(path[8:]), b'erro')
+        elif path == '/lento':
+            time.sleep(1.5)
+            self.reply(200)
+        elif path == '/grande':
+            self.reply(200, b'x' * 300000)
+        elif path == '/binario':
+            self.reply(200, bytes(range(256)))
+        elif path == '/desvio':
+            self.reply(302, b'desvio', Location='/echo')
+        elif path == '/arquivo':
+            self.reply(302, Location='file:///etc/hostname')
+        elif path == '/corte':
+            self.send_response(200)
+            self.send_header('Content-Length', '100')
+            self.end_headers()
+            self.wfile.write(b'pouco')
+            self.close_connection = True
+        else:
+            self.reply(404)
+
+    do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = answer
+
+
+class Quiet(http.server.ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, *_):
+        pass
+
+
+class Echo(socketserver.StreamRequestHandler):
+    def handle(self):
+        for line in self.rfile:
+            command = line.strip()
+            if command == b'fim':
+                return
+            if command == b'partes':  # a character of three bytes in two pieces
+                self.wfile.write(b'a\xe2')
+                time.sleep(.1)
+                self.wfile.write(b'\x82\xac\n')
+            elif command == b'nul':
+                self.wfile.write(b'a\0b\n')
+            elif command == b'incompleto':
+                self.wfile.write(b'\xe2\x82')
+                return
+            elif command != b'silencio':
+                self.wfile.write(line)
+
+
+class Threads(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+    def handle_error(self, *_):
+        pass
+
+
+def certificates(d):
+    def make(name, subject, alt, issuer=None, days='2'):
+        extra = ['-addext', f'subjectAltName={alt}'] if alt else []
+        sign = ['-CA', str(d/f'{issuer}.pem'), '-CAkey', str(d/f'{issuer}.key'), '-addext', 'basicConstraints=critical,CA:FALSE'] if issuer else []
+        quiet(['openssl', 'req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes', '-subj', subject, '-days', days, '-keyout', str(d/f'{name}.key'), '-out', str(d/f'{name}.pem'), *extra, *sign])
+    make('ca', '/CN=AKD Teste CA', '')
+    make('outra', '/CN=Outra CA', '')
+    make('certo', '/CN=localhost', 'DNS:localhost,IP:127.0.0.1', 'ca')
+    make('nome', '/CN=outro.invalid', 'DNS:outro.invalid', 'ca')
+
+
+def serve(server):
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return str(server.server_address[1])
+
+
+def web(d, env):
+    env['AKD_HTTP'] = 'http://127.0.0.1:' + serve(Quiet(('127.0.0.1', 0), Handler))
+    for name, key in [('certo', 'AKD_HTTPS'), ('nome', 'AKD_HTTPS_NOME')]:
+        server = Quiet(('127.0.0.1', 0), Handler)
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(d/f'{name}.pem', d/f'{name}.key')
+        server.socket = context.wrap_socket(server.socket, server_side=True, do_handshake_on_connect=False)
+        env[key] = 'https://localhost:' + serve(server)
+    env['AKD_CA'] = str(d/'ca.pem')
+    env['AKD_CA_OUTRA'] = str(d/'outra.pem')
+    env['AKD_ECO'] = serve(Threads(('127.0.0.1', 0), Echo))
+
+
+def postgres(d, env):
+    port, password, home = free_port(), secrets.token_hex(16), d/'pg'
+    initdb = tool('initdb', *sorted(map(str, pathlib.Path('/usr/lib/postgresql').glob('*/bin/initdb')), reverse=True))
+    home.mkdir()
+    (home/'senha').write_text(password)
+    user = []
+    if os.getuid() == 0:  # the server refuses to run as root
+        shutil.chown(home, 'postgres')
+        shutil.chown(home/'senha', 'postgres')
+        user = ['runuser', '-u', 'postgres', '--']
+    quiet([*user, initdb, '-D', str(home/'dados'), '-U', 'akd', '--pwfile', str(home/'senha'), '-A', 'scram-sha-256', '-E', 'UTF8', '--locale', 'C', '-N'], cwd='/')
+    launch([*user, str(pathlib.Path(initdb).with_name('postgres')), '-D', str(home/'dados'), '-p', str(port), '-h', '127.0.0.1', '-k', '', '-F'], port, d/'pg.log', cwd='/')
+    env['AKD_PG'] = f'host=127.0.0.1 port={port} user=akd dbname=postgres password={password}'
+    env['AKD_PG_ERRADO'] = f'host=127.0.0.1 port={port} user=akd dbname=postgres password=errada-{password}'
+
+
+def mysql(d, env):
+    port, password, home = free_port(), secrets.token_hex(16), d/'my'
+    home.mkdir()
+    (home/'inicio.sql').write_text("CREATE DATABASE akd CHARACTER SET utf8mb4;\n" + ' '.join(f"CREATE USER 'akd'@'{h}' IDENTIFIED BY '{password}';\nGRANT ALL ON akd.* TO 'akd'@'{h}';\n" for h in ['localhost', '127.0.0.1']))
+    user = []
+    for name in ['certo.pem', 'certo.key']:
+        shutil.copy(d/name, home/name)
+    if os.getuid() == 0:
+        user = ['--user=mysql']
+        for p in [home, *home.iterdir()]:
+            shutil.chown(p, 'mysql')
+    quiet([tool('mariadb-install-db', '/usr/bin/mariadb-install-db'), '--no-defaults', f'--datadir={home}/dados', '--auth-root-authentication-method=normal', '--skip-test-db', *user])
+    launch([tool('mariadbd', '/usr/sbin/mariadbd'), '--no-defaults', f'--datadir={home}/dados', f'--socket={home}/s', f'--port={port}', '--bind-address=127.0.0.1', f'--init-file={home}/inicio.sql', f'--ssl-cert={home}/certo.pem', f'--ssl-key={home}/certo.key', *user], port, d/'my.log')
+    env['AKD_MYSQL'] = f'host=127.0.0.1 port={port} user=akd dbname=akd password={password}'
+
+
+def redis(d, env):
+    port, password = free_port(), secrets.token_hex(16)
+    (d/'redis.conf').write_text(f'port {port}\nbind 127.0.0.1\nrequirepass {password}\nsave ""\ndir {d}\n')
+    launch([tool('redis-server'), str(d/'redis.conf')], port, d/'redis.log')
+    env['AKD_REDIS'] = f'port={port} password={password}'
+
+
+def mongo(d, env):
+    port = free_port()
+    (d/'mongo').mkdir()
+    launch([tool('mongod'), '--dbpath', str(d/'mongo'), '--port', str(port), '--bind_ip', '127.0.0.1', '--replSet', 'akd'], port, d/'mongo.log')
+    env['AKD_MONGO'] = f'mongodb://127.0.0.1:{port}/akd?directConnection=true'
+    # Transactions need a replica set. The library under test starts it.
+    config = json.dumps({'replSetInitiate': {'_id': 'akd', 'members': [{'_id': 0, 'host': f'127.0.0.1:{port}'}]}})
+    source = ('CALL_LIB AKDB;\nCALL_LIB AKJSON;\nCALL_LIB AKTIME;\nInt Fcc_MAIN() ::\n'
+              f' Database $VR_D=Fcc_DBOPEN("mongodb","mongodb://127.0.0.1:{port}/admin?directConnection=true",20000); IF !($VR_D!=NULL) :: Psh >> Fcc_DBERR(); ret 9; ::EIF\n'
+              f' IF !(Fcc_DBCOMMAND($VR_D,Fcc_JSONPARSE({json.dumps(config)}))!=NULL) :: Psh >> Fcc_DBERR(); ret 9; ::EIF\n'
+              ' Int $VR_I; FOR $VR_I=0; $VR_I<400; $VR_I++ :: IF Fcc_JSONBOOL(Fcc_JSONGET(Fcc_DBCOMMAND($VR_D,Fcc_JSONPARSE("{\\"hello\\":1}")),"isWritablePrimary")) :: ret 0; ::EIF Fcc_SLEEP(50); ::EFOR ret 1;\n::EFcc\n')
+    (d/'inicio.akd').write_text(source)
+    quiet([str(pathlib.Path(__file__).parents[2]/'akdlangc'), str(d/'inicio.akd'), '-o', str(d/'inicio')])
+    quiet([str(d/'inicio')])
+
+
+def stop():
+    for p in processes:
+        if p.poll() is None:
+            p.terminate()
+    for p in processes:
+        try:
+            p.wait(10)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            p.wait()
+    if ready is not None and 'AKD_DIR' in ready:
+        shutil.rmtree(ready['AKD_DIR'], ignore_errors=True)
+
+
+def environment(source):
+    """The environment of a program: with the servers when the source asks for them."""
+    global ready
+    if source.startswith('// LD_LIBRARY_PATH=.'):  # components beside the program hide those of the system
+        return {**os.environ, 'LD_LIBRARY_PATH': '.'}
+    if 'Fcc_ENV("AKD_' not in source:
+        return None
+    with lock:
+        if ready is None:
+            d = pathlib.Path(tempfile.mkdtemp(prefix='akd-srv-'))
+            d.chmod(0o755)
+            ready = {'AKD_DIR': str(d)}
+            atexit.register(stop)
+            certificates(d)
+            failures = {}
+
+            def begin(function):
+                try:
+                    function(d, ready)
+                except Exception as e:  # reported by the cases that need this server
+                    failures[function.__name__] = str(e)
+            threads = [threading.Thread(target=begin, args=(f,)) for f in (web, postgres, mysql, redis, mongo)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+            ready['AKD_FALHAS'] = json.dumps(failures, ensure_ascii=False)
+            if failures:
+                print('servidores de teste com falha:', failures, flush=True)
+    base = {k: v for k, v in os.environ.items() if not k.lower().endswith('_proxy')}
+    return {**base, **ready}

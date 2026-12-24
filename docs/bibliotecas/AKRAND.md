@@ -1,6 +1,6 @@
 # AKRAND
 
-Números pseudoaleatórios reproduzíveis a partir de uma semente. Não servem para segurança.
+Números pseudoaleatórios reproduzíveis a partir de uma semente. Não servem para segurança: use `RANDOMHEX`, da [AKCRYPTO](AKCRYPTO.md).
 
 [Exemplo executável](../../examples/montecarlo.akd) · [Todas as bibliotecas](README.md)
 

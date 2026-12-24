@@ -13,8 +13,8 @@ def program(body,lib='',extra=''):
     return lib+'\nInt Fcc_MAIN () ::\n'+body+'\nret 0;\n::EFcc\n'+extra
 
 def expr(e): return 'Psh >> ('+e+') \\L;'
-def case(cat,name,body=None,*,source=None,lib='',extra='',expected=None,number=None,rc=0,err=None,compile_error=False,stdin='',files=None,after=None,links=None,native=None,changed=None):
-    cases.append(dict(cat=cat,name=name,source=source if source is not None else program(body,lib,extra),expected=expected,number=number,rc=rc,err=err,compile_error=compile_error,stdin=stdin,files=files or {},after=after or {},links=links or {},native=native or {},changed=changed or {}))
+def case(cat,name,body=None,*,source=None,lib='',extra='',expected=None,number=None,rc=0,err=None,compile_error=False,stdin='',files=None,after=None,links=None,native=None,changed=None,argv=None):
+    cases.append(dict(cat=cat,name=name,source=source if source is not None else program(body,lib,extra),expected=expected,number=number,rc=rc,err=err,compile_error=compile_error,stdin=stdin,files=files or {},after=after or {},links=links or {},native=native or {},changed=changed or {},**({'argv':argv} if argv else {})))
 
 def exact(cat,name,e,val,lib=''): case(cat,name,expr(e),expected=str(val)+'\n',lib=lib)
 def num(cat,name,e,val,lib='CALL_LIB MATH;'): case(cat,name,expr(e),number=val,lib=lib)
@@ -1568,7 +1568,8 @@ runpy.run_path(str(ROOT/'qa/imports.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/libraries.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/native.py'))['register'](case)
 sys.path.insert(0,str(ROOT/'qa/bibliotecas'))
-for name in ['textos','exemplos']: runpy.run_path(str(ROOT/f'qa/bibliotecas/{name}.py'))['register'](case)
+import servidores
+for name in ['textos','dados','rede','exemplos']: runpy.run_path(str(ROOT/f'qa/bibliotecas/{name}.py'))['register'](case)
 
 
 def shared(path,code,built={}):
@@ -1597,7 +1598,7 @@ def run(c):
                 for name,code in c['changed'].items(): # None removes the library after compiling
                     if code is None: (d/name).unlink()
                     else: shared(d/name,code)
-                phase='runtime'; p=subprocess.run([str(exe)],cwd=d,input=bytes.fromhex(c['stdin_hex']) if 'stdin_hex' in c else c['stdin'].encode(),capture_output=True,timeout=8)
+                phase='runtime'; p=subprocess.run([str(exe),*c.get('argv',[])],cwd=d,env=servidores.environment(c['source']),input=bytes.fromhex(c['stdin_hex']) if 'stdin_hex' in c else c['stdin'].encode(),capture_output=True,timeout=8)
                 stderr=p.stderr.decode(errors='replace'); out=p.stdout.decode(errors='replace')
                 assert p.returncode==c['rc'], f'rc {p.returncode}, expected {c["rc"]}; stderr={stderr!r}, stdout={out[:200]!r}'
                 if c['err']: assert c['err'] in stderr, f'diagnostic {stderr!r} missing {c["err"]!r}'
