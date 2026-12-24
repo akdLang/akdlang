@@ -31,4 +31,4 @@ This is an alpha version. Do not use it in production.
 
 - See the [limits of the debugger](debugging.md#limits).
 - The translations have [not been reviewed by native speakers](languages.md#state-of-the-translations).
-- There is no public package yet.
+- The packages are only for people with access to the repository. There is no PPA yet, and the files are not signed.
