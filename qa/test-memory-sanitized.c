@@ -328,4 +328,18 @@ int main(void){
  gc_finish();
  assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS CHAR294 Unicode scalars round trip and Str cleanup");
+ // Longest texts, exact limits and a long mantissa beyond any local buffer.
+ assert(strcmp(str(ak_num_str((uint64_t)INT64_MIN,0)),"-9223372036854775808")==0);
+ assert(ak_str_num(ak_num_str((uint64_t)INT64_MIN,0),0)==(uint64_t)INT64_MIN);
+ assert(strcmp(str(ak_num_str(bits(-DBL_MIN),2)),"-2.2250738585072014e-308")==0);
+ assert(ak_str_num(ak_num_str(bits(-DBL_MAX),2),2)==bits(-DBL_MAX));
+ assert(ak_str_num(ak_num_str(bits(FLT_MAX),1),1)==bits(FLT_MAX));
+ char *mantissa=str_alloc(5002);
+ memset(mantissa,'0',5001);mantissa[1]='.';mantissa[0]='1';mantissa[5001]=0;
+ assert(ak_str_num((uintptr_t)mantissa,2)==bits(1));
+ const char names[]="A\0LONGO\0Z";
+ assert(!strcmp(str(ak_enum_str(0,names)),"A") && !strcmp(str(ak_enum_str(1,names)),"LONGO") && !strcmp(str(ak_enum_str(2,names)),"Z"));
+ gc_finish();
+ assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS CONV346 number text and ENUM names");
 }

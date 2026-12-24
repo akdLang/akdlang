@@ -105,3 +105,6 @@ PASS: EENUM delimiter
 PASS: ENUM CONST and block comment symbols
 PASS Akade const
 PASS Akade enum
+PASS: conversions valid
+PASS: conversion source
+PASS: conversion source ENUM
