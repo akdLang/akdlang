@@ -1868,5 +1868,5 @@ int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||s
   error_code ec;const string target=filesystem::weakly_canonical(out,ec).string();
   for(auto& m:c.modules)if(m.imported&&m.path==target)throw runtime_error("saida igual a arquivo importado");
   for(auto& n:c.natives)if(n.file==target)throw runtime_error("saida igual a arquivo importado");
-  elf(out,code,c.dynamic());if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";if(!map)throw runtime_error("falha ao gravar mapa de debug");ofstream others(out+".modules");for(auto& m:c.moduleLines)others<<m.second<<"\t"<<m.first<<"\n";if(!others)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
+  elf(out,code,c.dynamic());if(debug){ofstream map(out+".lines");for(int l:c.debugLines)map<<l<<"\n";map.close();if(!map)throw runtime_error("falha ao gravar mapa de debug");ofstream others(out+".modules");for(auto& m:c.moduleLines)others<<m.second<<"\t"<<m.first<<"\n";others.close();if(!others)throw runtime_error("falha ao gravar mapa de debug");}cout<<"akdLang: compilado para "<<out<<"\n";}return 0;
  }catch(const SourceError& e){printDiag(e,check);return 1;}catch(const exception& e){cerr<<"akdLang: erro: "<<e.what()<<"\n";return 1;}}
