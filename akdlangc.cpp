@@ -1681,13 +1681,12 @@ struct Compiler: Libraries {
 };
 void elf(const string& out,const vector<uint8_t>& code,bool native){vector<uint8_t> b(runtime_blob,runtime_blob+sizeof(runtime_blob));if(native)b.assign(runtime_native_blob,runtime_native_blob+sizeof(runtime_native_blob));Elf64_Ehdr h;memcpy(&h,b.data(),sizeof h);size_t off=(b.size()+4095)&~size_t(4095);bool found=false;for(int i=0;i<h.e_phnum;i++){size_t pos=h.e_phoff+i*h.e_phentsize;Elf64_Phdr ph;memcpy(&ph,b.data()+pos,sizeof ph);if(ph.p_type==PT_NOTE){ph={};ph.p_type=PT_LOAD;ph.p_flags=PF_R|PF_X;ph.p_offset=off;ph.p_vaddr=ph.p_paddr=0x10000000;ph.p_filesz=ph.p_memsz=code.size();ph.p_align=4096;memcpy(b.data()+pos,&ph,sizeof ph);found=true;break;}}if(!found)throw runtime_error("runtime ELF sem segmento disponivel");b.resize(off);b.insert(b.end(),code.begin(),code.end());ofstream f(out,ios::binary|ios::trunc);if(!f)throw runtime_error("nao foi possivel criar executavel");f.write((const char*)b.data(),b.size());f.close();if(!f||chmod(out.c_str(),0755))throw runtime_error("falha ao gravar ou tornar executavel");}
 string jsonstr(const string& s){string o="\"";const char* hex="0123456789abcdef";for(unsigned char c:s){if(c=='"'||c=='\\'){o+='\\';o+=c;}else if(c<32){o+="\\u00";o+=hex[c>>4];o+=hex[c&15];}else o+=c;}return o+'"';}
-// The IMPORT of the main file that leads to a module, as a token.
+// The IMPORT of the main file that leads to a module, as a token. There is
+// always one: an imported file joins direct before it is read.
 const Token* importOf(const Compiler& c,const Module* target){
- for(auto& next:c.modules.front().direct){
-  set<const Module*> visited;
-  if(Compiler::reaches(next.first,target,visited))return &c.t[next.second];
- }
- return nullptr;
+ auto next=c.modules.front().direct.begin();
+ for(set<const Module*> visited;!Compiler::reaches(next->first,target,visited);visited.clear())++next;
+ return &c.t[next->second];
 }
 void printDiag(const SourceError& e,bool structured,const Compiler* c=nullptr){const Token* from=c&&e.token.imported()?importOf(*c,e.token.module):nullptr;cerr<<"akdLang: erro: "<<e.what()<<"\n";if(structured)cerr<<"AKD_DIAG {\"line\":"<<e.token.line<<",\"offset\":"<<e.token.offset<<",\"length\":"<<e.token.length<<",\"token\":"<<jsonstr(e.token.s)<<",\"message\":"<<jsonstr(e.detail)<<(e.token.imported()?",\"file\":"+jsonstr(e.token.module->path):"")<<(from?",\"import\":{\"line\":"+to_string(from->line)+",\"offset\":"+to_string(from->offset)+",\"length\":"+to_string(from->length)+"}":"")<<"}\n";}
 int main(int argc,char**argv){bool check=argc==3&&(string(argv[1])=="--check"||string(argv[1])=="--check-all"||string(argv[1])=="--check-editor"),editor=argc==3&&string(argv[1])=="--check-editor",all=editor||(check&&string(argv[1])=="--check-all"),debug=argc==5&&string(argv[1])=="--debug";try{
