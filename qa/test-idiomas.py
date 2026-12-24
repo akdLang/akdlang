@@ -173,6 +173,9 @@ group('erros do compilador')
 
 # Messages of the programs and of the libraries. The program has one binary.
 PROGRAMS = [
+    # The name of the library and of the method stays, and the rest is translated.
+    *[(name.lower(), main(f' Matrix $VT_A[2][2]={{{{1,3}},{{3,1}}}};\n Vector $VT_B[2]={{1,1}};\n Vector $VT_X[2]={{0,0}};\n $VT_X=Fcc_{name}($VT_A,$VT_B,$VT_X,1e-9,3);', 'CALL_LIB AKSOLVER;\n'),
+       'sem convergencia em MaxIter', [f'AKSOLVER: {method} '], '') for name, method in (('JACOBI', 'Jacobi'), ('GAUSSSEIDEL', 'Gauss-Seidel'))],
     ('divisao', main(' Int $VR_Z=0;\n Psh >> 1/$VR_Z;'), 'divisao Int por zero', [], ''),
     ('array', main(' Int $VR_A[2]={1,2}; Int $VR_I=5;\n Psh >> $VR_A[$VR_I];'), 'indice de array fora dos limites', [], ''),
     ('entrada', main(' Int $VR_I;\n Scn << $VR_I;'), 'entrada Int invalida', [], ''),

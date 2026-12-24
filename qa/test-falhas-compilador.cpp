@@ -15,8 +15,11 @@
 #include <new>
 #include <string>
 #include <vector>
+#include <cerrno>
+#include <dlfcn.h>
 #include <execinfo.h>
 #include <fcntl.h>
+#include <spawn.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
@@ -32,7 +35,7 @@ struct Shared {
 };
 static Shared* shared;
 static uint32_t* places;                 // of the worker: [0] is how many
-static bool recording,hidden;
+static bool recording,hidden,refusing;     // refusing: the system does not start the program
 static long allocation,refused;
 
 static bool fresh(uint64_t key){
@@ -67,6 +70,10 @@ void* operator new(size_t n){
 void operator delete(void* p)noexcept{free(p);}
 void operator delete(void* p,size_t)noexcept{free(p);}
 
+extern "C" int posix_spawn(pid_t* child,const char* path,const posix_spawn_file_actions_t* actions,const posix_spawnattr_t* attributes,char* const argv[],char* const env[])noexcept{
+ static const auto real=(decltype(&posix_spawn))dlsym(RTLD_NEXT,"posix_spawn");
+ return refusing?EACCES:real(child,path,actions,attributes,argv,env);
+}
 static std::string text(const std::string& path){
  std::string s; char b[4096]; int fd=open(path.c_str(),O_RDONLY); ssize_t n;
  while(fd>=0&&(n=read(fd,b,sizeof b))>0)s.append(b,n);
@@ -132,6 +139,12 @@ extern "C" int __wrap_main(int argc,char** argv){
  shared=(Shared*)mmap(nullptr,sizeof(Shared),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);
  if(shared==MAP_FAILED){perror("mmap");return 2;}
  hidden=true;setvbuf(stdout,nullptr,_IOFBF,1<<16);
+ // Such as when the temporary folder does not allow execution.
+ for(int j=1;j<argc;j++)if(!strncmp(argv[j],"command:exec ",13)){
+  refusing=true;const int rc=compile("command",argv[j]+8,"recusado",-1);refusing=false;
+  const std::string err=text("recusado.err");
+  if(rc!=1||err!="akdLang: erro: falha ao iniciar o programa\n"){shared->failures++;printf("FAIL %s recusado codigo %d erro <%.300s>\n",argv[j],rc,err.c_str());}
+ }
  const int workers=sysconf(_SC_NPROCESSORS_ONLN)<4?2:4;
  for(int i=0;i<workers;i++)if(!fork()){
   places=(uint32_t*)mmap(nullptr,PLACES*sizeof*places,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);

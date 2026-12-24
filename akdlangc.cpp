@@ -24,6 +24,7 @@
 #include <stdexcept>
 #include <string>
 #include <sys/stat.h>
+#include <spawn.h>
 #include <sys/wait.h>
 #include <csignal>
 #include <vector>
@@ -2031,13 +2032,13 @@ static int execute(char** argv,int argc){
  if(int rc=guarded(argv[0],program,Mode::build))return rc;
  cout.flush();
  vector<char*> words(argv,argv+argc);words.push_back(nullptr);
- const pid_t child=fork();
- if(child<0)return failed(say("falha ao iniciar o programa"));
- if(!child){
-  sigprocmask(SIG_SETMASK,&before,nullptr);
-  execv(program.c_str(),words.data());
-  _exit(127);
- }
+ // It says when the program cannot start, such as in a folder without permission to execute.
+ posix_spawnattr_t attributes;posix_spawnattr_init(&attributes);
+ posix_spawnattr_setsigmask(&attributes,&before);posix_spawnattr_setflags(&attributes,POSIX_SPAWN_SETSIGMASK);
+ pid_t child;
+ const int problem=posix_spawn(&child,program.c_str(),nullptr,&attributes,words.data(),environ);
+ posix_spawnattr_destroy(&attributes);
+ if(problem)return failed(say("falha ao iniciar o programa"));
  running=child;
  struct sigaction action{};
  action.sa_handler=forward;sigaction(SIGTERM,&action,nullptr);sigaction(SIGHUP,&action,nullptr);
