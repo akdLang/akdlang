@@ -213,6 +213,28 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('ARRAY symbols and native debug preview');
  await req('disconnect');
  adapter.dispose();
+ // A REF parameter shows the value of the argument, before and after a change.
+ const refSource='STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT\nInt Fcc_MAIN() ::\n P $VR_P; $VR_P.$VR_Y=4; Str $VR_S="a"; Double $VR_V[2]={0.5,1.5};\n Fcc_F(REF $VR_P, REF $VR_S, REF $VR_V[1]);\n ret 0;\n::EFcc\nVOID Fcc_F(REF P $VR_A, REF Str $VR_B, REF Double $VR_C) ::\n $VR_A.$VR_Y=5; $VR_B="b"; $VR_C=2.5;\n ret;\n::EFcc\n';
+ assert.deepEqual(symbols(refSource,refSource.indexOf(' $VR_A.')).variables.map(v=>[v.name,v.type]),[['$VR_A','P'],['$VR_B','Str'],['$VR_C','Double']]);
+ const refPath=path.join(tmp,'ref.akd');
+ await fs.writeFile(refPath,refSource);
+ init();
+ await req('launch',{program:refPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:refPath},breakpoints:[{line:8},{line:9}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_A.$VR_X','Int','0'],['$VR_A.$VR_Y','Int','4'],['$VR_B','Str','"a"'],['$VR_C','Double','1.5']]);
+ await req('setBreakpoints',{source:{path:refPath},breakpoints:[{line:9}]});
+ i=messages.length;
+ await req('continue');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>v.value),['0','5','"b"','2.5']);
+ pass('REF symbols and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

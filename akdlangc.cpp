@@ -114,12 +114,14 @@ struct Asm {
 struct Compiler {
  // Each ENUM of the program is the type ENUM+k, each STRUCT is STRUCT+k and
  // each LIVE STRUCT is LIVE+k, in declaration order. ARRAY+k is only the type
- // of a parameter: the element type, plus 3 for two dimensions.
- enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,STRUCT=1<<24,LIVE=1<<25,ARRAY=1<<26};
+ // of a parameter: the element type, plus 3 for two dimensions. REF+k is only
+ // the type of a parameter that receives the address of a k.
+ enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,STRUCT=1<<24,LIVE=1<<25,ARRAY=1<<26,REF=1<<27};
  static bool isEnum(Ty ty){return ty>=ENUM&&ty<STRUCT;}
  static bool isStruct(Ty ty){return ty>=STRUCT&&ty<LIVE;}
  static bool isLive(Ty ty){return ty>=LIVE&&ty<ARRAY;}
- static bool isArray(Ty ty){return ty>=ARRAY;}
+ static bool isArray(Ty ty){return ty>=ARRAY&&ty<REF;}
+ static bool isRef(Ty ty){return ty>=REF;}
  static Ty arrayOf(Ty element,int dims){return Ty(ARRAY+3*(dims-1)+element);}
  struct Var{int off;Ty ty;int count=0;size_t typeAt=string::npos;size_t literalAt=string::npos;bool constant()const{return literalAt!=string::npos;}
   // For a field of an instance, off counts from the instance in RAX, and marks
@@ -129,6 +131,10 @@ struct Compiler {
   // elements, rows, columns and marks. Zero for any other variable, including
   // an array of literal size, which has its elements in the frame and count.
   int dims=0;
+  // A REF parameter, or a field reached through one, lies outside this frame.
+  // ref is the offset of two words, the address of the argument and the address
+  // of its underflow mark, and off counts from that address. Zero otherwise.
+  int ref=0;
   bool array()const{return count||dims;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
  vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;bool solver=false,flux=false,math=false,files=false,trix=false,statlib=false,randlib=false,problib=false,complexlib=false,maglib=false;
  bool recover=false,debug=false; int currentLine=1; string sourceName,functionName; vector<SourceError> errors; set<int> debugLines;
@@ -145,10 +151,10 @@ struct Compiler {
  void describe(string& desc,const string& name,const Var& v){
   if(isStruct(v.ty)){
    for(auto& field:structs[v.ty-STRUCT].fields)if(name.size()+1+field.name.size()<256)
-    describe(desc,name+"."+field.name,Var{v.off+8*field.offset,field.ty});
+    {Var next{v.off+8*field.offset,field.ty};next.ref=v.ref;describe(desc,name+"."+field.name,next);}
    return;
   }
-  desc+=name+" "+to_string(v.off)+" "+to_string(isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+"\n";
+  desc+=name+" "+to_string(v.ref?v.ref:v.off)+" "+to_string(isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+" "+to_string(v.ref?v.off:-1)+"\n";
  }
 
  bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
@@ -180,7 +186,7 @@ struct Compiler {
       liveNames.emplace(t[i+2].s,Ty(LIVE+lives.size())).second)lives.push_back({t[i+2].s,{}});
  }
  static constexpr int descriptor=4;
- int words(Ty ty){return isStruct(ty)?structs[ty-STRUCT].words:isArray(ty)?descriptor:1;}
+ int words(Ty ty){return isStruct(ty)?structs[ty-STRUCT].words:isArray(ty)?descriptor:isRef(ty)?2:1;}
  const Ty* resolveType(){
   static const map<string,Ty> types={{"Char",CHAR},{"Byte",BYTE},{"Bool",BOOL},{"Int",I},{"Float",F},{"Double",D},{"Str",S},{"File",H},{"Matrix",M},{"Vector",V},{"Complex",C},{"BigInt",B},{"BigRat",Q}};
   if(t[p].literal)return nullptr;
@@ -195,8 +201,10 @@ struct Compiler {
   return record==structTypes.end()?nullptr:&record->second;
  }
  bool isType(){return resolveType()!=nullptr;}
+ void rejectRef(){if(is("REF"))err("REF apenas em parametro e no argumento correspondente");}
  Ty type(){
   if(is("VOID"))err("VOID apenas como retorno de funcao");
+  rejectRef();
   const Ty* ty=resolveType();
   if(!ty)err("tipo esperado");
   ++p;
@@ -204,7 +212,7 @@ struct Compiler {
  }
  // Shared by DEFINITION, ENUM, STRUCT and the ENUM values: one namespace, one spelling.
  string newName(const string& kind){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
   const string& name=t[p].s;
   bool valid=!t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos;
@@ -299,6 +307,7 @@ struct Compiler {
  Var declareParameter(string s,Ty ty,size_t at){
   Var v=declare(s,ty,0,at);
   if(isArray(ty)){v.ty=Ty((ty-ARRAY)%3);v.dims=1+(ty-ARRAY)/3;vars[s]=v;}
+  if(isRef(ty)){v.ty=Ty(ty-REF);v.ref=v.off;v.off=0;vars[s]=v;}
   return v;
  }
  // Follow .campo from a variable. The offset is known at compile time, except
@@ -321,13 +330,16 @@ struct Compiler {
     // Descriptor, words, then one mark byte per word.
     next.off=8+8*found->offset;
     next.marks=8*type.words-7*found->offset;
-   }else if(v.marks)next.marks=v.marks-7*found->offset;
+   }else{
+    if(v.marks)next.marks=v.marks-7*found->offset;
+    next.ref=v.ref;
+   }
    v=next;
   }
   return v;
  }
- void loadSlot(const Var& v){if(v.marks){a.emit({0x48,0x8b,0x80});a.u32(v.off);}else a.load(v.off);}
- void slotAddress(const Var& v){a.emit({0x48,0x8d,v.marks?0x80:0x85});a.u32(v.off);}
+ void loadSlot(const Var& v){if(v.ref)a.load(v.ref);if(v.marks||v.ref){a.emit({0x48,0x8b,0x80});a.u32(v.off);}else a.load(v.off);}
+ void slotAddress(const Var& v){if(v.ref)a.load(v.ref);a.emit({0x48,0x8d,v.marks||v.ref?0x80:0x85});a.u32(v.off);}
  // Create an instance, zeroed, which is the default of every field. The
  // descriptor lists the size and the words that hold references.
  void newLive(Ty ty){
@@ -408,11 +420,14 @@ struct Compiler {
   a.emit({0x49,0x89,store?0xcb:0xc3,0x4c,0x2b,0x9d});a.u32(v.off);
   a.emit({0x49,0xc1,0xfb,3,0x4c,0x03,0x9d});a.u32(v.off+24);
  }
+ // R11 = address of the mark of the REF argument. Its bytes follow the words.
+ void refMark(const Var& v){a.emit({0x4c,0x8b,0x9d});a.u32(v.ref+8);}
  void readValue(bool cell,const Var& v){
   int marks=v.marks;
   if(tracked && cell){rdi();rt(AK_CELL_LOAD);putTag();return;}
   if(tracked && marks){a.emit({0x0f,0xb6,0x90});a.u32(marks);putTag();} // edx=[rax+marks]
   else if(tracked && v.dims){elementMark(v,false);a.emit({0x41,0x8a,0x13});putTag();} // dl=[r11]
+  else if(tracked && v.ref){refMark(v);a.emit({0x41,0x8a,0x93});a.u32(v.off/8);putTag();} // dl=[r11+off/8]
   else if(tracked){localTag(false);putTag();}
   deref();
  }
@@ -423,6 +438,7 @@ struct Compiler {
   }
   if(tracked && marks){getTag();a.emit({0x59,0x88,0x91});a.u32(marks);a.emit({0x48,0x89,0x01});} // [rcx+marks]=dl
   else if(tracked && v.dims){getTag();a.emit({0x59});elementMark(v,true);a.emit({0x41,0x88,0x13,0x48,0x89,0x01});} // [r11]=dl
+  else if(tracked && v.ref){getTag();a.emit({0x59});refMark(v);a.emit({0x41,0x88,0x93});a.u32(v.off/8);a.emit({0x48,0x89,0x01});} // [r11+off/8]=dl
   else if(tracked){getTag();a.emit({0x59});localTag(true);a.emit({0x48,0x89,0x01});}
   else storeptr();
  }
@@ -440,25 +456,30 @@ struct Compiler {
  // A STRUCT expression leaves in RAX the address of its words, always in the
  // current frame. Every consumer copies them before evaluating anything else.
  // Store it at the address on the native stack.
- void storeStruct(Ty ty,int marks=0){
-  int n=words(ty);
+ void storeStruct(const Var& v){
+  int n=words(v.ty);
   rsi();a.emit({0x5f});
   if(tracked)a.emit({0x49,0x89,0xf0,0x49,0x89,0xf9}); // r8=rsi, r9=rdi
   copyWords(n);
   if(tracked){
    tagAddress(false);
-   if(marks){a.emit({0x49,0x8d,0xb9});a.u32(marks);} // rdi=r9+marks
+   if(v.marks){a.emit({0x49,0x8d,0xb9});a.u32(v.marks);} // rdi=r9+marks
+   else if(v.ref){refMark(v);a.emit({0x49,0x8d,0xbb});a.u32(v.off/8);} // rdi=r11+off/8
    else tagAddress(true);
    copyBytes(n);
   }
  }
- // A STRUCT inside an instance is copied to the frame first.
+ // A STRUCT inside an instance, or behind a REF, is copied to the frame first.
  void localStruct(const Var& v){
   int n=words(v.ty),off=reserve(n);
   rsi();a.emit({0x48,0x8d,0xbd});a.u32(off);
   if(tracked)a.emit({0x49,0x89,0xf0});
   copyWords(n);
-  if(tracked){a.emit({0x49,0x8d,0xb0});a.u32(v.marks);localTags(true,off);copyBytes(n);} // rsi=r8+marks
+  if(tracked){
+   if(v.ref){refMark(v);a.emit({0x49,0x8d,0xb3});a.u32(v.off/8);} // rsi=r11+off/8
+   else{a.emit({0x49,0x8d,0xb0});a.u32(v.marks);} // rsi=r8+marks
+   localTags(true,off);copyBytes(n);
+  }
   a.emit({0x48,0x8d,0x85});a.u32(off);
  }
  void clearStruct(const Var& v){
@@ -662,6 +683,34 @@ struct Compiler {
   }
   if(tracked){depth+=descriptor;temps=max(temps,depth);} // the descriptor has no marks of its own
  }
+ // REF followed by a variable, a field or an element of an array, of exactly the
+ // type of the parameter. The function receives the address and never stores it
+ // elsewhere. The frame of the caller, or the address itself for an instance or
+ // an array in the heap, keeps the target alive during the call.
+ void pushReference(Ty expected,size_t expectedAt){
+  if(!take("REF"))err("parametro REF exige REF tambem na chamada");
+  const string accepted="REF requer variavel, campo ou elemento de array, sem expressao";
+  size_t start=p;
+  if(!varToken())err(accepted);
+  Var v=field(writable(varIdent()));
+  if(aggregate(v.ty)&&is("["))err("REF nao aceita elemento de Matrix ou Vector");
+  if(v.array()&&!is("["))errAt(start,"REF requer elemento do array. O array inteiro ja e compartilhado");
+  Ty actual=address(v);
+  if(!is(",")&&!is(")"))err(accepted);
+  if(actual!=expected)errAt(start,"tipos incompativeis: esperado "+displayType(expected,expectedAt)+", recebido "+displayType(actual,v.typeAt));
+  if(tracked){
+   if(v.marks){a.emit({0x4c,0x8d,0x98});a.u32(v.marks);} // r11=rax+marks
+   else if(v.dims)elementMark(v,false);
+   else if(v.ref){refMark(v);a.emit({0x4d,0x8d,0x9b});a.u32(v.off/8);} // r11+=off/8
+   else{
+    a.emit({0x49,0x89,0xc3,0x49,0x29,0xeb,0x49,0xc1,0xfb,3}); // r11=(rax-rbp)/8
+    a.emit({0x4e,0x8d,0x9c,0x1d});locals.emplace_back(a.b.size(),0);a.u32(0); // r11=rbp+r11+marks
+   }
+   a.emit({0x41,0x53});
+  }else a.emit({0x6a,0});
+  a.emit({0x50});
+  if(tracked){depth+=words(REF);temps=max(temps,depth);} // the address has no marks of its own
+ }
  void userCall(const Func& f){
   int size=0,result=0,hidden=0;
   for(Ty ty:f.args)size+=words(ty);
@@ -673,6 +722,8 @@ struct Compiler {
   }
   for(size_t i=0;i<f.args.size();i++){
    if(i)need(",");
+   if(isRef(f.args[i])){pushReference(Ty(f.args[i]-REF),f.argAt[i]);continue;}
+   if(is("REF"))err("REF na chamada exige parametro REF");
    if(isArray(f.args[i])){pushArray(f.args[i]);continue;}
    size_t pos=p;
    Ty x=expr();
@@ -738,7 +789,7 @@ struct Compiler {
   rdi();a.emit({0x48,0x8d,0x35});a.rel(l); // rsi=table
   rt(AK_ENUM_STR);
  }
- Ty primary(){clean();
+ Ty primary(){clean();rejectRef();
   if(!t[p].literal && aliases.count(t[p].s))err("alias nao e construtor: "+displayType(aliases.at(t[p].s).base,p));
   if(t[p].radixValue>=0){a.imm(t[p++].radixValue);return I;}
   if(t[p].scalar>=0){a.imm(t[p++].scalar);return CHAR;}
@@ -770,7 +821,7 @@ struct Compiler {
     size_t next=p;p=v.literalAt;constantValue(v);p=next;
     return v.ty;
    }
-   Ty ty=address(v);if(!isStruct(ty))readValue(aggregate(v.ty)&&ty==D,v);else if(v.marks)localStruct(v);return ty;}
+   Ty ty=address(v);if(!isStruct(ty))readValue(aggregate(v.ty)&&ty==D,v);else if(v.marks||v.ref)localStruct(v);return ty;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");
    // Needs no library. With any other argument, or a function of the program
    // with this name, the call follows the usual path.
@@ -945,7 +996,7 @@ struct Compiler {
    if(take("=")){need("{");int i=0;if(!is("}")){do{if(i>=count)err("inicializadores excedem tamanho do array");size_t exprpos=p;Ty x=expr();convert(x,ty,exprpos,declAt);directTag(v.off+8*i);a.store(v.off+8*i++);}while(take(","));}need("}");}return;}
   Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
   if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
-  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v.ty,v.marks);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");}
+  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");}
  // Innermost loop last. SWITCH does not add an entry, so BREAK inside a CASE
  // leaves the enclosing loop. Statements keep the native stack balanced, so a
  // plain jump is enough.
@@ -1126,29 +1177,32 @@ struct Compiler {
    need(";");
    return false;
   }
+  rejectRef();
   err("instrucao nao suportada");
  }
  Ty returnType(){if(is("DEFINITION")||is("ENUM")||is("STRUCT")||is("LIVE"))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
- // Tipo $VR_NOME, followed by [] or [][] for an array.
+ // Tipo $VR_NOME, followed by [] or [][] for an array. REF comes before the type.
  pair<string,Ty> parameter(){
+  bool ref=take("REF");
   Ty ty=type();
   string name=typedIdent(ty);
   int dims=0;
+  if(ref&&is("["))err("REF nao se aplica a array, que ja e compartilhado");
   while(take("[")){
    if(!numeric(ty))err("array deve ter tipo numerico");
    if(!take("]"))err("parametro array usa [] sem tamanho");
    if(++dims>2)err("array aceita no maximo duas dimensoes");
   }
-  return {name,dims?arrayOf(ty,dims):ty};
+  return {name,ref?Ty(REF+ty):dims?arrayOf(ty,dims):ty};
  }
- void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=ident("Fcc_");if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||(solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p);args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
+ void signatures(){size_t start=p;while(!is("<EOF>")){size_t result=p;Ty ty=returnType();string s=ident("Fcc_");if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||(solver&&solverOps.count(s))||(flux&&fluxOps.count(s))||(math&&built.count(s))||(files&&(fb.count(s)||s=="Fcc_READLINE"))||matrixEnabled(s)||sciEnabled(s)||advEnabled(s))err("funcao duplicada ou reservada");vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}p=start;}
  void function(){size_t start=p;temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
   int at=0; // word of the argument, counted from the first one
   for(size_t i=0;i<params.size();at+=words(f.args[i++])){
    int n=words(f.args[i]),from=16+8*(argWords-at-n);
-   if(isStruct(params[i].ty)||params[i].dims){
-    a.emit({0x48,0x8d,0xb5});a.u32(from);a.emit({0x48,0x8d,0xbd});a.u32(params[i].off);copyWords(n);
-    if(tracked&&!params[i].dims){a.emit({0x49,0x8d,0xb2});a.u32(at);localTags(true,params[i].off);copyBytes(n);} // rsi=R10+at
+   if(params[i].ref||isStruct(params[i].ty)||params[i].dims){
+    a.emit({0x48,0x8d,0xb5});a.u32(from);a.emit({0x48,0x8d,0xbd});a.u32(params[i].ref?params[i].ref:params[i].off);copyWords(n);
+    if(tracked&&!params[i].dims&&!params[i].ref){a.emit({0x49,0x8d,0xb2});a.u32(at);localTags(true,params[i].off);copyBytes(n);} // rsi=R10+at
     continue;
    }
    a.load(from);a.store(params[i].off);

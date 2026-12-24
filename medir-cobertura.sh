@@ -140,6 +140,24 @@ printf 'go\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/array-debug" 3<&0 4>qa-results/cobertu
 grep -Fxq "$(printf 'VAR\t$VR_X\t0\t<nulo>')" qa-results/cobertura/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_A\t0\t[2] {3, 4}')" qa-results/cobertura/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_M\t2\t[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}')" qa-results/cobertura/array-debug.events
+# A REF parameter shows the value of the argument, and a STRUCT its fields.
+cat > "$tmp/ref-debug.akd" <<'EOF'
+STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT
+VOID Fcc_F(REF Int $VR_R, REF P $VR_S) ::
+ $VR_R = 6; $VR_S.$VR_Y = 7;
+ ret;
+::EFcc
+Int Fcc_MAIN() ::
+ Int $VR_A = 5; P $VR_P;
+ Fcc_F(REF $VR_A, REF $VR_P);
+ ret 0;
+::EFcc
+EOF
+"$tmp/akdlangc-cov" --debug "$tmp/ref-debug.akd" -o "$tmp/ref-debug" > qa-results/cobertura/ref-debug.log
+printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/ref-debug" 3<&0 4>qa-results/cobertura/ref-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_R\t0\t5')" qa-results/cobertura/ref-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_R\t0\t6')" qa-results/cobertura/ref-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_S.$VR_Y\t0\t7')" qa-results/cobertura/ref-debug.events
 # VOID returns to the same caller frame after both ret; and fallthrough.
 "$tmp/akdlangc-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"

@@ -67,6 +67,8 @@ add('array_laco_10000','Int $VR_N=8192; Int $VR_I=0; WHILE $VR_I<10000 :: Double
 add('array_abandono','Fcc_F(3); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F(Int $VR_N) :: Int $VR_A[$VR_N]; Double $VR_B[$VR_N][2]; $VR_A[2]=1; $VR_B[2][1]=1; ::EFcc',objects=3,alive=1)
 add('array_fixo_sem_alocacao','Int $VR_A[3]={1,2,3}; Psh >> Fcc_F($VR_A) \\L;','33\n','Int Fcc_F(Int $VR_X[]) :: ret Fcc_LEN($VR_X)*10+$VR_X[2]; ::EFcc',noalloc=True)
 add('array_limite','Psh >> Fcc_F(1100);',None,'Int Fcc_F(Int $VR_N) :: Int $VR_A[8193]; IF $VR_N==0 :: ret 0; ::EIF ret Fcc_F($VR_N-1)+$VR_A[0]; ::EFcc',error='limite de memoria de arrays excedido')
+add('ref_sem_alocacao','Int $VR_A=1; Int $VR_V[2]; Fcc_F(REF $VR_A); Fcc_F(REF $VR_V[1]); Psh >> $VR_A >> $VR_V[1] \\L;','21\n','VOID Fcc_F(REF Int $VR_X) :: $VR_X++; ::EFcc',noalloc=True)
+add('ref_str_100000','Str $VR_S; Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F(REF $VR_S); $VR_I++; ::EWHILE Psh >> $VR_S \\L;','ab\n','VOID Fcc_F(REF Str $VR_X) :: $VR_X="a"+"b"; ::EFcc',limit=32,reclaimed=99000)
 passed=0; failed=0; comparisons=0
 with tempfile.TemporaryDirectory() as tmp:
     d=pathlib.Path(tmp); (d/'input.txt').write_bytes((b'x'*1024+b'\n')*70000)

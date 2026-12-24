@@ -140,3 +140,12 @@ PASS: ARRAY element argument
 PASS: ARRAY argument type
 PASS: ARRAY symbols and native debug preview
 PASS akdLang two dimensional array
+PASS: REF valid
+PASS: REF missing in call
+PASS: REF literal
+PASS: REF local variable
+PASS: REF array parameter
+PASS: REF constant
+PASS: REF argument type
+PASS: REF symbols and native debug preview
+PASS akdLang REF function
