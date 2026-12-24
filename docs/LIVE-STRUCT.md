@@ -26,7 +26,7 @@ São usos previstos: simulações astronômicas, robótica, jogos, grafos, compu
 | Alteração indireta | Não por simples cópia | Sim | Sim |
 | Manipulação de endereços brutos | Não | Não | Não |
 
-REF referencia uma variável existente. A LIVE STRUCT estabelece o compartilhamento na declaração do tipo. **REF fica para outra entrega.**
+REF referencia uma variável existente. A LIVE STRUCT estabelece o compartilhamento na declaração do tipo. Consulte o [REF](SPRINT-07.md).
 
 ## Regras
 

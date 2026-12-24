@@ -1,0 +1,33 @@
+STRUCT Ponto ::
+    Double $VR_X;
+    Double $VR_Y;
+::ESTRUCT
+
+VOID Fcc_DOBRAR(REF Int $VR_X) ::
+    $VR_X = $VR_X * 2;
+::EFcc
+
+VOID Fcc_TROCAR(REF Int $VR_A, REF Int $VR_B) ::
+    Int $VR_T = $VR_A;
+    $VR_A = $VR_B;
+    $VR_B = $VR_T;
+::EFcc
+
+VOID Fcc_MOVER(REF Ponto $VR_P, Double $VR_DX) ::
+    $VR_P.$VR_X += $VR_DX;
+::EFcc
+
+Int Fcc_MAIN () ::
+    Int $VR_A = 5;
+    Fcc_DOBRAR(REF $VR_A);
+    Psh >> $VR_A \L;                              // 10
+
+    Int $VR_V[3] = {1, 2, 3};
+    Fcc_TROCAR(REF $VR_V[0], REF $VR_V[2]);
+    Psh >> $VR_V[0] >> " " >> $VR_V[2] \L;        // 3 1
+
+    Ponto $VR_P;
+    Fcc_MOVER(REF $VR_P, 1.5);
+    Psh >> $VR_P.$VR_X \L;                        // 1.5
+    ret 0;
+::EFcc

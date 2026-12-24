@@ -97,8 +97,10 @@ uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
  if(!init){init=1;cmd=fdopen(3,"r");evt=fdopen(4,"w");if(!cmd||!evt)fail("debug requer adaptador akdLang no VS Code");}
  fflush(stdout);const char* nl=strchr(desc,'\n');if(!nl)fail("metadados debug invalidos");
  fprintf(evt,"STOP\t%" PRIu64 "\t%" PRIuPTR "\t%.*s\n",line,frame,(int)(nl-desc),desc);
- const char* p=nl+1;while(*p){char name[256];int off,ty,count,n=0;if(sscanf(p,"%255s %d %d %d%n",name,&off,&ty,&count,&n)!=4||n<=0)break;
- uint64_t v=0;memcpy(&v,(const void*)(frame+off),8);fprintf(evt,"VAR\t%s\t%d\t",name,ty);
+ const char* p=nl+1;while(*p){char name[256];int off,ty,count,at,n=0;if(sscanf(p,"%255s %d %d %d %d%n",name,&off,&ty,&count,&at,&n)!=5||n<=0)break;
+ uint64_t v=0;memcpy(&v,(const void*)(frame+off),8);
+ if(at>=0)memcpy(&v,(const void*)((uintptr_t)v+at),8); /* REF: the slot has the address */
+ fprintf(evt,"VAR\t%s\t%d\t",name,ty);
  if(count<0){ /* array descriptor: elements, rows, columns */
   uint64_t a[3];memcpy(a,(const void*)(frame+off),sizeof a);const uint64_t* x=(const uint64_t*)(uintptr_t)a[0];size_t n=a[1]*a[2];
   if(!x)fputs("<nulo>",evt);

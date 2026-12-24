@@ -18,6 +18,8 @@
 
 [Sprint 06 · Arrays dinâmicos e de duas dimensões](docs/SPRINT-06.md) · [Exemplo](examples/arrays-dinamicos.akdl) · [Validação](docs/testes/arrays.md)
 
+[Sprint 07 · REF](docs/SPRINT-07.md) · [Exemplo](examples/ref.akdl) · [Validação](docs/testes/ref.md)
+
 [CORE-004 · Literais hexadecimais e binários](docs/CORE-004-O4.md) · [Exemplo](examples/literals.akdl) · [Validação](docs/testes/literals.md)
 
 [CORE-004 · Atribuições compostas](docs/CORE-004-O3.md) · [Exemplo](examples/compound.akdl) · [Validação](docs/testes/compound.md)

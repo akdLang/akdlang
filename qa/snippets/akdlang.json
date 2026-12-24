@@ -264,5 +264,17 @@
       "$0"
     ],
     "description": "Array numérico de duas dimensões. O tamanho pode ser uma expressão Int"
+  },
+  "akdLang REF function": {
+    "prefix": [
+      "ref",
+      "REF"
+    ],
+    "body": [
+      "VOID Fcc_${1:NOME}(REF ${2|Int,Float,Double,Str|} \\$VR_${3:X}) ::",
+      "    $0",
+      "::EFcc"
+    ],
+    "description": "Função que altera a variável de quem chama. Use Fcc_NOME(REF variável);"
   }
 }
