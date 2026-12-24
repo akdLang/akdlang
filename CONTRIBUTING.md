@@ -32,6 +32,18 @@ Inclua casos positivos, negativos, de fronteira e de exceção conforme aplicabi
 
 É proibido remover, desabilitar ou alterar testes apenas para obter aprovação. Uma mudança legítima requer justificativa técnica, documentação e revisão do código e do oráculo. Não substitua o esperado pela saída obtida sem validação independente. Preserve os IDs e o histórico. Se uma alteração legítima mudar a identidade de uma verificação, documente a correspondência e submeta a atualização da validação à mesma revisão.
 
+## Como a revisão técnica acontece
+
+O projeto tem hoje um responsável e agentes de IA. Cada PR para `develop` ou `main` segue estes passos:
+
+1. **CI:** o workflow obrigatório passa na revisão que será integrada.
+2. **Revisão cruzada por IA:** um agente diferente do que escreveu o código revisa a última alteração. O PR registra qual revisão foi feita e o que ela encontrou.
+3. **Aprovação do responsável:** só ele autoriza o merge, por escrito no PR.
+
+**Revisão por IA não é revisão humana independente** e não pode ser apresentada como tal. A exigência de uma revisão humana independente, descrita acima, continua valendo. Quando ela não acontecer, o responsável precisa registrar a exceção no PR, com a revisão autorizada, como no [PR 60](https://github.com/thiagoalanjs/akade-lang/pull/60#issuecomment-8045767455).
+
+**Situação:** proposta da Sprint 10, pendente da aprovação do responsável.
+
 ## Documentação e evidências
 
 Siga os [critérios por caso](docs/testes/aceite.md). Cada combinação parametrizada precisa de ID de cenário e de caso, nome, objetivo, componente, pré-condições, entrada, fonte, parâmetros matemáticos, passos de reprodução, saída esperada, saída obtida, tolerância, status, referência ao teste, commit executado e evidência. Identifique um vazio intencional com o valor literal e a razão, por exemplo `stdin = ""` quando os dados estão no programa. Indique **não se aplica** com motivo quando necessário. Um campo ausente precisa ser corrigido antes da aprovação.
