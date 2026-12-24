@@ -242,6 +242,8 @@ rc=0
 "$tmp/akdlangc-cov" --check-editor "$tmp/modulos/main.akdl" < "$tmp/modulos/main.akdl" >qa-results/cobertura/module-invalid.log 2>&1 || rc=$?
 test "$rc" = 1
 grep -q '"token":"$VR_X".*"import":{"line":1,' qa-results/cobertura/module-invalid.log
+# Simulated failures: memory, files, network, components and invalid sources.
+./qa/test-falhas.sh "$tmp" --coverage > qa-results/cobertura/falhas.log 2>&1 || status=1
 (cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cp akdlangc.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
@@ -265,4 +267,6 @@ print('RUNTIME — runtime.c\n'+block.group(1))
 result['runtime']=block.group(1)
 (p/'resumo.json').write_text(json.dumps(result,indent=2))
 PY
+# Every source file, libraries included. The totals above do not change.
+python3 qa/cobertura-arquivos.py "$tmp" | tee qa-results/cobertura/arquivos.txt
 exit "$status"
