@@ -133,6 +133,8 @@ for log in RUN:
             continue
         if log == 'ampliada':
             number = int(re.match(r'PASS: LIB(\d+)/', label)[1])
+        elif 'FALHAS textos de terceiros' in label:
+            number = 446
         elif label.startswith('PASS FALHAS '):
             number = failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
