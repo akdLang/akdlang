@@ -14,6 +14,8 @@
 
 [Sprint 03 · DO/WHILE, SWITCH, BREAK e CONTINUE](docs/SPRINT-03.md) · [Exemplo](examples/controle-fluxo.akdl) · [Validação](docs/testes/controlflow.md)
 
+[Sprint 04 · ASSERT](docs/SPRINT-04.md) · [Exemplo](examples/assert.akdl) · [Validação](docs/testes/assert.md)
+
 [CORE-004 · Literais hexadecimais e binários](docs/CORE-004-O4.md) · [Exemplo](examples/literals.akdl) · [Validação](docs/testes/literals.md)
 
 [CORE-004 · Atribuições compostas](docs/CORE-004-O3.md) · [Exemplo](examples/compound.akdl) · [Validação](docs/testes/compound.md)

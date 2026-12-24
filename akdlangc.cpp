@@ -195,7 +195,7 @@ struct Compiler {
  }
  // Shared by DEFINITION, ENUM, STRUCT and the ENUM values: one namespace, one spelling.
  string newName(const string& kind){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
   const string& name=t[p].s;
   bool valid=!t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos;
@@ -866,6 +866,19 @@ struct Compiler {
   // The body runs at least once, but BREAK or CONTINUE can skip its ret.
   return returns&&!jumps;
  }
+ // Same condition as IF. The text is composed here, so a passing ASSERT costs
+ // only the test. The runtime call records the line of the statement.
+ void assertion(){
+  Ty x=expr();guard();truth(x);
+  int ok=a.label();a.jnz(ok);
+  string text="ASSERT falhou";
+  if(take(",")){
+   if(!t[p].literal||t[p].scalar>=0)err("ASSERT requer mensagem em texto literal");
+   if(!t[p].s.empty())text+=": "+t[p].s;
+   strlit(text);++p;
+  }else strlit(text);
+  need(";");rdi();rt(AK_ASSERT);a.mark(ok);
+ }
  // Literal of the exact SWITCH type. The Int sign is an operator, as in
  // expressions, so the magnitude is limited to INT64_MAX.
  int64_t caseConstant(Ty ty){
@@ -940,7 +953,7 @@ struct Compiler {
   return word(words);
  }
  bool simple(){
-  static const set<string> words={"Psh","Scn","ret","BREAK","CONTINUE","CONST"};
+  static const set<string> words={"Psh","Scn","ret","BREAK","CONTINUE","CONST","ASSERT"};
   return word(words);
  }
  // Parse unreachable statements too. WHILE and FOR may execute zero times.
@@ -974,6 +987,7 @@ struct Compiler {
   if(take("DO")){need("::");return doLoop();}
   if(take("SWITCH"))return switchBody();
   if(is("BREAK")||is("CONTINUE")){loopJump();return false;}
+  if(take("ASSERT")){assertion();return false;}
   if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(x>=ENUM)err(string("Psh nao imprime ")+(isLive(x)?"LIVE STRUCT: ":isStruct(x)?"STRUCT: ":"ENUM: ")+tyName(x));rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
   if(take("Scn")){need("<<");do{auto v=field(writable(varIdent()));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
    a.emit({0x50});

@@ -126,3 +126,8 @@ PASS: LIVE STRUCT field semicolon
 PASS: LIVE STRUCT field completion and navigation
 PASS: LIVE STRUCT reference in native debug preview
 PASS akdLang live struct
+PASS: ASSERT valid
+PASS: ASSERT message
+PASS: ASSERT semicolon
+PASS: ASSERT failure linked in run and debug
+PASS akdLang assert

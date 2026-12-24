@@ -222,6 +222,7 @@ uint64_t ak_enum_str(uint64_t ordinal,const char* names){
  while(ordinal--)names+=strlen(names)+1;
  return (uintptr_t)names;
 }
+uint64_t ak_assert(const char*s){fail(s);return 0;}
 uint64_t ak_text(const char*s,uint64_t n){if(fwrite(s,1,n,stdout)!=n)fail("erro de escrita");return 0;}
 uint64_t ak_input(uint64_t type){char s[256],*end;fflush(stdout);if(scanf("%255s",s)!=1)fail("entrada ausente");if(strlen(s)==255)fail("entrada muito longa");errno=0;if(type==0){long long x=strtoll(s,&end,10);if(errno||end==s||*end)fail("entrada Int invalida");return (uint64_t)x;}double x=type==1?(double)strtof(s,&end):strtod(s,&end);if(errno||end==s||*end||!isfinite(x))fail("entrada decimal invalida");return bits(x);}
 typedef uint64_t (*FluxFn)(uint64_t);

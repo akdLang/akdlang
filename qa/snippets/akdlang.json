@@ -242,5 +242,16 @@
       "$0"
     ],
     "description": "Estrutura compartilhada por referência, antes das funções"
+  },
+  "akdLang assert": {
+    "prefix": [
+      "assert",
+      "ASSERT"
+    ],
+    "body": [
+      "ASSERT ${1:1 == 1}, \"${2:mensagem}\";",
+      "$0"
+    ],
+    "description": "Encerra o programa se a condição for falsa"
   }
 }
