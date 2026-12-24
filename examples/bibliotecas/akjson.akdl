@@ -1,0 +1,14 @@
+// AKJSON: lê, altera e grava um documento.
+CALL_LIB AKJSON;
+
+Int Fcc_MAIN() ::
+    Json $VR_PEDIDO = Fcc_JSONPARSE("{\"cliente\":\"Ana\",\"itens\":[{\"nome\":\"café\",\"qtd\":2}]}");
+    IF $VR_PEDIDO == NULL ::
+        Psh >> Fcc_JSONERR() \L;
+        ret 1;
+    ::EIF
+    Psh >> Fcc_JSONTEXT(Fcc_JSONFIND($VR_PEDIDO, "/itens/0/nome")) \L;
+    Fcc_JSONSET($VR_PEDIDO, "pago", Fcc_JSONFROMBOOL(TRUE));
+    Psh >> Fcc_JSONSTR($VR_PEDIDO) \L;
+    ret 0;
+::EFcc

@@ -2071,5 +2071,1379 @@
       "File Arquivo"
     ],
     "description": "Entrega ao sistema os dados pendentes"
+  },
+  {
+    "name": "Fcc_JSONPARSE",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Documento do texto, ou NULL se for inválido"
+  },
+  {
+    "name": "Fcc_JSONVALID",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se o texto é JSON válido"
+  },
+  {
+    "name": "Fcc_JSONERR",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [],
+    "description": "Linha, coluna e motivo da última falha"
+  },
+  {
+    "name": "Fcc_JSONSTR",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Documento"
+    ],
+    "description": "Texto JSON compacto"
+  },
+  {
+    "name": "Fcc_JSONPRETTY",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Documento",
+      "Int Recuo"
+    ],
+    "description": "Texto JSON com recuo"
+  },
+  {
+    "name": "Fcc_JSONOBJECT",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [],
+    "description": "Objeto vazio"
+  },
+  {
+    "name": "Fcc_JSONARRAY",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [],
+    "description": "Array vazio"
+  },
+  {
+    "name": "Fcc_JSONNULL",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [],
+    "description": "Valor null"
+  },
+  {
+    "name": "Fcc_JSONFROMSTR",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Valor de texto"
+  },
+  {
+    "name": "Fcc_JSONFROMINT",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Int Valor"
+    ],
+    "description": "Valor inteiro"
+  },
+  {
+    "name": "Fcc_JSONFROMDOUBLE",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Valor real finito"
+  },
+  {
+    "name": "Fcc_JSONFROMBOOL",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Bool Valor"
+    ],
+    "description": "Valor booleano"
+  },
+  {
+    "name": "Fcc_JSONTYPE",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "null, bool, int, double, string, array ou object"
+  },
+  {
+    "name": "Fcc_JSONISNULL",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Informa se é null ou ausente"
+  },
+  {
+    "name": "Fcc_JSONTEXT",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Conteúdo de um texto"
+  },
+  {
+    "name": "Fcc_JSONINT",
+    "lib": "AKJSON",
+    "ret": "Int",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Conteúdo de um inteiro"
+  },
+  {
+    "name": "Fcc_JSONDOUBLE",
+    "lib": "AKJSON",
+    "ret": "Double",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Conteúdo de um número"
+  },
+  {
+    "name": "Fcc_JSONBOOL",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Conteúdo de um booleano"
+  },
+  {
+    "name": "Fcc_JSONLEN",
+    "lib": "AKJSON",
+    "ret": "Int",
+    "args": [
+      "Json Valor"
+    ],
+    "description": "Quantidade de itens ou propriedades"
+  },
+  {
+    "name": "Fcc_JSONHAS",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Objeto",
+      "Str Nome"
+    ],
+    "description": "Informa se a propriedade existe"
+  },
+  {
+    "name": "Fcc_JSONGET",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Json Objeto",
+      "Str Nome"
+    ],
+    "description": "Cópia da propriedade, ou NULL se não existir"
+  },
+  {
+    "name": "Fcc_JSONAT",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Json Array",
+      "Int Indice"
+    ],
+    "description": "Cópia do item"
+  },
+  {
+    "name": "Fcc_JSONKEY",
+    "lib": "AKJSON",
+    "ret": "Str",
+    "args": [
+      "Json Objeto",
+      "Int Indice"
+    ],
+    "description": "Nome da propriedade na posição"
+  },
+  {
+    "name": "Fcc_JSONFIND",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Json Documento",
+      "Str Caminho"
+    ],
+    "description": "Cópia da parte indicada por um caminho /nome/0 (RFC 6901), ou NULL"
+  },
+  {
+    "name": "Fcc_JSONSET",
+    "lib": "AKJSON",
+    "ret": "VOID",
+    "args": [
+      "Json Objeto",
+      "Str Nome",
+      "Json Valor"
+    ],
+    "description": "Cria ou altera uma propriedade"
+  },
+  {
+    "name": "Fcc_JSONDELETE",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Objeto",
+      "Str Nome"
+    ],
+    "description": "Remove uma propriedade"
+  },
+  {
+    "name": "Fcc_JSONPUSH",
+    "lib": "AKJSON",
+    "ret": "VOID",
+    "args": [
+      "Json Array",
+      "Json Valor"
+    ],
+    "description": "Acrescenta um item ao fim"
+  },
+  {
+    "name": "Fcc_JSONPUT",
+    "lib": "AKJSON",
+    "ret": "VOID",
+    "args": [
+      "Json Array",
+      "Int Indice",
+      "Json Valor"
+    ],
+    "description": "Troca um item"
+  },
+  {
+    "name": "Fcc_JSONREMOVE",
+    "lib": "AKJSON",
+    "ret": "VOID",
+    "args": [
+      "Json Array",
+      "Int Indice"
+    ],
+    "description": "Remove um item"
+  },
+  {
+    "name": "Fcc_JSONEQUAL",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json A",
+      "Json B"
+    ],
+    "description": "Compara os valores. A ordem das propriedades não importa"
+  },
+  {
+    "name": "Fcc_JSONREAD",
+    "lib": "AKJSON",
+    "ret": "Json",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Lê um documento, ou NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_JSONWRITE",
+    "lib": "AKJSON",
+    "ret": "Bool",
+    "args": [
+      "Json Documento",
+      "Str Caminho"
+    ],
+    "description": "Grava o documento com recuo"
+  },
+  {
+    "name": "Fcc_CSVPARSE",
+    "lib": "AKCSV",
+    "ret": "Csv",
+    "args": [
+      "Str Texto",
+      "Str Separador",
+      "Bool Cabecalho"
+    ],
+    "description": "Tabela do texto, ou NULL se for inválido"
+  },
+  {
+    "name": "Fcc_CSVREAD",
+    "lib": "AKCSV",
+    "ret": "Csv",
+    "args": [
+      "Str Caminho",
+      "Str Separador",
+      "Bool Cabecalho"
+    ],
+    "description": "Lê uma tabela, ou NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_CSVERR",
+    "lib": "AKCSV",
+    "ret": "Str",
+    "args": [],
+    "description": "Linha e motivo da última falha"
+  },
+  {
+    "name": "Fcc_CSVNEW",
+    "lib": "AKCSV",
+    "ret": "Csv",
+    "args": [
+      "Int Colunas"
+    ],
+    "description": "Tabela vazia"
+  },
+  {
+    "name": "Fcc_CSVSTR",
+    "lib": "AKCSV",
+    "ret": "Str",
+    "args": [
+      "Csv Tabela",
+      "Str Separador"
+    ],
+    "description": "Texto CSV, com aspas onde necessário"
+  },
+  {
+    "name": "Fcc_CSVWRITE",
+    "lib": "AKCSV",
+    "ret": "Bool",
+    "args": [
+      "Csv Tabela",
+      "Str Caminho",
+      "Str Separador"
+    ],
+    "description": "Grava a tabela"
+  },
+  {
+    "name": "Fcc_CSVROWS",
+    "lib": "AKCSV",
+    "ret": "Int",
+    "args": [
+      "Csv Tabela"
+    ],
+    "description": "Quantidade de linhas, sem o cabeçalho"
+  },
+  {
+    "name": "Fcc_CSVCOLS",
+    "lib": "AKCSV",
+    "ret": "Int",
+    "args": [
+      "Csv Tabela"
+    ],
+    "description": "Quantidade de colunas"
+  },
+  {
+    "name": "Fcc_CSVADDROW",
+    "lib": "AKCSV",
+    "ret": "VOID",
+    "args": [
+      "Csv Tabela"
+    ],
+    "description": "Acrescenta uma linha vazia"
+  },
+  {
+    "name": "Fcc_CSVCELL",
+    "lib": "AKCSV",
+    "ret": "Str",
+    "args": [
+      "Csv Tabela",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Texto da célula"
+  },
+  {
+    "name": "Fcc_CSVSETCELL",
+    "lib": "AKCSV",
+    "ret": "VOID",
+    "args": [
+      "Csv Tabela",
+      "Int Linha",
+      "Int Coluna",
+      "Str Texto"
+    ],
+    "description": "Altera a célula"
+  },
+  {
+    "name": "Fcc_CSVHEADER",
+    "lib": "AKCSV",
+    "ret": "Str",
+    "args": [
+      "Csv Tabela",
+      "Int Coluna"
+    ],
+    "description": "Nome da coluna"
+  },
+  {
+    "name": "Fcc_CSVSETHEADER",
+    "lib": "AKCSV",
+    "ret": "VOID",
+    "args": [
+      "Csv Tabela",
+      "Int Coluna",
+      "Str Nome"
+    ],
+    "description": "Altera o nome da coluna"
+  },
+  {
+    "name": "Fcc_CSVCOLUMN",
+    "lib": "AKCSV",
+    "ret": "Int",
+    "args": [
+      "Csv Tabela",
+      "Str Nome"
+    ],
+    "description": "Posição da coluna com o nome, ou -1"
+  },
+  {
+    "name": "Fcc_CSVINT",
+    "lib": "AKCSV",
+    "ret": "Int",
+    "args": [
+      "Csv Tabela",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula como Int"
+  },
+  {
+    "name": "Fcc_CSVDOUBLE",
+    "lib": "AKCSV",
+    "ret": "Double",
+    "args": [
+      "Csv Tabela",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula como Double"
+  },
+  {
+    "name": "Fcc_CSVVECTOR",
+    "lib": "AKCSV",
+    "ret": "Vector",
+    "args": [
+      "Csv Tabela",
+      "Int Coluna"
+    ],
+    "description": "Coluna numérica como Vector, para a AKSTAT"
+  },
+  {
+    "name": "Fcc_OSNAME",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Nome do sistema operacional"
+  },
+  {
+    "name": "Fcc_OSVERSION",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Versão do núcleo"
+  },
+  {
+    "name": "Fcc_OSARCH",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Arquitetura da máquina"
+  },
+  {
+    "name": "Fcc_HOSTNAME",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Nome da máquina"
+  },
+  {
+    "name": "Fcc_CPUCOUNT",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Processadores ativos"
+  },
+  {
+    "name": "Fcc_PAGESIZE",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Bytes de uma página de memória"
+  },
+  {
+    "name": "Fcc_MEMTOTAL",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Bytes de memória da máquina"
+  },
+  {
+    "name": "Fcc_MEMFREE",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Bytes de memória disponíveis"
+  },
+  {
+    "name": "Fcc_MEMUSED",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Bytes de memória do programa"
+  },
+  {
+    "name": "Fcc_DISKFREE",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Bytes livres no disco do caminho, ou -1"
+  },
+  {
+    "name": "Fcc_UPTIME",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Segundos desde o início da máquina"
+  },
+  {
+    "name": "Fcc_CPUTIME",
+    "lib": "AKSYS",
+    "ret": "Double",
+    "args": [],
+    "description": "Segundos de processador usados pelo programa"
+  },
+  {
+    "name": "Fcc_PID",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Número do processo"
+  },
+  {
+    "name": "Fcc_PARENTPID",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Número do processo pai"
+  },
+  {
+    "name": "Fcc_USERID",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Número do usuário"
+  },
+  {
+    "name": "Fcc_PROGRAMPATH",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Caminho do programa"
+  },
+  {
+    "name": "Fcc_ARGCOUNT",
+    "lib": "AKSYS",
+    "ret": "Int",
+    "args": [],
+    "description": "Quantidade de argumentos, sem o nome do programa"
+  },
+  {
+    "name": "Fcc_ARG",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [
+      "Int Indice"
+    ],
+    "description": "Argumento na posição, a partir de 0"
+  },
+  {
+    "name": "Fcc_HASENV",
+    "lib": "AKSYS",
+    "ret": "Bool",
+    "args": [
+      "Str Nome"
+    ],
+    "description": "Informa se a variável de ambiente existe"
+  },
+  {
+    "name": "Fcc_ENV",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [
+      "Str Nome"
+    ],
+    "description": "Variável de ambiente, ou texto vazio"
+  },
+  {
+    "name": "Fcc_SETENV",
+    "lib": "AKSYS",
+    "ret": "Bool",
+    "args": [
+      "Str Nome",
+      "Str Valor"
+    ],
+    "description": "Altera a variável só neste programa"
+  },
+  {
+    "name": "Fcc_CWD",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Pasta atual"
+  },
+  {
+    "name": "Fcc_CHDIR",
+    "lib": "AKSYS",
+    "ret": "Bool",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Muda a pasta atual"
+  },
+  {
+    "name": "Fcc_SYSERR",
+    "lib": "AKSYS",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
+    "name": "Fcc_REGEXVALID",
+    "lib": "AKREGEX",
+    "ret": "Bool",
+    "args": [
+      "Str Expressao"
+    ],
+    "description": "Informa se a expressão é válida"
+  },
+  {
+    "name": "Fcc_REGEXERR",
+    "lib": "AKREGEX",
+    "ret": "Str",
+    "args": [],
+    "description": "Posição e motivo da última expressão inválida"
+  },
+  {
+    "name": "Fcc_REGEXTEST",
+    "lib": "AKREGEX",
+    "ret": "Bool",
+    "args": [
+      "Str Expressao",
+      "Str Texto"
+    ],
+    "description": "Informa se a expressão ocorre no texto"
+  },
+  {
+    "name": "Fcc_REGEXMATCH",
+    "lib": "AKREGEX",
+    "ret": "Bool",
+    "args": [
+      "Str Expressao",
+      "Str Texto"
+    ],
+    "description": "Informa se a expressão descreve o texto inteiro"
+  },
+  {
+    "name": "Fcc_REGEXFIND",
+    "lib": "AKREGEX",
+    "ret": "Int",
+    "args": [
+      "Str Expressao",
+      "Str Texto",
+      "Int Inicio"
+    ],
+    "description": "Posição da primeira ocorrência, ou -1"
+  },
+  {
+    "name": "Fcc_REGEXGROUPS",
+    "lib": "AKREGEX",
+    "ret": "StrList",
+    "args": [
+      "Str Expressao",
+      "Str Texto"
+    ],
+    "description": "Ocorrência inteira e seus grupos, ou NULL"
+  },
+  {
+    "name": "Fcc_REGEXALL",
+    "lib": "AKREGEX",
+    "ret": "StrList",
+    "args": [
+      "Str Expressao",
+      "Str Texto"
+    ],
+    "description": "Todas as ocorrências"
+  },
+  {
+    "name": "Fcc_REGEXREPLACE",
+    "lib": "AKREGEX",
+    "ret": "Str",
+    "args": [
+      "Str Expressao",
+      "Str Texto",
+      "Str Novo"
+    ],
+    "description": "Substitui as ocorrências. $1 é o primeiro grupo e $$ um cifrão"
+  },
+  {
+    "name": "Fcc_SHA256",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "SHA-256 do texto, em hexadecimal"
+  },
+  {
+    "name": "Fcc_SHA512",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "SHA-512 do texto, em hexadecimal"
+  },
+  {
+    "name": "Fcc_SHA256HEX",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Hex"
+    ],
+    "description": "SHA-256 de bytes em hexadecimal"
+  },
+  {
+    "name": "Fcc_SHA256FILE",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "SHA-256 de um arquivo, ou texto vazio em caso de falha"
+  },
+  {
+    "name": "Fcc_HMACSHA256",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str Texto"
+    ],
+    "description": "HMAC-SHA-256"
+  },
+  {
+    "name": "Fcc_HMACSHA512",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str Texto"
+    ],
+    "description": "HMAC-SHA-512"
+  },
+  {
+    "name": "Fcc_RANDOMHEX",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Int Bytes"
+    ],
+    "description": "Bytes aleatórios seguros, em hexadecimal"
+  },
+  {
+    "name": "Fcc_PBKDF2",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Senha",
+      "Str SalHex",
+      "Int Iteracoes",
+      "Int Bytes"
+    ],
+    "description": "Chave derivada com PBKDF2-HMAC-SHA-256"
+  },
+  {
+    "name": "Fcc_SCRYPT",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str Senha",
+      "Str SalHex",
+      "Int N",
+      "Int R",
+      "Int P",
+      "Int Bytes"
+    ],
+    "description": "Chave derivada com scrypt"
+  },
+  {
+    "name": "Fcc_HKDF",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str SalHex",
+      "Str Contexto",
+      "Int Bytes"
+    ],
+    "description": "Chave derivada com HKDF-SHA-256"
+  },
+  {
+    "name": "Fcc_AESENCRYPT",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str Texto",
+      "Str Contexto"
+    ],
+    "description": "AES-GCM com nonce aleatório: nonce, dados e autenticação em hexadecimal"
+  },
+  {
+    "name": "Fcc_AESVERIFY",
+    "lib": "AKCRYPTO",
+    "ret": "Bool",
+    "args": [
+      "Str ChaveHex",
+      "Str Cifrado",
+      "Str Contexto"
+    ],
+    "description": "Informa se chave, dados e contexto conferem"
+  },
+  {
+    "name": "Fcc_AESDECRYPT",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [
+      "Str ChaveHex",
+      "Str Cifrado",
+      "Str Contexto"
+    ],
+    "description": "Texto original. Para o programa se a autenticação falhar"
+  },
+  {
+    "name": "Fcc_HASHEQUAL",
+    "lib": "AKCRYPTO",
+    "ret": "Bool",
+    "args": [
+      "Str A",
+      "Str B"
+    ],
+    "description": "Compara resumos em tempo constante"
+  },
+  {
+    "name": "Fcc_CRYPTOERR",
+    "lib": "AKCRYPTO",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
+    "name": "Fcc_DBOPEN",
+    "lib": "AKDB",
+    "ret": "Database",
+    "args": [
+      "Str Banco",
+      "Str Conexao",
+      "Int Milissegundos"
+    ],
+    "description": "Abre sqlite, postgresql, mysql, mariadb, mongodb ou redis. NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_DBCLOSE",
+    "lib": "AKDB",
+    "ret": "VOID",
+    "args": [
+      "Database Banco"
+    ],
+    "description": "Fecha a conexão e desfaz a transação aberta"
+  },
+  {
+    "name": "Fcc_DBAVAILABLE",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "Str Banco"
+    ],
+    "description": "Informa se o cliente do banco está instalado"
+  },
+  {
+    "name": "Fcc_DBERR",
+    "lib": "AKDB",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
+    "name": "Fcc_DBEXEC",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "Database Banco",
+      "Str Sql",
+      "Json Parametros"
+    ],
+    "description": "Executa um comando SQL e devolve as linhas alteradas, ou -1"
+  },
+  {
+    "name": "Fcc_DBQUERY",
+    "lib": "AKDB",
+    "ret": "DbResult",
+    "args": [
+      "Database Banco",
+      "Str Sql",
+      "Json Parametros"
+    ],
+    "description": "Executa uma consulta SQL, ou devolve NULL"
+  },
+  {
+    "name": "Fcc_DBCOMMAND",
+    "lib": "AKDB",
+    "ret": "Json",
+    "args": [
+      "Database Banco",
+      "Json Comando"
+    ],
+    "description": "Comando MongoDB em objeto ou Redis em array, ou NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_DBBEGIN",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "Database Banco"
+    ],
+    "description": "Inicia uma transação"
+  },
+  {
+    "name": "Fcc_DBCOMMIT",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "Database Banco"
+    ],
+    "description": "Confirma a transação"
+  },
+  {
+    "name": "Fcc_DBROLLBACK",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "Database Banco"
+    ],
+    "description": "Desfaz a transação"
+  },
+  {
+    "name": "Fcc_DBROWS",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "DbResult Resultado"
+    ],
+    "description": "Quantidade de linhas"
+  },
+  {
+    "name": "Fcc_DBCOLS",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "DbResult Resultado"
+    ],
+    "description": "Quantidade de colunas"
+  },
+  {
+    "name": "Fcc_DBCOLNAME",
+    "lib": "AKDB",
+    "ret": "Str",
+    "args": [
+      "DbResult Resultado",
+      "Int Coluna"
+    ],
+    "description": "Nome da coluna"
+  },
+  {
+    "name": "Fcc_DBCOLUMN",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "DbResult Resultado",
+      "Str Nome"
+    ],
+    "description": "Posição da coluna com o nome, ou -1"
+  },
+  {
+    "name": "Fcc_DBISNULL",
+    "lib": "AKDB",
+    "ret": "Bool",
+    "args": [
+      "DbResult Resultado",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Informa se a célula é NULL"
+  },
+  {
+    "name": "Fcc_DBTEXT",
+    "lib": "AKDB",
+    "ret": "Str",
+    "args": [
+      "DbResult Resultado",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula como texto"
+  },
+  {
+    "name": "Fcc_DBINT",
+    "lib": "AKDB",
+    "ret": "Int",
+    "args": [
+      "DbResult Resultado",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula inteira"
+  },
+  {
+    "name": "Fcc_DBDOUBLE",
+    "lib": "AKDB",
+    "ret": "Double",
+    "args": [
+      "DbResult Resultado",
+      "Int Linha",
+      "Int Coluna"
+    ],
+    "description": "Célula numérica"
+  },
+  {
+    "name": "Fcc_DBJSON",
+    "lib": "AKDB",
+    "ret": "Json",
+    "args": [
+      "DbResult Resultado"
+    ],
+    "description": "Array com um objeto por linha"
+  },
+  {
+    "name": "Fcc_NETERR",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
+    "name": "Fcc_TCPCONNECT",
+    "lib": "AKNET",
+    "ret": "Socket",
+    "args": [
+      "Str Servidor",
+      "Int Porta",
+      "Int Milissegundos"
+    ],
+    "description": "Conecta por IPv4 ou IPv6, ou devolve NULL"
+  },
+  {
+    "name": "Fcc_TCPLISTEN",
+    "lib": "AKNET",
+    "ret": "Socket",
+    "args": [
+      "Str Endereco",
+      "Int Porta",
+      "Int Milissegundos"
+    ],
+    "description": "Abre um servidor. A porta 0 escolhe uma livre"
+  },
+  {
+    "name": "Fcc_TCPACCEPT",
+    "lib": "AKNET",
+    "ret": "Socket",
+    "args": [
+      "Socket Servidor"
+    ],
+    "description": "Espera um cliente, ou devolve NULL"
+  },
+  {
+    "name": "Fcc_NETSEND",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Socket Conexao",
+      "Str Texto"
+    ],
+    "description": "Envia o texto inteiro"
+  },
+  {
+    "name": "Fcc_NETRECV",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Socket Conexao",
+      "Int Limite"
+    ],
+    "description": "Recebe o que chegou. Texto vazio no fim ou em caso de falha"
+  },
+  {
+    "name": "Fcc_NETRECVLINE",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Socket Conexao",
+      "Int Limite"
+    ],
+    "description": "Recebe uma linha sem o fim de linha"
+  },
+  {
+    "name": "Fcc_NETSENDBYTES",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Socket Conexao",
+      "Int[] Bytes",
+      "Int Quantidade"
+    ],
+    "description": "Envia os primeiros bytes do array Int"
+  },
+  {
+    "name": "Fcc_NETRECVBYTES",
+    "lib": "AKNET",
+    "ret": "Int",
+    "args": [
+      "Socket Conexao",
+      "Int[] Bytes"
+    ],
+    "description": "Recebe bytes no array Int. Devolve a quantidade, 0 no fim ou -1"
+  },
+  {
+    "name": "Fcc_NETEOF",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Socket Conexao"
+    ],
+    "description": "Informa se o outro lado encerrou"
+  },
+  {
+    "name": "Fcc_NETTIMEOUT",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Socket Socket",
+      "Int Milissegundos"
+    ],
+    "description": "Altera o tempo limite"
+  },
+  {
+    "name": "Fcc_NETPORT",
+    "lib": "AKNET",
+    "ret": "Int",
+    "args": [
+      "Socket Socket"
+    ],
+    "description": "Porta local"
+  },
+  {
+    "name": "Fcc_NETPEER",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Socket Socket"
+    ],
+    "description": "Endereço e porta do outro lado"
+  },
+  {
+    "name": "Fcc_NETCLOSE",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Socket Socket"
+    ],
+    "description": "Fecha o socket"
+  },
+  {
+    "name": "Fcc_UDPOPEN",
+    "lib": "AKNET",
+    "ret": "Socket",
+    "args": [
+      "Str Endereco",
+      "Int Porta",
+      "Int Milissegundos"
+    ],
+    "description": "Abre um socket UDP. A porta 0 escolhe uma livre"
+  },
+  {
+    "name": "Fcc_UDPSEND",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Socket Socket",
+      "Str Servidor",
+      "Int Porta",
+      "Str Texto"
+    ],
+    "description": "Envia um datagrama"
+  },
+  {
+    "name": "Fcc_UDPRECV",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Socket Socket"
+    ],
+    "description": "Recebe um datagrama. Fcc_NETERR fica vazio se não houve falha e Fcc_NETPEER tem o remetente"
+  },
+  {
+    "name": "Fcc_DNSLOOKUP",
+    "lib": "AKNET",
+    "ret": "StrList",
+    "args": [
+      "Str Nome"
+    ],
+    "description": "Endereços do nome, ou NULL"
+  },
+  {
+    "name": "Fcc_ISIPV4",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se é um endereço IPv4"
+  },
+  {
+    "name": "Fcc_ISIPV6",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Informa se é um endereço IPv6"
+  },
+  {
+    "name": "Fcc_HTTPREQUEST",
+    "lib": "AKNET",
+    "ret": "HttpResponse",
+    "args": [
+      "Str Metodo",
+      "Str Url",
+      "Json Cabecalhos",
+      "Str Corpo",
+      "Int Milissegundos"
+    ],
+    "description": "Requisição HTTP ou HTTPS, ou NULL em caso de falha"
+  },
+  {
+    "name": "Fcc_HTTPGET",
+    "lib": "AKNET",
+    "ret": "HttpResponse",
+    "args": [
+      "Str Url",
+      "Int Milissegundos"
+    ],
+    "description": "GET sem cabeçalhos próprios"
+  },
+  {
+    "name": "Fcc_HTTPSTATUS",
+    "lib": "AKNET",
+    "ret": "Int",
+    "args": [
+      "HttpResponse Resposta"
+    ],
+    "description": "Código da resposta"
+  },
+  {
+    "name": "Fcc_HTTPSIZE",
+    "lib": "AKNET",
+    "ret": "Int",
+    "args": [
+      "HttpResponse Resposta"
+    ],
+    "description": "Bytes do corpo"
+  },
+  {
+    "name": "Fcc_HTTPBODY",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "HttpResponse Resposta"
+    ],
+    "description": "Corpo como texto"
+  },
+  {
+    "name": "Fcc_HTTPJSON",
+    "lib": "AKNET",
+    "ret": "Json",
+    "args": [
+      "HttpResponse Resposta"
+    ],
+    "description": "Corpo como Json, ou NULL se for inválido"
+  },
+  {
+    "name": "Fcc_HTTPHEADER",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "HttpResponse Resposta",
+      "Str Nome"
+    ],
+    "description": "Cabeçalho da resposta, ou texto vazio"
+  },
+  {
+    "name": "Fcc_HTTPSAVE",
+    "lib": "AKNET",
+    "ret": "Bool",
+    "args": [
+      "HttpResponse Resposta",
+      "Str Caminho"
+    ],
+    "description": "Grava o corpo, também binário"
+  },
+  {
+    "name": "Fcc_HTTPLIMIT",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Int Bytes"
+    ],
+    "description": "Tamanho máximo das próximas respostas. O inicial é 16 MiB"
+  },
+  {
+    "name": "Fcc_HTTPREDIRECTS",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Int Quantidade"
+    ],
+    "description": "Redirecionamentos seguidos nas próximas requisições. O inicial é 0"
+  },
+  {
+    "name": "Fcc_HTTPCA",
+    "lib": "AKNET",
+    "ret": "VOID",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Arquivo PEM com as autoridades aceitas, ou vazio para as do sistema"
+  },
+  {
+    "name": "Fcc_URLENCODE",
+    "lib": "AKNET",
+    "ret": "Str",
+    "args": [
+      "Str Texto"
+    ],
+    "description": "Texto codificado para uma URL"
   }
 ]

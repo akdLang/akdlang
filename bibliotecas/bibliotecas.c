@@ -2,6 +2,8 @@
    function, with its signature. Each one receives the address of its first
    argument; A(i) is the word i, counted from the first. An array occupies four
    words. Results are one word. */
+#include <sys/utsname.h>
+#include <sys/statvfs.h>
 #include <ctype.h>
 #include <dirent.h>
 #include <fcntl.h>
@@ -180,6 +182,9 @@ static uint64_t finite_out(Mat*m,const char*lib){for(size_t i=0;i<m->r*m->c;i++)
 #include "akformat.c"
 #include "aktime.c"
 #include "akfile.c"
+#include "akjson.c"
+#include "akcsv.c"
+#include "aksys.c"
 
 typedef struct { uint64_t (*function)(const uint64_t*); const char *ret,*args; } LibEntry;
 static const LibEntry lib_table[]={

@@ -1,11 +1,11 @@
 # Bibliotecas da akdLang
 
-São 14. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcadas com ● são da Sprint 09, assim como a expansão da AKFILE.
+São 21. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcadas com ● são da Sprint 09, assim como a expansão da AKFILE.
 
 | Área | Bibliotecas |
 |---|---|
-| Texto e dados | [AKSTR](AKSTR.md) ● · [AKCONVERT](AKCONVERT.md) ● · [AKFORMAT](AKFORMAT.md) ● |
-| Sistema e comunicação | [AKFILE](AKFILE.md) · [AKTIME](AKTIME.md) ● |
+| Texto e dados | [AKSTR](AKSTR.md) ● · [AKCONVERT](AKCONVERT.md) ● · [AKFORMAT](AKFORMAT.md) ● · [AKJSON](AKJSON.md) ● · [AKCSV](AKCSV.md) ● · [AKREGEX](AKREGEX.md) ● |
+| Sistema e comunicação | [AKFILE](AKFILE.md) · [AKTIME](AKTIME.md) ● · [AKSYS](AKSYS.md) ● · [AKDB](AKDB.md) ● · [AKNET](AKNET.md) ● · [AKCRYPTO](AKCRYPTO.md) ● |
 | Matemática | [AKMATH](AKMATH.md) · [AKTRIX](AKTRIX.md) · [AKSOLVER](AKSOLVER.md) · [AKFLUX](AKFLUX.md) · [AKMAG](AKMAG.md) · [AKCOMPLEX](AKCOMPLEX.md) · [AKSTAT](AKSTAT.md) · [AKPROB](AKPROB.md) · [AKRAND](AKRAND.md) |
 
 ## Convenções das bibliotecas novas
@@ -13,7 +13,24 @@ São 14. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcada
 - **Erro de programação** (índice fora dos limites, argumento sem sentido) termina o programa com mensagem e linha, como no resto da linguagem.
 - **Falha que depende do ambiente ou dos dados** (arquivo ausente, JSON inválido, banco fora do ar) devolve `NULL`, `FALSE`, -1 ou texto vazio. A função terminada em `ERR` diz o motivo.
 - Ângulos são em radianos.
-- `StrList` é um tipo da AKSTR. O nome só existe em um arquivo que importa uma delas.
-- Esses objetos são liberados pelo coletor. Juntos, têm limite de 256 MiB.
+- `Csv`, `Database`, `DbResult`, `HttpResponse`, `Json`, `Socket` e `StrList` são tipos das bibliotecas. O nome só existe em um arquivo que importa uma delas.
+- Esses objetos são liberados pelo coletor. Juntos, têm limite de 256 MiB. Feche conexões com `DBCLOSE` e `NETCLOSE` para não depender da coleta.
 - Um callback é o nome de uma função do programa ou um parâmetro FBACK.
-- Matrix e Vector têm até 8.192 elementos. Esse limite é anterior.
+- Matrix e Vector têm até 8.192 elementos. Esse limite é anterior e vale para `CSVVECTOR`.
+
+## Dependências na execução
+
+Um programa que não usa as bibliotecas desta tabela continua estático e independente. Os demais são ligados à glibc do sistema e carregam o componente no primeiro uso. Se ele faltar, o programa informa o arquivo e o pacote que o instala.
+
+| Biblioteca | Componente | Pacote no Ubuntu 24.04 | Licença |
+|---|---|---|---|
+| AKREGEX | PCRE2 10 | `libpcre2-8-0` | BSD de 3 cláusulas |
+| AKCRYPTO | OpenSSL 3 | `libssl3t64` | Apache 2.0 |
+| AKNET, só HTTP e `URLENCODE` | libcurl 7.85 ou mais novo | `libcurl4t64` | curl, semelhante à MIT |
+| AKDB, SQLite | SQLite 3 | `libsqlite3-0` | Domínio público |
+| AKDB, PostgreSQL | libpq | `libpq5` | PostgreSQL |
+| AKDB, MySQL e MariaDB | MariaDB Connector/C 3 | `libmariadb3` | LGPL 2.1 |
+| AKDB, MongoDB | libmongoc e libbson 1 | `libmongoc-1.0-0t64` | Apache 2.0 |
+| AKDB, Redis | hiredis 1 | `libhiredis1.1.0` | BSD de 3 cláusulas |
+
+Nenhum desses componentes é distribuído com a akdLang nem ligado ao programa. As versões usadas nos testes e a avaliação estão na [Sprint 09](../SPRINT-09.md#dependências).

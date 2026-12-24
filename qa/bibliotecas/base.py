@@ -39,3 +39,8 @@ def forms(case, group, libs):
         case(f'LIB{group}', name, code, lib=header, extra=extra, compile_error=True, rc=1, err=err)
 
     return body, show, close, near, stops, rejects
+
+
+def hidden(case, group, name, lib, code, expected, files, err=None, stub='int falta(void); int usa(void) { return falta(); }\n'):
+    """A program that finds, in place of each component, a library that does not load."""
+    case(f'LIB{group}', name, source=f'// LD_LIBRARY_PATH=.\nCALL_LIB {lib};\nInt Fcc_MAIN() ::\n {code}\n ret 0;\n::EFcc\n', expected=expected, err=err, rc=2 if err else 0, native={file: stub for file in files.split()})

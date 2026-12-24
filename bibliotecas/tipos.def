@@ -1,3 +1,10 @@
 /* Objects that libraries create: name in alphabetical order, letter used in
    the signatures and the libraries that make the name visible. */
-OBJETO(StrList,'L',"AKSTR")
+OBJETO(Csv,'T',"AKCSV")
+OBJETO(Database,'X',"AKDB")
+OBJETO(DbResult,'R',"AKDB")
+OBJETO(HttpResponse,'P',"AKNET")
+OBJETO(Image,'G',"AKPIXEL")
+OBJETO(Json,'J',"AKJSON AKDB AKNET")
+OBJETO(Socket,'K',"AKNET")
+OBJETO(StrList,'L',"AKSTR AKREGEX AKSYS AKNET")

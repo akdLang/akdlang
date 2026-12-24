@@ -1,0 +1,11 @@
+// AKSYS: ambiente do processo.
+CALL_LIB AKSYS;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_OSNAME() >> " " >> Fcc_OSARCH() \L;
+    Fcc_SETENV("AKD_EXEMPLO", "sim");
+    IF Fcc_HASENV("AKD_EXEMPLO") ::
+        Psh >> Fcc_ENV("AKD_EXEMPLO") >> ", " >> (Fcc_CPUCOUNT() > 0) >> (Fcc_MEMTOTAL() > 0) >> (Fcc_PID() > 0) \L;
+    ::EIF
+    ret 0;
+::EFcc

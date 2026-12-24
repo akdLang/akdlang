@@ -1,0 +1,19 @@
+// AKNET: servidor e cliente TCP no mesmo programa, em 127.0.0.1.
+CALL_LIB AKNET;
+
+Int Fcc_MAIN() ::
+    Socket $VR_S = Fcc_TCPLISTEN("127.0.0.1", 0, 2000);
+    IF $VR_S == NULL ::
+        Psh >> Fcc_NETERR() \L;
+        ret 1;
+    ::EIF
+    Socket $VR_CLIENTE = Fcc_TCPCONNECT("127.0.0.1", Fcc_NETPORT($VR_S), 2000);
+    Socket $VR_CONEXAO = Fcc_TCPACCEPT($VR_S);
+    Fcc_NETSEND($VR_CLIENTE, "ola\n");
+    Psh >> "servidor recebeu " >> Fcc_NETRECVLINE($VR_CONEXAO, 100) \L;
+    Fcc_NETCLOSE($VR_CLIENTE);
+    Fcc_NETCLOSE($VR_CONEXAO);
+    Fcc_NETCLOSE($VR_S);
+    Psh >> Fcc_URLENCODE("a b&c") \L;
+    ret 0;
+::EFcc

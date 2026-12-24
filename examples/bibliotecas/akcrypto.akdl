@@ -1,0 +1,14 @@
+// AKCRYPTO: resumo, chave a partir de senha e cifra autenticada.
+CALL_LIB AKCRYPTO;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_SHA256("akdLang") \L;
+    Str $VR_SAL = Fcc_RANDOMHEX(16);
+    Str $VR_CHAVE = Fcc_SCRYPT("uma senha de exemplo", $VR_SAL, 16384, 8, 1, 32);
+    Str $VR_CIFRADO = Fcc_AESENCRYPT($VR_CHAVE, "mensagem", "contexto");
+    IF Fcc_AESVERIFY($VR_CHAVE, $VR_CIFRADO, "contexto") ::
+        Psh >> Fcc_AESDECRYPT($VR_CHAVE, $VR_CIFRADO, "contexto") \L;
+    ::EIF
+    Psh >> Fcc_AESVERIFY($VR_CHAVE, $VR_CIFRADO, "outro") \L;
+    ret 0;
+::EFcc

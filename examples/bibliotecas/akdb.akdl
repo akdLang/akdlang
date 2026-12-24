@@ -1,0 +1,24 @@
+// AKDB: SQLite em memória. Os demais bancos mudam só o DBOPEN.
+CALL_LIB AKDB;
+CALL_LIB AKJSON;
+
+Int Fcc_MAIN() ::
+    Database $VR_B = Fcc_DBOPEN("sqlite", ":memory:", 5000);
+    IF $VR_B == NULL ::
+        Psh >> Fcc_DBERR() \L;
+        ret 1;
+    ::EIF
+    Json $VR_NADA;
+    Fcc_DBEXEC($VR_B, "create table produto(nome text, preco real)", $VR_NADA);
+    Fcc_DBBEGIN($VR_B);
+    Fcc_DBEXEC($VR_B, "insert into produto values(?, ?)", Fcc_JSONPARSE("[\"café\", 18.9]"));
+    Fcc_DBEXEC($VR_B, "insert into produto values(?, ?)", Fcc_JSONPARSE("[\"d'água\", 3.5]"));
+    Fcc_DBCOMMIT($VR_B);
+    DbResult $VR_R = Fcc_DBQUERY($VR_B, "select nome, preco from produto where preco < ? order by nome", Fcc_JSONPARSE("[100]"));
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < Fcc_DBROWS($VR_R); $VR_I++ ::
+        Psh >> Fcc_DBTEXT($VR_R, $VR_I, 0) >> ": " >> Fcc_DBDOUBLE($VR_R, $VR_I, 1) \L;
+    ::EFOR
+    Fcc_DBCLOSE($VR_B);
+    ret 0;
+::EFcc

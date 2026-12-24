@@ -1,0 +1,10 @@
+// AKREGEX: datas dentro de um texto.
+CALL_LIB AKREGEX;
+CALL_LIB AKSTR;
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "de 2026-01-05 a 2026-02-10";
+    Psh >> Fcc_JOIN(Fcc_REGEXALL("\\d{4}-\\d{2}-\\d{2}", $VR_TEXTO), ", ") \L;
+    Psh >> Fcc_REGEXREPLACE("(\\d{4})-(\\d{2})-(\\d{2})", $VR_TEXTO, "$3/$2/$1") \L;
+    ret 0;
+::EFcc

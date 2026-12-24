@@ -28,3 +28,37 @@ A assinatura, a documentação e o editor vêm da mesma tabela, `bibliotecas/lib
 - **As marcas de underflow** de AKSOLVER e AKFLUX atravessam as funções novas. Um objeto não guarda marcas, então criar um a partir de um valor com underflow, dentro de um método numérico, é erro.
 - **Matrix e Vector continuam com até 8.192 elementos.** É um contrato homologado. Ampliá-lo está no [backlog](backlog-tecnico.md).
 - **glibc 2.35** continua suficiente para os programas que usam componentes do sistema. Um teste confere.
+
+## Dependências
+
+Regra adotada: um componente só é carregado, com `dlopen`, na primeira função que precisa dele. Nada é copiado para o repositório nem ligado ao programa.
+
+| Critério | Avaliação |
+|---|---|
+| Licenças | Todas permitem o uso por programas de qualquer licença. O MariaDB Connector/C é LGPL 2.1 e fica em um arquivo separado, que o usuário pode trocar |
+| Linux x86-64 | Todos têm pacote oficial no Ubuntu 24.04 |
+| Programa compilado | Quem não usa essas bibliotecas continua estático. Quem usa depende da glibc e só do componente que chamar |
+| Ausência | O programa informa o arquivo e o pacote. Testado para cada componente |
+| ABI | `qa/abi-nativas.c` compara constantes e estruturas com os cabeçalhos oficiais. Execução manual |
+| Atualizações de segurança | Vêm do sistema, sem recompilar o programa |
+
+A lista por biblioteca, com pacote e licença, está em [Dependências na execução](bibliotecas/README.md#dependências-na-execução).
+
+| Componente | Versão testada |
+|---|---|
+| PCRE2 | 10.42 |
+| OpenSSL | 3.0.13 |
+| libcurl | 8.5.0 |
+| SQLite | 3.45.1 |
+| libpq e PostgreSQL | 16.16 |
+| MariaDB Connector/C e MariaDB | 10.11.14 |
+| libmongoc e MongoDB | 1.26.0 e 8.0.40 |
+| hiredis e Redis | 1.2.0 e 7.0.15 |
+
+O MySQL usa o mesmo cliente do MariaDB. **Um servidor MySQL da Oracle não foi testado.**
+
+### Testes de integração
+
+`qa/bibliotecas/servidores.py` inicia servidores reais em portas livres de `127.0.0.1`, com dados temporários e senhas sorteadas a cada execução, e os encerra no fim. Nenhum teste usa serviços públicos, e nenhuma senha vai para as evidências. Um servidor ausente reprova os casos dele, não os ignora.
+
+Para reproduzir no Ubuntu 24.04, instale os pacotes do passo "Preparar dependências" do [workflow](../.github/workflows/qualidade.yml). O `mongod` não está no Ubuntu. Indique o caminho dele em `AKD_MONGOD`.
