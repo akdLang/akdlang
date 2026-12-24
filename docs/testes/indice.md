@@ -7823,3 +7823,109 @@
 | [CT-7818](cenarios/CEN-385.md#ct-7818) | CEN-385 | editor | `REF argument type` |
 | [CT-7819](cenarios/CEN-385.md#ct-7819) | CEN-385 | editor | `REF symbols and native debug preview` |
 | [CT-7820](cenarios/CEN-385.md#ct-7820) | CEN-385 | editor | `akdLang REF function` |
+| [CT-7821](cenarios/CEN-386.md#ct-7821) | CEN-386 | ampliada | `exemplo-da-proposta` |
+| [CT-7822](cenarios/CEN-386.md#ct-7822) | CEN-386 | ampliada | `outra-funcao` |
+| [CT-7823](cenarios/CEN-386.md#ct-7823) | CEN-386 | ampliada | `declarada-antes` |
+| [CT-7824](cenarios/CEN-386.md#ct-7824) | CEN-386 | ampliada | `tipo-void` |
+| [CT-7825](cenarios/CEN-386.md#ct-7825) | CEN-386 | ampliada | `tipo-sem-parametros` |
+| [CT-7826](cenarios/CEN-386.md#ct-7826) | CEN-386 | ampliada | `tipo-resultado-descartado` |
+| [CT-7827](cenarios/CEN-386.md#ct-7827) | CEN-386 | ampliada | `tipo-str` |
+| [CT-7828](cenarios/CEN-386.md#ct-7828) | CEN-386 | ampliada | `tipo-ref` |
+| [CT-7829](cenarios/CEN-386.md#ct-7829) | CEN-386 | ampliada | `tipo-array` |
+| [CT-7830](cenarios/CEN-386.md#ct-7830) | CEN-386 | ampliada | `tipo-struct` |
+| [CT-7831](cenarios/CEN-386.md#ct-7831) | CEN-386 | ampliada | `tipo-live-e-enum` |
+| [CT-7832](cenarios/CEN-386.md#ct-7832) | CEN-386 | ampliada | `tipo-conversao-do-argumento` |
+| [CT-7833](cenarios/CEN-386.md#ct-7833) | CEN-386 | ampliada | `tipo-alias` |
+| [CT-7834](cenarios/CEN-387.md#ct-7834) | CEN-387 | ampliada | `repasse` |
+| [CT-7835](cenarios/CEN-387.md#ct-7835) | CEN-387 | ampliada | `repasse-entre-tipos-iguais` |
+| [CT-7836](cenarios/CEN-387.md#ct-7836) | CEN-387 | ampliada | `duas-funcoes` |
+| [CT-7837](cenarios/CEN-387.md#ct-7837) | CEN-387 | ampliada | `chamadas-aninhadas` |
+| [CT-7838](cenarios/CEN-387.md#ct-7838) | CEN-387 | ampliada | `na-expressao` |
+| [CT-7839](cenarios/CEN-387.md#ct-7839) | CEN-387 | ampliada | `recursao` |
+| [CT-7840](cenarios/CEN-387.md#ct-7840) | CEN-387 | ampliada | `fback-recebe-fback` |
+| [CT-7841](cenarios/CEN-387.md#ct-7841) | CEN-387 | ampliada | `fback-recebe-fback-equivalente` |
+| [CT-7842](cenarios/CEN-387.md#ct-7842) | CEN-387 | ampliada | `ordenacao` |
+| [CT-7843](cenarios/CEN-387.md#ct-7843) | CEN-387 | ampliada | `erro-dentro-da-funcao` |
+| [CT-7844](cenarios/CEN-387.md#ct-7844) | CEN-387 | ampliada | `coletor` |
+| [CT-7845](cenarios/CEN-388.md#ct-7845) | CEN-388 | ampliada | `sem-aspas-newton` |
+| [CT-7846](cenarios/CEN-388.md#ct-7846) | CEN-388 | ampliada | `sem-aspas-bissecao` |
+| [CT-7847](cenarios/CEN-388.md#ct-7847) | CEN-388 | ampliada | `sem-aspas-secante` |
+| [CT-7848](cenarios/CEN-388.md#ct-7848) | CEN-388 | ampliada | `sem-aspas-derivada` |
+| [CT-7849](cenarios/CEN-388.md#ct-7849) | CEN-388 | ampliada | `sem-aspas-simpson` |
+| [CT-7850](cenarios/CEN-388.md#ct-7850) | CEN-388 | ampliada | `sem-aspas-trapezio` |
+| [CT-7851](cenarios/CEN-388.md#ct-7851) | CEN-388 | ampliada | `sem-aspas-sistema` |
+| [CT-7852](cenarios/CEN-388.md#ct-7852) | CEN-388 | ampliada | `fback-dentro-do-calculo` |
+| [CT-7853](cenarios/CEN-388.md#ct-7853) | CEN-388 | ampliada | `marca-retorno` |
+| [CT-7854](cenarios/CEN-388.md#ct-7854) | CEN-388 | ampliada | `marca-retorno-sem-perda` |
+| [CT-7855](cenarios/CEN-388.md#ct-7855) | CEN-388 | ampliada | `marca-descartado` |
+| [CT-7856](cenarios/CEN-388.md#ct-7856) | CEN-388 | ampliada | `marca-repasse` |
+| [CT-7857](cenarios/CEN-388.md#ct-7857) | CEN-388 | ampliada | `marca-repasse-sem-perda` |
+| [CT-7858](cenarios/CEN-388.md#ct-7858) | CEN-388 | ampliada | `marca-ref` |
+| [CT-7859](cenarios/CEN-388.md#ct-7859) | CEN-388 | ampliada | `marca-ref-outra` |
+| [CT-7860](cenarios/CEN-388.md#ct-7860) | CEN-388 | ampliada | `marca-struct` |
+| [CT-7861](cenarios/CEN-388.md#ct-7861) | CEN-388 | ampliada | `marca-struct-outro-campo` |
+| [CT-7862](cenarios/CEN-388.md#ct-7862) | CEN-388 | ampliada | `marca-argumento-seguinte` |
+| [CT-7863](cenarios/CEN-388.md#ct-7863) | CEN-388 | ampliada | `marca-argumento-seguinte-outro` |
+| [CT-7864](cenarios/CEN-389.md#ct-7864) | CEN-389 | ampliada | `argumento-texto` |
+| [CT-7865](cenarios/CEN-389.md#ct-7865) | CEN-389 | ampliada | `argumento-chamada` |
+| [CT-7866](cenarios/CEN-389.md#ct-7866) | CEN-389 | ampliada | `argumento-parenteses` |
+| [CT-7867](cenarios/CEN-389.md#ct-7867) | CEN-389 | ampliada | `argumento-null` |
+| [CT-7868](cenarios/CEN-389.md#ct-7868) | CEN-389 | ampliada | `argumento-numero` |
+| [CT-7869](cenarios/CEN-389.md#ct-7869) | CEN-389 | ampliada | `argumento-variavel` |
+| [CT-7870](cenarios/CEN-389.md#ct-7870) | CEN-389 | ampliada | `argumento-nao-declarada` |
+| [CT-7871](cenarios/CEN-389.md#ct-7871) | CEN-389 | ampliada | `argumento-inexistente` |
+| [CT-7872](cenarios/CEN-389.md#ct-7872) | CEN-389 | ampliada | `argumento-biblioteca` |
+| [CT-7873](cenarios/CEN-389.md#ct-7873) | CEN-389 | ampliada | `argumento-main` |
+| [CT-7874](cenarios/CEN-389.md#ct-7874) | CEN-389 | ampliada | `argumento-expressao` |
+| [CT-7875](cenarios/CEN-389.md#ct-7875) | CEN-389 | ampliada | `argumento-com-ref` |
+| [CT-7876](cenarios/CEN-389.md#ct-7876) | CEN-389 | ampliada | `argumento-aridade` |
+| [CT-7877](cenarios/CEN-389.md#ct-7877) | CEN-389 | ampliada | `argumento-tipo` |
+| [CT-7878](cenarios/CEN-389.md#ct-7878) | CEN-389 | ampliada | `argumento-retorno` |
+| [CT-7879](cenarios/CEN-389.md#ct-7879) | CEN-389 | ampliada | `argumento-por-referencia` |
+| [CT-7880](cenarios/CEN-389.md#ct-7880) | CEN-389 | ampliada | `argumento-array` |
+| [CT-7881](cenarios/CEN-389.md#ct-7881) | CEN-389 | ampliada | `uso-guardar` |
+| [CT-7882](cenarios/CEN-389.md#ct-7882) | CEN-389 | ampliada | `uso-atribuir` |
+| [CT-7883](cenarios/CEN-389.md#ct-7883) | CEN-389 | ampliada | `uso-comparar` |
+| [CT-7884](cenarios/CEN-389.md#ct-7884) | CEN-389 | ampliada | `uso-comparar-null` |
+| [CT-7885](cenarios/CEN-389.md#ct-7885) | CEN-389 | ampliada | `uso-imprimir` |
+| [CT-7886](cenarios/CEN-389.md#ct-7886) | CEN-389 | ampliada | `uso-retornar` |
+| [CT-7887](cenarios/CEN-389.md#ct-7887) | CEN-389 | ampliada | `uso-ler` |
+| [CT-7888](cenarios/CEN-389.md#ct-7888) | CEN-389 | ampliada | `uso-incrementar` |
+| [CT-7889](cenarios/CEN-389.md#ct-7889) | CEN-389 | ampliada | `uso-indexar` |
+| [CT-7890](cenarios/CEN-389.md#ct-7890) | CEN-389 | ampliada | `uso-campo` |
+| [CT-7891](cenarios/CEN-389.md#ct-7891) | CEN-389 | ampliada | `uso-ref-do-parametro` |
+| [CT-7892](cenarios/CEN-389.md#ct-7892) | CEN-389 | ampliada | `uso-para-int` |
+| [CT-7893](cenarios/CEN-389.md#ct-7893) | CEN-389 | ampliada | `uso-nome-para-int` |
+| [CT-7894](cenarios/CEN-389.md#ct-7894) | CEN-389 | ampliada | `uso-variavel-local` |
+| [CT-7895](cenarios/CEN-389.md#ct-7895) | CEN-389 | ampliada | `uso-const` |
+| [CT-7896](cenarios/CEN-389.md#ct-7896) | CEN-389 | ampliada | `uso-falta-argumento` |
+| [CT-7897](cenarios/CEN-389.md#ct-7897) | CEN-389 | ampliada | `uso-argumento-a-mais` |
+| [CT-7898](cenarios/CEN-389.md#ct-7898) | CEN-389 | ampliada | `uso-tipo-do-argumento` |
+| [CT-7899](cenarios/CEN-389.md#ct-7899) | CEN-389 | ampliada | `uso-repasse-outra-assinatura` |
+| [CT-7900](cenarios/CEN-389.md#ct-7900) | CEN-389 | ampliada | `uso-void-com-valor` |
+| [CT-7901](cenarios/CEN-389.md#ct-7901) | CEN-389 | ampliada | `uso-para-solver` |
+| [CT-7902](cenarios/CEN-389.md#ct-7902) | CEN-389 | ampliada | `declaracao-array` |
+| [CT-7903](cenarios/CEN-389.md#ct-7903) | CEN-389 | ampliada | `declaracao-ref` |
+| [CT-7904](cenarios/CEN-389.md#ct-7904) | CEN-389 | ampliada | `declaracao-retorno` |
+| [CT-7905](cenarios/CEN-389.md#ct-7905) | CEN-389 | ampliada | `declaracao-campo` |
+| [CT-7906](cenarios/CEN-389.md#ct-7906) | CEN-389 | ampliada | `declaracao-campo-live` |
+| [CT-7907](cenarios/CEN-389.md#ct-7907) | CEN-389 | ampliada | `declaracao-alias` |
+| [CT-7908](cenarios/CEN-389.md#ct-7908) | CEN-389 | ampliada | `declaracao-retorno-de-fback` |
+| [CT-7909](cenarios/CEN-389.md#ct-7909) | CEN-389 | ampliada | `declaracao-duplicado` |
+| [CT-7910](cenarios/CEN-389.md#ct-7910) | CEN-389 | ampliada | `declaracao-nome-reservado` |
+| [CT-7911](cenarios/CEN-389.md#ct-7911) | CEN-389 | ampliada | `declaracao-nome-de-outro-tipo` |
+| [CT-7912](cenarios/CEN-389.md#ct-7912) | CEN-389 | ampliada | `declaracao-parametro-repetido` |
+| [CT-7913](cenarios/CEN-389.md#ct-7913) | CEN-389 | ampliada | `declaracao-sem-nome-de-parametro` |
+| [CT-7914](cenarios/CEN-389.md#ct-7914) | CEN-389 | ampliada | `declaracao-sem-ponto-e-virgula` |
+| [CT-7915](cenarios/CEN-389.md#ct-7915) | CEN-389 | ampliada | `declaracao-proprio-tipo` |
+| [CT-7916](cenarios/CEN-389.md#ct-7916) | CEN-389 | ampliada | `declaracao-depois-das-funcoes` |
+| [CT-7917](cenarios/CEN-389.md#ct-7917) | CEN-389 | ampliada | `declaracao-biblioteca-depois` |
+| [CT-7918](cenarios/CEN-389.md#ct-7918) | CEN-389 | ampliada | `declaracao-dentro-de-funcao` |
+| [CT-7919](cenarios/CEN-390.md#ct-7919) | CEN-390 | editor | `FBACK valid` |
+| [CT-7920](cenarios/CEN-390.md#ct-7920) | CEN-390 | editor | `FBACK quoted name` |
+| [CT-7921](cenarios/CEN-390.md#ct-7921) | CEN-390 | editor | `FBACK signature` |
+| [CT-7922](cenarios/CEN-390.md#ct-7922) | CEN-390 | editor | `FBACK local variable` |
+| [CT-7923](cenarios/CEN-390.md#ct-7923) | CEN-390 | editor | `FBACK stored` |
+| [CT-7924](cenarios/CEN-390.md#ct-7924) | CEN-390 | editor | `FBACK semicolon` |
+| [CT-7925](cenarios/CEN-390.md#ct-7925) | CEN-390 | editor | `FBACK symbols and native debug preview` |
+| [CT-7926](cenarios/CEN-390.md#ct-7926) | CEN-390 | editor | `akdLang FBACK type` |
