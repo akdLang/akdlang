@@ -180,6 +180,19 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('LIVE STRUCT reference in native debug preview');
  await req('disconnect');
  adapter.dispose();
+ const failed=path.join(tmp,'assert.akd');
+ await fs.writeFile(failed,'Int Fcc_MAIN () ::\n ASSERT 1, "a";\n ASSERT 1 == 2, "ação";\n ret 0;\n::EFcc\n');
+ execFileSync(compiler,[failed,'-o',bin]);
+ assert.throws(()=>execFileSync(bin,[],{stdio:'pipe'}),e=>e.status===2&&e.stderr.toString()===`akdLang runtime: ASSERT falhou: ação\nAKD_RUNTIME ${failed}:3: ASSERT falhou: ação\n`);
+ init();
+ await req('launch',{program:failed,stopOnEntry:false});
+ i=messages.length;
+ await req('configurationDone');
+ await wait(m=>m.event==='terminated'&&messages.indexOf(m)>=i);
+ assert.ok(messages.some(m=>m.event==='output'&&m.body.output==='ASSERT falhou: ação\n'&&m.body.source?.path===failed&&m.body.line===3));
+ assert.ok(messages.some(m=>m.event==='exited'&&m.body.exitCode===2));
+ pass('ASSERT failure linked in run and debug');
+ adapter.dispose();
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

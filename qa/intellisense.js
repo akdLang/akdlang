@@ -1,7 +1,7 @@
 'use strict';
 const catalog=require('./catalog.json');
 const types=['Int','Float','Double','Str','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
-const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','VOID','CALL_LIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
+const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','VOID','CALL_LIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
 // Preserve positions, ignoring quoted text and comments. Single-file language.
 function mask(text){return text.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g,s=>s.replace(/[^\r\n]/g,' '));}
 function symbols(text,offset){const clean=mask(text);

@@ -1557,6 +1557,7 @@ runpy.run_path(str(ROOT/'qa/constenum.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/conversions.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/structs.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/live.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/asserts.py'))['register'](case)
 
 
 def run(c):
