@@ -3,7 +3,7 @@ Upstream-Name: akdLang
 Source: https://github.com/thiagoalanjs/akade-lang
 
 Files: *
-Copyright: 2026 the owner of akdLang (name to be confirmed)
+Copyright: 2026 Thiago Alan
 License: Apache-2.0
 
 Files: licenses/*

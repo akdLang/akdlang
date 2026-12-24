@@ -1,6 +1,6 @@
 # Licensing
 
-akdLang is under the [Apache License 2.0](../../LICENSE), including the documentation and the examples. You may use, change and distribute it, also in commercial products. This page is a summary, not legal advice.
+Copyright 2026 Thiago Alan. akdLang is under the [Apache License 2.0](../../LICENSE), including the documentation and the examples. You may use, change and distribute it, also in commercial products. This page is a summary, not legal advice.
 
 ## Your programs
 

@@ -9,3 +9,7 @@ It needs the akdLang compiler, `akdlangc`, on Linux x86-64. Install the package 
 - **Select Message Language** offers 🇺🇸 English, 🇧🇷 Português (Brasil), 🇪🇸 Español, 🇫🇷 Français, 🇩🇪 Deutsch, 🇯🇵 日本語 and 🇨🇳 简体中文. The default is the language of the compiler (`akdlangc config get language`). The names of the commands follow the language of VS Code itself.
 
 The compiler only runs in a trusted workspace.
+
+## Licence
+
+Copyright 2026 Thiago Alan. Apache License 2.0.

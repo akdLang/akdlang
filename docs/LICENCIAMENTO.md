@@ -1,6 +1,6 @@
 # Licenciamento
 
-**Situação:** o responsável escolheu a [Apache 2.0](../LICENSE) em 2026-12-24. Ela vale para todo o repositório, inclusive documentação e exemplos. **Falta o nome do titular do copyright**, e a publicação espera por ele. Este documento não é parecer jurídico.
+**Situação:** o responsável escolheu a [Apache 2.0](../LICENSE) em 2026-12-24. Ela vale para todo o repositório, inclusive documentação e exemplos. O titular do copyright é Thiago Alan. Este documento não é parecer jurídico.
 
 ## O que é distribuído
 
@@ -36,6 +36,6 @@ As ferramentas de build e de teste (GCC, Python, Node.js e servidores de banco) 
 ## Decisões do responsável
 
 - [x] Licença do código, da documentação e dos exemplos: Apache 2.0.
-- [ ] Titular do copyright. Ano: 2026.
+- [x] Titular do copyright: Thiago Alan, 2026.
 - [ ] Confirmar se há instituição com direitos ou regras sobre o projeto. Não há registro disso no repositório.
 - [ ] Decidir se os programas compilados ficam dispensados de levar o aviso da Apache 2.0.
