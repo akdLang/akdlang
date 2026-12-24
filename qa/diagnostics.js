@@ -47,6 +47,7 @@ function explain(d) {
     else if(m.startsWith('ASSERT requer')){code='AKD314';category='Sintaxe';hint='Use ASSERT condicao; ou ASSERT condicao, "mensagem";. A mensagem e um texto literal entre aspas duplas, sem variavel nem expressao.';}
     else if(m.includes('fora de laco')){code='AKD309';category='Semantica';hint='BREAK e CONTINUE so valem dentro de FOR, WHILE ou DO. Um SWITCH sozinho nao e um laco.';}
     else if(/\b(?:SWITCH|CASE|DEFAULT)\b/.test(m)){code='AKD310';category='Semantica';hint='SWITCH aceita Int, Char ou ENUM. Use constantes do mesmo tipo sem repeticao, e DEFAULT opcional por ultimo.';}
+    else if(/\bFBACK\b/.test(m)){code='AKD316';category='Semantica';hint='Declare FBACK Tipo Nome(parametros); antes das funcoes e use Nome so em parametro. Passe o nome de uma funcao de mesma assinatura, sem aspas nem parenteses. O parametro so pode ser chamado ou repassado.';}
     else if(/\bSTRUCT\b|^campo inexistente/.test(m)){code='AKD313';category='Semantica';hint='Declare STRUCT antes das funcoes, com campos Tipo $VR_NOME; de tipos ja declarados. Leia, compare e imprima os campos, nao a estrutura inteira. So LIVE STRUCT aceita ==, NULL, campo do proprio tipo, Matrix e Vector.';}
     else if(/\bCONST\b/.test(m)){code='AKD311';category='Semantica';hint='Declare CONST dentro da funcao, com um literal do proprio tipo, e nao a altere depois.';}
     else if(/\bENUM\b/.test(m)){code='AKD312';category='Semantica';hint='Declare ENUM antes das funcoes, com nomes unicos no arquivo. Os valores so se comparam com == e != dentro do mesmo ENUM.';}

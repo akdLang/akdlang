@@ -115,13 +115,15 @@ struct Compiler {
  // Each ENUM of the program is the type ENUM+k, each STRUCT is STRUCT+k and
  // each LIVE STRUCT is LIVE+k, in declaration order. ARRAY+k is only the type
  // of a parameter: the element type, plus 3 for two dimensions. REF+k is only
- // the type of a parameter that receives the address of a k.
- enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,STRUCT=1<<24,LIVE=1<<25,ARRAY=1<<26,REF=1<<27};
+ // the type of a parameter that receives the address of a k. FBACK+k is the
+ // type of a parameter that receives a function with that signature.
+ enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,STRUCT=1<<24,LIVE=1<<25,ARRAY=1<<26,REF=1<<27,FBACK=1<<28};
  static bool isEnum(Ty ty){return ty>=ENUM&&ty<STRUCT;}
  static bool isStruct(Ty ty){return ty>=STRUCT&&ty<LIVE;}
  static bool isLive(Ty ty){return ty>=LIVE&&ty<ARRAY;}
  static bool isArray(Ty ty){return ty>=ARRAY&&ty<REF;}
- static bool isRef(Ty ty){return ty>=REF;}
+ static bool isRef(Ty ty){return ty>=REF&&ty<FBACK;}
+ static bool isFback(Ty ty){return ty>=FBACK;}
  static Ty arrayOf(Ty element,int dims){return Ty(ARRAY+3*(dims-1)+element);}
  struct Var{int off;Ty ty;int count=0;size_t typeAt=string::npos;size_t literalAt=string::npos;bool constant()const{return literalAt!=string::npos;}
   // For a field of an instance, off counts from the instance in RAX, and marks
@@ -154,7 +156,7 @@ struct Compiler {
     {Var next{v.off+8*field.offset,field.ty};next.ref=v.ref;describe(desc,name+"."+field.name,next);}
    return;
   }
-  desc+=name+" "+to_string(v.ref?v.ref:v.off)+" "+to_string(isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+" "+to_string(v.ref?v.off:-1)+"\n";
+  desc+=name+" "+to_string(v.ref?v.ref:v.off)+" "+to_string(isFback(v.ty)?ENUM+2:isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+" "+to_string(v.ref?v.off:-1)+"\n";
  }
 
  bool is(string s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string s){if(is(s)){p++;return true;}return false;}
@@ -180,6 +182,13 @@ struct Compiler {
  map<string,Ty> liveNames;
  map<int,int> descriptors;
  const StructType& record(Ty ty){return isLive(ty)?lives[ty-LIVE]:structs[ty-STRUCT];}
+ // The names of the parameters only document the signature. A parameter of an
+ // FBACK type is one word, the address of the function: the normal entry in
+ // normal code, the tracked entry in tracked code. It never crosses from one to
+ // the other, since numerical callbacks only receive Double or Vector.
+ struct FbackType { string name; Func sign; };
+ vector<FbackType> fbacks;
+ map<string,Ty> fbackTypes;
  void scanLive(){
   for(size_t i=0;i+2<t.size();i++)
    if(!t[i].literal&&t[i].s=="LIVE"&&!t[i+1].literal&&t[i+1].s=="STRUCT"&&!t[i+2].literal&&
@@ -198,21 +207,24 @@ struct Compiler {
   auto own=enumTypes.find(name);
   if(own!=enumTypes.end())return &own->second;
   auto record=structTypes.find(name);
-  return record==structTypes.end()?nullptr:&record->second;
+  if(record!=structTypes.end())return &record->second;
+  auto fback=fbackTypes.find(name);
+  return fback==fbackTypes.end()?nullptr:&fback->second;
  }
  bool isType(){return resolveType()!=nullptr;}
  void rejectRef(){if(is("REF"))err("REF apenas em parametro e no argumento correspondente");}
- Ty type(){
+ Ty type(bool fback=false){
   if(is("VOID"))err("VOID apenas como retorno de funcao");
   rejectRef();
   const Ty* ty=resolveType();
   if(!ty)err("tipo esperado");
+  if(isFback(*ty)&&!fback)err("FBACK apenas como tipo de parametro");
   ++p;
   return *ty;
  }
  // Shared by DEFINITION, ENUM, STRUCT and the ENUM values: one namespace, one spelling.
  string newName(const string& kind){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","EFcc","DEFINITION"};
   const string& name=t[p].s;
   bool valid=!t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos;
@@ -281,12 +293,31 @@ struct Compiler {
    structs.push_back(record);
   }
  }
+ // FBACK Tipo Nome(parametros); with the parameters written as in a function.
+ void fbackDeclaration(){
+  size_t result=p;
+  Ty ty=take("VOID")?VOID_RETURN:type();
+  if(fbackTypes.count(t[p].s))err("FBACK duplicado: "+t[p].s);
+  FbackType fback{newName("FBACK"),Func{-1,ty,{},result,{}}};
+  set<string> names;
+  need("(");
+  if(!is(")"))do{
+   fback.sign.argAt.push_back(p+is("REF"));
+   auto [name,arg]=parameter();
+   if(!names.insert(name).second)errAt(p-1,"parametro de FBACK repetido: "+name);
+   fback.sign.args.push_back(arg);
+  }while(take(","));
+  need(")");need(";");
+  fbackTypes.emplace(fback.name,Ty(FBACK+fbacks.size()));
+  fbacks.push_back(fback);
+ }
  void definitions(){
   for(;;){
    if(take("DEFINITION"))definition();
    else if(take("ENUM"))enumeration();
    else if(take("STRUCT"))structure(false);
    else if(take("LIVE")){need("STRUCT");structure(true);}
+   else if(take("FBACK"))fbackDeclaration();
    else break;
   }
   if(is("CALL_LIB"))err("CALL_LIB antes de DEFINITION e ENUM ou STRUCT");
@@ -300,7 +331,7 @@ struct Compiler {
  }
 
  Var variable(string s){auto i=vars.find(s);if(i==vars.end())errAt(p?p-1:0,"variavel nao declarada: "+s);return i->second;}
- Var writable(string s){Var v=variable(s);if(v.constant())errAt(p-1,"CONST nao pode ser alterada: "+s);return v;}
+ Var writable(string s){Var v=variable(s);if(v.constant())errAt(p-1,"CONST nao pode ser alterada: "+s);if(isFback(v.ty))errAt(p-1,"parametro FBACK so pode ser chamado ou repassado: "+s);return v;}
  int reserve(int size){if(slots+size>16384)err("limite de memoria local excedido");slots+=size;return -8*slots;}
  Var declare(string s,Ty ty,int count=0,size_t at=string::npos){if(vars.count(s))err("variavel duplicada: "+s);int off=reserve(count?count:words(ty));return vars[s]={off,ty,count,at};}
  // The type of an array becomes its element type and dims in the variable.
@@ -545,7 +576,7 @@ struct Compiler {
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
   location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.u64(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
- string tyName(Ty ty){if(isArray(ty))return tyName(Ty((ty-ARRAY)%3))+(ty-ARRAY>=3?"[][]":"[]");if(isStruct(ty)||isLive(ty))return record(ty).name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
+ string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(Ty((ty-ARRAY)%3))+(ty-ARRAY>=3?"[][]":"[]");if(isStruct(ty)||isLive(ty))return record(ty).name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
  void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to|| (from==N&&(to==H||isLive(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
    if(start<p && !t[start].literal){
@@ -623,7 +654,7 @@ struct Compiler {
  }
  Ty systemCall(){
   auto fn=funcs.find(t[p].s);
-  if(!t[p].literal || fn==funcs.end() || fn->second.ty!=V ||
+  if(fn==funcs.end() || fn->second.ty!=V ||
      fn->second.args.size()!=1 || fn->second.args.front()!=V)
    err("AKSOLVER requer nome literal de funcao Vector(Vector)");
   ++p;
@@ -640,9 +671,9 @@ struct Compiler {
  }
  Ty numericalCall(int op,bool solving){
   bool third=solving && op;
-  // Resolve a string literal at compile time. No runtime symbol lookup.
+  // Resolve the name, quoted or not, at compile time. No runtime symbol lookup.
   auto it=funcs.find(t[p].s);
-  if(!t[p].literal || it==funcs.end() || it->second.ty!=D ||
+  if(it==funcs.end() || it->second.ty!=D ||
      it->second.args.size()!=1 || it->second.args.front()!=D)
    err(string(solving?"AKSOLVER":"AKFLUX")+" requer nome literal de funcao Double(Double)");
   ++p;
@@ -711,7 +742,51 @@ struct Compiler {
   a.emit({0x50});
   if(tracked){depth+=words(REF);temps=max(temps,depth);} // the address has no marks of its own
  }
- void userCall(const Func& f){
+ string signature(const Func& f){
+  string s=tyName(f.ty)+"(";
+  for(size_t i=0;i<f.args.size();i++)s+=(i?", ":"")+tyName(f.args[i]);
+  return s+")";
+ }
+ // Two FBACK types with the same signature are interchangeable. A type only
+ // refers to earlier ones, so the recursion ends.
+ bool sameSignature(const Func& x,const Func& y){
+  return x.ty==y.ty&&x.args.size()==y.args.size()&&equal(x.args.begin(),x.args.end(),y.args.begin(),[&](Ty a,Ty b){
+   return a==b||(isFback(a)&&isFback(b)&&sameSignature(fbacks[a-FBACK].sign,fbacks[b-FBACK].sign));});
+ }
+ // The name of a function of the program, or a parameter passed on.
+ void pushFunction(Ty expected){
+  const string accepted="FBACK requer nome de funcao do programa ou parametro FBACK, sem parenteses";
+  size_t start=p;
+  const Func* f=nullptr;
+  Var v{0,I};
+  if(varToken()){
+   v=variable(varIdent());
+   if(isFback(v.ty))f=&fbacks[v.ty-FBACK].sign;
+  }else if(!t[p].literal&&t[p].s!="Fcc_MAIN"){
+   auto it=funcs.find(t[p].s);
+   if(it!=funcs.end()){f=&it->second;++p;}
+  }
+  if(!f||(!is(",")&&!is(")")))errAt(start,accepted);
+  const Func& want=fbacks[expected-FBACK].sign;
+  if(!sameSignature(*f,want))errAt(start,"assinatura incompativel com FBACK "+tyName(expected)+": esperado "+signature(want)+", recebido "+signature(*f));
+  clean();
+  if(isFback(v.ty)){a.emit({0xff,0xb5});a.u32(v.off);} // push [rbp+off]
+  else{a.emit({0x48,0x8d,0x05});a.rel(tracked?variant(f->label):f->label);a.emit({0x50});} // lea rax,[function]
+  if(tracked)++depth;
+ }
+ // The caller consumes the name of the parameter.
+ Ty fbackCall(const Var& v){
+  if(!take("("))errAt(p-1,"parametro FBACK so pode ser chamado ou repassado: "+t[p-1].s);
+  const Func& f=fbacks[v.ty-FBACK].sign;
+  userCall(f,v.off);
+  return f.ty;
+ }
+ // slot is the offset of the FBACK parameter to call, or zero for f itself.
+ void callFunction(const Func& f,int slot){
+  if(slot){a.emit({0xff,0x95});a.u32(slot);} // call [rbp+slot]
+  else a.call(tracked?variant(f.label):f.label);
+ }
+ void userCall(const Func& f,int slot=0){
   int size=0,result=0,hidden=0;
   for(Ty ty:f.args)size+=words(ty);
   if(isStruct(f.ty)){
@@ -724,6 +799,7 @@ struct Compiler {
    if(i)need(",");
    if(isRef(f.args[i])){pushReference(Ty(f.args[i]-REF),f.argAt[i]);continue;}
    if(is("REF"))err("REF na chamada exige parametro REF");
+   if(isFback(f.args[i])){pushFunction(f.args[i]);continue;}
    if(isArray(f.args[i])){pushArray(f.args[i]);continue;}
    size_t pos=p;
    Ty x=expr();
@@ -738,10 +814,10 @@ struct Compiler {
    if(!f.args.empty()||f.ty!=VOID_RETURN){
     a.emit({0x4c,0x8d,0x95});tagOffset(depth);
    }
-   a.call(variant(f.label));
+   callFunction(f,slot);
    if(isStruct(f.ty))clean(); // the marks are in the result area
    else if(f.ty!=VOID_RETURN)putTag();
-  }else a.call(f.label);
+  }else callFunction(f,slot);
   if(size+hidden){
    a.emit({0x48,0x81,0xc4});
    a.u32(8*(size+hidden));
@@ -815,7 +891,12 @@ struct Compiler {
    a.imm(value.ordinal);
    return value.ty;
   }
-  if(varToken()){auto v=field(variable(varIdent()));
+  if(varToken()){size_t at=p;Var base=variable(varIdent());
+   if(isFback(base.ty)){
+    if(fbackCall(base)==VOID_RETURN)errAt(at,"chamada VOID sem valor: use como instrucao");
+    return fbacks[base.ty-FBACK].sign.ty;
+   }
+   auto v=field(base);
    if(v.constant()){
     if(is("["))err("variavel nao e array");
     size_t next=p;p=v.literalAt;constantValue(v);p=next;
@@ -1142,7 +1223,7 @@ struct Compiler {
    if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";"))p++;if(is(";"))p++;if(p==start)throw;return false;
   }}
- bool stmtImpl(){if(is("DEFINITION")||is("ENUM")||is("STRUCT")||is("LIVE"))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
+ bool stmtImpl(){if(is("DEFINITION")||is("ENUM")||is("STRUCT")||is("LIVE")||is("FBACK"))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
   if(is("WHILE")){int start=a.label(),end=a.label();a.mark(start);point();need("WHILE");Ty x=expr();need("::");guard();truth(x);a.jz(end);loopBody(start,end,"EWHILE");a.jmp(start);a.mark(end);return false;}
   if(take("FOR")){assignment(true);need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);loopBody(inc,end,"EFOR");a.jmp(inc);a.mark(end);return false;}
   if(take("DO")){need("::");return doLoop();}
@@ -1168,6 +1249,10 @@ struct Compiler {
   }
   if(is("VOID"))err("VOID apenas como retorno de funcao");
   if(take("CONST")){constantDeclaration();need(";");return false;}
+  if(varToken()&&is("(",1)){
+   auto it=vars.find(t[p].s);
+   if(it!=vars.end()&&isFback(it->second.ty)){++p;fbackCall(it->second);need(";");return false;}
+  }
   if(isType()||varToken()){assignment();need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
    auto it=funcs.find(t[p].s);
@@ -1180,11 +1265,12 @@ struct Compiler {
   rejectRef();
   err("instrucao nao suportada");
  }
- Ty returnType(){if(is("DEFINITION")||is("ENUM")||is("STRUCT")||is("LIVE"))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
+ Ty returnType(){if(is("DEFINITION")||is("ENUM")||is("STRUCT")||is("LIVE")||is("FBACK"))err(string(is("LIVE")?"LIVE STRUCT":t[p].s)+" antes das funcoes");if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
  // Tipo $VR_NOME, followed by [] or [][] for an array. REF comes before the type.
  pair<string,Ty> parameter(){
   bool ref=take("REF");
-  Ty ty=type();
+  Ty ty=type(true);
+  if(ref&&isFback(ty))errAt(p-1,"REF nao se aplica a FBACK");
   string name=typedIdent(ty);
   int dims=0;
   if(ref&&is("["))err("REF nao se aplica a array, que ja e compartilhado");
