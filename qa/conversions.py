@@ -1,5 +1,5 @@
 """Sprint 02: explicit conversions Tipo(valor). Expected values come from the
-approved contract and from Python integers, float() and struct, not from akadec."""
+approved contract and from Python integers, float() and struct, not from akdlangc."""
 import struct
 
 

@@ -1,5 +1,5 @@
 {
-  "Akade main": {
+  "akdLang main": {
     "prefix": "main",
     "body": [
       "Int Fcc_MAIN () ::",
@@ -9,14 +9,14 @@
     ],
     "description": "Main function"
   },
-  "Akade output": {
+  "akdLang output": {
     "prefix": "psh",
     "body": [
       "Psh >> ${1:\"Texto\"} \\\\L;"
     ],
     "description": "Print with newline"
   },
-  "Akade while": {
+  "akdLang while": {
     "prefix": [
       "while",
       "WHILE"
@@ -28,28 +28,28 @@
     ],
     "description": "While loop"
   },
-  "Akade math": {
+  "akdLang math": {
     "prefix": "math",
     "body": [
       "CALL_LIB AKMATH;"
     ],
     "description": "Import AKMATH"
   },
-  "Akade input": {
+  "akdLang input": {
     "prefix": "scn",
     "body": [
       "Scn << \\$VR_${1:VALOR};"
     ],
     "description": "Read a numeric variable"
   },
-  "Akade array": {
+  "akdLang array": {
     "prefix": "akdarray",
     "body": [
       "Double \\$VR_${1:VALORES}[${2:3}] = {${3:1, 2, 3}};"
     ],
     "description": "Numeric array (alpha.3)"
   },
-  "Akade file reading": {
+  "akdLang file reading": {
     "prefix": "akdfile",
     "body": [
       "File \\$VR_ARQ = Fcc_OPEN(\"${1:dados.txt}\", \"r\");",
@@ -64,7 +64,7 @@
     ],
     "description": "Read text file (add CALL_LIB AKFILE;)"
   },
-  "Akade matrix": {
+  "akdLang matrix": {
     "prefix": [
       "akdmatrix",
       "matrix"
@@ -74,7 +74,7 @@
     ],
     "description": "Matrix declaration (alpha.4.1)"
   },
-  "Akade vector": {
+  "akdLang vector": {
     "prefix": [
       "akdvector",
       "vector"
@@ -84,14 +84,14 @@
     ],
     "description": "Vector declaration (alpha.4.1)"
   },
-  "Akade linear algebra": {
+  "akdLang linear algebra": {
     "prefix": "akdtrix",
     "body": [
       "CALL_LIB AKTRIX;"
     ],
     "description": "Import AKTRIX"
   },
-  "Akade statistics": {
+  "akdLang statistics": {
     "prefix": "akstat",
     "body": [
       "CALL_LIB AKSTAT;",
@@ -104,7 +104,7 @@
     ],
     "description": "AKSTAT: arithmetic mean"
   },
-  "Akade if": {
+  "akdLang if": {
     "prefix": [
       "if",
       "IF"
@@ -116,7 +116,7 @@
     ],
     "description": "Condição"
   },
-  "Akade if else": {
+  "akdLang if else": {
     "prefix": "ifelse",
     "body": [
       "IF ${1:TRUE} ::",
@@ -127,7 +127,7 @@
     ],
     "description": "Condição com alternativa"
   },
-  "Akade for": {
+  "akdLang for": {
     "prefix": [
       "for",
       "FOR"
@@ -140,7 +140,7 @@
     ],
     "description": "Laço com contador declarado"
   },
-  "Akade function": {
+  "akdLang function": {
     "prefix": [
       "fcc",
       "func"
@@ -153,7 +153,7 @@
     ],
     "description": "Função com retorno"
   },
-  "Akade import": {
+  "akdLang import": {
     "prefix": [
       "lib",
       "call_lib"
@@ -164,7 +164,7 @@
     ],
     "description": "Importar biblioteca implementada"
   },
-  "Akade do while": {
+  "akdLang do while": {
     "prefix": [
       "do",
       "DO"
@@ -176,7 +176,7 @@
     ],
     "description": "Laço com teste no final"
   },
-  "Akade switch": {
+  "akdLang switch": {
     "prefix": [
       "switch",
       "SWITCH"
@@ -192,7 +192,7 @@
     ],
     "description": "Seleção por constantes Int, Char ou ENUM"
   },
-  "Akade const": {
+  "akdLang const": {
     "prefix": [
       "const",
       "CONST"
@@ -202,7 +202,7 @@
     ],
     "description": "Constante com valor literal"
   },
-  "Akade enum": {
+  "akdLang enum": {
     "prefix": [
       "enum",
       "ENUM"

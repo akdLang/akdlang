@@ -14,7 +14,7 @@ Int Fcc_MAIN() ::
 ::EFcc
 ```
 
-O programa imprime `A`. O [exemplo com duas chamadas](../examples/void-echo.akdl) imprime `AB!`. Para reproduzir em Linux, execute `./build.sh`, `./akadec examples/void-echo.akdl -o /tmp/void-echo` e `/tmp/void-echo`.
+O programa imprime `A`. O [exemplo com duas chamadas](../examples/void-echo.akdl) imprime `AB!`. Para reproduzir em Linux, execute `./build.sh`, `./akdlangc examples/void-echo.akdl -o /tmp/void-echo` e `/tmp/void-echo`.
 
 ## Regras verificadas pelo compilador
 

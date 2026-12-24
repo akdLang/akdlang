@@ -1,4 +1,6 @@
-# Catálogo de testes da Akade
+# Catálogo de testes da akdLang
+
+A linguagem se chamava Akade, e o compilador, `akadec`. As fichas e os logs de cada campanha mantêm o nome usado no commit que registram. Em commits atuais, use `./akdlangc`. Consulte a [renomeação](../RENOMEACAO.md).
 
 **346 cenários e 7.160 verificações.** [Conversões](#sprint-02--conversões) acrescentam 167 casos à base de 6.993. [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 

@@ -9,7 +9,7 @@ import sys
 import tempfile
 import time
 
-COMPILER = Path(__file__).resolve().parents[1] / 'akadec'
+COMPILER = Path(__file__).resolve().parents[1] / 'akdlangc'
 RUNS = 15
 
 

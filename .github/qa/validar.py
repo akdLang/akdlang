@@ -99,7 +99,7 @@ def validate_results(counts, cases):
 def coverage(revision):
     report = json.loads(read(out / ("cobertura-"+revision) / "resumo.json"))
     metrics = {}
-    for key, source in (("depois", "akadec.cpp"), ("runtime", "runtime.c")):
+    for key, source in (("depois", "akdlangc.cpp"), ("runtime", "runtime.c")):
         for kind, prefix in (("linhas", "Lines executed"), ("branches", "Taken at least once")):
             value = re.search(r"^"+prefix+r":([0-9.]+)%", report[key], re.M)
             require(value, f"Falta cobertura de {source} {kind}")

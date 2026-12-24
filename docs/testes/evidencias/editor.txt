@@ -49,22 +49,22 @@ PASS: new type symbols and imports
 PASS: AKMAG documentation and completion
 PASS: debugger complex and exact number previews
 24/24 tooling integration tests passed
-PASS Akade main
-PASS Akade output
-PASS Akade while
-PASS Akade math
-PASS Akade input
-PASS Akade array
-PASS Akade file reading
-PASS Akade matrix
-PASS Akade vector
-PASS Akade linear algebra
-PASS Akade statistics
-PASS Akade if
-PASS Akade if else
-PASS Akade for
-PASS Akade function
-PASS Akade import
+PASS akdLang main
+PASS akdLang output
+PASS akdLang while
+PASS akdLang math
+PASS akdLang input
+PASS akdLang array
+PASS akdLang file reading
+PASS akdLang matrix
+PASS akdLang vector
+PASS akdLang linear algebra
+PASS akdLang statistics
+PASS akdLang if
+PASS akdLang if else
+PASS akdLang for
+PASS akdLang function
+PASS akdLang import
 20/20 snippet and empty document tests passed
 
 Jacobi 26ce0f7f98be28c106749713b69b13a27582c26b (novos casos)
@@ -91,8 +91,8 @@ PASS: SWITCH type
 PASS: duplicate CASE
 PASS: ECASE delimiter
 PASS: EDO semicolon
-PASS Akade do while
-PASS Akade switch
+PASS akdLang do while
+PASS akdLang switch
 PASS: Sprint 02 valid
 PASS: unterminated comment
 PASS: CONST changed
@@ -103,8 +103,8 @@ PASS: ENUM to Int
 PASS: ENUM CASE type
 PASS: EENUM delimiter
 PASS: ENUM CONST and block comment symbols
-PASS Akade const
-PASS Akade enum
+PASS akdLang const
+PASS akdLang enum
 PASS: conversions valid
 PASS: conversion source
 PASS: conversion source ENUM

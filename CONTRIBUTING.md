@@ -1,6 +1,6 @@
-# Política de contribuição e garantia de qualidade da Akade
+# Política de contribuição e garantia de qualidade da akdLang
 
-A estabilidade, a precisão matemática e a integridade da Akade são requisitos de aceite durante todo o desenvolvimento. **Todo PR para `develop` deve cumprir esta política antes do merge**, inclusive quando a alteração for apenas documental.
+A estabilidade, a precisão matemática e a integridade da akdLang são requisitos de aceite durante todo o desenvolvimento. **Todo PR para `develop` deve cumprir esta política antes do merge**, inclusive quando a alteração for apenas documental.
 
 
 ## Estratégia Alpha/Beta — decisão do responsável (2026-12-23)
@@ -24,7 +24,7 @@ A referência inicial é o [commit f1d559d](https://github.com/thiagoalanjs/akad
 | Memória | 38 | Alocações, limites, GC normal e estresse |
 | Sanitizers | 9 | Grupos do harness C com ASan, UBSan e LeakSanitizer |
 
-A suíte ampliada também roda com `AKADE_GC_STRESS=1`. Essa repetição e as medições de cobertura não aumentam o total de casos. Os sanitizers não instrumentam diretamente o código de máquina emitido pelo compilador, GMP ou libc.
+A suíte ampliada também roda com `AKDLANG_GC_STRESS=1`. Essa repetição e as medições de cobertura não aumentam o total de casos. Os sanitizers não instrumentam diretamente o código de máquina emitido pelo compilador, GMP ou libc.
 
 ## Funcionalidades e integridade da suíte
 
@@ -40,7 +40,7 @@ Atualize as fichas, os índices, a [matriz de rastreabilidade](docs/testes/evide
 
 ## Integração contínua e reprodução
 
-O [workflow de qualidade](.github/workflows/qualidade.yml) executa o job **Akade QA** em PRs para `develop`, incluindo aberturas, novos commits e reaberturas. O job usa o SHA de integração do evento. O arquivo `revisao.txt` identifica a base, a ponta do PR e o commit realmente testado. Confira os três ao revisar o artefato.
+O [workflow de qualidade](.github/workflows/qualidade.yml) executa o job **akdLang QA** em PRs para `develop`, incluindo aberturas, novos commits e reaberturas. O job usa o SHA de integração do evento. O arquivo `revisao.txt` identifica a base, a ponta do PR e o commit realmente testado. Confira os três ao revisar o artefato.
 
 Para reproduzir a campanha local, use Linux x86-64, Bash, GCC/G++, binutils, gcov, libgmp-dev, Python 3.12 e Node.js. Na raiz do repositório, com a referência da base atualizada, execute os comandos abaixo.
 
@@ -56,13 +56,13 @@ No Actions, baixe o artefato da tentativa correta e confira `sha256sum -c SHA256
 
 ## Cobertura e revisão
 
-Compare as linhas executadas e os branches tomados pelo menos uma vez em `akadec.cpp` e `runtime.c`. O job recompila a base e o PR no mesmo ambiente. O campo `quedas` de `comparacao.json` identifica reduções. Para cada redução, inclua um relatório em `docs/testes/cobertura/*.md` com a chave exata da métrica, os valores, a análise das linhas ou decisões afetadas, o risco e a justificativa técnica. Recupere a cobertura quando possível. A presença do relatório é verificada pelo job. A validade da justificativa deve ser aprovada pelo revisor.
+Compare as linhas executadas e os branches tomados pelo menos uma vez em `akdlangc.cpp` e `runtime.c`. O job recompila a base e o PR no mesmo ambiente. O campo `quedas` de `comparacao.json` identifica reduções. Para cada redução, inclua um relatório em `docs/testes/cobertura/*.md` com a chave exata da métrica, os valores, a análise das linhas ou decisões afetadas, o risco e a justificativa técnica. Recupere a cobertura quando possível. A presença do relatório é verificada pelo job. A validade da justificativa deve ser aprovada pelo revisor.
 
 A aprovação integral não demonstra cobertura funcional completa. O revisor deve verificar lacunas, regressões conhecidas, mudanças de oráculo, omissões e qualquer alteração no próprio workflow ou nos mecanismos de validação.
 
 ## Proteção da develop
 
-O administrador deve exigir PR, aprovação independente da última mudança e verificação obrigatória **Akade QA** do GitHub Actions em base atualizada. Invalide aprovações antigas, exija resolução das discussões, impeça pushes diretos não autorizados, force pushes e exclusão da branch. Aplique a regra também a administradores, sem exceções de contorno. Restrinja alterações nessas regras e exija revisão dos arquivos de CI. Confirme o bloqueio na configuração efetiva da branch.
+O administrador deve exigir PR, aprovação independente da última mudança e verificação obrigatória **akdLang QA** do GitHub Actions em base atualizada. Invalide aprovações antigas, exija resolução das discussões, impeça pushes diretos não autorizados, force pushes e exclusão da branch. Aplique a regra também a administradores, sem exceções de contorno. Restrinja alterações nessas regras e exija revisão dos arquivos de CI. Confirme o bloqueio na configuração efetiva da branch.
 
 O workflow e o checklist sozinhos não impõem a proteção no servidor. Enquanto qualquer proteção obrigatória estiver indisponível, **não autorize o merge**. A política também requer uma pessoa elegível para revisar o trabalho do autor.
 

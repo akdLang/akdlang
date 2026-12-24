@@ -20,7 +20,7 @@ Atribuição, parâmetro e retorno exigem Char. Funções Char exigem retorno ex
 
 ```sh
 ./build.sh
-./akadec examples/char-eco.akdl -o /tmp/char-eco
+./akdlangc examples/char-eco.akdl -o /tmp/char-eco
 printf '😀' | /tmp/char-eco
 ```
 

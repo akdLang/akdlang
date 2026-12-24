@@ -1,4 +1,4 @@
-"""Benchmark generated Akade executables. Emit CSV on stdout."""
+"""Benchmark generated akdLang executables. Emit CSV on stdout."""
 import csv
 import math
 import os
@@ -12,7 +12,7 @@ import sys
 import tempfile
 import time
 
-COMPILER = Path(__file__).resolve().parents[1] / 'akadec'
+COMPILER = Path(__file__).resolve().parents[1] / 'akdlangc'
 BATCH = 10000
 RUNS = 15
 CASES = [
@@ -45,13 +45,13 @@ Int Fcc_MAIN () ::
 
 def main(folder):
     jobs, metrics, samples = {}, {}, {}
-    env = dict(os.environ, AKADE_SOLVER_STATS='0', AKADE_GC_STRESS='0')
+    env = dict(os.environ, AKDLANG_SOLVER_STATS='0', AKDLANG_GC_STRESS='0')
     for name, formula, start, interval, exact, f in CASES:
         for method, initial in [('NEWTON', start), ('BISECTION', interval), ('SECANT', interval)]:
             key = name, method
             probe = compile_case(folder, name, formula, method, initial, 1)
             result = subprocess.run([probe], capture_output=True, text=True, check=True,
-                                    env=dict(env, AKADE_SOLVER_STATS='1'), timeout=10)
+                                    env=dict(env, AKDLANG_SOLVER_STATS='1'), timeout=10)
             stats = re.fullmatch(r'AKSOLVER iterations=(\d+) evaluations=(\d+)\s*', result.stderr)
             root = float(result.stdout)
             error, residual = abs(root-exact), abs(f(root))

@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
   "configurations": [
-    {"type":"akade","request":"launch","name":"Debug Akade","program":"${file}","stopOnEntry":true}
+    {"type":"akdlang","request":"launch","name":"Debug akdLang","program":"${file}","stopOnEntry":true}
   ]
 }
