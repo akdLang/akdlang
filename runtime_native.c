@@ -51,6 +51,12 @@ uint64_t ak_native_str(const char *s,const char *symbol){
  return str_copy(s,strlen(s));
 }
 
+void ak_native_int(const char *symbol){
+ char message[512];
+ snprintf(message,sizeof message,"valor fora do int de 32 bits do C: %s",symbol);
+ fail(message);
+}
+
 // Inside a numerical callback, a new underflow marks the result. Libraries
 // cannot call back into the program, so one scope is enough.
 static OriginScope native_scope;

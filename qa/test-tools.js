@@ -330,6 +330,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
    async close(){await req('disconnect');adapter.dispose();}};
  };
  await require('./test-modules')({compiler,tmp,pass,session});
+ await require('./test-libraries')({compiler,tmp,pass,session});
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

@@ -7,3 +7,5 @@ cc -std=c11 -O1 -g -fno-omit-frame-pointer -fno-pie -no-pie -fsanitize=address,u
 ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$tmp/memory"
 cc -std=c11 -O1 -g -fno-omit-frame-pointer -fno-pie -fsanitize=address,undefined -c runtime.c -o "$tmp/fenv-runtime.o"
 ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./qa/test-fenv.sh "$tmp/fenv-runtime.o" -fsanitize=address,undefined
+cc -std=c11 -O1 -g -fno-omit-frame-pointer -fno-pie -no-pie -fsanitize=address,undefined qa/test-libraries-sanitized.c -lgmp -lm -ldl -o "$tmp/libraries"
+(mkdir "$tmp/files"; cd "$tmp/files"; ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ../libraries)

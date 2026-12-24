@@ -26,13 +26,25 @@ Resolvido na [Sprint 09](SPRINT-09.md#import-no-editor). A interface real do VS 
 
 ## TECH-007 · Extensões de IMPORT_LIB para bibliotecas compiladas
 
-Pendente. A base foi entregue na [Sprint 08](SPRINT-08.md#bibliotecas-compiladas). Ainda não há:
+Parcial. A base foi entregue na [Sprint 08](SPRINT-08.md#bibliotecas-compiladas) e o `int` de 32 bits, na [Sprint 09](SPRINT-09.md#int-do-c-em-import_lib). As bibliotecas da Sprint 09 não dependem do que falta:
 
-- tipos `Float`, `Char`, STRUCT, arrays, Matrix, Vector e `REF` na chamada;
-- callbacks da biblioteca para o programa;
-- inteiros C de outros tamanhos, como `int`;
-- geração automática das declarações a partir de um cabeçalho C.
+| Prioridade | Item | Uso |
+|---|---|---|
+| 1 | Arrays e Vector na chamada, como ponteiro e quantidade | Bibliotecas numéricas em C |
+| 2 | STRUCT, por ponteiro | Bibliotecas com opções em estruturas |
+| 3 | Callbacks da biblioteca para o programa | Ordenação, eventos |
+| 4 | Declarações geradas a partir de um cabeçalho C | Conveniência |
+| 5 | `Float`, `Char`, Matrix, `REF` e inteiros sem sinal | Casos isolados |
 
 ## TECH-008 · Tamanho de Matrix e Vector
 
 Pendente. O limite homologado de 8.192 elementos restringe sinais a 8.192 amostras, espectros a 4.096 e trajetórias de AKODE. Ampliá-lo muda um contrato, mensagens e testes existentes. Requer aprovação do responsável.
+
+## Pendências das bibliotecas para a Beta
+
+- **AKDB:** testar com um servidor MySQL da Oracle, ler linha a linha, `BLOB` como bytes e TLS no Redis.
+- **AKNET:** testar IPv6 em uma máquina que o tenha e atender várias conexões ao mesmo tempo.
+- **AKASTRO:** precessão e órbitas parabólicas e hiperbólicas.
+- **AKODE:** método implícito para problemas rígidos.
+- **AKPIXEL:** orientação EXIF e PNG de 16 bits sem redução.
+- **Testes extensivos** de todas as bibliotecas, inclusive desempenho, conforme a [estratégia Alpha/Beta](../CONTRIBUTING.md).

@@ -4615,6 +4615,672 @@
     "description": "Passos refeitos pela última solução adaptativa"
   },
   {
+    "name": "Fcc_FFT",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Espectro de um sinal real de até 4096 amostras"
+  },
+  {
+    "name": "Fcc_FFTCOMPLEX",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Matrix Sinal"
+    ],
+    "description": "Espectro de um sinal complexo de duas colunas"
+  },
+  {
+    "name": "Fcc_IFFT",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Transformada inversa, com duas colunas"
+  },
+  {
+    "name": "Fcc_IFFTREAL",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Sinal real do espectro"
+  },
+  {
+    "name": "Fcc_DFT",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Espectro pela definição"
+  },
+  {
+    "name": "Fcc_MAGNITUDE",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Magnitude de cada frequência"
+  },
+  {
+    "name": "Fcc_PHASE",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Fase de cada frequência em radianos"
+  },
+  {
+    "name": "Fcc_POWERSPECTRUM",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Quadrado da magnitude dividido por N"
+  },
+  {
+    "name": "Fcc_FFTFREQ",
+    "lib": "AKFFT",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Taxa"
+    ],
+    "description": "Frequência de cada linha do espectro"
+  },
+  {
+    "name": "Fcc_FFTSHIFT",
+    "lib": "AKFFT",
+    "ret": "Matrix",
+    "args": [
+      "Matrix Espectro"
+    ],
+    "description": "Põe a frequência zero no centro"
+  },
+  {
+    "name": "Fcc_FFTBIN",
+    "lib": "AKFFT",
+    "ret": "Complex",
+    "args": [
+      "Matrix Espectro",
+      "Int Indice"
+    ],
+    "description": "Valor Complex da frequência"
+  },
+  {
+    "name": "Fcc_FFTSETBIN",
+    "lib": "AKFFT",
+    "ret": "VOID",
+    "args": [
+      "Matrix Espectro",
+      "Int Indice",
+      "Complex Valor"
+    ],
+    "description": "Altera o valor da frequência"
+  },
+  {
+    "name": "Fcc_SINEWAVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Frequencia",
+      "Double Taxa",
+      "Double Amplitude"
+    ],
+    "description": "Onda senoidal"
+  },
+  {
+    "name": "Fcc_SQUAREWAVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Frequencia",
+      "Double Taxa",
+      "Double Amplitude"
+    ],
+    "description": "Onda quadrada"
+  },
+  {
+    "name": "Fcc_SAWWAVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Frequencia",
+      "Double Taxa",
+      "Double Amplitude"
+    ],
+    "description": "Onda dente de serra"
+  },
+  {
+    "name": "Fcc_TRIANGLEWAVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double Frequencia",
+      "Double Taxa",
+      "Double Amplitude"
+    ],
+    "description": "Onda triangular"
+  },
+  {
+    "name": "Fcc_CHIRP",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Amostras",
+      "Double F0",
+      "Double F1",
+      "Double Taxa"
+    ],
+    "description": "Senoide com frequência crescente de F0 a F1"
+  },
+  {
+    "name": "Fcc_SAMPLE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "FBACK Double(Double) Funcao",
+      "Double T0",
+      "Double Taxa",
+      "Int Amostras"
+    ],
+    "description": "Amostras de uma função do programa"
+  },
+  {
+    "name": "Fcc_PEAK",
+    "lib": "AKSIGNAL",
+    "ret": "Double",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Maior valor absoluto"
+  },
+  {
+    "name": "Fcc_NORMALIZE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Sinal com pico 1"
+  },
+  {
+    "name": "Fcc_REMOVEMEAN",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Sinal com média zero"
+  },
+  {
+    "name": "Fcc_ENERGY",
+    "lib": "AKSIGNAL",
+    "ret": "Double",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Soma dos quadrados"
+  },
+  {
+    "name": "Fcc_RMS",
+    "lib": "AKSIGNAL",
+    "ret": "Double",
+    "args": [
+      "Vector Sinal"
+    ],
+    "description": "Raiz da média dos quadrados"
+  },
+  {
+    "name": "Fcc_CONVOLVE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector X",
+      "Vector Y"
+    ],
+    "description": "Convolução completa"
+  },
+  {
+    "name": "Fcc_CORRELATE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector X",
+      "Vector Y"
+    ],
+    "description": "Correlação cruzada completa. O atraso 0 fica na posição N de Y menos 1"
+  },
+  {
+    "name": "Fcc_WINDOW",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Str Nome",
+      "Int Amostras"
+    ],
+    "description": "Janela rect, hann, hamming ou blackman"
+  },
+  {
+    "name": "Fcc_FIRLOW",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Coeficientes",
+      "Double Corte",
+      "Double Taxa"
+    ],
+    "description": "Filtro FIR passa-baixas"
+  },
+  {
+    "name": "Fcc_FIRHIGH",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Coeficientes",
+      "Double Corte",
+      "Double Taxa"
+    ],
+    "description": "Filtro FIR passa-altas"
+  },
+  {
+    "name": "Fcc_FIRBAND",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Int Coeficientes",
+      "Double Inicio",
+      "Double Fim",
+      "Double Taxa"
+    ],
+    "description": "Filtro FIR passa-faixa"
+  },
+  {
+    "name": "Fcc_FILTERFIR",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector B",
+      "Vector Sinal"
+    ],
+    "description": "Aplica o filtro FIR"
+  },
+  {
+    "name": "Fcc_FILTERIIR",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector B",
+      "Vector A",
+      "Vector Sinal"
+    ],
+    "description": "Aplica o filtro IIR"
+  },
+  {
+    "name": "Fcc_BIQUADLOW",
+    "lib": "AKSIGNAL",
+    "ret": "Matrix",
+    "args": [
+      "Double Corte",
+      "Double Taxa",
+      "Double Q"
+    ],
+    "description": "Coeficientes de segunda ordem passa-baixas"
+  },
+  {
+    "name": "Fcc_BIQUADHIGH",
+    "lib": "AKSIGNAL",
+    "ret": "Matrix",
+    "args": [
+      "Double Corte",
+      "Double Taxa",
+      "Double Q"
+    ],
+    "description": "Coeficientes de segunda ordem passa-altas"
+  },
+  {
+    "name": "Fcc_FILTERBIQUAD",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Matrix Coeficientes",
+      "Vector Sinal"
+    ],
+    "description": "Aplica o filtro de segunda ordem"
+  },
+  {
+    "name": "Fcc_MOVINGAVG",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal",
+      "Int Janela"
+    ],
+    "description": "Média móvel centrada"
+  },
+  {
+    "name": "Fcc_MEDIANFILTER",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal",
+      "Int Janela"
+    ],
+    "description": "Mediana móvel centrada"
+  },
+  {
+    "name": "Fcc_RESAMPLE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal",
+      "Int Amostras"
+    ],
+    "description": "Nova quantidade de amostras por interpolação linear"
+  },
+  {
+    "name": "Fcc_DECIMATE",
+    "lib": "AKSIGNAL",
+    "ret": "Vector",
+    "args": [
+      "Vector Sinal",
+      "Int Fator"
+    ],
+    "description": "Mantém uma amostra a cada Fator"
+  },
+  {
+    "name": "Fcc_RGB",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Int R",
+      "Int G",
+      "Int B"
+    ],
+    "description": "Cor opaca 0xRRGGBBAA"
+  },
+  {
+    "name": "Fcc_RGBA",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Int R",
+      "Int G",
+      "Int B",
+      "Int A"
+    ],
+    "description": "Cor com transparência"
+  },
+  {
+    "name": "Fcc_COLORCHANNEL",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Int Cor",
+      "Int Canal"
+    ],
+    "description": "Canal da cor: 0 R, 1 G, 2 B, 3 A"
+  },
+  {
+    "name": "Fcc_IMGNEW",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Int Largura",
+      "Int Altura",
+      "Int Cor"
+    ],
+    "description": "Imagem preenchida com uma cor"
+  },
+  {
+    "name": "Fcc_IMGCOPY",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Cópia independente"
+  },
+  {
+    "name": "Fcc_IMGWIDTH",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Largura"
+  },
+  {
+    "name": "Fcc_IMGHEIGHT",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Altura"
+  },
+  {
+    "name": "Fcc_IMGPIXEL",
+    "lib": "AKPIXEL",
+    "ret": "Int",
+    "args": [
+      "Image Imagem",
+      "Int X",
+      "Int Y"
+    ],
+    "description": "Cor do pixel"
+  },
+  {
+    "name": "Fcc_IMGSET",
+    "lib": "AKPIXEL",
+    "ret": "VOID",
+    "args": [
+      "Image Imagem",
+      "Int X",
+      "Int Y",
+      "Int Cor"
+    ],
+    "description": "Altera o pixel"
+  },
+  {
+    "name": "Fcc_IMGGRAY",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Tons de cinza (BT.601)"
+  },
+  {
+    "name": "Fcc_IMGINVERT",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Negativo"
+  },
+  {
+    "name": "Fcc_IMGBRIGHT",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Double Soma"
+    ],
+    "description": "Brilho"
+  },
+  {
+    "name": "Fcc_IMGCONTRAST",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Double Fator"
+    ],
+    "description": "Contraste"
+  },
+  {
+    "name": "Fcc_IMGTHRESHOLD",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int Limite"
+    ],
+    "description": "Preto e branco"
+  },
+  {
+    "name": "Fcc_IMGCROP",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int X",
+      "Int Y",
+      "Int Largura",
+      "Int Altura"
+    ],
+    "description": "Recorte"
+  },
+  {
+    "name": "Fcc_IMGRESIZE",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int Largura",
+      "Int Altura"
+    ],
+    "description": "Redimensiona com interpolação ou média de área"
+  },
+  {
+    "name": "Fcc_IMGNEAREST",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int Largura",
+      "Int Altura"
+    ],
+    "description": "Redimensiona pelo pixel mais próximo"
+  },
+  {
+    "name": "Fcc_IMGROTATE",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Int Quartos"
+    ],
+    "description": "Gira quartos de volta no sentido horário"
+  },
+  {
+    "name": "Fcc_IMGTURN",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Double Angulo",
+      "Int Fundo"
+    ],
+    "description": "Gira qualquer ângulo em radianos, no sentido horário"
+  },
+  {
+    "name": "Fcc_IMGFLIPH",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Espelha na horizontal"
+  },
+  {
+    "name": "Fcc_IMGFLIPV",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Espelha na vertical"
+  },
+  {
+    "name": "Fcc_IMGFILTER",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Matrix Nucleo"
+    ],
+    "description": "Aplica um núcleo de dimensões ímpares"
+  },
+  {
+    "name": "Fcc_IMGBLUR",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem",
+      "Double Desvio"
+    ],
+    "description": "Desfoque gaussiano"
+  },
+  {
+    "name": "Fcc_IMGSHARPEN",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Nitidez"
+  },
+  {
+    "name": "Fcc_IMGEDGES",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Image Imagem"
+    ],
+    "description": "Bordas (Sobel)"
+  },
+  {
+    "name": "Fcc_IMGMATRIX",
+    "lib": "AKPIXEL",
+    "ret": "Matrix",
+    "args": [
+      "Image Imagem",
+      "Int Canal"
+    ],
+    "description": "Canal como Matrix"
+  },
+  {
+    "name": "Fcc_IMGFROMMATRIX",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Matrix Valores"
+    ],
+    "description": "Imagem em tons de cinza"
+  },
+  {
+    "name": "Fcc_IMGERR",
+    "lib": "AKPIXEL",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha"
+  },
+  {
     "name": "Fcc_REGEXVALID",
     "lib": "AKREGEX",
     "ret": "Bool",
@@ -5339,5 +6005,24 @@
       "Str Texto"
     ],
     "description": "Texto codificado para uma URL"
+  },
+  {
+    "name": "Fcc_IMGLOAD",
+    "lib": "AKPIXEL",
+    "ret": "Image",
+    "args": [
+      "Str Caminho"
+    ],
+    "description": "Lê PNG, JPEG, BMP, PPM ou PGM, ou devolve NULL"
+  },
+  {
+    "name": "Fcc_IMGSAVE",
+    "lib": "AKPIXEL",
+    "ret": "Bool",
+    "args": [
+      "Image Imagem",
+      "Str Caminho"
+    ],
+    "description": "Grava PNG, JPEG, BMP ou PPM, conforme a extensão"
   }
 ]

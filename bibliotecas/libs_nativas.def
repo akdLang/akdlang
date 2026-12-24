@@ -73,3 +73,5 @@ AK(AKNET,HTTPLIMIT,http_set_limit,"v","I","Bytes","Tamanho máximo das próximas
 AK(AKNET,HTTPREDIRECTS,http_set_redirects,"v","I","Quantidade","Redirecionamentos seguidos nas próximas requisições. O inicial é 0")
 AK(AKNET,HTTPCA,http_set_ca,"v","S","Caminho","Arquivo PEM com as autoridades aceitas, ou vazio para as do sistema")
 AK(AKNET,URLENCODE,http_escape,"S","S","Texto","Texto codificado para uma URL")
+AK(AKPIXEL,IMGLOAD,image_load,"G","S","Caminho","Lê PNG, JPEG, BMP, PPM ou PGM, ou devolve NULL")
+AK(AKPIXEL,IMGSAVE,image_save,"b","GS","Imagem, Caminho","Grava PNG, JPEG, BMP ou PPM, conforme a extensão")
