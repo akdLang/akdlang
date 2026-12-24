@@ -2,11 +2,11 @@
 
 Base: `f226810`. As duas medições usam `medir-cobertura.sh`, na mesma máquina, com os mesmos servidores locais.
 
-**Resultado:** todos os arquivos C têm pelo menos 95% de branches. Todos têm pelo menos 95% de linhas, exceto `runtime_native.c`, com 32 de 34. O compilador tem 100% de linhas, mas fica em 91,35% de branches sem os de exceção, abaixo da meta de 95%.
+**Resultado:** todos os arquivos C têm pelo menos 95% de branches. Todos têm pelo menos 95% de linhas, exceto `runtime_native.c`, com 32 de 34. O compilador tem 100% de linhas e 95,42% de branches sem os de exceção. No bruto são 79,22%.
 
 | Arquivo | Linhas antes | Linhas agora | Branches antes | Branches agora | Sem throw |
 |---|---:|---:|---:|---:|---:|
-| akdlangc.cpp | 100,00% | 100,00% (1453/1453) | 65,15% | 75,42% (6865/9102) | 87,35% → 91,35% (6002/6570) |
+| akdlangc.cpp | 100,00% | 100,00% (1453/1453) | 65,15% | 79,22% (6366/8036) | 87,35% → 95,42% (5503/5767) |
 | runtime.c | 98,82% | 99,37% (1264/1272) | 88,92% | 97,06% (2182/2248) | igual ao bruto |
 | runtime_native.c | 94,12% | 94,12% (32/34) | 80,00% | 100,00% (20/20) | igual ao bruto |
 | char_utf8.h | 100,00% | 100,00% (28/28) | 90,74% | 98,15% (53/54) | igual ao bruto |
@@ -48,20 +48,24 @@ Base: `f226810`. As duas medições usam `medir-cobertura.sh`, na mesma máquina
 
 Faltam 2 linhas, e as duas são a chave final de `native_fail` e `ak_native_int`. As funções terminam em `fail`, que encerra o processo, e por isso a chave nunca é alcançada. Todos os branches do arquivo são executados.
 
-### akdlangc.cpp, branches
+### akdlangc.cpp, branches de exceção
 
-Restam 568 branches não executados depois de retirar os de exceção. Uma leitura do grafo do gcov separa esse resto em dois grupos. Ela serve só para explicar e não substitui os números da tabela.
+O bruto fica em 79,22% por causa dos branches de exceção (throw): 862 de 2.267 são executados. O teste recusa a memória em cada ponto de alocação que os programas alcançam. Os demais partem de chamadas que não alocaram memória em nenhum programa do teste.
 
-| Grupo | Executados | Faltam |
+## Como o compilador passou de 95%
+
+| Etapa | Bruto | Sem throw |
 |---|---:|---:|
-| Decisões do programa | 5.853 de 6.043 (96,86%) | 190 |
-| Limpeza durante uma exceção | 147 de 525 (28,00%) | 378 |
+| Base | 65,15% (5923/9092) | 87,35% (5732/6562) |
+| Testes novos e correções | 75,42% (6865/9102) | 91,35% (6002/6570) |
+| `is` e `take` com `string_view` | 79,22% (6366/8036) | 95,42% (5503/5767) |
 
-- **Limpeza:** comparações como `is("Int")||is("Str")` criam um texto temporário em cada chamada. O C++ gera o código que os destrói se uma delas lançar exceção. Os textos são curtos e não usam memória dinâmica, e a comparação não lança exceção. Esse código não tem como executar.
-- **Decisões:** são conferências internas que só falhariam com defeito no próprio compilador, como rótulo duplicado ou pilha de marcas desbalanceada, a proteção de variáveis estáticas contra outra thread e condições compostas em linhas densas.
-- **Exceções (throw):** 862 de 2.530 são executados. O teste recusa a memória em cada ponto de alocação que os programas alcançam. Os demais partem de chamadas que não alocaram memória em nenhum programa do teste.
+A última etapa muda o produto, com aprovação do responsável. Ela não acrescenta testes. As comparações como `is("Int")` criavam um texto temporário, e o C++ gerava o código que o destruiria durante uma exceção. Sem o temporário, saem do total 803 branches sem throw, executados ou não. Os 67 exemplos geram executáveis e mensagens idênticos antes e depois.
 
-**Alternativa medida, não aplicada:** receber `string_view` em `is` e `take` elimina os temporários. Numa cópia do projeto, o compilador foi a 95,42% sem throw e 79,22% no bruto, com 100% das linhas e todos os testes aprovados. É uma mudança no produto, e depende de decisão do responsável.
+Restam 264 branches sem throw. Uma leitura do grafo do gcov os separa, com diferença de até 4 branches no total. Ela serve só para explicar.
+
+- **156 são decisões do programa:** conferências internas que só falhariam com defeito no próprio compilador, como rótulo duplicado, a proteção de variáveis estáticas contra outra thread e condições compostas em linhas densas.
+- **108 são limpeza durante uma exceção**, a maioria partindo de chamadas que não falharam em nenhum programa do teste.
 
 ## O que resta nos arquivos C
 
