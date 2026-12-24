@@ -62,6 +62,7 @@ cases.push(
  ['conversion source',cor+program('Psh >> Bool("ação");'),'AKD304','"ação"'],
  ['conversion source ENUM',cor+program('Psh >> Double(VERDE);'),'AKD304','VERDE'],
 );
+const live='LIVE STRUCT No :: Int $VR_V; No $VR_P; ::ESTRUCT\n';
 const aluno='STRUCT Aluno :: Str $VR_NOME; Int $VR_IDADE; ::ESTRUCT\n';
 cases.push(
  ['STRUCT valid',aluno+program('Aluno $VR_A; $VR_A.$VR_NOME="ação"; Aluno $VR_B=$VR_A; Psh >> $VR_B.$VR_IDADE;'),null],
@@ -70,6 +71,11 @@ cases.push(
  ['STRUCT field type','STRUCT X :: File $VR_A; ::ESTRUCT\n'+program(''),'AKD313','File'],
  ['STRUCT to Int',aluno+program('Aluno $VR_A; Int $VR_I=$VR_A;'),'AKD304','$VR_A'],
  ['STRUCT field semicolon',aluno.replace('IDADE;','IDADE')+program(''),'AKD201','',';'],
+ ['LIVE STRUCT valid',live+program('No $VR_A; No $VR_B=$VR_A; $VR_A.$VR_P=$VR_B; Psh >> ($VR_A==$VR_B);'),null],
+ ['LIVE STRUCT unknown field',live+program('No $VR_A; Psh >> $VR_A.$VR_X;'),'AKD313','$VR_X'],
+ ['LIVE STRUCT printed',live+program('No $VR_A; Psh >> $VR_A;'),'AKD313',';'],
+ ['LIVE STRUCT field type','LIVE STRUCT X :: File $VR_A; ::ESTRUCT\n'+program(''),'AKD313','File'],
+ ['LIVE STRUCT field semicolon',live.replace('$VR_P;','$VR_P')+program(''),'AKD201','',';'],
  ['ESTRUCT delimiter',aluno.replace('::ESTRUCT',':ESTRUCT')+program(''),'AKD101',':','::'],
 );
 (async()=>{let passed=0;for(const [name,src,code,fragment,replacement] of cases){try{const r=await validate(compiler,src);if(!code){assert.equal(r.error,null);}else{assert.equal(r.error.code,1);const d=r.diagnostic;assert.ok(d&&d.structured);assert.equal(explain(d).code,code);const range=sourceOffsets(src,d);assert.ok(range);assert.equal(src.slice(...range),fragment);if(replacement!==undefined){const f=suggestedFix(src,d);assert.ok(f);assert.equal(f.replacement,replacement);const fixed=src.slice(0,f.start)+f.replacement+src.slice(f.end);const check=await validate(compiler,fixed);assert.equal(check.error,null,check.stderr);}else assert.equal(suggestedFix(src,d),null);}console.log('PASS:',name);passed++;}catch(e){console.error('FAIL:',name,e);process.exitCode=1;}}

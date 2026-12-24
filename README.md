@@ -10,7 +10,7 @@
 
 [Sprint 02 · Conversões explícitas](docs/SPRINT-02.md#conversões) · [Exemplo](examples/conversoes.akdl) · [Validação](docs/testes/conversions.md)
 
-[STRUCT](docs/STRUCT.md) · [Exemplo](examples/struct.akdl) · [Validação](docs/testes/struct.md) · [Contrato da LIVE STRUCT, ainda não implementada](docs/LIVE-STRUCT.md)
+[STRUCT](docs/STRUCT.md) · [Exemplo](examples/struct.akdl) · [Validação](docs/testes/struct.md) · [LIVE STRUCT](docs/LIVE-STRUCT.md) · [Exemplo](examples/live-struct.akdl) · [Validação](docs/testes/live-struct.md)
 
 [Sprint 03 · DO/WHILE, SWITCH, BREAK e CONTINUE](docs/SPRINT-03.md) · [Exemplo](examples/controle-fluxo.akdl) · [Validação](docs/testes/controlflow.md)
 

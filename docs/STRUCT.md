@@ -14,7 +14,7 @@ STRUCT Aluno ::
 - Vem depois de `CALL_LIB` e antes da primeira função. STRUCT, ENUM e DEFINITION podem se alternar, e uma DEFINITION pode dar outro nome a uma STRUCT já declarada.
 - O nome segue a grafia de DEFINITION e não pode coincidir com outro tipo, alias, valor de ENUM ou palavra da linguagem.
 - Cada campo tem a forma `Tipo $VR_NOME;`. Os nomes não se repetem na mesma STRUCT, mas podem coincidir com variáveis e com campos de outras.
-- Os tipos aceitos são Int, Float, Double, Bool, Byte, Char, Str, ENUM e outra STRUCT já declarada, inclusive por alias.
+- Os tipos aceitos são Int, Float, Double, Bool, Byte, Char, Str, ENUM e outra STRUCT já declarada, inclusive por alias. Um campo também pode ser [LIVE STRUCT](LIVE-STRUCT.md), e a cópia compartilha a instância.
 - São rejeitados: STRUCT vazia, campo do próprio tipo, valor inicial, array, File, Complex, BigInt, BigRat, Matrix e Vector.
 - O limite é de 8.192 campos por STRUCT, contados os das STRUCTs internas. Cada campo também conta no limite de memória local da função, de 16.384 posições.
 
@@ -39,8 +39,8 @@ O acesso parte sempre de uma variável. `Fcc_F().$VR_IDADE` e `($VR_A).$VR_IDADE
 
 ## Compatibilidade e implementação
 
-`STRUCT`, `ESTRUCT` e `LIVE` passam a ser reservadas em DEFINITION, ENUM e STRUCT. Um programa que usava uma delas como nome de tipo ou valor precisa renomeá-la. `LIVE` está reservada para a [LIVE STRUCT](LIVE-STRUCT.md), ainda não implementada. O ponto fora de um número deixa de ser erro léxico e passa a ser erro de sintaxe quando não acessa um campo.
+`STRUCT`, `ESTRUCT` e `LIVE` passam a ser reservadas em DEFINITION, ENUM e STRUCT. Um programa que usava uma delas como nome de tipo ou valor precisa renomeá-la. `LIVE` declara a [LIVE STRUCT](LIVE-STRUCT.md). O ponto fora de um número deixa de ser erro léxico e passa a ser erro de sintaxe quando não acessa um campo.
 
-Os campos ocupam posições seguidas no quadro da função, sem alocação. O compilador resolve o deslocamento de cada campo. Quem chama reserva o espaço do retorno. As marcas de underflow dos callbacks numéricos acompanham cada campo em todas as cópias. O runtime e o coletor não mudaram.
+Os campos ocupam posições seguidas no quadro da função, sem alocação. O compilador resolve o deslocamento de cada campo. Quem chama reserva o espaço do retorno. As marcas de underflow dos callbacks numéricos acompanham cada campo em todas as cópias.
 
 No depurador, uma STRUCT aparece como seus campos, com o caminho completo. Caminhos com mais de 255 bytes são omitidos. No editor, AKD313 indica erro de STRUCT, e o ponto sugere os campos.

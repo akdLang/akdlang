@@ -158,6 +158,15 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('STRUCT fields in native debug preview');
  await req('disconnect');
  adapter.dispose();
+ const liveSource='LIVE STRUCT Planeta ::\n Str $VR_NOME; Lua $VR_LUA; Vector $VT_POS;\n::ESTRUCT\nLIVE STRUCT Lua ::\n Planeta $VR_DE;\n::ESTRUCT\nInt Fcc_MAIN() ::\n Planeta $VR_A; Planeta $VR_B = NULL;\n $VR_A.$VR_LUA.$VR_DE.$VR_NOME = "x";\n ret 0;\n::EFcc\n';
+ const liveDoc=document(liveSource),liveAt=(text,shift=0)=>liveDoc.positionAt(liveSource.indexOf(text)+shift);
+ const liveLabels=position=>providers.completion.provideCompletionItems(liveDoc,position).map(x=>x.label);
+ assert.deepEqual(symbols(liveSource,liveSource.indexOf(' ret 0')).aliases.map(v=>[v.name,v.type]),[['Planeta','LIVE STRUCT'],['Lua','LIVE STRUCT']]);
+ assert.deepEqual(liveLabels(liveAt('$VR_A.',6)),['$VR_NOME','$VR_LUA','$VT_POS']);
+ assert.deepEqual(liveLabels(liveAt('$VR_LUA.',8)),['$VR_DE']);
+ assert.deepEqual(liveLabels(liveAt('$VR_DE.',7)),['$VR_NOME','$VR_LUA','$VT_POS']);
+ assert.equal(providers.definition.provideDefinition(liveDoc,liveAt('$VR_LUA.',5)).position.line,1);
+ pass('LIVE STRUCT field completion and navigation');
  console.log(`${passed}/${passed} tooling integration tests passed`);
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 

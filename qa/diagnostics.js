@@ -46,7 +46,7 @@ function explain(d) {
     else if(/^(?:Int|Float|Double|Bool|Byte|Char|Str) requer /.test(m)){code='AKD304';category='Tipos';hint='Use Tipo(valor) com um dos tipos de origem indicados. Um valor que ja tem o tipo nao precisa de conversao.';}
     else if(m.includes('fora de laco')){code='AKD309';category='Semantica';hint='BREAK e CONTINUE so valem dentro de FOR, WHILE ou DO. Um SWITCH sozinho nao e um laco.';}
     else if(/\b(?:SWITCH|CASE|DEFAULT)\b/.test(m)){code='AKD310';category='Semantica';hint='SWITCH aceita Int, Char ou ENUM. Use constantes do mesmo tipo sem repeticao, e DEFAULT opcional por ultimo.';}
-    else if(/\bSTRUCT\b|^campo inexistente/.test(m)){code='AKD313';category='Semantica';hint='Declare STRUCT antes das funcoes, com campos Tipo $VR_NOME; de tipos ja declarados. Leia, compare e imprima os campos, nao a estrutura inteira.';}
+    else if(/\bSTRUCT\b|^campo inexistente/.test(m)){code='AKD313';category='Semantica';hint='Declare STRUCT antes das funcoes, com campos Tipo $VR_NOME; de tipos ja declarados. Leia, compare e imprima os campos, nao a estrutura inteira. So LIVE STRUCT aceita ==, NULL, campo do proprio tipo, Matrix e Vector.';}
     else if(/\bCONST\b/.test(m)){code='AKD311';category='Semantica';hint='Declare CONST dentro da funcao, com um literal do proprio tipo, e nao a altere depois.';}
     else if(/\bENUM\b/.test(m)){code='AKD312';category='Semantica';hint='Declare ENUM antes das funcoes, com nomes unicos no arquivo. Os valores so se comparam com == e != dentro do mesmo ENUM.';}
     else if(m.includes('identificador')){code='AKD202';category='Sintaxe';hint='Use $VR_ para escalares/arrays legados, $VT_ (maiusculas) para Matrix/Vector e Fcc_ para funcoes.';}

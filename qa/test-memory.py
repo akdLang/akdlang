@@ -41,6 +41,27 @@ for method,args in [('NEWTON','1,1e-9,20'),('BISECTION','0,2,1e-9,20'),('SECANT'
         'Psh >> $VR_R >> $VT_M[1][1] \\L;', '11\n',
         'Double Fcc_F(Double $VR_X) :: Matrix $VT_A=Fcc_IDENTITY(2); ret $VR_X-$VT_A[0][0]; ::EFcc',
         reclaimed=1000)
+# LIVE STRUCT: each scenario abandons its objects in a function that returned.
+# One more Str requests the collection, so only that Str may stay alive.
+libs=('LIVE STRUCT No :: Int $VR_V; No $VR_P; Str $VR_S; Matrix $VT_M; Vector $VT_V; ::ESTRUCT\n'
+      'STRUCT Elo :: Anel $VR_A; Int $VR_K; ::ESTRUCT\nLIVE STRUCT Anel :: Int $VR_V; Elo $VR_E; ::ESTRUCT\n')
+fill='$VR_A.$VR_S="a"+"b"; Matrix $VT_M[2][2]; $VR_A.$VT_M=$VT_M; Vector $VT_V[3]; $VR_A.$VT_V=$VT_V; '
+for name,body,objects in [
+    ('simples','No $VR_A; '+fill,4),
+    ('proprio','No $VR_A; $VR_A.$VR_P=$VR_A; '+fill,4),
+    ('par','No $VR_A; No $VR_B; $VR_A.$VR_P=$VR_B; $VR_B.$VR_P=$VR_A; '+fill,5),
+    ('anel','No $VR_A; No $VR_U=$VR_A; Int $VR_I; FOR $VR_I=1; $VR_I<300; $VR_I++ :: No $VR_B; $VR_U.$VR_P=$VR_B; $VR_U=$VR_B; ::EFOR $VR_U.$VR_P=$VR_A; '+fill,303),
+    ('por_struct','Elo $VR_E; Anel $VR_A; $VR_E.$VR_A=$VR_A; $VR_A.$VR_E=$VR_E;',1)]:
+    add('live_abandono_'+name,'Fcc_F(); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F() :: '+body+' ::EFcc',objects=objects+1,alive=1)
+add('live_abandono_null','No $VR_A; '+fill+'$VT_M=Fcc_N(); $VT_V=Fcc_V(); $VR_A=NULL; Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n',
+    'Matrix Fcc_N() :: Matrix $VT_A[1][1]; ret $VT_A; ::EFcc\nVector Fcc_V() :: Vector $VT_A[1]; ret $VT_A; ::EFcc',objects=7,alive=3)
+add('live_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F($VR_I); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
+    'VOID Fcc_F(Int $VR_N) :: No $VR_A; No $VR_B; $VR_A.$VR_P=$VR_B; $VR_B.$VR_P=$VR_A; $VR_A.$VR_S=Str($VR_N); ::EFcc',limit=32,reclaimed=299000)
+add('live_lista_200000','No $VR_L=NULL; Int $VR_I=0; WHILE $VR_I<200000 :: No $VR_A; $VR_A.$VR_V=$VR_I; $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE '
+    'Int $VR_T; WHILE $VR_L!=NULL :: $VR_T+=$VR_L.$VR_V; $VR_L=$VR_L.$VR_P; ::EWHILE Psh >> $VR_T \\L;','19999900000\n',limit=128,stack=256)
+libs='LIVE STRUCT G :: '+' '.join(f'Int $VR_F{i};' for i in range(8191))+' G $VR_P; ::ESTRUCT\n'
+add('live_limite','G $VR_L=NULL; Int $VR_I=0; WHILE $VR_I<1000 :: G $VR_A; $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria LIVE STRUCT excedido')
+add('live_limite_simultaneo','Int $VR_I=0; WHILE $VR_I<5000 :: G $VR_A; $VR_A.$VR_P=$VR_A; $VR_I++; ::EWHILE Psh >> $VR_I \\L;','5000\n',limit=32,reclaimed=4900)
 passed=0; failed=0; comparisons=0
 with tempfile.TemporaryDirectory() as tmp:
     d=pathlib.Path(tmp); (d/'input.txt').write_bytes((b'x'*1024+b'\n')*70000)
@@ -53,6 +74,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 env=dict(os.environ,AKDLANG_GC_STATS='1',AKDLANG_GC_STRESS='1' if mode=='stress' else '0')
                 def cap():
                     if kw.get('limit'): resource.setrlimit(resource.RLIMIT_AS,(kw['limit']*1024**2,)*2)
+                    if kw.get('stack'): resource.setrlimit(resource.RLIMIT_STACK,(kw['stack']*1024,)*2)
                 r=subprocess.run([str(exe)],cwd=d,env=env,preexec_fn=cap,capture_output=True,text=True,timeout=30)
                 if kw.get('error'): assert r.returncode==2 and kw['error'] in r.stderr,(r.returncode,r.stderr)
                 else:
@@ -60,6 +82,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     m=re.search(r'AKD_GC cycles=(\d+) allocated=(\d+) reclaimed=(\d+) live=(\d+) payload_bytes=(\d+) peak_payload_bytes=(\d+)',r.stderr); assert m,r.stderr
                     c,al,fr,live,b,peak=map(int,m.groups()); assert al==fr+live
                     if kw.get('reclaimed'): assert fr>=kw['reclaimed'] and c>0,(fr,c)
+                    if kw.get('objects'): assert al==kw['objects'] and (mode=='normal' or live==kw['alive']),(al,live)
                     if kw.get('noalloc'): assert al==fr==live==c==0
                     print(f'  {mode}: {m.group(0)}')
                 passed+=1; print(f'PASS {name} [{mode}]')
