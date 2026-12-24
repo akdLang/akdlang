@@ -123,7 +123,8 @@ static void pipe_free(const struct sigaction*old){sigaction(SIGPIPE,old,NULL);}
 static int db_fail(const char*text){
  size_t n=strlen(text);
  while(n&&(text[n-1]=='\n'||text[n-1]==' '))n--;
- lib_error(&db_error,"%.*s",(int)(n>500?500:n),n?text:"falha sem descricao do cliente do banco");
+ if(!n){text="falha sem descricao do cliente do banco";n=strlen(text);}
+ lib_error(&db_error,"%.*s",(int)(n>500?500:n),text);
  return 0;
 }
 static int db_kind(uint64_t s){
