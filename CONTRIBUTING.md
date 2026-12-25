@@ -1,6 +1,6 @@
 # Política de contribuição e garantia de qualidade da akdLang
 
-A estabilidade, a precisão matemática e a integridade da akdLang são requisitos de aceite durante todo o desenvolvimento. **Todo PR para `develop` deve cumprir esta política antes do merge**, inclusive quando a alteração for apenas documental.
+A estabilidade, a precisão matemática e a integridade da akdLang são requisitos de aceite durante todo o desenvolvimento. **Todo PR para `develop` ou `main` deve cumprir esta política antes do merge**, inclusive quando a alteração for apenas documental.
 
 
 ## Estratégia Alpha/Beta — decisão do responsável (2026-12-23)
@@ -42,7 +42,7 @@ O projeto tem hoje um responsável e agentes de IA. Cada PR para `develop` ou `m
 
 **Revisão por IA não é revisão humana independente** e não pode ser apresentada como tal. A exigência de uma revisão humana independente, descrita acima, continua valendo. Quando ela não acontecer, o responsável precisa registrar a exceção no PR, com a revisão autorizada, como no [PR 60](https://github.com/thiagoalanjs/akade-lang/pull/60#issuecomment-8045767455).
 
-**Situação:** proposta da Sprint 10, pendente da aprovação do responsável.
+**Situação:** aprovada pelo responsável em 2026-12-24. Vale a partir do PR 69.
 
 ## Documentação e evidências
 
@@ -52,7 +52,7 @@ Atualize as fichas, os índices, a [matriz de rastreabilidade](docs/testes/evide
 
 ## Integração contínua e reprodução
 
-O [workflow de qualidade](.github/workflows/qualidade.yml) executa o job **akdLang QA** em PRs para `develop`, incluindo aberturas, novos commits e reaberturas. O job usa o SHA de integração do evento. O arquivo `revisao.txt` identifica a base, a ponta do PR e o commit realmente testado. Confira os três ao revisar o artefato.
+O [workflow de qualidade](.github/workflows/qualidade.yml) executa o job **akdLang QA** em PRs para `develop` e `main`, incluindo aberturas, novos commits e reaberturas. O job usa o SHA de integração do evento. O arquivo `revisao.txt` identifica a base, a ponta do PR e o commit realmente testado. Confira os três ao revisar o artefato.
 
 Para reproduzir a campanha local, use Linux x86-64, Bash, GCC/G++, binutils, gcov, libgmp-dev, Python 3.12 e Node.js. Na raiz do repositório, com a referência da base atualizada, execute os comandos abaixo.
 
@@ -61,6 +61,8 @@ git fetch origin develop
 destino="$(mktemp -d)/evidencias"
 bash .github/qa/executar.sh origin/develop "$destino"
 ```
+
+Em um PR para `main`, troque `develop` por `main` nos dois comandos.
 
 O comando testa o HEAD registrado no Git. Salve alterações em um commit antes de validar. O diretório de saída deve ser novo. A compilação e a medição usam cópias temporárias, sem aproveitar os relatórios antigos de `qa-results`.
 
@@ -72,11 +74,13 @@ Compare as linhas executadas e os branches tomados pelo menos uma vez em `akdlan
 
 A aprovação integral não demonstra cobertura funcional completa. O revisor deve verificar lacunas, regressões conhecidas, mudanças de oráculo, omissões e qualquer alteração no próprio workflow ou nos mecanismos de validação.
 
-## Proteção da develop
+## Proteção da develop e da main
 
 O administrador deve exigir PR, aprovação independente da última mudança e verificação obrigatória **akdLang QA** do GitHub Actions em base atualizada. Invalide aprovações antigas, exija resolução das discussões, impeça pushes diretos não autorizados, force pushes e exclusão da branch. Aplique a regra também a administradores, sem exceções de contorno. Restrinja alterações nessas regras e exija revisão dos arquivos de CI. Confirme o bloqueio na configuração efetiva da branch.
 
-O workflow e o checklist sozinhos não impõem a proteção no servidor. Enquanto qualquer proteção obrigatória estiver indisponível, **não autorize o merge**. A política também requer uma pessoa elegível para revisar o trabalho do autor.
+O workflow e o checklist sozinhos não impõem a proteção no servidor. Enquanto o GitHub não oferecer a proteção de branch para este repositório, **só faça o merge se o responsável registrar a exceção no PR**, com a proteção que falta e a revisão autorizada. A exceção não dispensa o CI aprovado, a revisão cruzada por IA nem a autorização do responsável. Assim que a proteção estiver disponível, esta exceção deixa de valer: ative a proteção antes de qualquer merge. A política também requer uma pessoa elegível para revisar o trabalho do autor; sem ela, vale a exceção descrita em [Como a revisão técnica acontece](#como-a-revisão-técnica-acontece).
+
+**Situação em 2026-12-24:** a `develop` e a `main` não estão protegidas. O GitHub só oferece a proteção no plano Pro ou em repositório público.
 
 ## Definition of Done
 
