@@ -56,6 +56,10 @@ Decidido pelo responsável: o formato é opcional. `Psh` e `Str` continuam como 
 
 As duas funções já existem. Não há nada a implementar.
 
+## TECH-011 · Revisão das traduções por falantes nativos
+
+Pendente, para a Beta. Severidade baixa: não afeta resultados nem o código gerado. As 740 mensagens, os 92 textos do editor, as 616 descrições de funções e as perguntas do instalador foram traduzidos por IA. Os testes conferem que todos existem, com os mesmos parâmetros, mas não se soam naturais. O responsável aceitou as traduções como estão na Alpha. As correções são feitas em `idiomas/`, e as do instalador, em `debian/po/`.
+
 ## Pendências das bibliotecas para a Beta
 
 - **AKDB:** ler linha a linha, `BLOB` como bytes e TLS no Redis.

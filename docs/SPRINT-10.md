@@ -9,7 +9,7 @@ akdLang SV 1.0.0-alpha.1. **O desenvolvimento está concluído**, e a versão es
 | 10.0 Licença | Apache 2.0 com a exceção do LLVM, escolhida pelo responsável em 2026-12-24 | [LICENCIAMENTO](LICENCIAMENTO.md) |
 | 10.0 Política de revisão | Aprovada pelo responsável em 2026-12-24 | [CONTRIBUTING](../CONTRIBUTING.md#como-a-revisão-técnica-acontece) |
 | 10.1 Auditoria funcional | Concluída. `Fcc_ROUND` incluída, `Fcc_TRUNC` não | [Auditoria](SPRINT-10-COMPLETUDE.md) |
-| 10.9 Idiomas | Concluída. **Falta a revisão linguística humana** | [Guia](en/languages.md) |
+| 10.9 Idiomas | Concluída. Traduções aceitas pelo responsável para a Alpha, **sem revisão por falantes nativos**, que fica para a Beta | [Guia](en/languages.md) |
 | 10.3 Linha de comando | Concluída | [Referência](en/cli.md) |
 | 10.6A Pacote Debian | Validado em Ubuntu 24.04 limpo | `empacotar.sh`, `qa/test-pacote.sh` |
 | 10.2 Aplicações reais | Nove, em akdLang | [Aplicações](../aplicacoes/README.md) |
@@ -74,7 +74,7 @@ O pacote tem 1,5 MB, e o compilador, 5,4 MB. Dois builds do mesmo commit, em pas
 - [x] Política de revisão. Vale a partir do PR 69. Os PRs 60 a 68 não tiveram revisão cruzada por IA registrada.
 - [ ] Logotipo e ícone oficiais.
 - [ ] Nome e e-mail do mantenedor do pacote, conta no Launchpad e nome do publicador da extensão.
-- [ ] Revisão linguística humana, ou aceite das traduções como estão na Alpha.
+- [x] Traduções aceitas como estão na Alpha. A revisão por falantes nativos fica para a Beta.
 - [x] Merge em `develop` e, depois, em `main`.
 - [x] Publicação no GitHub Releases.
 - [ ] Publicação no PPA.
