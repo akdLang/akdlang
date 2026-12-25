@@ -20,7 +20,8 @@ LABELS = {line.split('|')[0]: line.split('|')[1:] for line in (HERE/'rotulos.txt
 out.mkdir(parents=True, exist_ok=True)
 (out/'syntaxes').mkdir(exist_ok=True)
 (out/'snippets').mkdir(exist_ok=True)
-for name in ['extension.js', 'language-configuration.json', 'README.md']:
+# akade-alpha.png is the icon of the extension, akade-file.png the one of the files.
+for name in ['extension.js', 'language-configuration.json', 'README.md', 'akade-alpha.png', 'akade-file.png']:
     shutil.copy(HERE/name, out/name)
 shutil.copy(ROOT/'LICENSE', out/'LICENSE')
 for name in ['debugger.js', 'diagnostics.js', 'intellisense.js', 'textos.js', 'textos.json', 'catalog.json', 'snippets/akdlang.json']:
@@ -31,13 +32,14 @@ for i, (code, suffix) in enumerate(CODES.items()):
 languages = re.findall(r"\['([\w-]+)','([^']+)','([^']+)'\]", (QA/'textos.js').read_text())
 command = lambda name, icon=None: {'command': 'akdlang.'+name, 'title': f'%{name}%', 'category': 'akdLang', **({'icon': icon} if icon else {})}
 package = {
-    'name': 'akdlang', 'displayName': 'akdLang', 'description': '%description%', 'version': number, 'publisher': 'akdlang', 'license': 'Apache-2.0 WITH LLVM-exception',
+    'name': 'akdlang', 'displayName': 'akdLang', 'description': '%description%', 'version': number, 'publisher': 'akdlang', 'license': 'Apache-2.0 WITH LLVM-exception', 'icon': 'akade-alpha.png',
     'preview': bool(version[2]), 'engines': {'vscode': '^1.85.0'}, 'categories': ['Programming Languages', 'Debuggers', 'Snippets'],
     'main': './extension.js', 'activationEvents': ['onLanguage:akdlang', 'onDebug'], 'extensionKind': ['workspace'],
     'capabilities': {'untrustedWorkspaces': {'supported': 'limited', 'description': '%untrusted%', 'restrictedConfigurations': ['akdlang.compilerPath']},
                      'virtualWorkspaces': False},
     'contributes': {
-        'languages': [{'id': 'akdlang', 'aliases': ['akdLang'], 'extensions': ['.akdl', '.akd'], 'configuration': './language-configuration.json'}],
+        'languages': [{'id': 'akdlang', 'aliases': ['akdLang'], 'extensions': ['.akdl', '.akd'], 'configuration': './language-configuration.json',
+                       'icon': {'light': './akade-file.png', 'dark': './akade-file.png'}}],
         'grammars': [{'language': 'akdlang', 'scopeName': 'source.akdlang', 'path': './syntaxes/akdlang.tmLanguage.json'}],
         'snippets': [{'language': 'akdlang', 'path': './snippets/akdlang.json'}],
         'breakpoints': [{'language': 'akdlang'}],
@@ -59,12 +61,6 @@ package = {
                        'initialConfigurations': [{'type': 'akdlang', 'request': 'launch', 'name': 'Debug akdLang', 'program': '${file}', 'stopOnEntry': True}]}],
     },
 }
-# The owner of the project has not delivered the official icon yet. It goes in
-# extensao/icone.png and is then used here without other changes.
-if (HERE/'icone.png').exists():
-    shutil.copy(HERE/'icone.png', out/'icone.png')
-    package['icon'] = 'icone.png'
-    package['contributes']['languages'][0]['icon'] = {'light': './icone.png', 'dark': './icone.png'}
 (out/'package.json').write_text(json.dumps(package, ensure_ascii=False, indent=2)+'\n')
 
 script = (QA/'intellisense.js').read_text()
