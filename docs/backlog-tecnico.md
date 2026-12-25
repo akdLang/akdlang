@@ -58,7 +58,7 @@ As duas funções já existem. Não há nada a implementar.
 
 ## TECH-011 · Revisão das traduções por falantes nativos
 
-Pendente, para a Beta. Severidade baixa: não afeta resultados nem o código gerado. As 740 mensagens, os 92 textos do editor, as 616 descrições de funções e as perguntas do instalador foram traduzidos por IA. Os testes conferem que todos existem, com os mesmos parâmetros, mas não se soam naturais. O responsável aceitou as traduções como estão na Alpha. As correções são feitas em `idiomas/`, e as do instalador, em `debian/po/`.
+Pendente, para a Beta. Severidade baixa: não afeta resultados nem o código gerado. As 740 mensagens, os 92 textos do editor, as 616 descrições de funções e as perguntas do instalador foram traduzidos por IA. Os testes conferem que as mensagens, os textos do editor e as descrições existem em todos os idiomas, e que as mensagens têm os mesmos parâmetros, mas não se soam naturais. As perguntas do instalador não têm essa conferência automática. O responsável aceitou as traduções como estão na Alpha. As correções são feitas em `idiomas/`, e as do instalador, em `debian/po/`.
 
 ## Pendências das bibliotecas para a Beta
 
