@@ -40,4 +40,26 @@ Pré-condições: Linux x86-64, dependências de build da akdLang e Python 3 par
 - Regressão: 40/40; idiomas/CLI: 476/476; ferramentas: 84/84 diagnósticos, 59/59 integração, 30/30 snippets; documentação: 21/21.
 - Campanha ampliada local não concluída: a cópia de trabalho parcial não incluía dados históricos em docs/CORE-003-BOOL-LEGADO.json. A campanha completa, sanitizers, cobertura e revisão independente permanecem obrigatórios no PR.
 
-Os logs adicionais `akqualy.log` e `akqualy-estresse.log` são coletados na campanha CI de qualidade, sem modificar ou recontar os resultados históricos. Não há homologação definitiva até o Quality Gate e revisão independente.
+Os logs adicionais `akqualy.log` e `akqualy-stress.log` são coletados na campanha CI de qualidade, sem modificar ou recontar os resultados históricos. Não há homologação definitiva até o Quality Gate e revisão independente.
+
+## Correção de integração após o PR #76
+
+O coletor histórico de exemplos exige os 21 nomes registrados em
+`qa/bibliotecas/exemplos.py` e suas respectivas saídas de referência. A
+publicação inicial colocou o exemplo novo nessa pasta, causando
+`KeyError: 'akqualy'` antes de executar a campanha ampliada
+([execução 121](https://github.com/thiagoalanjs/akade-lang/actions/runs/51871387815)).
+O exemplo foi transferido para `examples/qualidade/akqualy.akdl` e passou a
+ser executado diretamente pela suíte AKQUALY. Nenhum caso histórico foi
+ignorado, removido ou renomeado.
+
+| ID | Caso | Entrada | Resultado esperado |
+|---|---|---|---|
+| QLY-14 | example | Arquivo de exemplo publicado; 1500+2750 centavos e aproximação de 4 | rc 0, stdout 2/2, JSON e JUnit com 2 aprovações e nenhuma falha/skip |
+
+A evidência da primeira implementação (28/28) acima continua preservada.
+As novas evidências, realizadas com a base pós-merge
+`b3ea67fc112764757bd30640167b8435c219dcf7` e a correção proposta,
+estão em [normal](evidencias/akqualy-integracao/normal.txt) e
+[stress](evidencias/akqualy-integracao/gc-stress.txt). 32/32 verificações passaram em modo normal e GC stress. A campanha completa
+do Actions segue obrigatória; resultados locais não substituem o gate.

@@ -12,7 +12,7 @@ Testes e evidências de qualidade escritos em akdLang. Importe com `CALL_LIB AKQ
 - `REPORTJSON` e `REPORTJUNIT` gravam snapshots atômicos no caminho indicado e devolvem Bool. Após falha, `QUALYERR` informa o motivo; qualquer gravação bem-sucedida limpa esse erro. O JSON inclui casos, estado, razão e duração em nanossegundos. O XML escapa conteúdo não confiável; relatórios não são lançados automaticamente e o programa precisa verificar erros de gravação.
 - Esta primeira API não implementa discovery de arquivos, execução paralela, mocks automáticos, interceptação de erros fatais, isolamento de processos ou timeout. Para testes de processo com falha fatal, use um runner externo. Para parametrização, itere com FOR e dê nomes diferentes aos casos.
 
-[Exemplo executável](../../examples/bibliotecas/akqualy.akdl) · [Todas as bibliotecas](README.md)
+[Exemplo executável](../../examples/qualidade/akqualy.akdl) · [Todas as bibliotecas](README.md)
 
 ## Funções
 
