@@ -35,7 +35,7 @@ Os módulos novos ainda entendem as mensagens de um compilador `akadec` antigo.
 
 - Fichas, logs e relatórios de campanhas anteriores, inclusive `qa-results/` e [relatórios e logs arquivados](archive/qa/README.md). Eles registram commits em que o nome era Akade.
 - Textos usados como dados em `tests/`, como `akade-test.txt`, para preservar os valores esperados.
-- O endereço do repositório, `akade-lang`, que só o responsável pode alterar nas configurações do GitHub.
+- Referências históricas ao antigo endereço `akade-lang`. O endereço oficial atual é [thiagoalanjs/akdlang](https://github.com/thiagoalanjs/akdlang). Para atualizar um clone existente: `git remote set-url origin https://github.com/thiagoalanjs/akdlang.git`.
 
 ## Standard Edition
 

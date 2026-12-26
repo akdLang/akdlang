@@ -21,7 +21,8 @@ akdLang is a statically typed, procedural programming language designed for scie
 | Edition | Standard Edition (SE) |
 | Current source version | `1.0.0-alpha.2` |
 | Development phase | Beta testing after the feature freeze on 2026-12-24 |
-| Published package | [v1.0.0-alpha.1](https://github.com/thiagoalanjs/akade-lang/releases/tag/v1.0.0-alpha.1) (pre-release) |
+| Latest published package | [v1.0.0-alpha.1](https://github.com/thiagoalanjs/akdlang/releases/tag/v1.0.0-alpha.1) (pre-release) |
+| Release candidate | `1.0.0-alpha.2` (not yet published; see [installation](docs/en/install.md)) |
 | Target | Linux x86-64; Ubuntu 24.04 package |
 
 The beta testing phase is not a published beta package. The release sequence remains `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Not production-ready.** See [known limitations](docs/en/limitations.md).
@@ -30,10 +31,15 @@ The beta testing phase is not a published beta package. The release sequence rem
 
 The official command is `akdlang`. The `akdlangc` compiler binary remains available for existing build integrations. Only `.akdl` source files are supported.
 
-From a checkout on Ubuntu 24.04, install build dependencies and rebuild from source:
+For a clean machine, use the [installation guide](docs/en/install.md) to install the tested Debian package, verify its checksum and select your message language. After a successful candidate CI run, download the package from its artifact; alpha.2 is not a published release yet.
+
+To build the compiler from source instead (repository access required):
 
 ```bash
-sudo apt install build-essential python3 libgmp-dev
+sudo apt update
+sudo apt install git build-essential binutils python3 libgmp-dev
+git clone https://github.com/thiagoalanjs/akdlang.git
+cd akdlang
 ./build.sh
 ./akdlang --version
 ```

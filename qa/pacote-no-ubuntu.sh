@@ -29,6 +29,20 @@ padrao)
     check 'comando oficial e legado' "$(user 'akdlang --version')" "$(user 'akdlangc --version')"
     expected_version=$(dpkg-deb -f /pacote/akdlang.deb Version | sed 's/~/-/; s/+.*//')
     check versao "$(user 'akdlangc --version')" "$(printf '%s\n' "akdLang SE $expected_version" "Standard Edition" "Academic Knowledge Development Language" "Target: x86_64-linux")"
+    check 'Homepage oficial' "$(dpkg-query -W -f '${Homepage}' akdlang)" https://github.com/thiagoalanjs/akdlang
+    cat > /home/maria/hello.akdl <<'END'
+Int Fcc_MAIN() ::
+    Int $VR_A = 20, $VR_B = 22, $VR_TOTAL = $VR_A + $VR_B;
+    Psh >> $VR_TOTAL \L;
+    ret 0;
+::EFcc
+END
+    check 'declaracoes multiplas instaladas' "$(user 'akdlang exec hello.akdl')" 42
+    check 'declaracoes compiladas' "$(user 'akdlang hello.akdl -o hello >/dev/null && ./hello')" 42
+    cp /home/maria/hello.akdl /home/maria/legado.akd
+    legacy=$(user 'akdlang --lang pt-BR exec legado.akd; echo EXIT:$?')
+    has 'diagnostico extensao legada' "$legacy" 'o arquivo fonte deve usar a extensão .akdl'
+    has 'codigo extensao legada' "$legacy" 'EXIT:2'
     check 'SQLite instalado junto' "$(installed libsqlite3-0)" installed
     for server in postgresql mariadb-server mysql-server mongodb-server redis-server; do check "sem $server" "$(installed $server)" ''; done
     check 'nada na pasta do usuario' "$(ls -A /home/maria | grep -c akdlang)$(ls -A /root | grep -c akdlang)" 00

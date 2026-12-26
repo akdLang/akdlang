@@ -8,7 +8,7 @@ Build-Depends: debhelper-compat (= 13),
                python3:native,
 Standards-Version: 4.6.2
 Rules-Requires-Root: no
-Homepage: https://github.com/thiagoalanjs/akade-lang
+Homepage: https://github.com/thiagoalanjs/akdlang
 
 Package: akdlang
 Architecture: amd64

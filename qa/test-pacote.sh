@@ -1,6 +1,6 @@
 #!/bin/sh
 # The package in a clean Ubuntu 24.04, with Docker:
-#   qa/test-pacote.sh dist/akdlang_1.0.0~alpha.1_amd64.deb
+#   qa/test-pacote.sh dist/akdlang_1.0.0~alpha.2_amd64.deb
 # AKDLANG_DOCKER has more options for "docker run", such as those of a proxy.
 set -eu
 deb=$(realpath "$1")

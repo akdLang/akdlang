@@ -32,7 +32,10 @@ languages = re.findall(r"\['([\w-]+)','([^']+)','([^']+)'\]", (QA/'textos.js').r
 command = lambda name, icon=None: {'command': 'akdlang.'+name, 'title': f'%{name}%', 'category': 'akdLang', **({'icon': icon} if icon else {})}
 package = {
     'name': 'akdlang', 'displayName': 'akdLang', 'description': '%description%', 'version': number, 'publisher': 'akdlang', 'license': 'Apache-2.0 WITH LLVM-exception',
-    'preview': bool(version[2]), 'engines': {'vscode': '^1.85.0'}, 'categories': ['Programming Languages', 'Debuggers', 'Snippets'],
+    'preview': bool(version[2]),
+    'repository': {'type': 'git', 'url': 'https://github.com/thiagoalanjs/akdlang.git'},
+    'homepage': 'https://github.com/thiagoalanjs/akdlang',
+    'bugs': {'url': 'https://github.com/thiagoalanjs/akdlang/issues'}, 'engines': {'vscode': '^1.85.0'}, 'categories': ['Programming Languages', 'Debuggers', 'Snippets'],
     'main': './extension.js', 'activationEvents': ['onLanguage:akdlang', 'onDebug'], 'extensionKind': ['workspace'],
     'capabilities': {'untrustedWorkspaces': {'supported': 'limited', 'description': '%untrusted%', 'restrictedConfigurations': ['akdlang.compilerPath']},
                      'virtualWorkspaces': False},

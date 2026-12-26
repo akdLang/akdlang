@@ -4,7 +4,8 @@
 
 ## Start programming
 
-- [Installation](install.md): package, source build and dependencies
+- [Installation](install.md): tested candidate package, source build and clean-machine verification
+- [Alpha.2 candidate release notes](../RELEASE-1.0.0-alpha.2.md)
 - [First steps](first-steps.md): your first program, functions, vectors and matrices
 - [Language reference](language.md): types, operators, flow control, modules, structures and memory
 - [Examples](../../examples/README.md) and [nine applications](../../aplicacoes/README.md)
