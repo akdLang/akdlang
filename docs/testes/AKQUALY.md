@@ -1,0 +1,43 @@
+# AKQUALY — validação inicial (PR em revisão)
+
+Base: `dc0bc2e855a0feba75440e0541bae5b7403274ed` (main). A execução local ocorreu sobre a base com as alterações propostas, antes do commit remoto. O manifesto identifica os arquivos executados. O SHA definitivo da integração deve vir do artefato do Actions; estas evidências não substituem o Quality Gate.
+
+## Reprodução
+
+```sh
+./build.sh
+python3 qa/test-akqualy.py ./akdlangc
+AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc
+./testar-regressao.sh
+python3 qa/test-idiomas.py ./akdlangc
+./testar-ferramentas.sh
+python3 qa/test-docs.py ./akdlangc
+```
+
+Pré-condições: Linux x86-64, dependências de build da akdLang e Python 3 para a auditoria externa de JSON/XML. Cada programa é compilado numa pasta temporária isolada, com stdin vazio (os dados estão no fonte). A suíte e a execução binária são escritas em akdLang; o Python apenas executa, verifica retornos e lê os relatórios. Oráculos definidos no teste, não derivados do resultado. Para comparações exatas não se aplica tolerância; as tolerâncias numéricas abaixo são explícitas.
+
+| ID | Caso em qa/test-akqualy.py | Objetivo / entrada | Resultado esperado e observado |
+|---|---|---|---|
+| QLY-01 | assertions | Inteiros maiores que 2^53, textos Unicode, Bool, igualdade, desigualdade e ocorrência; diferença 0,125 com tolerâncias 0,125 e 0,0625; tolerância negativa | Asserções corretas, rc 0 |
+| QLY-02 | counts | Suítes independentes, alias; registrar skip, pass, fail | Contadores 3/1/1/1; rc 1; alias compartilhado; outra suíte vazia |
+| QLY-03 | hooks | Seis combinações de callbacks antes/caso/depois | Ordem exata de execução; seis razões verificadas no JSON; rc 1 |
+| QLY-04 | reports | UTF-8, caracteres XML especiais, caminho inexistente e regravação | JSON/XML parseáveis, contadores e escape corretos; erro mantido e limpo; rc 1 |
+| QLY-05 | forward | FBACK Bool() transmitido por função | Callback invocado, rc 0 |
+| QLY-06 | duplicate | Nome de caso repetido | rc 2 e diagnóstico de duplicidade |
+| QLY-07 | empty | Nome de suíte vazio | rc 2 e diagnóstico |
+| QLY-08 | skip-empty | Skip sem motivo | rc 2 e diagnóstico |
+| QLY-09 | long-name | Nome de 257 bytes | rc 2 e diagnóstico |
+| QLY-10 | long-reason | Motivo de 1025 bytes | rc 2 e diagnóstico |
+| QLY-11 | bad-callback | FBACK Int() em vez de Bool() | Compilação rejeitada |
+| QLY-12 | no-import | Uso de Qualy sem CALL_LIB | Compilação rejeitada |
+| QLY-13 | capacity | 1024 callbacks com alocação de Str, depois 1025º caso | 1024 aprovados; rc 2 no excesso |
+
+## Evidências locais
+
+- [Execução normal](evidencias/akqualy/normal.txt): 28/28 verificações.
+- [GC sob estresse](evidencias/akqualy/gc-stress.txt): 28/28 das mesmas verificações.
+- [Manifesto de fontes](evidencias/akqualy/fontes.sha256) e [SHA-256 dos logs](evidencias/akqualy/SHA256SUMS).
+- Regressão: 40/40; idiomas/CLI: 476/476; ferramentas: 84/84 diagnósticos, 59/59 integração, 30/30 snippets; documentação: 21/21.
+- Campanha ampliada local não concluída: a cópia de trabalho parcial não incluía dados históricos em docs/CORE-003-BOOL-LEGADO.json. A campanha completa, sanitizers, cobertura e revisão independente permanecem obrigatórios no PR.
+
+Os logs adicionais `akqualy.log` e `akqualy-estresse.log` são coletados na campanha CI de qualidade, sem modificar ou recontar os resultados históricos. Não há homologação definitiva até o Quality Gate e revisão independente.

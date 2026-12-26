@@ -12,7 +12,7 @@ ABOUT = {
     'AKFLUX': 'Interpolation, derivatives and integrals', 'AKSTR': 'Texts and lists of texts', 'AKCONVERT': 'Conversions', 'AKFORMAT': 'Formatting',
     'AKTIME': 'Dates and time', 'AKJSON': 'JSON', 'AKCSV': 'CSV tables', 'AKSYS': 'Operating system', 'AKGEOMATH': 'Geometry', 'AKUNIT': 'Units of measurement',
     'AKPHYS': 'Physics', 'AKASTRO': 'Astronomy', 'AKOPT': 'Optimization', 'AKODE': 'Differential equations', 'AKFFT': 'Fourier transform',
-    'AKSIGNAL': 'Signals and filters', 'AKPIXEL': 'Images', 'AKREGEX': 'Regular expressions', 'AKCRYPTO': 'Cryptography', 'AKDB': 'Databases', 'AKNET': 'Network and HTTP'}
+    'AKSIGNAL': 'Signals and filters', 'AKPIXEL': 'Images', 'AKREGEX': 'Regular expressions', 'AKCRYPTO': 'Cryptography', 'AKDB': 'Databases', 'AKNET': 'Network and HTTP', 'AKQUALY': 'Testing and quality reports'}
 catalog = json.loads((ROOT/'qa/catalog.json').read_text())
 texts = json.loads((ROOT/'qa/textos.json').read_text())
 cell = lambda t: t.replace('|', '\\|').replace('\n', ' ').replace('<', '&lt;')

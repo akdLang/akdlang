@@ -1,0 +1,29 @@
+PASS AKQUALY assertions: exit 0
+PASS AKQUALY counts: exit 1
+PASS AKQUALY hooks: exit 1
+PASS AKQUALY hooks: output 'BTAbABTaBFAbaBFa'
+PASS AKQUALY hooks: reasons
+PASS AKQUALY reports: exit 1
+PASS AKQUALY reports: output 'T'
+PASS AKQUALY JSON counters
+PASS AKQUALY JSON statuses
+PASS AKQUALY JSON duration
+PASS AKQUALY JUnit suite
+PASS AKQUALY JUnit escapes
+PASS AKQUALY forward: exit 0
+PASS AKQUALY forward: output 'T'
+PASS AKQUALY duplicate: exit 2
+PASS AKQUALY duplicate: diagnostic
+PASS AKQUALY empty: exit 2
+PASS AKQUALY empty: diagnostic
+PASS AKQUALY skip-empty: exit 2
+PASS AKQUALY skip-empty: diagnostic
+PASS AKQUALY long-name: exit 2
+PASS AKQUALY long-name: diagnostic
+PASS AKQUALY long-reason: exit 2
+PASS AKQUALY long-reason: diagnostic
+PASS AKQUALY bad-callback: compiler rejects (akdLang: erro: linha 4: assinatura incompativel com Fcc_TEST: esperado Bool(), recebido Int() (encontrado: Fcc_WRONG))
+PASS AKQUALY no-import: compiler rejects (akdLang: erro: linha 2: instrucao nao suportada (encontrado: Qualy))
+PASS AKQUALY capacity: exit 2
+PASS AKQUALY capacity: diagnostic
+AKQUALY: 28/28 verificações aprovadas

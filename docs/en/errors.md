@@ -283,6 +283,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C237 | akdLang: compiled to {0} |
 | C238 | optimization |
 | C239 | statistics |
+| C240 | tests and quality reports |
 
 ## Running program and libraries
 
@@ -791,3 +792,6 @@ Exit code 2 when the message stops the program. The others are returned by funct
 | R499 | non-finite %s result |
 | R500 | system component missing: %.*s; install the package %s |
 | R501 | incompatible version of %.*s: %s is missing |
+| R502 | invalid or excessively long text |
+| R503 | test case limit exceeded |
+| R504 | duplicate test case name |

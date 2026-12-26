@@ -1008,7 +1008,7 @@ struct Compiler: Libraries {
  }
  // Functions that a library can call. The letters are those of libs.def.
  static const Func* libraryCallback(char letter){
-  static const map<char,Func> kinds={{'1',{-1,D,{D},0,{}}},{'2',{-1,D,{D,D},0,{}}},{'3',{-1,D,{V},0,{}}},{'4',{-1,V,{V},0,{}}},{'5',{-1,V,{D,V},0,{}}}};
+  static const map<char,Func> kinds={{'1',{-1,D,{D},0,{}}},{'2',{-1,D,{D,D},0,{}}},{'3',{-1,D,{V},0,{}}},{'4',{-1,V,{V},0,{}}},{'5',{-1,V,{D,V},0,{}}},{'6',{-1,BOOL,{},0,{}}}};
   auto found=kinds.find(letter);
   return found==kinds.end()?nullptr:&found->second;
  }
@@ -1913,7 +1913,7 @@ static const LibraryNote libraryNotes[]={
  {"AKCSV","leitura e escrita de CSV"},{"AKDB","SQLite, PostgreSQL, MySQL, MariaDB, MongoDB e Redis"},{"AKFFT","transformada de Fourier"},{"AKFILE","arquivos e pastas"},{"AKFLUX","derivada, integral e interpolação"},
  {"AKFORMAT","formatação de números, dinheiro e texto"},{"AKGEOMATH","geometria, coordenadas e rotações"},{"AKJSON","leitura, escrita e edição de JSON"},{"AKMAG","inteiros e frações exatos"},{"AKMATH","funções matemáticas elementares"},
  {"AKNET","TCP, UDP, DNS, HTTP e HTTPS"},{"AKODE","equações diferenciais ordinárias"},{"AKOPT","otimização"},{"AKPHYS","fórmulas e constantes físicas"},{"AKPIXEL","processamento de imagens"},{"AKPROB","probabilidade e combinatória"},
- {"AKRAND","números aleatórios"},{"AKREGEX","expressões regulares"},{"AKSIGNAL","sinais, janelas e filtros"},{"AKSOLVER","raízes e sistemas de equações"},{"AKSTAT","estatística"},{"AKSTR","texto Unicode e listas de texto"},
+ {"AKQUALY","testes e relatorios de qualidade"},{"AKRAND","números aleatórios"},{"AKREGEX","expressões regulares"},{"AKSIGNAL","sinais, janelas e filtros"},{"AKSOLVER","raízes e sistemas de equações"},{"AKSTAT","estatística"},{"AKSTR","texto Unicode e listas de texto"},
  {"AKSYS","informações do sistema e do processo"},{"AKTIME","datas, horas e fusos"},{"AKTRIX","matrizes e vetores"},{"AKUNIT","unidades de medida"}};
 static string say(const char* format,const Arguments& args=Arguments()){return Message(format,args).text;}
 static int failed(const string& why){cerr<<say("akdLang: erro: {0}",{why})<<"\n";return 1;}

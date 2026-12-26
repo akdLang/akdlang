@@ -738,3 +738,7 @@ R498	%s requires finite values
 R499	non-finite %s result
 R500	system component missing: %.*s; install the package %s
 R501	incompatible version of %.*s: %s is missing
+C240	tests and quality reports
+R502	invalid or excessively long text
+R503	test case limit exceeded
+R504	duplicate test case name
