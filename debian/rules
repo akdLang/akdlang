@@ -21,6 +21,12 @@ ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	python3 qa/test-docs.py ./akdlangc
 endif
 
+# Render the installed template after debhelper copies it. The upstream
+# version is sourced from versao.h, never duplicated in the template.
+override_dh_installdebconf:
+	dh_installdebconf
+	python3 debian/render-installer.py debian/akdlang/DEBIAN/templates
+
 override_dh_auto_clean:
 
 override_dh_auto_install:

@@ -22,3 +22,17 @@ banner and selector, chooses Japanese, checks the installed setting and checks
 Japanese compiler help. The actual Debian package and graphical frontend
 are still to be validated in the Ubuntu package workflow; the surrounding
 debconf chrome (e.g. Package configuration) remains governed by the host.
+
+## Version and alpha banner
+
+The alpha mark is an ASCII approximation alongside the wordmark; no FIGlet
+runtime dependency is needed. The package build renders the upstream version
+from `versao.h` into the staged template after `dh_installdebconf`. The source
+template is not modified.
+
+The render script was verified with the real 1.0.0-alpha.1 and a simulated
+1.0.1-beta.2 header, and rejects a missing placeholder. The real staged
+debconf selector in pt_BR.UTF-8 displayed the alpha banner and the same
+1.0.0-alpha.1 version as the compiler; selecting Japanese persisted in the
+isolated database (exit 0). Ubuntu package QA now requires the banner and
+version and compares it with the installed compiler.

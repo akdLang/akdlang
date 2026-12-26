@@ -76,6 +76,16 @@ interativa)
 set timeout 90
 spawn apt-get install -y /pacote/akdlang.deb
 expect {
+    -exact {========      =====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact "akdLang SE $env(AKDLANG_INSTALLER_VERSION)" {}
+    timeout { exit 16 }
+    eof { exit 17 }
+}
+expect {
     -exact {Academic Knowledge Development Language} {}
     timeout { exit 10 }
     eof { exit 11 }
@@ -92,7 +102,9 @@ expect timeout { exit 9 } eof
 exit [lindex [wait] 3]
 END
     locale-gen pt_BR.UTF-8 > /dev/null
-    LANG=pt_BR.UTF-8 LC_ALL=pt_BR.UTF-8 DEBIAN_FRONTEND=readline expect /tmp/instalar.exp; check 'pergunta respondida' $? 0
+    expected_version=$(dpkg-deb -f /pacote/akdlang.deb Version | sed 's/~/-/; s/+.*//')
+    AKDLANG_INSTALLER_VERSION="$expected_version" LANG=pt_BR.UTF-8 LC_ALL=pt_BR.UTF-8 DEBIAN_FRONTEND=readline expect /tmp/instalar.exp; check 'pergunta respondida' $? 0
+    check 'versao do instalador igual a do compilador' "$(akdlang --version | head -n 1)" "akdLang SE $expected_version"
     check 'escolha gravada' "$(grep ^language= /etc/akdlang/config)" language=ja-JP
     has 'usuario ve o idioma escolhido' "$(user 'akdlangc --help')" 'コマンド:'
     ;;
