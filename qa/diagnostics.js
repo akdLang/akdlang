@@ -96,7 +96,7 @@ async function validate(compiler, text, file) {
     }
     const dir = await fs.mkdtemp(path.join(os.tmpdir(),'akdlang-check-'));
     try {
-        const source = path.join(dir,'check.akd');
+        const source = path.join(dir,'check.akdl');
         await fs.writeFile(source,text,'utf8');
         let result=await invoke(compiler,['--check-all',source],dir);
         if(old(result)) result=await invoke(compiler,['--check',source],dir);

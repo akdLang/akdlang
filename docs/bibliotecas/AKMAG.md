@@ -2,7 +2,7 @@
 
 Inteiros e frações exatos, de tamanho arbitrário, pela GMP. Consulte também o [README](../../README.md#akmag--números-exatos).
 
-[Exemplo executável](../../examples/precisao.akd) · [Todas as bibliotecas](README.md)
+[Exemplo executável](../../examples/precisao.akdl) · [Todas as bibliotecas](README.md)
 
 ## Funções
 

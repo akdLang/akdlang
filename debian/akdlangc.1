@@ -1,42 +1,42 @@
 .TH AKDLANGC 1 "December 2026" "akdLang SE 1.0.0-alpha.1" "User Commands"
 .SH NAME
-akdlangc \- compiler of the akdLang language
+akdlang, akdlangc \- compiler of the akdLang language
 .SH SYNOPSIS
-.B akdlangc
+.B akdlang
 .RB [ \-\-lang
 .IR CODE ]
 .I prog.akdl
 .RB [ \-o
 .IR prog ]
 .br
-.B akdlangc
+.B akdlang
 .RB [ \-\-lang
 .IR CODE ]
 .B exec
 .I prog.akdl
 .RI [ arguments ...]
 .br
-.B akdlangc
+.B akdlang
 .BR \-\-check | \-\-check\-all | \-\-check\-editor
 .I prog.akdl
 .br
-.B akdlangc
+.B akdlang
 .B \-\-debug
 .I prog.akdl
 .B \-o
 .I prog
 .br
-.B akdlangc
+.B akdlang
 .BR \-\-libs | \-\-version | \-\-help
 .br
-.B akdlangc config set language
+.B akdlang config set language
 .I CODE
 .br
-.B akdlangc config get language
+.B akdlang config get language
 .br
-.B akdlangc config reset language
+.B akdlang config reset language
 .SH DESCRIPTION
-.B akdlangc
+.B akdlang
 compiles an akdLang program to a native executable for Linux on x86-64.
 Without
 .BR \-o ,
@@ -108,6 +108,6 @@ Choice of the installation. To change it, run
 .BR "dpkg\-reconfigure akdlang" .
 .SH EXAMPLES
 .nf
-akdlangc exec /usr/share/doc/akdlang/examples/primos.akd
-akdlangc \-\-lang pt\-BR prog.akdl \-o prog
+akdlang exec /usr/share/doc/akdlang/examples/primos.akdl
+akdlang \-\-lang pt\-BR prog.akdl \-o prog
 .fi

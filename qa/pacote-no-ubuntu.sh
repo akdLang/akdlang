@@ -25,6 +25,8 @@ padrao)
     check 'ingles sem resposta' "$(grep ^language= /etc/akdlang/config)" language=en-US
     check permissoes "$(stat -c '%a %U' /usr/bin/akdlangc /etc/akdlang/config | tr '\n' ' ')" '755 root 644 root '
     check PATH "$(user 'command -v akdlangc')" /usr/bin/akdlangc
+    check 'comando oficial no PATH' "$(user 'command -v akdlang')" /usr/bin/akdlang
+    check 'comando oficial e legado' "$(user 'akdlang --version')" "$(user 'akdlangc --version')"
     has versao "$(user 'akdlangc --version')" 'akdLang SE 1.0.0-alpha.1'
     check 'SQLite instalado junto' "$(installed libsqlite3-0)" installed
     for server in postgresql mariadb-server mysql-server mongodb-server redis-server; do check "sem $server" "$(installed $server)" ''; done
@@ -44,9 +46,9 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 END
-    check 'programa com SQLite' "$(user 'akdlangc exec banco.akdl')" 42
-    check 'exemplo' "$(user 'akdlangc exec /usr/share/doc/akdlang/examples/primos.akd | head -c 1 | wc -c')" 1
-    check 'compilar e executar' "$(user 'cp /usr/share/doc/akdlang/examples/fatorial.akd . && akdlangc fatorial.akd > /dev/null && ./fatorial > /dev/null; echo $?')" 0
+    check 'programa com SQLite' "$(user 'akdlang exec banco.akdl')" 42
+    check 'exemplo' "$(user 'akdlangc exec /usr/share/doc/akdlang/examples/primos.akdl | head -c 1 | wc -c')" 1
+    check 'compilar e executar' "$(user 'cp /usr/share/doc/akdlang/examples/fatorial.akdl . && akdlangc fatorial.akdl > /dev/null && ./fatorial > /dev/null; echo $?')" 0
     for program in /usr/share/doc/akdlang/examples/bibliotecas/*.akdl; do
         user "akdlangc $program -o exemplo" > /dev/null || check "$program" falhou compila
     done

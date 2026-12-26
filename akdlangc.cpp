@@ -1831,6 +1831,7 @@ struct Compiler: Libraries {
   ifstream input;
   if(!ec&&filesystem::is_regular_file(file,ec))input.open(file,ios::binary);
   if(!input.is_open())errAt(at,{"arquivo importado ilegivel: {0}",{written}});
+  if(filesystem::path(name).extension()!=".akdl")errAt(at,{"arquivo fonte deve usar a extensao .akdl: {0}",{written}});
   auto known=find_if(modules.begin(),modules.end(),[&](const Module& m){return m.path==file.string();});
   auto open=find_if(loading.begin(),loading.end(),[&](const Module* m){return m->path==file.string();});
   if(open!=loading.end()){
@@ -1918,7 +1919,7 @@ static const LibraryNote libraryNotes[]={
 static string say(const char* format,const Arguments& args=Arguments()){return Message(format,args).text;}
 static int failed(const string& why){cerr<<say("akdLang: erro: {0}",{why})<<"\n";return 1;}
 static int usage(){
- cerr<<say("Uso: akdlangc arquivo.akd -o executavel | akdlangc exec arquivo.akd | akdlangc --check arquivo.akd | akdlangc --debug arquivo.akd -o executavel | akdlangc --help")<<"\n";
+ cerr<<say("Uso: akdlang arquivo.akdl -o executavel | akdlang exec arquivo.akdl | akdlang --check arquivo.akdl | akdlang --debug arquivo.akdl -o executavel | akdlang --help")<<"\n";
  return 2;
 }
 static int unknownLanguage(const string& asked){
@@ -1929,19 +1930,19 @@ static int unknownLanguage(const string& asked){
 }
 static int help(){
  const pair<const char*,const char*> lines[]={
-  {"akdlangc prog.akdl [-o prog]","compila e grava o executável"},
-  {"akdlangc exec prog.akdl [...]","compila e executa, sem deixar arquivos"},
-  {"akdlangc --check prog.akdl","verifica até o primeiro erro, sem gravar"},
-  {"akdlangc --check-all prog.akdl","verifica e mostra até 20 erros"},
-  {"akdlangc --check-editor prog.akdl","o mesmo, com o texto na entrada padrão"},
-  {"akdlangc --debug prog.akdl -o prog","compila para o depurador do VS Code"},
-  {"akdlangc --libs","lista as bibliotecas"},
-  {"akdlangc --version","mostra a versão"},
-  {"akdlangc --help","mostra esta ajuda"},
-  {"akdlangc config set language pt-BR","guarda o idioma das mensagens"},
-  {"akdlangc config get language","mostra o idioma guardado"},
-  {"akdlangc config reset language","volta ao idioma da instalação"},
-  {"akdlangc --lang pt-BR ...","usa o idioma só neste comando"}};
+  {"akdlang prog.akdl [-o prog]","compila e grava o executável"},
+  {"akdlang exec prog.akdl [...]","compila e executa, sem deixar arquivos"},
+  {"akdlang --check prog.akdl","verifica até o primeiro erro, sem gravar"},
+  {"akdlang --check-all prog.akdl","verifica e mostra até 20 erros"},
+  {"akdlang --check-editor prog.akdl","o mesmo, com o texto na entrada padrão"},
+  {"akdlang --debug prog.akdl -o prog","compila para o depurador do VS Code"},
+  {"akdlang --libs","lista as bibliotecas"},
+  {"akdlang --version","mostra a versão"},
+  {"akdlang --help","mostra esta ajuda"},
+  {"akdlang config set language pt-BR","guarda o idioma das mensagens"},
+  {"akdlang config get language","mostra o idioma guardado"},
+  {"akdlang config reset language","volta ao idioma da instalação"},
+  {"akdlang --lang pt-BR ...","usa o idioma só neste comando"}};
  cout<<"akdLang SE " AKDLANG_VERSION "\n\n"<<say("Comandos:")<<"\n";
  for(auto& [command,text]:lines)cout<<"  "<<command<<string(38-strlen(command),' ')<<say(text)<<"\n";
  cout<<"\n"<<say("Idiomas:")<<"\n";
@@ -1986,6 +1987,7 @@ static int configure(const vector<string>& words){
 }
 enum class Mode { build, check, checkAll, editor, debug };
 // Compiles src. Without out, only verifies.
+static bool sourceName(const string& name){return filesystem::path(name).extension()==".akdl";}
 static int compile(const string& src,const string& out,Mode mode){
  const bool editor=mode==Mode::editor,all=editor||mode==Mode::checkAll,debug=mode==Mode::debug,check=all||mode==Mode::check;
  string s;
@@ -2007,6 +2009,7 @@ static int compile(const string& src,const string& out,Mode mode){
  return 0;
 }
 static int guarded(const string& src,const string& out,Mode mode){
+ if(!sourceName(src))return usage();
  const bool check=mode!=Mode::build&&mode!=Mode::debug;
  try{return compile(src,out,mode);}
  catch(const SourceError& e){printDiag(e,check);return 1;}
@@ -2048,7 +2051,6 @@ static int execute(char** argv,int argc){
  while(waitpid(child,&status,0)<0&&errno==EINTR);
  return WIFSIGNALED(status)?128+WTERMSIG(status):WEXITSTATUS(status);
 }
-static bool sourceName(const string& name){const string kind=filesystem::path(name).extension().string();return kind==".akd"||kind==".akdl";}
 static int command(int argc,char** argv){
  // --lang comes first. Programs started from here receive it too.
  if(argc>1&&(!strcmp(argv[1],"--lang")||!strncmp(argv[1],"--lang=",7))){
@@ -2063,7 +2065,15 @@ static int command(int argc,char** argv){
  const vector<string> words(argv+1,argv+argc);
  const size_t n=words.size();
  const string first=n?words[0]:"";
- if(n==1&&first=="--version"){cout<<"akdLang SE " AKDLANG_VERSION "\nStandard Edition\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n";return 0;}
+ if(n==1&&first=="--version"){
+  const bool colour=isatty(STDOUT_FILENO)&&!getenv("NO_COLOR");
+  if(colour)cout<<"\033[1;38;5;93m";
+  cout<<"akdLang SE " AKDLANG_VERSION;
+  if(colour)cout<<"\033[0m\n\033[38;5;250m";else cout<<"\n";
+  cout<<"Standard Edition";
+  if(colour)cout<<"\033[0m";
+  cout<<"\nAcademic Knowledge Development Language\n";return 0;
+ }
  if(n==1&&(first=="--help"||first=="-h"))return help();
  if(n==1&&first=="--libs")return listLibraries();
  if(n>1&&first=="config")return configure(words);

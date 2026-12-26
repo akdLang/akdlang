@@ -2,7 +2,7 @@
 
 Funções matemáticas elementares sobre Int e Double. Os ângulos são em radianos, e `PI` é uma constante da linguagem.
 
-[Exemplo executável](../../examples/calculo.akd) · [Todas as bibliotecas](README.md)
+[Exemplo executável](../../examples/calculo.akdl) · [Todas as bibliotecas](README.md)
 
 ## Arredondar e truncar
 

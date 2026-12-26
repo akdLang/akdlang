@@ -4,7 +4,7 @@ O escopo foi congelado em 24/12/2026 para testes beta. A versão distribuída pe
 
 ## Identidade e estrutura
 
-- Padronizar o nome público: **akdLang Standard Edition (SE)**. Preservar `akdlangc`, `.akdl`, identificadores do editor e APIs.
+- Padronizar o nome público: **akdLang Standard Edition (SE)**. Preservar `akdlangc` como entrada compatível, oficializar `akdlang` e a extensão única `.akdl`, preservando identificadores do editor e APIs.
 - Organizar o README, o mapa de documentação e os exemplos. Arquivar logs antigos preservando os bytes e os registros históricos.
 - Manter inicialmente os pontos de entrada de build/QA e a localização dos fontes, pois compilação, empacotamento, instrumentação e ferramentas dependem desses caminhos.
 - Avaliar depois uma migração de fontes para `src/compiler/` e `src/runtime/`, com atualização e validação de todos os consumidores. Não mover evidências ou quebrar URLs históricas sem uma estratégia de compatibilidade.
@@ -19,3 +19,5 @@ O escopo foi congelado em 24/12/2026 para testes beta. A versão distribuída pe
 | Média | Consistência da sintaxe | Revisar convenções de nomes, terminadores de blocos, importações e mensagens, sem retirar recursos válidos por conveniência editorial. |
 
 Cada alteração deve ter decisão explícita de sintaxe, compatibilidade, casos positivos e negativos, documentação, editor e testes de regressão. Alterações de comportamento da linguagem devem ir em PR próprio. O Quality Gate e a revisão independente continuam obrigatórios.
+
+A revisão do comando e da extensão inclui testes de rejeição da extensão legada em compilação, execução, checagem, editor, depuração e importação; também verifica saída de versão redirecionada e em terminal (com e sem `NO_COLOR`).

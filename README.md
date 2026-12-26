@@ -28,12 +28,14 @@ The beta testing phase is not a published beta package. The release sequence rem
 
 ## Quick start
 
+The official command is `akdlang`. The `akdlangc` compiler binary remains available for existing build integrations. Only `.akdl` source files are supported.
+
 From a checkout on Ubuntu 24.04, install build dependencies and rebuild from source:
 
 ```bash
 sudo apt install build-essential python3 libgmp-dev
 ./build.sh
-./akdlangc --version
+./akdlang --version
 ```
 
 Save as `root.akdl`:
@@ -49,8 +51,8 @@ Int Fcc_MAIN() ::
 ```
 
 ```bash
-./akdlangc exec root.akdl
-./akdlangc root.akdl -o root
+./akdlang exec root.akdl
+./akdlang root.akdl -o root
 ./root
 ```
 

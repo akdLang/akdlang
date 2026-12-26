@@ -730,15 +730,15 @@
    "ja-JP": "デバッグには信頼済みワークスペースと Linux x86-64 が必要です。",
    "zh-CN": "调试需要受信任的工作区和 Linux x86-64。"
   },
-  "Informe o caminho absoluto de um arquivo .akdl ou .akd.": {
+  "Informe o caminho absoluto de um arquivo .akdl.": {
    "id": "E074",
-   "en-US": "Give the absolute path of an .akdl or .akd file.",
-   "pt-BR": "Informe o caminho absoluto de um arquivo .akdl ou .akd.",
-   "es-ES": "Indique la ruta absoluta de un archivo .akdl o .akd.",
-   "fr-FR": "Indiquez le chemin absolu d'un fichier .akdl ou .akd.",
-   "de-DE": "Geben Sie den absoluten Pfad einer .akdl- oder .akd-Datei an.",
-   "ja-JP": ".akdl または .akd ファイルの絶対パスを指定してください。",
-   "zh-CN": "请给出 .akdl 或 .akd 文件的绝对路径。"
+   "en-US": "Give the absolute path of an .akdl file.",
+   "pt-BR": "Informe o caminho absoluto de um arquivo .akdl.",
+   "es-ES": "Indique la ruta absoluta de un archivo .akdl.",
+   "fr-FR": "Indiquez le chemin absolu d'un fichier .akdl.",
+   "de-DE": "Geben Sie den absoluten Pfad einer .akdl-Datei an.",
+   "ja-JP": ".akdl ファイルの絶対パスを指定してください。",
+   "zh-CN": "请给出 .akdl 文件的绝对路径。"
   },
   "Não foi possível salvar o fonte.": {
    "id": "E075",
@@ -870,15 +870,15 @@
    "ja-JP": "Scn への入力",
    "zh-CN": "Scn 的输入"
   },
-  "Abra um arquivo .akdl ou .akd salvo.": {
+  "Abra um arquivo .akdl salvo.": {
    "id": "E088",
-   "en-US": "Open a saved .akdl or .akd file.",
-   "pt-BR": "Abra um arquivo .akdl ou .akd salvo.",
-   "es-ES": "Abra un archivo .akdl o .akd guardado.",
-   "fr-FR": "Ouvrez un fichier .akdl ou .akd enregistré.",
-   "de-DE": "Öffnen Sie eine gespeicherte .akdl- oder .akd-Datei.",
-   "ja-JP": "保存済みの .akdl または .akd ファイルを開いてください。",
-   "zh-CN": "请打开已保存的 .akdl 或 .akd 文件。"
+   "en-US": "Open a saved .akdl file.",
+   "pt-BR": "Abra um arquivo .akdl salvo.",
+   "es-ES": "Abra un archivo .akdl guardado.",
+   "fr-FR": "Ouvrez un fichier .akdl enregistré.",
+   "de-DE": "Öffnen Sie eine gespeicherte .akdl-Datei.",
+   "ja-JP": "保存済みの .akdl ファイルを開いてください。",
+   "zh-CN": "请打开已保存的 .akdl 文件。"
   },
   "Compilador akdlangc não encontrado. Instale o pacote akdlang ou informe akdlang.compilerPath nas configurações.": {
    "id": "E089",

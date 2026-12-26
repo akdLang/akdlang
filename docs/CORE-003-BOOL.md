@@ -58,7 +58,7 @@ Saída proposta `011` sem quebra final. O programa testa valor inicial, chamada,
 
 ## 4. Plano de homologação
 
-A [campanha de referência](CORE-003-BOOL-LEGADO.json) contém 20 programas sem declaração Bool executados com akadec em 267554f. SHA-256 do binário `51658df835100f60833f9bb9eb86837571f414f32e2bb4bed229bd3a45472b3a`. Para cada fonte, executar `./akadec p.akd -o p.bin` e depois `./p.bin` em diretório novo, sem stdin. Todos os programas retornaram 0, com stdout igual ao esperado e stderr vazio. São controles adicionais da base, não testes da implementação futura.
+A [campanha de referência](CORE-003-BOOL-LEGADO.json) contém 20 programas sem declaração Bool executados com akadec em 267554f. SHA-256 do binário `51658df835100f60833f9bb9eb86837571f414f32e2bb4bed229bd3a45472b3a`. Para cada fonte, executar `./akadec p.akdl -o p.bin` e depois `./p.bin` em diretório novo, sem stdin. Todos os programas retornaram 0, com stdout igual ao esperado e stderr vazio. São controles adicionais da base, não testes da implementação futura.
 
 1. Reproduzir os 20 programas sem alterações na revisão candidata. Comparar status, stdout e stderr. A comparação encadeada `3<2<1` deve conservar a associação à esquerda.
 2. Ampliar a matriz original de 330 para 396 combinações de tipos e contextos. São 12 origens (11 tipos e NULL), 11 destinos e três contextos (atribuição, argumento, retorno). Das 66 combinações novas, em cada contexto aceitar Bool para Bool, Int, Float e Double e rejeitar as outras 18. Total adicional de 12 aceitações e 54 rejeições. São combinações planejadas, sem contar variações de valor.

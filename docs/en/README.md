@@ -1,6 +1,6 @@
 # akdLang Standard Edition documentation
 
-**Academic Knowledge Development Language (SE)** for Linux x86-64. The current source version is `1.0.0-alpha.1`; the project is under beta testing after the feature freeze, and no beta package has been released. English is the reference language for the user manual. [Technical records](../README.md) are mostly in Portuguese.
+**Academic Knowledge Development Language (SE)** for Linux x86-64. The current source version is `1.0.0-alpha.1`; the project is under beta testing after the feature freeze, and no beta package has been released. Use the `akdlang` command and `.akdl` source files for this revision. English is the reference language for the user manual. [Technical records](../README.md) are mostly in Portuguese.
 
 ## Start programming
 

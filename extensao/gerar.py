@@ -37,7 +37,7 @@ package = {
     'capabilities': {'untrustedWorkspaces': {'supported': 'limited', 'description': '%untrusted%', 'restrictedConfigurations': ['akdlang.compilerPath']},
                      'virtualWorkspaces': False},
     'contributes': {
-        'languages': [{'id': 'akdlang', 'aliases': ['akdLang'], 'extensions': ['.akdl', '.akd'], 'configuration': './language-configuration.json'}],
+        'languages': [{'id': 'akdlang', 'aliases': ['akdLang'], 'extensions': ['.akdl'], 'configuration': './language-configuration.json'}],
         'grammars': [{'language': 'akdlang', 'scopeName': 'source.akdlang', 'path': './syntaxes/akdlang.tmLanguage.json'}],
         'snippets': [{'language': 'akdlang', 'path': './snippets/akdlang.json'}],
         'breakpoints': [{'language': 'akdlang'}],

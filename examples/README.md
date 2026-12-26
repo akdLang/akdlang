@@ -1,21 +1,21 @@
 # Examples
 
-Run these commands from the repository root using a freshly built compiler (`./build.sh`), or replace `./akdlangc` with your installed compiler.
+Run these commands from the repository root using a freshly built compiler (`./build.sh`), or replace `./akdlang` with your installed command.
 
 | Topic | Example |
 |---|---|
-| Basic statements and arithmetic | [calculo.akd](calculo.akd), [fatorial.akd](fatorial.akd) |
+| Basic statements and arithmetic | [calculo.akdl](calculo.akdl), [fatorial.akdl](fatorial.akdl) |
 | Control flow and arrays | [controle-fluxo.akdl](controle-fluxo.akdl), [arrays-dinamicos.akdl](arrays-dinamicos.akdl) |
 | Types and structures | [struct.akdl](struct.akdl), [live-struct.akdl](live-struct.akdl), [definition.akdl](definition.akdl) |
 | References and callbacks | [ref.akdl](ref.akdl), [fback.akdl](fback.akdl) |
-| Numerical methods | [matrizes.akd](matrizes.akd), [gauss-seidel.akd](gauss-seidel.akd), [lagrange.akd](lagrange.akd) |
+| Numerical methods | [matrizes.akdl](matrizes.akdl), [gauss-seidel.akdl](gauss-seidel.akdl), [lagrange.akdl](lagrange.akdl) |
 | Standard library samples | [bibliotecas/](bibliotecas/) |
 | Modules and custom libraries | [import.akdl](import.akdl), [biblioteca.akdl](biblioteca.akdl), [module files](modulos/) |
 | Quality and testing | [qualidade/akqualy.akdl](qualidade/akqualy.akdl) |
 
 ```bash
-./akdlangc exec examples/fatorial.akd
-./akdlangc examples/qualidade/akqualy.akdl -o teste-akqualy
+./akdlang exec examples/fatorial.akdl
+./akdlang examples/qualidade/akqualy.akdl -o teste-akqualy
 ./teste-akqualy
 ```
 

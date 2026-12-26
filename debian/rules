@@ -14,6 +14,7 @@ override_dh_auto_build:
 
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	sh qa/test-cli-oficial.sh
 	./testar-regressao.sh
 	python3 idiomas/gerar.py --check
 	python3 qa/test-idiomas.py ./akdlangc

@@ -2,7 +2,7 @@
 
 Matrix e Vector de Double, com até 8.192 elementos por objeto e 64 MiB somados.
 
-[Exemplo executável](../../examples/matrizes.akd) · [Todas as bibliotecas](README.md)
+[Exemplo executável](../../examples/matrizes.akdl) · [Todas as bibliotecas](README.md)
 
 ## Funções
 

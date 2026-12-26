@@ -24,7 +24,7 @@ python3 qa/test-memory.py --compiler "$tmp/akdlangc-cov" > qa-results/cobertura/
 python3 qa/test-akqualy.py "$tmp/akdlangc-cov" > qa-results/cobertura/akqualy.log || status=1
 # Exercise the native debugger through normal process exit so gcov flushes
 # the runtime counters. The editor adapter can terminate a stopped process.
-cat > "$tmp/debug.akd" <<'EOF'
+cat > "$tmp/debug.akdl" <<'EOF'
 Int Fcc_MAIN() ::
  Bool $VR_B;
  Int $VR_I = 0;
@@ -33,14 +33,14 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/debug.akd" -o "$tmp/debug" > qa-results/cobertura/debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/debug.akdl" -o "$tmp/debug" > qa-results/cobertura/debug.log
 printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/debug" 3<&0 4>qa-results/cobertura/debug.events > "$tmp/stdout"
 test "$(cat "$tmp/stdout")" = 1
 grep -Fxq "$(printf 'VAR\t$VR_B\t11\t0')" qa-results/cobertura/debug.events
 grep -Fxq "$(printf 'VAR\t$VR_B\t11\t1')" qa-results/cobertura/debug.events
 # A separate run keeps the historical Bool probe unchanged. Check the
 # zero-initialized slot, then its unsigned upper bound after a function call.
-cat > "$tmp/byte-debug.akd" <<'EOF'
+cat > "$tmp/byte-debug.akdl" <<'EOF'
 Byte Fcc_ECO(Byte $VR_N) :: ret $VR_N; ::EFcc
 Int Fcc_MAIN() ::
  Byte $VR_B;
@@ -49,14 +49,14 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/byte-debug.akd" -o "$tmp/byte-debug" > qa-results/cobertura/byte-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/byte-debug.akdl" -o "$tmp/byte-debug" > qa-results/cobertura/byte-debug.log
 printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/byte-debug" 3<&0 4>qa-results/cobertura/byte-debug.events > "$tmp/byte-stdout"
 test "$(cat "$tmp/byte-stdout")" = 255
 grep -Fxq "$(printf 'VAR\t$VR_B\t12\t0')" qa-results/cobertura/byte-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_N\t12\t255')" qa-results/cobertura/byte-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_B\t12\t255')" qa-results/cobertura/byte-debug.events
 # UTF-8 stdin and scalar previews over separate descriptors.
-cat > "$tmp/char-debug.akd" <<'EOF'
+cat > "$tmp/char-debug.akdl" <<'EOF'
 Int Fcc_MAIN() ::
  Char $VR_C;
  Scn << $VR_C;
@@ -66,7 +66,7 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/char-debug.akd" -o "$tmp/char-debug" > qa-results/cobertura/char-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/char-debug.akdl" -o "$tmp/char-debug" > qa-results/cobertura/char-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\n' > "$tmp/commands"
 printf '😀' | "$tmp/char-debug" 3<"$tmp/commands" 4>qa-results/cobertura/char-debug.events > "$tmp/char-output"
 printf '😀' | cmp - "$tmp/char-output"
@@ -75,7 +75,7 @@ grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+1F600')" qa-results/cobertura/char-debug.
 grep -Fxq "$(printf 'VAR\t$VR_S\t3\t"\\xf0\\x9f\\x98\\x80"')" qa-results/cobertura/char-debug.events
 grep -Fxq "$(printf 'VAR\t$VT_V\t7\t[2 x 1] {128512, 0}')" qa-results/cobertura/char-debug.events
 # ENUM shows its ordinal. CONST keeps its value visible to the debugger.
-cat > "$tmp/enum-debug.akd" <<'EOF'
+cat > "$tmp/enum-debug.akdl" <<'EOF'
 ENUM Cor :: VERMELHO, VERDE, AZUL ::EENUM
 Int Fcc_MAIN() ::
  CONST Int $VR_K = -5;
@@ -84,7 +84,7 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/enum-debug.akd" -o "$tmp/enum-debug" > qa-results/cobertura/enum-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/enum-debug.akdl" -o "$tmp/enum-debug" > qa-results/cobertura/enum-debug.log
 printf 'go\ngo\ngo\ngo\n' | "$tmp/enum-debug" 3<&0 4>qa-results/cobertura/enum-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_K\t0\t-5')" qa-results/cobertura/enum-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_C\t15\t0')" qa-results/cobertura/enum-debug.events
@@ -92,7 +92,7 @@ grep -Fxq "$(printf 'VAR\t$VR_C\t15\t2')" qa-results/cobertura/enum-debug.events
 # STRUCT appears as its fields. A path above 255 bytes is left out, and the
 # variables after it are still shown.
 long=$(printf 'A%.0s' $(seq 1 250))
-cat > "$tmp/struct-debug.akd" <<EOF
+cat > "$tmp/struct-debug.akdl" <<EOF
 STRUCT Aluno :: Str \$VR_NOME; Int \$VR_IDADE; Int \$VR_$long; ::ESTRUCT
 Int Fcc_MAIN() ::
  Aluno \$VR_A;
@@ -101,14 +101,14 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/struct-debug.akd" -o "$tmp/struct-debug" > qa-results/cobertura/struct-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/struct-debug.akdl" -o "$tmp/struct-debug" > qa-results/cobertura/struct-debug.log
 printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/struct-debug" 3<&0 4>qa-results/cobertura/struct-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_A.$VR_NOME\t3\t"Ana"')" qa-results/cobertura/struct-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_A.$VR_IDADE\t0\t20')" qa-results/cobertura/struct-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_Z\t0\t7')" qa-results/cobertura/struct-debug.events
 if grep -Fq "$long" qa-results/cobertura/struct-debug.events; then exit 1; fi
 # A LIVE STRUCT variable appears as a reference, without its fields.
-cat > "$tmp/live-debug.akd" <<EOF
+cat > "$tmp/live-debug.akdl" <<EOF
 LIVE STRUCT No :: Int \$VR_V; No \$VR_P; ::ESTRUCT
 Int Fcc_MAIN() ::
  No \$VR_A;
@@ -116,12 +116,12 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/live-debug.akd" -o "$tmp/live-debug" > qa-results/cobertura/live-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/live-debug.akdl" -o "$tmp/live-debug" > qa-results/cobertura/live-debug.log
 printf 'go\ngo\ngo\ngo\n' | "$tmp/live-debug" 3<&0 4>qa-results/cobertura/live-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_A\t16\t<referencia>')" qa-results/cobertura/live-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_B\t16\t<nulo>')" qa-results/cobertura/live-debug.events
 # An array in the heap shows its shape. One that was not created is null.
-cat > "$tmp/array-debug.akd" <<'EOF'
+cat > "$tmp/array-debug.akdl" <<'EOF'
 Int Fcc_MAIN() ::
  Int $VR_N = 2;
  IF 0 :: Int $VR_X[$VR_N]; ::EIF
@@ -130,13 +130,13 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/array-debug.akd" -o "$tmp/array-debug" > qa-results/cobertura/array-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/array-debug.akdl" -o "$tmp/array-debug" > qa-results/cobertura/array-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/array-debug" 3<&0 4>qa-results/cobertura/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_X\t0\t<nulo>')" qa-results/cobertura/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_A\t0\t[2] {3, 4}')" qa-results/cobertura/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_M\t2\t[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}')" qa-results/cobertura/array-debug.events
 # A REF parameter shows the value of the argument, and a STRUCT its fields.
-cat > "$tmp/ref-debug.akd" <<'EOF'
+cat > "$tmp/ref-debug.akdl" <<'EOF'
 STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT
 VOID Fcc_F(REF Int $VR_R, REF P $VR_S) ::
  $VR_R = 6; $VR_S.$VR_Y = 7;
@@ -148,7 +148,7 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/ref-debug.akd" -o "$tmp/ref-debug" > qa-results/cobertura/ref-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/ref-debug.akdl" -o "$tmp/ref-debug" > qa-results/cobertura/ref-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/ref-debug" 3<&0 4>qa-results/cobertura/ref-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_R\t0\t5')" qa-results/cobertura/ref-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_R\t0\t6')" qa-results/cobertura/ref-debug.events

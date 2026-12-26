@@ -1,6 +1,6 @@
 # Gauss-Seidel · integração nativa e validação
 
-Base c8a939e2b812172ba4676bb5821b4fd749e5004f. Commit executado af8caf4bbe61ebb8f45af7bdf06746a79adee423. [Contrato público](../../AKSOLVER.md#gauss-seidel) · [programa](../../examples/gauss-seidel.akd) · [catálogo](README.md#gauss-seidel).
+Base c8a939e2b812172ba4676bb5821b4fd749e5004f. Commit executado af8caf4bbe61ebb8f45af7bdf06746a79adee423. [Contrato público](../../AKSOLVER.md#gauss-seidel) · [programa](../../examples/gauss-seidel.akdl) · [catálogo](README.md#gauss-seidel).
 
 ## Implementação
 

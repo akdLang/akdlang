@@ -65,7 +65,7 @@ def register(case):
     check(326, 'externo-apos-interno', 'Int $VR_I=0; WHILE 1 :: DO :: BREAK; ::EDO WHILE 1; $VR_I++; IF $VR_I==3 :: BREAK; ::EIF ::EWHILE Psh >> $VR_I;', '3')
     check(326, 'do-continue-condicao', 'DO :: Psh >> "x"; CONTINUE; Psh >> "n"; ::EDO WHILE 0; Psh >> "f";', 'xf')
     check(326, 'erro-linha', 'DO ::\n$VR_I=1;\n::EDO WHILE\n1/$VR_I;'.replace('$VR_I=1;', 'Int $VR_I=0;'),
-          error='case.akd:4: divisao Int por zero', rc=2)
+          error='case.akdl:4: divisao Int por zero', rc=2)
 
     # Compile-time rejection.
     sw = 'SWITCH %s :: %s ::ESWITCH'

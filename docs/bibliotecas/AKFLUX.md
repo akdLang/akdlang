@@ -2,7 +2,7 @@
 
 Derivadas, integrais e interpolação. O contrato de cada método está em [AKFLUX.md](../../AKFLUX.md).
 
-[Exemplo executável](../../examples/akflux.akd) · [Todas as bibliotecas](README.md)
+[Exemplo executável](../../examples/akflux.akdl) · [Todas as bibliotecas](README.md)
 
 ## Funções
 

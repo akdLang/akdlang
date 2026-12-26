@@ -53,7 +53,7 @@ function activate(context,vscode=require('vscode')){
  }
  async function inTerminal(words){
   const doc=vscode.window.activeTextEditor?.document;
-  if(!doc||doc.languageId!=='akdlang'||doc.uri.scheme!=='file')return vscode.window.showErrorMessage(say('Abra um arquivo .akdl ou .akd salvo.'));
+  if(!doc||doc.languageId!=='akdlang'||doc.uri.scheme!=='file')return vscode.window.showErrorMessage(say('Abra um arquivo .akdl salvo.'));
   if(doc.isDirty&&!(await doc.save()))return vscode.window.showErrorMessage(say('Não foi possível salvar o fonte.'));
   try{
    const program=await compiler(doc.uri),file=doc.uri.fsPath;
@@ -65,7 +65,7 @@ function activate(context,vscode=require('vscode')){
  context.subscriptions.push(
   vscode.commands.registerCommand('akdlang.selectLanguage',selectLanguage),
   vscode.commands.registerCommand('akdlang.run',()=>inTerminal(file=>['exec',file])),
-  vscode.commands.registerCommand('akdlang.build',()=>inTerminal(file=>[file,'-o',file.replace(/\.akdl?$/,'')])),
+  vscode.commands.registerCommand('akdlang.build',()=>inTerminal(file=>[file,'-o',file.replace(/\.akdl$/,'')])),
   vscode.window.onDidChangeActiveTextEditor(show),
   vscode.workspace.onDidChangeConfiguration(e=>{if(e.affectsConfiguration('akdlang.language')||e.affectsConfiguration('akdlang.compilerPath'))ready=chooseLanguage();}),
   ...(status?[status]:[]));

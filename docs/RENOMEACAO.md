@@ -39,4 +39,8 @@ Os módulos novos ainda entendem as mensagens de um compilador `akadec` antigo.
 
 ## Standard Edition
 
-A denominação passa de Standard Version (SV) para **Standard Edition (SE)**. A mudança de identidade não altera a versão numérica, os arquivos `.akdl`/`.akd` ou o comportamento dos programas. O pacote alpha já publicado conserva a nomenclatura usada na época; compile o código atualizado para ver o novo nome.
+A denominação passa de Standard Version (SV) para **Standard Edition (SE)**. A mudança inicial de identidade não alterou a versão numérica nem o comportamento dos programas. A migração de extensão descrita abaixo é uma alteração separada. O pacote alpha já publicado conserva a nomenclatura usada na época; compile o código atualizado para ver o novo nome.
+
+## Extensão única e comando oficial
+
+A partir da revisão SE, fontes e módulos devem usar `.akdl`. A extensão legada `.akd` é rejeitada. Renomeie os arquivos e atualize os caminhos de `IMPORT`, `IMPORT_LIB`, scripts e configurações do editor. O comando oficial é `akdlang exec nome.akdl`; `akdlangc` continua disponível como compilador compatível para scripts existentes. Recompile e reinstale o editor/pacote antes de testar.

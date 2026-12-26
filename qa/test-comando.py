@@ -3,7 +3,7 @@
 several errors in one request, files that cannot be read or written, and the
 data left for the debugger. Every check compares the message or the result.
   test-comando.py COMPILER [FOLDER]   FOLDER keeps the sources, for test-falhas-compilador"""
-import json, os, pathlib, struct, subprocess, sys, tempfile
+import errno, json, os, pathlib, struct, subprocess, sys, tempfile, tty
 os.environ['AKDLANG_LANG'] = 'C'  # the tests check the reference texts
 
 COMPILER = os.path.realpath(sys.argv[1])
@@ -12,7 +12,7 @@ temporary = tempfile.TemporaryDirectory(prefix='akd-comando-')
 ROOT = kept or pathlib.Path(temporary.name)
 ROOT.mkdir(parents=True, exist_ok=True)
 failures = checks = folders = 0
-VERSION = 'akdLang SE 1.0.0-alpha.1\nStandard Edition\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n'
+VERSION = 'akdLang SE 1.0.0-alpha.1\nStandard Edition\nAcademic Knowledge Development Language\n'
 
 
 def compiler(*words, text=b'', cwd=None, **kw):
@@ -191,11 +191,61 @@ group('gramatica')
 
 # ---- the command and its files ----
 usage = compiler()
-check('uso', (usage[0], usage[1], usage[2][:41]), (2, '', 'Uso: akdlangc arquivo.akd -o executavel |'))
+check('uso', (usage[0], usage[1], usage[2][:41]), (2, '', 'Uso: akdlang arquivo.akdl -o executavel |'))
 valid = folder(main('Psh >> 7 \\L;')) / 'case.akdl'
 for words in [['x'], ['--check'], [valid, '-o'], [valid, '-x', 'saida'], ['--debug', valid, '-x', 'saida'], ['--outro', valid, '-o', 'saida'], ['--check', valid, 'x', 'y', 'z'], ['--version', 'x'], ['--outro', valid]]:
     check(f'uso {words}', compiler(*words), usage)
 check('versao', compiler('--version'), (0, VERSION, ''))
+check('ajuda oficial', 'akdlang exec prog.akdl' in compiler('--help')[1], True)
+
+def version_on_terminal(no_colour):
+    master, slave = os.openpty()
+    tty.setraw(slave)
+    env = dict(os.environ)
+    if no_colour:
+        env['NO_COLOR'] = '1'
+    else:
+        env.pop('NO_COLOR', None)
+    try:
+        p = subprocess.run([COMPILER, '--version'], stdout=slave, stderr=subprocess.PIPE, env=env, timeout=20)
+        os.close(slave)
+        slave = -1
+        chunks = []
+        while True:
+            try:
+                data = os.read(master, 4096)
+                if not data:
+                    break
+                chunks.append(data)
+            except OSError as e:
+                if e.errno != errno.EIO:
+                    raise
+                break
+        return p.returncode, b''.join(chunks).decode(), p.stderr.decode()
+    finally:
+        os.close(master)
+        if slave != -1:
+            os.close(slave)
+
+check('versao terminal em cores', version_on_terminal(False), (0, '\x1b[1;38;5;93makdLang SE 1.0.0-alpha.1\x1b[0m\n\x1b[38;5;250mStandard Edition\x1b[0m\nAcademic Knowledge Development Language\n', ''))
+check('versao terminal NO_COLOR', version_on_terminal(True), (0, VERSION, ''))
+
+legacy = valid.with_suffix('.akd')
+legacy.write_bytes(valid.read_bytes())
+rejected = ROOT / 'nao-criado'
+for words in [[legacy], [legacy, '-o', rejected], ['exec', legacy], ['--check', legacy],
+              ['--check-all', legacy], ['--check-editor', legacy], ['--debug', legacy, '-o', rejected]]:
+    check(f'extensao legada: {words}', compiler(*words, text=valid.read_bytes()), usage)
+check('nenhum executavel legado', rejected.exists() or legacy.with_suffix('').exists(), False)
+for suffix in ('.txt', '.AKDL', ''):
+    wrong = valid.parent / ('wrong'+suffix)
+    wrong.write_bytes(valid.read_bytes())
+    check('extensao invalida '+suffix, compiler(wrong, '-o', rejected), usage)
+for command in ('IMPORT', 'IMPORT_LIB'):
+    d_old = folder(main('', before=f'{command} "legacy.akd";\n'), {'legacy.akd': 'Int Fcc_A() :: ret 1; ::EFcc\n'})
+    rc, out, err = compiler('--check', d_old/'case.akdl')
+    check(f'{command} legado', (rc, out, 'arquivo fonte deve usar a extensao .akdl: legacy.akd' in err), (1, '', True))
+
 ERROR = 'akdLang: erro: '
 missing = ROOT / 'ausente.akdl'
 check('fonte ausente', compiler('--check', missing), (1, '', ERROR + 'nao foi possivel abrir arquivo fonte\n'))

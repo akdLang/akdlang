@@ -2,7 +2,7 @@
 
 Números pseudoaleatórios reproduzíveis a partir de uma semente. Não servem para segurança: use `RANDOMHEX`, da [AKCRYPTO](AKCRYPTO.md).
 
-[Exemplo executável](../../examples/montecarlo.akd) · [Todas as bibliotecas](README.md)
+[Exemplo executável](../../examples/montecarlo.akdl) · [Todas as bibliotecas](README.md)
 
 ## Funções
 

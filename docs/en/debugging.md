@@ -6,7 +6,7 @@ Install the file made by `extensao/empacotar.sh`:
 code --install-extension akdlang-0.9.101.vsix
 ```
 
-The extension looks for `akdlangc` in the `PATH`. To use the compiler you have just built in the repository root, set `akdlang.compilerPath` in the workspace's `.vscode/settings.json`:
+The extension looks for the compatible compiler binary `akdlangc` in the `PATH`. To use the compiler you have just built in the repository root, set `akdlang.compilerPath` in the workspace's `.vscode/settings.json`:
 
 ```json
 {

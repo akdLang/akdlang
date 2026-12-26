@@ -37,6 +37,7 @@ run() {
 # Never fall back to the checked-in compiler if the build fails.
 ./build.sh > "$out/build.log" 2>&1 || { cat "$out/build.log"; exit 1; }
 sha256sum akdlangc > "$out/binario.sha256"
+run cli-oficial sh qa/test-cli-oficial.sh
 run regressao ./testar-regressao.sh
 run akqualy python3 qa/test-akqualy.py ./akdlangc
 run akqualy-stress env AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc

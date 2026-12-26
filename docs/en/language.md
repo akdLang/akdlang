@@ -1,6 +1,6 @@
 # Language reference
 
-akdLang is procedural, compiled and statically typed. It is case-sensitive. Source files are UTF-8, with the extension `.akdl`; `.akd` is also accepted.
+akdLang is procedural, compiled and statically typed. It is case-sensitive. Source files are UTF-8, with the extension `.akdl` only. Rename legacy source files and update imports before rebuilding.
 
 ## Structure of a file
 

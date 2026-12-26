@@ -1,0 +1,3 @@
+#!/bin/sh
+# Canonical CLI; the compiler binary is kept for existing integrations.
+exec "$(dirname -- "$0")/akdlangc" "$@"

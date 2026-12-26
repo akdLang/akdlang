@@ -20,7 +20,7 @@ From the root of a source checkout with the development dependencies installed:
 ```bash
 python3 qa/test-akqualy.py ./akdlangc
 AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc
-./akdlangc exec examples/qualidade/akqualy.akdl
+./akdlang exec examples/qualidade/akqualy.akdl
 ```
 
 The Python runner validates the library; the example itself is written in akdLang. [Library contract](docs/bibliotecas/AKQUALY.md) · [Test documentation](docs/testes/AKQUALY.md).

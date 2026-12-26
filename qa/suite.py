@@ -1584,7 +1584,7 @@ def shared(path,code,built={}):
 def run(c):
     start=time.monotonic(); ok=False; detail=''; phase='compile'
     with tempfile.TemporaryDirectory(prefix='akd-qa-') as td:
-        d=pathlib.Path(td); src=d/'case.akd'; exe=d/'case'; src.write_bytes(bytes.fromhex(c['source_hex']) if 'source_hex' in c else c['source'].encode('utf-8'))
+        d=pathlib.Path(td); src=d/'case.akdl'; exe=d/'case'; src.write_bytes(bytes.fromhex(c['source_hex']) if 'source_hex' in c else c['source'].encode('utf-8'))
         for name,data in c['files'].items(): (d/name).parent.mkdir(parents=True,exist_ok=True); (d/name).write_bytes(data)
         for name,target in c['links'].items(): (d/name).symlink_to(target)
         for name,code in c['native'].items(): shared(d/name,code)
@@ -1630,7 +1630,7 @@ def run(c):
         except (AssertionError,ValueError,OSError,subprocess.TimeoutExpired) as e: detail=f'{phase}: {e}'
     r=dict(category=c['cat'],name=c['name'],passed=ok,detail=detail,seconds=round(time.monotonic()-start,5)); results.append(r)
     if not ok:
-        fail=REPORT/'failures'; fail.mkdir(exist_ok=True); (fail/(c['name']+'.akd')).write_bytes(bytes.fromhex(c['source_hex']) if 'source_hex' in c else c['source'].encode()); (fail/(c['name']+'.json')).write_text(json.dumps({**r,'stdin':c['stdin'],'fixtures_hex':{k:v.hex() for k,v in c['files'].items()}},ensure_ascii=False,indent=2))
+        fail=REPORT/'failures'; fail.mkdir(exist_ok=True); (fail/(c['name']+'.akdl')).write_bytes(bytes.fromhex(c['source_hex']) if 'source_hex' in c else c['source'].encode()); (fail/(c['name']+'.json')).write_text(json.dumps({**r,'stdin':c['stdin'],'fixtures_hex':{k:v.hex() for k,v in c['files'].items()}},ensure_ascii=False,indent=2))
     print(('PASS' if ok else 'FAIL')+': '+c['cat']+'/'+c['name']+(' — '+detail if detail else ''),flush=True)
 for c in cases: run(c)
 counts=collections.Counter(r['category'] for r in results); passed=collections.Counter(r['category'] for r in results if r['passed']); fails=sum(not r['passed'] for r in results)
