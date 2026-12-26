@@ -20,7 +20,7 @@ LABELS = {line.split('|')[0]: line.split('|')[1:] for line in (HERE/'rotulos.txt
 out.mkdir(parents=True, exist_ok=True)
 (out/'syntaxes').mkdir(exist_ok=True)
 (out/'snippets').mkdir(exist_ok=True)
-for name in ['extension.js', 'language-configuration.json', 'README.md']:
+for name in ['extension.js', 'language-configuration.json', 'README.md', 'akade-alpha.png', 'akade-file.png']:
     shutil.copy(HERE/name, out/name)
 shutil.copy(ROOT/'LICENSE', out/'LICENSE')
 for name in ['debugger.js', 'diagnostics.js', 'intellisense.js', 'textos.js', 'textos.json', 'catalog.json', 'snippets/akdlang.json']:
@@ -31,7 +31,7 @@ for i, (code, suffix) in enumerate(CODES.items()):
 languages = re.findall(r"\['([\w-]+)','([^']+)','([^']+)'\]", (QA/'textos.js').read_text())
 command = lambda name, icon=None: {'command': 'akdlang.'+name, 'title': f'%{name}%', 'category': 'akdLang', **({'icon': icon} if icon else {})}
 package = {
-    'name': 'akdlang', 'displayName': 'akdLang', 'description': '%description%', 'version': number, 'publisher': 'akdlang', 'license': 'Apache-2.0 WITH LLVM-exception',
+    'icon': 'akade-alpha.png', 'name': 'akdlang', 'displayName': 'akdLang', 'description': '%description%', 'version': number, 'publisher': 'akdlang', 'license': 'Apache-2.0 WITH LLVM-exception',
     'preview': bool(version[2]),
     'repository': {'type': 'git', 'url': 'https://github.com/thiagoalanjs/akdlang.git'},
     'homepage': 'https://github.com/thiagoalanjs/akdlang',
@@ -40,7 +40,7 @@ package = {
     'capabilities': {'untrustedWorkspaces': {'supported': 'limited', 'description': '%untrusted%', 'restrictedConfigurations': ['akdlang.compilerPath']},
                      'virtualWorkspaces': False},
     'contributes': {
-        'languages': [{'id': 'akdlang', 'aliases': ['akdLang'], 'extensions': ['.akdl'], 'configuration': './language-configuration.json'}],
+        'languages': [{'id': 'akdlang', 'aliases': ['akdLang'], 'extensions': ['.akdl'], 'icon': {'light': './akade-file.png', 'dark': './akade-file.png'}, 'configuration': './language-configuration.json'}],
         'grammars': [{'language': 'akdlang', 'scopeName': 'source.akdlang', 'path': './syntaxes/akdlang.tmLanguage.json'}],
         'snippets': [{'language': 'akdlang', 'path': './snippets/akdlang.json'}],
         'breakpoints': [{'language': 'akdlang'}],
