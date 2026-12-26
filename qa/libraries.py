@@ -60,7 +60,7 @@ def register(case):
     outer = {'util.akdl': lib(f('U', 'Fcc_B()+1'), header='IMPORT_LIB "lib/b.akdl";\n'), 'lib/b.akdl': lib(f('B', 6), 'OUTRA')}
     check(404, 'lib-usa-lib', main(use), outer, '7')
     check(404, 'rejeita-lib-indireta', main('Psh >> Fcc_B();'), outer, error='erro: linha 3: Fcc_B esta em lib/b.akdl; importe com IMPORT_LIB "lib/b.akdl"', rc=1)
-    check(404, 'rejeita-nome-de-quem-importa', main(use)+f('A', 1), {'util.akdl': lib(f('U', 'Fcc_A()'))}, error='util.akdl: linha 2: Fcc_A esta em case.akd, que importa este arquivo', rc=1)
+    check(404, 'rejeita-nome-de-quem-importa', main(use)+f('A', 1), {'util.akdl': lib(f('U', 'Fcc_A()'))}, error='util.akdl: linha 2: Fcc_A esta em case.akdl, que importa este arquivo', rc=1)
     check(404, 'biblioteca-nativa-so-na-lib', main('Psh >> Fcc_U() >> Fcc_SQRT(4);'), {'util.akdl': lib(f('U', 'Int(Fcc_SQRT(4))'), header='CALL_LIB AKMATH;\n')}, error='funcao inexistente: Fcc_SQRT; importe CALL_LIB AKMATH;', rc=1)
     check(404, 'callback', main('Psh >> (Fcc_NEWTON(Fcc_Q,3,1e-12,50)==2);', 'CALL_LIB AKSOLVER;\nIMPORT_LIB "util.akdl";\n'), {'util.akdl': lib('Double Fcc_Q(Double $VR_X) :: ret $VR_X-2; ::EFcc\n')}, '1')
 
@@ -71,8 +71,8 @@ def register(case):
     check(405, 'nome-da-lib-nao-e-tipo', main('UTIL $VR_X=2; Psh >> $VR_X+Fcc_U();', 'IMPORT_LIB "util.akdl";\nDEFINITION UTIL = Int;\n'), util, '9')
     check(405, 'nome-minusculo-depois-da-inicial', main(use), {'util.akdl': lib(f('U', 7), 'Util_2')}, '7')
     check(405, 'rejeita-funcao-repetida', main('', two), {**util, 'b.akdl': lib(f('U', 1), 'OUTRA')}, error=f'b.akdl: linha 2: {twice}Fcc_U em util.akdl:2 e b.akdl:2', rc=1)
-    check(405, 'rejeita-funcao-interna-repetida', main('')+f('I', 1), inner, error=twice+'Fcc_I em interno.akdl:1 e case.akd:6', rc=1)
-    check(405, 'rejeita-tipo-repetido', main('', 'IMPORT_LIB "util.akdl";\nENUM P :: A ::EENUM\n'), {'util.akdl': lib(body)}, error=twice+'P em util.akdl:4 e case.akd:2', rc=1)
+    check(405, 'rejeita-funcao-interna-repetida', main('')+f('I', 1), inner, error=twice+'Fcc_I em interno.akdl:1 e case.akdl:6', rc=1)
+    check(405, 'rejeita-tipo-repetido', main('', 'IMPORT_LIB "util.akdl";\nENUM P :: A ::EENUM\n'), {'util.akdl': lib(body)}, error=twice+'P em util.akdl:4 e case.akdl:2', rc=1)
     check(405, 'rejeita-lib-repetida', main('', two), {**util, 'b.akdl': '\n'+lib('')}, error='b.akdl: linha 2: LIB repetida: UTIL em util.akdl:1 e b.akdl:2', rc=1)
     check(405, 'rejeita-conflito-com-call-lib', main('', 'CALL_LIB AKMATH;\nIMPORT_LIB "util.akdl";\n'), {'util.akdl': lib('Double Fcc_SQRT(Double $VR_X) :: ret 1; ::EFcc\n')}, error='erro: linha 2: nome importado conflita com CALL_LIB deste arquivo: Fcc_SQRT em util.akdl:2', rc=1)
     for name in ['AKMATH', 'AKTRIX', 'MATH', 'Int', 'STRUCT', 'LIB', 'util', '$VR_X', 'Fcc_X', '"UTIL"']:
@@ -91,7 +91,7 @@ def register(case):
         check(406, 'rejeita-caminho-'+key, main('', f'IMPORT_LIB {path};\n'), util, error='linha 1: IMPORT_LIB requer caminho relativo entre aspas', rc=1)
     check(406, 'erro-de-compilacao-na-lib', main(''), {'util.akdl': lib('Int Fcc_U() ::\n ret $VR_X;\n::EFcc\n')}, error='util.akdl: linha 3: variavel nao declarada: $VR_X', rc=1)
     check(406, 'erro-de-execucao-na-lib', main('Psh >> Fcc_DIV(6,3); Psh >> Fcc_DIV(1,0);'), {'util.akdl': lib('Int Fcc_DIV(Int $VR_A, Int $VR_B) ::\n ret $VR_A/$VR_B;\n::EFcc\n')}, '2', '/util.akdl:3: divisao Int por zero', 2)
-    check(406, 'erro-de-execucao-depois-da-lib', main('Psh >> 1/(Fcc_U()-7);'), util, '', '/case.akd:3: divisao Int por zero', 2)
+    check(406, 'erro-de-execucao-depois-da-lib', main('Psh >> 1/(Fcc_U()-7);'), util, '', '/case.akdl:3: divisao Int por zero', 2)
     check(406, 'rejeita-depois-de-tipo', main('', 'DEFINITION X = Int;\nIMPORT_LIB "util.akdl";\n'), util, error='erro: linha 2: IMPORT_LIB antes de DEFINITION', rc=1)
     check(406, 'rejeita-dentro-de-funcao', main('IMPORT_LIB "util.akdl";', ''), util, error='erro: linha 2: IMPORT_LIB antes das funcoes', rc=1)
 

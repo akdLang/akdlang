@@ -207,7 +207,7 @@ C206	informations sur le système et le processus
 C207	dates, heures et fuseaux horaires
 C208	matrices et vecteurs
 C209	unités de mesure
-C210	Utilisation : akdlangc fichier.akdl -o programme | akdlangc exec fichier.akdl | akdlangc --check fichier.akdl | akdlangc --debug fichier.akdl -o programme | akdlangc --help
+C210	Utilisation : akdlang fichier.akdl -o programme | akdlang exec fichier.akdl | akdlang --check fichier.akdl | akdlang --debug fichier.akdl -o programme | akdlang --help
 C211	langue inconnue : {0} ; acceptées :{1}
 C212	compile et écrit l'exécutable
 C213	compile et exécute, sans laisser de fichier
@@ -237,6 +237,7 @@ C236	impossible de lancer le programme
 C237	akdLang : compilé vers {0}
 C238	optimisation
 C239	statistiques
+C241	le fichier source doit utiliser l’extension .akdl : {0}
 R001	échec de l'ASSERT
 R002	limite de métadonnées du GC dépassée
 R003	mémoire du GC insuffisante

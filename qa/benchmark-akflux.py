@@ -15,7 +15,7 @@ RUNS = 15
 
 def build(folder, method, n, formula):
     binary = folder / f'{method}-{n}-{formula}'
-    src = binary.with_suffix('.akd')
+    src = binary.with_suffix('.akdl')
     body = {'square': '$VR_X * $VR_X', 'exp': 'Fcc_EXP($VR_X)'}[formula]
     if method == 'DERIV':
         count = 500000

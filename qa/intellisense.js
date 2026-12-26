@@ -23,7 +23,7 @@ const cache=new Map();
 function moduleSymbols(file,open){
  let real,stat;
  try{real=fs.realpathSync(file);stat=fs.statSync(real);}catch(_){return null;}
- if(!stat.isFile()||stat.size>4*1024*1024||!/\.akdl?$/.test(real)||open.has(real))return null;
+ if(!stat.isFile()||stat.size>4*1024*1024||!/\.akdl$/.test(real)||open.has(real))return null;
  let known=cache.get(real);
  if(!known||known.time!==stat.mtimeMs||known.size!==stat.size){
   known={time:stat.mtimeMs,size:stat.size,text:fs.readFileSync(real,'utf8')};
@@ -87,7 +87,7 @@ function importEntries(file,written,library){
   const full=path.join(dir,x.name);
   if(x.isDirectory())return true;
   if(library&&/\.so(?:\.|$)/.test(x.name))return true;
-  if(!/\.akdl?$/.test(x.name)||full===file)return false;
+  if(!/\.akdl$/.test(x.name)||full===file)return false;
   try{return /(?:^|[;\s])LIB\s+[A-Z]\w*\s*::/.test(mask(fs.readFileSync(full,'utf8')))===library;}catch(_){return false;}
  }).map(x=>x.name+(x.isDirectory()?'/':'')).sort();
 }

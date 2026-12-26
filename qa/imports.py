@@ -63,8 +63,8 @@ def register(case):
           error='b.akdl: linha 3: '+circle+'a.akdl -> b.akdl -> a.akdl', rc=1)
     check(394, 'tres-arquivos', main('', 'IMPORT "a.akdl";\n'), {'a.akdl': 'IMPORT "b.akdl";\n', 'b.akdl': 'IMPORT "lib/c.akdl";\n', 'lib/c.akdl': 'IMPORT "../a.akdl";\n'},
           error=circle+'a.akdl -> b.akdl -> lib/c.akdl -> a.akdl', rc=1)
-    check(394, 'com-o-principal', main('', 'IMPORT "a.akdl";\n'), {'a.akdl': 'IMPORT "case.akd";\n'}, error=circle+'case.akd -> a.akdl -> case.akd', rc=1)
-    check(394, 'proprio-arquivo', main('', 'IMPORT "case.akd";\n'), error='erro: linha 1: '+circle+'case.akd -> case.akd', rc=1)
+    check(394, 'com-o-principal', main('', 'IMPORT "a.akdl";\n'), {'a.akdl': 'IMPORT "case.akdl";\n'}, error=circle+'case.akdl -> a.akdl -> case.akdl', rc=1)
+    check(394, 'proprio-arquivo', main('', 'IMPORT "case.akdl";\n'), error='erro: linha 1: '+circle+'case.akdl -> case.akdl', rc=1)
     check(394, 'por-link', main('', 'IMPORT "a.akdl";\n'), {'a.akdl': 'IMPORT "atalho.akdl";\n'}, error=circle+'a.akdl -> a.akdl', rc=1, links={'atalho.akdl': 'a.akdl'})
 
     # Rule 4. The type is irrelevant: the program has one namespace.
@@ -72,12 +72,12 @@ def register(case):
     kinds = {'definition': 'DEFINITION Nome = Int;\n', 'enum': 'ENUM Nome :: N ::EENUM\n', 'valor-de-enum': 'ENUM Outro :: Nome ::EENUM\n',
              'struct': 'STRUCT Nome :: Int $VR_X; ::ESTRUCT\n', 'live-struct': 'LIVE STRUCT Nome :: Int $VR_X; ::ESTRUCT\n', 'fback': 'FBACK Int Nome();\n'}
     for key, text in kinds.items():
-        check(395, 'modulo-e-principal-'+key, main('', 'IMPORT "util.akdl";\n'+text), {'util.akdl': '\n'+kinds['definition']}, error=f'erro: linha 2: {twice}Nome em util.akdl:2 e case.akd:2', rc=1)
-        check(395, 'modulo-anterior-'+key, main('', 'IMPORT "util.akdl";\nDEFINITION Nome = Int;\n'), {'util.akdl': text}, error=f'{twice}Nome em util.akdl:1 e case.akd:2', rc=1)
-    check(395, 'funcao-no-principal', main('', 'IMPORT "util.akdl";\n'+f('U', 1)), util, error=f'erro: linha 2: {twice}Fcc_U em util.akdl:1 e case.akd:2', rc=1)
+        check(395, 'modulo-e-principal-'+key, main('', 'IMPORT "util.akdl";\n'+text), {'util.akdl': '\n'+kinds['definition']}, error=f'erro: linha 2: {twice}Nome em util.akdl:2 e case.akdl:2', rc=1)
+        check(395, 'modulo-anterior-'+key, main('', 'IMPORT "util.akdl";\nDEFINITION Nome = Int;\n'), {'util.akdl': text}, error=f'{twice}Nome em util.akdl:1 e case.akdl:2', rc=1)
+    check(395, 'funcao-no-principal', main('', 'IMPORT "util.akdl";\n'+f('U', 1)), util, error=f'erro: linha 2: {twice}Fcc_U em util.akdl:1 e case.akdl:2', rc=1)
     check(395, 'funcao-entre-modulos', main('', 'IMPORT "a.akdl";\nIMPORT "lib/b.akdl";\n'), {'a.akdl': f('U', 1), 'lib/b.akdl': '\n\n'+f('U', 1)},
           error=f'lib/b.akdl: linha 3: {twice}Fcc_U em a.akdl:1 e lib/b.akdl:3', rc=1)
-    check(395, 'modulo-nao-visivel', main('', 'IMPORT "util.akdl";\n'+f('V', 1)), {'util.akdl': 'IMPORT "outro.akdl";\n', 'outro.akdl': f('V', 1)}, error=twice+'Fcc_V em outro.akdl:1 e case.akd:2', rc=1)
+    check(395, 'modulo-nao-visivel', main('', 'IMPORT "util.akdl";\n'+f('V', 1)), {'util.akdl': 'IMPORT "outro.akdl";\n', 'outro.akdl': f('V', 1)}, error=twice+'Fcc_V em outro.akdl:1 e case.akdl:2', rc=1)
     check(395, 'mesma-variavel-e-campo', main('Int $VR_A=1; P $VR_P; $VR_P.$VR_A=3; Psh >> $VR_A >> Fcc_U() >> $VR_P.$VR_A;', 'IMPORT "util.akdl";\nSTRUCT P :: Int $VR_A; ::ESTRUCT\n'),
           {'util.akdl': 'STRUCT Q :: Int $VR_A; ::ESTRUCT\nInt Fcc_U() :: Int $VR_A=2; ret $VR_A; ::EFcc\n'}, '123')
     check(395, 'maiusculas-diferentes', main('Psh >> Fcc_u() >> Fcc_U();', 'IMPORT "util.akdl";\n'+f('u', 1)), util, '17')
@@ -107,15 +107,15 @@ def register(case):
     zero = ': divisao Int por zero'
     check(397, 'execucao-no-modulo', main('Psh >> Fcc_DIV(6,3);\nPsh >> Fcc_DIV(1,0);'), div, '2', '/util.akdl:3'+zero, 2)
     check(397, 'execucao-no-modulo-indireto', main('Psh >> Fcc_U();', 'IMPORT "lib/b.akdl";\n'), {'lib/b.akdl': f('U', 'Fcc_DIV(1,0)', 'IMPORT "../util.akdl";\n\n'), **div}, '', '/util.akdl:3'+zero, 2)
-    check(397, 'execucao-no-principal', main('Psh >> 1/0;'), div, '', '/case.akd:3'+zero, 2)
-    check(397, 'execucao-depois-do-modulo', main('Psh >> 1/(Fcc_DIV(6,3)-2);'), div, '', '/case.akd:3'+zero, 2)
-    check(397, 'execucao-antes-do-modulo', main('Psh >> Fcc_DIV(1/0,1);'), div, '', '/case.akd:3'+zero, 2)
+    check(397, 'execucao-no-principal', main('Psh >> 1/0;'), div, '', '/case.akdl:3'+zero, 2)
+    check(397, 'execucao-depois-do-modulo', main('Psh >> 1/(Fcc_DIV(6,3)-2);'), div, '', '/case.akdl:3'+zero, 2)
+    check(397, 'execucao-antes-do-modulo', main('Psh >> Fcc_DIV(1/0,1);'), div, '', '/case.akdl:3'+zero, 2)
     check(397, 'execucao-entre-modulos', main('Psh >> Fcc_U();', 'IMPORT "b.akdl";\n'), {'b.akdl': 'IMPORT "util.akdl";\nInt Fcc_U() ::\n Int $VR_X=Fcc_DIV(6,3);\n ret 1/($VR_X-2);\n::EFcc\n', **div}, '', '/b.akdl:4'+zero, 2)
     check(397, 'execucao-assert', main('Fcc_U(0);'), {'util.akdl': 'VOID Fcc_U(Int $VR_X) ::\n ASSERT $VR_X, "positivo";\n::EFcc\n'}, '', '/util.akdl:2: ', 2)
     solver = 'CALL_LIB AKSOLVER;\nCALL_LIB AKFLUX;\nIMPORT "util.akdl";\n'
     root = {'util.akdl': 'Double Fcc_Q(Double $VR_X) :: ret $VR_X*$VR_X-4; ::EFcc\nDouble Fcc_K(Double $VR_X) :: ret 1; ::EFcc\nDouble Fcc_Z(Double $VR_X) ::\n ret 1/(Int($VR_X)-Int($VR_X));\n::EFcc\n'}
-    check(397, 'execucao-calculo-depois-do-callback', main('\nPsh >> Fcc_NEWTON(Fcc_K,3,1e-12,50);', solver), root, '', '/case.akd:6: ', 2)
-    check(397, 'execucao-integral-depois-do-callback', main('\nPsh >> Fcc_SIMPSON(Fcc_Q,0,1e200,2);', solver), root, '', '/case.akd:6: ', 2)
+    check(397, 'execucao-calculo-depois-do-callback', main('\nPsh >> Fcc_NEWTON(Fcc_K,3,1e-12,50);', solver), root, '', '/case.akdl:6: ', 2)
+    check(397, 'execucao-integral-depois-do-callback', main('\nPsh >> Fcc_SIMPSON(Fcc_Q,0,1e200,2);', solver), root, '', '/case.akdl:6: ', 2)
     check(397, 'execucao-dentro-do-callback', main('Psh >> Fcc_NEWTON(Fcc_Z,3,1e-12,50);', solver), root, '', '/util.akdl:4'+zero, 2)
 
     # Each file has its own CALL_LIB, and sees only what it imports.
@@ -147,7 +147,7 @@ def register(case):
     check(398, 'valor-de-tipo-nao-importado', main('Psh >> Fcc_P(Fcc_U()) >> Str(Fcc_COR());'), chain, '4VERDE')
     check(398, 'importa-direto', main('P $VR_P=Fcc_U(); Psh >> $VR_P.$VR_X >> Fcc_C(); Fcc_G(Fcc_V);', 'IMPORT "util.akdl";\nIMPORT "c.akdl";\n'), chain, '45')
     check(398, 'rejeita-caminho-a-partir-do-modulo', main('', 'IMPORT "lib/a.akdl";\nIMPORT "b.akdl";\n'), {'lib/a.akdl': f('A', 'Fcc_B()'), 'b.akdl': f('B', 1)}, error='lib/a.akdl: linha 1: Fcc_B esta em b.akdl; importe "../b.akdl"', rc=1)
-    check(398, 'rejeita-nome-de-quem-importa', main(use, 'IMPORT "util.akdl";\n'+f('A', 1)), {'util.akdl': f('U', 'Fcc_A()')}, error='util.akdl: linha 1: Fcc_A esta em case.akd, que importa este arquivo', rc=1)
+    check(398, 'rejeita-nome-de-quem-importa', main(use, 'IMPORT "util.akdl";\n'+f('A', 1)), {'util.akdl': f('U', 'Fcc_A()')}, error='util.akdl: linha 1: Fcc_A esta em case.akdl, que importa este arquivo', rc=1)
     for key, decl in kinds.items():
         if key != 'valor-de-enum':
             check(398, 'rejeita-tipo-de-irmao-'+key, main('', 'IMPORT "a.akdl";\nIMPORT "b.akdl";\n'), {'a.akdl': 'Int Fcc_A(Nome $VR_X) :: ret 1; ::EFcc\n', 'b.akdl': decl}, error='a.akdl: linha 1: Nome esta em b.akdl; importe "b.akdl"', rc=1)

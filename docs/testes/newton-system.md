@@ -1,6 +1,6 @@
 # Newton multivariável · relatório técnico
 
-[Contrato e limitações](../../AKSOLVER.md#sistemas-não-lineares) · [Exemplo](../../examples/nonlinear-system.akd) · [Catálogo](README.md#newton-multivariável) · [Capturas individuais](evidencias/newton-system.txt)
+[Contrato e limitações](../../AKSOLVER.md#sistemas-não-lineares) · [Exemplo](../../examples/nonlinear-system.akdl) · [Catálogo](README.md#newton-multivariável) · [Capturas individuais](evidencias/newton-system.txt)
 
 Base b420f5c6cc16d4f13cee0c362709fbb9cc8402ac. Revisão executada 76f80a242a1c5432a31c05a1dc224b9c523a617a. Linux x86-64, Ubuntu 24.04.5 LTS, kernel 7.0.0-44-generic, Ryzen 7 5825U, GCC 13.3.0.
 

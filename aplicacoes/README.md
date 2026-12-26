@@ -3,7 +3,7 @@
 Nove programas completos. Toda a lógica principal está em akdLang. O Python aparece só em `testar.py`, que compila cada programa e confere os resultados.
 
 ```bash
-akdlangc orbital/orbital.akdl -o orbital-app
+akdlang orbital/orbital.akdl -o orbital-app
 ./orbital-app terra 400 35786 200 orbita.csv
 ```
 

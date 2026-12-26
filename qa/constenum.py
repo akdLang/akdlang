@@ -20,7 +20,7 @@ def register(case):
         ('operadores', 'Int $VR_I=12; $VR_I /=/* / */3; Psh >> $VR_I/2*3;', '6')]:
         check(329, key, body, out)
     check(329, 'fora-de-funcao', 'Psh >> 1;', '1', header='/* a */ CALL_LIB AKMATH; /*\n*/ DEFINITION N = Int; /* b */\n', helper='/* fim */')
-    check(329, 'linha-do-erro', '/*\n\n*/ Psh >> 1/0;', error='case.akd:4: divisao Int por zero', rc=2)
+    check(329, 'linha-do-erro', '/*\n\n*/ Psh >> 1/0;', error='case.akdl:4: divisao Int por zero', rc=2)
     for key, body, message in [
         ('sem-fechamento', 'Psh >> 1; /* aberto', 'linha 2: comentario sem fechamento'),
         ('barra-reutilizada', '/*/ Psh >> 1;', 'comentario sem fechamento'),

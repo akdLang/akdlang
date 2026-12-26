@@ -2,10 +2,10 @@
 
 Issue #1 · Linux x86-64 · versão oficial preservada.
 
-Importe `CALL_LIB AKFLUX;`. O [exemplo completo](examples/akflux.akd) calcula a derivada e duas aproximações da integral do quadrado.
+Importe `CALL_LIB AKFLUX;`. O [exemplo completo](examples/akflux.akdl) calcula a derivada e duas aproximações da integral do quadrado.
 
 ```sh
-./akdlangc examples/akflux.akd -o /tmp/akflux-demo
+./akdlangc examples/akflux.akdl -o /tmp/akflux-demo
 /tmp/akflux-demo
 ```
 
@@ -82,7 +82,7 @@ Dentro de um callback de AKSOLVER, cada operação monitorada pode marcar um res
 
 ## Interpolação linear
 
-Com `CALL_LIB AKFLUX;`, use `Double Fcc_INTERPLIN(Vector X, Vector Y, Double XQ)`. O [programa executável](examples/interplin.akd) consulta 15 entre os pontos (10, 100) e (20, 400) e imprime 250. Não exige AKTRIX.
+Com `CALL_LIB AKFLUX;`, use `Double Fcc_INTERPLIN(Vector X, Vector Y, Double XQ)`. O [programa executável](examples/interplin.akdl) consulta 15 entre os pontos (10, 100) e (20, 400) e imprime 250. Não exige AKTRIX.
 
 X e Y devem ter o mesmo tamanho, de 2 a 8192. X deve crescer estritamente após a conversão para Double. Todos os valores devem ser finitos. O runtime valida a tabela inteira, inclusive em consultas nos extremos. Dimensão incompatível, valor não finito, nó repetido, desordem ou consulta fora de [X₀,Xₙ₋₁] geram diagnóstico. Não há extrapolação ou ordenação automática.
 
@@ -100,7 +100,7 @@ No mesmo segmento, consultas crescentes admitem resultados iguais por arredondam
 
 ## Interpolação polinomial de Lagrange
 
-`Double Fcc_LAGRANGE(Vector X, Vector Y, Double XQ)` avalia em XQ o polinômio de grau no máximo n−1 que passa pelos n pares de dados. O [exemplo executável](examples/lagrange.akd) interpola os quadrados de 0, 10, 20 e 30 em 15 e imprime 225.
+`Double Fcc_LAGRANGE(Vector X, Vector Y, Double XQ)` avalia em XQ o polinômio de grau no máximo n−1 que passa pelos n pares de dados. O [exemplo executável](examples/lagrange.akdl) interpola os quadrados de 0, 10, 20 e 30 em 15 e imprime 225.
 
 - Forneça dois vetores de mesmo tamanho, com 2 a 256 valores finitos e X estritamente crescente. Não há ordenação automática. Repetições, inclusive −0 e +0, são inválidas. Nós distintos muito próximos são permitidos.
 - XQ deve ser finito e pertencer ao intervalo fechado dos nós. Não há extrapolação. A validação abrange todos os dados mesmo em um nó. Nesse caso devolvemos o Double armazenado, inclusive seu sinal de zero. Com dois pontos aplica-se o contrato de INTERPLIN.

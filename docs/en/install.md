@@ -36,18 +36,24 @@ SQLite comes with the package. The libraries for HTTP, images, cryptography and 
 Check the installation:
 
 ```bash
-akdlangc --version
+akdlang --version
 ```
 
 ## From the source
 
-You need `g++`, `python3` and the GMP development files (`libgmp-dev`).
+On Ubuntu 24.04, open a terminal in your repository checkout and install the build dependencies. Rebuild after pulling changes; a compiler already present in your PATH or checkout may be older than the source.
 
 ```bash
+sudo apt install build-essential python3 libgmp-dev
 ./build.sh
+./akdlang --version
 ```
 
-This writes `akdlangc` in the same folder. It is one file and needs no other file to run. To build the package itself, install `debhelper` and `po-debconf` and run `./empacotar.sh`.
+The source compiler identifies itself as `akdLang SE` (Standard Edition). The previously published alpha package may still report `akdLang SV` (Standard Version). The source candidate is `1.0.0-alpha.2`; the published package remains `1.0.0-alpha.1` until a new release is approved.
+
+The package language selector always presents its akdLang question and banner in English; the seven choices retain their native names. The selected language controls akdLang diagnostics, not the operating system. The surrounding package manager interface follows the operating system locale.
+
+This writes `akdlangc` in the same folder. Run programs with `./akdlang exec program.akdl`; the installed package exposes `akdlang` on PATH. The `akdlangc` binary itself needs no wrapper to run. The official `akdlang` launcher invokes that binary. To build the package itself, install `debhelper` and `po-debconf` and run `./empacotar.sh`.
 
 ## Update and removal
 

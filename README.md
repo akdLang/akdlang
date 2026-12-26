@@ -1,33 +1,74 @@
-# akdLang
+<p align="center"><img src="docs/assets/akdlang-logo.png" alt=".akdLang logo" width="240"></p>
 
-<img src="docs/assets/akdlang-logo.png" alt=".akdLang logo" width="240">
+<h1 align="center">akdLang Standard Edition</h1>
+<p align="center"><strong>Academic Knowledge Development Language</strong><br>SE · Native compiler · Linux x86-64</p>
 
-**Academic Knowledge Development Language** — Standard Version 1.0.0-alpha.1 · Linux x86-64
+[Documentation](docs/en/README.md) · [Quick start](#quick-start) · [Libraries](docs/en/libraries.md) · [Applications](aplicacoes/README.md) · [Quality](QA.md)
 
-akdLang is a compiled language for science, engineering and teaching. Its compiler writes native executables by itself, and 31 libraries cover mathematics, matrices, statistics, signals, images, texts, files, databases, networks and software quality.
+## About
+
+akdLang is a statically typed, procedural programming language designed for scientific computing, engineering and education. Its compiler generates native x86-64 executables directly, without passing the user's program through C, an assembler or a linker. The compiler itself is written in C++, and the runtime and native library implementations are written in C.
+
+- **31 standard libraries, 638 functions:** numerical methods, exact arithmetic, matrices, statistics, physics, signals, images, files, databases, networks and software testing.
+- **Language features:** functions, modules, callbacks, `REF`, `STRUCT`, `LIVE STRUCT` and automatic memory management.
+- **Developer tools:** [VS Code extension and debugger](extensao/README.md), command-line diagnostics and [AKQUALY](docs/bibliotecas/AKQUALY.md) for native tests and JSON/JUnit reports.
+- **Diagnostics in seven languages:** English, Português, Español, Français, Deutsch, 日本語 and 简体中文. The programming syntax is the same in all seven.
+
+## Release status
+
+| Item | Status |
+|---|---|
+| Edition | Standard Edition (SE) |
+| Current source version | `1.0.0-alpha.2` |
+| Development phase | Beta testing after the feature freeze on 2026-12-24 |
+| Published package | [v1.0.0-alpha.1](https://github.com/thiagoalanjs/akade-lang/releases/tag/v1.0.0-alpha.1) (pre-release) |
+| Target | Linux x86-64; Ubuntu 24.04 package |
+
+The beta testing phase is not a published beta package. The release sequence remains `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Not production-ready.** See [known limitations](docs/en/limitations.md).
+
+## Quick start
+
+The official command is `akdlang`. The `akdlangc` compiler binary remains available for existing build integrations. Only `.akdl` source files are supported.
+
+From a checkout on Ubuntu 24.04, install build dependencies and rebuild from source:
+
+```bash
+sudo apt install build-essential python3 libgmp-dev
+./build.sh
+./akdlang --version
+```
+
+Save as `root.akdl`:
 
 ```akdlang
 CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
 
 Int Fcc_MAIN() ::
-    Psh >> "The root of 2 is " >> Fcc_SQRT(2) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_SQRT(2), 6) \L;
     ret 0;
 ::EFcc
 ```
 
 ```bash
-akdlangc exec root.akdl
+./akdlang exec root.akdl
+./akdlang root.akdl -o root
+./root
 ```
 
-- [Documentation](docs/en/README.md): installation, first steps, language, libraries and errors
-- [Nine complete applications](aplicacoes/README.md)
-- [VS Code extension](extensao/README.md)
-- [How to contribute](CONTRIBUTING.md) · [Test catalog](docs/testes/README.md) · [Technical history](docs/HISTORICO-ALPHA.md) (in Portuguese)
+Expected output: `1.414214`. For installation with a Debian package, see the [installation guide](docs/en/install.md).
 
-Errors and messages are available in 🇺🇸 English, 🇧🇷 Português, 🇪🇸 Español, 🇫🇷 Français, 🇩🇪 Deutsch, 🇯🇵 日本語 and 🇨🇳 简体中文. The language you program in is the same in all of them.
+## Explore the project
 
-> This is an alpha version, not for production. The versions of the language are planned as `1.0.0-alpha.1`, `1.0.0-beta.1`, `1.0.0-rc.1` and `1.0.0`.
+| Area | Start here |
+|---|---|
+| Getting started | [First steps](docs/en/first-steps.md) · [Language reference](docs/en/language.md) |
+| Standard libraries | [API reference](docs/en/libraries.md) · [Detailed contracts (PT)](docs/bibliotecas/README.md) |
+| Practical projects | [Examples](examples/README.md) · [Nine complete applications](aplicacoes/README.md) |
+| Development tools | [CLI](docs/en/cli.md) · [Debugging](docs/en/debugging.md) · [Diagnostics](docs/en/errors.md) |
+| Quality | [Test guide and historical reports](QA.md) · [Contributing](CONTRIBUTING.md) |
+| Project internals | [Repository map and technical records](docs/README.md) |
 
 ## Licence
 
-Copyright 2026 Thiago Alan. [Apache 2.0 with the LLVM exception](LICENSE): the programs that you compile do not need to carry the notice of akdLang. The binaries also carry parts of glibc, GMP and the GCC runtime, under their own licences: see [licensing](docs/en/licensing.md) before you distribute a compiled program.
+Copyright 2026 Thiago Alan. [Apache 2.0 with the LLVM exception](LICENSE). Compiled programs also contain components under their own licences; see [licensing](docs/en/licensing.md) before distributing them.

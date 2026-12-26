@@ -17,7 +17,7 @@ ROOT = HERE.parent
 LANGUAGES = {'en-US': 'English', 'pt-BR': 'Português (Brasil)', 'es-ES': 'Español', 'fr-FR': 'Français', 'de-DE': 'Deutsch', 'ja-JP': '日本語', 'zh-CN': '简体中文'}
 PARTS = {'C': ('compilador', ['akdlangc.cpp']), 'R': ('runtime', ['runtime.c', 'runtime_native.c', *sorted(str(p.relative_to(ROOT)) for p in (ROOT/'bibliotecas').glob('*.c'))])}
 # Literals that are not messages: other languages, formats and data.
-OTHER = re.compile(r'\\n|\\t|^(?:SELECT|START|SET|AKD_|AK_|unsigned|const |host | host|lib\w+\.so|akdlangc |akdLang SV |\.symver|INTERPLIN|Lagrange workspace|Gauss-Seidel $|Jacobi $|ASSERT falhou: $|\{"ping"|Mem\w+:)')
+OTHER = re.compile(r'\\n|\\t|^(?:SELECT|START|SET|AKD_|AK_|unsigned|const |host | host|lib\w+\.so|akdlangc |akdlang |akdLang SE |Standard Edition$|\.symver|INTERPLIN|Lagrange workspace|Gauss-Seidel $|Jacobi $|ASSERT falhou: $|\{"ping"|Mem\w+:)')
 SINGLE = {'convergiu', 'estagnacao', 'otimização', 'estatística', 'TCP, UDP, DNS, HTTP e HTTPS'}
 SPECIFIER = re.compile(r'%(\d+\$)?[-+0 #]*(?:\*|\d+)?(?:\.(?:\*|\d+))?(?:hh|h|ll|l|z|j)?([a-zA-Z%])')
 

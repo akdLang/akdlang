@@ -207,7 +207,7 @@ C206	系统和进程信息
 C207	日期、时间和时区
 C208	矩阵和向量
 C209	计量单位
-C210	用法: akdlangc 文件.akdl -o 程序 | akdlangc exec 文件.akdl | akdlangc --check 文件.akdl | akdlangc --debug 文件.akdl -o 程序 | akdlangc --help
+C210	用法: akdlang 文件.akdl -o 程序 | akdlang exec 文件.akdl | akdlang --check 文件.akdl | akdlang --debug 文件.akdl -o 程序 | akdlang --help
 C211	未知语言: {0}；可用:{1}
 C212	编译并写入可执行文件
 C213	编译并运行，不留下文件
@@ -237,6 +237,7 @@ C236	无法启动程序
 C237	akdLang: 已编译到 {0}
 C238	最优化
 C239	统计
+C241	源文件必须使用 .akdl 扩展名: {0}
 R001	ASSERT 失败
 R002	超过 GC 元数据上限
 R003	GC 内存不足

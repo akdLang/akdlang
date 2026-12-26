@@ -2,7 +2,7 @@
 
 Medidas estatísticas de amostras em Vector.
 
-[Exemplo executável](../../examples/estatistica.akd) · [Todas as bibliotecas](README.md)
+[Exemplo executável](../../examples/estatistica.akdl) · [Todas as bibliotecas](README.md)
 
 ## Funções
 

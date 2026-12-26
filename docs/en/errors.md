@@ -253,7 +253,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C207 | dates, times and time zones |
 | C208 | matrices and vectors |
 | C209 | units of measurement |
-| C210 | Usage: akdlangc file.akdl -o program \| akdlangc exec file.akdl \| akdlangc --check file.akdl \| akdlangc --debug file.akdl -o program \| akdlangc --help |
+| C210 | Usage: akdlang file.akdl -o program \| akdlang exec file.akdl \| akdlang --check file.akdl \| akdlang --debug file.akdl -o program \| akdlang --help |
 | C211 | unknown language: {0}; accepted:{1} |
 | C212 | compiles and writes the executable |
 | C213 | compiles and runs, leaving no files |
@@ -283,6 +283,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C237 | akdLang: compiled to {0} |
 | C238 | optimization |
 | C239 | statistics |
+| C241 | source file must use the .akdl extension: {0} |
 | C240 | tests and quality reports |
 
 ## Running program and libraries

@@ -1,20 +1,33 @@
 # Command line
 
+Use `akdlang` for normal operation; `akdlangc` remains the compatible compiler entry point. The source checkout provides `./akdlang` after building, and the Debian package installs both commands.
+
 | Command | What it does |
 |---|---|
-| `akdlangc prog.akdl -o prog` | Compiles and writes the executable `prog` |
-| `akdlangc prog.akdl` | The same, with the name of the source |
-| `akdlangc exec prog.akdl [arguments]` | Compiles and runs, leaving no files |
-| `akdlangc --check prog.akdl` | Looks for the first error, writes nothing |
-| `akdlangc --check-all prog.akdl` | Shows up to 20 errors |
-| `akdlangc --debug prog.akdl -o prog` | Compiles for the debugger of VS Code |
-| `akdlangc --libs` | Lists the libraries |
-| `akdlangc --version` | Shows the version and the target |
-| `akdlangc --help` | Shows the help |
-| `akdlangc config set language pt-BR` | Stores the language of the messages |
-| `akdlangc config get language` | Shows the language in use |
-| `akdlangc config reset language` | Goes back to the language of the installation |
-| `akdlangc --lang pt-BR …` | Uses a language in this command only |
+| `akdlang prog.akdl -o prog` | Compiles and writes the executable `prog` |
+| `akdlang prog.akdl` | The same, with the name of the source |
+| `akdlang exec prog.akdl [arguments]` | Compiles and runs, leaving no files |
+| `akdlang --check prog.akdl` | Looks for the first error, writes nothing |
+| `akdlang --check-all prog.akdl` | Shows up to 20 errors |
+| `akdlang --debug prog.akdl -o prog` | Compiles for the debugger of VS Code |
+| `akdlang --libs` | Lists the libraries |
+| `akdlang --version` | Shows the edition and version |
+| `akdlang --help` | Shows the help |
+| `akdlang config set language pt-BR` | Stores the language of the messages |
+| `akdlang config get language` | Shows the language in use |
+| `akdlang config reset language` | Goes back to the language of the installation |
+| `akdlang --lang pt-BR …` | Uses a language in this command only |
+
+For a fresh build from the current source, `akdlang --version` reports:
+
+```text
+akdLang SE 1.0.0-alpha.2
+Standard Edition
+Academic Knowledge Development Language
+Target: x86_64-linux
+```
+
+The earlier published alpha binary may still say `SV` / Standard Version. In an interactive terminal, the name and version use purple and the edition uses light grey. Redirected output and `NO_COLOR` remain plain text.
 
 ## Exit codes
 

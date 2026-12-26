@@ -17,10 +17,10 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Compile o [exemplo](examples/aksolver.akd) e habilite as estatísticas opcionais em stderr.
+Compile o [exemplo](examples/aksolver.akdl) e habilite as estatísticas opcionais em stderr.
 
 ```sh
-./akdlangc examples/aksolver.akd -o /tmp/aksolver
+./akdlangc examples/aksolver.akdl -o /tmp/aksolver
 AKDLANG_SOLVER_STATS=1 /tmp/aksolver
 ```
 
@@ -42,7 +42,7 @@ A bisseção avalia os extremos e exige sinais opostos se nenhum for zero. Compa
 
 ### Secante
 
-A [secante](examples/secant.akd) estima a inclinação pelos dois últimos pontos. Para a e b com valores fa e fb, calcula b − fb × (b − a)/(fb − fa). A implementação usa a forma equivalente ancorada no ponto de menor resíduo, com intermediários long double. Depois das duas amostras iniciais, cada passo precisa de no máximo uma nova avaliação. Para raízes simples e estimativas suficientemente próximas, a ordem de convergência típica é aproximadamente 1,618.
+A [secante](examples/secant.akdl) estima a inclinação pelos dois últimos pontos. Para a e b com valores fa e fb, calcula b − fb × (b − a)/(fb − fa). A implementação usa a forma equivalente ancorada no ponto de menor resíduo, com intermediários long double. Depois das duas amostras iniciais, cada passo precisa de no máximo uma nova avaliação. Para raízes simples e estimativas suficientemente próximas, a ordem de convergência típica é aproximadamente 1,618.
 
 As estimativas podem ter valores de função com o mesmo sinal. A secante pode sair do intervalo inicial, atingir uma singularidade ou convergir para outra raiz. Escolha pontos próximos da raiz desejada, com valores de função bem distintos. Se houver um intervalo contínuo com troca de sinal e for importante permanecer nele, prefira a bisseção.
 
@@ -52,7 +52,7 @@ Nos três métodos, um valor calculado de f igual a zero permite retorno imediat
 
 ## Implementação e diagnósticos
 
-O compilador resolve o nome pela tabela de assinaturas e gera a mesma ponte SysV da AKFLUX, com argumento empilhado para akdLang e retorno em RAX. O sexto argumento nativo transporta a tolerância da bisseção ou da secante em R9. A gramática permanece intacta. Arquivos .akd implementam as funções do usuário e exemplos. A linguagem atual não oferece parâmetros funcionais genéricos para encaminhar o callback. O runtime C permite compartilhar a diferença central, controlar o ambiente de ponto flutuante, usar long double em intermediários e preservar a localização de erros. Nenhum objeto gerenciado adicional é necessário para o método. O GC conservador percorre também os quadros intermediários e pode reter raízes temporárias.
+O compilador resolve o nome pela tabela de assinaturas e gera a mesma ponte SysV da AKFLUX, com argumento empilhado para akdLang e retorno em RAX. O sexto argumento nativo transporta a tolerância da bisseção ou da secante em R9. A gramática permanece intacta. Arquivos .akdl implementam as funções do usuário e exemplos. A linguagem atual não oferece parâmetros funcionais genéricos para encaminhar o callback. O runtime C permite compartilhar a diferença central, controlar o ambiente de ponto flutuante, usar long double em intermediários e preservar a localização de erros. Nenhum objeto gerenciado adicional é necessário para o método. O GC conservador percorre também os quadros intermediários e pode reter raízes temporárias.
 
 Assinaturas inválidas, aridade, tipos e importações incorretas geram erro de compilação. O runtime encerra com código 2 e diagnóstico AKD_RUNTIME para parâmetros inválidos, amostras NaN ou infinitas, passo não representável, derivada mal condicionada, intervalo inválido, estagnação, divergência ou limite esgotado. Um candidato fora de Double ou arredondado de não zero para zero é rejeitado. Uma amostra zero com FE_UNDERFLOW ativo também é rejeitada. O indicador pode refletir outra operação do callback ou ser limpo por uma chamada interna. Não há rastreamento completo de perdas de precisão dentro da função.
 
@@ -122,7 +122,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Execute `./akdlangc examples/gauss.akd -o /tmp/gauss-demo && /tmp/gauss-demo`. A segunda coluna exige uma troca de linhas. O resultado é `[1, -2, 3]`, pois os produtos das linhas por esse vetor são 3, 9 e −2.
+Execute `./akdlangc examples/gauss.akdl -o /tmp/gauss-demo && /tmp/gauss-demo`. A segunda coluna exige uma troca de linhas. O resultado é `[1, -2, 3]`, pois os produtos das linhas por esse vetor são 3, 9 e −2.
 
 ### Algoritmo e limites
 
@@ -157,7 +157,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Execute `./akdlangc examples/gauss-jordan.akd -o /tmp/jordan && /tmp/jordan`. O programa imprime [1, −2, 3], a identidade 3×3 e o posto 3.
+Execute `./akdlangc examples/gauss-jordan.akdl -o /tmp/jordan && /tmp/jordan`. O programa imprime [1, −2, 3], a identidade 3×3 e o posto 3.
 
 A redução usa uma cópia em long double e seleciona o maior módulo ativo da coluna k. Seja d = max(m,n). Se esse módulo não exceder `8 d DBL_EPSILON maxᵢ |Aᵢₖ|`, a coluna é livre e os elementos ainda ativos são zerados. Nos demais casos a linha pivô é normalizada e eliminamos a coluna acima e abaixo dela. Os limites são 8192 elementos e ordem quadrada máxima 90. O tempo é O(m n min(m,n)) e o espaço adicional O(m n + m).
 
@@ -192,7 +192,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Execute `./akdlangc examples/lu.akd -o /tmp/lu-demo && /tmp/lu-demo`. Saída do exemplo
+Execute `./akdlangc examples/lu.akdl -o /tmp/lu-demo && /tmp/lu-demo`. Saída do exemplo
 
 ```text
 [[4, 2, 1, 0], [0.25, 2.5, 0.75, 2], [0.5, 0, 2.5, 1]]
@@ -235,7 +235,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Execute `./akdlangc examples/jacobi.akd -o /tmp/jacobi-demo && /tmp/jacobi-demo`. Na revisão 26ce0f7 o programa devolveu `[0.99999999999974076, 2.0000000000001763, 2.9999999999997398]` após 22 atualizações. A solução analítica é [1, 2, 3].
+Execute `./akdlangc examples/jacobi.akdl -o /tmp/jacobi-demo && /tmp/jacobi-demo`. Na revisão 26ce0f7 o programa devolveu `[0.99999999999974076, 2.0000000000001763, 2.9999999999997398]` após 22 atualizações. A solução analítica é [1, 2, 3].
 
 ### Atualizações e convergência
 
@@ -263,7 +263,7 @@ Jacobi pode divergir mesmo para A invertível. A convergência para qualquer X0 
 
 Somas compensadas reduzem perdas por cancelamento, mas resíduo computado nulo não constitui prova de exatidão. Um resíduo pequeno não garante erro pequeno em sistemas mal condicionados nem demonstra unicidade. Em um sistema singular compatível, uma solução admissível pode ser aceita. Tolerâncias excessivamente permissivas podem aceitar X0 e tolerâncias abaixo da precisão disponível podem resultar em estagnação. Overflow, desaparecimento de componente não nula ao converter para Double, falta de memória e limite de iterações geram diagnósticos. Divergência lenta ou ciclos mais longos podem aparecer apenas como esgotamento de MaxIter.
 
-[Relatório de validação e desempenho](docs/testes/jacobi.md) · [Exemplo](examples/jacobi.akd)
+[Relatório de validação e desempenho](docs/testes/jacobi.md) · [Exemplo](examples/jacobi.akdl)
 
 ## Gauss-Seidel
 
@@ -282,7 +282,7 @@ Int Fcc_MAIN () ::
 ::EFcc
 ```
 
-Compile com `./akdlangc examples/gauss-seidel.akd -o /tmp/gs-demo && /tmp/gs-demo`. A primeira linha produz 1 e a segunda já usa esse valor, resultando em `[1, 1]`. Jacobi produziria internamente [1, 2] e sinalizaria MaxIter com o mesmo limite.
+Compile com `./akdlangc examples/gauss-seidel.akdl -o /tmp/gs-demo && /tmp/gs-demo`. A primeira linha produz 1 e a segunda já usa esse valor, resultando em `[1, 1]`. Jacobi produziria internamente [1, 2] e sinalizaria MaxIter com o mesmo limite.
 
 Para i crescente, sem permutar linhas, cada atualização usa
 
@@ -298,7 +298,7 @@ Diagonal nula ou |Aᵢᵢ| ≤ 8 n DBL_EPSILON maxⱼ |Aᵢⱼ| impede a divisã
 
 Escrevendo A = D + L + U (diagonal, triangular inferior estrita e superior estrita), a convergência para toda partida equivale em aritmética exata a ρ(−(D+L)⁻¹U) < 1. Dominância diagonal estrita por linhas ou simetria definida positiva são condições suficientes. O runtime não exige essas propriedades nem calcula o espectro. A ordem das equações pode mudar a convergência. Em sistemas mal condicionados, resíduo pequeno pode coexistir com erro grande. Em sistemas singulares compatíveis pode haver aceite sem unicidade.
 
-[Exemplo](examples/gauss-seidel.akd) · [Validação e benchmark](docs/testes/gauss-seidel.md)
+[Exemplo](examples/gauss-seidel.akdl) · [Validação e benchmark](docs/testes/gauss-seidel.md)
 
 ## Sistemas não lineares
 
@@ -320,7 +320,7 @@ Vector Fcc_SYSTEM(Vector $VT_X) ::
 ::EFcc
 ```
 
-Execute `./akdlangc examples/nonlinear-system.akd -o /tmp/newton-demo && /tmp/newton-demo`. Para [3,2] a saída é [4,3]. Para [−2,−3] a outra raiz é [−3,−4]. A partida influencia a solução e a convergência.
+Execute `./akdlangc examples/nonlinear-system.akdl -o /tmp/newton-demo && /tmp/newton-demo`. Para [3,2] a saída é [4,3]. Para [−2,−3] a outra raiz é [−3,−4]. A partida influencia a solução e a convergência.
 
 ### Contrato do sistema
 
@@ -345,7 +345,7 @@ Com k atualizações completas sem interrupção, são 1+k(2n+1) chamadas direta
 - Erros de domínio são propagados sem trocar para diferenças unilaterais. Durante as perturbações, o diagnóstico indica coluna de base zero e sentido. Um zero acompanhado do sinal de underflow na avaliação é recusado conservadoramente. O sinal vale para a chamada inteira e pode vir de outra operação. Subnormais podem perder precisão.
 - Um resíduo pequeno não limita sozinho o erro direto, especialmente perto de raízes múltiplas. O solver não certifica continuidade, unicidade, existência ou inexistência de raízes. Um zero por cancelamento dentro do callback pode ser indistinguível de um zero matemático.
 
-[Relatório técnico e benchmark](docs/testes/newton-system.md) · [Exemplo](examples/nonlinear-system.akd)
+[Relatório técnico e benchmark](docs/testes/newton-system.md) · [Exemplo](examples/nonlinear-system.akdl)
 
 ### Indicadores de ponto flutuante e aninhamento
 
