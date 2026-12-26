@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');
 const catalog=require('./catalog.json');
 const {say,describe}=require('./textos');
-const types=['Int','Float','Double','Str','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
+const types=['Int','Float','Double','Str','String','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
 // Types that only a library creates, such as Json.
 for(const {ret} of catalog)if(/^[A-Z][a-z]\w*$/.test(ret)&&!types.includes(ret))types.push(ret);
 const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','VOID','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
@@ -33,7 +33,7 @@ function moduleSymbols(file,open){
 }
 // Names after a scalar declarator. Ignore commas nested in calls, subscripts
 // and literals (mask has already hidden quoted text and comments).
-const scalarTypes=new Set(['Int','Float','Double','Str','Complex','BigInt','BigRat','Bool','Byte','Char']);
+const scalarTypes=new Set(['Int','Float','Double','Str','String','Complex','BigInt','BigRat','Bool','Byte','Char']);
 function moreDeclarators(region,start){
  const found=[];let depth=0;
  if(/^\s*\[/.test(region.slice(start)))return found;

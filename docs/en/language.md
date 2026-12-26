@@ -17,7 +17,7 @@ Comments are `// to the end of the line` and `/* in a block */`. Blocks of comme
 | `Bool` | `TRUE` or `FALSE`. `Psh` shows 1 or 0 |
 | `Byte` | 0 to 255 |
 | `Char` | One Unicode character, such as `'ç'` |
-| `Str` | UTF-8 text |
+| `Str`, `String` | UTF-8 text. Both spellings denote the same type and support the same conversions. |
 | `Vector`, `Matrix` | `Double` elements, up to 8192 |
 | `File`, `Complex`, `BigInt`, `BigRat` and others | Created by the libraries |
 
