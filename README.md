@@ -1,5 +1,7 @@
 # akdLang
 
+<img src="docs/assets/akdlang-logo.png" alt=".akdLang logo" width="240">
+
 **Academic Knowledge Development Language** — Standard Version 1.0.0-alpha.1 · Linux x86-64
 
 akdLang is a compiled language for science, engineering and teaching. Its compiler writes native executables by itself, and 31 libraries cover mathematics, matrices, statistics, signals, images, texts, files, databases, networks and software quality.
