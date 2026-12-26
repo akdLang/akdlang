@@ -1,10 +1,12 @@
 # Debugging and the VS Code extension
 
-Install the file made by `extensao/empacotar.sh`:
+Install the VSIX matching your compiler; for the alpha.2 candidate, obtain it alongside the Debian package from the [installation guide](install.md). It can also be built with `extensao/empacotar.sh`:
 
 ```bash
-code --install-extension akdlang-0.9.101.vsix
+code --install-extension akdlang-0.9.102.vsix
 ```
+
+The alpha.1 extension (`0.9.101`) is older. Reinstall the matching VSIX after upgrading the compiler, then run **Developer: Reload Window** in VS Code.
 
 The extension looks for the compatible compiler binary `akdlangc` in the `PATH`. To use the compiler you have just built in the repository root, set `akdlang.compilerPath` in the workspace's `.vscode/settings.json`:
 

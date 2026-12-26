@@ -30,4 +30,4 @@ The Python runner validates the library; the example itself is written in akdLan
 - [Test catalog](docs/testes/README.md): scenarios and traceability
 - [CI workflow](.github/workflows/qualidade.yml): builds from source, runs the campaign and compares coverage against the base revision
 - [Historical alpha reports and logs](docs/archive/qa/README.md): preserved records
-- [GitHub Actions](https://github.com/thiagoalanjs/akade-lang/actions): results and evidence by revision
+- [GitHub Actions](https://github.com/thiagoalanjs/akdlang/actions): results and evidence by revision

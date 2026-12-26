@@ -94,3 +94,37 @@ jobs:
           path: ${{ runner.temp }}/package-evidence/
           if-no-files-found: error
           retention-days: 90
+      - name: Preparar arquivos da release candidata
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/release-candidate"
+          mkdir -p "$candidate"
+          version="$(dpkg-parsechangelog -S Version)"
+          deb="dist/akdlang_${version}_amd64.deb"
+          cp "$deb" "$candidate/akdlang_${version/\~/-}_amd64.deb"
+          ./extensao/empacotar.sh
+          vsix=(dist/akdlang-*.vsix)
+          test "${#vsix[@]}" -eq 1
+          test -f "${vsix[0]}"
+          cp "${vsix[0]}" "$candidate/"
+          python3 - "${vsix[0]}" <<'PY'
+          import json, pathlib, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              assert archive.testzip() is None
+              manifest = json.loads(archive.read("extension/package.json"))
+              assert pathlib.Path(sys.argv[1]).name == "akdlang-" + manifest["version"] + ".vsix"
+              assert manifest["repository"]["url"] == "https://github.com/thiagoalanjs/akdlang.git"
+              assert manifest["contributes"]["languages"][0]["extensions"] == [".akdl"]
+          PY
+          cd "$candidate"
+          printf '%s\n' "$GITHUB_SHA" > SOURCE_COMMIT
+          sha256sum *.deb *.vsix > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Disponibilizar candidata para homologação
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-candidate-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-candidate/
+          if-no-files-found: error
+          retention-days: 90

@@ -23,6 +23,7 @@ The language is **akdLang Standard Edition (SE)**. The [English user manual](en/
 | [DECLARACOES-MULTIPLAS.md](DECLARACOES-MULTIPLAS.md) | Local scalar declaration grammar and acceptance tests |
 | [REVIEW-BETA.md](REVIEW-BETA.md) | Proposed syntax and organization review before the official release |
 | [PUBLICACAO.md](PUBLICACAO.md) | Release process |
+| [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md) | Candidate release notes and acceptance checklist |
 | [LICENCIAMENTO.md](LICENCIAMENTO.md) | Licensing decisions |
 | [RENOMEACAO.md](RENOMEACAO.md) | Previous Akade → akdLang migration |
 | [SPRINT-10.md](SPRINT-10.md) | Alpha completion and links to delivery records |
@@ -31,7 +32,7 @@ The language is **akdLang Standard Edition (SE)**. The [English user manual](en/
 ## Source layout
 
 ```text
-akade-lang/
+akdlang/
 ├── akdlangc.cpp       # compiler and command line
 ├── runtime.c         # native runtime
 ├── runtime_native.c  # dynamic-library support
