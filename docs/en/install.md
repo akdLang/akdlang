@@ -129,16 +129,20 @@ cd akdlang
 ./akdlang --version
 ```
 
-This writes `akdlangc` in the same folder. Run programs with `./akdlang exec program.akdl`. Rebuild after pulling changes; a compiler already present in your PATH or checkout may be older than the source.
+This writes `akdlangc` in the same folder. **This is a local build, not an installation.** Running `akdlang --version` without `./` may report `command not found` or invoke an older installation from PATH. Run programs with `./akdlang exec program.akdl`. Rebuild after pulling changes; a compiler already present in your PATH or checkout may be older than the source.
 
-To build and install the actual Debian package instead:
+To install the compiler system-wide from this checkout, build and install the actual Debian package. `./empacotar.sh` rebuilds the compiler, so a prior `./build.sh` is optional:
 
 ```bash
 sudo apt install debhelper po-debconf fakeroot
 ./empacotar.sh
 (cd dist && sha256sum -c SHA256SUMS)
 sudo apt install ./dist/akdlang_1.0.0~alpha.2_amd64.deb
+command -v akdlang
+akdlang --version
 ```
+
+Expected command location: `/usr/bin/akdlang`. Run `akdlang exec program.akdl` from any directory after installation.
 
 For automated clean Ubuntu testing with Docker available, run `sh qa/test-pacote.sh dist/akdlang_1.0.0~alpha.2_amd64.deb`. See the [release procedure](../PUBLICACAO.md).
 
