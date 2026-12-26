@@ -91,6 +91,11 @@ expect {
     eof { exit 11 }
 }
 expect {
+    -exact {akdlang config set language <your_lang>} {}
+    timeout { exit 18 }
+    eof { exit 19 }
+}
+expect {
     -re {([0-9]+)\. ja-JP.*Language of the akdLang messages: } {
         set choice $expect_out(1,string)
     }
