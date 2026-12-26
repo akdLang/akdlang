@@ -31,18 +31,40 @@ The beta testing phase is not a published beta package. The release sequence rem
 
 The official command is `akdlang`. The `akdlangc` compiler binary remains available for existing build integrations. Only `.akdl` source files are supported.
 
-For a clean machine, use the [installation guide](docs/en/install.md) to install the tested Debian package, verify its checksum and select your message language. After a successful candidate CI run, download the package from its artifact; alpha.2 is not a published release yet.
+### Install on Ubuntu 24.04 (recommended)
 
-To build the compiler from source instead (repository access required):
+For a clean machine, download the candidate Debian package from a successful [CI run](https://github.com/thiagoalanjs/akdlang/actions). Extract the archive, verify both files against `SHA256SUMS` and install:
+
+```bash
+sha256sum -c SHA256SUMS
+sudo apt update
+sudo apt install ./akdlang_1.0.0-alpha.2_amd64.deb
+akdlang --version
+```
+
+The installer selects the diagnostic language. Both `akdlang` and `akdlangc` are now available in the system PATH, independently of your current directory. Alpha.2 is still a candidate; see the [installation guide](docs/en/install.md).
+
+### Install from the source repository
+
+If you prefer to build the Debian package locally (repository access required):
 
 ```bash
 sudo apt update
-sudo apt install git build-essential binutils python3 libgmp-dev
+sudo apt install git build-essential binutils python3 libgmp-dev debhelper po-debconf fakeroot
 git clone https://github.com/thiagoalanjs/akdlang.git
 cd akdlang
-./build.sh
-./akdlang --version
+./empacotar.sh
+(cd dist && sha256sum -c SHA256SUMS)
+sudo apt install ./dist/akdlang_1.0.0~alpha.2_amd64.deb
+command -v akdlang
+akdlang --version
 ```
+
+`./empacotar.sh` builds the compiler for the package; the separate `./build.sh` step is not needed. If you only want to compile locally without installing, use `./build.sh` and `./akdlang --version` in the checkout. **Building alone does not add a command to PATH or configure the system language.**
+
+### Run your first program
+
+After installing the package, you can run akdLang from any directory without the `./` prefix.
 
 Save as `root.akdl`:
 
@@ -57,8 +79,8 @@ Int Fcc_MAIN() ::
 ```
 
 ```bash
-./akdlang exec root.akdl
-./akdlang root.akdl -o root
+akdlang exec root.akdl
+akdlang root.akdl -o root
 ./root
 ```
 
