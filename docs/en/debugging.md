@@ -6,7 +6,15 @@ Install the file made by `extensao/empacotar.sh`:
 code --install-extension akdlang-0.9.101.vsix
 ```
 
-The extension looks for `akdlangc` in the `PATH`. To use another one, set `akdlang.compilerPath`.
+The extension looks for `akdlangc` in the `PATH`. To use the compiler you have just built in the repository root, set `akdlang.compilerPath` in the workspace's `.vscode/settings.json`:
+
+```json
+{
+  "akdlang.compilerPath": "./akdlangc"
+}
+```
+
+If the setting does not resolve in your workspace, use the absolute path to the freshly built compiler. Reload the VS Code window after changing it. Rebuild and reinstall the extension when its catalog changes.
 
 ## While you write
 

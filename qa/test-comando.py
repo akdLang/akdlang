@@ -12,7 +12,7 @@ temporary = tempfile.TemporaryDirectory(prefix='akd-comando-')
 ROOT = kept or pathlib.Path(temporary.name)
 ROOT.mkdir(parents=True, exist_ok=True)
 failures = checks = folders = 0
-VERSION = 'akdLang SV 1.0.0-alpha.1\nStandard Version\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n'
+VERSION = 'akdLang SE 1.0.0-alpha.1\nStandard Edition\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n'
 
 
 def compiler(*words, text=b'', cwd=None, **kw):

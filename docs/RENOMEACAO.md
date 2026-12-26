@@ -33,6 +33,10 @@ Os módulos novos ainda entendem as mensagens de um compilador `akadec` antigo.
 
 ## O que mantém o nome anterior
 
-- Fichas, logs e relatórios de campanhas anteriores, inclusive `qa-results/`, `TESTES-*` e `QA*.md`. Eles registram commits em que o nome era Akade.
+- Fichas, logs e relatórios de campanhas anteriores, inclusive `qa-results/` e [relatórios e logs arquivados](archive/qa/README.md). Eles registram commits em que o nome era Akade.
 - Textos usados como dados em `tests/`, como `akade-test.txt`, para preservar os valores esperados.
 - O endereço do repositório, `akade-lang`, que só o responsável pode alterar nas configurações do GitHub.
+
+## Standard Edition
+
+A denominação passa de Standard Version (SV) para **Standard Edition (SE)**. A mudança de identidade não altera a versão numérica, os arquivos `.akdl`/`.akd` ou o comportamento dos programas. O pacote alpha já publicado conserva a nomenclatura usada na época; compile o código atualizado para ver o novo nome.

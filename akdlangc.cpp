@@ -1,4 +1,4 @@
-// akdLang SV -- standalone x86-64 Linux machine-code compiler.
+// akdLang SE -- standalone x86-64 Linux machine-code compiler.
 #include <algorithm>
 #include <charconv>
 #include <cmath>
@@ -1942,7 +1942,7 @@ static int help(){
   {"akdlangc config get language","mostra o idioma guardado"},
   {"akdlangc config reset language","volta ao idioma da instalação"},
   {"akdlangc --lang pt-BR ...","usa o idioma só neste comando"}};
- cout<<"akdLang SV " AKDLANG_VERSION "\n\n"<<say("Comandos:")<<"\n";
+ cout<<"akdLang SE " AKDLANG_VERSION "\n\n"<<say("Comandos:")<<"\n";
  for(auto& [command,text]:lines)cout<<"  "<<command<<string(38-strlen(command),' ')<<say(text)<<"\n";
  cout<<"\n"<<say("Idiomas:")<<"\n";
  for(int l=0;l<LANGUAGE_COUNT;l++)cout<<"  "<<language_codes[l]<<"  "<<language_names[l]<<"\n";
@@ -2063,7 +2063,7 @@ static int command(int argc,char** argv){
  const vector<string> words(argv+1,argv+argc);
  const size_t n=words.size();
  const string first=n?words[0]:"";
- if(n==1&&first=="--version"){cout<<"akdLang SV " AKDLANG_VERSION "\nStandard Version\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n";return 0;}
+ if(n==1&&first=="--version"){cout<<"akdLang SE " AKDLANG_VERSION "\nStandard Edition\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n";return 0;}
  if(n==1&&(first=="--help"||first=="-h"))return help();
  if(n==1&&first=="--libs")return listLibraries();
  if(n>1&&first=="config")return configure(words);

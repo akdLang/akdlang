@@ -9,12 +9,23 @@
 | `akdlangc --check-all prog.akdl` | Shows up to 20 errors |
 | `akdlangc --debug prog.akdl -o prog` | Compiles for the debugger of VS Code |
 | `akdlangc --libs` | Lists the libraries |
-| `akdlangc --version` | Shows the version and the target |
+| `akdlangc --version` | Shows the edition, version and target |
 | `akdlangc --help` | Shows the help |
 | `akdlangc config set language pt-BR` | Stores the language of the messages |
 | `akdlangc config get language` | Shows the language in use |
 | `akdlangc config reset language` | Goes back to the language of the installation |
 | `akdlangc --lang pt-BR …` | Uses a language in this command only |
+
+For a fresh build from the current source, `akdlangc --version` reports:
+
+```text
+akdLang SE 1.0.0-alpha.1
+Standard Edition
+Academic Knowledge Development Language
+Target: x86_64-linux
+```
+
+The earlier published alpha binary may still say `SV` / Standard Version.
 
 ## Exit codes
 

@@ -25,7 +25,7 @@ padrao)
     check 'ingles sem resposta' "$(grep ^language= /etc/akdlang/config)" language=en-US
     check permissoes "$(stat -c '%a %U' /usr/bin/akdlangc /etc/akdlang/config | tr '\n' ' ')" '755 root 644 root '
     check PATH "$(user 'command -v akdlangc')" /usr/bin/akdlangc
-    has versao "$(user 'akdlangc --version')" 'akdLang SV 1.0.0-alpha.1'
+    has versao "$(user 'akdlangc --version')" 'akdLang SE 1.0.0-alpha.1'
     check 'SQLite instalado junto' "$(installed libsqlite3-0)" installed
     for server in postgresql mariadb-server mysql-server mongodb-server redis-server; do check "sem $server" "$(installed $server)" ''; done
     check 'nada na pasta do usuario' "$(ls -A /home/maria | grep -c akdlang)$(ls -A /root | grep -c akdlang)" 00

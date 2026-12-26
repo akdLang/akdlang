@@ -27,12 +27,12 @@ Suggests: libhiredis1.1.0,
           libpq5,
 Built-Using: ${akdlang:Built-Using}
 Description: Academic Knowledge Development Language compiler
- akdLang is a compiled language for science, engineering and teaching. The
+ akdLang Standard Edition (SE) is a compiled language for science, engineering and teaching. The
  compiler writes native x86-64 programs, without an assembler or a linker.
  .
- The 30 libraries cover mathematics, matrices, statistics, differential
+ The 31 libraries cover mathematics, matrices, statistics, differential
  equations, optimization, signals, images, text, JSON, CSV, files, dates,
- cryptography, networks and databases.
+ cryptography, networks, databases and software quality.
  .
  Messages are available in English, Portuguese, Spanish, French, German,
  Japanese and Chinese. The language is chosen during the installation and

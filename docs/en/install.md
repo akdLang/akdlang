@@ -41,11 +41,15 @@ akdlangc --version
 
 ## From the source
 
-You need `g++`, `python3` and the GMP development files (`libgmp-dev`).
+On Ubuntu 24.04, open a terminal in your repository checkout and install the build dependencies. Rebuild after pulling changes; a compiler already present in your PATH or checkout may be older than the source.
 
 ```bash
+sudo apt install build-essential python3 libgmp-dev
 ./build.sh
+./akdlangc --version
 ```
+
+The source compiler identifies itself as `akdLang SE` (Standard Edition). The previously published alpha package may still report `akdLang SV` (Standard Version). This change does not bump the version number.
 
 This writes `akdlangc` in the same folder. It is one file and needs no other file to run. To build the package itself, install `debhelper` and `po-debconf` and run `./empacotar.sh`.
 

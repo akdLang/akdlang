@@ -1,0 +1,54 @@
+# Documentation and repository map
+
+The language is **akdLang Standard Edition (SE)**. The [English user manual](en/README.md) is the reference for programming; technical and historical documents in Portuguese are retained.
+
+## User documentation
+
+| Path | Purpose |
+|---|---|
+| [en/](en/README.md) | Installation, syntax, CLI, API, errors, debugger and licensing |
+| [bibliotecas/](bibliotecas/README.md) | Detailed native library contracts, limits and assumptions |
+| [examples/](../examples/README.md) | Small executable programs |
+| [aplicacoes/](../aplicacoes/README.md) | Complete applications |
+| [extensao/](../extensao/README.md) | VS Code extension |
+
+## Contributor documentation
+
+| Path | Purpose |
+|---|---|
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | Required quality gate and review policy |
+| [QA.md](../QA.md) | Testing, evidence and historical reports |
+| [testes/](testes/README.md) | Scenarios, traceability, coverage and evidence |
+| [backlog-tecnico.md](backlog-tecnico.md) | Technical backlog |
+| [REVIEW-BETA.md](REVIEW-BETA.md) | Proposed syntax and organization review before the official release |
+| [PUBLICACAO.md](PUBLICACAO.md) | Release process |
+| [LICENCIAMENTO.md](LICENCIAMENTO.md) | Licensing decisions |
+| [RENOMEACAO.md](RENOMEACAO.md) | Previous Akade → akdLang migration |
+| [SPRINT-10.md](SPRINT-10.md) | Alpha completion and links to delivery records |
+| [HISTORICO-ALPHA.md](HISTORICO-ALPHA.md) · [archive/qa/](archive/qa/README.md) | Preserved historical documentation and older QA logs |
+
+## Source layout
+
+```text
+akade-lang/
+├── akdlangc.cpp       # compiler and command line
+├── runtime.c         # native runtime
+├── runtime_native.c  # dynamic-library support
+├── bibliotecas/      # native library source and API declarations
+├── idiomas/          # message catalogs and generators
+├── extensao/         # VS Code extension generator and tests
+├── examples/         # runnable akdLang samples
+├── aplicacoes/       # complete example applications
+├── qa/               # automated checks and editor tooling
+├── tests/            # regression fixtures
+├── docs/             # current documentation and technical history
+│   ├── en/           # English user manual
+│   ├── bibliotecas/  # detailed library documentation
+│   ├── testes/       # traceable test catalog
+│   ├── archive/qa/   # older alpha reports and logs
+│   └── assets/       # official logo
+├── debian/           # package metadata
+└── .github/          # CI workflow and validation
+```
+
+The build and test entry points remain at the root. Historical data is not current proof of the quality of a new commit; refer to the checks and artifacts of the relevant PR.
