@@ -20,6 +20,7 @@ The language is **akdLang Standard Edition (SE)**. The [English user manual](en/
 | [QA.md](../QA.md) | Testing, evidence and historical reports |
 | [testes/](testes/README.md) | Scenarios, traceability, coverage and evidence |
 | [backlog-tecnico.md](backlog-tecnico.md) | Technical backlog |
+| [DECLARACOES-MULTIPLAS.md](DECLARACOES-MULTIPLAS.md) | Local scalar declaration grammar and acceptance tests |
 | [REVIEW-BETA.md](REVIEW-BETA.md) | Proposed syntax and organization review before the official release |
 | [PUBLICACAO.md](PUBLICACAO.md) | Release process |
 | [LICENCIAMENTO.md](LICENCIAMENTO.md) | Licensing decisions |

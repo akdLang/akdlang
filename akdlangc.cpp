@@ -1353,7 +1353,10 @@ struct Compiler: Libraries {
   if(dims==1)list(rows,"inicializadores excedem tamanho do array",[&](int i){element(i,0);});
   else list(rows,"inicializadores excedem linhas",[&](int i){list(cols,"inicializadores excedem colunas",[&](int j){element(i,j);});});
  }
- void assignment(bool forInit=false){size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
+ // Comma-separated declarations are limited to local scalar values, not
+ // arrays, matrices, records, file/connection handles or FOR clauses.
+ bool scalarDeclarator(Ty ty){return ty<=S||(ty>=C&&ty<=CHAR)||isEnum(ty);}
+ void assignment(bool forInit=false,bool allowMultiple=false){size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
   if(decl&&aggregate(ty)&&take("[")){int r=dimension(),c=1;if(ty==M){need("[");c=dimension();}if(r*c>8192)err("limite de 8192 elementos Matrix/Vector");Var v=declare(s,ty,0,declAt);matinit(v,r,c);return;}
   if(decl&&take("[")){if(!numeric(ty))err("array deve ter tipo numerico");int64_t size=literalSize();if(size<1||size>8192||is("[",2)){arrayDeclaration(s,ty,declAt);return;}int count=size;p++;need("]");Var v=declare(s,ty,count,declAt);
    a.emit({0x48,0x8d,0xbd});a.u32(v.off);a.emit({0x31,0xc0,0xb9});a.u32(count);a.emit({0xf3,0x48,0xab});
@@ -1364,9 +1367,17 @@ struct Compiler: Libraries {
     a.emit({0xb9});a.u32(count);a.emit({0xf3,0xaa});
    }
    if(take("=")){need("{");int i=0;if(!is("}")){do{if(i>=count)err("inicializadores excedem tamanho do array");size_t exprpos=p;Ty x=expr();convert(x,ty,exprpos,declAt);directTag(v.off+8*i);a.store(v.off+8*i++);}while(take(","));}need("}");}return;}
-  Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
-  if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
-  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");}
+  for(;;){
+   Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
+   if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
+   if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
+   // Finish this initializer before declaring the next name. Reuse the
+   // original type token so aliases and their diagnostics stay identical.
+   if(!allowMultiple||!decl||!is(",")||!scalarDeclarator(ty))return;
+   ++p;
+   s=typedIdent(ty);
+  }
+ }
  // Innermost loop last. SWITCH does not add an entry, so BREAK inside a CASE
  // leaves the enclosing loop. Statements keep the native stack balanced, so a
  // plain jump is enough.
@@ -1546,7 +1557,7 @@ struct Compiler: Libraries {
    auto it=vars.find(t[p].s);
    if(it!=vars.end()&&isFback(it->second.ty)){++p;fbackCall(it->second);need(";");return false;}
   }
-  if(isType()||varToken()){assignment();need(";");return false;}
+  if(isType()||varToken()){assignment(false,true);need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
    const Func* f=findFunction(p);
    if(f&&f->ty==VOID_RETURN){

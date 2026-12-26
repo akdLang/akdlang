@@ -27,6 +27,38 @@ Convert with the name of the type: `Int(3.0)`, `Double("2.5")`, `Str(7)`, `Byte(
 
 `CONST` gives a name to a literal, inside a function. `DEFINITION` gives another name to a type.
 
+## Local declarations
+
+A scalar local declaration inside a function can introduce several names of the
+same type. Each name can have its own initializer; names are declared and
+initialized from left to right. An omitted initializer has exactly the same
+default as an individual declaration.
+
+```akdlang
+Int Fcc_MAIN() ::
+    Int $VR_A, $VR_B, $VR_C;
+    Int $VR_X = 1, $VR_Y, $VR_Z = $VR_X + 1;
+    Psh >> $VR_X >> "," >> $VR_Y >> "," >> $VR_Z \L;
+    ret 0;
+::EFcc
+```
+```output
+1,0,2
+```
+
+The grammar for a scalar local declaration is
+`Type Name [= expression] {, Name [= expression]} ;`.
+The type is written once. A reference to a later name is rejected unless it
+was already declared independently; a duplicate name or trailing comma is
+an error. Commas inside a function call, string or other expression are not
+declaration separators.
+
+This form accepts `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`,
+`Str`, `Complex`, `BigInt`, `BigRat`, enums and aliases of those types.
+Arrays, `Vector`, `Matrix`, `CONST`, `STRUCT` and `LIVE STRUCT`
+fields and instances, file/library resource handles and `FOR` headers retain
+their individual declaration syntax. Function parameters are unchanged.
+
 ## Names
 
 | Prefix | For |
