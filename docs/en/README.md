@@ -6,7 +6,7 @@
 2. [First steps](first-steps.md)
 3. [Language reference](language.md)
 4. [Command line](cli.md)
-5. [Libraries](libraries.md): 30 libraries, 616 functions
+5. [Libraries](libraries.md): 31 libraries, 638 functions
 6. [Debugging and the VS Code extension](debugging.md)
 7. [Errors and messages](errors.md)
 8. [Message languages](languages.md)

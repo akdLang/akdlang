@@ -738,3 +738,7 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 
 - [CEN-445 · AKMATH · arredondamento com casas decimais](cenarios/CEN-445.md) · 17
 - [CEN-446 · Idiomas e comando · catálogos, escolha do idioma, mensagens, exec e códigos de saída](cenarios/CEN-446.md) · 9
+
+## Bibliotecas em validação
+
+- [AKQUALY — cenários adicionais e evidências](AKQUALY.md)

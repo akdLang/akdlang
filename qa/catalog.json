@@ -5330,6 +5330,222 @@
     "description": "Ângulo do ponto (X, Y) em radianos, de -PI a PI"
   },
   {
+    "name": "Fcc_SUITE",
+    "lib": "AKQUALY",
+    "ret": "Qualy",
+    "args": [
+      "Str Nome"
+    ],
+    "description": "Cria uma suíte independente"
+  },
+  {
+    "name": "Fcc_CHECK",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Qualy Suite",
+      "Str Nome",
+      "Bool Condicao",
+      "Str Mensagem"
+    ],
+    "description": "Registra um caso e devolve a condição"
+  },
+  {
+    "name": "Fcc_TEST",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Qualy Suite",
+      "Str Nome",
+      "FBACK Bool() Caso"
+    ],
+    "description": "Executa um callback Bool e registra o resultado"
+  },
+  {
+    "name": "Fcc_TESTWITH",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Qualy Suite",
+      "Str Nome",
+      "FBACK Bool() Antes",
+      "FBACK Bool() Caso",
+      "FBACK Bool() Depois"
+    ],
+    "description": "Executa preparação, teste e encerramento"
+  },
+  {
+    "name": "Fcc_SKIP",
+    "lib": "AKQUALY",
+    "ret": "VOID",
+    "args": [
+      "Qualy Suite",
+      "Str Nome",
+      "Str Motivo"
+    ],
+    "description": "Registra um caso ignorado com justificativa"
+  },
+  {
+    "name": "Fcc_TESTCOUNT",
+    "lib": "AKQUALY",
+    "ret": "Int",
+    "args": [
+      "Qualy Suite"
+    ],
+    "description": "Quantidade de casos registrados"
+  },
+  {
+    "name": "Fcc_TESTPASSED",
+    "lib": "AKQUALY",
+    "ret": "Int",
+    "args": [
+      "Qualy Suite"
+    ],
+    "description": "Quantidade de casos aprovados"
+  },
+  {
+    "name": "Fcc_TESTFAILED",
+    "lib": "AKQUALY",
+    "ret": "Int",
+    "args": [
+      "Qualy Suite"
+    ],
+    "description": "Quantidade de casos reprovados"
+  },
+  {
+    "name": "Fcc_TESTSKIPPED",
+    "lib": "AKQUALY",
+    "ret": "Int",
+    "args": [
+      "Qualy Suite"
+    ],
+    "description": "Quantidade de casos ignorados"
+  },
+  {
+    "name": "Fcc_TESTEXIT",
+    "lib": "AKQUALY",
+    "ret": "Int",
+    "args": [
+      "Qualy Suite"
+    ],
+    "description": "Zero se há aprovação e nenhuma falha; um nos demais casos"
+  },
+  {
+    "name": "Fcc_TESTDURATION",
+    "lib": "AKQUALY",
+    "ret": "Int",
+    "args": [
+      "Qualy Suite"
+    ],
+    "description": "Duração acumulada em nanossegundos"
+  },
+  {
+    "name": "Fcc_ASSERTEQUALINT",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Int Obtido",
+      "Int Esperado"
+    ],
+    "description": "Compara inteiros exatamente"
+  },
+  {
+    "name": "Fcc_ASSERTNOTEQUALINT",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Int Obtido",
+      "Int Esperado"
+    ],
+    "description": "Compara inteiros por desigualdade"
+  },
+  {
+    "name": "Fcc_ASSERTEQUALSTR",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Str Obtido",
+      "Str Esperado"
+    ],
+    "description": "Compara textos exatamente"
+  },
+  {
+    "name": "Fcc_ASSERTNOTEQUALSTR",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Str Obtido",
+      "Str Esperado"
+    ],
+    "description": "Compara textos por desigualdade"
+  },
+  {
+    "name": "Fcc_ASSERTTRUE",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Bool Condicao"
+    ],
+    "description": "Verifica condição verdadeira"
+  },
+  {
+    "name": "Fcc_ASSERTFALSE",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Bool Condicao"
+    ],
+    "description": "Verifica condição falsa"
+  },
+  {
+    "name": "Fcc_ASSERTNEAR",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Double Obtido",
+      "Double Esperado",
+      "Double Tolerancia"
+    ],
+    "description": "Compara valores finitos por tolerância absoluta"
+  },
+  {
+    "name": "Fcc_ASSERTCONTAINS",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Str Texto",
+      "Str Procurado"
+    ],
+    "description": "Verifica ocorrência de texto"
+  },
+  {
+    "name": "Fcc_REPORTJSON",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Qualy Suite",
+      "Str Arquivo"
+    ],
+    "description": "Grava relatório JSON de forma atômica"
+  },
+  {
+    "name": "Fcc_REPORTJUNIT",
+    "lib": "AKQUALY",
+    "ret": "Bool",
+    "args": [
+      "Qualy Suite",
+      "Str Arquivo"
+    ],
+    "description": "Grava relatório JUnit XML de forma atômica"
+  },
+  {
+    "name": "Fcc_QUALYERR",
+    "lib": "AKQUALY",
+    "ret": "Str",
+    "args": [],
+    "description": "Motivo da última falha de gravação"
+  },
+  {
     "name": "Fcc_REGEXVALID",
     "lib": "AKREGEX",
     "ret": "Bool",

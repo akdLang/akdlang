@@ -8,7 +8,7 @@ const {validate}=require('./diagnostics');
 const {register,catalog}=require('./intellisense');
 
 module.exports=async({compiler,tmp,pass,session})=>{
- const libs=['AKSTR','AKCONVERT','AKFORMAT','AKTIME','AKJSON','AKCSV','AKREGEX','AKDB','AKNET','AKGEOMATH','AKUNIT','AKPHYS','AKASTRO','AKOPT','AKODE','AKFFT','AKSIGNAL','AKPIXEL','AKSYS','AKCRYPTO'];
+ const libs=['AKSTR','AKCONVERT','AKFORMAT','AKTIME','AKJSON','AKCSV','AKREGEX','AKDB','AKNET','AKGEOMATH','AKUNIT','AKPHYS','AKASTRO','AKOPT','AKODE','AKFFT','AKSIGNAL','AKPIXEL','AKSYS','AKCRYPTO','AKQUALY'];
  const providers={};
  class Range{constructor(start,end){this.start=start;this.end=end;}}
  class Md{constructor(){this.value='';}appendCodeblock(t){this.value+=t;}appendText(t){this.value+=t;}}
@@ -23,7 +23,7 @@ module.exports=async({compiler,tmp,pass,session})=>{
 
  const offered=labels('CALL_LIB ');
  for(const lib of libs){assert.ok(offered.includes(lib),lib);assert.ok(catalog.filter(f=>f.lib===lib).length>5,lib);}
- for(const type of ['Csv','Database','DbResult','HttpResponse','Image','Json','Socket','StrList'])assert.ok(labels('').includes(type),type);
+ for(const type of ['Csv','Database','DbResult','HttpResponse','Image','Json','Qualy','Socket','StrList'])assert.ok(labels('').includes(type),type);
  pass('LIBRARIES completion of libraries and types');
 
  const use='CALL_LIB AKJSON; Json $VR_J=Fcc_JSONGET($VR_X,"a");';

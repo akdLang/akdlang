@@ -738,3 +738,7 @@ R498	%s erfordert endliche Werte
 R499	nicht endliches Ergebnis von %s
 R500	Systemkomponente fehlt: %.*s; installieren Sie das Paket %s
 R501	inkompatible Version von %.*s: %s fehlt
+C240	Tests und Qualitätsberichte
+R502	ungültiger oder zu langer Text
+R503	Testfallgrenze überschritten
+R504	doppelter Testfallname

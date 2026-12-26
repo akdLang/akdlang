@@ -738,3 +738,7 @@ R498	%s requiere valores finitos
 R499	resultado %s no finito
 R500	componente del sistema ausente: %.*s; instale el paquete %s
 R501	versión incompatible de %.*s: falta %s
+C240	pruebas e informes de calidad
+R502	texto inválido o demasiado largo
+R503	límite de casos superado
+R504	nombre de caso duplicado
