@@ -1988,6 +1988,7 @@ static int configure(const vector<string>& words){
 enum class Mode { build, check, checkAll, editor, debug };
 // Compiles src. Without out, only verifies.
 static bool sourceName(const string& name){return filesystem::path(name).extension()==".akdl";}
+static int badSourceName(const string& name){cerr<<say("akdLang: erro: {0}",{say("arquivo fonte deve usar a extensao .akdl: {0}",{name})})<<"\n";return 2;}
 static int compile(const string& src,const string& out,Mode mode){
  const bool editor=mode==Mode::editor,all=editor||mode==Mode::checkAll,debug=mode==Mode::debug,check=all||mode==Mode::check;
  string s;
@@ -2009,7 +2010,7 @@ static int compile(const string& src,const string& out,Mode mode){
  return 0;
 }
 static int guarded(const string& src,const string& out,Mode mode){
- if(!sourceName(src))return usage();
+ if(!sourceName(src))return badSourceName(src);
  const bool check=mode!=Mode::build&&mode!=Mode::debug;
  try{return compile(src,out,mode);}
  catch(const SourceError& e){printDiag(e,check);return 1;}
@@ -2020,6 +2021,7 @@ static void forward(int signal){if(running>0)kill(running,signal);}
 // The program is written in a folder of its own, which is always removed.
 // Ctrl+C reaches the program directly. A request to end is passed on to it.
 static int execute(char** argv,int argc){
+ if(!sourceName(argv[0]))return badSourceName(argv[0]);
  error_code ec;
  string folder=filesystem::temp_directory_path(ec).string();
  if(ec)folder="/tmp";
@@ -2072,7 +2074,7 @@ static int command(int argc,char** argv){
   if(colour)cout<<"\033[0m\n\033[38;5;250m";else cout<<"\n";
   cout<<"Standard Edition";
   if(colour)cout<<"\033[0m";
-  cout<<"\nAcademic Knowledge Development Language\n";return 0;
+  cout<<"\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n";return 0;
  }
  if(n==1&&(first=="--help"||first=="-h"))return help();
  if(n==1&&first=="--libs")return listLibraries();
@@ -2086,6 +2088,7 @@ static int command(int argc,char** argv){
  if(debug&&words[2]=="-o"){src=words[1];out=words[3];}
  else if(n==3&&words[1]=="-o"){src=first;out=words[2];}
  else if(n==1&&sourceName(first)){src=first;out=filesystem::path(first).stem().string();}
+ else if(n==1&&filesystem::path(first).extension()==".akd"&&first[0]!='-')return badSourceName(first);
  else return usage();
  const string done=say("akdLang: compilado para {0}",{out}); // before the file exists
  const int rc=guarded(src,out,debug?Mode::debug:Mode::build);

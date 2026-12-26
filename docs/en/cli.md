@@ -21,9 +21,10 @@ Use `akdlang` for normal operation; `akdlangc` remains the compatible compiler e
 For a fresh build from the current source, `akdlang --version` reports:
 
 ```text
-akdLang SE 1.0.0-alpha.1
+akdLang SE 1.0.0-alpha.2
 Standard Edition
 Academic Knowledge Development Language
+Target: x86_64-linux
 ```
 
 The earlier published alpha binary may still say `SV` / Standard Version. In an interactive terminal, the name and version use purple and the edition uses light grey. Redirected output and `NO_COLOR` remain plain text.

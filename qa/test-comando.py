@@ -12,7 +12,7 @@ temporary = tempfile.TemporaryDirectory(prefix='akd-comando-')
 ROOT = kept or pathlib.Path(temporary.name)
 ROOT.mkdir(parents=True, exist_ok=True)
 failures = checks = folders = 0
-VERSION = 'akdLang SE 1.0.0-alpha.1\nStandard Edition\nAcademic Knowledge Development Language\n'
+VERSION = 'akdLang SE 1.0.0-alpha.2\nStandard Edition\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n'
 
 
 def compiler(*words, text=b'', cwd=None, **kw):
@@ -227,7 +227,7 @@ def version_on_terminal(no_colour):
         if slave != -1:
             os.close(slave)
 
-check('versao terminal em cores', version_on_terminal(False), (0, '\x1b[1;38;5;93makdLang SE 1.0.0-alpha.1\x1b[0m\n\x1b[38;5;250mStandard Edition\x1b[0m\nAcademic Knowledge Development Language\n', ''))
+check('versao terminal em cores', version_on_terminal(False), (0, '\x1b[1;38;5;93makdLang SE 1.0.0-alpha.2\x1b[0m\n\x1b[38;5;250mStandard Edition\x1b[0m\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n', ''))
 check('versao terminal NO_COLOR', version_on_terminal(True), (0, VERSION, ''))
 
 legacy = valid.with_suffix('.akd')
@@ -235,12 +235,12 @@ legacy.write_bytes(valid.read_bytes())
 rejected = ROOT / 'nao-criado'
 for words in [[legacy], [legacy, '-o', rejected], ['exec', legacy], ['--check', legacy],
               ['--check-all', legacy], ['--check-editor', legacy], ['--debug', legacy, '-o', rejected]]:
-    check(f'extensao legada: {words}', compiler(*words, text=valid.read_bytes()), usage)
+    check(f'extensao legada: {words}', compiler(*words, text=valid.read_bytes()), (2, '', f'akdLang: erro: arquivo fonte deve usar a extensao .akdl: {legacy}\n'))
 check('nenhum executavel legado', rejected.exists() or legacy.with_suffix('').exists(), False)
 for suffix in ('.txt', '.AKDL', ''):
     wrong = valid.parent / ('wrong'+suffix)
     wrong.write_bytes(valid.read_bytes())
-    check('extensao invalida '+suffix, compiler(wrong, '-o', rejected), usage)
+    check('extensao invalida '+suffix, compiler(wrong, '-o', rejected), (2, '', f'akdLang: erro: arquivo fonte deve usar a extensao .akdl: {wrong}\n'))
 for command in ('IMPORT', 'IMPORT_LIB'):
     d_old = folder(main('', before=f'{command} "legacy.akd";\n'), {'legacy.akd': 'Int Fcc_A() :: ret 1; ::EFcc\n'})
     rc, out, err = compiler('--check', d_old/'case.akdl')

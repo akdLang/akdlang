@@ -49,7 +49,7 @@ sudo apt install build-essential python3 libgmp-dev
 ./akdlang --version
 ```
 
-The source compiler identifies itself as `akdLang SE` (Standard Edition). The previously published alpha package may still report `akdLang SV` (Standard Version). This change does not bump the version number.
+The source compiler identifies itself as `akdLang SE` (Standard Edition). The previously published alpha package may still report `akdLang SV` (Standard Version). The source candidate is `1.0.0-alpha.2`; the published package remains `1.0.0-alpha.1` until a new release is approved.
 
 The package language selector always presents its akdLang question and banner in English; the seven choices retain their native names. The selected language controls akdLang diagnostics, not the operating system. The surrounding package manager interface follows the operating system locale.
 

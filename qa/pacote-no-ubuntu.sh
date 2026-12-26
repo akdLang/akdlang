@@ -27,7 +27,8 @@ padrao)
     check PATH "$(user 'command -v akdlangc')" /usr/bin/akdlangc
     check 'comando oficial no PATH' "$(user 'command -v akdlang')" /usr/bin/akdlang
     check 'comando oficial e legado' "$(user 'akdlang --version')" "$(user 'akdlangc --version')"
-    has versao "$(user 'akdlangc --version')" 'akdLang SE 1.0.0-alpha.1'
+    expected_version=$(dpkg-deb -f /pacote/akdlang.deb Version | sed 's/~/-/; s/+.*//')
+    check versao "$(user 'akdlangc --version')" "$(printf '%s\n' "akdLang SE $expected_version" "Standard Edition" "Academic Knowledge Development Language" "Target: x86_64-linux")"
     check 'SQLite instalado junto' "$(installed libsqlite3-0)" installed
     for server in postgresql mariadb-server mysql-server mongodb-server redis-server; do check "sem $server" "$(installed $server)" ''; done
     check 'nada na pasta do usuario' "$(ls -A /home/maria | grep -c akdlang)$(ls -A /root | grep -c akdlang)" 00
@@ -58,7 +59,7 @@ END
     user 'akdlangc config set language ja-JP'
     has 'usuario escolhe depois' "$(user 'akdlangc exec zero.akdl')" 'Int のゼロ除算'
     sed -i 's/en-US/de-DE/; $a # nota' /etc/akdlang/config
-    cp /pacote/akdlang-novo.deb /tmp && DEBIAN_FRONTEND=noninteractive apt-get install -y ./akdlang-novo.deb < /dev/null; check atualizacao "$?$(dpkg-query -W -f '${Version}' akdlang)" '01.0.0~alpha.2'
+    cp /pacote/akdlang-novo.deb /tmp && DEBIAN_FRONTEND=noninteractive apt-get install -y ./akdlang-novo.deb < /dev/null; check atualizacao "$?$(dpkg-query -W -f '${Version}' akdlang)" "0$(dpkg-deb -f /pacote/akdlang-novo.deb Version)"
     check 'atualizar conserva a instalacao' "$(grep '^language=\|nota' /etc/akdlang/config | sort | tr '\n' ' ')" '# nota language=de-DE '
     check 'atualizar conserva o usuario' "$(user 'akdlangc config get language')" ja-JP
     user 'akdlangc config reset language'
@@ -112,6 +113,12 @@ END
     check 'versao do instalador igual a do compilador' "$(akdlang --version | head -n 1)" "akdLang SE $expected_version"
     check 'escolha gravada' "$(grep ^language= /etc/akdlang/config)" language=ja-JP
     has 'usuario ve o idioma escolhido' "$(user 'akdlangc --help')" 'コマンド:'
+    ;;
+dialog80)
+    DEBIAN_FRONTEND=noninteractive apt-get install -y whiptail python3 python3-pyte locales > /dev/null || exit 1
+    locale-gen pt_BR.UTF-8 > /dev/null || exit 1
+    python3 /pacote/test-installer-80x24.py; check 'tela 80x24 e selecao' $? 0
+    check 'escolha gravada' "$(grep ^language= /etc/akdlang/config)" language=ja-JP
     ;;
 idioma)
     n=0

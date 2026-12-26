@@ -19,12 +19,12 @@ akdLang is a statically typed, procedural programming language designed for scie
 | Item | Status |
 |---|---|
 | Edition | Standard Edition (SE) |
-| Current source version | `1.0.0-alpha.1` |
+| Current source version | `1.0.0-alpha.2` |
 | Development phase | Beta testing after the feature freeze on 2026-12-24 |
 | Published package | [v1.0.0-alpha.1](https://github.com/thiagoalanjs/akade-lang/releases/tag/v1.0.0-alpha.1) (pre-release) |
 | Target | Linux x86-64; Ubuntu 24.04 package |
 
-The beta testing phase is not a published beta package. The release sequence remains `1.0.0-alpha.1` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Not production-ready.** See [known limitations](docs/en/limitations.md).
+The beta testing phase is not a published beta package. The release sequence remains `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Not production-ready.** See [known limitations](docs/en/limitations.md).
 
 ## Quick start
 

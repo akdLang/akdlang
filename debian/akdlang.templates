@@ -3,24 +3,14 @@ Type: select
 Choices: en-US English, pt-BR Português (Brasil), es-ES Español, fr-FR Français, de-DE Deutsch, ja-JP 日本語, zh-CN 简体中文
 Default: en-US English
 Description: Language of the akdLang messages:
-                            ========      =====
-                         =============    ====
-                       =====     ======  ====
-                      ====        ===== ====
-                     ====         =========
-                    =====         ========
-                    =====        ========
-                    ======     ===== =====
-                     =============   ==========
-                       ========      ========
- .
+                         ========      =====
+                       ====    ====  ====
+                      ====      ========
+                       =========   =====
                     akdLang SE @AKDLANG_VERSION@
                        Standard Edition
            Academic Knowledge Development Language
  .
- Choose the language for compiler, runtime and library messages.
- Language keywords, types and functions stay the same.
- .
- You can change this later without administrator rights:
+ Choose the message language; syntax stays unchanged.
+ Change it later without administrator rights:
   akdlang config set language <your_lang>
- Replace <your_lang> with one of the language codes below.
