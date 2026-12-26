@@ -393,7 +393,7 @@ struct Compiler: Libraries {
  static constexpr int descriptor=4;
  int words(Ty ty){return isStruct(ty)?structs[ty-STRUCT].words:isArray(ty)?descriptor:isRef(ty)?2:1;}
  const Ty* resolveType(){
-  static const map<string,Ty> types={{"Char",CHAR},{"Byte",BYTE},{"Bool",BOOL},{"Int",I},{"Float",F},{"Double",D},{"Str",S},{"File",H},{"Matrix",M},{"Vector",V},{"Complex",C},{"BigInt",B},{"BigRat",Q}};
+  static const map<string,Ty> types={{"Char",CHAR},{"Byte",BYTE},{"Bool",BOOL},{"Int",I},{"Float",F},{"Double",D},{"Str",S},{"String",S},{"File",H},{"Matrix",M},{"Vector",V},{"Complex",C},{"BigInt",B},{"BigRat",Q}};
   if(t[p].literal)return nullptr;
   const string& name=t[p].s;
   static const map<string,Ty> objects=[]{
@@ -1152,7 +1152,7 @@ struct Compiler: Libraries {
   if(!t[p].literal && aliases.count(t[p].s))err({"alias nao e construtor: {0}",{displayType(aliases.at(t[p].s).base,p)}});
   if(t[p].radixValue>=0){a.imm(t[p++].radixValue);return I;}
   if(t[p].scalar>=0){a.imm(t[p++].scalar);return CHAR;}
-  if(is("Char")||is("Int")||is("Str")||is("Float")||is("Double")||is("Bool")){
+  if(is("Char")||is("Int")||is("Str")||is("String")||is("Float")||is("Double")||is("Bool")){
    Ty dest=type();need("(");size_t start=p;
    Ty source=expr();need(")");
    construct(dest,source,start);

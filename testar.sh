@@ -40,7 +40,7 @@ printf '5.5\n' | "$tmp/geometria" > "$tmp/geo.txt"
 awk '/Area:/ {a=$NF} /Volume:/ {v=$NF} END {if (!(a>95.033177770 && a<95.033177773 && v>696.909970320 && v<696.909970323)) exit 1}' "$tmp/geo.txt"
 echo 'PASS: geometria'
 echo '13 grupos de regressao passaram.'
-for nome in arrays strings; do
+for nome in arrays strings string_alias; do
     fonte="tests/$nome.akdl"
     if [ ! -f "$fonte" ]; then fonte="examples/$nome.akdl"; fi
     ./akdlangc "$fonte" -o "$tmp/$nome"
@@ -81,4 +81,4 @@ echo 'PASS: math_nonfinite'
 printf '0\n1\n100\n' | "$tmp/integral" > "$tmp/integral.txt"
 awk '/Integral \(2N\):/ {v=$NF; ok=(v>0.74682413281 && v<0.74682413283)} END {exit !ok}' "$tmp/integral.txt"
 echo 'PASS: integral'
-echo '40/40 testes passaram.' 
+echo '41/41 testes passaram.'
