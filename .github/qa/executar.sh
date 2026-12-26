@@ -39,7 +39,7 @@ run() {
 sha256sum akdlangc > "$out/binario.sha256"
 run regressao ./testar-regressao.sh
 run akqualy python3 qa/test-akqualy.py ./akdlangc
-run akqualy-estresse env AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc
+run akqualy-stress env AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc
 run ampliada python3 .github/qa/capturar.py qa/suite.py "$out" --seed 20261215 --report "$out/ampliada"
 run memoria python3 .github/qa/capturar.py qa/test-memory.py "$out"
 run editor ./testar-ferramentas.sh

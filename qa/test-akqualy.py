@@ -29,11 +29,11 @@ def check(condition, name):
     checks += 1
     print('PASS AKQUALY', name, flush=True)
 
-def run(name, body, *, extra='', pre=header, rc=0, stdout=None, compile_bad=False, error=None):
+def run(name, body, *, extra='', pre=header, rc=0, stdout=None, compile_bad=False, error=None, source=None):
     work = root / name
     work.mkdir()
     src = work / 'test.akdl'
-    src.write_text(pre + 'Int Fcc_MAIN() ::\n' + body + '\n::EFcc\n' + extra, encoding='utf-8')
+    src.write_text(source if source is not None else pre + 'Int Fcc_MAIN() ::\n' + body + '\n::EFcc\n' + extra, encoding='utf-8')
     exe = work / 'test'
     build = subprocess.run([compiler, src, '-o', exe], cwd=work, capture_output=True, timeout=60, text=True)
     if compile_bad:
@@ -51,6 +51,14 @@ def run(name, body, *, extra='', pre=header, rc=0, stdout=None, compile_bad=Fals
 
 with tempfile.TemporaryDirectory(prefix='akqualy-') as tmp:
     root = pathlib.Path(tmp)
+    # Execute the exact published example, independently of the legacy
+    # examples/bibliotecas fixture catalog. Validate both generated reports.
+    example = pathlib.Path(__file__).resolve().parents[1] / 'examples/qualidade/akqualy.akdl'
+    work = run('example', '', source=example.read_text(encoding='utf-8'), stdout='2/2\n')
+    report = json.loads((work/'resultado.json').read_text(encoding='utf-8'))
+    check((report['suite'], report['total'], report['passed'], report['failed'], report['skipped']) == ('Financeiro', 2, 2, 0, 0), 'example: JSON counters')
+    xml = ET.parse(work/'junit.xml').getroot()
+    check(xml.attrib['name'] == 'Financeiro' and [xml.attrib[k] for k in ('tests','failures','errors','skipped')] == ['2','0','0','0'], 'example: JUnit counters')
     run('assertions', '''
     ASSERT(Fcc_ASSERTEQUALINT(9007199254740993,9007199254740993));
     ASSERT(!Fcc_ASSERTEQUALINT(9007199254740993,9007199254740992));
