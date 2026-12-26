@@ -1917,7 +1917,7 @@ static const LibraryNote libraryNotes[]={
  {"AKQUALY","testes e relatorios de qualidade"},{"AKRAND","números aleatórios"},{"AKREGEX","expressões regulares"},{"AKSIGNAL","sinais, janelas e filtros"},{"AKSOLVER","raízes e sistemas de equações"},{"AKSTAT","estatística"},{"AKSTR","texto Unicode e listas de texto"},
  {"AKSYS","informações do sistema e do processo"},{"AKTIME","datas, horas e fusos"},{"AKTRIX","matrizes e vetores"},{"AKUNIT","unidades de medida"}};
 static string say(const char* format,const Arguments& args=Arguments()){return Message(format,args).text;}
-static int failed(const string& why){cerr<<say("akdLang: erro: {0}",{why})<<"\n";return 1;}
+static int failed(const string& why,int status=1){cerr<<say("akdLang: erro: {0}",{why})<<"\n";return status;}
 static int usage(){
  cerr<<say("Uso: akdlang arquivo.akdl -o executavel | akdlang exec arquivo.akdl | akdlang --check arquivo.akdl | akdlang --debug arquivo.akdl -o executavel | akdlang --help")<<"\n";
  return 2;
@@ -1987,8 +1987,8 @@ static int configure(const vector<string>& words){
 }
 enum class Mode { build, check, checkAll, editor, debug };
 // Compiles src. Without out, only verifies.
-static bool sourceName(const string& name){return filesystem::path(name).extension()==".akdl";}
-static int badSourceName(const string& name){cerr<<say("akdLang: erro: {0}",{say("arquivo fonte deve usar a extensao .akdl: {0}",{name})})<<"\n";return 2;}
+static bool sourceName(const string& name,const char* extension=".akdl"){return filesystem::path(name).extension()==extension;}
+static int badSourceName(const string& name){return failed(say("arquivo fonte deve usar a extensao .akdl: {0}",{name}),2);}
 static int compile(const string& src,const string& out,Mode mode){
  const bool editor=mode==Mode::editor,all=editor||mode==Mode::checkAll,debug=mode==Mode::debug,check=all||mode==Mode::check;
  string s;
@@ -2021,7 +2021,6 @@ static void forward(int signal){if(running>0)kill(running,signal);}
 // The program is written in a folder of its own, which is always removed.
 // Ctrl+C reaches the program directly. A request to end is passed on to it.
 static int execute(char** argv,int argc){
- if(!sourceName(argv[0]))return badSourceName(argv[0]);
  error_code ec;
  string folder=filesystem::temp_directory_path(ec).string();
  if(ec)folder="/tmp";
@@ -2079,7 +2078,7 @@ static int command(int argc,char** argv){
  if(n==1&&(first=="--help"||first=="-h"))return help();
  if(n==1&&first=="--libs")return listLibraries();
  if(n>1&&first=="config")return configure(words);
- if(n>1&&first=="exec")return execute(argv+2,argc-2);
+ if(n>1&&first=="exec"){if(!sourceName(words[1]))return badSourceName(words[1]);return execute(argv+2,argc-2);}
  if(n==2&&first=="--check")return guarded(words[1],"",Mode::check);
  if(n==2&&first=="--check-all")return guarded(words[1],"",Mode::checkAll);
  if(n==2&&first=="--check-editor")return guarded(words[1],"",Mode::editor);
@@ -2088,7 +2087,7 @@ static int command(int argc,char** argv){
  if(debug&&words[2]=="-o"){src=words[1];out=words[3];}
  else if(n==3&&words[1]=="-o"){src=first;out=words[2];}
  else if(n==1&&sourceName(first)){src=first;out=filesystem::path(first).stem().string();}
- else if(n==1&&filesystem::path(first).extension()==".akd"&&first[0]!='-')return badSourceName(first);
+ else if(n==1&&sourceName(first,".akd")&&first[0]!='-')return badSourceName(first);
  else return usage();
  const string done=say("akdLang: compilado para {0}",{out}); // before the file exists
  const int rc=guarded(src,out,debug?Mode::debug:Mode::build);

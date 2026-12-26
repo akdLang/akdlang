@@ -29,26 +29,39 @@ if pid == 0:
 fcntl.ioctl(fd, termios.TIOCSWINSZ, size)
 deadline = time.monotonic() + 180
 selected = False
+banner_seen = False
 capture = None
+raw = bytearray()
 required = ["akdLang SE " + version, "Standard Edition",
             "Academic Knowledge Development Language",
             "akdlang config set language <your_lang>",
             "Language of the akdLang messages:", "en-US English", "pt-BR"]
 try:
     while time.monotonic() < deadline:
-        if not select.select([fd], [], [], 0.2)[0]:
+        if select.select([fd], [], [], 0.3)[0]:
+            try:
+                data = os.read(fd, 8192)
+            except OSError as exc:
+                if exc.errno != errno.EIO:
+                    raise
+                break
+            if not data:
+                break
+            raw.extend(data)
+            stream.feed(data)
             continue
-        try:
-            data = os.read(fd, 8192)
-        except OSError as exc:
-            if exc.errno != errno.EIO:
-                raise
-            break
-        if not data:
-            break
-        stream.feed(data)
+        # Evaluate a settled frame, not a partially rendered dialog.
         view = "\n".join(screen.display)
-        if not selected and all(word in view for word in required):
+        banner_visible = all(word in view for word in required[:4]) and "========      =====" in view
+        menu_visible = all(word in view for word in required[4:])
+        if banner_visible and not banner_seen:
+            banner_seen = True
+            print("INSTALLER BANNER 80x24:\n" + view, flush=True)
+            if not menu_visible:
+                # Debconf may use a message box before the language menu.
+                os.write(fd, b"\r")
+                continue
+        if not selected and banner_seen and menu_visible:
             capture = view
             print("INSTALLER SCREEN 80x24:\n" + view, flush=True)
             # Default en-US; five downward movements select Japanese.
@@ -60,6 +73,8 @@ try:
             os.write(fd, b"\r")
             selected = True
     else:
+        print("LAST SCREEN 80x24:\n" + "\n".join(screen.display), flush=True)
+        print("TERMINAL TAIL:", repr(bytes(raw[-16000:])), flush=True)
         raise RuntimeError("Installer did not finish within 180 seconds")
     _, status = os.waitpid(pid, 0)
     pid = None

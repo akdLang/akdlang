@@ -4,13 +4,10 @@ Choices: en-US English, pt-BR Português (Brasil), es-ES Español, fr-FR França
 Default: en-US English
 Description: Language of the akdLang messages:
                          ========      =====
-                       ====    ====  ====
-                      ====      ========
-                       =========   =====
+                       ====    ===== ====
+                        =========   =====
                     akdLang SE @AKDLANG_VERSION@
                        Standard Edition
            Academic Knowledge Development Language
- .
- Choose the message language; syntax stays unchanged.
- Change it later without administrator rights:
+ Message language only; change later (no admin rights):
   akdlang config set language <your_lang>
