@@ -8976,3 +8976,4 @@ CEN-446	CT-8974	cenarios/CEN-446.md#ct-8974	qa/test-idiomas.py#L172	sanitizers.t
 CEN-446	CT-8975	cenarios/CEN-446.md#ct-8975	qa/test-idiomas.py#L226	sanitizers.txt#L134	sprint-10.jsonl#L24
 CEN-446	CT-8976	cenarios/CEN-446.md#ct-8976	qa/test-idiomas.py#L249	sanitizers.txt#L135	sprint-10.jsonl#L25
 CEN-446	CT-8977	cenarios/CEN-446.md#ct-8977	qa/test-idiomas.py#L293	sanitizers.txt#L136	sprint-10.jsonl#L26
+CEN-447	CT-8978	cenarios/CEN-447.md#ct-8978	tests/string_alias.akdl#L1	regressao.txt#L74	execucao-regressao.txt#L41

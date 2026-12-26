@@ -38,3 +38,4 @@
 {"id":"CT-0038","arquivo":"tests/file_null.akd","stdin":"","codigo":2,"stdout":"","stderr":"Akade runtime: File nulo ou fechado\nAKD_RUNTIME /tmp/akdoc-base/tests/file_null.akd:4: File nulo ou fechado\n"}
 {"id":"CT-0039","arquivo":"tests/math_nonfinite.akd","stdin":"","codigo":0,"stdout":"1 0 1\n","stderr":""}
 {"id":"CT-0040","arquivo":"examples/integral.akd","stdin":"0\n1\n100\n","codigo":0,"stdout":"Limite inferior: Limite superior: Numero de intervalos (par, 2 a 1000000): Integral (N): 0.74682413289417582\nIntegral (2N): 0.74682413281753668\nErro estimado (2N): 5.1092759652722941e-12\n","stderr":""}
+{"id": "CT-8978", "arquivo": "tests/string_alias.akdl", "stdin": "", "codigo": 0, "stdout": "São Paulo 42\n", "stderr": ""}

@@ -8980,3 +8980,4 @@
 | [CT-8975](cenarios/CEN-446.md#ct-8975) | CEN-446 | sanitizers | `IDIOMAS erros dos programas (192 verificacoes)` |
 | [CT-8976](cenarios/CEN-446.md#ct-8976) | CEN-446 | sanitizers | `IDIOMAS mesmos resultados nos 7 idiomas (61 verificacoes)` |
 | [CT-8977](cenarios/CEN-446.md#ct-8977) | CEN-446 | sanitizers | `IDIOMAS exec e codigos de saida (22 verificacoes)` |
+| [CT-8978](cenarios/CEN-447.md#ct-8978) | CEN-447 | regressao | `string_alias` |
