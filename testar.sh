@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+export LC_ALL=C # Numeric checks expect a decimal point.
 export AKDLANG_LANG=C # the tests check the reference texts
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
