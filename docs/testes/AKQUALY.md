@@ -63,3 +63,21 @@ As novas evidências, realizadas com a base pós-merge
 estão em [normal](evidencias/akqualy-integracao/normal.txt) e
 [stress](evidencias/akqualy-integracao/gc-stress.txt). 32/32 verificações passaram em modo normal e GC stress. A campanha completa
 do Actions segue obrigatória; resultados locais não substituem o gate.
+
+
+## Registro de recuperação da main
+
+Em 25/12/2026, o mantenedor integrou o PR #77 no commit
+`9a34631acfbd313b66d33543df4764eed38154cf` e autorizou a recuperação
+excepcional da base. O [run 122](https://github.com/thiagoalanjs/akade-lang/actions/runs/51872506093)
+registrou 8.977/8.977 verificações obrigatórias e 32/32 AKQUALY em cada
+modo, mas o job ficou reprovado: a medição da cobertura da base
+`b3ea67fc112764757bd30640167b8435c219dcf7` ainda encontrou
+`KeyError: 'akqualy'`. A comparação de cobertura dessa execução não é uma
+referência de homologação válida.
+
+Esta revisão documental aciona uma nova campanha integral sobre a main
+corrigida, sem alterar a suíte, os critérios, os oráculos ou o workflow.
+O resultado da campanha, a integridade do artefato e a revisão cruzada
+permanecem pendentes; a integração excepcional não equivale à aprovação
+do Quality Gate ou à homologação definitiva da biblioteca.
