@@ -39,3 +39,15 @@ version and compares it with the installed compiler.
 
 The command uses the generic placeholder `<your_lang>`, with instructions
 to replace it with a language code. The standalone alpha reduces visual clutter.
+
+## Full logo regression gate
+
+The approved ten-line alpha is the installer identity. Do not shorten or
+remove it to fit small terminals. On a large graphical terminal (120x40),
+the complete logo, version, instructions and all seven languages must fit on
+one screen. At 80x24, debconf may display the complete introduction before
+the language selection. The test accepts the two-screen flow, but requires
+all ten consecutive rows of the logo in one rendered frame before selecting
+a language and checking the installed configuration. Readline must also
+show all ten rows. The Ubuntu package workflow records both graphical
+terminal transcripts as evidence.

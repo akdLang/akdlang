@@ -96,6 +96,51 @@ expect {
     eof { exit 15 }
 }
 expect {
+    -exact {=============    ====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {=====     ======  ====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {====        ===== ====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {====         =========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {=====         ========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {=====        ========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {======     ===== =====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {=============   ==========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {========      ========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
     -exact "akdLang SE $env(AKDLANG_INSTALLER_VERSION)" {}
     timeout { exit 16 }
     eof { exit 17 }
@@ -128,10 +173,11 @@ END
     check 'escolha gravada' "$(grep ^language= /etc/akdlang/config)" language=ja-JP
     has 'usuario ve o idioma escolhido' "$(user 'akdlangc --help')" 'コマンド:'
     ;;
-dialog80)
+dialog80|dialog120)
     DEBIAN_FRONTEND=noninteractive apt-get install -y whiptail python3 python3-pyte locales > /dev/null || exit 1
     locale-gen pt_BR.UTF-8 > /dev/null || exit 1
-    python3 /pacote/test-installer-80x24.py; check 'tela 80x24 e selecao' $? 0
+    if [ "$part" = dialog80 ]; then cols=80; rows=24; else cols=120; rows=40; fi
+    python3 /pacote/test-installer-80x24.py "$cols" "$rows"; check "tela ${cols}x${rows}, logo completo e selecao" $? 0
     check 'escolha gravada' "$(grep ^language= /etc/akdlang/config)" language=ja-JP
     ;;
 idioma)
