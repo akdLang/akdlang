@@ -22,10 +22,10 @@ image=ubuntu:24.04
 run() { docker run --rm ${AKDLANG_DOCKER:-} -v "$tmp:/pacote:ro" "$image" sh /pacote/pacote-no-ubuntu.sh "$1" > "$tmp/$1.log" 2>&1; }
 status=0
 pids=
-for part in padrao interativa idioma dialog80; do run $part & pids="$pids $!"; done
+for part in padrao interativa idioma dialog80 dialog120; do run $part & pids="$pids $!"; done
 for pid in $pids; do wait "$pid" || status=1; done
-for part in padrao interativa idioma dialog80; do grep -a '^PASS\|^FAIL' "$tmp/$part.log" || { tail -30 "$tmp/$part.log"; status=1; }; done
-cat "$tmp/dialog80.log"
+for part in padrao interativa idioma dialog80 dialog120; do grep -a '^PASS\|^FAIL' "$tmp/$part.log" || { tail -30 "$tmp/$part.log"; status=1; }; done
+cat "$tmp/dialog80.log" "$tmp/dialog120.log"
 if [ -n "${AKDLANG_PACKAGE_EVIDENCE:-}" ]; then
     mkdir -p "$AKDLANG_PACKAGE_EVIDENCE"
     cp "$tmp"/*.log "$AKDLANG_PACKAGE_EVIDENCE/"
