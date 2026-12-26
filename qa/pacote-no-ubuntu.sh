@@ -75,13 +75,24 @@ interativa)
     cat > /tmp/instalar.exp <<'END'
 set timeout 90
 spawn apt-get install -y /pacote/akdlang.deb
-expect -re {([0-9]+)\. ja-JP.*Language of the akdLang messages: $}
-set choice $expect_out(1,string)
+expect {
+    -exact {Academic Knowledge Development Language} {}
+    timeout { exit 10 }
+    eof { exit 11 }
+}
+expect {
+    -re {([0-9]+)\. ja-JP.*Language of the akdLang messages: } {
+        set choice $expect_out(1,string)
+    }
+    timeout { exit 12 }
+    eof { exit 13 }
+}
 send "$choice\r"
 expect timeout { exit 9 } eof
 exit [lindex [wait] 3]
 END
-    LANG=C.UTF-8 DEBIAN_FRONTEND=readline expect /tmp/instalar.exp; check 'pergunta respondida' $? 0
+    locale-gen pt_BR.UTF-8 > /dev/null
+    LANG=pt_BR.UTF-8 LC_ALL=pt_BR.UTF-8 DEBIAN_FRONTEND=readline expect /tmp/instalar.exp; check 'pergunta respondida' $? 0
     check 'escolha gravada' "$(grep ^language= /etc/akdlang/config)" language=ja-JP
     has 'usuario ve o idioma escolhido' "$(user 'akdlangc --help')" 'コマンド:'
     ;;

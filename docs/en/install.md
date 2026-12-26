@@ -51,6 +51,8 @@ sudo apt install build-essential python3 libgmp-dev
 
 The source compiler identifies itself as `akdLang SE` (Standard Edition). The previously published alpha package may still report `akdLang SV` (Standard Version). This change does not bump the version number.
 
+The package language selector always presents its akdLang question and banner in English; the seven choices retain their native names. The selected language controls akdLang diagnostics, not the operating system. The surrounding package manager interface follows the operating system locale.
+
 This writes `akdlangc` in the same folder. Run programs with `./akdlang exec program.akdl`; the installed package exposes `akdlang` on PATH. The `akdlangc` binary itself needs no wrapper to run. The official `akdlang` launcher invokes that binary. To build the package itself, install `debhelper` and `po-debconf` and run `./empacotar.sh`.
 
 ## Update and removal
