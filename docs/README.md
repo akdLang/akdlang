@@ -21,6 +21,7 @@ The language is **akdLang Standard Edition (SE)**. The [English user manual](en/
 | [testes/](testes/README.md) | Scenarios, traceability, coverage and evidence |
 | [backlog-tecnico.md](backlog-tecnico.md) | Technical backlog |
 | [DECLARACOES-MULTIPLAS.md](DECLARACOES-MULTIPLAS.md) | Local scalar declaration grammar and acceptance tests |
+| [POO-01.md](POO-01.md) | Object orientation, part 1: `CLASS` with public attributes |
 | [REVIEW-BETA.md](REVIEW-BETA.md) | Proposed syntax and organization review before the official release |
 | [PUBLICACAO.md](PUBLICACAO.md) | Release process |
 | [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md) | Candidate release notes and acceptance checklist |

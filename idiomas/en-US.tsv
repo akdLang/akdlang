@@ -740,6 +740,21 @@ R499	non-finite %s result
 R500	system component missing: %.*s; install the package %s
 R501	incompatible version of %.*s: %s is missing
 C240	tests and quality reports
+C242	a CLASS type is not accepted yet in a variable, attribute, parameter, result or DEFINITION: {0}
+C243	{0} is not accepted yet in this version
+C244	PUBLIC only at the start of a CLASS attribute
+C245	invalid spelling: {0}; use {1}
+C246	CLASS attribute requires Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT or LIVE STRUCT, got {0}
+C247	repeated CLASS attribute: {0}
+C248	a CLASS attribute cannot be an array
+C249	a CLASS attribute cannot have an initial value
+C250	limit of 8192 attributes per CLASS exceeded
+C251	duplicate CLASS: {0}
+C252	CLASS not closed: {0}; expected ::ECLASS
+C253	a CLASS constructor is not accepted yet: {0}
+C254	a CLASS method is not accepted yet: {0}
+C255	a CLASS attribute requires PUBLIC
+C256	a CLASS needs at least one attribute
 R502	invalid or excessively long text
 R503	test case limit exceeded
 R504	duplicate test case name

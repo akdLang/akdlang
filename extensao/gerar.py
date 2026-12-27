@@ -76,7 +76,7 @@ types = sorted({*listed('types'), *(x['ret'] for x in json.loads((QA/'catalog.js
 words = {w for x in listed('words') for w in x.replace('::', '').split()}
 constants = {'TRUE', 'FALSE', 'NULL', 'PI', 'E'}
 modules = {'CALL_LIB', 'IMPORT', 'IMPORT_LIB'}
-storage = {'DEFINITION', 'ENUM', 'CONST', 'STRUCT', 'LIVE', 'VOID', 'REF', 'FBACK', 'LIB'}
+storage = {'DEFINITION', 'ENUM', 'CONST', 'STRUCT', 'LIVE', 'CLASS', 'PUBLIC', 'VOID', 'REF', 'FBACK', 'LIB'}
 ends = {w for w in words if re.fullmatch(r'E(?:Fcc|[A-Z]{2,})', w) and w not in {'ENUM', 'ELSE'}}
 control = words-constants-modules-storage-ends-{'Psh', 'Scn'}
 either = lambda xs: '|'.join(sorted(xs, key=lambda x: (-len(x), x)))

@@ -1,0 +1,157 @@
+"""CLASS with PUBLIC attributes (POO-01). Expected values are derived from the
+approved rules, not from the compiler output.
+  classes.py FOLDER   writes the programs of one file, for the simulated failures"""
+from pathlib import Path
+import sys
+
+
+def register(case):
+    def check(group, name, header, error=None, expected='', body='', files=None):
+        # Every error of CLASS has the file and the line.
+        case(f'CLASS{group}', name, source=header+'\nInt Fcc_MAIN() ::\n'+body+'\nret 0;\n::EFcc\n',
+             expected=None if error else expected, compile_error=bool(error), rc=1 if error else 0, err=error,
+             files={path: text.encode() for path, text in (files or {}).items()})
+
+    def at(line, message, file='case.akdl'):
+        return f'/{file}: linha {line}: {message}'
+
+    pessoa = 'CLASS Pessoa ::\n    PUBLIC Str $VR_NOME;\n    PUBLIC Int $VR_IDADE;\n::ECLASS'
+    cor = 'ENUM Cor :: VERMELHO, AZUL ::EENUM\n'
+
+    # Accepted declarations. The program around them does not change.
+    many = ' '.join(f'PUBLIC Int $VR_A{i};' for i in range(8192))
+    for key, header, body, out in [
+        ('exemplo-aprovado', pessoa, 'Psh >> "ok";', 'ok'),
+        ('um-atributo', 'CLASS P :: PUBLIC Int $VR_X; ::ECLASS', 'Psh >> 1;', '1'),
+        ('todos-os-tipos', cor+'STRUCT E :: Int $VR_N; ::ESTRUCT\nLIVE STRUCT L :: Int $VR_N; ::ESTRUCT\nCLASS P :: PUBLIC Int $VR_A; PUBLIC Float $VR_B; PUBLIC Double $VR_C; PUBLIC Bool $VR_D; PUBLIC Byte $VR_E; PUBLIC Char $VR_F; PUBLIC Str $VR_G; PUBLIC String $VR_H; PUBLIC Cor $VR_I; PUBLIC E $VR_J; PUBLIC L $VR_K; ::ECLASS', 'E $VR_E; $VR_E.$VR_N=3; Psh >> $VR_E.$VR_N >> Str(AZUL);', '3AZUL'),
+        ('alias', 'DEFINITION Idade = Int;\nCLASS P :: PUBLIC Idade $VR_X; ::ECLASS', 'Idade $VR_I=4; Psh >> $VR_I;', '4'),
+        ('live-posterior', 'CLASS P :: PUBLIC No $VR_X; ::ECLASS\nLIVE STRUCT No :: Int $VR_V; ::ESTRUCT', 'No $VR_N; $VR_N.$VR_V=5; Psh >> $VR_N.$VR_V;', '5'),
+        ('entre-outros-tipos', 'DEFINITION N = Int;\n'+pessoa+'\n'+cor+'CLASS Carro :: PUBLIC Str $VR_NOME; PUBLIC Cor $VR_COR; ::ECLASS\nSTRUCT E :: N $VR_X; ::ESTRUCT\nFBACK Int Acao();', 'Psh >> Str(AZUL);', 'AZUL'),
+        ('nome-de-variavel-igual', pessoa, 'Int $VR_IDADE=7; Str $VR_NOME="a"; Psh >> $VR_NOME >> $VR_IDADE;', 'a7'),
+        ('espacos-e-comentarios', '/* a */ CLASS // b\nPessoa\n::PUBLIC/* c */Str\n$VR_NOME ;:: /* d */ ECLASS', 'Psh >> 1;', '1'),
+        ('limite-8192', f'CLASS P :: {many} ::ECLASS', 'Psh >> 1;', '1'),
+        ('palavras-em-prefixos', '', 'Int $VR_CLASS=1; Int $VR_PUBLIC=2; Int $VR_this=3; Psh >> $VR_CLASS >> $VR_PUBLIC >> $VR_this;', '123'),
+        # The words of the next parts are not reserved.
+        ('palavras-livres-em-enum', 'ENUM Estado :: NEW, PRIVATE, PROTECTED, STATIC, VIRTUAL, ABSTRACT, OVERRIDE, FINAL ::EENUM', 'Estado $VR_E=FINAL; Psh >> Str($VR_E) >> Str(NEW);', 'FINALNEW'),
+        ('palavra-livre-como-tipo', 'DEFINITION PRIVATE = Int;\nCLASS P :: PUBLIC PRIVATE $VR_X; ::ECLASS', 'PRIVATE $VR_X=2; Psh >> $VR_X;', '2'),
+        ('palavra-livre-como-funcao', 'Int Fcc_NEW() :: ret 6; ::EFcc', 'Psh >> Fcc_NEW();', '6')]:
+        check(448, key, header, expected=out, body=body)
+
+    # Rejected declarations.
+    open_, public = 'CLASS sem fechamento: Pessoa; esperado ::ECLASS', 'atributo de CLASS exige PUBLIC'
+    attribute = 'CLASS P ::\n{} ::ECLASS'
+    for key, header, line, message in [
+        ('nome-repetido', pessoa+'\n'+pessoa, 5, 'CLASS duplicada: Pessoa'),
+        *[('nome-de-'+key, text+'\nCLASS Nome :: PUBLIC Int $VR_X; ::ECLASS', 2, 'nome de CLASS invalido ou reservado: Nome') for key, text in [
+            ('definition', 'DEFINITION Nome = Int;'), ('enum', 'ENUM Nome :: A ::EENUM'), ('valor-de-enum', 'ENUM X :: Nome ::EENUM'),
+            ('struct', 'STRUCT Nome :: Int $VR_X; ::ESTRUCT'), ('live-struct', 'LIVE STRUCT Nome :: Int $VR_X; ::ESTRUCT'), ('fback', 'FBACK Int Nome();')]],
+        *[('nome-'+name, f'CLASS {name} :: PUBLIC Int $VR_X; ::ECLASS', 1, 'nome de CLASS invalido ou reservado: '+name) for name in ['Int', 'pessoa', 'CLASS', 'PUBLIC', 'STRUCT']],
+        ('nome-ausente', 'CLASS :: PUBLIC Int $VR_X; ::ECLASS', 1, 'nome de CLASS invalido ou reservado: ::'),
+        ('atributo-repetido', attribute.format(' PUBLIC Int $VR_A;\n PUBLIC Str $VR_A;\n'), 3, 'atributo de CLASS repetido: $VR_A'),
+        ('sem-public', 'CLASS P ::\n PUBLIC Int $VR_A;\n Int $VR_B;\n::ECLASS', 3, public),
+        ('sem-public-e-sem-tipo', attribute.format(' $VR_A;'), 2, public),
+        ('public-repetido', attribute.format(' PUBLIC PUBLIC Int $VR_A;'), 2, 'PUBLIC apenas no inicio de um atributo de CLASS'),
+        ('vazia', 'CLASS P :: ::ECLASS', 1, 'CLASS exige ao menos um atributo'),
+        ('array', attribute.format(' PUBLIC Int $VR_A[2];'), 2, 'atributo de CLASS nao aceita array'),
+        ('valor-inicial', attribute.format(' PUBLIC Int $VR_A=1;'), 2, 'atributo de CLASS nao aceita valor inicial'),
+        ('declaracao-multipla', attribute.format(' PUBLIC Int $VR_A, $VR_B;'), 2, "esperado ';'"),
+        ('sem-ponto-e-virgula', attribute.format(' PUBLIC Int $VR_A'), 2, "esperado ';'"),
+        ('prefixo', attribute.format(' PUBLIC Int A;'), 2, 'identificador esperado: $VR_'),
+        ('nome-literal', attribute.format(' PUBLIC Int "Fcc_A";'), 2, 'identificador esperado: $VR_'),
+        ('tipo-desconhecido', attribute.format(' PUBLIC Nada $VR_A;'), 2, 'tipo esperado'),
+        ('tipo-literal', attribute.format(' PUBLIC "a" $VR_A;'), 2, 'tipo esperado'),
+        *[('tipo-'+ty, attribute.format(f' PUBLIC {ty} $VR_A;'), 2, f'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT ou LIVE STRUCT, recebido {ty}') for ty in ['File', 'Complex', 'BigInt', 'BigRat', 'Matrix', 'Vector']],
+        ('acima-de-8192', f'CLASS P :: {many}\nPUBLIC Int $VR_Z; ::ECLASS', 2, 'limite de 8192 atributos por CLASS excedido'),
+        ('sem-abertura', 'CLASS Pessoa\n PUBLIC Str $VR_NOME; ::ECLASS', 2, 'PUBLIC apenas no inicio de um atributo de CLASS'),
+        ('sem-abertura-e-sem-atributo', 'CLASS Pessoa\n;', 2, "esperado '::'"),
+        # Without ::ECLASS, the error is where the CLASS starts.
+        ('sem-fechamento-antes-de-funcao', '\n'+pessoa.replace('::ECLASS', ''), 2, open_),
+        ('sem-fechamento-antes-de-funcao-e-class', '\n'+pessoa.replace('::ECLASS', 'Int Fcc_F() :: ret "ECLASS"; ::EFcc')+'\nCLASS B :: PUBLIC Int $VR_X; ::ECLASS', 2, open_),
+        ('fechamento-de-struct', '\n'+pessoa.replace('::ECLASS', '::ESTRUCT'), 2, open_),
+        *[('sem-fechamento-antes-de-'+key, '\n'+pessoa.replace('::ECLASS', text), 2, open_) for key, text in [
+            ('class', 'CLASS B :: PUBLIC Int $VR_X; ::ECLASS'), ('struct', 'STRUCT B :: Int $VR_X; ::ESTRUCT'), ('live-struct', 'LIVE STRUCT B :: Int $VR_X; ::ESTRUCT'),
+            ('enum', 'ENUM B :: A ::EENUM'), ('definition', 'DEFINITION B = Int;'), ('fback', 'FBACK Int B();')]],
+        *[('grafia-'+word, pessoa.replace('CLASS Pessoa', word+' Pessoa'), 1, f'grafia invalida: {word}; use CLASS') for word in ['Class', 'class']],
+        *[('grafia-'+word, pessoa.replace('ECLASS', word), 4, f'grafia invalida: {word}; use ECLASS') for word in ['EClass', 'eclass']],
+        *[('grafia-'+word, pessoa.replace('PUBLIC Int', word+' Int'), 3, f'grafia invalida: {word}; use PUBLIC') for word in ['Public', 'public']],
+        ('public-fora-de-classe', 'PUBLIC Int $VR_X;', 1, 'PUBLIC apenas no inicio de um atributo de CLASS'),
+        ('depois-de-funcao', 'Int Fcc_F() :: ret 0; ::EFcc\n'+pessoa, 2, 'CLASS antes das funcoes')]:
+        check(449, key, header, at(line, message))
+    check(449, 'dentro-de-funcao', '', at(3, 'CLASS antes das funcoes'), body=pessoa)
+    # The end of the file, before and after PUBLIC.
+    for key, text in [('no-fim-do-arquivo', ''), ('depois-de-public', ' PUBLIC')]:
+        case('CLASS449', 'sem-fechamento-'+key, source='\nCLASS Pessoa ::\n PUBLIC Int $VR_X;\n'+text, compile_error=True, rc=1, err=at(2, open_))
+    # Reserved words outside CLASS. These errors belong to the other declarations.
+    for word in ['CLASS', 'ECLASS', 'PUBLIC']:
+        check(449, 'reservada-em-definition-'+word, f'DEFINITION {word} = Int;', 'linha 1: nome de DEFINITION invalido ou reservado: '+word)
+        check(449, 'reservada-em-enum-'+word, f'ENUM X :: {word} ::EENUM', 'linha 1: nome de valor de ENUM invalido ou reservado: '+word)
+    for key, text, kind in [('struct', 'STRUCT Pessoa :: Int $VR_X; ::ESTRUCT', 'STRUCT'), ('definition', 'DEFINITION Pessoa = Int;', 'DEFINITION'), ('enum', 'ENUM Pessoa :: A ::EENUM', 'ENUM'), ('fback', 'FBACK Int Pessoa();', 'FBACK')]:
+        check(449, 'nome-ja-usado-por-class-em-'+key, pessoa+'\n'+text, f'linha 5: nome de {kind} invalido ou reservado: Pessoa')
+
+    # Out of this part: each use says so, with the file and the line.
+    as_type = 'tipo CLASS ainda nao e aceito em variavel, atributo, parametro, retorno ou DEFINITION: Pessoa'
+    later = ' ainda nao e aceito nesta versao'
+    for key, header, body, line, message in [
+        ('variavel', pessoa, 'Pessoa $VR_P;', 6, as_type),
+        ('variavel-com-new', pessoa, 'Pessoa $VR_P = NEW Pessoa();', 6, as_type),
+        ('new-em-expressao', pessoa, 'Psh >> NEW Pessoa();', 6, 'NEW'+later),
+        ('new-em-instrucao', pessoa, 'NEW Pessoa();', 6, 'NEW'+later),
+        ('new-sem-classe', '', 'Psh >> NEW Nada();', 3, 'NEW'+later),
+        ('nome-em-expressao', pessoa, 'Psh >> Pessoa;', 6, as_type),
+        ('nome-em-instrucao', pessoa.replace('Pessoa', 'Outra')+'\n', 'Outra.$VR_NOME="a";', 7, as_type.replace('Pessoa', 'Outra')),
+        ('this-em-instrucao', pessoa, 'this.$VR_NOME="a";', 6, 'this'+later),
+        ('this-em-expressao', pessoa, 'Psh >> this.$VR_NOME;', 6, 'this'+later),
+        ('parametro', pessoa+'\nVOID Fcc_F(Pessoa $VR_P) :: ::EFcc', '', 5, as_type),
+        ('parametro-ref', pessoa+'\nVOID Fcc_F(REF Pessoa $VR_P) :: ::EFcc', '', 5, as_type),
+        ('retorno', pessoa+'\nPessoa Fcc_F() :: ::EFcc', '', 5, as_type),
+        ('fback', pessoa+'\nFBACK Pessoa Acao();', '', 5, as_type),
+        ('definition', pessoa+'\nDEFINITION Gente = Pessoa;', '', 5, as_type),
+        ('campo-de-struct', pessoa+'\nSTRUCT X :: Pessoa $VR_P; ::ESTRUCT', '', 5, as_type),
+        ('atributo', pessoa+'\nCLASS X :: PUBLIC Pessoa $VR_P; ::ECLASS', '', 5, as_type),
+        ('atributo-do-proprio-tipo', 'CLASS Pessoa ::\n PUBLIC Pessoa $VR_P; ::ECLASS', '', 2, as_type),
+        ('atributo-de-classe-posterior', 'CLASS X ::\n PUBLIC Pessoa $VR_P; ::ECLASS\n'+pessoa, '', 2, as_type),
+        ('metodo', 'CLASS X ::\n PUBLIC VOID Fcc_EXIBIR() :: ::EFcc\n::ECLASS', '', 2, 'metodo de CLASS ainda nao e aceito: Fcc_EXIBIR'),
+        ('metodo-com-tipo', 'CLASS X ::\n PUBLIC Int $VR_A;\n PUBLIC Int Fcc_SOMAR() :: ret 1; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS ainda nao e aceito: Fcc_SOMAR'),
+        ('metodo-sem-modificador', 'CLASS X ::\n PUBLIC Int $VR_A;\n VOID Fcc_EXIBIR() :: Psh >> "ECLASS"; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS ainda nao e aceito: Fcc_EXIBIR'),
+        ('construtor', 'CLASS X ::\n PUBLIC X(Int $VR_A) :: ::EFcc\n::ECLASS', '', 2, 'construtor de CLASS ainda nao e aceito: X'),
+        ('constructor', 'CLASS X ::\n PUBLIC CONSTRUCTOR() :: ::EFcc\n::ECLASS', '', 2, 'CONSTRUCTOR'+later),
+        ('private', 'CLASS X ::\n PRIVATE Int $VR_A;\n::ECLASS', '', 2, 'PRIVATE'+later),
+        ('metodo-privado', 'CLASS X ::\n PRIVATE VOID Fcc_VALIDAR() :: ::EFcc\n::ECLASS', '', 2, 'PRIVATE'+later),
+        ('protected', 'CLASS X ::\n PROTECTED VOID Fcc_ATUALIZAR() :: ::EFcc\n::ECLASS', '', 2, 'PROTECTED'+later),
+        *[('public-'+word.lower(), f'CLASS X ::\n PUBLIC {word} VOID Fcc_EXECUTAR() :: ::EFcc\n::ECLASS', '', 2, word+later) for word in ['STATIC', 'VIRTUAL', 'ABSTRACT', 'OVERRIDE', 'FINAL']],
+        ('heranca', pessoa+'\nCLASS Aluno EXTENDS Pessoa :: PUBLIC Int $VR_N; ::ECLASS', '', 5, 'EXTENDS'+later),
+        ('implements', 'CLASS Aluno IMPLEMENTS Gente :: PUBLIC Int $VR_N; ::ECLASS', '', 1, 'IMPLEMENTS'+later),
+        ('interface', 'INTERFACE Gente :: ::EINTERFACE', '', 1, 'INTERFACE'+later),
+        ('classe-abstrata', 'ABSTRACT CLASS X :: PUBLIC Int $VR_A; ::ECLASS', '', 1, 'ABSTRACT'+later)]:
+        check(450, key, header, at(line, message), body=body)
+
+    # IMPORT: CLASS follows the names of the other types.
+    nome = 'CLASS Nome :: PUBLIC Int $VR_X; ::ECLASS\n'
+    twice = 'nome repetido entre modulos: Nome em '
+    module = 'IMPORT "util.akdl";\n'
+    check(451, 'importada', module, expected='3', body='Psh >> Fcc_U();', files={'util.akdl': nome+'Int Fcc_U() :: ret 3; ::EFcc\n'})
+    check(451, 'por-import-lib', 'IMPORT_LIB "util.akdl";\n', expected='3', body='Psh >> Fcc_U();', files={'util.akdl': 'LIB UTIL ::\n'+nome+'Int Fcc_U() :: ret 3; ::EFcc\n::ELIB\n'})
+    check(451, 'mesmo-atributo-em-dois-arquivos', module+nome.replace('Nome', 'Outra'), files={'util.akdl': nome})
+    check(451, 'atributo-de-tipo-importado', module+'CLASS P :: PUBLIC E $VR_E; ::ECLASS', files={'util.akdl': 'STRUCT E :: Int $VR_X; ::ESTRUCT\n'})
+    for key, text in [('definition', 'DEFINITION Nome = Int;\n'), ('enum', 'ENUM Nome :: N ::EENUM\n'), ('valor-de-enum', 'ENUM Outro :: Nome ::EENUM\n'), ('struct', 'STRUCT Nome :: Int $VR_X; ::ESTRUCT\n'),
+                      ('live-struct', 'LIVE STRUCT Nome :: Int $VR_X; ::ESTRUCT\n'), ('class', nome), ('fback', 'FBACK Int Nome();\n')]:
+        check(451, 'repetida-com-'+key, module+nome, at(2, twice+'util.akdl:1 e case.akdl:2'), files={'util.akdl': text})
+        if key != 'class':
+            check(451, 'modulo-anterior-a-'+key, module+text, twice+'util.akdl:1 e case.akdl:2', files={'util.akdl': nome})
+    check(451, 'repetida-entre-modulos', 'IMPORT "a.akdl";\nIMPORT "b.akdl";\n', at(1, twice+'a.akdl:1 e b.akdl:1', 'b.akdl'), files={'a.akdl': nome, 'b.akdl': nome})
+    check(451, 'nao-importada-diretamente', module, 'linha 4: Nome esta em c.akdl; importe "c.akdl"', body='Nome $VR_N;', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': nome})
+    check(451, 'variavel-de-classe-importada', module, at(4, as_type.replace('Pessoa', 'Nome')), body='Nome $VR_N;', files={'util.akdl': nome})
+    check(451, 'erro-no-modulo', module, at(3, 'PRIVATE'+later, 'util.akdl'), files={'util.akdl': 'CLASS Nome ::\n PUBLIC Int $VR_X;\n PRIVATE Int $VR_Y;\n::ECLASS\n'})
+    # The next file does not close the CLASS of this one.
+    check(451, 'sem-fechamento-no-modulo', module, at(2, 'CLASS sem fechamento: Nome; esperado ::ECLASS', 'util.akdl'), files={'util.akdl': '\nCLASS Nome ::\n PUBLIC Int $VR_X;\n PUBLIC'})
+
+
+if __name__ == '__main__':
+    folder = Path(sys.argv[1])
+    folder.mkdir()
+
+    def save(group, name, source, files=None, **_):
+        # The two at the limit of 8192 attributes would only repeat the same places.
+        if not files and len(source) < 2000:
+            (folder/f'{group}-{name}.akdl').write_text(source)
+    register(save)

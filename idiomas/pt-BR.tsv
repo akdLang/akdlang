@@ -740,6 +740,21 @@ R499	resultado %s não finito
 R500	componente do sistema ausente: %.*s; instale o pacote %s
 R501	versão incompatível de %.*s: falta %s
 C240	testes e relatórios de qualidade
+C242	tipo CLASS ainda não é aceito em variável, atributo, parâmetro, retorno ou DEFINITION: {0}
+C243	{0} ainda não é aceito nesta versão
+C244	PUBLIC apenas no início de um atributo de CLASS
+C245	grafia inválida: {0}; use {1}
+C246	atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT ou LIVE STRUCT, recebido {0}
+C247	atributo de CLASS repetido: {0}
+C248	atributo de CLASS não aceita array
+C249	atributo de CLASS não aceita valor inicial
+C250	limite de 8192 atributos por CLASS excedido
+C251	CLASS duplicada: {0}
+C252	CLASS sem fechamento: {0}; esperado ::ECLASS
+C253	construtor de CLASS ainda não é aceito: {0}
+C254	método de CLASS ainda não é aceito: {0}
+C255	atributo de CLASS exige PUBLIC
+C256	CLASS exige ao menos um atributo
 R502	texto inválido ou muito longo
 R503	limite de casos excedido
 R504	nome de caso duplicado

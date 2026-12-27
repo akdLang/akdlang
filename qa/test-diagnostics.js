@@ -83,6 +83,18 @@ cases.push(
  ['ASSERT message',program('Str $VR_S="ação 😀"; ASSERT 1, $VR_S;'),'AKD314','$VR_S'],
  ['ASSERT semicolon',program('ASSERT 1, "ação 😀"'),'AKD201','',';'],
 );
+const pessoa='CLASS Pessoa ::\n PUBLIC Str $VR_NOME; /* ação 😀 */ PUBLIC Int $VR_IDADE;\n::ECLASS\n';
+cases.push(
+ ['CLASS valid',pessoa+program('Psh >> 1;'),null],
+ ['CLASS attribute without PUBLIC',pessoa.replace('PUBLIC Int','Int')+program(''),'AKD318','Int'],
+ ['CLASS repeated attribute',pessoa.replace('$VR_IDADE','$VR_NOME')+program(''),'AKD318','$VR_NOME'],
+ ['CLASS PRIVATE',pessoa.replace('PUBLIC Int','PRIVATE Int')+program(''),'AKD318','PRIVATE'],
+ ['CLASS spelling',pessoa.replace('CLASS','Class')+program(''),'AKD318','Class'],
+ ['CLASS not closed',pessoa.replace('::ECLASS\n','')+program(''),'AKD318','Pessoa'],
+ ['CLASS variable',pessoa+program('Pessoa $VR_P;'),'AKD318','Pessoa'],
+ ['CLASS semicolon',pessoa.replace('IDADE;','IDADE')+program(''),'AKD201','',';'],
+ ['ECLASS delimiter',pessoa.replace('::ECLASS',':ECLASS')+program(''),'AKD101',':','::'],
+);
 const recebe='VOID Fcc_F(Int $VR_X[]) :: ::EFcc\n';
 cases.push(
  ['ARRAY valid',recebe+program('Int $VR_N=2; Int $VR_A[$VR_N]; Double $VR_M[3][4]; Fcc_F($VR_A); Psh >> "ação" >> Fcc_LEN($VR_M);'),null],

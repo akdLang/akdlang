@@ -4,7 +4,7 @@ akdLang is procedural, compiled and statically typed. It is case-sensitive. Sour
 
 ## Structure of a file
 
-In this order: `CALL_LIB`, `IMPORT` and `IMPORT_LIB`; then `DEFINITION`, `ENUM`, `STRUCT` and `FBACK`; then the functions. `Int Fcc_MAIN()` takes no parameters and is where the program starts.
+In this order: `CALL_LIB`, `IMPORT` and `IMPORT_LIB`; then `DEFINITION`, `ENUM`, `STRUCT`, `CLASS` and `FBACK`; then the functions. `Int Fcc_MAIN()` takes no parameters and is where the program starts.
 
 Comments are `// to the end of the line` and `/* in a block */`. Blocks of comments do not nest.
 
@@ -232,6 +232,27 @@ Int Fcc_MAIN() ::
 ```output
 19 1
 ```
+
+## Classes
+
+Object orientation arrives in parts. This version only **declares** classes with public attributes. There are no objects yet: `NEW`, variables of a class, methods, `this`, constructors, `PRIVATE`, inheritance and interfaces are refused with the file and the line.
+
+```akdlang
+CLASS Person ::
+    PUBLIC Str $VR_NAME;
+    PUBLIC Int $VR_AGE;
+::ECLASS
+
+Int Fcc_MAIN() ::
+    Psh >> "declared" \L;
+    ret 0;
+::EFcc
+```
+```output
+declared
+```
+
+Write `CLASS`, `PUBLIC` and `::ECLASS` in capital letters. Every attribute needs `PUBLIC`, and its type is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT` or `LIVE STRUCT`. An attribute has no initial value and is not an array. `CLASS`, `ECLASS` and `PUBLIC` are reserved words. The full contract, in Portuguese, is in [POO-01](../POO-01.md).
 
 ## Checks
 

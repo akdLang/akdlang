@@ -740,6 +740,21 @@ R499	nicht endliches Ergebnis von %s
 R500	Systemkomponente fehlt: %.*s; installieren Sie das Paket %s
 R501	inkompatible Version von %.*s: %s fehlt
 C240	Tests und Qualitätsberichte
+C242	ein CLASS-Typ ist in Variable, Attribut, Parameter, Rückgabe oder DEFINITION noch nicht erlaubt: {0}
+C243	{0} ist in dieser Version noch nicht erlaubt
+C244	PUBLIC nur am Anfang eines CLASS-Attributs
+C245	ungültige Schreibweise: {0}; verwenden Sie {1}
+C246	CLASS-Attribut erfordert Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT oder LIVE STRUCT, erhalten {0}
+C247	wiederholtes CLASS-Attribut: {0}
+C248	ein CLASS-Attribut darf kein Array sein
+C249	ein CLASS-Attribut darf keinen Anfangswert haben
+C250	Grenze von 8192 Attributen je CLASS überschritten
+C251	doppelte CLASS: {0}
+C252	CLASS nicht geschlossen: {0}; ::ECLASS erwartet
+C253	ein CLASS-Konstruktor ist noch nicht erlaubt: {0}
+C254	eine CLASS-Methode ist noch nicht erlaubt: {0}
+C255	ein CLASS-Attribut erfordert PUBLIC
+C256	eine CLASS braucht mindestens ein Attribut
 R502	ungültiger oder zu langer Text
 R503	Testfallgrenze überschritten
 R504	doppelter Testfallname

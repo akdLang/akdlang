@@ -919,6 +919,16 @@
    "de-DE": "Sprache der akdLang-Meldungen. Die Wörter der Sprache ändern sich nicht.",
    "ja-JP": "akdLang のメッセージの言語。言語の予約語は変わりません。",
    "zh-CN": "akdLang 消息的语言。语言本身的关键字不变。"
+  },
+  "Declare CLASS antes das funcoes, com um ou mais atributos PUBLIC Tipo $VR_NOME; e feche com ::ECLASS. Por enquanto, CLASS so declara atributos: objetos, metodos, construtor, PRIVATE, heranca e interfaces chegam depois.": {
+   "id": "E093",
+   "en-US": "Declare CLASS before the functions, with one or more attributes PUBLIC Type $VR_NAME; and close with ::ECLASS. For now, CLASS only declares attributes: objects, methods, constructor, PRIVATE, inheritance and interfaces come later.",
+   "pt-BR": "Declare CLASS antes das funções, com um ou mais atributos PUBLIC Tipo $VR_NOME; e feche com ::ECLASS. Por enquanto, CLASS só declara atributos: objetos, métodos, construtor, PRIVATE, herança e interfaces chegam depois.",
+   "es-ES": "Declare CLASS antes de las funciones, con uno o más atributos PUBLIC Tipo $VR_NOMBRE; y cierre con ::ECLASS. Por ahora, CLASS solo declara atributos: objetos, métodos, constructor, PRIVATE, herencia e interfaces llegarán después.",
+   "fr-FR": "Déclarez CLASS avant les fonctions, avec un ou plusieurs attributs PUBLIC Type $VR_NOM; et fermez par ::ECLASS. Pour l'instant, CLASS ne déclare que des attributs : objets, méthodes, constructeur, PRIVATE, héritage et interfaces viendront plus tard.",
+   "de-DE": "Deklarieren Sie CLASS vor den Funktionen, mit einem oder mehreren Attributen PUBLIC Typ $VR_NAME; und schließen Sie mit ::ECLASS. Vorerst deklariert CLASS nur Attribute: Objekte, Methoden, Konstruktor, PRIVATE, Vererbung und Schnittstellen folgen später.",
+   "ja-JP": "CLASS は関数より前に、1 つ以上の属性 PUBLIC 型 $VR_名前; で宣言し、::ECLASS で閉じます。現在の CLASS は属性の宣言だけです。オブジェクト、メソッド、コンストラクター、PRIVATE、継承、インターフェースは今後対応します。",
+   "zh-CN": "请在函数前声明 CLASS,包含一个或多个 PUBLIC 类型 $VR_名称; 属性,并以 ::ECLASS 结束。目前 CLASS 只声明属性:对象、方法、构造函数、PRIVATE、继承和接口将在以后提供。"
   }
  },
  "functions": {
