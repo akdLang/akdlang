@@ -8664,6 +8664,10 @@ PASS: CLASS448/limite-8192
 PASS: CLASS448/palavras-em-prefixos
 PASS: CLASS448/palavras-livres-em-enum
 PASS: CLASS448/palavra-livre-como-tipo
+PASS: CLASS448/live-posterior-de-nome-livre-FINAL
+PASS: CLASS448/live-posterior-de-nome-livre-NEW
+PASS: CLASS448/live-posterior-de-nome-livre-Class
+PASS: CLASS448/live-posterior-de-nome-livre-Public
 PASS: CLASS448/palavra-livre-como-funcao
 PASS: CLASS449/nome-repetido
 PASS: CLASS449/nome-de-definition
@@ -8735,6 +8739,8 @@ PASS: CLASS449/palavra-declarada-em-scn
 PASS: CLASS449/palavra-declarada-em-instrucao
 PASS: CLASS449/palavra-declarada-em-ref
 PASS: CLASS449/alias-declarado-em-case
+PASS: CLASS449/palavra-declarada-depois
+PASS: CLASS449/palavra-declarada-depois-em-fback
 PASS: CLASS449/sem-fechamento-no-fim-do-arquivo
 PASS: CLASS449/sem-fechamento-depois-de-public
 PASS: CLASS449/reservada-em-definition-CLASS
