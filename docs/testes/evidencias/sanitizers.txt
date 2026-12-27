@@ -135,3 +135,6 @@ PASS IDIOMAS erros dos programas (192 verificacoes)
 PASS IDIOMAS mesmos resultados nos 7 idiomas (61 verificacoes)
 PASS IDIOMAS exec e codigos de saida (22 verificacoes)
 PASS IDIOMAS erros de CLASS (115 verificacoes)
+PASS CLASS463 object size marks and cycles
+PASS FALHAS objetos de CLASS (6 verificacoes)
+PASS IDIOMAS erros de objetos (73 verificacoes)

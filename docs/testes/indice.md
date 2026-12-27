@@ -9161,3 +9161,211 @@
 | [CT-9156](cenarios/CEN-452.md#ct-9156) | CEN-452 | editor | `CLASS syntax highlighting` |
 | [CT-9157](cenarios/CEN-452.md#ct-9157) | CEN-452 | editor | `akdLang class` |
 | [CT-9158](cenarios/CEN-453.md#ct-9158) | CEN-453 | sanitizers | `IDIOMAS erros de CLASS (115 verificacoes)` |
+| [CT-9159](cenarios/CEN-454.md#ct-9159) | CEN-454 | ampliada | `exemplo-do-contrato` |
+| [CT-9160](cenarios/CEN-454.md#ct-9160) | CEN-454 | ampliada | `valores-padrao` |
+| [CT-9161](cenarios/CEN-454.md#ct-9161) | CEN-454 | ampliada | `atribuicao-posterior` |
+| [CT-9162](cenarios/CEN-454.md#ct-9162) | CEN-454 | ampliada | `em-argumento` |
+| [CT-9163](cenarios/CEN-454.md#ct-9163) | CEN-454 | ampliada | `em-retorno` |
+| [CT-9164](cenarios/CEN-454.md#ct-9164) | CEN-454 | ampliada | `em-comparacao` |
+| [CT-9165](cenarios/CEN-454.md#ct-9165) | CEN-454 | ampliada | `entre-parenteses` |
+| [CT-9166](cenarios/CEN-454.md#ct-9166) | CEN-454 | ampliada | `em-condicao` |
+| [CT-9167](cenarios/CEN-454.md#ct-9167) | CEN-454 | ampliada | `por-alias` |
+| [CT-9168](cenarios/CEN-454.md#ct-9168) | CEN-454 | ampliada | `espacos-e-comentarios` |
+| [CT-9169](cenarios/CEN-454.md#ct-9169) | CEN-454 | ampliada | `em-laco` |
+| [CT-9170](cenarios/CEN-454.md#ct-9170) | CEN-454 | ampliada | `em-atributo` |
+| [CT-9171](cenarios/CEN-454.md#ct-9171) | CEN-454 | ampliada | `atributo-de-classe-posterior` |
+| [CT-9172](cenarios/CEN-454.md#ct-9172) | CEN-454 | ampliada | `limite-8192` |
+| [CT-9173](cenarios/CEN-454.md#ct-9173) | CEN-454 | ampliada | `nomes-com-new` |
+| [CT-9174](cenarios/CEN-455.md#ct-9174) | CEN-455 | ampliada | `todos-os-tipos` |
+| [CT-9175](cenarios/CEN-455.md#ct-9175) | CEN-455 | ampliada | `compostas` |
+| [CT-9176](cenarios/CEN-455.md#ct-9176) | CEN-455 | ampliada | `incremento` |
+| [CT-9177](cenarios/CEN-455.md#ct-9177) | CEN-455 | ampliada | `conversao` |
+| [CT-9178](cenarios/CEN-455.md#ct-9178) | CEN-455 | ampliada | `for-e-indice` |
+| [CT-9179](cenarios/CEN-455.md#ct-9179) | CEN-455 | ampliada | `switch` |
+| [CT-9180](cenarios/CEN-455.md#ct-9180) | CEN-455 | ampliada | `ref` |
+| [CT-9181](cenarios/CEN-455.md#ct-9181) | CEN-455 | ampliada | `struct-copia` |
+| [CT-9182](cenarios/CEN-455.md#ct-9182) | CEN-455 | ampliada | `live-compartilha` |
+| [CT-9183](cenarios/CEN-455.md#ct-9183) | CEN-455 | ampliada | `vizinhos-preservados` |
+| [CT-9184](cenarios/CEN-455.md#ct-9184) | CEN-455 | ampliada | `scn` |
+| [CT-9185](cenarios/CEN-455.md#ct-9185) | CEN-455 | ampliada | `underflow-ultimo-de-1` |
+| [CT-9186](cenarios/CEN-455.md#ct-9186) | CEN-455 | ampliada | `underflow-por-outra-variavel-de-1` |
+| [CT-9187](cenarios/CEN-455.md#ct-9187) | CEN-455 | ampliada | `underflow-outro-objeto-de-1` |
+| [CT-9188](cenarios/CEN-455.md#ct-9188) | CEN-455 | ampliada | `underflow-sobrescrito-de-1` |
+| [CT-9189](cenarios/CEN-455.md#ct-9189) | CEN-455 | ampliada | `underflow-ultimo-de-8` |
+| [CT-9190](cenarios/CEN-455.md#ct-9190) | CEN-455 | ampliada | `underflow-por-outra-variavel-de-8` |
+| [CT-9191](cenarios/CEN-455.md#ct-9191) | CEN-455 | ampliada | `underflow-outro-objeto-de-8` |
+| [CT-9192](cenarios/CEN-455.md#ct-9192) | CEN-455 | ampliada | `underflow-sobrescrito-de-8` |
+| [CT-9193](cenarios/CEN-455.md#ct-9193) | CEN-455 | ampliada | `underflow-ultimo-de-9` |
+| [CT-9194](cenarios/CEN-455.md#ct-9194) | CEN-455 | ampliada | `underflow-por-outra-variavel-de-9` |
+| [CT-9195](cenarios/CEN-455.md#ct-9195) | CEN-455 | ampliada | `underflow-outro-objeto-de-9` |
+| [CT-9196](cenarios/CEN-455.md#ct-9196) | CEN-455 | ampliada | `underflow-sobrescrito-de-9` |
+| [CT-9197](cenarios/CEN-455.md#ct-9197) | CEN-455 | ampliada | `underflow-struct` |
+| [CT-9198](cenarios/CEN-455.md#ct-9198) | CEN-455 | ampliada | `underflow-struct-limpa` |
+| [CT-9199](cenarios/CEN-456.md#ct-9199) | CEN-456 | ampliada | `numeros` |
+| [CT-9200](cenarios/CEN-456.md#ct-9200) | CEN-456 | ampliada | `textos` |
+| [CT-9201](cenarios/CEN-456.md#ct-9201) | CEN-456 | ampliada | `structs` |
+| [CT-9202](cenarios/CEN-456.md#ct-9202) | CEN-456 | ampliada | `referencias` |
+| [CT-9203](cenarios/CEN-456.md#ct-9203) | CEN-456 | ampliada | `duas-variaveis-e-um-terceiro` |
+| [CT-9204](cenarios/CEN-456.md#ct-9204) | CEN-456 | ampliada | `por-chamada` |
+| [CT-9205](cenarios/CEN-457.md#ct-9205) | CEN-457 | ampliada | `compartilha-nos-dois-sentidos` |
+| [CT-9206](cenarios/CEN-457.md#ct-9206) | CEN-457 | ampliada | `igual-e-diferente` |
+| [CT-9207](cenarios/CEN-457.md#ct-9207) | CEN-457 | ampliada | `conteudo-igual-e-distintos` |
+| [CT-9208](cenarios/CEN-457.md#ct-9208) | CEN-457 | ampliada | `troca` |
+| [CT-9209](cenarios/CEN-457.md#ct-9209) | CEN-457 | ampliada | `autoatribuicao` |
+| [CT-9210](cenarios/CEN-457.md#ct-9210) | CEN-457 | ampliada | `parametro-compartilha` |
+| [CT-9211](cenarios/CEN-457.md#ct-9211) | CEN-457 | ampliada | `parametro-e-copia-da-referencia` |
+| [CT-9212](cenarios/CEN-457.md#ct-9212) | CEN-457 | ampliada | `ref-troca-a-variavel` |
+| [CT-9213](cenarios/CEN-457.md#ct-9213) | CEN-457 | ampliada | `retorno-mantem-identidade` |
+| [CT-9214](cenarios/CEN-457.md#ct-9214) | CEN-457 | ampliada | `fback` |
+| [CT-9215](cenarios/CEN-457.md#ct-9215) | CEN-457 | ampliada | `retorno-descartado` |
+| [CT-9216](cenarios/CEN-457.md#ct-9216) | CEN-457 | ampliada | `destino-escolhido-antes` |
+| [CT-9217](cenarios/CEN-457.md#ct-9217) | CEN-457 | ampliada | `em-atributo-e-variavel` |
+| [CT-9218](cenarios/CEN-458.md#ct-9218) | CEN-458 | ampliada | `declaracao-sem-valor` |
+| [CT-9219](cenarios/CEN-458.md#ct-9219) | CEN-458 | ampliada | `declaracao-com-null` |
+| [CT-9220](cenarios/CEN-458.md#ct-9220) | CEN-458 | ampliada | `atributo-comeca-null` |
+| [CT-9221](cenarios/CEN-458.md#ct-9221) | CEN-458 | ampliada | `laco-volta-a-null` |
+| [CT-9222](cenarios/CEN-458.md#ct-9222) | CEN-458 | ampliada | `declaracao-nao-executada` |
+| [CT-9223](cenarios/CEN-458.md#ct-9223) | CEN-458 | ampliada | `nao-afeta-as-outras` |
+| [CT-9224](cenarios/CEN-458.md#ct-9224) | CEN-458 | ampliada | `retorno-e-argumento` |
+| [CT-9225](cenarios/CEN-458.md#ct-9225) | CEN-458 | ampliada | `curto-circuito` |
+| [CT-9226](cenarios/CEN-458.md#ct-9226) | CEN-458 | ampliada | `erro-ler` |
+| [CT-9227](cenarios/CEN-458.md#ct-9227) | CEN-458 | ampliada | `erro-gravar` |
+| [CT-9228](cenarios/CEN-458.md#ct-9228) | CEN-458 | ampliada | `erro-incrementar` |
+| [CT-9229](cenarios/CEN-458.md#ct-9229) | CEN-458 | ampliada | `erro-composta` |
+| [CT-9230](cenarios/CEN-458.md#ct-9230) | CEN-458 | ampliada | `erro-scn` |
+| [CT-9231](cenarios/CEN-458.md#ct-9231) | CEN-458 | ampliada | `erro-ref` |
+| [CT-9232](cenarios/CEN-458.md#ct-9232) | CEN-458 | ampliada | `erro-meio-do-caminho` |
+| [CT-9233](cenarios/CEN-458.md#ct-9233) | CEN-458 | ampliada | `erro-primeiro-do-caminho` |
+| [CT-9234](cenarios/CEN-458.md#ct-9234) | CEN-458 | ampliada | `erro-depois-de-null` |
+| [CT-9235](cenarios/CEN-458.md#ct-9235) | CEN-458 | ampliada | `erro-antes-do-lado-direito` |
+| [CT-9236](cenarios/CEN-458.md#ct-9236) | CEN-458 | ampliada | `erro-so-o-lado-direito` |
+| [CT-9237](cenarios/CEN-459.md#ct-9237) | CEN-459 | ampliada | `outra-classe` |
+| [CT-9238](cenarios/CEN-459.md#ct-9238) | CEN-459 | ampliada | `new-de-outra-classe` |
+| [CT-9239](cenarios/CEN-459.md#ct-9239) | CEN-459 | ampliada | `atribuir-outra-classe` |
+| [CT-9240](cenarios/CEN-459.md#ct-9240) | CEN-459 | ampliada | `atributo-de-outra-classe` |
+| [CT-9241](cenarios/CEN-459.md#ct-9241) | CEN-459 | ampliada | `argumento-de-outra-classe` |
+| [CT-9242](cenarios/CEN-459.md#ct-9242) | CEN-459 | ampliada | `ref-de-outra-classe` |
+| [CT-9243](cenarios/CEN-459.md#ct-9243) | CEN-459 | ampliada | `live-em-classe` |
+| [CT-9244](cenarios/CEN-459.md#ct-9244) | CEN-459 | ampliada | `classe-em-live` |
+| [CT-9245](cenarios/CEN-459.md#ct-9245) | CEN-459 | ampliada | `struct-em-classe` |
+| [CT-9246](cenarios/CEN-459.md#ct-9246) | CEN-459 | ampliada | `classe-em-struct` |
+| [CT-9247](cenarios/CEN-459.md#ct-9247) | CEN-459 | ampliada | `de-int` |
+| [CT-9248](cenarios/CEN-459.md#ct-9248) | CEN-459 | ampliada | `de-str` |
+| [CT-9249](cenarios/CEN-459.md#ct-9249) | CEN-459 | ampliada | `para-int` |
+| [CT-9250](cenarios/CEN-459.md#ct-9250) | CEN-459 | ampliada | `null-em-int` |
+| [CT-9251](cenarios/CEN-459.md#ct-9251) | CEN-459 | ampliada | `texto-em-int` |
+| [CT-9252](cenarios/CEN-459.md#ct-9252) | CEN-459 | ampliada | `por-alias` |
+| [CT-9253](cenarios/CEN-459.md#ct-9253) | CEN-459 | ampliada | `compara-outra-classe` |
+| [CT-9254](cenarios/CEN-459.md#ct-9254) | CEN-459 | ampliada | `compara-live` |
+| [CT-9255](cenarios/CEN-459.md#ct-9255) | CEN-459 | ampliada | `compara-int` |
+| [CT-9256](cenarios/CEN-459.md#ct-9256) | CEN-459 | ampliada | `ordem` |
+| [CT-9257](cenarios/CEN-459.md#ct-9257) | CEN-459 | ampliada | `soma` |
+| [CT-9258](cenarios/CEN-459.md#ct-9258) | CEN-459 | ampliada | `condicao` |
+| [CT-9259](cenarios/CEN-459.md#ct-9259) | CEN-459 | ampliada | `negacao` |
+| [CT-9260](cenarios/CEN-459.md#ct-9260) | CEN-459 | ampliada | `incremento` |
+| [CT-9261](cenarios/CEN-459.md#ct-9261) | CEN-459 | ampliada | `scn` |
+| [CT-9262](cenarios/CEN-459.md#ct-9262) | CEN-459 | ampliada | `str` |
+| [CT-9263](cenarios/CEN-459.md#ct-9263) | CEN-459 | ampliada | `switch` |
+| [CT-9264](cenarios/CEN-459.md#ct-9264) | CEN-459 | ampliada | `array` |
+| [CT-9265](cenarios/CEN-459.md#ct-9265) | CEN-459 | ampliada | `const` |
+| [CT-9266](cenarios/CEN-459.md#ct-9266) | CEN-459 | ampliada | `declaracao-multipla` |
+| [CT-9267](cenarios/CEN-459.md#ct-9267) | CEN-459 | ampliada | `ref-com-new` |
+| [CT-9268](cenarios/CEN-459.md#ct-9268) | CEN-459 | ampliada | `prefixo` |
+| [CT-9269](cenarios/CEN-459.md#ct-9269) | CEN-459 | ampliada | `nao-declarada` |
+| [CT-9270](cenarios/CEN-459.md#ct-9270) | CEN-459 | ampliada | `new-sozinho` |
+| [CT-9271](cenarios/CEN-459.md#ct-9271) | CEN-459 | ampliada | `new-de-int` |
+| [CT-9272](cenarios/CEN-459.md#ct-9272) | CEN-459 | ampliada | `new-de-struct` |
+| [CT-9273](cenarios/CEN-459.md#ct-9273) | CEN-459 | ampliada | `new-de-live` |
+| [CT-9274](cenarios/CEN-459.md#ct-9274) | CEN-459 | ampliada | `new-de-texto` |
+| [CT-9275](cenarios/CEN-459.md#ct-9275) | CEN-459 | ampliada | `new-de-nome-desconhecido` |
+| [CT-9276](cenarios/CEN-459.md#ct-9276) | CEN-459 | ampliada | `new-de-new` |
+| [CT-9277](cenarios/CEN-459.md#ct-9277) | CEN-459 | ampliada | `new-sem-parenteses` |
+| [CT-9278](cenarios/CEN-459.md#ct-9278) | CEN-459 | ampliada | `new-com-argumento` |
+| [CT-9279](cenarios/CEN-459.md#ct-9279) | CEN-459 | ampliada | `new-em-instrucao` |
+| [CT-9280](cenarios/CEN-459.md#ct-9280) | CEN-459 | ampliada | `new-em-instrucao-invalido` |
+| [CT-9281](cenarios/CEN-459.md#ct-9281) | CEN-459 | ampliada | `sem-new` |
+| [CT-9282](cenarios/CEN-459.md#ct-9282) | CEN-459 | ampliada | `grafia-new` |
+| [CT-9283](cenarios/CEN-459.md#ct-9283) | CEN-459 | ampliada | `grafia-New` |
+| [CT-9284](cenarios/CEN-459.md#ct-9284) | CEN-459 | ampliada | `grafia-em-instrucao` |
+| [CT-9285](cenarios/CEN-459.md#ct-9285) | CEN-459 | ampliada | `atributo-inexistente` |
+| [CT-9286](cenarios/CEN-459.md#ct-9286) | CEN-459 | ampliada | `atributo-inexistente-no-caminho` |
+| [CT-9287](cenarios/CEN-459.md#ct-9287) | CEN-459 | ampliada | `atributo-do-new` |
+| [CT-9288](cenarios/CEN-459.md#ct-9288) | CEN-459 | ampliada | `atributo-do-new-em-instrucao` |
+| [CT-9289](cenarios/CEN-459.md#ct-9289) | CEN-459 | ampliada | `atributo-do-retorno` |
+| [CT-9290](cenarios/CEN-459.md#ct-9290) | CEN-459 | ampliada | `atributo-de-parenteses` |
+| [CT-9291](cenarios/CEN-459.md#ct-9291) | CEN-459 | ampliada | `atributo-de-atributo-int` |
+| [CT-9292](cenarios/CEN-459.md#ct-9292) | CEN-459 | ampliada | `psh` |
+| [CT-9293](cenarios/CEN-459.md#ct-9293) | CEN-459 | ampliada | `psh-de-atributo` |
+| [CT-9294](cenarios/CEN-459.md#ct-9294) | CEN-459 | ampliada | `parametro-array` |
+| [CT-9295](cenarios/CEN-459.md#ct-9295) | CEN-459 | ampliada | `retorno-de-outra-classe` |
+| [CT-9296](cenarios/CEN-459.md#ct-9296) | CEN-459 | ampliada | `retorno-ausente` |
+| [CT-9297](cenarios/CEN-459.md#ct-9297) | CEN-459 | ampliada | `campo-de-struct` |
+| [CT-9298](cenarios/CEN-459.md#ct-9298) | CEN-459 | ampliada | `campo-de-struct-antes-da-classe` |
+| [CT-9299](cenarios/CEN-459.md#ct-9299) | CEN-459 | ampliada | `campo-de-live` |
+| [CT-9300](cenarios/CEN-459.md#ct-9300) | CEN-459 | ampliada | `campo-de-live-antes-da-classe` |
+| [CT-9301](cenarios/CEN-459.md#ct-9301) | CEN-459 | ampliada | `fback-antes-da-classe` |
+| [CT-9302](cenarios/CEN-459.md#ct-9302) | CEN-459 | ampliada | `atributo-array-de-classe` |
+| [CT-9303](cenarios/CEN-459.md#ct-9303) | CEN-459 | ampliada | `new-reservada-em-definition` |
+| [CT-9304](cenarios/CEN-459.md#ct-9304) | CEN-459 | ampliada | `new-reservada-em-enum` |
+| [CT-9305](cenarios/CEN-459.md#ct-9305) | CEN-459 | ampliada | `new-reservada-em-valor-de-enum` |
+| [CT-9306](cenarios/CEN-459.md#ct-9306) | CEN-459 | ampliada | `new-reservada-em-struct` |
+| [CT-9307](cenarios/CEN-459.md#ct-9307) | CEN-459 | ampliada | `new-reservada-em-live-struct` |
+| [CT-9308](cenarios/CEN-459.md#ct-9308) | CEN-459 | ampliada | `new-reservada-em-class` |
+| [CT-9309](cenarios/CEN-459.md#ct-9309) | CEN-459 | ampliada | `new-reservada-em-fback` |
+| [CT-9310](cenarios/CEN-460.md#ct-9310) | CEN-460 | ampliada | `variavel` |
+| [CT-9311](cenarios/CEN-460.md#ct-9311) | CEN-460 | ampliada | `so-por-atributo` |
+| [CT-9312](cenarios/CEN-460.md#ct-9312) | CEN-460 | ampliada | `operandos` |
+| [CT-9313](cenarios/CEN-460.md#ct-9313) | CEN-460 | ampliada | `argumentos` |
+| [CT-9314](cenarios/CEN-460.md#ct-9314) | CEN-460 | ampliada | `new-como-operando` |
+| [CT-9315](cenarios/CEN-460.md#ct-9315) | CEN-460 | ampliada | `destino-durante-a-chamada` |
+| [CT-9316](cenarios/CEN-460.md#ct-9316) | CEN-460 | ampliada | `lista-de-400` |
+| [CT-9317](cenarios/CEN-460.md#ct-9317) | CEN-460 | ampliada | `aponta-para-si` |
+| [CT-9318](cenarios/CEN-460.md#ct-9318) | CEN-460 | ampliada | `par` |
+| [CT-9319](cenarios/CEN-460.md#ct-9319) | CEN-460 | ampliada | `muitos-objetos` |
+| [CT-9320](cenarios/CEN-460.md#ct-9320) | CEN-460 | ampliada | `com-live-e-struct` |
+| [CT-9321](cenarios/CEN-461.md#ct-9321) | CEN-461 | ampliada | `new-de-classe-importada` |
+| [CT-9322](cenarios/CEN-461.md#ct-9322) | CEN-461 | ampliada | `por-import-lib` |
+| [CT-9323](cenarios/CEN-461.md#ct-9323) | CEN-461 | ampliada | `atributo-de-classe-importada` |
+| [CT-9324](cenarios/CEN-461.md#ct-9324) | CEN-461 | ampliada | `new-nao-importado-diretamente` |
+| [CT-9325](cenarios/CEN-461.md#ct-9325) | CEN-461 | ampliada | `retorno-de-classe-nao-importada` |
+| [CT-9326](cenarios/CEN-461.md#ct-9326) | CEN-461 | ampliada | `atributo-de-classe-nao-importada` |
+| [CT-9327](cenarios/CEN-461.md#ct-9327) | CEN-461 | ampliada | `erro-no-modulo` |
+| [CT-9328](cenarios/CEN-461.md#ct-9328) | CEN-461 | ampliada | `null-no-modulo` |
+| [CT-9329](cenarios/CEN-462.md#ct-9329) | CEN-462 | editor | `OBJECT valid` |
+| [CT-9330](cenarios/CEN-462.md#ct-9330) | CEN-462 | editor | `OBJECT unknown attribute` |
+| [CT-9331](cenarios/CEN-462.md#ct-9331) | CEN-462 | editor | `OBJECT printed` |
+| [CT-9332](cenarios/CEN-462.md#ct-9332) | CEN-462 | editor | `OBJECT of a type that is not a class` |
+| [CT-9333](cenarios/CEN-462.md#ct-9333) | CEN-462 | editor | `OBJECT without parentheses` |
+| [CT-9334](cenarios/CEN-462.md#ct-9334) | CEN-462 | editor | `OBJECT with arguments` |
+| [CT-9335](cenarios/CEN-462.md#ct-9335) | CEN-462 | editor | `OBJECT not stored` |
+| [CT-9336](cenarios/CEN-462.md#ct-9336) | CEN-462 | editor | `OBJECT without NEW` |
+| [CT-9337](cenarios/CEN-462.md#ct-9337) | CEN-462 | editor | `OBJECT attribute of NEW` |
+| [CT-9338](cenarios/CEN-462.md#ct-9338) | CEN-462 | editor | `OBJECT spelling` |
+| [CT-9339](cenarios/CEN-462.md#ct-9339) | CEN-462 | editor | `OBJECT to Int` |
+| [CT-9340](cenarios/CEN-462.md#ct-9340) | CEN-462 | editor | `OBJECT semicolon` |
+| [CT-9341](cenarios/CEN-462.md#ct-9341) | CEN-462 | editor | `OBJECT NEW as a DEFINITION name` |
+| [CT-9342](cenarios/CEN-462.md#ct-9342) | CEN-462 | editor | `OBJECT NEW syntax highlighting` |
+| [CT-9343](cenarios/CEN-462.md#ct-9343) | CEN-462 | editor | `OBJECT attribute completion and navigation` |
+| [CT-9344](cenarios/CEN-462.md#ct-9344) | CEN-462 | editor | `OBJECT reference in native debug preview` |
+| [CT-9345](cenarios/CEN-462.md#ct-9345) | CEN-462 | editor | `akdLang object` |
+| [CT-9346](cenarios/CEN-463.md#ct-9346) | CEN-463 | sanitizers | `CLASS463 object size marks and cycles` |
+| [CT-9347](cenarios/CEN-463.md#ct-9347) | CEN-463 | sanitizers | `FALHAS objetos de CLASS (6 verificacoes)` |
+| [CT-9348](cenarios/CEN-464.md#ct-9348) | CEN-464 | sanitizers | `IDIOMAS erros de objetos (73 verificacoes)` |
+| [CT-9349](cenarios/CEN-465.md#ct-9349) | CEN-465 | memoria | `objeto_abandono_simples [normal]` |
+| [CT-9350](cenarios/CEN-465.md#ct-9350) | CEN-465 | memoria | `objeto_abandono_simples [stress]` |
+| [CT-9351](cenarios/CEN-465.md#ct-9351) | CEN-465 | memoria | `objeto_abandono_atributos [normal]` |
+| [CT-9352](cenarios/CEN-465.md#ct-9352) | CEN-465 | memoria | `objeto_abandono_atributos [stress]` |
+| [CT-9353](cenarios/CEN-465.md#ct-9353) | CEN-465 | memoria | `objeto_abandono_proprio [normal]` |
+| [CT-9354](cenarios/CEN-465.md#ct-9354) | CEN-465 | memoria | `objeto_abandono_proprio [stress]` |
+| [CT-9355](cenarios/CEN-465.md#ct-9355) | CEN-465 | memoria | `objeto_abandono_par [normal]` |
+| [CT-9356](cenarios/CEN-465.md#ct-9356) | CEN-465 | memoria | `objeto_abandono_par [stress]` |
+| [CT-9357](cenarios/CEN-465.md#ct-9357) | CEN-465 | memoria | `objeto_abandono_anel [normal]` |
+| [CT-9358](cenarios/CEN-465.md#ct-9358) | CEN-465 | memoria | `objeto_abandono_anel [stress]` |
+| [CT-9359](cenarios/CEN-465.md#ct-9359) | CEN-465 | memoria | `objeto_abandono_substituido [normal]` |
+| [CT-9360](cenarios/CEN-465.md#ct-9360) | CEN-465 | memoria | `objeto_abandono_substituido [stress]` |
+| [CT-9361](cenarios/CEN-465.md#ct-9361) | CEN-465 | memoria | `objeto_declaracao_sem_alocacao [normal]` |
+| [CT-9362](cenarios/CEN-465.md#ct-9362) | CEN-465 | memoria | `objeto_declaracao_sem_alocacao [stress]` |
+| [CT-9363](cenarios/CEN-465.md#ct-9363) | CEN-465 | memoria | `objeto_ciclos_200000 [normal]` |
+| [CT-9364](cenarios/CEN-465.md#ct-9364) | CEN-465 | memoria | `objeto_lista_200000 [normal]` |
+| [CT-9365](cenarios/CEN-465.md#ct-9365) | CEN-465 | memoria | `objeto_limite [normal]` |
+| [CT-9366](cenarios/CEN-465.md#ct-9366) | CEN-465 | memoria | `objeto_limite_simultaneo [normal]` |
