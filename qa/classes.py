@@ -85,6 +85,18 @@ def register(case):
     check(449, 'texto-class-em-expressao', '', 'erro: linha 4: expressao numerica esperada (encontrado: ;)', body='Psh >> "CLASS";\nInt $VR_A = ;')
     check(449, 'texto-class-em-instrucao', '', 'erro: linha 4: instrucao nao suportada (encontrado: ;)', body='Psh >> "CLASS";\n;')
     check(449, 'texto-class-em-parametro', 'VOID Fcc_F(;) :: Psh >> "CLASS"; ::EFcc', 'erro: linha 1: tipo esperado (encontrado: ;)')
+    # Where a name is expected, the error is about the prefix, as in a program without CLASS.
+    for word in ['Class', 'Public', 'FINAL', 'Pessoa']:
+        check(449, 'sem-prefixo-'+word, pessoa, f'erro: linha 6: identificador esperado: $VR_ (encontrado: {word})', body=f'Int {word} = 1;')
+    check(449, 'sem-prefixo-em-funcao', 'Int NEW() :: ret 1; ::EFcc', 'erro: linha 1: identificador esperado: Fcc_ (encontrado: NEW)')
+    # A word that is free and that the program declared is not refused.
+    final = 'ENUM Estado :: FINAL, INICIO ::EENUM\nVOID Fcc_F(REF Int $VR_A) :: ::EFcc'
+    for key, body, message in [
+        ('case', 'SWITCH 1 :: CASE FINAL :: ::ECASE ::ESWITCH', 'CASE requer constante Int'),
+        ('scn', 'Scn << FINAL;', 'identificador esperado: $VR_'), ('instrucao', 'FINAL;', 'instrucao nao suportada'),
+        ('ref', 'Fcc_F(REF FINAL);', 'REF requer variavel, campo ou elemento de array, sem expressao')]:
+        check(449, 'palavra-declarada-em-'+key, final, f'erro: linha 4: {message} (encontrado: FINAL)', body=body)
+    check(449, 'alias-declarado-em-case', 'DEFINITION NEW = Int;', 'erro: linha 3: CASE requer constante Int (encontrado: NEW)', body='SWITCH 1 :: CASE NEW :: ::ECASE ::ESWITCH')
     # The end of the file, before and after PUBLIC.
     for key, text in [('no-fim-do-arquivo', ''), ('depois-de-public', ' PUBLIC')]:
         case('CLASS449', 'sem-fechamento-'+key, source='\nCLASS Pessoa ::\n PUBLIC Int $VR_X;\n'+text, compile_error=True, rc=1, err=at(2, open_))

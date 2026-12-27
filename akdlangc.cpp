@@ -295,7 +295,7 @@ struct Compiler: Libraries {
  bool is(string_view s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string_view s){if(is(s)){p++;return true;}return false;}
  [[noreturn]] void errAt(size_t pos,const Message& s){throw SourceError(t.at(min(pos,t.size()-1)),s);}
  [[noreturn]] void err(const Message& s){errAt(p,s);}
- void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size()){rejectObjectWords();err({"identificador esperado: {0}",{prefix}});}string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
+ void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size()){if(is("this"))rejectObjectWords();err({"identificador esperado: {0}",{prefix}});}string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
  struct Alias { Ty base; size_t declaration; };
  map<string,Alias> aliases;
  vector<string> enums;
@@ -432,10 +432,13 @@ struct Compiler: Libraries {
  [[noreturn]] void classErr(const Message& s){throw SourceError(t.at(p),s,true,true);}
  [[noreturn]] void classAsType(){classErr({"tipo CLASS ainda nao e aceito em variavel, atributo, parametro, retorno ou DEFINITION: {0}",{t[p].s}});}
  // Object orientation arrives in parts. The words of the next ones are not
- // reserved yet, so this runs only where the program is already wrong.
+ // reserved yet, so this runs only where the program is already wrong, and
+ // never refuses a word that the program declared as a type or ENUM value.
  inline static const set<string> laterWords={"PRIVATE","PROTECTED","STATIC","VIRTUAL","ABSTRACT","OVERRIDE","FINAL","NEW","this","CONSTRUCTOR","EXTENDS","IMPLEMENTS","INTERFACE"};
  inline static const set<string> classWords={"CLASS","ECLASS","PUBLIC"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
  void rejectObjectWords(){
+  const Ty* own=resolveType();
+  if(enumValues.count(t[p].s)||(own&&!isClass(*own)))return;
   if(word(laterWords))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
   if(is("PUBLIC"))classErr("PUBLIC apenas no inicio de um atributo de CLASS");
   if(t[p].literal)return;
