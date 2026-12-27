@@ -273,6 +273,8 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('INHERIT definition in the base');
  const derivedSign=text=>providers.signature.provideSignatureHelp(derivedDoc,derivedAt(text))?.signatures[0].label;
  assert.deepEqual([derivedSign('  SUPER('),derivedSign('  SUPER("n"'),derivedSign('NEW Neta('),derivedSign('$VR_C.Fcc_SOMA(')],['SUPER(Int $VR_X)','SUPER(Str $VR_S)','NEW Neta()','Int Fcc_SOMA(Int $VR_Y)']);
+ const namedSuper='CLASS SUPER ::\n PUBLIC Int $VR_N;\n PUBLIC SUPER(Int $VR_X) :: ::EFcc\n::ECLASS\n'+baseText+'CLASS B EXTENDS Conta ::\n PUBLIC B() ::\n  SUPER(5);\n  SUPER $VR_S = NEW SUPER(';
+ assert.equal(providers.signature.provideSignatureHelp(document(namedSuper),document(namedSuper).positionAt(namedSuper.length)).signatures[0].label,'NEW SUPER(Int $VR_X)');
  pass('INHERIT signature of SUPER and of inherited methods');
  await fs.writeFile(path.join(tmp,'base.akdl'),baseText);
  const importing='IMPORT "base.akdl";\n'+derivedText,importingDoc={...document(importing),uri:{fsPath:path.join(tmp,'filha.akdl')}};

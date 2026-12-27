@@ -299,7 +299,7 @@ struct Compiler: Libraries {
  bool is(string_view s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string_view s){if(is(s)){p++;return true;}return false;}
  [[noreturn]] void errAt(size_t pos,const Message& s){throw SourceError(t.at(min(pos,t.size()-1)),s);}
  [[noreturn]] void err(const Message& s){errAt(p,s);}
- void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size()){err({"identificador esperado: {0}",{prefix}});}string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
+ void need(string s){if(!take(s)){misplacedExtends();if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){misplacedExtends();if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size()){err({"identificador esperado: {0}",{prefix}});}string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
  struct Alias { Ty base; size_t declaration; };
  map<string,Alias> aliases;
  vector<string> enums;
@@ -488,6 +488,9 @@ struct Compiler: Libraries {
   if((is("This")||is("THIS"))&&!enumValues.count(t[p].s)&&!declares({"DEFINITION","ENUM","STRUCT","CLASS"},true))
    classErr({"grafia invalida: {0}; use {1}",{t[p].s,"this"}});
  }
+ void misplacedExtends(){
+  if(is("EXTENDS")&&!enumValues.count(t[p].s)&&!declares({"DEFINITION","ENUM","STRUCT","CLASS"},true))classErr("EXTENDS apenas depois do nome de uma CLASS");
+ }
  void rejectObjectWords(){
   if(enumValues.count(t[p].s)||declares({"DEFINITION","ENUM","STRUCT"},true))return;
   if(!t[p].literal&&classTypes.count(t[p].s))classErr({"nome de CLASS nao e um valor: {0}; use NEW para criar o objeto",{t[p].s}});
@@ -496,10 +499,12 @@ struct Compiler: Libraries {
   if(is("PUBLIC"))classErr("PUBLIC apenas no inicio de um membro de CLASS");
   if(t[p].literal)return;
   if(is("this")&&!vars.count("this"))classErr(thisOutside);
-  if(is("EXTENDS"))classErr("EXTENDS apenas depois do nome de uma CLASS");
+  misplacedExtends();
   if(is("SUPER")){
    if(is(".",1))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
-   classErr(superOutside);
+   if(!derivedConstructor())classErr(superOutside);
+   if(is("(",1))classErr(superLate);
+   ++p;need("(");
   }
   thisSpelling();
   string upper=t[p].s;
@@ -1363,16 +1368,25 @@ struct Compiler: Libraries {
   Ty base=record(vars.at("this").ty).base;
   return isClass(base)?findConstructor(base):nullptr;
  }
+ bool derivedConstructor(){return constructing&&hasBase(vars.at("this").ty);}
  void startBase(){
   superAt=0;
-  if(!constructing||!hasBase(vars.at("this").ty))return;
+  if(!derivedConstructor())return;
   superAt=p;
   if(is("SUPER")&&is("(",1))return;
   const Func* f=baseConstructor();
   if(!f)return;
-  if(f->args.size()>1)for(size_t i=p;t[i].s!="EFcc"&&t[i].s!="<EOF>";i++)
-   if(!t[i].literal&&t[i].s=="SUPER"&&t[i-1].s!="NEW"&&t[i+1].s=="("&&!t[i+1].literal)classErrAt(i,superLate);
-  if(f->args.size()>1)missingSuper(vars.at("this").typeAt,vars.at("this").ty);
+  if(f->args.size()>1){
+   // One in the wrong place or with the wrong spelling explains more.
+   const size_t start=p;
+   for(;!is("EFcc")&&!is("<EOF>");++p)
+    if(is("(",1)&&(t[p-1].literal||t[p-1].s!="NEW")){
+     if(is("SUPER"))classErr(superLate);
+     if(is("Super")||is("super"))rejectObjectWords();
+    }
+   p=start;
+   missingSuper(vars.at("this").typeAt,vars.at("this").ty);
+  }
   loadSlot(vars.at("this"));
   userCall(*f,0,false);
  }
@@ -1382,13 +1396,12 @@ struct Compiler: Libraries {
   classErrAt(at,{"construtor da base {0} exige argumentos: use SUPER(...) no construtor de {1}",{tyName(base),tyName(derived)}});
  }
  void superCall(){
-  const auto self=vars.find("this");
-  if(!constructing||!hasBase(self->second.ty))classErr(superOutside);
+  if(!derivedConstructor())classErr(superOutside);
   if(p!=superAt)classErr(superLate);
   p+=2;
   const Func* f=baseConstructor();
   if(!f){need(")");return;}
-  loadSlot(self->second);
+  loadSlot(vars.at("this"));
   userCall(*f);
  }
  // An attribute is reached only from a variable, as the field of a STRUCT.
@@ -1836,9 +1849,11 @@ struct Compiler: Libraries {
   else{need("::");no=block("EIF");}
   return yes&&no;
  }
+ // startBase() looks ahead, so the statement can find the same error again.
+ bool reported(const SourceError& e){return any_of(errors.begin(),errors.end(),[&](const SourceError& x){return x.token.module==e.token.module&&x.token.offset==e.token.offset&&x.detail==e.detail;});}
  bool stmt(){if(!recover||compound())return stmtImpl();
   size_t start=p;auto saved=a;auto oldvars=vars;int oldslots=slots;
-  try{return stmtImpl();}catch(const SourceError& e){if(errors.size()>=19)throw;errors.push_back(e);a=std::move(saved);vars=std::move(oldvars);slots=oldslots;
+  try{return stmtImpl();}catch(const SourceError& e){if(errors.size()>=19)throw;if(!reported(e))errors.push_back(e);a=std::move(saved);vars=std::move(oldvars);slots=oldslots;
    if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";"))p++;if(is(";"))p++;if(p==start)throw;return false;
   }}
@@ -1878,7 +1893,7 @@ struct Compiler: Libraries {
    auto it=vars.find(t[p].s);
    if(it!=vars.end()&&isFback(it->second.ty)){++p;fbackCall(it->second);need(";");return false;}
   }
-  if(is("SUPER")&&is("(",1)){superCall();need(";");return false;}
+  if(is("SUPER")&&is("(",1)&&(derivedConstructor()||!isType())){superCall();need(";");return false;}
   if(methodAhead()){methodCall(field(variable(varIdent())));need(";");return false;}
   if(isType()||varToken()){assignment(false,true);need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
@@ -1942,12 +1957,12 @@ struct Compiler: Libraries {
    }catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
   }
   // A CLASS without a constructor cannot give arguments to that of its base.
-  for(auto& name:classTypes){
-   const size_t at=origin.at(name.first);
-   Ty owner=name.second;
-   if(t[at].module!=module||!hasBase(owner))continue;
+  for(size_t i=0;i<classes.size();i++){
+   const Ty own=Ty(CLASS+i);
+   Ty owner=own;
+   if(!hasBase(own)||t[origin.at(classes[i].name)].module!=module)continue;
    const Func* f=findConstructor(owner);
-   if(f&&owner!=name.second&&f->args.size()>1)missingSuper(at,name.second);
+   if(f&&owner!=own&&f->args.size()>1)missingSuper(origin.at(classes[i].name),own);
   }
  }
  void signatures(){size_t start=p;while(!atEnd()){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(s=="Fcc_MAIN"&&(module->imported||!module->library.empty()))errAt(p-1,module->library.empty()?"arquivo importado nao pode ter Fcc_MAIN":"LIB nao pode ter Fcc_MAIN");unique(p-1);if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||libraryFunction(s))err("funcao duplicada ou reservada");origin.emplace(s,p-1);vector<Ty> args;vector<size_t> argAt;parameters(args,argAt);if(take("=")){nativeSignature(s,ty,args,result,argAt);funcs.emplace(s,Func{a.label(),ty,args,result,argAt});continue;}need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}
@@ -2099,7 +2114,8 @@ struct Compiler: Libraries {
     a.emit({0x41,0x8a,0x92});a.u32(at); // dl = R10[at]
     a.emit({0x48,0x8d,0x8d});a.u32(params[i].off);localTag(true);
    }}
-  startBase();
+  const size_t body=p;
+  try{startBase();}catch(const SourceError& e){if(!recover||errors.size()>=19)throw;errors.push_back(e);p=body;}
   bool returns=block("EFcc");
   if((retTy==BOOL||retTy==BYTE||retTy==CHAR||retTy>=ENUM)&&!returns)errAt(start,{"retorno {0} obrigatorio em todos os caminhos",{displayType(retTy,start)}});
   if(retTy!=VOID_RETURN){a.imm(0);if(tracked)a.emit({0x31,0xd2});}
