@@ -2183,7 +2183,10 @@ struct Compiler: Libraries {
   string scope;
   while(!atEnd()){
    if(take("NAMESPACE")){
-    if(!validName()||libraryName(t[p].s)||tableLibrary(t[p].s))err({"nome de {0} invalido ou reservado: {1}",{"NAMESPACE",t[p].s}});
+    // Reserve class keywords and legacy library aliases even without CALL_LIB.
+    const string& candidate=t[p].s;
+    if(!validName()||classWords.count(candidate)||libraryName(candidate)||tableLibrary(candidate)||candidate=="MATH"||candidate=="FILE")
+     err({"nome de {0} invalido ou reservado: {1}",{"NAMESPACE",candidate}});
     const string name=t[p].s;
     if(scopes.empty())namespaceRoots.emplace(name,p);
     scopes.push_back(scope);

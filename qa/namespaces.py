@@ -59,3 +59,31 @@ def register(case):
     bad('wrong-callback-signature','Psh >> Fcc_APPLY(N::Fcc_GET);','assinatura incompativel',ns('N',fn('GET',1,'Int $VR_X'))+fn('APPLY','$VR_F()','Callback $VR_F'),header='FBACK Int Callback();\n')
     bad('cross-module-duplicate','', 'nome repetido entre modulos',header='IMPORT_LIB "a.akdl"; IMPORT_LIB "b.akdl";\n',files={'a.akdl':'LIB A ::\n'+stock+'::ELIB\n','b.akdl':'LIB B ::\n'+stock+'::ELIB\n'})
     bad('no-transitive-import','Psh >> STOCK::Fcc_VALIDATE();','importe com IMPORT_LIB',header='IMPORT_LIB "outer.akdl";\n',files={'outer.akdl':'IMPORT_LIB "stock.akdl"; LIB OUTER :: Int Fcc_OUT() :: ret STOCK::Fcc_VALIDATE(); ::EFcc ::ELIB','stock.akdl':files['stock.akdl']})
+    # Namespace names must not collide with built-in libraries, loaded or not.
+    bad('reserved-library-active','', 'nome de NAMESPACE invalido ou reservado',
+        ns('AKMATH',fn('GET',1)),header='CALL_LIB AKMATH;\n')
+    bad('reserved-library-inactive','', 'nome de NAMESPACE invalido ou reservado',
+        ns('AKDB',fn('GET',1)))
+    bad('late-type-collision','', 'nome de NAMESPACE invalido ou reservado',
+        header='IMPORT_LIB "stock.akdl"; DEFINITION STOCK = Int;\n',files={'stock.akdl':files['stock.akdl']})
+    bad('missing-open','', "esperado '::'",'NAMESPACE STOCK\n'+fn('GET',1)+'::ENSPACE\n')
+    bad('qualified-incomplete','Psh >> STOCK::;', 'expressao numerica esperada', stock)
+    # A lexical match in an inaccessible sibling file must not silently bind
+    # to a same-named global function.
+    bad('scoped-inaccessible','Psh >> STOCK::Fcc_CALL();','importe com IMPORT_LIB',
+        header='IMPORT_LIB "stock.akdl"; IMPORT_LIB "caller.akdl";\n',
+        files={'stock.akdl':files['stock.akdl'],'caller.akdl':'LIB CALLER ::\n'+ns('STOCK',fn('CALL','Fcc_VALIDATE()'))+'::ELIB\n'})
+    bad('scoped-callback-inaccessible','Psh >> STOCK::Fcc_CALL();','importe com IMPORT_LIB',
+        header='IMPORT_LIB "stock.akdl"; IMPORT_LIB "caller.akdl";\n',
+        files={'stock.akdl':files['stock.akdl'],'caller.akdl':'LIB CALLER ::\nFBACK Int Callback();\n'+fn('APPLY','$VR_F()','Callback $VR_F')+ns('STOCK',fn('CALL','Fcc_APPLY(Fcc_VALIDATE)'))+'::ELIB\n'})
+    ok('scope-native-fallback','Psh >> N::Fcc_CALL();','4',ns('N',fn('CALL','Fcc_ABS(-4)')),header='CALL_LIB AKMATH;\n')
+    ok('nested-namespace-callback','Psh >> Fcc_APPLY(A::B::Fcc_GET);','5',ns('A',ns('B',fn('GET',5)))+fn('APPLY','$VR_F()','Callback $VR_F'),header='FBACK Int Callback();\n')
+    bad('qualified-literal','Psh >> STOCK::"Fcc_VALIDATE";','expressao numerica esperada',stock)
+    bad('qualified-missing-callback','Psh >> Fcc_APPLY(STOCK::Fcc_MISSING);','FBACK',
+        stock+fn('APPLY','$VR_F()','Callback $VR_F'),header='FBACK Int Callback();\n')
+    ok('direct-source-import','Psh >> STOCK::Fcc_VALIDATE();','1',
+        header='IMPORT "stock.akdl";\n',files={'stock.akdl':stock})
+    ok('scope-parent-callback','Psh >> A::B::Fcc_CALL();','8',
+        ns('A',fn('GET',8)+ns('B',fn('CALL','Fcc_APPLY(Fcc_GET)')))+fn('APPLY','$VR_F()','Callback $VR_F'),header='FBACK Int Callback();\n')
+    for reserved in ('EXTENDS','SUPER','VIRT','OVRD','ABSTRACT','FINAL','MATH','FILE'):
+        bad('reserved-'+reserved.lower(),'','nome de NAMESPACE invalido ou reservado',ns(reserved,fn('GET',1)))
