@@ -38,6 +38,7 @@ struct Module {
  Libraries libs;
  map<const Module*,size_t> direct; // imported file and the token of its path
  size_t body=0,functions=0; // tokens after the header and after the types
+ vector<size_t> functionStarts; // top-level and namespace functions, in source order
  int source=-1; // label of the path, for runtime errors
  string library; // name in LIB, empty for a plain source file
  size_t libraryAt=0; // token of that name
@@ -336,6 +337,9 @@ struct Compiler: Libraries {
  vector<Module*> order,loading; // dependencies first; files whose header is open
  const Module* module=nullptr; // file being compiled
  map<string,size_t> origin;
+ map<size_t,string> functionScopes; // declaration start -> namespace path
+ map<string,size_t> namespaceRoots;
+ string currentNamespace;
  void append(Module& m,const string& text){
   vector<SourceError> found;
   vector<Token> tokens;
@@ -350,10 +354,11 @@ struct Compiler: Libraries {
   return filesystem::path(m.path).lexically_relative(filesystem::path(from.path).parent_path()).string();
  }
  string place(size_t at){return relative(*t[at].module,modules.front())+":"+to_string(t[at].line);}
- void unique(size_t at){
-  auto first=origin.find(t[at].s);
+ void unique(size_t at){unique(at,t[at].s);}
+ void unique(size_t at,const string& name){
+  auto first=origin.find(name);
   if(!t[at].literal&&first!=origin.end()&&t[first->second].module!=t[at].module)
-   errAt(at,{"nome repetido entre modulos: {0} em {1} e {2}",{t[at].s,place(first->second),place(at)}});
+   errAt(at,{"nome repetido entre modulos: {0} em {1} e {2}",{name,place(first->second),place(at)}});
  }
  static bool reaches(const Module* from,const Module* to,set<const Module*>& visited){
   if(from==to)return true;
@@ -378,11 +383,48 @@ struct Compiler: Libraries {
    if(!t[i].literal&&t[i].s==t[p].s&&!sees(t[i].module)&&
       (t[i-1].s=="DEFINITION"||t[i-1].s=="ENUM"||t[i-1].s=="STRUCT"||t[i-2].s=="FBACK"))unseen(*t[i].module,p);
  }
- const Func* findFunction(size_t at){
-  auto it=funcs.find(t[at].s);
+ // A qualified function uses the existing block token :: between each segment.
+ // Only a path ending in Fcc_... is a function reference. Do not consume
+ // the block delimiter of IF/WHILE or an ordinary enum-valued expression.
+ bool namespacePart(size_t at)const{
+  if(at>=t.size()||t[at].literal||t[at].s.empty())return false;
+  const string& name=t[at].s;
+  return name[0]>='A'&&name[0]<='Z'&&name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos;
+ }
+ bool functionToken(size_t at){return at<t.size()&&!t[at].literal&&t[at].s.rfind("Fcc_",0)==0;}
+ size_t functionRefEnd(size_t at){
+  if(at>=t.size()||t[at].literal)return at;
+  size_t next=at;
+  while(namespacePart(next)&&!functionToken(next)&&next+2<t.size()&&t[next+1].module==t[at].module&&!t[next+1].literal&&t[next+1].s=="::"){
+   next+=2;
+   if(functionToken(next))return next;
+  }
+  return at;
+ }
+ string functionRefName(size_t at){
+  string name=t[at].s;
+  const size_t end=functionRefEnd(at);
+  for(size_t i=at+2;i<=end;i+=2)name+="::"+t[i].s;
+  return name;
+ }
+ const Func* namedFunction(const string& name,size_t at){
+  auto it=funcs.find(name);
   if(it==funcs.end())return nullptr;
-  require(at);
+  if(!sees(name))unseen(*t[origin.at(name)].module,at);
   return &it->second;
+ }
+ const Func* scopedFunction(const string& name,size_t at){
+  for(string scope=currentNamespace;!scope.empty();){
+   if(const Func* f=namedFunction(scope+"::"+name,at))return f;
+   const size_t parent=scope.rfind("::");
+   scope=parent==string::npos?string():scope.substr(0,parent);
+  }
+  return nullptr;
+ }
+ const Func* findFunction(size_t at){
+  const string name=functionRefName(at);
+  if(name.find("::")==string::npos)if(const Func* f=scopedFunction(name,at))return f;
+  return namedFunction(name,at);
  }
  const EnumValue* findEnumValue(){
   auto it=enumValues.find(t[p].s);
@@ -435,7 +477,7 @@ struct Compiler: Libraries {
  }
  // The spelling shared by types, ENUM values and libraries.
  bool validName(){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION","NAMESPACE","ENSPACE"};
   const string& name=t[p].s;
   return !t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos && !isType() && !reserved.count(name) && name.rfind("Fcc_",0)!=0;
@@ -883,7 +925,7 @@ struct Compiler: Libraries {
   const Func* fn=findFunction(p);
   if(!fn || fn->ty!=V || fn->args.size()!=1 || fn->args.front()!=V)
    err("AKSOLVER requer nome literal de funcao Vector(Vector)");
-  ++p;
+  p=functionRefEnd(p)+1;
   for(Ty expected:{V,D}){
    need(",");size_t start=p;Ty actual=expr();convert(actual,expected,start);checked(expected);
    a.emit({0x50});
@@ -901,7 +943,7 @@ struct Compiler: Libraries {
   const Func* fn=findFunction(p);
   if(!fn || fn->ty!=D || fn->args.size()!=1 || fn->args.front()!=D)
    err({"{0} requer nome literal de funcao Double(Double)",{solving?"AKSOLVER":"AKFLUX"}});
-  ++p;
+  p=functionRefEnd(p)+1;
   for(int i=0;i<(third?3:2);i++){
    need(",");size_t start=p;Ty x=expr();convert(x,D,start);if(solving)guard();else if(tracked)++depth;a.emit({0x50});
   }
@@ -990,7 +1032,7 @@ struct Compiler: Libraries {
    if(isFback(v.ty))f=&fbacks[v.ty-FBACK].sign;
   }else if(!t[p].literal&&t[p].s!="Fcc_MAIN"){
    f=findFunction(p);
-   if(f)++p;
+   if(f)p=functionRefEnd(p)+1;
   }
   if(!f||(!is(",")&&!is(")")))errAt(start,accepted);
   if(!sameSignature(*f,want))errAt(start,{"assinatura incompativel com {0}: esperado {1}, recebido {2}",{kind,signature(want),signature(*f)}});
@@ -1186,7 +1228,20 @@ struct Compiler: Libraries {
     return v.ty;
    }
    Ty ty=address(v);if(!isStruct(ty))readValue(aggregate(v.ty)&&ty==D,v);else if(v.marks||v.ref)localStruct(v);return ty;}
+  if(functionRefEnd(p)>p){
+   const size_t at=p,end=functionRefEnd(p);
+   const string name=functionRefName(p);
+   const Func* f=namedFunction(name,at);
+   if(!f)errAt(at,{"funcao inexistente: {0}",{name}});
+   p=end;ident("Fcc_");need("(");
+   if(f->ty==VOID_RETURN&&!statement)errAt(at,"chamada VOID sem valor: use como instrucao");
+   userCall(*f);return f->ty;
+  }
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");
+   if(const Func* local=scopedFunction(s,fnpos)){
+    if(local->ty==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+    userCall(*local);return local->ty;
+   }
    // Needs no library. With any other argument, or a function of the program
    // with this name, the call follows the usual path.
    if(s=="Fcc_LEN"&&!(funcs.count(s)&&sees(s))&&varToken()&&is(")",1)&&vars.count(t[p].s)&&vars.at(t[p].s).array()){
@@ -1521,10 +1576,10 @@ struct Compiler: Libraries {
   size_t start=p;auto saved=a;auto oldvars=vars;int oldslots=slots;
   try{return stmtImpl();}catch(const SourceError& e){if(errors.size()>=19)throw;errors.push_back(e);a=std::move(saved);vars=std::move(oldvars);slots=oldslots;
    if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
-   p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";"))p++;if(is(";"))p++;if(p==start)throw;return false;
+   p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";")){size_t end=functionRefEnd(p);p=end+1;}if(is(";"))p++;if(p==start)throw;return false;
   }}
  void rejectDeclaration(){
-  static const set<string> words={"IMPORT","IMPORT_LIB","LIB","DEFINITION","ENUM","STRUCT","LIVE","FBACK"};
+  static const set<string> words={"IMPORT","IMPORT_LIB","LIB","DEFINITION","ENUM","STRUCT","LIVE","FBACK","NAMESPACE"};
   if(word(words))err({"{0} antes das funcoes",{is("LIVE")?"LIVE STRUCT":t[p].s}});
  }
  bool stmtImpl(){rejectDeclaration();if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
@@ -1558,10 +1613,10 @@ struct Compiler: Libraries {
    if(it!=vars.end()&&isFback(it->second.ty)){++p;fbackCall(it->second);need(";");return false;}
   }
   if(isType()||varToken()){assignment(false,true);need(";");return false;}
-  if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
+  if(functionToken(p)||functionRefEnd(p)>p){
    const Func* f=findFunction(p);
    if(f&&f->ty==VOID_RETURN){
-    ++p;need("(");userCall(*f);
+    p=functionRefEnd(p)+1;need("(");userCall(*f);
    }else{statement=true;primary();}
    need(";");
    return false;
@@ -1600,9 +1655,56 @@ struct Compiler: Libraries {
  }
  // A library ends in ::ELIB, any other file in <EOF>.
  bool atEnd(){return is("<EOF>")||(!module->library.empty()&&is("::")&&is("ELIB",1));}
- void signatures(){size_t start=p;while(!atEnd()){size_t result=p;Ty ty=returnType();string s=newFunctionName();if(s=="Fcc_MAIN"&&(module->imported||!module->library.empty()))errAt(p-1,module->library.empty()?"arquivo importado nao pode ter Fcc_MAIN":"LIB nao pode ter Fcc_MAIN");unique(p-1);if(s=="Fcc_MAIN"&&aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");if(funcs.count(s)||libraryFunction(s))err("funcao duplicada ou reservada");origin.emplace(s,p-1);vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");if(take("=")){nativeSignature(s,ty,args,result,argAt);funcs.emplace(s,Func{a.label(),ty,args,result,argAt});continue;}need("::");funcs.emplace(s,Func{a.label(),ty,args,result,argAt});while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;need("::");need("EFcc");}
+ void signatures(Module& owner){
+  const size_t start=p;
+  vector<string> scopes;
+  string scope;
+  while(!atEnd()){
+   if(take("NAMESPACE")){
+    // Reserve future class keywords only for namespace names; no class syntax is enabled.
+    static const set<string> classWords={"CLASS","ECLASS","PUBLIC","NEW","EXTENDS","SUPER","VIRT","OVRD","ABSTRACT","FINAL"};
+    const string& candidate=t[p].s;
+    if(!validName()||classWords.count(candidate)||libraryName(candidate)||tableLibrary(candidate)||candidate=="MATH"||candidate=="FILE")
+     err({"nome de {0} invalido ou reservado: {1}",{"NAMESPACE",candidate}});
+    const string name=t[p].s;
+    if(scopes.empty())namespaceRoots.emplace(name,p);
+    scopes.push_back(scope);
+    scope+=(scope.empty()?"":"::")+name;
+    ++p;need("::");continue;
+   }
+   if(is("::")&&is("ENSPACE",1)){
+    if(scopes.empty())err({"esperado '{0}'",{"NAMESPACE"}});
+    scope=scopes.back();scopes.pop_back();p+=2;continue;
+   }
+   const size_t result=p;
+   const Ty ty=returnType();
+   const string bare=newFunctionName();
+   const size_t nameAt=p-1;
+   if(bare=="Fcc_MAIN"){
+    if(!scope.empty())errAt(nameAt,"Fcc_MAIN nao pode estar em NAMESPACE");
+    if(module->imported||!module->library.empty())errAt(nameAt,module->library.empty()?"arquivo importado nao pode ter Fcc_MAIN":"LIB nao pode ter Fcc_MAIN");
+    if(aliases.count(t[result].s))errAt(result,"Int Fcc_MAIN sem argumentos obrigatoria");
+   }
+   const string name=scope.empty()?bare:scope+"::"+bare;
+   unique(nameAt,name);
+   if(funcs.count(name)||(scope.empty()&&libraryFunction(name)))err("funcao duplicada ou reservada");
+   origin.emplace(name,nameAt);
+   vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");
+   owner.functionStarts.push_back(result);
+   functionScopes.emplace(result,scope);
+   if(take("=")){
+    if(!scope.empty())errAt(nameAt,"funcao nativa em NAMESPACE ainda nao suportada");
+    nativeSignature(name,ty,args,result,argAt);
+    funcs.emplace(name,Func{a.label(),ty,args,result,argAt});continue;
+   }
+   need("::");funcs.emplace(name,Func{a.label(),ty,args,result,argAt});
+   while(!is("<EOF>")&&!(is("::")&&is("EFcc",1)))p++;
+   need("::");need("EFcc");
+  }
+  if(!scopes.empty())err({"esperado '{0}'",{"::ENSPACE"}});
   if(!module->library.empty()){need("::");need("ELIB");if(!is("<EOF>"))err("nada pode vir depois de ::ELIB");}
-  p=start;}
+  p=start;
+ }
  // "symbol" or the C prototype "int symbol(double, int n)", which tells int from
  // int64_t and is checked against the akdLang declaration. Returns the symbol.
  string prototype(const string& text,Ty ty,const vector<Ty>& args,vector<bool>& narrow){
@@ -1730,7 +1832,7 @@ struct Compiler: Libraries {
   if(tracked)a.emit({0x0f,0xb6,0x55,0xf8});
   a.emit({0xc9,0xc3});
  }
- void function(){size_t start=p;enter(*t[p].module);temps=depth=0;offsets.clear();locals.clear();retTy=returnType();string s=ident("Fcc_");functionName=s;auto& f=funcs.at(s);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");if(is("=")){nativeFunction(f,start);return;}need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
+ void function(){size_t start=p;enter(*t[p].module);temps=depth=0;offsets.clear();locals.clear();currentNamespace=functionScopes.at(start);retTy=returnType();string s=ident("Fcc_");functionName=currentNamespace.empty()?s:currentNamespace+"::"+s;auto& f=funcs.at(functionName);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");if(is("=")){nativeFunction(f,start);return;}need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
   int at=0; // word of the argument, counted from the first one
   for(size_t i=0;i<params.size();at+=words(f.args[i++])){
    int n=words(f.args[i]),from=16+8*(argWords-at-n);
@@ -1883,8 +1985,9 @@ struct Compiler: Libraries {
    scanLive();definitions();
    if(m->library.empty()&&!m->natives.empty())errAt(m->nativeAt,"IMPORT_LIB de biblioteca compilada so vale em arquivo com LIB");
    m->functions=p;
-   signatures();
+   signatures(*m);
   }
+  for(const auto& root:namespaceRoots)if(origin.count(root.first))errAt(root.second,{"nome de {0} invalido ou reservado: {1}",{"NAMESPACE",root.first}});
   // A library given on the command line is checked in full, then rejected.
   const Module& main=modules.front();
   const bool program=main.library.empty();
@@ -1894,7 +1997,7 @@ struct Compiler: Libraries {
    a.data.push_back({m.source,(m.imported?m.path:sourceName)+'\0'});
   }
   if(program&&funcs.count("Fcc_MAIN")){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();a.jmp(funcs.at("Fcc_MAIN").label);}
-  for(Module* m:order){enter(*m);p=m->functions;while(!atEnd())function();}
+  for(Module* m:order){enter(*m);for(size_t at:m->functionStarts){p=at;function();}}
   if(!program&&!editor)errAt(main.libraryAt,"LIB nao e um programa: use IMPORT_LIB em um arquivo com Fcc_MAIN");
   tracked=true;
   for(size_t i=0;i<pending.size();i++){p=starts.at(pending[i]);function();}
