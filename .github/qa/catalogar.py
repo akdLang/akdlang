@@ -47,7 +47,8 @@ SCENARIOS = {
     495: ('Polimorfismo', 'versão escolhida pelo objeto'), 496: ('Polimorfismo', 'tipos de parâmetros e retornos'), 497: ('Polimorfismo', 'posições na tabela de métodos e hierarquias aleatórias'), 498: ('Polimorfismo', 'chamada da base com SUPER'),
     499: ('Polimorfismo', 'métodos virtuais nos construtores'), 500: ('Polimorfismo', 'classes e métodos abstratos e finais'), 501: ('Polimorfismo', 'ordem de avaliação e objeto NULL'), 502: ('Polimorfismo', 'coletor de memória'),
     503: ('Polimorfismo', 'marcas de underflow na versão executada'), 504: ('Polimorfismo', 'classes de arquivos importados'), 505: ('Polimorfismo', 'usos recusados'), 506: ('Polimorfismo', 'palavras novas como nomes do programa'),
-    507: ('Editor', 'polimorfismo em diagnósticos, sugestões, realce, snippet e depurador'), 508: ('Idiomas', 'mensagens de polimorfismo nos sete idiomas'), 509: ('Polimorfismo', 'contadores do coletor'), 510: ('Polimorfismo', 'métodos recusados junto de outros erros')}
+    507: ('Editor', 'polimorfismo em diagnósticos, sugestões, realce, snippet e depurador'), 508: ('Idiomas', 'mensagens de polimorfismo nos sete idiomas'), 509: ('Polimorfismo', 'contadores do coletor'), 510: ('Polimorfismo', 'métodos recusados junto de outros erros'),
+    511: ('Polimorfismo', 'erro na instrução que cria o objeto'), 512: ('Herança', 'SUPER atrasado no limite de erros e com classe de mesmo nome')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
@@ -209,7 +210,7 @@ for log in RUN:
         elif 'FALHAS textos de terceiros' in label:
             number = 446
         elif label.startswith('PASS FALHAS '):
-            number = 510 if 'polimorfismo' in label else 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else 494 if 'heranca' in label else failure(label)[0]
+            number = 511 if 'instrucao com erro' in label else 512 if 'SUPER atrasado' in label else 510 if 'polimorfismo' in label else 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else 494 if 'heranca' in label else failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
             number = 508 if 'polimorfismo' in label else 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 492 if 'heranca' in label else 446
         elif log == 'editor' and re.search(r'\bE?CLASS |akdLang class$', label):

@@ -499,7 +499,16 @@ struct Compiler: Libraries {
  void misplacedExtends(){
   if(is("EXTENDS")&&!enumValues.count(t[p].s)&&!declares({"DEFINITION","ENUM","STRUCT","CLASS"},true))classErr("EXTENDS apenas depois do nome de uma CLASS");
  }
+ static string capitals(string s){for(char& c:s)c=toupper((unsigned char)c);return s;}
+ // ABSTRACT, FINAL and CLASS, where any of them is not in capital letters.
+ void misspelledClass(){
+  size_t at=p;
+  while(!t[at].literal&&modifiers.count(capitals(t[at].s)))++at;
+  if(at==p||t[at].literal||capitals(t[at].s)!="CLASS")return;
+  for(size_t i=p;i<=at;i++)if(t[i].s!=capitals(t[i].s))classErrAt(i,{"grafia invalida: {0}; use {1}",{t[i].s,capitals(t[i].s)}});
+ }
  void rejectObjectWords(){
+  if(is("SUPER")&&is("(",1)&&derivedConstructor())classErr(superLate); // even if a type has this name
   if(enumValues.count(t[p].s)||declares({"DEFINITION","ENUM","STRUCT"},true))return;
   if(!t[p].literal&&classTypes.count(t[p].s))classErr({"nome de CLASS nao e um valor: {0}; use NEW para criar o objeto",{t[p].s}});
   if(!t[p].literal&&declares({"CLASS"},false))classErr({"CLASS precisa ser declarada antes deste uso: {0}",{t[p].s}});
@@ -510,14 +519,16 @@ struct Compiler: Libraries {
   misplacedExtends();
   if(is("SUPER")){
    if(is(".",1)){const size_t at=p++;superMethod();p=at;return;}
-   if(!derivedConstructor())classErr(superOutside);
-   if(is("(",1))classErr(superLate);
+   if(!derivedConstructor()){
+    const auto self=vars.find("this");
+    if(is("(",1)||self==vars.end()||!hasBase(self->second.ty))classErr(superOutside);
+    ++p;need(".");
+   }
    ++p;need("(");
   }
   thisSpelling();
-  string upper=t[p].s;
-  for(char& c:upper)c=toupper((unsigned char)c);
-  if(modifiers.count(t[p].s)&&is("class",1))classErrAt(p+1,{"grafia invalida: {0}; use {1}",{t[p+1].s,"CLASS"}});
+  misspelledClass();
+  string upper=capitals(t[p].s);
   if(modifiers.count(t[p].s))classErr({upper=="VIRT"||upper=="OVRD"?"{0} apenas em metodo de CLASS":"{0} apenas em CLASS ou metodo de CLASS",{upper}});
   if(upper=="VIRTUAL")upper="VIRT";
   if(upper=="OVERRIDE")upper="OVRD";
@@ -687,7 +698,7 @@ struct Compiler: Libraries {
   if(modifier=="ABSTRACT"){
    while(!is("<EOF>")&&!is(")")&&!is(";")&&!is("::"))++p;
    need(")");
-   if(is("::"))err({"metodo ABSTRACT nao tem corpo: {0}",{own}});
+   if(is("::")&&!is("ECLASS",1))err({"metodo ABSTRACT nao tem corpo: {0}",{own}});
    need(";");
   }else{
   while(!is("<EOF>")&&!(is("::")&&(is("EFcc",1)||is("ECLASS",1))))++p;
@@ -743,6 +754,7 @@ struct Compiler: Libraries {
    "atributo de CLASS repetido: {0}","atributo de CLASS nao aceita array","atributo de CLASS nao aceita valor inicial","limite de 8192 atributos por CLASS excedido"};
   unique(p);
   if(classTypes.count(t[p].s))err({"CLASS duplicada: {0}",{t[p].s}});
+  if(word(modifiers)&&!t[p+1].literal&&isupper((unsigned char)t[p+1].s[0])&&!is("EXTENDS",1)&&(is("::",2)||is("EXTENDS",2)))err({"combinacao invalida de modificadores: {0}",{"CLASS "+t[p].s}});
   const size_t start=p;
   StructType record;
   classWordsAhead(record,words);
@@ -759,6 +771,8 @@ struct Compiler: Libraries {
    const bool constructor=result||(is(record.name)&&is("(",1)),function=constructor||functionToken(p+1);
    if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
    if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
+   if((isType()||instanceName()||is("VOID"))&&!t[p+1].literal&&modifiers.count(t[p+1].s)&&functionToken(p+2))
+    errAt(p+1,{"combinacao invalida de modificadores: {0}",{spelled(before)+(before.empty()?"":" ")+t[p].s+" "+t[p+1].s}});
    if(!isType()&&!instanceName())rejectObjectWords();
    if(!before.empty()&&(constructor||(!function&&!functionToken(p))))errAt(before[0],{"{0} apenas em metodo de CLASS",{t[before[0]].s}});
    if(function){methodDeclaration(record,start,visible,constructor,result,before);continue;}
@@ -1978,7 +1992,7 @@ struct Compiler: Libraries {
  bool reported(const SourceError& e){return any_of(errors.begin(),errors.end(),[&](const SourceError& x){return x.token.module==e.token.module&&x.token.offset==e.token.offset&&x.detail==e.detail;});}
  bool stmt(){if(!recover||compound())return stmtImpl();
   size_t start=p;auto saved=a;auto oldvars=vars;int oldslots=slots;
-  try{return stmtImpl();}catch(const SourceError& e){if(errors.size()>=19)throw;if(!reported(e))errors.push_back(e);a=std::move(saved);vars=std::move(oldvars);slots=oldslots;
+  try{return stmtImpl();}catch(const SourceError& e){if(!reported(e)){if(errors.size()>=19)throw;errors.push_back(e);}a=std::move(saved);vars=std::move(oldvars);slots=oldslots;
    if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";"))p++;if(is(";"))p++;if(p==start)throw;return false;
   }}
@@ -2069,7 +2083,18 @@ struct Compiler: Libraries {
  }
  // A library ends in ::ELIB, any other file in <EOF>.
  bool atEnd(){return is("<EOF>")||(!module->library.empty()&&is("::")&&is("ELIB",1));}
- void parameters(vector<Ty>& args,vector<size_t>& argAt){need("(");if(!is(")"))do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));need(")");}
+ // The names of an abstract method have no body where they are declared.
+ void parameters(vector<Ty>& args,vector<size_t>& argAt,bool abstract=false){
+  set<string> names;
+  need("(");
+  if(!is(")"))do{
+   argAt.push_back(p+is("REF"));
+   const auto [name,ty]=parameter();
+   if(abstract&&!names.insert(name).second)err({"variavel duplicada: {0}",{name}});
+   args.push_back(ty);
+  }while(take(","));
+  need(")");
+ }
  void methodSignatures(){
   for(auto& m:methods)if(t[m.at].module==module){
    p=m.at;
@@ -2078,7 +2103,7 @@ struct Compiler: Libraries {
     ++p;
     Func f{a.label(),ty,{classTypes.at(m.type)},m.at,{m.at}};
     f.method=true;f.slot=m.slot;f.abstract=m.modifier=="ABSTRACT";
-    parameters(f.args,f.argAt);need(f.abstract?";":"::");
+    parameters(f.args,f.argAt,f.abstract);need(f.abstract?";":"::");
     if(m.modifier=="OVRD"){
      const string name=m.name.substr(m.type.size()+1);
      const Method& above=*declaredMethod(record(f.args[0]).base,name);
@@ -2402,6 +2427,8 @@ struct Compiler: Libraries {
   if(program&&funcs.count("Fcc_MAIN")){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();a.jmp(funcs.at("Fcc_MAIN").label);}
   for(Module* m:order){enter(*m);for(auto& own:methods)if(t[own.at].module==m&&own.modifier!="ABSTRACT"){p=own.at;function();}p=m->functions;while(!atEnd())function();}
   if(!program&&!editor)errAt(main.libraryAt,"LIB nao e um programa: use IMPORT_LIB em um arquivo com Fcc_MAIN");
+  // A statement with an error took back the labels of its descriptors.
+  if(!errors.empty())return {};
   tracked=true;
   for(size_t i=0;i<pending.size();i++){p=starts.at(pending[i]);function();}
   emitTables();a.finish();if(dynamic())a.nativeRuntime();return a.b;}

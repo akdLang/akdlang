@@ -159,6 +159,7 @@ O coletor não muda. Em cálculos com callback numérico, a chamada virtual exec
 | Método abstrato com corpo | `metodo ABSTRACT nao tem corpo: Fcc_AREA` |
 | `VIRT`, `OVRD`, `ABSTRACT` ou `FINAL` em atributo ou construtor | `VIRT apenas em metodo de CLASS` |
 | `ABSTRACT` ou `FINAL` em função comum | `FINAL apenas em CLASS ou metodo de CLASS` |
+| Dois parâmetros com o mesmo nome em método abstrato | `variavel duplicada: $VR_X` |
 | `FINAL` em método sem `OVRD` | `FINAL em metodo exige OVRD: Fcc_X` |
 | Palavras repetidas, fora de ordem ou que não combinam | `combinacao invalida de modificadores: VIRT OVRD` |
 | `SUPER.Fcc_X()` de método abstrato | `metodo ABSTRACT nao pode ser chamado com SUPER: Fcc_AREA` |
