@@ -9745,3 +9745,8 @@ PASS: CLASS515/invariancia
 PASS: CLASS515/indice
 PASS: CLASS516/retorno-cientifico
 PASS: CLASS516/heranca-cientifica
+PASS: CLASS517/compartilhado
+PASS: CLASS517/privado
+PASS: CLASS517/imutavel
+PASS: CLASS517/sem-this
+PASS: CLASS517/raiz

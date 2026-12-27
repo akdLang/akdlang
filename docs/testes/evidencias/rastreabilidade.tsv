@@ -10226,3 +10226,8 @@ CEN-515	CT-10224	cenarios/CEN-515.md#ct-10224	qa/object_arrays.py#L20	ampliada.t
 CEN-515	CT-10225	cenarios/CEN-515.md#ct-10225	qa/object_arrays.py#L21	ampliada.txt#L9745	poo-08.jsonl#L7
 CEN-516	CT-10226	cenarios/CEN-516.md#ct-10226	qa/scientific_fields.py#L5	ampliada.txt#L9746	poo-09.jsonl#L1
 CEN-516	CT-10227	cenarios/CEN-516.md#ct-10227	qa/scientific_fields.py#L7	ampliada.txt#L9747	poo-09.jsonl#L2
+CEN-517	CT-10228	cenarios/CEN-517.md#ct-10228	qa/static_members.py#L16	ampliada.txt#L9748	poo-10.jsonl#L1
+CEN-517	CT-10229	cenarios/CEN-517.md#ct-10229	qa/static_members.py#L17	ampliada.txt#L9749	poo-10.jsonl#L2
+CEN-517	CT-10230	cenarios/CEN-517.md#ct-10230	qa/static_members.py#L18	ampliada.txt#L9750	poo-10.jsonl#L3
+CEN-517	CT-10231	cenarios/CEN-517.md#ct-10231	qa/static_members.py#L19	ampliada.txt#L9751	poo-10.jsonl#L4
+CEN-517	CT-10232	cenarios/CEN-517.md#ct-10232	qa/static_members.py#L20	ampliada.txt#L9752	poo-10.jsonl#L5

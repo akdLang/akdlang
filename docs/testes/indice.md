@@ -10230,3 +10230,8 @@
 | [CT-10225](cenarios/CEN-515.md#ct-10225) | CEN-515 | ampliada | indice |
 | [CT-10226](cenarios/CEN-516.md#ct-10226) | CEN-516 | ampliada | retorno-cientifico |
 | [CT-10227](cenarios/CEN-516.md#ct-10227) | CEN-516 | ampliada | heranca-cientifica |
+| [CT-10228](cenarios/CEN-517.md#ct-10228) | CEN-517 | ampliada | compartilhado |
+| [CT-10229](cenarios/CEN-517.md#ct-10229) | CEN-517 | ampliada | privado |
+| [CT-10230](cenarios/CEN-517.md#ct-10230) | CEN-517 | ampliada | imutavel |
+| [CT-10231](cenarios/CEN-517.md#ct-10231) | CEN-517 | ampliada | sem-this |
+| [CT-10232](cenarios/CEN-517.md#ct-10232) | CEN-517 | ampliada | raiz |
