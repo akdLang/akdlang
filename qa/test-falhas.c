@@ -12,7 +12,7 @@ uint64_t ak_jacobi(uint64_t,uint64_t,uint64_t,uint64_t,int64_t),ak_gaussseidel(u
 uint64_t ak_interplin(uint64_t,uint64_t,uint64_t),ak_lagrange(uint64_t,uint64_t,uint64_t);
 Tagged ak_mat_tagged(uint64_t,uint64_t,uint64_t),ak_sci_tagged(uint64_t,uint64_t,uint64_t,uint64_t),ak_interplin_tagged(uint64_t,uint64_t,uint64_t),ak_lagrange_tagged(uint64_t,uint64_t,uint64_t);
 uint64_t ak_live_new(const unsigned char*);void ak_live_null(const char*);
-uint64_t ak_object_new(const unsigned char*);void ak_object_null(const char*);
+uint64_t ak_object_new(const unsigned char*);void ak_object_null(const char*),ak_method_null(const char*);
 void ak_array_new(int64_t,int64_t,uintptr_t,uint64_t*,uint64_t);
 WRAP(void*,malloc,NULL,(size_t n),n)
 WRAP(void*,calloc,NULL,(size_t n,size_t k),n,k)
@@ -77,6 +77,10 @@ static void objects(void){
   for(int i=0;i<100;i++){uint64_t x=OBJECT(one);((uint64_t*)(uintptr_t)x)[1]=x;}
   roots[0]=OBJECT(one);collect();CHECK(((uint64_t*)(uintptr_t)roots[0])[0]==(uintptr_t)one));
  done("objetos de CLASS");
+}
+static void methods(void){
+ STOPS("chamada de metodo em objeto NULL: Fcc_X",ak_method_null("Fcc_X"));
+ done("metodos de CLASS");
 }
 // The marks of lost precision live outside the matrices and share their limit.
 static void marks(void){
@@ -453,6 +457,6 @@ static void algebra(void){
  done("AKTRIX, LU e interpolacao");
 }
 int __wrap_main(void){
- memory();objects();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();
+ memory();objects();methods();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();
  return failures!=0;
 }

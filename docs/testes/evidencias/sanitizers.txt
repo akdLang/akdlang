@@ -138,3 +138,5 @@ PASS IDIOMAS erros de CLASS (115 verificacoes)
 PASS CLASS463 object size marks and cycles
 PASS FALHAS objetos de CLASS (6 verificacoes)
 PASS IDIOMAS erros de objetos (73 verificacoes)
+PASS IDIOMAS erros de metodos (66 verificacoes)
+PASS FALHAS metodos de CLASS (1 verificacoes)

@@ -235,7 +235,7 @@ Int Fcc_MAIN() ::
 
 ## Classes
 
-Object orientation arrives in parts. This version has classes with public attributes, and objects created with `NEW`. Methods, `this`, constructors, `PRIVATE`, inheritance and interfaces are refused with the file and the line.
+Object orientation arrives in parts. This version has classes with public attributes, methods and one constructor, and objects created with `NEW`. `PRIVATE`, inheritance and interfaces are refused with the file and the line.
 
 ```akdlang
 CLASS Person ::
@@ -267,7 +267,39 @@ Bia
 - **`NULL`.** Reading or writing an attribute of `NULL` stops the program with exit code 2 and the line.
 - **Memory.** An object that the program can no longer reach is collected, cycles included. Objects and `LIVE STRUCT` instances share a limit of 64 MiB.
 
-Write `CLASS`, `PUBLIC`, `NEW` and `::ECLASS` in capital letters. Every attribute needs `PUBLIC`, and its type is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md) and [POO-02](../POO-02.md).
+A class can also have methods, which are functions written inside it, and one constructor, which has the name of the class and no return type:
+
+```akdl
+CLASS Account ::
+    PUBLIC Str $VR_OWNER;
+    PUBLIC Double $VR_BALANCE;
+
+    PUBLIC Account(Str $VR_NAME, Double $VR_START) ::
+        this.$VR_OWNER = $VR_NAME;
+        this.$VR_BALANCE = $VR_START;
+    ::EFcc
+
+    PUBLIC VOID Fcc_DEPOSIT(Double $VR_VALUE) ::
+        this.$VR_BALANCE += $VR_VALUE;
+    ::EFcc
+::ECLASS
+
+Int Fcc_MAIN() ::
+    Account $VR_A = NEW Account("Ana", 100);
+    $VR_A.Fcc_DEPOSIT(50);
+    Psh >> $VR_A.$VR_OWNER >> " " >> $VR_A.$VR_BALANCE \L;
+    ret 0;
+::EFcc
+```
+```output
+Ana 150
+```
+
+- **`this`** is the object of the call, only inside a method or constructor. An attribute is always written `this.$VR_X`, and another method `this.Fcc_X()`. `this` cannot be assigned.
+- **Calls** start from a variable or from `this`. `NEW Account("Ana", 0).Fcc_X()` and `$VR_A.Fcc_X().Fcc_Y()` are rejected. Calling a method of `NULL` stops the program with exit code 2 and the line.
+- **Constructor.** `NEW` creates the object with the default values and then runs it. A class without a constructor takes no arguments.
+
+Write `CLASS`, `PUBLIC`, `NEW` and `::ECLASS` in capital letters. Every attribute, method and constructor needs `PUBLIC`, and the type of an attribute is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md), [POO-02](../POO-02.md) and [POO-03](../POO-03.md).
 
 ## Checks
 

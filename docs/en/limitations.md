@@ -8,7 +8,7 @@ The published version is an alpha pre-release. The project is in beta testing; d
 
 **Language**
 
-- Objects have public attributes only. There are [no methods, constructors, `PRIVATE` or inheritance yet](language.md#classes), and no arrays of objects.
+- Every attribute and method is public. There is [no `PRIVATE`, inheritance or method overloading yet](language.md#classes), and no arrays of objects.
 
 **Platform**
 

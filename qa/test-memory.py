@@ -82,6 +82,19 @@ add('objeto_lista_200000','Obj $VR_L; Int $VR_I=0; WHILE $VR_I<200000 :: Obj $VR
 libs='CLASS G :: '+' '.join(f'PUBLIC Int $VR_F{i};' for i in range(8191))+' PUBLIC G $VR_P; ::ECLASS\n'
 add('objeto_limite','G $VR_L; Int $VR_I=0; WHILE $VR_I<1000 :: G $VR_A=NEW G(); $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria de objetos excedido')
 add('objeto_limite_simultaneo','Int $VR_I=0; WHILE $VR_I<5000 :: G $VR_A=NEW G(); $VR_A.$VR_P=$VR_A; $VR_I++; ::EWHILE Psh >> $VR_I \\L;','5000\n',limit=32,reclaimed=4900)
+# Methods and constructors: this keeps the object only during the call.
+libs=('CLASS Obj :: PUBLIC Int $VR_V; PUBLIC Obj $VR_P; PUBLIC Str $VR_S; PUBLIC Obj(Str $VR_X) :: this.$VR_S=$VR_X; ::EFcc '
+      'PUBLIC VOID Fcc_MAIS() :: this.$VR_V++; ::EFcc PUBLIC VOID Fcc_LIGA(Obj $VR_O) :: this.$VR_P=$VR_O; $VR_O.$VR_P=this; ::EFcc '
+      'PUBLIC Obj Fcc_FILHO() :: Obj $VR_X=NEW Obj("c"); $VR_X.Fcc_LIGA(this); ret $VR_X; ::EFcc ::ECLASS\n')
+for name,body,objects in [
+    ('construtor','Obj $VR_A=NEW Obj("a"+"b");',2),
+    ('this','Obj $VR_A=NEW Obj("a"); $VR_A.Fcc_MAIS();',1),
+    ('ciclo','Obj $VR_A=NEW Obj("a"); Obj $VR_B=NEW Obj("b"); $VR_A.Fcc_LIGA($VR_B);',2),
+    ('retorno','Obj $VR_A=NEW Obj("a"); $VR_A=$VR_A.Fcc_FILHO();',2)]:
+    add('metodo_abandono_'+name,'Fcc_F(); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F() :: '+body+' ::EFcc',objects=objects+1,alive=1)
+add('metodo_chamada_sem_alocacao','Obj $VR_A=NEW Obj("a"); Int $VR_I; FOR $VR_I=0; $VR_I<1000; $VR_I++ :: $VR_A.Fcc_MAIS(); ::EFOR Psh >> $VR_A.$VR_V \\L;','1000\n',objects=1,alive=1)
+add('metodo_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F($VR_I); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
+    'VOID Fcc_F(Int $VR_N) :: Obj $VR_A=NEW Obj(Str($VR_N)); $VR_A=$VR_A.Fcc_FILHO(); ::EFcc',limit=32,reclaimed=299000)
 libs=''
 add('array_laco_10000','Int $VR_N=8192; Int $VR_I=0; WHILE $VR_I<10000 :: Double $VR_A[$VR_N]; $VR_A[8191]=9; $VR_I++; ::EWHILE Psh >> $VR_A[8191] \\L;','9\n',limit=32,reclaimed=9900)
 add('array_abandono','Fcc_F(3); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F(Int $VR_N) :: Int $VR_A[$VR_N]; Double $VR_B[$VR_N][2]; $VR_A[2]=1; $VR_B[2][1]=1; ::EFcc',objects=3,alive=1)

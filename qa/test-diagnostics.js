@@ -104,7 +104,7 @@ cases.push(
  ['OBJECT printed',pessoa+program(ana+'Psh >> $VR_P;'),'AKD318',';'],
  ['OBJECT of a type that is not a class',pessoa+program('Pessoa $VR_P = NEW Int();'),'AKD318','Int'],
  ['OBJECT without parentheses',pessoa+program('Pessoa $VR_P = NEW Pessoa;'),'AKD318','Pessoa'],
- ['OBJECT with arguments',pessoa+program('Pessoa $VR_P = NEW Pessoa("a");'),'AKD318','"a"'],
+ ['OBJECT with arguments',pessoa+program('Pessoa $VR_P = NEW Pessoa("a");'),'AKD201','"a"'],
  ['OBJECT not stored',pessoa+program('NEW Pessoa();'),'AKD318','NEW'],
  ['OBJECT without NEW',pessoa+program('Pessoa $VR_P = Pessoa();'),'AKD318','Pessoa'],
  ['OBJECT attribute of NEW',pessoa+program('Psh >> NEW Pessoa().$VR_IDADE;'),'AKD318','.'],
@@ -112,6 +112,23 @@ cases.push(
  ['OBJECT to Int',pessoa+program(ana+'Int $VR_I=$VR_P;'),'AKD304','$VR_P'],
  ['OBJECT semicolon',pessoa+program('Pessoa $VR_P = NEW Pessoa()'),'AKD201','',';'],
  ['OBJECT NEW as a DEFINITION name','DEFINITION NEW = Int;\n'+program(''),'AKD199','NEW'],
+);
+const conta='CLASS Conta ::\n PUBLIC Int $VR_N; /* ação 😀 */ PUBLIC Conta(Int $VR_X) :: this.$VR_N=$VR_X; ::EFcc\n PUBLIC Int Fcc_N() :: ret this.$VR_N; ::EFcc\n::ECLASS\n';
+const nova='Conta $VR_C = NEW Conta(1); ';
+cases.push(
+ ['METHOD valid',conta+program(nova+'Psh >> $VR_C.Fcc_N(); $VR_C.Fcc_N();'),null],
+ ['METHOD unknown',conta+program(nova+'Psh >> "ação" >> $VR_C.Fcc_X();'),'AKD318','Fcc_X'],
+ ['METHOD without PUBLIC',conta.replace('PUBLIC Int Fcc_N','Int Fcc_N')+program(''),'AKD318','Fcc_N'],
+ ['METHOD repeated',conta.replace('PUBLIC Int $VR_N;','PUBLIC Int $VR_N; PUBLIC VOID Fcc_N() :: ::EFcc')+program(''),'AKD318','Fcc_N'],
+ ['METHOD of NEW',conta+program('Psh >> NEW Conta(1).Fcc_N();'),'AKD318','.'],
+ ['METHOD of an Int',conta+program('Int $VR_I; $VR_I.Fcc_N();'),'AKD318','Fcc_N'],
+ ['METHOD as FBACK','FBACK Int Acao();\n'+conta+'VOID Fcc_F(Acao $VR_F) :: ::EFcc\n'+program(nova+'Fcc_F($VR_C.Fcc_N);'),'AKD318','Fcc_N'],
+ ['METHOD this in a function',conta+program('Psh >> "ação"; this.$VR_N=1;'),'AKD318','this'],
+ ['METHOD this assigned',conta.replace('this.$VR_N=$VR_X','this=NULL')+program(''),'AKD318','this'],
+ ['METHOD this spelling',conta.replace('ret this','ret THIS')+program(''),'AKD318','THIS'],
+ ['METHOD constructor with a type',conta.replace('PUBLIC Conta(','PUBLIC VOID Conta(')+program(''),'AKD318','Conta'],
+ ['METHOD argument type',conta+program('Conta $VR_C = NEW Conta("ação");'),'AKD304','"ação"'],
+ ['METHOD body semicolon',conta.replace('ret this.$VR_N;','ret this.$VR_N')+program(''),'AKD201','',';'],
 );
 const recebe='VOID Fcc_F(Int $VR_X[]) :: ::EFcc\n';
 cases.push(

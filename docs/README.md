@@ -23,6 +23,7 @@ The language is **akdLang Standard Edition (SE)**. The [English user manual](en/
 | [DECLARACOES-MULTIPLAS.md](DECLARACOES-MULTIPLAS.md) | Local scalar declaration grammar and acceptance tests |
 | [POO-01.md](POO-01.md) | Object orientation, part 1: `CLASS` with public attributes |
 | [POO-02.md](POO-02.md) | Object orientation, part 2: `NEW`, references and the life cycle of objects |
+| [POO-03.md](POO-03.md) | Object orientation, part 3: methods, `this` and constructors |
 | [REVIEW-BETA.md](REVIEW-BETA.md) | Proposed syntax and organization review before the official release |
 | [PUBLICACAO.md](PUBLICACAO.md) | Release process |
 | [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md) | Candidate release notes and acceptance checklist |
