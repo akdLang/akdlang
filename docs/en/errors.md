@@ -285,6 +285,8 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C239 | statistics |
 | C241 | source file must use the .akdl extension: {0} |
 | C240 | tests and quality reports |
+| C305 | Fcc_MAIN cannot be declared inside a NAMESPACE |
+| C306 | native functions inside a NAMESPACE are not supported yet |
 
 ## Running program and libraries
 

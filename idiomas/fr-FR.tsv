@@ -743,3 +743,5 @@ C240	tests et rapports de qualité
 R502	texte invalide ou trop long
 R503	limite de cas dépassée
 R504	nom de cas dupliqué
+C305	Fcc_MAIN ne peut pas être déclarée dans NAMESPACE
+C306	les fonctions natives dans NAMESPACE ne sont pas encore prises en charge

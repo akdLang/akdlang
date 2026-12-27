@@ -743,3 +743,5 @@ C240	tests and quality reports
 R502	invalid or excessively long text
 R503	test case limit exceeded
 R504	duplicate test case name
+C305	Fcc_MAIN cannot be declared inside a NAMESPACE
+C306	native functions inside a NAMESPACE are not supported yet

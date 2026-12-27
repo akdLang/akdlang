@@ -1,0 +1,17 @@
+IMPORT_LIB "stock.akdl";
+IMPORT_LIB "pos.akdl";
+
+NAMESPACE SUPERMARKET ::
+    NAMESPACE ORDERS ::
+        Int Fcc_TOTAL(Int $VR_QTY) ::
+            ret STOCK::Fcc_VALIDATE($VR_QTY) + POS::Fcc_VALIDATE($VR_QTY);
+        ::EFcc
+    ::ENSPACE
+::ENSPACE
+
+Int Fcc_MAIN() ::
+    Psh >> STOCK::Fcc_VALIDATE(5) \L;
+    Psh >> POS::Fcc_VALIDATE(5) \L;
+    Psh >> SUPERMARKET::ORDERS::Fcc_TOTAL(5) \L;
+    ret 0;
+::EFcc
