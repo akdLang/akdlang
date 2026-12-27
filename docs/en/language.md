@@ -235,7 +235,7 @@ Int Fcc_MAIN() ::
 
 ## Classes
 
-Object orientation arrives in parts. This version has classes with public attributes, methods and one constructor, and objects created with `NEW`. `PRIVATE`, inheritance and interfaces are refused with the file and the line.
+Object orientation arrives in parts. This version has classes with public attributes, methods and one constructor, single inheritance, and objects created with `NEW`. `PRIVATE`, `VIRT`, `OVRD` and interfaces are refused with the file and the line.
 
 ```akdlang
 CLASS Person ::
@@ -299,7 +299,52 @@ Ana 150
 - **Calls** start from a variable or from `this`. `NEW Account("Ana", 0).Fcc_X()` and `$VR_A.Fcc_X().Fcc_Y()` are rejected. Calling a method of `NULL` stops the program with exit code 2 and the line.
 - **Constructor.** `NEW` creates the object with the default values and then runs it. A class without a constructor takes no arguments.
 
-Write `CLASS`, `PUBLIC`, `NEW` and `::ECLASS` in capital letters. Every attribute, method and constructor needs `PUBLIC`, and the type of an attribute is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md), [POO-02](../POO-02.md) and [POO-03](../POO-03.md).
+`EXTENDS` names the base of a class. The derived class has the attributes and methods of the base, and adds its own:
+
+```akdlang
+CLASS Person ::
+    PUBLIC Str $VR_NAME;
+
+    PUBLIC Person(Str $VR_N) ::
+        this.$VR_NAME = $VR_N;
+    ::EFcc
+
+    PUBLIC VOID Fcc_GREET() ::
+        Psh >> "Hi, " >> this.$VR_NAME \L;
+    ::EFcc
+::ECLASS
+
+CLASS Student EXTENDS Person ::
+    PUBLIC Str $VR_COURSE;
+
+    PUBLIC Student(Str $VR_N, Str $VR_C) ::
+        SUPER($VR_N);
+        this.$VR_COURSE = $VR_C;
+    ::EFcc
+::ECLASS
+
+VOID Fcc_WELCOME(Person $VR_P) ::
+    $VR_P.Fcc_GREET();
+::EFcc
+
+Int Fcc_MAIN() ::
+    Student $VR_A = NEW Student("Ana", "Physics");
+    Fcc_WELCOME($VR_A);
+    Psh >> $VR_A.$VR_NAME >> " " >> $VR_A.$VR_COURSE \L;
+    ret 0;
+::EFcc
+```
+```output
+Hi, Ana
+Ana Physics
+```
+
+- **Base.** A class has one base, declared before it, in the same file or in one that it imports. The base can have its own base.
+- **Names.** A derived class cannot repeat the name of an inherited attribute or method.
+- **Compatibility.** An object of the derived class is accepted where one of an ancestor is expected, without a copy. The opposite is rejected, and `REF` requires the same class.
+- **`SUPER(...)`** runs the constructor of the base, as the first statement of the constructor. It can be left out when the base needs no arguments.
+
+Write `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` and `::ECLASS` in capital letters. Every attribute, method and constructor needs `PUBLIC`, and the type of an attribute is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md) and [POO-05](../POO-05.md).
 
 ## Checks
 

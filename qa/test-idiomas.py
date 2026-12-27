@@ -390,5 +390,32 @@ for code in LANGUAGES:
 check('exemplo de metodos nos 7 idiomas', same(ROOT/'examples/poo/metodos.akdl')[1], (1, 1))
 check('exemplo de metodos', compiler('exec', ROOT/'examples/poo/metodos.akdl')[:2], (0, '1 0\nAna: 70\nBia: 50\n'))
 group('erros de metodos')
+
+# Inheritance: the messages of EXTENDS and SUPER
+PARENT = 'CLASS P :: PUBLIC Int $VR_N; PUBLIC P(Int $VR_X) :: ::EFcc PUBLIC VOID Fcc_A() :: ::EFcc ::ECLASS\n'
+INHERITANCE = [
+    ('\nCLASS Q EXTENDS Int :: ::ECLASS', 2, 'EXTENDS requer uma CLASS, recebido {0}', ['Int']),
+    ('\nCLASS Q EXTENDS P :: ::ECLASS\n'+PARENT, 2, 'CLASS base precisa ser declarada antes: {0}', ['P']),
+    (PARENT+'CLASS Q EXTENDS P, P :: ::ECLASS', 2, 'CLASS aceita uma so base: {0}', ['Q']),
+    (PARENT+'CLASS Q EXTENDS P ::\n PUBLIC Int $VR_N;\n::ECLASS', 3, 'atributo ja existe na base {0}: {1}', ['P', '$VR_N']),
+    (PARENT+'CLASS Q EXTENDS P ::\n PUBLIC VOID Fcc_A() :: ::EFcc\n::ECLASS', 3, 'metodo ja existe na base {0}: {1}', ['P', 'Fcc_A']),
+    ('CLASS Q ::\n PUBLIC Q() :: SUPER(); ::EFcc\n::ECLASS', 2, 'SUPER apenas em construtor de CLASS com EXTENDS', []),
+    (PARENT+'CLASS Q EXTENDS P ::\n PUBLIC Q() :: SUPER(1);\n SUPER(1); ::EFcc\n::ECLASS', 4, 'SUPER precisa ser a primeira instrucao do construtor', []),
+    (PARENT+'CLASS Q EXTENDS P :: ::ECLASS', 2, 'construtor da base {0} exige argumentos: use SUPER(...) no construtor de {1}', ['P', 'Q']),
+    ('CLASS Q ::\n EXTENDS P;\n::ECLASS', 2, 'EXTENDS apenas depois do nome de uma CLASS', []),
+]
+check('todas as mensagens de heranca', {IDS['C', m] for _, _, m, _ in INHERITANCE}, {f'C{n}' for n in range(280, 289)})
+for i, (header, line, message, arguments) in enumerate(INHERITANCE):
+    p = write(f'heranca/{i}.akdl', header+'\n'+main(''))
+    for code in LANGUAGES:
+        text = TEXTS[code][IDS['C', message]]
+        for n, x in enumerate(arguments):
+            text = text.replace(f'{{{n}}}', x)
+        where = f'{p}: ' + TEXTS[code]['C001'].replace('{0}', str(line)).replace('{1}', text)
+        rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
+        check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
+check('exemplo de heranca nos 7 idiomas', same(ROOT/'examples/poo/heranca.akdl')[1], (1, 1))
+check('exemplo de heranca', compiler('exec', ROOT/'examples/poo/heranca.akdl')[:2], (0, 'Ana: 150\nBia: 20\n200 1\n'))
+group('erros de heranca')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)

@@ -1,0 +1,47 @@
+/* POO-05: herança simples. EXTENDS indica a base, e SUPER chama o construtor dela. */
+CLASS Conta ::
+    PUBLIC Str $VR_TITULAR;
+    PUBLIC Double $VR_SALDO;
+
+    PUBLIC Conta(Str $VR_NOME, Double $VR_INICIAL) ::
+        this.$VR_TITULAR = $VR_NOME;
+        this.$VR_SALDO = $VR_INICIAL;
+    ::EFcc
+
+    PUBLIC VOID Fcc_DEPOSITAR(Double $VR_VALOR) ::
+        this.$VR_SALDO += $VR_VALOR;
+    ::EFcc
+::ECLASS
+
+CLASS Poupanca EXTENDS Conta ::
+    PUBLIC Double $VR_TAXA;
+
+    PUBLIC Poupanca(Str $VR_NOME, Double $VR_INICIAL, Double $VR_JUROS) ::
+        // SUPER é a primeira instrução: a parte da base fica pronta antes.
+        SUPER($VR_NOME, $VR_INICIAL);
+        this.$VR_TAXA = $VR_JUROS;
+    ::EFcc
+
+    PUBLIC VOID Fcc_RENDER() ::
+        // Atributos e métodos herdados são usados como os próprios.
+        this.Fcc_DEPOSITAR(this.$VR_SALDO * this.$VR_TAXA);
+    ::EFcc
+::ECLASS
+
+// Recebe uma Conta ou qualquer classe derivada dela.
+VOID Fcc_MOSTRAR(Conta $VR_C) ::
+    Psh >> $VR_C.$VR_TITULAR >> ": " >> $VR_C.$VR_SALDO \L;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Poupanca $VR_ANA = NEW Poupanca("Ana", 100, 0.5);
+    $VR_ANA.Fcc_RENDER();
+    Fcc_MOSTRAR($VR_ANA);
+    Fcc_MOSTRAR(NEW Conta("Bia", 20));
+
+    // As duas variáveis indicam o mesmo objeto.
+    Conta $VR_MESMA = $VR_ANA;
+    $VR_MESMA.Fcc_DEPOSITAR(50);
+    Psh >> $VR_ANA.$VR_SALDO >> " " >> ($VR_MESMA == $VR_ANA) \L;
+    ret 0;
+::EFcc

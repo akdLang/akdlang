@@ -2,7 +2,7 @@
 
 **Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-01](POO-01.md), que só declara classes. Esta parte cria objetos, lê e escreve atributos e entrega a memória ao coletor. Exemplo completo: [objetos.akdl](../examples/poo/objetos.akdl). Testes: [evidências](testes/poo-02.md).
 
-> **Atualização:** a [POO-03](POO-03.md) implementou métodos, `this` e construtores, que podem receber os argumentos de `NEW`. O que este documento diz sobre esses pontos vale para a versão da POO-02.
+> **Atualização:** a [POO-03](POO-03.md) implementou métodos, `this` e construtores, que podem receber os argumentos de `NEW`. O que este documento diz sobre esses pontos vale para a versão da POO-02. A [POO-05](POO-05.md) implementou a herança: um objeto de uma classe derivada serve onde se espera uma ancestral.
 
 ```akdl
 CLASS Pessoa ::

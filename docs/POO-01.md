@@ -11,7 +11,7 @@ CLASS Pessoa ::
 
 [Exemplo executável](../examples/poo/pessoa.akdl) · [Validação](testes/poo-01.md) · [Testes](../qa/classes.py)
 
-> **Atualização:** a [POO-02](POO-02.md) implementou `NEW`, que passou a ser reservada, e aceitou a classe como tipo. O que este documento diz sobre esses dois pontos vale para a versão da POO-01. A [POO-03](POO-03.md) implementou métodos, `this` e construtores: os erros que os recusavam saíram, e a classe pode ter só métodos.
+> **Atualização:** a [POO-02](POO-02.md) implementou `NEW`, que passou a ser reservada, e aceitou a classe como tipo. O que este documento diz sobre esses dois pontos vale para a versão da POO-01. A [POO-03](POO-03.md) implementou métodos, `this` e construtores: os erros que os recusavam saíram, e a classe pode ter só métodos. A [POO-05](POO-05.md) implementou `EXTENDS`.
 
 ## Regras aprovadas
 

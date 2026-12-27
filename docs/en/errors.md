@@ -36,7 +36,7 @@ The extension groups the compilation errors under these codes.
 | AKD315 | Semantics | Write REF in the parameter and in the call: VOID Fcc_F(REF Int $VR_X) and Fcc_F(REF $VR_A). The argument is a variable, a field or an array element, not an expression. A whole array is already shared, without REF. |
 | AKD316 | Semantics | Declare FBACK Type Name(parameters); before the functions and use Name only in a parameter. Pass the name of a function with the same signature, without quotes or parentheses. The parameter can only be called or passed on. |
 | AKD317 | Modules | The path is relative to the folder of this file. Use IMPORT for ordinary source and IMPORT_LIB for a file with LIB. Each file imports directly what it uses, without cycles or repeated names. |
-| AKD318 | Semantics | Declare CLASS before the functions and close with ::ECLASS. Each attribute, method or constructor starts with PUBLIC: PUBLIC Type $VR_NAME; or PUBLIC Type Fcc_NAME() :: ... ::EFcc. Create the object with Name $VR_A = NEW Name(); and use $VR_A.$VR_NAME and $VR_A.Fcc_NAME(). In a method, use this. PRIVATE, inheritance and interfaces come later. |
+| AKD318 | Semantics | Declare CLASS before the functions and close with ::ECLASS. Each attribute, method or constructor starts with PUBLIC: PUBLIC Type $VR_NAME; or PUBLIC Type Fcc_NAME() :: ... ::EFcc. Create the object with Name $VR_A = NEW Name(); and use $VR_A.$VR_NAME and $VR_A.Fcc_NAME(). In a method, use this. To inherit, use CLASS Name EXTENDS Base and start the constructor with SUPER(...). PRIVATE, VIRT and interfaces come later. |
 | AKD900 | Editor | The compiler could not be run. |
 
 ## Compiler
@@ -318,6 +318,15 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C277 | a method call requires an object of a CLASS, got {0} |
 | C278 | {0} has no method {1} |
 | C279 | to call a method, store the object in a variable first |
+| C280 | EXTENDS requires a CLASS, got {0} |
+| C281 | declare the base CLASS first: {0} |
+| C282 | a CLASS has only one base: {0} |
+| C283 | the base {0} already has this attribute: {1} |
+| C284 | the base {0} already has this method: {1} |
+| C285 | SUPER is only for the constructor of a CLASS with EXTENDS |
+| C286 | SUPER must be the first statement of the constructor |
+| C287 | the constructor of the base {0} requires arguments: use SUPER(...) in the constructor of {1} |
+| C288 | EXTENDS goes only after the name of a CLASS |
 
 ## Running program and libraries
 

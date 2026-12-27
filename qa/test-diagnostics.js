@@ -130,6 +130,22 @@ cases.push(
  ['METHOD argument type',conta+program('Conta $VR_C = NEW Conta("ação");'),'AKD304','"ação"'],
  ['METHOD body semicolon',conta.replace('ret this.$VR_N;','ret this.$VR_N')+program(''),'AKD201','',';'],
 );
+const filha=conta+'CLASS Filha EXTENDS Conta :: PUBLIC Int $VR_M; /* ação 😀 */ PUBLIC Filha() :: SUPER(1); this.$VR_M=2; ::EFcc\n::ECLASS\n';
+cases.push(
+ ['INHERIT valid',filha+program('Conta $VR_C = NEW Filha(); Psh >> $VR_C.Fcc_N();'),null],
+ ['INHERIT base that is not a class','/* ação */ CLASS B EXTENDS Int :: ::ECLASS\n'+program(''),'AKD318','Int'],
+ ['INHERIT base declared later','CLASS B EXTENDS C :: ::ECLASS\nCLASS C :: PUBLIC Int $VR_N; ::ECLASS\n'+program(''),'AKD318','C'],
+ ['INHERIT two bases',filha.replace('EXTENDS Conta','EXTENDS Conta, Conta')+program(''),'AKD318',','],
+ ['INHERIT repeated attribute',filha.replace('PUBLIC Int $VR_M;','PUBLIC Int $VR_M; PUBLIC Str $VR_N;')+program(''),'AKD318','$VR_N'],
+ ['INHERIT repeated method',filha.replace('PUBLIC Int $VR_M;','PUBLIC Int $VR_M; PUBLIC VOID Fcc_N() :: ::EFcc')+program(''),'AKD318','Fcc_N'],
+ ['INHERIT without SUPER',filha.replace('SUPER(1); ','')+program(''),'AKD318','Filha'],
+ ['INHERIT late SUPER',filha.replace('SUPER(1); this.$VR_M=2;','this.$VR_M=2; SUPER(1);')+program(''),'AKD318','SUPER'],
+ ['INHERIT SUPER in a function',conta+program('Psh >> "ação"; SUPER(1);'),'AKD318','SUPER'],
+ ['INHERIT spelling',filha.replace('EXTENDS','extends')+program(''),'AKD318','extends'],
+ ['INHERIT misplaced EXTENDS',conta.replace('PUBLIC Int $VR_N;','EXTENDS Conta;')+program(''),'AKD318','EXTENDS'],
+ ['INHERIT ancestor to derived',filha+program('Conta $VR_C; Filha $VR_F = $VR_C;'),'AKD304','$VR_C'],
+ ['INHERIT SUPER argument type',filha.replace('SUPER(1)','SUPER("ação")')+program(''),'AKD304','"ação"'],
+);
 const recebe='VOID Fcc_F(Int $VR_X[]) :: ::EFcc\n';
 cases.push(
  ['ARRAY valid',recebe+program('Int $VR_N=2; Int $VR_A[$VR_N]; Double $VR_M[3][4]; Fcc_F($VR_A); Psh >> "ação" >> Fcc_LEN($VR_M);'),null],

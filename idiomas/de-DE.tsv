@@ -772,6 +772,15 @@ C276	eine Methode kann nicht als FBACK übergeben werden: {0}
 C277	ein Methodenaufruf erfordert ein Objekt einer CLASS, erhalten {0}
 C278	{0} hat keine Methode {1}
 C279	ein Methodenaufruf erfordert eine Variable oder this
+C280	EXTENDS erfordert eine CLASS, erhalten {0}
+C281	die Basis-CLASS muss vorher deklariert werden: {0}
+C282	eine CLASS hat nur eine Basis: {0}
+C283	das Attribut existiert bereits in der Basis {0}: {1}
+C284	die Methode existiert bereits in der Basis {0}: {1}
+C285	SUPER nur im Konstruktor einer CLASS mit EXTENDS
+C286	SUPER muss die erste Anweisung des Konstruktors sein
+C287	der Konstruktor der Basis {0} erfordert Argumente: SUPER(...) im Konstruktor von {1} verwenden
+C288	EXTENDS nur nach dem Namen einer CLASS
 R502	ungültiger oder zu langer Text
 R503	Testfallgrenze überschritten
 R504	doppelter Testfallname

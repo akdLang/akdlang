@@ -772,6 +772,15 @@ C276	a method cannot be passed as FBACK: {0}
 C277	a method call requires an object of a CLASS, got {0}
 C278	{0} has no method {1}
 C279	to call a method, store the object in a variable first
+C280	EXTENDS requires a CLASS, got {0}
+C281	declare the base CLASS first: {0}
+C282	a CLASS has only one base: {0}
+C283	the base {0} already has this attribute: {1}
+C284	the base {0} already has this method: {1}
+C285	SUPER is only for the constructor of a CLASS with EXTENDS
+C286	SUPER must be the first statement of the constructor
+C287	the constructor of the base {0} requires arguments: use SUPER(...) in the constructor of {1}
+C288	EXTENDS goes only after the name of a CLASS
 R502	invalid or excessively long text
 R503	test case limit exceeded
 R504	duplicate test case name

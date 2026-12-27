@@ -95,6 +95,19 @@ for name,body,objects in [
 add('metodo_chamada_sem_alocacao','Obj $VR_A=NEW Obj("a"); Int $VR_I; FOR $VR_I=0; $VR_I<1000; $VR_I++ :: $VR_A.Fcc_MAIS(); ::EFOR Psh >> $VR_A.$VR_V \\L;','1000\n',objects=1,alive=1)
 add('metodo_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F($VR_I); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
     'VOID Fcc_F(Int $VR_N) :: Obj $VR_A=NEW Obj(Str($VR_N)); $VR_A=$VR_A.Fcc_FILHO(); ::EFcc',limit=32,reclaimed=299000)
+# Inheritance: references in the block of the base and in that of the derived CLASS.
+libs=('CLASS Base :: PUBLIC Str $VR_S; PUBLIC Base $VR_P; PUBLIC Base(Str $VR_X) :: this.$VR_S=$VR_X; ::EFcc ::ECLASS\n'
+      'CLASS Filha EXTENDS Base :: '+' '.join(f'PUBLIC Int $VR_K{i};' for i in range(8))+' PUBLIC Str $VR_T; PUBLIC Base $VR_Q; PUBLIC Filha(Str $VR_X) :: SUPER($VR_X); this.$VR_T=$VR_X+"t"; ::EFcc ::ECLASS\n')
+for name,body,objects in [
+    ('construtores','Filha $VR_A=NEW Filha("a");',2),
+    ('como_ancestral','Base $VR_A=NEW Filha("a"); $VR_A=NEW Base("b");',3),
+    ('ciclo','Filha $VR_A=NEW Filha("a"); Base $VR_B=NEW Base("b"); $VR_A.$VR_Q=$VR_B; $VR_B.$VR_P=$VR_A;',3)]:
+    add('heranca_abandono_'+name,'Fcc_F(); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F() :: '+body+' ::EFcc',objects=objects+1,alive=1)
+add('heranca_vivos','Base $VR_A=NEW Filha("a"); $VR_A.$VR_P=NEW Filha("b"); Str $VR_Z="y"+"z"; Psh >> $VR_A.$VR_S >> $VR_A.$VR_P.$VR_S \\L;','ab\n',objects=5,alive=5)
+add('heranca_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F(Str($VR_I)); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
+    'VOID Fcc_F(Str $VR_N) :: Filha $VR_A=NEW Filha($VR_N); Filha $VR_B=NEW Filha($VR_N); $VR_A.$VR_Q=$VR_B; $VR_B.$VR_P=$VR_A; ::EFcc',limit=32,reclaimed=499000)
+libs=('CLASS G :: '+' '.join(f'PUBLIC Int $VR_F{i};' for i in range(4000))+' PUBLIC G $VR_P; ::ECLASS\nCLASS H EXTENDS G :: '+' '.join(f'PUBLIC Int $VR_H{i};' for i in range(4191))+' ::ECLASS\n')
+add('heranca_limite','H $VR_L; Int $VR_I=0; WHILE $VR_I<1000 :: H $VR_A=NEW H(); $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria de objetos excedido')
 libs=''
 add('array_laco_10000','Int $VR_N=8192; Int $VR_I=0; WHILE $VR_I<10000 :: Double $VR_A[$VR_N]; $VR_A[8191]=9; $VR_I++; ::EWHILE Psh >> $VR_A[8191] \\L;','9\n',limit=32,reclaimed=9900)
 add('array_abandono','Fcc_F(3); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F(Int $VR_N) :: Int $VR_A[$VR_N]; Double $VR_B[$VR_N][2]; $VR_A[2]=1; $VR_B[2][1]=1; ::EFcc',objects=3,alive=1)

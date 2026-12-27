@@ -1,6 +1,6 @@
 # akdLang · POO-05: herança simples
 
-**Situação: proposta, aguardando aprovação do responsável.** Nada aqui está implementado. Parte da [POO-03](POO-03.md), que deu métodos, `this` e construtor às classes. O número 04 continua reservado ao encapsulamento.
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-03](POO-03.md), que deu métodos, `this` e construtor às classes. O número 04 continua reservado ao encapsulamento. Exemplo completo: [heranca.akdl](../examples/poo/heranca.akdl). Testes: [evidências](testes/poo-05.md).
 
 A herança vem em duas entregas. Esta traz `EXTENDS`, `SUPER(...)` e a compatibilidade entre ancestral e derivado. A seguinte, POO-06, traz `VIRT`, `OVRD`, `FINAL`, classes e métodos abstratos e o despacho dinâmico.
 
@@ -40,9 +40,9 @@ Int Fcc_MAIN() ::
 
 Saída esperada: `Oi, Ana` e `Ana Fisica`.
 
-## Decisões a aprovar
+## Decisões aprovadas
 
-| Nº | Questão | Proposta | Alternativa |
+| Nº | Questão | Decisão | Alternativa descartada |
 |---|---|---|---|
 | D1 | Ordem das classes | A classe base é declarada antes da derivada | Qualquer ordem |
 | D2 | Compatibilidade | Derivado serve onde se espera um ancestral, sem escrever nada. O contrário é recusado | Conversão de volta, verificada na execução |
@@ -133,21 +133,22 @@ O coletor vê as referências herdadas e as próprias, qualquer que seja o tipo 
 | `SUPER(...)` fora de construtor, ou em classe sem base | `SUPER apenas em construtor de CLASS com EXTENDS` |
 | `SUPER(...)` depois de outra instrução, ou repetido | `SUPER precisa ser a primeira instrucao do construtor` |
 | Falta `SUPER(...)`, ou falta o construtor | `construtor da base Pessoa exige argumentos: use SUPER(...) no construtor de Aluno` |
+| `EXTENDS` em outro lugar | `EXTENDS apenas depois do nome de uma CLASS` |
 | `SUPER.Fcc_X()` | `SUPER ainda nao e aceito nesta versao` |
 | `Aluno $VR_A = $VR_P;`, com `$VR_P` do tipo `Pessoa` | `tipos incompativeis: esperado Aluno, recebido Pessoa` |
 | `Super`, `super` ou `Extends` | `grafia invalida: super; use SUPER` |
 | `VIRT`, `OVRD`, `FINAL` e `ABSTRACT` | `VIRT ainda nao e aceito nesta versao` |
 | Quantidade ou tipo dos argumentos de `SUPER` | As mensagens das funções |
 
-As mensagens novas informam arquivo e linha, existem nos sete idiomas e usam números a partir de C280. Como hoje, uma palavra só é apontada como grafia inválida, ou ainda não aceita, onde o programa já estaria errado.
+As mensagens novas informam arquivo e linha, existem nos sete idiomas e usam os números C280 a C288. Como hoje, uma palavra só é apontada como grafia inválida, ou ainda não aceita, onde o programa já estaria errado.
 
-## Implementação prevista
+## Implementação
 
 - **Disposição:** a [aprovada na POO-01](POO-01.md#disposição-dos-objetos). O bloco da base vem primeiro, então o endereço do objeto serve sem ajuste para qualquer ancestral. As marcas de underflow ficam em cada bloco.
 - **Chamadas:** endereço fixo na compilação. Um método herdado não é copiado.
-- **Descritor:** tamanho e referências do objeto inteiro. Classe base e tabela de métodos só entram na POO-06, antes dele, sem mover o resto.
+- **Descritor:** tamanho e referências do objeto inteiro. O runtime não mudou: como ele calcula o tamanho para um só bloco, um objeto derivado pode reservar até 8 bytes a mais. Classe base e tabela de métodos só entram na POO-06, antes dele, sem mover o resto.
 - **Editor e depurador:** membros herdados nas sugestões, na navegação e na assinatura, inclusive de `SUPER(`, realce das palavras novas e snippet. O depurador mostra a classe que declarou o método: `Pessoa.Fcc_SAUDAR`.
-- **Binários:** um programa sem `EXTENDS` deve gerar o mesmo código de antes.
+- **Binários:** um programa sem `EXTENDS` gera o mesmo arquivo de antes, byte a byte.
 - **Pendências da POO-03 incluídas:** a mensagem de uma classe chamada `This` ou `THIS` usada antes da declaração e a frase das evidências sobre a numeração das fichas.
 
 ## Critérios de aceite
@@ -167,10 +168,21 @@ As mensagens novas informam arquivo e linha, existem nos sete idiomas e usam nú
 | 11 | Recusas | Todas as mensagens da tabela, com arquivo e linha, nos sete idiomas |
 | 12 | Preservação | Programas sem `EXTENDS` sem mudança, e tipos chamados `EXTENDS` e `SUPER` ainda aceitos |
 
-Os casos da POO-01 que esperam a recusa de `EXTENDS` mudam de resultado. Cada um mantém o ID e recebe justificativa nas evidências.
+O caso da POO-01 que espera a recusa de `EXTENDS` muda de resultado. Ele mantém o ID e recebe justificativa nas evidências.
 
 ## Fora desta parte
 
 - **POO-06:** `VIRT`, `OVRD`, `FINAL`, `SUPER.Fcc_X()`, classes e métodos abstratos, tabela de métodos e despacho dinâmico.
 - **POO-04:** `PRIVATE` e `PROTECTED`.
-- Herança múltipla, interfaces, conversão de ancestral para derivado, pergunta da classe de um objeto e herança em `STRUCT` ou `LIVE STRUCT`.
+- Herança múltipla, interfaces, `VIRTUAL` e `OVERRIDE` por extenso, conversão de ancestral para derivado, pergunta da classe de um objeto e herança em `STRUCT` ou `LIVE STRUCT`.
+
+## Reproduzir
+
+```bash
+./build.sh
+python3 qa/suite.py --seed 20261215   # grupos CLASS480 a CLASS490
+python3 qa/test-memory.py             # heranca_*
+./testar-memoria-sanitizada.sh
+./testar-ferramentas.sh               # editor
+python3 qa/test-idiomas.py ./akdlangc
+```

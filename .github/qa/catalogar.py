@@ -38,7 +38,11 @@ SCENARIOS = {
     466: ('Métodos', 'parâmetros, retornos, recursão e chamadas'), 467: ('Métodos', 'this e isolamento entre objetos'), 468: ('Métodos', 'construtor'), 469: ('Métodos', 'nomes iguais em classes, funções e bibliotecas'),
     470: ('Métodos', 'chamada em objeto NULL'), 471: ('Métodos', 'ordem de avaliação'), 472: ('Métodos', 'usos recusados'), 473: ('Métodos', 'coletor de memória'),
     474: ('Métodos', 'marcas de underflow em callbacks'), 475: ('Métodos', 'classes de arquivos importados'), 476: ('Editor', 'métodos em diagnósticos, sugestões, realce, snippet e depurador'),
-    477: ('Idiomas', 'mensagens de métodos nos sete idiomas'), 478: ('Métodos', 'contadores do coletor, com this e construtor'), 479: ('Métodos', 'chamada em objeto NULL no runtime')}
+    477: ('Idiomas', 'mensagens de métodos nos sete idiomas'), 478: ('Métodos', 'contadores do coletor, com this e construtor'), 479: ('Métodos', 'chamada em objeto NULL no runtime'),
+    480: ('Herança', 'atributos herdados'), 481: ('Herança', 'métodos herdados'), 482: ('Herança', 'compatibilidade entre ancestral e derivada, e identidade'), 483: ('Herança', 'construção com SUPER'),
+    484: ('Herança', 'nomes iguais em classes irmãs, funções e bibliotecas'), 485: ('Herança', 'isolamento entre objetos'), 486: ('Herança', 'coletor de memória'), 487: ('Herança', 'marcas de underflow nos blocos da base e da derivada'),
+    488: ('Herança', 'classes de arquivos importados'), 489: ('Herança', 'usos recusados'), 490: ('Herança', 'palavras novas como nomes do programa'), 491: ('Editor', 'herança em diagnósticos, sugestões, realce, snippet e depurador'),
+    492: ('Idiomas', 'mensagens de herança nos sete idiomas'), 493: ('Herança', 'contadores do coletor e limite de memória')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
@@ -165,7 +169,7 @@ def editor_class(name):
         lines = Path(file).read_text().splitlines()
         row = next((i for i, x in enumerate(lines) if x.startswith(f" ['{name}',")), None)
         if row is not None:
-            shared = '\n'.join(x for x in lines if x.startswith(('const pessoa=', 'const ana=', 'const conta=', 'const nova=')))
+            shared = '\n'.join(x for x in lines if x.startswith(('const pessoa=', 'const ana=', 'const conta=', 'const nova=', 'const filha=')))
             return f'{file}#L{row+1}', shared+'\n'+lines[row]
         if any(f"pass('{name}')" in x for x in lines):
             return block(Path(file), f"pass('{name}')", start)
@@ -196,19 +200,21 @@ for log in RUN:
         if log == 'ampliada':
             number = int(re.match(r'PASS: (?:LIB|CLASS)(\d+)/', label)[1])
         elif log == 'memoria':
-            number = 478 if label.startswith('PASS metodo_') else 465
+            number = 493 if label.startswith('PASS heranca_') else 478 if label.startswith('PASS metodo_') else 465
         elif 'FALHAS textos de terceiros' in label:
             number = 446
         elif label.startswith('PASS FALHAS '):
             number = 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
-            number = 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 446
+            number = 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 492 if 'heranca' in label else 446
         elif log == 'editor' and re.search(r'\bE?CLASS |akdLang class$', label):
             number = 452
         elif log == 'editor' and re.search(r'\bOBJECT |akdLang object$', label):
             number = 462
         elif log == 'editor' and re.search(r'\bMETHOD |akdLang class with methods$', label):
             number = 476
+        elif log == 'editor' and re.search(r'\bINHERIT |akdLang derived class$', label):
+            number = 491
         elif label.startswith('PASS CLASS463 '):
             number = 463
         else:
@@ -245,7 +251,7 @@ for number in sorted(groups):
             code = memory_line(record['name'])
             given, wanted, got, margin = memory_card(record)
         else:
-            if number in (452, 462, 476):
+            if number in (452, 462, 476, 491):
                 code, source = editor_class(short)
                 given = 'Trecho do teste:\n\n'+fence(source, 'js')
             elif log == 'editor':
