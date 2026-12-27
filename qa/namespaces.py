@@ -87,3 +87,19 @@ def register(case):
         ns('A',fn('GET',8)+ns('B',fn('CALL','Fcc_APPLY(Fcc_GET)')))+fn('APPLY','$VR_F()','Callback $VR_F'),header='FBACK Int Callback();\n')
     for reserved in ('EXTENDS','SUPER','VIRT','OVRD','ABSTRACT','FINAL','MATH','FILE'):
         bad('reserved-'+reserved.lower(),'','nome de NAMESPACE invalido ou reservado',ns(reserved,fn('GET',1)))
+    # Exercise local VOID calls and error behavior without an explicit qualifier.
+    local_void = 'VOID Fcc_NOTIFY() :: Psh >> "notice"; ::EFcc\n'
+    ok('local-void-statement', 'Psh >> N::Fcc_CALL();', 'notice7',
+       ns('N', local_void+'Int Fcc_CALL() :: Fcc_NOTIFY(); ret 7; ::EFcc\n'))
+    bad('local-void-as-value', '', 'chamada VOID sem valor',
+        ns('N', local_void+fn('CALL','Fcc_NOTIFY()')))
+    bad('invalid-qualified-separator','Psh >> STOCK "::" Fcc_VALIDATE();',
+        'expressao numerica esperada',stock)
+    bad('invalid-namespace-symbol','Psh >> STOCK_::Fcc_VALIDATE();',
+        'funcao inexistente: STOCK_::Fcc_VALIDATE',stock)
+    case('NS01','no-class-grammar',source='CLASS Item :: Int $VR_ID; ::ECLASS\n'+main(),
+         compile_error=True,rc=1,err='tipo esperado')
+    bad('malformed-namespace-reference','Psh >> STOCK$::Fcc_VALIDATE();',
+        'expressao numerica esperada',stock)
+    bad('malformed-namespace-declaration','', 'nome de NAMESPACE invalido ou reservado',
+        ns('STOCK$',fn('GET',1)))
