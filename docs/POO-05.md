@@ -1,6 +1,6 @@
 # akdLang · POO-05: herança simples
 
-**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-03](POO-03.md), que deu métodos, `this` e construtor às classes. O número 04 continua reservado ao encapsulamento. Exemplo completo: [heranca.akdl](../examples/poo/heranca.akdl). Testes: [evidências](testes/poo-05.md).
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-03](POO-03.md), que deu métodos, `this` e construtor às classes. A [POO-04](POO-04.md) define a visibilidade dos membros. Exemplo completo: [heranca.akdl](../examples/poo/heranca.akdl). Testes: [evidências](testes/poo-05.md).
 
 > **Atualização:** a [POO-06](POO-06.md) implementou `VIRT`, `OVRD`, `ABSTRACT`, `FINAL` e `SUPER.Fcc_X()`. Um método `VIRT` ou `ABSTRACT` herdado pode ser substituído com `OVRD`. O que este documento diz sobre a recusa dessas palavras vale para a versão da POO-05.
 
@@ -175,7 +175,7 @@ O caso da POO-01 que espera a recusa de `EXTENDS` muda de resultado. Ele mantém
 ## Fora desta parte
 
 - **POO-06:** `VIRT`, `OVRD`, `FINAL`, `SUPER.Fcc_X()`, classes e métodos abstratos, tabela de métodos e despacho dinâmico.
-- **POO-04:** `PRIVATE` e `PROTECTED`.
+- [POO-04](POO-04.md) implementa `PRIVATE` e `PROTECTED`.
 - Herança múltipla, interfaces, `VIRTUAL` e `OVERRIDE` por extenso, conversão de ancestral para derivado, pergunta da classe de um objeto e herança em `STRUCT` ou `LIVE STRUCT`.
 
 ## Reproduzir

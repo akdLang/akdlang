@@ -296,8 +296,11 @@ group('exec e codigos de saida')
 # CLASS: each message in each language, with the file and the line
 CLASSES = [
     ('\nDEFINITION X = P;\nCLASS P :: PUBLIC Int $VR_A; ::ECLASS', 2, 'CLASS precisa ser declarada antes deste uso: {0}', ['P']),
-    ('CLASS P ::\n PRIVATE Int $VR_A;\n::ECLASS', 2, '{0} ainda nao e aceito nesta versao', ['PRIVATE']),
-    ('\nPUBLIC Int $VR_A;', 2, 'PUBLIC apenas no inicio de um membro de CLASS', []),
+    ('CLASS P ::\n PRIVATE P() :: ::EFcc ::ECLASS', 2, 'construtor de CLASS exige PUBLIC', []),
+    ('CLASS P :: PUBLIC VIRT VOID Fcc_A() :: ::EFcc ::ECLASS\nCLASS Q EXTENDS P :: PROTECTED OVRD VOID Fcc_A() :: ::EFcc ::ECLASS', 2, 'OVRD nao pode reduzir visibilidade: {0}', ['Fcc_A']),
+    ('CLASS P :: PRIVATE Int $VR_X; ::ECLASS\nVOID Fcc_A(P $VR_P) :: Psh >> $VR_P.$VR_X; ::EFcc', 2, 'acesso negado a membro {0}: {1}.{2}', ['PRIVATE', 'P', '$VR_X']),
+    ('CLASS P ::\n STATIC Int $VR_A;\n::ECLASS', 2, '{0} ainda nao e aceito nesta versao', ['STATIC']),
+    ('\nPUBLIC Int $VR_A;', 2, '{0} apenas no inicio de um membro de CLASS', ['PUBLIC']),
     ('\nClass P ::\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'grafia invalida: {0}; use {1}', ['Class', 'CLASS']),
     ('CLASS P ::\n PUBLIC File $VR_A;\n::ECLASS', 2, 'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}', ['File']),
     ('CLASS P :: PUBLIC Int $VR_A;\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS repetido: {0}', ['$VR_A']),
@@ -307,12 +310,12 @@ CLASSES = [
     ('CLASS P :: PUBLIC Int $VR_A; ::ECLASS\nCLASS P :: PUBLIC Int $VR_A; ::ECLASS', 2, 'CLASS duplicada: {0}', ['P']),
     ('\nCLASS P ::\n PUBLIC Int $VR_A;', 2, 'CLASS sem fechamento: {0}; esperado ::ECLASS', ['P']),
     ('CLASS P :: PUBLIC P() :: ::EFcc\n PUBLIC P() :: ::EFcc\n::ECLASS', 2, 'CLASS aceita um so construtor: {0}', ['P']),
-    ('CLASS P ::\n VOID Fcc_A() :: ::EFcc\n::ECLASS', 2, 'metodo de CLASS exige PUBLIC: {0}', ['Fcc_A']),
-    ('CLASS P ::\n Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS exige PUBLIC', []),
+    ('CLASS P ::\n VOID Fcc_A() :: ::EFcc\n::ECLASS', 2, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: {0}', ['Fcc_A']),
+    ('CLASS P ::\n Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS exige PUBLIC, PRIVATE ou PROTECTED', []),
     ('CLASS P ::\n STRUCT Q :: Int $VR_A; ::ESTRUCT\n::ECLASS', 2, 'declaracao dentro de CLASS nao e aceita: {0}', ['STRUCT']),
     ('\nCLASS P ::\n::ECLASS', 2, 'CLASS exige ao menos um atributo, metodo ou construtor', []),
 ]
-check('todas as mensagens de CLASS', {IDS['C', m] for _, _, m, _ in CLASSES}, {f'C{n}' for n in [243, *range(245, 253), 255, 257, 259, 268, 270, 272, 274]})
+check('todas as mensagens de CLASS', {IDS['C', m] for _, _, m, _ in CLASSES}, {f'C{n}' for n in [243, *range(245, 253), 255, 257, 259, 268, 270, 272, 274, 305, 306, 307]})
 for i, (header, line, message, arguments) in enumerate(CLASSES):
     p = write(f'classes/{i}.akdl', header+'\n'+main(''))
     for code in LANGUAGES:

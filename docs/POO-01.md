@@ -17,7 +17,7 @@ CLASS Pessoa ::
 
 1. **Lugar.** A classe é declarada no topo, junto com `DEFINITION`, `ENUM`, `STRUCT` e `FBACK`, em qualquer ordem entre eles e antes das funções.
 2. **Grafia.** `CLASS`, `PUBLIC` e `::ECLASS`, em maiúsculas. `Class`, `class` ou `Public` geram erro com a grafia correta.
-3. **PUBLIC.** Todo atributo exige `PUBLIC`. O significado de um atributo sem modificador será decidido na POO-04.
+3. **PUBLIC.** A [POO-04](POO-04.md) também aceita `PRIVATE` e `PROTECTED`. A visibilidade é obrigatória.
 4. **Tipos.** Os mesmos de um campo de `STRUCT`: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str` (ou `String`), `ENUM`, `STRUCT` e `LIVE STRUCT`, além de alias deles. `ENUM`, `STRUCT` e alias precisam estar declarados antes. `LIVE STRUCT` pode vir depois.
 5. **Nomes.** O nome da classe segue as regras dos outros tipos e não pode repetir outro tipo, um valor de `ENUM` ou uma palavra reservada. O nome do atributo não se repete na mesma classe, mas pode se repetir em outra.
 6. **IMPORT.** Vale um nome por programa, como nos demais tipos. A repetição em arquivos importados é erro e informa os dois locais.

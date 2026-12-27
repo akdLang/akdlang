@@ -1,6 +1,6 @@
 # akdLang · POO-06: polimorfismo
 
-**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-05](POO-05.md), que deu `EXTENDS`, `SUPER(...)` e a compatibilidade entre ancestral e derivada. Encerra a Sprint 2. O número 04 continua reservado ao encapsulamento. Exemplo completo: [polimorfismo.akdl](../examples/poo/polimorfismo.akdl). Testes: [evidências](testes/poo-06.md).
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-05](POO-05.md), que deu `EXTENDS`, `SUPER(...)` e a compatibilidade entre ancestral e derivada. Encerra a Sprint 2. A [POO-04](POO-04.md) define a visibilidade dos membros. Exemplo completo: [polimorfismo.akdl](../examples/poo/polimorfismo.akdl). Testes: [evidências](testes/poo-06.md).
 
 Na POO-05 o método é escolhido na compilação, pelo tipo da variável, e uma classe derivada não pode repetir o nome de um método herdado. Com esta parte, a base marca com `VIRT` ou `ABSTRACT` o que pode ser substituído, a derivada substitui com `OVRD`, e o programa escolhe a versão pelo objeto real.
 
@@ -213,6 +213,6 @@ python3 qa/test-idiomas.py ./akdlangc    # mensagens nos sete idiomas
 
 ## Fora desta parte
 
-- **POO-04:** `PRIVATE` e `PROTECTED`.
+- [POO-04](POO-04.md) implementa `PRIVATE` e `PROTECTED`.
 - Interfaces, herança múltipla, arrays de objetos, `STATIC`, sobrecarga e chamadas encadeadas.
 - Conversão de ancestral para derivada, pergunta da classe de um objeto e método como `FBACK`.

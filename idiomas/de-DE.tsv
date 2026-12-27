@@ -749,7 +749,7 @@ C249	ein CLASS-Attribut darf keinen Anfangswert haben
 C250	Grenze von 8192 Attributen je CLASS überschritten
 C251	doppelte CLASS: {0}
 C252	CLASS nicht geschlossen: {0}; ::ECLASS erwartet
-C255	ein CLASS-Attribut erfordert PUBLIC
+C255	ein CLASS-Attribut erfordert PUBLIC / PRIVATE / PROTECTED
 C257	eine Deklaration innerhalb einer CLASS ist nicht erlaubt: {0}
 C258	ein CLASS-Name ist kein Wert: {0}; erstellen Sie das Objekt mit NEW
 C259	die CLASS muss vor dieser Verwendung deklariert werden: {0}
@@ -760,9 +760,9 @@ C263	NEW erfordert Klammern: NEW {0}()
 C265	Psh gibt kein Objekt einer CLASS aus: {0}
 C266	das mit NEW erstellte Objekt muss gespeichert werden: {0}
 C267	this nur in einer Methode oder einem Konstruktor einer CLASS
-C268	PUBLIC nur am Anfang eines CLASS-Members
+C268	{0} nur am Anfang eines CLASS-Members
 C269	ein CLASS-Konstruktor hat keinen Rückgabewert: {0}
-C270	eine CLASS-Methode erfordert PUBLIC: {0}
+C270	eine CLASS-Methode erfordert PUBLIC / PRIVATE / PROTECTED: {0}
 C271	Fcc_MAIN kann keine CLASS-Methode sein
 C272	eine CLASS erlaubt nur einen Konstruktor: {0}
 C273	doppelte CLASS-Methode: {0}
@@ -803,3 +803,6 @@ R504	doppelter Testfallname
 R505	Speichergrenze für Objekte überschritten
 R506	Zugriff auf ein Attribut eines Objekts, das NULL ist: %.255s
 R507	Methodenaufruf auf einem NULL-Objekt: %.255s
+C305	CLASS-Konstruktor erfordert PUBLIC
+C306	OVRD darf Sichtbarkeit nicht einschränken: {0}
+C307	Zugriff auf {0}-Mitglied verweigert: {1}.{2}

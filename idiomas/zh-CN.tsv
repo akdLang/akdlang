@@ -749,7 +749,7 @@ C249	CLASS 属性不能有初始值
 C250	超过每个 CLASS 8192 个属性的上限
 C251	CLASS 重复: {0}
 C252	CLASS 未关闭: {0}；应为 ::ECLASS
-C255	CLASS 属性需要 PUBLIC
+C255	CLASS 属性需要 PUBLIC / PRIVATE / PROTECTED
 C257	CLASS 内不允许声明: {0}
 C258	CLASS 名称不是值: {0}；请用 NEW 创建对象
 C259	CLASS 必须在此使用之前声明: {0}
@@ -760,9 +760,9 @@ C263	NEW 需要括号: NEW {0}()
 C265	Psh 不输出 CLASS 的对象: {0}
 C266	NEW 创建的对象必须保存: {0}
 C267	this 只能用于 CLASS 的方法或构造函数中
-C268	PUBLIC 只能位于 CLASS 成员的开头
+C268	{0} 只能位于 CLASS 成员的开头
 C269	CLASS 构造函数没有返回值: {0}
-C270	CLASS 方法需要 PUBLIC: {0}
+C270	CLASS 方法需要 PUBLIC / PRIVATE / PROTECTED: {0}
 C271	Fcc_MAIN 不能作为 CLASS 的方法
 C272	CLASS 只能有一个构造函数: {0}
 C273	CLASS 方法重复: {0}
@@ -803,3 +803,6 @@ R504	测试用例名称重复
 R505	超过对象内存上限
 R506	访问了值为 NULL 的对象的属性: %.255s
 R507	对 NULL 对象调用方法: %.255s
+C305	CLASS 构造函数需要 PUBLIC
+C306	OVRD 不能降低可见性: {0}
+C307	无法访问 {0} 成员: {1}.{2}

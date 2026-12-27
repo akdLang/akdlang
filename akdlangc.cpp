@@ -309,7 +309,8 @@ struct Compiler: Libraries {
  map<string,EnumValue> enumValues;
  map<string,Ty> enumTypes;
  // A STRUCT value is a run of consecutive words, with nested ones in line.
- struct Field { string name; Ty ty; int offset; size_t typeAt; };
+ enum class Access { Private, Protected, Public };
+ struct Field { string name; Ty ty; int offset; size_t typeAt; Access access=Access::Public; };
  // In a CLASS, fields and words are only its own. The block of the base comes
  // before start, which counts 8 bytes at a time from the end of the descriptor
  // address. above is the number of words of every base.
@@ -470,10 +471,22 @@ struct Compiler: Libraries {
    if(!isClass(ty)||!hasBase(ty))return nullptr;
   }
  }
- const Func* findMethod(Ty ty,const string& name){
+ // Check the lexical caller against the declaring class before generating code.
+ void checkAccess(Ty owner,Access access,const string& name,size_t at){
+  if(access==Access::Public)return;
+  auto self=vars.find("this");
+  if(self!=vars.end() && (self->second.ty==owner ||
+     (access==Access::Protected && derives(self->second.ty,owner))))return;
+  classErrAt(at,{"acesso negado a membro {0}: {1}.{2}",
+    {access==Access::Private?"PRIVATE":"PROTECTED",record(owner).name,name}});
+ }
+ const Func* findMethod(Ty ty,const string& name,size_t at){
   for(;;ty=record(ty).base){
    auto found=funcs.find(record(ty).name+"."+name);
-   if(found!=funcs.end())return &found->second;
+   if(found!=funcs.end()){
+    checkAccess(ty,methods.at(methodNames.at(found->first)).access,name,at);
+    return &found->second;
+   }
    if(!hasBase(ty))return nullptr;
   }
  }
@@ -487,8 +500,8 @@ struct Compiler: Libraries {
  // Object orientation arrives in parts. The words of the next ones are not
  // reserved yet, so this runs only where the program is already wrong, and
  // never refuses a word that the program declared as a type or ENUM value.
- inline static const set<string> laterWords={"PRIVATE","PROTECTED","STATIC","CONSTRUCTOR","IMPLEMENTS","INTERFACE"};
- inline static const set<string> classWords={"CLASS","ECLASS","PUBLIC","NEW","EXTENDS","SUPER","VIRT","OVRD","ABSTRACT","FINAL"},modifiers={"VIRT","OVRD","ABSTRACT","FINAL"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
+ inline static const set<string> laterWords={"STATIC","CONSTRUCTOR","IMPLEMENTS","INTERFACE"};
+ inline static const set<string> classWords={"PRIVATE","PROTECTED","CLASS","ECLASS","PUBLIC","NEW","EXTENDS","SUPER","VIRT","OVRD","ABSTRACT","FINAL"},modifiers={"VIRT","OVRD","ABSTRACT","FINAL"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
  static constexpr const char* thisOutside="this apenas em metodo ou construtor de CLASS";
  static constexpr const char* superOutside="SUPER apenas em construtor de CLASS com EXTENDS";
  static constexpr const char* superLate="SUPER precisa ser a primeira instrucao do construtor";
@@ -513,7 +526,7 @@ struct Compiler: Libraries {
   if(!t[p].literal&&classTypes.count(t[p].s))classErr({"nome de CLASS nao e um valor: {0}; use NEW para criar o objeto",{t[p].s}});
   if(!t[p].literal&&declares({"CLASS"},false))classErr({"CLASS precisa ser declarada antes deste uso: {0}",{t[p].s}});
   if(word(laterWords))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
-  if(is("PUBLIC"))classErr("PUBLIC apenas no inicio de um membro de CLASS");
+  if(is("PUBLIC")||is("PRIVATE")||is("PROTECTED"))classErr({"{0} apenas no inicio de um membro de CLASS",{t[p].s}});
   if(t[p].literal)return;
   if(is("this")&&!vars.count("this"))classErr(thisOutside);
   misplacedExtends();
@@ -649,7 +662,7 @@ struct Compiler: Libraries {
  // name in funcs is Classe.Fcc_NOME, or Classe.Classe for the constructor. Its
  // types are read after every declaration, so they can come later in the file.
  // modifier is VIRT, OVRD, ABSTRACT or empty.
- struct Method { size_t start,at; string name,type; bool constructor; string modifier; bool final; int slot; }; // start is that of the CLASS
+ struct Method { size_t start,at; string name,type; bool constructor; string modifier; bool final; int slot; Access access; }; // start is that of the CLASS
  vector<Method> methods;
  map<size_t,size_t> methodAt; // by its first token
  map<string,size_t> methodNames;
@@ -671,13 +684,13 @@ struct Compiler: Libraries {
  string spelled(const vector<size_t>& at){string s;for(size_t i:at)s+=(s.empty()?"":" ")+t[i].s;return s;}
  bool functionToken(size_t at){return at<t.size()&&!t[at].literal&&t[at].s.rfind("Fcc_",0)==0;}
  // Checks the name and skips the rest, up to ::EFcc.
- void methodDeclaration(StructType& record,size_t start,bool visible,bool constructor,bool result,const vector<size_t>& words){
+ void methodDeclaration(StructType& record,size_t start,bool visible,Access access,bool constructor,bool result,const vector<size_t>& words){
   const size_t at=p;
   const string& owner=record.name;
   const Ty base=record.base;
   if(result)errAt(p+1,{"construtor de CLASS nao tem retorno: {0}",{owner}});
   if(!constructor)++p;
-  if(!visible)err({"metodo de CLASS exige PUBLIC: {0}",{t[p].s}});
+  if(!visible)err({"metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: {0}",{t[p].s}});
   const string name=owner+"."+(constructor?t[p++].s:newFunctionName());
   if(name==owner+".Fcc_MAIN")errAt(p-1,"Fcc_MAIN nao pode ser metodo de CLASS");
   if(methodNames.count(name))
@@ -686,6 +699,12 @@ struct Compiler: Libraries {
   const Method* above=constructor?nullptr:declaredMethod(base,own);
   if(modifier=="FINAL"&&words.size()==1)errAt(words[0],{"FINAL em metodo exige OVRD: {0}",{own}});
   if(words.size()>1&&spelled(words)!="OVRD FINAL")errAt(words[1],{"combinacao invalida de modificadores: {0}",{spelled(words)}});
+  if(constructor && access!=Access::Public)
+   errAt(at,"construtor de CLASS exige PUBLIC");
+  if(access==Access::Private && !modifier.empty())
+   errAt(words[0],{"combinacao invalida de modificadores: {0}",{"PRIVATE "+spelled(words)}});
+  if(above && modifier=="OVRD" && access<above->access)
+   errAt(at,{"OVRD nao pode reduzir visibilidade: {0}",{own}});
   if(above&&above->slot<0)errAt(p-1,{"metodo ja existe na base {0}: {1}",{above->type,own}});
   if(above&&above->final)errAt(p-1,{"metodo FINAL na classe {0}: {1}",{above->type,own}});
   if(above&&modifier!="OVRD")errAt(p-1,{"metodo {0} ja existe na base {1}: {2}; use OVRD",{above->modifier,above->type,own}});
@@ -706,7 +725,7 @@ struct Compiler: Libraries {
   }
   methodAt.emplace(at,methods.size());
   methodNames.emplace(name,methods.size());
-  methods.push_back({start,at,name,owner,constructor,modifier,words.size()>1,slot});
+  methods.push_back({start,at,name,owner,constructor,modifier,words.size()>1,slot,access});
  }
  // CLASS Nome :: with PUBLIC attributes, methods and a constructor, closed by
  // ::ECLASS. The rest of object orientation is refused by name.
@@ -763,7 +782,13 @@ struct Compiler: Libraries {
   if(!is("::"))rejectObjectWords();
   need("::");
   while(!is("::")){
-   const bool visible=take("PUBLIC");
+   const bool visible=is("PUBLIC")||is("PRIVATE")||is("PROTECTED");
+   Access access=Access::Public;
+   if(visible){
+    if(is("PRIVATE"))access=Access::Private;
+    if(is("PROTECTED"))access=Access::Protected;
+    ++p;
+   }
    const vector<size_t> before=modifierWords(record.name);
    if(is("<EOF>"))classOpen(start);
    if(!before.empty()&&is("PUBLIC"))err({"combinacao invalida de modificadores: {0}",{spelled(before)+" PUBLIC"}});
@@ -775,9 +800,10 @@ struct Compiler: Libraries {
     errAt(p+1,{"combinacao invalida de modificadores: {0}",{spelled(before)+(before.empty()?"":" ")+t[p].s+" "+t[p+1].s}});
    if(!isType()&&!instanceName())rejectObjectWords();
    if(!before.empty()&&(constructor||(!function&&!functionToken(p))))errAt(before[0],{"{0} apenas em metodo de CLASS",{t[before[0]].s}});
-   if(function){methodDeclaration(record,start,visible,constructor,result,before);continue;}
-   if(!visible)err("atributo de CLASS exige PUBLIC");
+   if(function){methodDeclaration(record,start,visible,access,constructor,result,before);continue;}
+   if(!visible)err("atributo de CLASS exige PUBLIC, PRIVATE ou PROTECTED");
    fieldDeclaration(record,false,true,texts);
+   record.fields.back().access=access;
   }
   need("::");
   if(!take("ECLASS")){rejectObjectWords();classOpen(start);}
@@ -861,6 +887,7 @@ struct Compiler: Libraries {
    const Field* found=findField(owner,name);
    if(!found&&isClass(v.ty))classErrAt(p-1,{"atributo inexistente em {0}: {1}",{tyName(v.ty),name}});
    if(!found)errAt(p-1,{"campo inexistente em {0}: {1}",{tyName(v.ty),name}});
+   checkAccess(owner,found->access,name,p-1);
    const StructType& type=record(owner);
    Var next{v.off+8*found->offset,found->ty,0,found->typeAt};
    if(isInstance(v.ty)){
@@ -1463,7 +1490,7 @@ struct Compiler: Libraries {
   ++p;
   const string name=t[p].s;
   if(!isClass(v.ty))classErr({"chamada de metodo requer objeto de CLASS, recebido {0}",{v.array()?"array":tyName(v.ty)}});
-  const Func* found=findMethod(v.ty,name);
+  const Func* found=findMethod(v.ty,name,p);
   if(!found)classErr({"metodo inexistente em {0}: {1}",{record(v.ty).name,name}});
   ++p;need("(");
   loadSlot(v);
@@ -1484,7 +1511,7 @@ struct Compiler: Libraries {
   if(varToken())classErr("SUPER nao da acesso a atributo; use this");
   const Ty base=record(self->second.ty).base;
   const string name=ident("Fcc_");
-  const Func* found=findMethod(base,name);
+  const Func* found=findMethod(base,name,p-1);
   if(!found)classErrAt(p-1,{"metodo inexistente em {0}: {1}",{record(base).name,name}});
   if(found->abstract)classErrAt(p-1,{"metodo ABSTRACT nao pode ser chamado com SUPER: {0}",{name}});
   need("(");
