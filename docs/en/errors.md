@@ -343,6 +343,8 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C302 | an ABSTRACT method cannot be called with SUPER: {0} |
 | C303 | SUPER.Fcc_ is only for a CLASS with EXTENDS |
 | C304 | SUPER does not give access to attributes; use this |
+| C305 | Fcc_MAIN cannot be declared inside a NAMESPACE |
+| C306 | native functions inside a NAMESPACE are not supported yet |
 
 ## Running program and libraries
 
