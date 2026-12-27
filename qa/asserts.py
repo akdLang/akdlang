@@ -11,7 +11,7 @@ def register(case):
 
     def fails(name, body, line, message='', expected='', **kw):
         text = 'ASSERT falhou' + (': ' + message if message else '')
-        check(370, name, body, expected, f'case.akd:{line}: {text}\n', 2, **kw)
+        check(370, name, body, expected, f'case.akdl:{line}: {text}\n', 2, **kw)
 
     cor = 'ENUM Cor :: VERDE, AZUL ::EENUM\n'
     no = 'LIVE STRUCT No :: Int $VR_V; ::ESTRUCT\n'
@@ -61,7 +61,7 @@ def register(case):
     fails('callback', 'Psh >> Fcc_NEWTON("Fcc_F",1,1e-12,50);', 6, 'dominio', header='CALL_LIB AKSOLVER;\n',
           helper='Double Fcc_F(Double $VR_X) :: ASSERT $VR_X>5, "dominio"; ret $VR_X-2; ::EFcc\n')
     # An error while evaluating the condition is not an assertion failure.
-    check(370, 'erro-na-condicao', 'ASSERT 1/0, "m";', '', 'case.akd:2: divisao Int por zero\n', 2)
+    check(370, 'erro-na-condicao', 'ASSERT 1/0, "m";', '', 'case.akdl:2: divisao Int por zero\n', 2)
 
     # Rejections.
     literal, number = 'ASSERT requer mensagem em texto literal', 'condicao numerica esperada'

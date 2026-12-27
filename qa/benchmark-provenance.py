@@ -47,7 +47,7 @@ ret 0;
 {inner}
 '''
     with tempfile.TemporaryDirectory() as td:
-        path=Path(td)/'bench.akd'
+        path=Path(td)/'bench.akdl'
         path.write_text(source)
         exes=[Path(td)/label for label in ('base','candidate')]
         for compiler,exe in zip(compilers,exes):

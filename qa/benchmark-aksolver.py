@@ -25,7 +25,7 @@ CASES = [
 
 def compile_case(folder, name, formula, method, initial, count):
     exe = folder / f'{name}-{method}-{count}'
-    src = exe.with_suffix('.akd')
+    src = exe.with_suffix('.akdl')
     src.write_text(f'''CALL_LIB AKSOLVER;
 CALL_LIB AKMATH;
 Double Fcc_F(Double $VR_X) :: ret {formula}; ::EFcc

@@ -1,6 +1,10 @@
 # Known limitations
 
-This is an alpha version. Do not use it in production.
+The published version is an alpha pre-release. The project is in beta testing; do not use it in production.
+
+**Source files**
+
+- `.akdl` is the only supported source extension. Legacy `.akd` files must be renamed and imports updated.
 
 **Platform**
 

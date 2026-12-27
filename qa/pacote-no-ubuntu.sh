@@ -25,7 +25,24 @@ padrao)
     check 'ingles sem resposta' "$(grep ^language= /etc/akdlang/config)" language=en-US
     check permissoes "$(stat -c '%a %U' /usr/bin/akdlangc /etc/akdlang/config | tr '\n' ' ')" '755 root 644 root '
     check PATH "$(user 'command -v akdlangc')" /usr/bin/akdlangc
-    has versao "$(user 'akdlangc --version')" 'akdLang SV 1.0.0-alpha.1'
+    check 'comando oficial no PATH' "$(user 'command -v akdlang')" /usr/bin/akdlang
+    check 'comando oficial e legado' "$(user 'akdlang --version')" "$(user 'akdlangc --version')"
+    expected_version=$(dpkg-deb -f /pacote/akdlang.deb Version | sed 's/~/-/; s/+.*//')
+    check versao "$(user 'akdlangc --version')" "$(printf '%s\n' "akdLang SE $expected_version" "Standard Edition" "Academic Knowledge Development Language" "Target: x86_64-linux")"
+    check 'Homepage oficial' "$(dpkg-query -W -f '${Homepage}' akdlang)" https://github.com/thiagoalanjs/akdlang
+    cat > /home/maria/hello.akdl <<'END'
+Int Fcc_MAIN() ::
+    Int $VR_A = 20, $VR_B = 22, $VR_TOTAL = $VR_A + $VR_B;
+    Psh >> $VR_TOTAL \L;
+    ret 0;
+::EFcc
+END
+    check 'declaracoes multiplas instaladas' "$(user 'akdlang exec hello.akdl')" 42
+    check 'declaracoes compiladas' "$(user 'akdlang hello.akdl -o hello >/dev/null && ./hello')" 42
+    cp /home/maria/hello.akdl /home/maria/legado.akd
+    legacy=$(user 'akdlang --lang pt-BR exec legado.akd; echo EXIT:$?')
+    has 'diagnostico extensao legada' "$legacy" 'o arquivo fonte deve usar a extensão .akdl'
+    has 'codigo extensao legada' "$legacy" 'EXIT:2'
     check 'SQLite instalado junto' "$(installed libsqlite3-0)" installed
     for server in postgresql mariadb-server mysql-server mongodb-server redis-server; do check "sem $server" "$(installed $server)" ''; done
     check 'nada na pasta do usuario' "$(ls -A /home/maria | grep -c akdlang)$(ls -A /root | grep -c akdlang)" 00
@@ -44,9 +61,9 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 END
-    check 'programa com SQLite' "$(user 'akdlangc exec banco.akdl')" 42
-    check 'exemplo' "$(user 'akdlangc exec /usr/share/doc/akdlang/examples/primos.akd | head -c 1 | wc -c')" 1
-    check 'compilar e executar' "$(user 'cp /usr/share/doc/akdlang/examples/fatorial.akd . && akdlangc fatorial.akd > /dev/null && ./fatorial > /dev/null; echo $?')" 0
+    check 'programa com SQLite' "$(user 'akdlang exec banco.akdl')" 42
+    check 'exemplo' "$(user 'akdlangc exec /usr/share/doc/akdlang/examples/primos.akdl | head -c 1 | wc -c')" 1
+    check 'compilar e executar' "$(user 'cp /usr/share/doc/akdlang/examples/fatorial.akdl . && akdlangc fatorial.akdl > /dev/null && ./fatorial > /dev/null; echo $?')" 0
     for program in /usr/share/doc/akdlang/examples/bibliotecas/*.akdl; do
         user "akdlangc $program -o exemplo" > /dev/null || check "$program" falhou compila
     done
@@ -56,7 +73,7 @@ END
     user 'akdlangc config set language ja-JP'
     has 'usuario escolhe depois' "$(user 'akdlangc exec zero.akdl')" 'Int のゼロ除算'
     sed -i 's/en-US/de-DE/; $a # nota' /etc/akdlang/config
-    cp /pacote/akdlang-novo.deb /tmp && DEBIAN_FRONTEND=noninteractive apt-get install -y ./akdlang-novo.deb < /dev/null; check atualizacao "$?$(dpkg-query -W -f '${Version}' akdlang)" '01.0.0~alpha.2'
+    cp /pacote/akdlang-novo.deb /tmp && DEBIAN_FRONTEND=noninteractive apt-get install -y ./akdlang-novo.deb < /dev/null; check atualizacao "$?$(dpkg-query -W -f '${Version}' akdlang)" "0$(dpkg-deb -f /pacote/akdlang-novo.deb Version)"
     check 'atualizar conserva a instalacao' "$(grep '^language=\|nota' /etc/akdlang/config | sort | tr '\n' ' ')" '# nota language=de-DE '
     check 'atualizar conserva o usuario' "$(user 'akdlangc config get language')" ja-JP
     user 'akdlangc config reset language'
@@ -73,15 +90,95 @@ interativa)
     cat > /tmp/instalar.exp <<'END'
 set timeout 90
 spawn apt-get install -y /pacote/akdlang.deb
-expect -re {([0-9]+)\. ja-JP.*Language of the akdLang messages: $}
-set choice $expect_out(1,string)
+expect {
+    -exact {========      =====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {=============    ====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {=====     ======  ====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {====        ===== ====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {====         =========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {=====         ========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {=====        ========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {======     ===== =====} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {=============   ==========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact {========      ========} {}
+    timeout { exit 14 }
+    eof { exit 15 }
+}
+expect {
+    -exact "akdLang SE $env(AKDLANG_INSTALLER_VERSION)" {}
+    timeout { exit 16 }
+    eof { exit 17 }
+}
+expect {
+    -exact {Academic Knowledge Development Language} {}
+    timeout { exit 10 }
+    eof { exit 11 }
+}
+expect {
+    -exact {akdlang config set language <your_lang>} {}
+    timeout { exit 18 }
+    eof { exit 19 }
+}
+expect {
+    -re {([0-9]+)\. ja-JP.*Language of the akdLang messages: } {
+        set choice $expect_out(1,string)
+    }
+    timeout { exit 12 }
+    eof { exit 13 }
+}
 send "$choice\r"
 expect timeout { exit 9 } eof
 exit [lindex [wait] 3]
 END
-    LANG=C.UTF-8 DEBIAN_FRONTEND=readline expect /tmp/instalar.exp; check 'pergunta respondida' $? 0
+    locale-gen pt_BR.UTF-8 > /dev/null
+    expected_version=$(dpkg-deb -f /pacote/akdlang.deb Version | sed 's/~/-/; s/+.*//')
+    AKDLANG_INSTALLER_VERSION="$expected_version" LANG=pt_BR.UTF-8 LC_ALL=pt_BR.UTF-8 DEBIAN_FRONTEND=readline expect /tmp/instalar.exp; check 'pergunta respondida' $? 0
+    check 'versao do instalador igual a do compilador' "$(akdlang --version | head -n 1)" "akdLang SE $expected_version"
     check 'escolha gravada' "$(grep ^language= /etc/akdlang/config)" language=ja-JP
     has 'usuario ve o idioma escolhido' "$(user 'akdlangc --help')" 'コマンド:'
+    ;;
+dialog80|dialog120)
+    DEBIAN_FRONTEND=noninteractive apt-get install -y whiptail python3 python3-pyte locales > /dev/null || exit 1
+    locale-gen pt_BR.UTF-8 > /dev/null || exit 1
+    if [ "$part" = dialog80 ]; then cols=80; rows=24; else cols=120; rows=40; fi
+    python3 /pacote/test-installer-80x24.py "$cols" "$rows"; check "tela ${cols}x${rows}, logo completo e selecao" $? 0
+    check 'escolha gravada' "$(grep ^language= /etc/akdlang/config)" language=ja-JP
     ;;
 idioma)
     n=0

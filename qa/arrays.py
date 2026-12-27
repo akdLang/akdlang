@@ -28,11 +28,11 @@ def register(case):
     check(373, 'laco-recria', 'Int $VR_I; FOR $VR_I=1; $VR_I<4; $VR_I++ :: Int $VR_A[$VR_I]; Psh >> $VR_A[0] >> Fcc_LEN($VR_A); $VR_A[0]=9; ::EFOR', '010203')
     for key, decl in [('zero', '$VR_A[$VR_N]'), ('negativo', '$VR_A[$VR_N-1]'), ('minimo', '$VR_A[-0x7FFFFFFFFFFFFFFF-1]'),
                       ('zero-linhas', '$VR_A[$VR_N][2]'), ('zero-colunas', '$VR_A[2][$VR_N]'), ('dois-negativos', '$VR_A[-2][-2]')]:
-        check(373, 'erro-'+key, f'Int $VR_N=0; Psh >> "x";\nInt {decl};', 'x', 'case.akd:3: tamanho de array menor que 1', 2)
+        check(373, 'erro-'+key, f'Int $VR_N=0; Psh >> "x";\nInt {decl};', 'x', 'case.akdl:3: tamanho de array menor que 1', 2)
     for key, decl in [('acima-do-limite', '$VR_A[8388609]'), ('maximo-int', '$VR_A[0x7FFFFFFFFFFFFFFF]'), ('produto-transborda', '$VR_A[4294967296][4294967296]'), ('colunas-enormes', '$VR_A[1][0x7FFFFFFFFFFFFFFF]')]:
-        check(373, 'erro-'+key, f'\nDouble {decl};', '', 'case.akd:3: limite de memoria de arrays excedido', 2)
+        check(373, 'erro-'+key, f'\nDouble {decl};', '', 'case.akdl:3: limite de memoria de arrays excedido', 2)
     check(373, 'no-limite', 'Double $VR_A[8388608]; $VR_A[8388607]=2; Psh >> $VR_A[8388607];', '2')
-    check(373, 'ramo-nao-executado', 'IF 0 :: Int $VR_A[2+1]; ::EIF\nPsh >> $VR_A[0];', '', 'case.akd:3: array nao inicializado', 2)
+    check(373, 'ramo-nao-executado', 'IF 0 :: Int $VR_A[2+1]; ::EIF\nPsh >> $VR_A[0];', '', 'case.akdl:3: array nao inicializado', 2)
 
     # Elements.
     for ty, value, shown in [('Int', '7', '7'), ('Float', '1.5', '1.5'), ('Double', '0.1', '0.10000000000000001')]:
@@ -60,12 +60,12 @@ def register(case):
         ('inicia-converte', 'Float $VR_A[1][2]={{1,0.1}}; Psh >> ($VR_A[0][0]==1) >> ($VR_A[0][1]==Float(0.1));', '11')]:
         check(374, key, body, out)
     for key, body in [('inicia-excede-1d', 'Int $VR_A[$VR_N]={1,2,3};'), ('inicia-excede-linhas', 'Int $VR_A[$VR_N][2]={{1},{2},{3}};'), ('inicia-excede-colunas', 'Int $VR_A[2][$VR_N]={{1,2},{1,2,3}};')]:
-        check(374, key, 'Int $VR_N=2;\n'+body, '', 'case.akd:3: inicializadores excedem tamanho do array', 2)
+        check(374, key, 'Int $VR_N=2;\n'+body, '', 'case.akdl:3: inicializadores excedem tamanho do array', 2)
     for key, i in [('negativo', '-1'), ('igual-ao-tamanho', '3'), ('minimo', '-0x7FFFFFFFFFFFFFFF-1'), ('maximo', '0x7FFFFFFFFFFFFFFF')]:
-        check(374, 'limite-1d-'+key, f'Int $VR_N=3; Int $VR_A[$VR_N];\nPsh >> $VR_A[{i}];', '', 'case.akd:3: indice de array fora dos limites', 2)
-        check(374, 'limite-linha-'+key, f'Int $VR_A[3][4];\n$VR_A[{i}][0]=1;', '', 'case.akd:3: indice de array fora dos limites', 2)
-        check(374, 'limite-coluna-'+key, f'Int $VR_A[4][3];\n$VR_A[0][{i}]++;', '', 'case.akd:3: indice de array fora dos limites', 2)
-    check(374, 'limite-scn', 'Int $VR_A[2][2];\nScn << $VR_A[1][2];', '', 'case.akd:3: indice de array fora dos limites', 2, stdin='1')
+        check(374, 'limite-1d-'+key, f'Int $VR_N=3; Int $VR_A[$VR_N];\nPsh >> $VR_A[{i}];', '', 'case.akdl:3: indice de array fora dos limites', 2)
+        check(374, 'limite-linha-'+key, f'Int $VR_A[3][4];\n$VR_A[{i}][0]=1;', '', 'case.akdl:3: indice de array fora dos limites', 2)
+        check(374, 'limite-coluna-'+key, f'Int $VR_A[4][3];\n$VR_A[0][{i}]++;', '', 'case.akdl:3: indice de array fora dos limites', 2)
+    check(374, 'limite-scn', 'Int $VR_A[2][2];\nScn << $VR_A[1][2];', '', 'case.akdl:3: indice de array fora dos limites', 2, stdin='1')
 
     # Functions share the elements.
     dobra = 'VOID Fcc_DOBRA(Int $VR_X[]) :: Int $VR_I; FOR $VR_I=0; $VR_I<Fcc_LEN($VR_X); $VR_I++ :: $VR_X[$VR_I]*=2; ::EFOR ::EFcc\n'
@@ -74,7 +74,7 @@ def register(case):
         check(375, key+'-repassa', decl+' Fcc_G($VR_A); Psh >> $VR_A[2];', '12', helper=dobra+'VOID Fcc_G(Int $VR_Y[]) :: Fcc_DOBRA($VR_Y); Fcc_DOBRA($VR_Y); ::EFcc\n')
         check(375, key+'-duas-vezes', decl+' Psh >> Fcc_G($VR_A,$VR_A);', '9', helper='Int Fcc_G(Int $VR_X[], Int $VR_Y[]) :: $VR_X[0]=9; ret $VR_Y[0]; ::EFcc\n')
         check(375, key+'-recursao', decl+' Fcc_R($VR_A,2); Psh >> $VR_A[0] >> $VR_A[1] >> $VR_A[2];', '012', helper='VOID Fcc_R(Int $VR_X[], Int $VR_N) :: Int $VR_L[2]; Int $VR_D[$VR_N+1]; $VR_L[0]=5; $VR_D[$VR_N]=5; IF $VR_N>0 :: Fcc_R($VR_X,$VR_N-1); ::EIF $VR_X[$VR_N]=$VR_N; ::EFcc\n')
-        check(375, key+'-limite', decl+' Fcc_G($VR_A);', '', 'case.akd:6: indice de array fora dos limites', 2, helper='VOID Fcc_G(Int $VR_X[]) ::\n$VR_X[3]=1; ::EFcc\n')
+        check(375, key+'-limite', decl+' Fcc_G($VR_A);', '', 'case.akdl:6: indice de array fora dos limites', 2, helper='VOID Fcc_G(Int $VR_X[]) ::\n$VR_X[3]=1; ::EFcc\n')
     check(375, 'duas-dimensoes', 'Double $VR_M[2][3]; Fcc_G($VR_M,2,3); Psh >> $VR_M[0][2] >> " " >> $VR_M[1][0] >> " " >> $VR_M[1][2];', '2 10 12',
           helper='VOID Fcc_G(Double $VR_X[][], Int $VR_R, Int $VR_C) :: Int $VR_I; Int $VR_J; FOR $VR_I=0; $VR_I<$VR_R; $VR_I++ :: FOR $VR_J=0; $VR_J<$VR_C; $VR_J++ :: $VR_X[$VR_I][$VR_J]=$VR_I*10+$VR_J; ::EFOR ::EFOR ::EFcc\n')
     check(375, 'entre-outros-argumentos', 'STRUCTPAR; Int $VR_A[2]={7,8}; Double $VR_M[1+1][1]={{0.5},{1.5}}; Psh >> Fcc_G(1,$VR_A,$VR_P,$VR_M,2.5) >> $VR_P.$VR_X;'.replace('STRUCTPAR', 'Par $VR_P; $VR_P.$VR_X=3; $VR_P.$VR_Y=4'), '1 8 3 4 1.5 2.5 03',
@@ -82,7 +82,7 @@ def register(case):
     check(375, 'alias', 'Int $VR_A[2]={4,5}; Num $VR_B[1+1]={6,7}; Psh >> Fcc_G($VR_A) >> Fcc_G($VR_B);', '57', header='DEFINITION Num = Int;\n', helper='Num Fcc_G(Num $VR_X[]) :: ret $VR_X[1]; ::EFcc\n')
     check(375, 'chamada-aninhada', 'Int $VR_A[3]={1,2,3}; Int $VR_B[2+0]={4,5}; Psh >> Fcc_MAIS(Fcc_SOMA($VR_A),Fcc_SOMA($VR_B));', '15', helper=soma+'Int Fcc_MAIS(Int $VR_X, Int $VR_Y) :: ret $VR_X+$VR_Y; ::EFcc\n')
     check(375, 'dois-fixos-de-8192', 'Int $VR_A[8192]; Int $VR_B[8192]; $VR_A[8191]=4; $VR_B[0]=5; Psh >> Fcc_SOMA($VR_A) >> Fcc_SOMA($VR_B);', '45', helper=soma)
-    check(375, 'nao-inicializado', 'IF 0 :: Int $VR_A[1+1]; ::EIF\nPsh >> Fcc_G($VR_A);', '', 'case.akd:7: array nao inicializado', 2, helper='Int Fcc_G(Int $VR_X[]) ::\nret $VR_X[0]; ::EFcc\n')
+    check(375, 'nao-inicializado', 'IF 0 :: Int $VR_A[1+1]; ::EIF\nPsh >> Fcc_G($VR_A);', '', 'case.akdl:7: array nao inicializado', 2, helper='Int Fcc_G(Int $VR_X[]) ::\nret $VR_X[0]; ::EFcc\n')
 
     # Fcc_LEN returns the total number of elements and needs no library.
     for key, decl, n in [('fixo', 'Int $VR_A[5];', 5), ('dinamico', 'Int $VR_N=6; Float $VR_A[$VR_N];', 6), ('duas-dimensoes', 'Double $VR_A[3][4];', 12), ('duas-dinamicas', 'Int $VR_N=300; Int $VR_A[$VR_N][$VR_N];', 90000)]:
@@ -91,14 +91,14 @@ def register(case):
         check(376, key+'-parametro', decl+' Psh >> Fcc_G($VR_A);', str(n), helper=f'Int Fcc_G({ty} $VR_X{dims}) :: ret Fcc_LEN($VR_X); ::EFcc\n')
     check(376, 'com-aktrix', 'Int $VR_A[5]; Vector $VT_V[7]; Psh >> Fcc_LEN($VR_A) >> Fcc_LEN($VT_V);', '57', header='CALL_LIB AKTRIX;\n')
     check(376, 'funcao-do-programa', 'Psh >> Fcc_LEN(4);', '8', helper='Int Fcc_LEN(Int $VR_X) :: ret $VR_X*2; ::EFcc\n')
-    check(376, 'nao-inicializado', 'IF 0 :: Int $VR_A[1+1]; ::EIF\nPsh >> Fcc_LEN($VR_A);', '', 'case.akd:3: array nao inicializado', 2)
+    check(376, 'nao-inicializado', 'IF 0 :: Int $VR_A[1+1]; ::EIF\nPsh >> Fcc_LEN($VR_A);', '', 'case.akdl:3: array nao inicializado', 2)
 
     # Collector and numerical callbacks.
     check(377, 'sobrevive', 'Int $VR_N=300; Int $VR_A[$VR_N]; $VR_A[299]=4; Fcc_LIXO(); Psh >> $VR_A[299];', '4', helper=lixo)
     check(377, 'sobrevive-em-parametro', 'Int $VR_N=3; Int $VR_A[$VR_N][$VR_N]; Fcc_G($VR_A); Psh >> $VR_A[2][2];', '6', helper=lixo+'VOID Fcc_G(Int $VR_X[][]) :: $VR_X[2][2]=6; Fcc_LIXO(); ::EFcc\n')
     check(377, 'laco-com-array-grande', 'Int $VR_I; FOR $VR_I=0; $VR_I<20; $VR_I++ :: Double $VR_A[2048][2560]; $VR_A[2047][2559]+=$VR_I; ::EFOR Psh >> $VR_A[2047][2559];', '19')
     check(377, 'funcao-libera', 'Int $VR_I; Int $VR_S; FOR $VR_I=0; $VR_I<20; $VR_I++ :: $VR_S+=Fcc_G(5000000); ::EFOR Psh >> $VR_S;', '20', helper='Int Fcc_G(Int $VR_N) :: Int $VR_X[$VR_N]; $VR_X[$VR_N-1]++; ret $VR_X[$VR_N-1]; ::EFcc\n')
-    check(377, 'limite-simultaneo', 'Double $VR_A[5000000];\nDouble $VR_B[5000000];', '', 'case.akd:3: limite de memoria de arrays excedido', 2)
+    check(377, 'limite-simultaneo', 'Double $VR_A[5000000];\nDouble $VR_B[5000000];', '', 'case.akdl:3: limite de memoria de arrays excedido', 2)
     check(377, 'limite-separado-de-matrix', 'Double $VR_A[8388608]; Matrix $VT_M[90][90]; $VT_M[89][89]=3; Psh >> $VT_M[89][89];', '3')
     # A lost sample marks the element that holds it, and only what depends on it.
     libs = 'CALL_LIB AKMATH; CALL_LIB AKSOLVER; CALL_LIB AKFLUX;\n'

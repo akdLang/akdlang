@@ -1,6 +1,6 @@
 # Language reference
 
-akdLang is procedural, compiled and statically typed. It is case-sensitive. Source files are UTF-8, with the extension `.akdl`; `.akd` is also accepted.
+akdLang is procedural, compiled and statically typed. It is case-sensitive. Source files are UTF-8, with the extension `.akdl` only. Rename legacy source files and update imports before rebuilding.
 
 ## Structure of a file
 
@@ -17,7 +17,7 @@ Comments are `// to the end of the line` and `/* in a block */`. Blocks of comme
 | `Bool` | `TRUE` or `FALSE`. `Psh` shows 1 or 0 |
 | `Byte` | 0 to 255 |
 | `Char` | One Unicode character, such as `'ç'` |
-| `Str` | UTF-8 text |
+| `Str`, `String` | UTF-8 text. Both spellings denote the same type and support the same conversions. |
 | `Vector`, `Matrix` | `Double` elements, up to 8192 |
 | `File`, `Complex`, `BigInt`, `BigRat` and others | Created by the libraries |
 
@@ -26,6 +26,38 @@ Literals: `42`, `0xFF`, `0b1010`, `3.14`, `1.2e-3`, `"text"`, `'c'`, `TRUE`, `FA
 Convert with the name of the type: `Int(3.0)`, `Double("2.5")`, `Str(7)`, `Byte(255)`. A conversion that does not fit stops the program. **Storing a `Double` in an `Int` drops the decimal part without a warning**: `Int $VR_X = 2.7;` stores 2.
 
 `CONST` gives a name to a literal, inside a function. `DEFINITION` gives another name to a type.
+
+## Local declarations
+
+A scalar local declaration inside a function can introduce several names of the
+same type. Each name can have its own initializer; names are declared and
+initialized from left to right. An omitted initializer has exactly the same
+default as an individual declaration.
+
+```akdlang
+Int Fcc_MAIN() ::
+    Int $VR_A, $VR_B, $VR_C;
+    Int $VR_X = 1, $VR_Y, $VR_Z = $VR_X + 1;
+    Psh >> $VR_X >> "," >> $VR_Y >> "," >> $VR_Z \L;
+    ret 0;
+::EFcc
+```
+```output
+1,0,2
+```
+
+The grammar for a scalar local declaration is
+`Type Name [= expression] {, Name [= expression]} ;`.
+The type is written once. A reference to a later name is rejected unless it
+was already declared independently; a duplicate name or trailing comma is
+an error. Commas inside a function call, string or other expression are not
+declaration separators.
+
+This form accepts `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`,
+`Str`, `Complex`, `BigInt`, `BigRat`, enums and aliases of those types.
+Arrays, `Vector`, `Matrix`, `CONST`, `STRUCT` and `LIVE STRUCT`
+fields and instances, file/library resource handles and `FOR` headers retain
+their individual declaration syntax. Function parameters are unchanged.
 
 ## Names
 

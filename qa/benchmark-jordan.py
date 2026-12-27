@@ -51,7 +51,7 @@ Int Fcc_MAIN () ::
  ret 0;
 ::EFcc
 '''
-    src = folder/'case.akd'
+    src = folder/'case.akdl'
     src.write_text(program)
     variants = ['new'] if fn=='GAUSSJORDAN' else ['base','new']
     times = {key:[] for key in variants}

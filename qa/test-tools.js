@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');const fs=require('fs').promises;const path=require('path');const os=require('os');const {execFileSync}=require('child_process');const {validate}=require('./diagnostics');const {symbols,catalog}=require('./intellisense');const {Adapter}=require('./debugger');
 const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function pass(name){console.log('PASS:',name);passed++;}
 (async()=>{const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'akdlang-tools-test-'));try{
- const src=path.join(tmp,'program.akd');const text='Int Fcc_DOUBLE(Int $VR_ARG) ::\n ret $VR_ARG * 2;\n::EFcc\nInt Fcc_MAIN () ::\n Int $VR_X = 2;\n $VR_X = Fcc_DOUBLE($VR_X);\n Psh >> $VR_X \\L;\n ret 0;\n::EFcc\n';await fs.writeFile(src,text);
+ const src=path.join(tmp,'program.akdl');const text='Int Fcc_DOUBLE(Int $VR_ARG) ::\n ret $VR_ARG * 2;\n::EFcc\nInt Fcc_MAIN () ::\n Int $VR_X = 2;\n $VR_X = Fcc_DOUBLE($VR_X);\n Psh >> $VR_X \\L;\n ret 0;\n::EFcc\n';await fs.writeFile(src,text);
  let r=await validate(compiler,'Int Fcc_MAIN () ::\n Psh > 1;\n Int $VR_X = "a";\n Psh >> $VR_Y;\n ret 0;\n::EFcc\n');assert.equal(r.error.code,1);assert.deepEqual(r.diagnostics.map(d=>d.line),[1,2,3]);pass('3 independent compile diagnostics');
  r=await validate(compiler,'Int Fcc_MAIN () ::\n Psh >> 1\n Psh > 2;\n ret 0;\n::EFcc\n');assert.equal(r.diagnostics.length,2);pass('missing semicolon recovery');
  r=await validate(compiler,'Int Fcc_MAIN () ::\n @;\n Psh >> \"abc;\n ret 0;\n:EFcc\n');assert.equal(r.error.code,1);assert.deepEqual(r.diagnostics.map(d=>d.line),[1,2,4]);pass('multiple lexical errors with original offsets');
@@ -17,8 +17,8 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  checkJacobi(providers,document);
  checkGaussSeidel(providers,document);
  checkNewtonSystem(providers,document);
- const errorSrc=path.join(tmp,'error.akd');await fs.writeFile(errorSrc,'Int Fcc_MAIN () ::\n Int $VR_X = 4;\n Psh >> $VR_X / 0;\n ret 0;\n::EFcc\n');const bin=path.join(tmp,'error');execFileSync(compiler,[errorSrc,'-o',bin]);try{execFileSync(bin,[],{stdio:'pipe'});assert.fail('expected runtime failure');}catch(e){assert.equal(e.status,2);assert.ok(e.stderr.toString().includes(`AKD_RUNTIME ${errorSrc}:3: divisao Int por zero`));}pass('runtime error source line');
- const nested=path.join(tmp,'nested.akd');await fs.writeFile(nested,'Int Fcc_F() ::\n ret 1 / 0;\n::EFcc\nInt Fcc_MAIN () ::\n Psh >> Fcc_F();\n ret 0;\n::EFcc\n');execFileSync(compiler,[nested,'-o',bin]);try{execFileSync(bin,[],{stdio:'pipe'});assert.fail('expected runtime failure');}catch(e){assert.equal(e.status,2);assert.ok(e.stderr.toString().includes(`AKD_RUNTIME ${nested}:2:`));}pass('runtime error inside called function');
+ const errorSrc=path.join(tmp,'error.akdl');await fs.writeFile(errorSrc,'Int Fcc_MAIN () ::\n Int $VR_X = 4;\n Psh >> $VR_X / 0;\n ret 0;\n::EFcc\n');const bin=path.join(tmp,'error');execFileSync(compiler,[errorSrc,'-o',bin]);try{execFileSync(bin,[],{stdio:'pipe'});assert.fail('expected runtime failure');}catch(e){assert.equal(e.status,2);assert.ok(e.stderr.toString().includes(`AKD_RUNTIME ${errorSrc}:3: divisao Int por zero`));}pass('runtime error source line');
+ const nested=path.join(tmp,'nested.akdl');await fs.writeFile(nested,'Int Fcc_F() ::\n ret 1 / 0;\n::EFcc\nInt Fcc_MAIN () ::\n Psh >> Fcc_F();\n ret 0;\n::EFcc\n');execFileSync(compiler,[nested,'-o',bin]);try{execFileSync(bin,[],{stdio:'pipe'});assert.fail('expected runtime failure');}catch(e){assert.equal(e.status,2);assert.ok(e.stderr.toString().includes(`AKD_RUNTIME ${nested}:2:`));}pass('runtime error inside called function');
  class Emitter{constructor(){this.listeners=[];this.event=fn=>{this.listeners.push(fn);return {dispose(){}};};}fire(m){for(const f of this.listeners)f(m);}dispose(){}}
  const vscode={EventEmitter:Emitter,Uri:{file:fsPath=>({fsPath})},workspace:{isTrusted:true,getWorkspaceFolder:()=>undefined,openTextDocument:async()=>({isDirty:false}),getConfiguration:()=>({get:()=>''})}};
  let adapter;let seq=1;let messages=[];const waiters=[];const wait=(predicate)=>new Promise((resolve,reject)=>{const old=messages.find(predicate);if(old)return resolve(old);const timer=setTimeout(()=>reject(Error('DAP timeout: '+JSON.stringify(messages.slice(-8)))),5000);waiters.push(m=>{if(predicate(m)){clearTimeout(timer);resolve(m);return true;}return false;});});
@@ -30,16 +30,16 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  i=messages.length;await req('stepIn');await stoppedAfter(i);st=await req('stackTrace');assert.equal(st.stackFrames[0].line,2);vars=await req('variables',{variablesReference:1});assert.equal(vars.variables.find(v=>v.name==='$VR_ARG').value,'2');pass('step into native function');
  i=messages.length;await req('stepOut');await stoppedAfter(i);st=await req('stackTrace');assert.equal(st.stackFrames[0].line,7);assert.equal((await req('evaluate',{expression:'$VR_X',context:'watch'})).result,'4');pass('step out and breakpoint');
  i=messages.length;await req('continue');await wait(m=>m.type==='event'&&m.event==='terminated'&&messages.indexOf(m)>=i);assert.ok(messages.some(m=>m.event==='output'&&m.body.category==='stdout'&&m.body.output.includes('4')));pass('continue native execution and termination');adapter.dispose();
- const input=path.join(tmp,'input.akd');await fs.writeFile(input,'Int Fcc_MAIN () ::\n Int $VR_X;\n Scn << $VR_X;\n Psh >> $VR_X \\L;\n ret 0;\n::EFcc\n');init();await req('launch',{program:input,stopOnEntry:false});i=messages.length;await req('configurationDone');await req('akdlangInput',{value:'42'});await wait(m=>m.event==='terminated'&&messages.indexOf(m)>=i);assert.ok(messages.some(m=>m.event==='output'&&m.body.category==='stdout'&&m.body.output.includes('42')));pass('debugger program input separate from debug commands');adapter.dispose();
+ const input=path.join(tmp,'input.akdl');await fs.writeFile(input,'Int Fcc_MAIN () ::\n Int $VR_X;\n Scn << $VR_X;\n Psh >> $VR_X \\L;\n ret 0;\n::EFcc\n');init();await req('launch',{program:input,stopOnEntry:false});i=messages.length;await req('configurationDone');await req('akdlangInput',{value:'42'});await wait(m=>m.event==='terminated'&&messages.indexOf(m)>=i);assert.ok(messages.some(m=>m.event==='output'&&m.body.category==='stdout'&&m.body.output.includes('42')));pass('debugger program input separate from debug commands');adapter.dispose();
  init();await req('launch',{program:errorSrc,stopOnEntry:false});i=messages.length;await req('configurationDone');await wait(m=>m.event==='terminated'&&messages.indexOf(m)>=i);assert.ok(messages.some(m=>m.event==='output'&&m.body.source?.path===errorSrc&&m.body.line===3));assert.ok(messages.some(m=>m.event==='exited'&&m.body.exitCode===2));pass('debug runtime linked error location');adapter.dispose();
- const aggregates=path.join(tmp,'aggregates.akd');await fs.writeFile(aggregates,'CALL_LIB AKTRIX;\nInt Fcc_MAIN () ::\n Int $VR_A[3] = {1,2,3};\n Vector $VT_V[2] = {4,5};\n Matrix $VT_M[2][2] = {{1,2},{3,4}};\n Str $VR_S = "hi";\n Psh >> $VT_V \\L;\n ret 0;\n::EFcc\n');init();await req('launch',{program:aggregates,stopOnEntry:false});await req('setBreakpoints',{source:{path:aggregates},breakpoints:[{line:7}]});i=messages.length;await req('configurationDone');await stoppedAfter(i);vars=await req('variables',{variablesReference:1});assert.equal(vars.variables.find(v=>v.name==='$VR_A').value,'[3] {1, 2, 3}');assert.equal(vars.variables.find(v=>v.name==='$VT_V').value,'[2 x 1] {4, 5}');assert.equal(vars.variables.find(v=>v.name==='$VT_M').value,'[2 x 2] {1, 2, 3, 4}');assert.equal(vars.variables.find(v=>v.name==='$VR_S').value,'"hi"');pass('array vector matrix and string previews');await req('disconnect');adapter.dispose();
+ const aggregates=path.join(tmp,'aggregates.akdl');await fs.writeFile(aggregates,'CALL_LIB AKTRIX;\nInt Fcc_MAIN () ::\n Int $VR_A[3] = {1,2,3};\n Vector $VT_V[2] = {4,5};\n Matrix $VT_M[2][2] = {{1,2},{3,4}};\n Str $VR_S = "hi";\n Psh >> $VT_V \\L;\n ret 0;\n::EFcc\n');init();await req('launch',{program:aggregates,stopOnEntry:false});await req('setBreakpoints',{source:{path:aggregates},breakpoints:[{line:7}]});i=messages.length;await req('configurationDone');await stoppedAfter(i);vars=await req('variables',{variablesReference:1});assert.equal(vars.variables.find(v=>v.name==='$VR_A').value,'[3] {1, 2, 3}');assert.equal(vars.variables.find(v=>v.name==='$VT_V').value,'[2 x 1] {4, 5}');assert.equal(vars.variables.find(v=>v.name==='$VT_M').value,'[2 x 2] {1, 2, 3, 4}');assert.equal(vars.variables.find(v=>v.name==='$VR_S').value,'"hi"');pass('array vector matrix and string previews');await req('disconnect');adapter.dispose();
  init();await req('launch',{program:src,stopOnEntry:false});await req('setBreakpoints',{source:{path:src},breakpoints:[{line:6}]});i=messages.length;await req('configurationDone');await stoppedAfter(i);i=messages.length;await req('next');await stoppedAfter(i);st=await req('stackTrace');assert.equal(st.stackFrames[0].line,7);assert.equal((await req('evaluate',{expression:'$VR_X'})).result,'4');pass('step over native call');await req('disconnect');adapter.dispose();
- const advanced=path.join(tmp,'advanced.akd');const advText='CALL_LIB AKCOMPLEX;\nCALL_LIB AKMAG;\nInt Fcc_MAIN () ::\n Complex $VR_Z = Fcc_COMPLEX(3,4);\n BigInt $VR_B = Fcc_BIGINT("12345678901234567890");\n BigRat $VR_Q = Fcc_BIGRAT("1/3");\n Psh >> $VR_Q \\L;\n ret 0;\n::EFcc\n';await fs.writeFile(advanced,advText);
+ const advanced=path.join(tmp,'advanced.akdl');const advText='CALL_LIB AKCOMPLEX;\nCALL_LIB AKMAG;\nInt Fcc_MAIN () ::\n Complex $VR_Z = Fcc_COMPLEX(3,4);\n BigInt $VR_B = Fcc_BIGINT("12345678901234567890");\n BigRat $VR_Q = Fcc_BIGRAT("1/3");\n Psh >> $VR_Q \\L;\n ret 0;\n::EFcc\n';await fs.writeFile(advanced,advText);
  const sym=symbols(advText,advText.indexOf('Psh'));assert.deepEqual(sym.variables.map(v=>v.type),['Complex','BigInt','BigRat']);assert.deepEqual(sym.imports,['AKCOMPLEX','AKMAG']);pass('new type symbols and imports');
  doc=document(advText);pos=doc.positionAt(advText.indexOf('Fcc_BIGINT')+5);assert.ok(providers.hover.provideHover(doc,pos).contents.value.includes('AKMAG'));assert.ok(providers.completion.provideCompletionItems(doc,pos).some(x=>x.label==='Fcc_BIGDECIMAL'));pass('AKMAG documentation and completion');
  init();await req('launch',{program:advanced,stopOnEntry:false});await req('setBreakpoints',{source:{path:advanced},breakpoints:[{line:7}]});i=messages.length;await req('configurationDone');await stoppedAfter(i);vars=await req('variables',{variablesReference:1});assert.equal(vars.variables.find(v=>v.name==='$VR_Z').value,'(3+4i)');assert.equal(vars.variables.find(v=>v.name==='$VR_B').value,'12345678901234567890');assert.equal(vars.variables.find(v=>v.name==='$VR_Q').value,'1/3');assert.equal(vars.variables.find(v=>v.name==='$VR_Q').type,'BigRat');pass('debugger complex and exact number previews');await req('disconnect');adapter.dispose();
  const boolSource='Bool Fcc_ID(Bool $VR_P) :: ret $VR_P; ::EFcc\nInt Fcc_MAIN() ::\n Bool $VR_B=Fcc_ID(TRUE);\n Psh >> $VR_B;\n ret 0;\n::EFcc\n';
- const boolPath=path.join(tmp,'bool.akd');
+ const boolPath=path.join(tmp,'bool.akdl');
  await fs.writeFile(boolPath,boolSource);
  const boolSymbols=symbols(boolSource,boolSource.indexOf('Psh'));
  assert.equal(boolSymbols.functions.find(f=>f.name==='Fcc_ID').type,'Bool');
@@ -60,7 +60,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  await req('disconnect');
  adapter.dispose();
  const byteSource='Byte Fcc_IDB(Byte $VR_P) :: ret $VR_P; ::EFcc\nInt Fcc_MAIN() ::\n Byte $VR_B=Fcc_IDB(Byte(255));\n Psh >> $VR_B;\n ret 0;\n::EFcc\n';
- const bytePath=path.join(tmp,'byte.akd');
+ const bytePath=path.join(tmp,'byte.akdl');
  await fs.writeFile(bytePath,byteSource);
  const byteSymbols=symbols(byteSource,byteSource.indexOf('Psh'));
  assert.equal(byteSymbols.functions.find(f=>f.name==='Fcc_IDB').type,'Byte');
@@ -81,7 +81,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  await req('disconnect');
  adapter.dispose();
  const charSource='Char Fcc_IDC(Char $VR_P) :: ret $VR_P; ::EFcc\nInt Fcc_MAIN() ::\n Char $VR_B=Fcc_IDC(Char(128512));\n Psh >> $VR_B;\n ret 0;\n::EFcc\n';
- const charPath=path.join(tmp,'char.akd');
+ const charPath=path.join(tmp,'char.akdl');
  await fs.writeFile(charPath,charSource);
  const charSymbols=symbols(charSource,charSource.indexOf('Psh'));
  assert.equal(charSymbols.functions.find(f=>f.name==='Fcc_IDC').type,'Char');
@@ -144,7 +144,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  assert.equal(providers.definition.provideDefinition(structDoc,at('$VR_DONO.',5)).position.line,5);
  assert.ok(providers.hover.provideHover(structDoc,at('$VR_IDADE =',5)).contents.value.includes('Int $VR_IDADE'));
  pass('STRUCT field completion hover and navigation');
- const structPath=path.join(tmp,'struct.akd');
+ const structPath=path.join(tmp,'struct.akdl');
  await fs.writeFile(structPath,structSource);
  init();
  await req('launch',{program:structPath,stopOnEntry:false});
@@ -167,7 +167,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  assert.deepEqual(liveLabels(liveAt('$VR_DE.',7)),['$VR_NOME','$VR_LUA','$VT_POS']);
  assert.equal(providers.definition.provideDefinition(liveDoc,liveAt('$VR_LUA.',5)).position.line,1);
  pass('LIVE STRUCT field completion and navigation');
- const livePath=path.join(tmp,'live.akd');
+ const livePath=path.join(tmp,'live.akdl');
  await fs.writeFile(livePath,liveSource.replace(/ [^\n]*= "x";/,''));
  init();
  await req('launch',{program:livePath,stopOnEntry:false});
@@ -180,7 +180,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('LIVE STRUCT reference in native debug preview');
  await req('disconnect');
  adapter.dispose();
- const failed=path.join(tmp,'assert.akd');
+ const failed=path.join(tmp,'assert.akdl');
  await fs.writeFile(failed,'Int Fcc_MAIN () ::\n ASSERT 1, "a";\n ASSERT 1 == 2, "ação";\n ret 0;\n::EFcc\n');
  execFileSync(compiler,[failed,'-o',bin]);
  assert.throws(()=>execFileSync(bin,[],{stdio:'pipe'}),e=>e.status===2&&e.stderr.toString()===`akdLang runtime: ASSERT falhou: ação\nAKD_RUNTIME ${failed}:3: ASSERT falhou: ação\n`);
@@ -195,7 +195,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  adapter.dispose();
  const arraySource='Int Fcc_MAIN() ::\n Int $VR_N=2; Int $VR_A[$VR_N]={3,4}; Double $VR_M[3][4]={{0.5}};\n Int $VR_B[2]={5,6};\n Fcc_F($VR_A,$VR_M);\n ret 0;\n::EFcc\nVOID Fcc_F(Int $VR_X[], Double $VR_Y[][]) ::\n Int $VR_Z[1+0];\n $VR_X[0]=1;\n::EFcc\n';
  assert.deepEqual(symbols(arraySource,arraySource.indexOf(' $VR_X[0]')).variables.map(v=>[v.name,v.type]),[['$VR_X','Int'],['$VR_Y','Double'],['$VR_Z','Int']]);
- const arrayPath=path.join(tmp,'array.akd');
+ const arrayPath=path.join(tmp,'array.akdl');
  await fs.writeFile(arrayPath,arraySource);
  init();
  await req('launch',{program:arrayPath,stopOnEntry:false});
@@ -216,7 +216,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  // A REF parameter shows the value of the argument, before and after a change.
  const refSource='STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT\nInt Fcc_MAIN() ::\n P $VR_P; $VR_P.$VR_Y=4; Str $VR_S="a"; Double $VR_V[2]={0.5,1.5};\n Fcc_F(REF $VR_P, REF $VR_S, REF $VR_V[1]);\n ret 0;\n::EFcc\nVOID Fcc_F(REF P $VR_A, REF Str $VR_B, REF Double $VR_C) ::\n $VR_A.$VR_Y=5; $VR_B="b"; $VR_C=2.5;\n ret;\n::EFcc\n';
  assert.deepEqual(symbols(refSource,refSource.indexOf(' $VR_A.')).variables.map(v=>[v.name,v.type]),[['$VR_A','P'],['$VR_B','Str'],['$VR_C','Double']]);
- const refPath=path.join(tmp,'ref.akd');
+ const refPath=path.join(tmp,'ref.akdl');
  await fs.writeFile(refPath,refSource);
  init();
  await req('launch',{program:refPath,stopOnEntry:false});
@@ -239,7 +239,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  const fbackSymbols=symbols(fbackSource,fbackSource.indexOf(' ret $VR_N'));
  assert.deepEqual(fbackSymbols.variables.map(v=>[v.name,v.type]),[['$VR_F','Acao'],['$VR_N','Idade']]);
  assert.deepEqual(fbackSymbols.aliases.map(v=>[v.name,v.type,fbackSource.slice(v.offset,v.offset+v.name.length)]),[['Cor','ENUM','Cor'],['Acao','FBACK','Acao'],['Idade','Int','Idade']]);
- const fbackPath=path.join(tmp,'fback.akd');
+ const fbackPath=path.join(tmp,'fback.akdl');
  await fs.writeFile(fbackPath,fbackSource);
  init();
  await req('launch',{program:fbackPath,stopOnEntry:false});
@@ -255,7 +255,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  // IMPORT: one PASS per behavior outside the reach of qa/suite.py.
  const importDir=path.join(tmp,'import');
  await fs.mkdir(importDir);
- const importMain=path.join(importDir,'main.akd'),importUtil=path.join(importDir,'util.akdl'),importBin=path.join(importDir,'main');
+ const importMain=path.join(importDir,'main.akdl'),importUtil=path.join(importDir,'util.akdl'),importBin=path.join(importDir,'main');
  const utilText='Int Fcc_DOBRO(Int $VR_X) ::\n Int $VR_D = 2;\n $VR_D = $VR_D*$VR_X;\n ret $VR_D;\n::EFcc\n';
  await fs.writeFile(importUtil,utilText);
  await fs.writeFile(importMain,'IMPORT "util.akdl";\nInt Fcc_MAIN() ::\n Int $VR_A = 5;\n $VR_A = Fcc_DOBRO($VR_A);\n Psh >> $VR_A;\n ret 0;\n::EFcc\n');
@@ -288,7 +288,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  await fs.writeFile(importUtil,'@\n#\n');
  assert.deepEqual(importDiags('--check-all',importMain),[[realUtil,1,'@'],[realUtil,2,'#']]);
  await fs.writeFile(importUtil,utilText);
- const importWrong=path.join(importDir,'wrong.akd');
+ const importWrong=path.join(importDir,'wrong.akdl');
  await fs.writeFile(importWrong,'IMPORT "util.akdl";\nInt Fcc_MAIN() ::\n ret $VR_Z;\n::EFcc\n');
  assert.deepEqual(importDiags('--check',importWrong),[[undefined,3,'$VR_Z']]);
  pass('IMPORT structured diagnostics name the imported file');
@@ -296,7 +296,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  for(const target of ['util.akdl','link.akdl'])assert.match(failing(importMain,'-o',path.join(importDir,target)),/saida igual a arquivo importado/);
  assert.equal(await fs.readFile(importUtil,'utf8'),utilText);
  pass('IMPORT output never overwrites an imported file');
- const libUtil=path.join(importDir,'lib.akdl'),libMain=path.join(importDir,'uselib.akd');
+ const libUtil=path.join(importDir,'lib.akdl'),libMain=path.join(importDir,'uselib.akdl');
  await fs.writeFile(libUtil,'LIB UTIL ::\nInt Fcc_DOBRO(Int $VR_X) ::\n $VR_Y = 1;\n ret $VR_Z;\n::EFcc\n::ELIB\n');
  await fs.writeFile(libMain,'IMPORT_LIB "lib.akdl";\nInt Fcc_MAIN() ::\n Psh >> Fcc_DOBRO(4);\n ret 0;\n::EFcc\n');
  const realLib=await fs.realpath(libUtil);
@@ -307,7 +307,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  assert.equal(await fs.readFile(importBin+'.lines','utf8'),'3\n4\n');
  assert.match(failing(libMain,'-o',libUtil),/saida igual a arquivo importado/);
  pass('LIB diagnostics debug lines and output protection');
- const soFile=path.join(importDir,'libn.so'),soLib=path.join(importDir,'nat.akdl'),soMain=path.join(importDir,'usenat.akd');
+ const soFile=path.join(importDir,'libn.so'),soLib=path.join(importDir,'nat.akdl'),soMain=path.join(importDir,'usenat.akdl');
  await fs.writeFile(path.join(importDir,'n.c'),'#include <stdint.h>\nint64_t dobro(int64_t x){return 2*x;}\n');
  execFileSync('cc',['-shared','-fPIC',path.join(importDir,'n.c'),'-o',soFile]);
  await fs.writeFile(soLib,'IMPORT_LIB "libn.so";\nLIB NAT ::\nInt Fcc_DOBRO(Int $VR_X) = "dobro";\nInt Fcc_FALTA() = "falta";\n::ELIB\n');

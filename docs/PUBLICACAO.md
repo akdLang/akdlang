@@ -2,7 +2,8 @@
 
 | Canal | Situação |
 |---|---|
-| GitHub Releases | [v1.0.0-alpha.1](https://github.com/thiagoalanjs/akade-lang/releases/tag/v1.0.0-alpha.1), publicada pelo responsável em 2026-12-24 como pré-lançamento. O repositório é privado, e só quem tem acesso a ele consegue baixar |
+| GitHub Releases | [v1.0.0-alpha.1](https://github.com/thiagoalanjs/akdlang/releases/tag/v1.0.0-alpha.1), publicada pelo responsável em 2026-12-24 como pré-lançamento. O repositório é privado, e só quem tem acesso a ele consegue baixar |
+| Candidata alpha.2 | Em homologação; notas de versão em [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md) e artefato de instalação no CI, ainda sem tag publicada |
 | PPA | **Não publicado.** Os passos estão prontos |
 
 Quem publica é o responsável, com a própria conta e a própria chave.
@@ -17,16 +18,18 @@ Quem publica é o responsável, com a própria conta e a própria chave.
 
 ## Preparar
 
-A versão fica em `versao.h` e `debian/changelog`; `./empacotar.sh` recusa se forem diferentes. No Debian, `1.0.0~alpha.1` vem antes de `1.0.0~beta.1`, `1.0.0~rc.1` e `1.0.0`.
+A versão fica em `versao.h` e `debian/changelog`; `./empacotar.sh` recusa se forem diferentes. No Debian, `1.0.0~alpha.2` vem antes de `1.0.0~beta.1`, `1.0.0~rc.1` e `1.0.0`.
 
 ```bash
+sudo apt update
+sudo apt install git build-essential binutils libgmp-dev python3 debhelper po-debconf fakeroot
 ./empacotar.sh
 ```
 
 Grava em `dist/` o `.deb` e `SHA256SUMS`. Dois builds do mesmo commit, em pastas diferentes, geram arquivos idênticos. Teste em contêineres limpos do Ubuntu 24.04:
 
 ```bash
-sh qa/test-pacote.sh dist/akdlang_1.0.0~alpha.1_amd64.deb
+sh qa/test-pacote.sh dist/akdlang_1.0.0~alpha.2_amd64.deb
 ```
 
 ## PPA
@@ -38,11 +41,11 @@ O Launchpad recebe só o pacote-fonte, assinado, e compila lá.
 ```
 
 ```bash
-debsign -k SUA_CHAVE dist/akdlang_1.0.0~alpha.1_source.changes
+debsign -k SUA_CHAVE dist/akdlang_1.0.0~alpha.2_source.changes
 ```
 
 ```bash
-dput ppa:akdlang/alpha dist/akdlang_1.0.0~alpha.1_source.changes
+dput ppa:akdlang/alpha dist/akdlang_1.0.0~alpha.2_source.changes
 ```
 
 Depois da publicação, a instalação será:
@@ -55,11 +58,15 @@ sudo add-apt-repository ppa:akdlang/alpha
 sudo apt install akdlang
 ```
 
-Uma versão enviada não pode ser substituída. Para corrigir, aumente a versão, por exemplo `1.0.0~alpha.1+ppa2`.
+Uma versão enviada não pode ser substituída. Para corrigir, aumente a versão, por exemplo `1.0.0~alpha.2+ppa2`.
+
+## Artefato de homologação (GitHub Actions)
+
+O job de pacote constrói o `.deb`, testa em contêineres Ubuntu 24.04 limpos e empacota a extensão correspondente. Na execução aprovada, baixe o artefato `release-candidate-<sha>-<tentativa>` em [Actions](https://github.com/thiagoalanjs/akdlang/actions). Ele contém o `.deb`, o `.vsix`, `SHA256SUMS` e `SOURCE_COMMIT` (revisão de integração testada). Confira o manifesto antes de instalar em uma máquina limpa. O artefato não é uma publicação oficial nem uma assinatura digital.
 
 ## GitHub Releases
 
-Para cada versão, crie a tag no commit da `main`, marque como *pre-release* até a `1.0.0` e anexe o `.deb`, o `.vsix` e `SHA256SUMS`. Troque o `~` por `-` no nome do `.deb`, porque o GitHub não aceita `~`, e gere o `SHA256SUMS` depois disso. Quando houver uma chave, assine o `SHA256SUMS` com `gpg --clearsign`.
+Depois do Quality Gate, da revisão e da homologação em máquina limpa pelo responsável, gere os artefatos a partir da revisão final da `main` e valide novamente seu pacote. Crie a tag no commit da `main`, marque como *pre-release* até a `1.0.0` e anexe o `.deb`, o `.vsix` e `SHA256SUMS`. Não publique os artefatos de uma revisão diferente da tag. Troque o `~` por `-` no nome do `.deb`, porque o GitHub não aceita `~`, e gere o `SHA256SUMS` depois disso. Quando houver uma chave, assine o `SHA256SUMS` com `gpg --clearsign`.
 
 Arquivos da `v1.0.0-alpha.1`, gerados do commit `1321de2` e conferidos depois da publicação. Não têm assinatura digital:
 

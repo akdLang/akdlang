@@ -8950,7 +8950,7 @@
 | [CT-8945](cenarios/CEN-444.md#ct-8945) | CEN-444 | sanitizers | `FALHAS palavras no fim do arquivo (53 verificacoes)` |
 | [CT-8946](cenarios/CEN-444.md#ct-8946) | CEN-444 | sanitizers | `FALHAS varios erros em uma chamada (16 verificacoes)` |
 | [CT-8947](cenarios/CEN-444.md#ct-8947) | CEN-444 | sanitizers | `FALHAS gramatica (115 verificacoes)` |
-| [CT-8948](cenarios/CEN-444.md#ct-8948) | CEN-444 | sanitizers | `FALHAS comando e arquivos (44 verificacoes)` |
+| [CT-8948](cenarios/CEN-444.md#ct-8948) | CEN-444 | sanitizers | `FALHAS comando e arquivos (60 verificacoes)` |
 | [CT-8949](cenarios/CEN-444.md#ct-8949) | CEN-444 | sanitizers | `FALHAS bibliotecas compiladas invalidas (41 verificacoes)` |
 | [CT-8950](cenarios/CEN-444.md#ct-8950) | CEN-444 | sanitizers | `FALHAS dados para o depurador (10 verificacoes)` |
 | [CT-8951](cenarios/CEN-444.md#ct-8951) | CEN-444 | sanitizers | `FALHAS memoria do compilador` |
@@ -8975,8 +8975,9 @@
 | [CT-8970](cenarios/CEN-446.md#ct-8970) | CEN-446 | sanitizers | `IDIOMAS catalogos (11 verificacoes)` |
 | [CT-8971](cenarios/CEN-446.md#ct-8971) | CEN-446 | sanitizers | `IDIOMAS ordem da escolha (16 verificacoes)` |
 | [CT-8972](cenarios/CEN-446.md#ct-8972) | CEN-446 | sanitizers | `IDIOMAS config (38 verificacoes)` |
-| [CT-8973](cenarios/CEN-446.md#ct-8973) | CEN-446 | sanitizers | `IDIOMAS ajuda, bibliotecas e versao (39 verificacoes)` |
+| [CT-8973](cenarios/CEN-446.md#ct-8973) | CEN-446 | sanitizers | `IDIOMAS ajuda, bibliotecas e versao (46 verificacoes)` |
 | [CT-8974](cenarios/CEN-446.md#ct-8974) | CEN-446 | sanitizers | `IDIOMAS erros do compilador (96 verificacoes)` |
 | [CT-8975](cenarios/CEN-446.md#ct-8975) | CEN-446 | sanitizers | `IDIOMAS erros dos programas (192 verificacoes)` |
 | [CT-8976](cenarios/CEN-446.md#ct-8976) | CEN-446 | sanitizers | `IDIOMAS mesmos resultados nos 7 idiomas (61 verificacoes)` |
 | [CT-8977](cenarios/CEN-446.md#ct-8977) | CEN-446 | sanitizers | `IDIOMAS exec e codigos de saida (22 verificacoes)` |
+| [CT-8978](cenarios/CEN-447.md#ct-8978) | CEN-447 | regressao | `string_alias` |

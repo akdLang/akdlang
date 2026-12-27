@@ -101,8 +101,8 @@ static void ending(void){
  RUN_(7,"","AKD_GC cycles=1 allocated=3 reclaimed=1 live=2 payload_bytes=48 peak_payload_bytes=72\n",
   program(return_7,sizeof return_7);setenv("AKDLANG_GC_STATS","1",1);
   ak_matnew(1,1);roots[0]=ak_matnew(1,1);roots[1]=ak_matnew(1,1);collect();exit(__real_main()));
- RUN_(2,"","akdLang runtime: overflow Int\n",ak_source="p.akd";ak_line=0;ak_intop(INT64_MAX,1,0));
- RUN_(2,"","akdLang runtime: overflow Int\nAKD_RUNTIME p.akd:12: overflow Int\n",ak_source="p.akd";ak_line=12;ak_intop(INT64_MAX,1,0));
+ RUN_(2,"","akdLang runtime: overflow Int\n",ak_source="p.akdl";ak_line=0;ak_intop(INT64_MAX,1,0));
+ RUN_(2,"","akdLang runtime: overflow Int\nAKD_RUNTIME p.akdl:12: overflow Int\n",ak_source="p.akdl";ak_line=12;ak_intop(INT64_MAX,1,0));
  done("fim do programa");
 }
 static void foreign(void){

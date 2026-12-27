@@ -730,15 +730,15 @@
    "ja-JP": "デバッグには信頼済みワークスペースと Linux x86-64 が必要です。",
    "zh-CN": "调试需要受信任的工作区和 Linux x86-64。"
   },
-  "Informe o caminho absoluto de um arquivo .akdl ou .akd.": {
+  "Informe o caminho absoluto de um arquivo .akdl.": {
    "id": "E074",
-   "en-US": "Give the absolute path of an .akdl or .akd file.",
-   "pt-BR": "Informe o caminho absoluto de um arquivo .akdl ou .akd.",
-   "es-ES": "Indique la ruta absoluta de un archivo .akdl o .akd.",
-   "fr-FR": "Indiquez le chemin absolu d'un fichier .akdl ou .akd.",
-   "de-DE": "Geben Sie den absoluten Pfad einer .akdl- oder .akd-Datei an.",
-   "ja-JP": ".akdl または .akd ファイルの絶対パスを指定してください。",
-   "zh-CN": "请给出 .akdl 或 .akd 文件的绝对路径。"
+   "en-US": "Give the absolute path of an .akdl file.",
+   "pt-BR": "Informe o caminho absoluto de um arquivo .akdl.",
+   "es-ES": "Indique la ruta absoluta de un archivo .akdl.",
+   "fr-FR": "Indiquez le chemin absolu d'un fichier .akdl.",
+   "de-DE": "Geben Sie den absoluten Pfad einer .akdl-Datei an.",
+   "ja-JP": ".akdl ファイルの絶対パスを指定してください。",
+   "zh-CN": "请给出 .akdl 文件的绝对路径。"
   },
   "Não foi possível salvar o fonte.": {
    "id": "E075",
@@ -870,15 +870,15 @@
    "ja-JP": "Scn への入力",
    "zh-CN": "Scn 的输入"
   },
-  "Abra um arquivo .akdl ou .akd salvo.": {
+  "Abra um arquivo .akdl salvo.": {
    "id": "E088",
-   "en-US": "Open a saved .akdl or .akd file.",
-   "pt-BR": "Abra um arquivo .akdl ou .akd salvo.",
-   "es-ES": "Abra un archivo .akdl o .akd guardado.",
-   "fr-FR": "Ouvrez un fichier .akdl ou .akd enregistré.",
-   "de-DE": "Öffnen Sie eine gespeicherte .akdl- oder .akd-Datei.",
-   "ja-JP": "保存済みの .akdl または .akd ファイルを開いてください。",
-   "zh-CN": "请打开已保存的 .akdl 或 .akd 文件。"
+   "en-US": "Open a saved .akdl file.",
+   "pt-BR": "Abra um arquivo .akdl salvo.",
+   "es-ES": "Abra un archivo .akdl guardado.",
+   "fr-FR": "Ouvrez un fichier .akdl enregistré.",
+   "de-DE": "Öffnen Sie eine gespeicherte .akdl-Datei.",
+   "ja-JP": "保存済みの .akdl ファイルを開いてください。",
+   "zh-CN": "请打开已保存的 .akdl 文件。"
   },
   "Compilador akdlangc não encontrado. Instale o pacote akdlang ou informe akdlang.compilerPath nas configurações.": {
    "id": "E089",
@@ -5849,6 +5849,182 @@
    "de-DE": "Schreibt PNG, JPEG, BMP oder PPM je nach Dateiendung",
    "ja-JP": "拡張子に応じて PNG、JPEG、BMP、PPM を保存する",
    "zh-CN": "按扩展名保存为 PNG、JPEG、BMP 或 PPM"
+  },
+  "Fcc_SUITE": {
+   "en-US": "Creates an independent suite",
+   "es-ES": "Crea una suite independiente",
+   "fr-FR": "Crée une suite indépendante",
+   "de-DE": "Erstellt eine unabhängige Testsuite",
+   "ja-JP": "独立したテストスイートを作成",
+   "zh-CN": "创建独立测试套件"
+  },
+  "Fcc_CHECK": {
+   "en-US": "Records a case and returns the condition",
+   "es-ES": "Registra un caso y devuelve la condición",
+   "fr-FR": "Enregistre un cas et renvoie la condition",
+   "de-DE": "Erfasst einen Testfall und gibt die Bedingung zurück",
+   "ja-JP": "ケースを記録し条件を返す",
+   "zh-CN": "记录用例并返回条件"
+  },
+  "Fcc_TEST": {
+   "en-US": "Runs a Bool callback and records its result",
+   "es-ES": "Ejecuta un callback Bool y registra el resultado",
+   "fr-FR": "Exécute un callback Bool et enregistre le résultat",
+   "de-DE": "Führt einen Bool-Callback aus und erfasst das Ergebnis",
+   "ja-JP": "Bool コールバックを実行して結果を記録",
+   "zh-CN": "执行 Bool 回调并记录结果"
+  },
+  "Fcc_TESTWITH": {
+   "en-US": "Runs setup, test and teardown",
+   "es-ES": "Ejecuta preparación, prueba y cierre",
+   "fr-FR": "Exécute la préparation, le test et le nettoyage",
+   "de-DE": "Führt Vorbereitung, Test und Aufräumen aus",
+   "ja-JP": "準備、テスト、後処理を実行",
+   "zh-CN": "执行准备、测试和清理"
+  },
+  "Fcc_SKIP": {
+   "en-US": "Records a skipped case with a reason",
+   "es-ES": "Registra un caso omitido con motivo",
+   "fr-FR": "Enregistre un cas ignoré avec sa raison",
+   "de-DE": "Erfasst einen übersprungenen Testfall mit Grund",
+   "ja-JP": "理由付きでスキップを記録",
+   "zh-CN": "记录跳过的用例及原因"
+  },
+  "Fcc_TESTCOUNT": {
+   "en-US": "Number of recorded cases",
+   "es-ES": "Número de casos registrados",
+   "fr-FR": "Nombre de cas enregistrés",
+   "de-DE": "Anzahl erfasster Testfälle",
+   "ja-JP": "記録済みケース数",
+   "zh-CN": "已记录用例数"
+  },
+  "Fcc_TESTPASSED": {
+   "en-US": "Number of passed cases",
+   "es-ES": "Número de casos aprobados",
+   "fr-FR": "Nombre de cas réussis",
+   "de-DE": "Anzahl bestandener Testfälle",
+   "ja-JP": "成功したケース数",
+   "zh-CN": "通过的用例数"
+  },
+  "Fcc_TESTFAILED": {
+   "en-US": "Number of failed cases",
+   "es-ES": "Número de casos fallidos",
+   "fr-FR": "Nombre de cas échoués",
+   "de-DE": "Anzahl fehlgeschlagener Testfälle",
+   "ja-JP": "失敗したケース数",
+   "zh-CN": "失败的用例数"
+  },
+  "Fcc_TESTSKIPPED": {
+   "en-US": "Number of skipped cases",
+   "es-ES": "Número de casos omitidos",
+   "fr-FR": "Nombre de cas ignorés",
+   "de-DE": "Anzahl übersprungener Testfälle",
+   "ja-JP": "スキップされたケース数",
+   "zh-CN": "跳过的用例数"
+  },
+  "Fcc_TESTEXIT": {
+   "en-US": "Zero with a pass and no failures; one otherwise",
+   "es-ES": "Cero con un aprobado y sin fallos; uno en otro caso",
+   "fr-FR": "Zéro avec un succès et aucun échec, sinon un",
+   "de-DE": "Null bei Erfolg ohne Fehlschlag, sonst eins",
+   "ja-JP": "成功があり失敗がなければゼロ、それ以外は1",
+   "zh-CN": "至少一个通过且无失败时为零，否则为一"
+  },
+  "Fcc_TESTDURATION": {
+   "en-US": "Total duration in nanoseconds",
+   "es-ES": "Duración total en nanosegundos",
+   "fr-FR": "Durée totale en nanosecondes",
+   "de-DE": "Gesamtdauer in Nanosekunden",
+   "ja-JP": "合計所要時間（ナノ秒）",
+   "zh-CN": "总耗时（纳秒）"
+  },
+  "Fcc_ASSERTEQUALINT": {
+   "en-US": "Compares integers exactly",
+   "es-ES": "Compara enteros exactamente",
+   "fr-FR": "Compare exactement des entiers",
+   "de-DE": "Vergleicht Ganzzahlen exakt",
+   "ja-JP": "整数の完全一致を確認",
+   "zh-CN": "精确比较整数"
+  },
+  "Fcc_ASSERTNOTEQUALINT": {
+   "en-US": "Checks integer inequality",
+   "es-ES": "Comprueba desigualdad de enteros",
+   "fr-FR": "Vérifie l’inégalité des entiers",
+   "de-DE": "Prüft Ganzzahlen auf Ungleichheit",
+   "ja-JP": "整数の不一致を確認",
+   "zh-CN": "检查整数不相等"
+  },
+  "Fcc_ASSERTEQUALSTR": {
+   "en-US": "Compares texts exactly",
+   "es-ES": "Compara textos exactamente",
+   "fr-FR": "Compare exactement des textes",
+   "de-DE": "Vergleicht Texte exakt",
+   "ja-JP": "文字列の完全一致を確認",
+   "zh-CN": "精确比较文本"
+  },
+  "Fcc_ASSERTNOTEQUALSTR": {
+   "en-US": "Checks text inequality",
+   "es-ES": "Comprueba desigualdad de textos",
+   "fr-FR": "Vérifie l’inégalité des textes",
+   "de-DE": "Prüft Texte auf Ungleichheit",
+   "ja-JP": "文字列の不一致を確認",
+   "zh-CN": "检查文本不相等"
+  },
+  "Fcc_ASSERTTRUE": {
+   "en-US": "Checks a true condition",
+   "es-ES": "Comprueba una condición verdadera",
+   "fr-FR": "Vérifie une condition vraie",
+   "de-DE": "Prüft eine wahre Bedingung",
+   "ja-JP": "条件が真であることを確認",
+   "zh-CN": "检查条件为真"
+  },
+  "Fcc_ASSERTFALSE": {
+   "en-US": "Checks a false condition",
+   "es-ES": "Comprueba una condición falsa",
+   "fr-FR": "Vérifie une condition fausse",
+   "de-DE": "Prüft eine falsche Bedingung",
+   "ja-JP": "条件が偽であることを確認",
+   "zh-CN": "检查条件为假"
+  },
+  "Fcc_ASSERTNEAR": {
+   "en-US": "Compares finite values by absolute tolerance",
+   "es-ES": "Compara valores finitos con tolerancia absoluta",
+   "fr-FR": "Compare des valeurs finies avec une tolérance absolue",
+   "de-DE": "Vergleicht endliche Werte mit absoluter Toleranz",
+   "ja-JP": "有限値を絶対許容誤差で比較",
+   "zh-CN": "按绝对容差比较有限值"
+  },
+  "Fcc_ASSERTCONTAINS": {
+   "en-US": "Checks whether text contains a substring",
+   "es-ES": "Comprueba si un texto contiene una subcadena",
+   "fr-FR": "Vérifie si un texte contient une sous-chaîne",
+   "de-DE": "Prüft, ob ein Text eine Teilzeichenfolge enthält",
+   "ja-JP": "部分文字列の存在を確認",
+   "zh-CN": "检查文本是否包含子串"
+  },
+  "Fcc_REPORTJSON": {
+   "en-US": "Writes the JSON report atomically",
+   "es-ES": "Escribe el informe JSON de forma atómica",
+   "fr-FR": "Écrit le rapport JSON de manière atomique",
+   "de-DE": "Schreibt den JSON-Bericht atomar",
+   "ja-JP": "JSON レポートを原子的に書き込む",
+   "zh-CN": "原子写入 JSON 报告"
+  },
+  "Fcc_REPORTJUNIT": {
+   "en-US": "Writes the JUnit XML report atomically",
+   "es-ES": "Escribe el informe JUnit XML de forma atómica",
+   "fr-FR": "Écrit le rapport JUnit XML de manière atomique",
+   "de-DE": "Schreibt den JUnit-XML-Bericht atomar",
+   "ja-JP": "JUnit XML レポートを原子的に書き込む",
+   "zh-CN": "原子写入 JUnit XML 报告"
+  },
+  "Fcc_QUALYERR": {
+   "en-US": "Reason of the last write failure",
+   "es-ES": "Motivo del último fallo de escritura",
+   "fr-FR": "Motif du dernier échec d’écriture",
+   "de-DE": "Grund des letzten Schreibfehlers",
+   "ja-JP": "直前の書き込み失敗の理由",
+   "zh-CN": "最近一次写入失败的原因"
   }
  }
 }

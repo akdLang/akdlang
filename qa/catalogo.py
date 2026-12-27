@@ -9,7 +9,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TYPES = dict(zip('IDSHMVCBQbycvid', 'Int Double Str File Matrix Vector Complex BigInt BigRat Bool Byte Char VOID Int[] Double[]'.split()))
-TYPES |= {str(i): x for i, x in enumerate(['FBACK Double(Double)', 'FBACK Double(Double, Double)', 'FBACK Double(Vector)', 'FBACK Vector(Vector)', 'FBACK Vector(Double, Vector)'], 1)}
+TYPES |= {str(i): x for i, x in enumerate(['FBACK Double(Double)', 'FBACK Double(Double, Double)', 'FBACK Double(Vector)', 'FBACK Vector(Vector)', 'FBACK Vector(Double, Vector)', 'FBACK Bool()'], 1)}
 TYPES |= {letter: name for name, letter in re.findall(r"^OBJETO\((\w+),'(.)'", (ROOT/'bibliotecas/tipos.def').read_text(), re.M)}
 
 

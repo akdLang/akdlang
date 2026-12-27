@@ -37,7 +37,13 @@ run() {
 # Never fall back to the checked-in compiler if the build fails.
 ./build.sh > "$out/build.log" 2>&1 || { cat "$out/build.log"; exit 1; }
 sha256sum akdlangc > "$out/binario.sha256"
+run cli-oficial sh qa/test-cli-oficial.sh
+run declaracoes python3 qa/test-declarations.py ./akdlangc
+run declaracoes-stress env AKDLANG_GC_STRESS=1 python3 qa/test-declarations.py ./akdlangc
+run declaracoes-editor node qa/test-declarations-editor.js
 run regressao ./testar-regressao.sh
+run akqualy python3 qa/test-akqualy.py ./akdlangc
+run akqualy-stress env AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc
 run ampliada python3 .github/qa/capturar.py qa/suite.py "$out" --seed 20261215 --report "$out/ampliada"
 run memoria python3 .github/qa/capturar.py qa/test-memory.py "$out"
 run editor ./testar-ferramentas.sh
