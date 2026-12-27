@@ -1,13 +1,13 @@
 # POO-03 · Evidências
 
-Compilação isolada de `bc1ffc0`, com 9.366 verificações antes desta entrega. As [capturas](evidencias/poo-03.jsonl) vão de CT-9367 a CT-9603. O [catálogo](README.md#poo-03) passa a 9.603 verificações em 479 cenários. Consulte a [rastreabilidade](evidencias/rastreabilidade.tsv).
+Compilação isolada de `cdb7cb2`, com 9.366 verificações antes desta entrega. As [capturas](evidencias/poo-03.jsonl) vão de CT-9367 a CT-9605. O [catálogo](README.md#poo-03) passa a 9.605 verificações em 479 cenários. Consulte a [rastreabilidade](evidencias/rastreabilidade.tsv).
 
 | Cenário | Casos | O que confere |
 |---|---:|---|
 | [CEN-466](cenarios/CEN-466.md) · Métodos | 40 | Parâmetros, retornos, recursão e chamadas |
 | [CEN-467](cenarios/CEN-467.md) · Métodos | 14 | `this` e isolamento entre objetos |
 | [CEN-468](cenarios/CEN-468.md) · Métodos | 16 | Construtor |
-| [CEN-469](cenarios/CEN-469.md) · Métodos | 6 | Nomes iguais em classes, funções e bibliotecas |
+| [CEN-469](cenarios/CEN-469.md) · Métodos | 8 | Nomes iguais em classes, funções e bibliotecas |
 | [CEN-470](cenarios/CEN-470.md) · Métodos | 9 | Chamada em objeto NULL |
 | [CEN-471](cenarios/CEN-471.md) · Métodos | 5 | Ordem de avaliação |
 | [CEN-472](cenarios/CEN-472.md) · Métodos | 84 | Usos recusados |
@@ -22,7 +22,7 @@ Compilação isolada de `bc1ffc0`, com 9.366 verificações antes desta entrega.
 | Cobertura | Base | Esta entrega |
 |---|---:|---:|
 | akdlangc.cpp linhas | 100,00% | 100,00% |
-| akdlangc.cpp branches | 80,30% | 80,49% |
+| akdlangc.cpp branches | 80,30% | 80,50% |
 | runtime.c linhas | 99,38% | 99,38% |
 | runtime.c branches | 97,09% | 97,09% |
 
@@ -51,7 +51,8 @@ São 13 casos. No editor, `OBJECT with arguments` passou de AKD318 para AKD201, 
 - **Snippets.** O teste passou a trocar todas as repetições de um campo, e não só as do primeiro, porque o snippet novo repete três.
 - **Gerador do catálogo.** Passou a reconhecer os grupos desta entrega. O validador não foi alterado.
 - **MongoDB.** O servidor dos testes foi o `mongod` 8.0.40 da mesma imagem fixada no workflow, com os digests conferidos.
-- **Revisão cruzada.** O revisor achou dois erros recusados com mensagem diferente da do contrato: `Conta(...)` como instrução e `THIS` em `Scn` e `Fcc_READLINE`. Na segunda rodada, achou os mesmos dois no início e no passo do `FOR`. Todos foram corrigidos, com oito casos novos no CLASS472, e a campanha foi refeita. As fichas desta entrega foram geradas de novo, e as de depois do CEN-472 mudaram de CT.
+- **Revisão cruzada.** O revisor achou dois erros recusados com mensagem diferente da do contrato: `Conta(...)` como instrução e `THIS` em `Scn` e `Fcc_READLINE`. Na segunda rodada, achou os mesmos dois no início e no passo do `FOR`. Na terceira, achou uma regressão da correção do `FOR`: variáveis de uma classe chamada `This` ou `THIS` eram recusadas. Todos foram corrigidos, com oito casos novos no CLASS472 e dois no CLASS469, e a campanha foi refeita. As fichas desta entrega foram geradas de novo, e as de depois do CEN-472 mudaram de CT.
+- **Pendência menor.** Usar uma classe chamada `This` ou `THIS` antes de declará-la dá `grafia invalida` em vez de `CLASS precisa ser declarada antes deste uso`. O programa já era inválido, e o contrato permite apontar a grafia nesse caso.
 - **VS Code real.** [interface.js](../../extensao/teste/interface.js) passou a conferir o realce de `this`, mas **não foi executado nesta entrega**: a rede do ambiente não permite baixar o VS Code. O realce foi conferido em qa/test-tools.js.
 
 Não se aplicam tolerância numérica e convergência, pois a entrega não acrescenta operações. As marcas de underflow de parâmetros, retornos e atributos foram testadas em callbacks numéricos.

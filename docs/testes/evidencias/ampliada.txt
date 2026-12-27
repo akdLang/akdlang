@@ -9062,6 +9062,8 @@ PASS: CLASS469/mesmo-nome-de-funcao
 PASS: CLASS469/mesmo-nome-de-biblioteca
 PASS: CLASS469/parametro-e-local-como-atributo
 PASS: CLASS469/this-em-maiusculas-declarado
+PASS: CLASS469/classe-This
+PASS: CLASS469/classe-THIS
 PASS: CLASS469/fechamentos-em-texto-e-comentario
 PASS: CLASS470/erro-expressao
 PASS: CLASS470/erro-instrucao
