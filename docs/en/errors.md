@@ -295,7 +295,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C250 | limit of 8192 attributes per CLASS exceeded |
 | C251 | duplicate CLASS: {0} |
 | C252 | CLASS not closed: {0}; expected ::ECLASS |
-| C255 | a CLASS attribute requires PUBLIC |
+| C255 | a CLASS attribute requires PUBLIC / PRIVATE / PROTECTED |
 | C257 | declaration inside a CLASS is not accepted: {0} |
 | C258 | a CLASS name is not a value: {0}; use NEW to create the object |
 | C259 | the CLASS must be declared before this use: {0} |
@@ -306,9 +306,9 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C265 | Psh does not print an object of a CLASS: {0} |
 | C266 | the object created by NEW must be stored: {0} |
 | C267 | this only in a method or constructor of a CLASS |
-| C268 | PUBLIC only at the start of a CLASS member |
+| C268 | {0} only at the start of a CLASS member |
 | C269 | a CLASS constructor has no return value: {0} |
-| C270 | a CLASS method requires PUBLIC: {0} |
+| C270 | a CLASS method requires PUBLIC / PRIVATE / PROTECTED: {0} |
 | C271 | Fcc_MAIN cannot be a CLASS method |
 | C272 | a CLASS accepts only one constructor: {0} |
 | C273 | repeated CLASS method: {0} |
@@ -343,6 +343,9 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C302 | an ABSTRACT method cannot be called with SUPER: {0} |
 | C303 | SUPER.Fcc_ is only for a CLASS with EXTENDS |
 | C304 | SUPER does not give access to attributes; use this |
+| C305 | CLASS constructor requires PUBLIC |
+| C306 | OVRD cannot reduce visibility: {0} |
+| C307 | access denied to {0} member: {1}.{2} |
 
 ## Running program and libraries
 
