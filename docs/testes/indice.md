@@ -10228,3 +10228,5 @@
 | [CT-10223](cenarios/CEN-515.md#ct-10223) | CEN-515 | ampliada | gc |
 | [CT-10224](cenarios/CEN-515.md#ct-10224) | CEN-515 | ampliada | invariancia |
 | [CT-10225](cenarios/CEN-515.md#ct-10225) | CEN-515 | ampliada | indice |
+| [CT-10226](cenarios/CEN-516.md#ct-10226) | CEN-516 | ampliada | retorno-cientifico |
+| [CT-10227](cenarios/CEN-516.md#ct-10227) | CEN-516 | ampliada | heranca-cientifica |

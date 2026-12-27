@@ -9743,3 +9743,5 @@ PASS: CLASS515/duas-dimensoes
 PASS: CLASS515/gc
 PASS: CLASS515/invariancia
 PASS: CLASS515/indice
+PASS: CLASS516/retorno-cientifico
+PASS: CLASS516/heranca-cientifica
