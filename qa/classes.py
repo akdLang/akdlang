@@ -34,6 +34,7 @@ def register(case):
         # The words of the next parts are not reserved.
         ('palavras-livres-em-enum', 'ENUM Estado :: NEW, PRIVATE, PROTECTED, STATIC, VIRTUAL, ABSTRACT, OVERRIDE, FINAL ::EENUM', 'Estado $VR_E=FINAL; Psh >> Str($VR_E) >> Str(NEW);', 'FINALNEW'),
         ('palavra-livre-como-tipo', 'DEFINITION PRIVATE = Int;\nCLASS P :: PUBLIC PRIVATE $VR_X; ::ECLASS', 'PRIVATE $VR_X=2; Psh >> $VR_X;', '2'),
+        *[('live-posterior-de-nome-livre-'+word, f'CLASS P :: PUBLIC {word} $VR_X; ::ECLASS\nLIVE STRUCT {word} :: Int $VR_V; ::ESTRUCT', f'{word} $VR_N; $VR_N.$VR_V=5; Psh >> $VR_N.$VR_V;', '5') for word in ['FINAL', 'NEW', 'Class', 'Public']],
         ('palavra-livre-como-funcao', 'Int Fcc_NEW() :: ret 6; ::EFcc', 'Psh >> Fcc_NEW();', '6')]:
         check(448, key, header, expected=out, body=body)
 
@@ -97,6 +98,10 @@ def register(case):
         ('ref', 'Fcc_F(REF FINAL);', 'REF requer variavel, campo ou elemento de array, sem expressao')]:
         check(449, 'palavra-declarada-em-'+key, final, f'erro: linha 4: {message} (encontrado: FINAL)', body=body)
     check(449, 'alias-declarado-em-case', 'DEFINITION NEW = Int;', 'erro: linha 3: CASE requer constante Int (encontrado: NEW)', body='SWITCH 1 :: CASE NEW :: ::ECASE ::ESWITCH')
+    # The same before the declaration: the error is the order.
+    order = 'erro: linha 1: base de DEFINITION deve ser tipo declaravel ou alias anterior (encontrado: FINAL)'
+    check(449, 'palavra-declarada-depois', 'DEFINITION X = FINAL;\nDEFINITION FINAL = Int;', order)
+    check(449, 'palavra-declarada-depois-em-fback', 'DEFINITION X = FINAL;\nFBACK Int FINAL();', order)
     # The end of the file, before and after PUBLIC.
     for key, text in [('no-fim-do-arquivo', ''), ('depois-de-public', ' PUBLIC')]:
         case('CLASS449', 'sem-fechamento-'+key, source='\nCLASS Pessoa ::\n PUBLIC Int $VR_X;\n'+text, compile_error=True, rc=1, err=at(2, open_))

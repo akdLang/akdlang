@@ -431,14 +431,20 @@ struct Compiler: Libraries {
  // Every error of CLASS tells the file and the line.
  [[noreturn]] void classErr(const Message& s){throw SourceError(t.at(p),s,true,true);}
  [[noreturn]] void classAsType(){classErr({"tipo CLASS ainda nao e aceito em variavel, atributo, parametro, retorno ou DEFINITION: {0}",{t[p].s}});}
+ // Whether the program declares the name at hand after one of these words, even
+ // further ahead. The name of an FBACK comes after its result.
+ bool declares(const set<string>& kinds,bool fback){
+  for(size_t i=1;i<t.size();i++)
+   if(!t[i].literal&&t[i].s==t[p].s&&((!t[i-1].literal&&kinds.count(t[i-1].s))||(fback&&i>1&&!t[i-2].literal&&t[i-2].s=="FBACK")))return true;
+  return false;
+ }
  // Object orientation arrives in parts. The words of the next ones are not
  // reserved yet, so this runs only where the program is already wrong, and
  // never refuses a word that the program declared as a type or ENUM value.
  inline static const set<string> laterWords={"PRIVATE","PROTECTED","STATIC","VIRTUAL","ABSTRACT","OVERRIDE","FINAL","NEW","this","CONSTRUCTOR","EXTENDS","IMPLEMENTS","INTERFACE"};
  inline static const set<string> classWords={"CLASS","ECLASS","PUBLIC"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
  void rejectObjectWords(){
-  const Ty* own=resolveType();
-  if(enumValues.count(t[p].s)||(own&&!isClass(*own)))return;
+  if(enumValues.count(t[p].s)||declares({"DEFINITION","ENUM","STRUCT"},true))return;
   if(word(laterWords))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
   if(is("PUBLIC"))classErr("PUBLIC apenas no inicio de um atributo de CLASS");
   if(t[p].literal)return;
@@ -446,7 +452,7 @@ struct Compiler: Libraries {
   for(char& c:upper)c=toupper((unsigned char)c);
   if(upper!=t[p].s&&classWords.count(upper))classErr({"grafia invalida: {0}; use {1}",{t[p].s,upper}});
   // A CLASS used before its declaration, or inside it.
-  for(size_t i=1;i<t.size();i++)if(!t[i].literal&&!t[i-1].literal&&t[i].s==t[p].s&&t[i-1].s=="CLASS")classAsType();
+  if(declares({"CLASS"},false))classAsType();
  }
  Ty type(bool fback=false){
   if(is("VOID"))err("VOID apenas como retorno de funcao");
