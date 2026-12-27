@@ -1784,7 +1784,17 @@ struct Compiler: Libraries {
    if(slot.constant)errAt(at,{"CONST nao pode ser alterada: {0}",{name}});
    need("=");size_t start=p;Ty from=expr();convert(from,slot.ty,start);
    a.emit({0x50});staticAddress(slot.index);a.emit({0x59,0x48,0x89,0x08});
-  }else{staticAddress(slot.index);deref();clean();}
+   // A store from an ordinary function also clears a previous numerical tag.
+   a.emit({0x48,0xb9});a.address(AK_STATIC_TAGS);
+   if(tracked){getTag();a.emit({0x88,0x91});a.u32(slot.index);}
+   else{a.emit({0xc6,0x81});a.u32(slot.index);a.emit({0});}
+  }else{
+   staticAddress(slot.index);deref();
+   if(tracked){
+    a.emit({0x48,0xb9});a.address(AK_STATIC_TAGS);
+    a.emit({0x0f,0xb6,0x91});a.u32(slot.index);putTag();
+   }
+  }
   return slot.ty;
  }
  void initializeStatics(){
@@ -1801,7 +1811,11 @@ struct Compiler: Libraries {
  }
  bool statement=false; // the call being compiled is a whole statement
  Ty primary(){const bool statement=this->statement;this->statement=false;clean();rejectRef();
-  if(classAccess())return staticMember(false);
+  if(classAccess()){
+   size_t start=p;Ty result=staticMember(false);
+   if(result==VOID_RETURN)errAt(start,"chamada VOID sem valor: use como instrucao");
+   return result;
+  }
   if(take("NEW")){Ty result=creation();if(result==VOID_RETURN)err("chamada VOID sem valor: use como instrucao");return result;}
   if(superAhead()){
    const size_t at=++p+1;
@@ -1881,7 +1895,9 @@ struct Compiler: Libraries {
    const Func* f=findFunction(fnpos);if(!f){string lib;if(solverOps.count(s))lib="AKSOLVER";else if(fluxOps.count(s))lib="AKFLUX";else if(built.count(s))lib="AKMATH";else if(fb.count(s)||s=="Fcc_READLINE")lib="AKFILE";else if(mb.count(s))lib=mb.at(s).op>=16?"AKSOLVER":"AKTRIX";else if(ab.count(s))lib=ab.at(s).op<32?"AKCOMPLEX":"AKMAG";else if(sb.count(s))lib=sb.at(s).op<32?"AKSTAT":sb.at(s).op<64?"AKRAND":"AKPROB";else if(tableFunction(s))lib=tableFunction(s)->lib;errAt(fnpos,{lib.empty()?"funcao inexistente: {0}":"funcao inexistente: {0}; importe CALL_LIB {1};",{s,lib}});}
    if(f->ty==VOID_RETURN)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
    userCall(*f);
-   return chain(f->ty);
+   Ty result=chain(f->ty);
+   if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+   return result;
   }
   rejectObjectWords();
   err("expressao numerica esperada");}

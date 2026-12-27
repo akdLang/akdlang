@@ -82,6 +82,7 @@ static int gc_stress;
 static uintptr_t system_inputs[NUMERICAL_DEPTH];
 uintptr_t ak_stack_top;
 uint64_t ak_class_statics[8192], ak_static_count;
+unsigned char ak_static_tags[8192];
 uint64_t ak_gc_pending;
 static void gc_destroy(GcObject *o);
 static void *gc_alloc(size_t n,unsigned kind){
