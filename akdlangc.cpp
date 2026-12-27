@@ -1559,7 +1559,10 @@ struct Compiler: Libraries {
  // Comma-separated declarations are limited to local scalar values, not
  // arrays, matrices, records, file/connection handles or FOR clauses.
  bool scalarDeclarator(Ty ty){return ty<=S||(ty>=C&&ty<=CHAR)||isEnum(ty);}
- void assignment(bool forInit=false,bool allowMultiple=false){size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
+ void assignment(bool forInit=false,bool allowMultiple=false){
+  thisSpelling();
+  if(!t[p].literal&&classTypes.count(t[p].s)&&is("(",1))rejectObjectWords();
+  size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
   if(decl&&aggregate(ty)&&take("[")){int r=dimension(),c=1;if(ty==M){need("[");c=dimension();}if(r*c>8192)err("limite de 8192 elementos Matrix/Vector");Var v=declare(s,ty,0,declAt);matinit(v,r,c);return;}
   if(decl&&take("[")){if(!numeric(ty))err("array deve ter tipo numerico");int64_t size=literalSize();if(size<1||size>8192||is("[",2)){arrayDeclaration(s,ty,declAt);return;}int count=size;p++;need("]");Var v=declare(s,ty,count,declAt);
    a.emit({0x48,0x8d,0xbd});a.u32(v.off);a.emit({0x31,0xc0,0xb9});a.u32(count);a.emit({0xf3,0x48,0xab});
@@ -1763,7 +1766,6 @@ struct Compiler: Libraries {
    if(it!=vars.end()&&isFback(it->second.ty)){++p;fbackCall(it->second);need(";");return false;}
   }
   if(methodAhead()){methodCall(field(variable(varIdent())));need(";");return false;}
-  if(!t[p].literal&&classTypes.count(t[p].s)&&is("(",1))rejectObjectWords();
   if(isType()||varToken()){assignment(false,true);need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
    const Func* f=findFunction(p);
