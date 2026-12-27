@@ -10237,3 +10237,7 @@ CEN-518	CT-10235	cenarios/CEN-518.md#ct-10235	qa/type_checks.py#L12	ampliada.txt
 CEN-518	CT-10236	cenarios/CEN-518.md#ct-10236	qa/type_checks.py#L13	ampliada.txt#L9756	poo-11.jsonl#L4
 CEN-518	CT-10237	cenarios/CEN-518.md#ct-10237	qa/type_checks.py#L14	ampliada.txt#L9757	poo-11.jsonl#L5
 CEN-518	CT-10238	cenarios/CEN-518.md#ct-10238	qa/type_checks.py#L15	ampliada.txt#L9758	poo-11.jsonl#L6
+CEN-519	CT-10239	cenarios/CEN-519.md#ct-10239	qa/method_extensions.py#L16	ampliada.txt#L9759	poo-12.jsonl#L1
+CEN-519	CT-10240	cenarios/CEN-519.md#ct-10240	qa/method_extensions.py#L17	ampliada.txt#L9760	poo-12.jsonl#L2
+CEN-519	CT-10241	cenarios/CEN-519.md#ct-10241	qa/method_extensions.py#L18	ampliada.txt#L9761	poo-12.jsonl#L3
+CEN-519	CT-10242	cenarios/CEN-519.md#ct-10242	qa/method_extensions.py#L19	ampliada.txt#L9762	poo-12.jsonl#L4

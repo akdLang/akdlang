@@ -10241,3 +10241,7 @@
 | [CT-10236](cenarios/CEN-518.md#ct-10236) | CEN-518 | ampliada | falha |
 | [CT-10237](cenarios/CEN-518.md#ct-10237) | CEN-518 | ampliada | nulo |
 | [CT-10238](cenarios/CEN-518.md#ct-10238) | CEN-518 | ampliada | escalar |
+| [CT-10239](cenarios/CEN-519.md#ct-10239) | CEN-519 | ampliada | construtor |
+| [CT-10240](cenarios/CEN-519.md#ct-10240) | CEN-519 | ampliada | metodo |
+| [CT-10241](cenarios/CEN-519.md#ct-10241) | CEN-519 | ampliada | encadear |
+| [CT-10242](cenarios/CEN-519.md#ct-10242) | CEN-519 | ampliada | callback |

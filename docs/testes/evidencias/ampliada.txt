@@ -9756,3 +9756,7 @@ PASS: CLASS518/identidade
 PASS: CLASS518/falha
 PASS: CLASS518/nulo
 PASS: CLASS518/escalar
+PASS: CLASS519/construtor
+PASS: CLASS519/metodo
+PASS: CLASS519/encadear
+PASS: CLASS519/callback
