@@ -781,6 +781,22 @@ C285	SUPER nur im Konstruktor einer CLASS mit EXTENDS
 C286	SUPER muss die erste Anweisung des Konstruktors sein
 C287	der Konstruktor der Basis {0} erfordert Argumente: SUPER(...) im Konstruktor von {1} verwenden
 C288	EXTENDS nur nach dem Namen einer CLASS
+C289	die {0}-Methode existiert bereits in der Basis {1}: {2}; verwenden Sie OVRD
+C290	OVRD ohne VIRT- oder ABSTRACT-Methode in der Basis: {0}
+C291	die OVRD-Signatur weicht von der Basis {0} ab: {1}
+C292	die Methode ist in der Klasse {0} FINAL: {1}
+C293	eine FINAL CLASS erlaubt kein EXTENDS: {0}
+C294	eine ABSTRACT CLASS erlaubt kein NEW: {0}
+C295	CLASS {0} benötigt OVRD für die ABSTRACT-Methode von {1}: {2}
+C296	eine ABSTRACT-Methode erfordert eine ABSTRACT CLASS: {0}
+C297	eine ABSTRACT-Methode hat keinen Rumpf: {0}
+C298	{0} nur bei einer CLASS-Methode
+C299	{0} nur bei einer CLASS oder einer CLASS-Methode
+C300	FINAL bei einer Methode erfordert OVRD: {0}
+C301	ungültige Kombination von Modifikatoren: {0}
+C302	eine ABSTRACT-Methode kann nicht mit SUPER aufgerufen werden: {0}
+C303	SUPER.Fcc_ nur in einer CLASS mit EXTENDS
+C304	SUPER gibt keinen Zugriff auf Attribute; verwenden Sie this
 R502	ungültiger oder zu langer Text
 R503	Testfallgrenze überschritten
 R504	doppelter Testfallname

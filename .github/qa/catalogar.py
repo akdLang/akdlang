@@ -43,7 +43,11 @@ SCENARIOS = {
     484: ('Herança', 'nomes iguais em classes irmãs, funções e bibliotecas'), 485: ('Herança', 'isolamento entre objetos'), 486: ('Herança', 'coletor de memória'), 487: ('Herança', 'marcas de underflow nos blocos da base e da derivada'),
     488: ('Herança', 'classes de arquivos importados'), 489: ('Herança', 'usos recusados'), 490: ('Herança', 'palavras novas como nomes do programa'), 491: ('Editor', 'herança em diagnósticos, sugestões, realce, snippet e depurador'),
     492: ('Idiomas', 'mensagens de herança nos sete idiomas'), 493: ('Herança', 'contadores do coletor e limite de memória'),
-    494: ('Herança', 'falta ou atraso de SUPER junto de outros erros')}
+    494: ('Herança', 'falta ou atraso de SUPER junto de outros erros'),
+    495: ('Polimorfismo', 'versão escolhida pelo objeto'), 496: ('Polimorfismo', 'tipos de parâmetros e retornos'), 497: ('Polimorfismo', 'posições na tabela de métodos e hierarquias aleatórias'), 498: ('Polimorfismo', 'chamada da base com SUPER'),
+    499: ('Polimorfismo', 'métodos virtuais nos construtores'), 500: ('Polimorfismo', 'classes e métodos abstratos e finais'), 501: ('Polimorfismo', 'ordem de avaliação e objeto NULL'), 502: ('Polimorfismo', 'coletor de memória'),
+    503: ('Polimorfismo', 'marcas de underflow na versão executada'), 504: ('Polimorfismo', 'classes de arquivos importados'), 505: ('Polimorfismo', 'usos recusados'), 506: ('Polimorfismo', 'palavras novas como nomes do programa'),
+    507: ('Editor', 'polimorfismo em diagnósticos, sugestões, realce, snippet e depurador'), 508: ('Idiomas', 'mensagens de polimorfismo nos sete idiomas'), 509: ('Polimorfismo', 'contadores do coletor'), 510: ('Polimorfismo', 'métodos recusados junto de outros erros')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
@@ -133,9 +137,9 @@ def memory_card(record):
 def memory_line(name):
     """The line of a scenario, or of its row in the list of abandoned objects."""
     lines = Path('qa/test-memory.py').read_text().splitlines()
-    start = '# Inheritance' if name.startswith('heranca_') else '# Methods and constructors' if name.startswith('metodo_') else '# Objects of a CLASS'
+    start = '# Polymorphism' if name.startswith('polimorfismo_') else '# Inheritance' if name.startswith('heranca_') else '# Methods and constructors' if name.startswith('metodo_') else '# Objects of a CLASS'
     begin = next(i for i, x in enumerate(lines) if x.startswith(start))
-    key = "('" + re.sub('^(objeto|metodo|heranca)_abandono_', '', name) + "'"
+    key = "('" + re.sub('^(objeto|metodo|heranca|polimorfismo)_abandono_', '', name) + "'"
     return f'qa/test-memory.py#L{next(i for i, x in enumerate(lines) if i > begin and key in x)+1}'
 
 
@@ -170,7 +174,7 @@ def editor_class(name):
         lines = Path(file).read_text().splitlines()
         row = next((i for i, x in enumerate(lines) if x.startswith(f" ['{name}',")), None)
         if row is not None:
-            shared = '\n'.join(x for x in lines if x.startswith(('const pessoa=', 'const ana=', 'const conta=', 'const nova=', 'const filha=')))
+            shared = '\n'.join(x for x in lines if x.startswith(('const pessoa=', 'const ana=', 'const conta=', 'const nova=', 'const filha=', 'const forma=', 'const quadrado=')))
             return f'{file}#L{row+1}', shared+'\n'+lines[row]
         if any(f"pass('{name}')" in x for x in lines):
             return block(Path(file), f"pass('{name}')", start)
@@ -201,13 +205,13 @@ for log in RUN:
         if log == 'ampliada':
             number = int(re.match(r'PASS: (?:LIB|CLASS)(\d+)/', label)[1])
         elif log == 'memoria':
-            number = 493 if label.startswith('PASS heranca_') else 478 if label.startswith('PASS metodo_') else 465
+            number = 509 if label.startswith('PASS polimorfismo_') else 493 if label.startswith('PASS heranca_') else 478 if label.startswith('PASS metodo_') else 465
         elif 'FALHAS textos de terceiros' in label:
             number = 446
         elif label.startswith('PASS FALHAS '):
-            number = 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else 494 if 'heranca' in label else failure(label)[0]
+            number = 510 if 'polimorfismo' in label else 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else 494 if 'heranca' in label else failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
-            number = 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 492 if 'heranca' in label else 446
+            number = 508 if 'polimorfismo' in label else 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 492 if 'heranca' in label else 446
         elif log == 'editor' and re.search(r'\bE?CLASS |akdLang class$', label):
             number = 452
         elif log == 'editor' and re.search(r'\bOBJECT |akdLang object$', label):
@@ -216,6 +220,8 @@ for log in RUN:
             number = 476
         elif log == 'editor' and re.search(r'\bINHERIT |akdLang derived class$', label):
             number = 491
+        elif log == 'editor' and re.search(r'\bVIRTUAL |akdLang abstract class$', label):
+            number = 507
         elif label.startswith('PASS CLASS463 '):
             number = 463
         else:
@@ -252,7 +258,7 @@ for number in sorted(groups):
             code = memory_line(record['name'])
             given, wanted, got, margin = memory_card(record)
         else:
-            if number in (452, 462, 476, 491):
+            if number in (452, 462, 476, 491, 507):
                 code, source = editor_class(short)
                 given = 'Trecho do teste:\n\n'+fence(source, 'js')
             elif log == 'editor':

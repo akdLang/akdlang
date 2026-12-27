@@ -235,7 +235,7 @@ Int Fcc_MAIN() ::
 
 ## Classes
 
-Object orientation arrives in parts. This version has classes with public attributes, methods and one constructor, single inheritance, and objects created with `NEW`. `PRIVATE`, `VIRT`, `OVRD` and interfaces are refused with the file and the line.
+Object orientation arrives in parts. This version has classes with public attributes, methods and one constructor, single inheritance, methods that a derived class can replace, and objects created with `NEW`. `PRIVATE` and interfaces are refused with the file and the line.
 
 ```akdlang
 CLASS Person ::
@@ -340,11 +340,58 @@ Ana Physics
 ```
 
 - **Base.** A class has one base, declared before it, in the same file or in one that it imports. The base can have its own base.
-- **Names.** A derived class cannot repeat the name of an inherited attribute or method.
+- **Names.** A derived class cannot repeat the name of an inherited attribute, nor of a method without `VIRT` or `ABSTRACT`.
 - **Compatibility.** An object of the derived class is accepted where one of an ancestor is expected, without a copy. The opposite is rejected, and `REF` requires the same class.
 - **`SUPER(...)`** runs the constructor of the base, as the first statement of the constructor. It can be left out when the base needs no arguments.
 
-Write `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` and `::ECLASS` in capital letters. Every attribute, method and constructor needs `PUBLIC`, and the type of an attribute is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md) and [POO-05](../POO-05.md).
+`VIRT` marks a method that a derived class can replace with `OVRD`. The object decides the version that runs, not the type of the variable:
+
+```akdlang
+ABSTRACT CLASS Shape ::
+    PUBLIC ABSTRACT Int Fcc_AREA();
+
+    PUBLIC VIRT Str Fcc_NAME() ::
+        ret "shape";
+    ::EFcc
+
+    PUBLIC VOID Fcc_SHOW() ::
+        Psh >> this.Fcc_NAME() >> ": " >> this.Fcc_AREA() \L;
+    ::EFcc
+::ECLASS
+
+FINAL CLASS Square EXTENDS Shape ::
+    PUBLIC Int $VR_SIDE;
+
+    PUBLIC Square(Int $VR_S) ::
+        this.$VR_SIDE = $VR_S;
+    ::EFcc
+
+    PUBLIC OVRD Int Fcc_AREA() ::
+        ret this.$VR_SIDE * this.$VR_SIDE;
+    ::EFcc
+
+    PUBLIC OVRD Str Fcc_NAME() ::
+        ret "square, a " + SUPER.Fcc_NAME();
+    ::EFcc
+::ECLASS
+
+Int Fcc_MAIN() ::
+    Shape $VR_X = NEW Square(4);
+    $VR_X.Fcc_SHOW();
+    ret 0;
+::EFcc
+```
+```output
+square, a shape: 16
+```
+
+- **`OVRD`** is required, with the same parameters and return type. The method can be replaced again below, unless it is `OVRD FINAL`.
+- **`ABSTRACT`.** An abstract method has no body and exists only in an `ABSTRACT CLASS`, which `NEW` refuses. A class that is not abstract needs a version of each abstract method.
+- **`FINAL CLASS`** cannot be a base.
+- **`SUPER.Fcc_NAME()`** calls the version of the base, in any method or constructor of the derived class.
+- **Constructors.** A virtual method called in the constructor of the base already runs the version of the object. The attributes of the derived class still have their default values there.
+
+Write `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` and `::ECLASS` in capital letters. Every attribute, method and constructor needs `PUBLIC`, and the type of an attribute is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) and [POO-06](../POO-06.md).
 
 ## Checks
 

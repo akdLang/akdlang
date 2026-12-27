@@ -259,7 +259,9 @@ struct Compiler: Libraries {
   int ref=0;
   bool array()const{return count||dims;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;
   // For a method, args[0] is the object, which the call takes from the left of the dot.
-  bool method=false;};
+  bool method=false;
+  // The position of a virtual method in the table of its CLASS, or -1.
+  int slot=-1;bool abstract=false;};
  vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;
  bool recover=false,debug=false; int currentLine=1; string sourceName,functionName; vector<SourceError> errors; set<int> debugLines; set<pair<string,int>> moduleLines;
  bool editor=false; // the text of an open file, which may be a module or a LIB
@@ -311,7 +313,9 @@ struct Compiler: Libraries {
  // In a CLASS, fields and words are only its own. The block of the base comes
  // before start, which counts 8 bytes at a time from the end of the descriptor
  // address. above is the number of words of every base.
- struct StructType { string name; vector<Field> fields; int words=0; Ty base=I; int start=0,above=0; };
+ // table has, for each virtual method, the index in methods of the version that
+ // an object of the CLASS runs. Those of the base come first, in the same order.
+ struct StructType { string name; vector<Field> fields; int words=0; Ty base=I; int start=0,above=0; bool abstract=false,final=false; vector<size_t> table{}; };
  static constexpr int maxStructWords=8192;
  vector<StructType> structs;
  map<string,Ty> structTypes;
@@ -320,6 +324,10 @@ struct Compiler: Libraries {
  vector<StructType> lives;
  map<string,Ty> liveNames;
  map<int,int> descriptors;
+ // The descriptor of a CLASS with virtual methods comes after its table, which
+ // is only known when every tracked entry is.
+ struct Table { int label; Ty ty; string text; };
+ vector<Table> tables;
  // An object is an instance too, but only NEW creates it. classTypes has the
  // declarations already read, and classNames also has those further ahead.
  vector<StructType> classes;
@@ -479,8 +487,8 @@ struct Compiler: Libraries {
  // Object orientation arrives in parts. The words of the next ones are not
  // reserved yet, so this runs only where the program is already wrong, and
  // never refuses a word that the program declared as a type or ENUM value.
- inline static const set<string> laterWords={"PRIVATE","PROTECTED","STATIC","VIRT","VIRTUAL","ABSTRACT","OVRD","OVERRIDE","FINAL","CONSTRUCTOR","IMPLEMENTS","INTERFACE"};
- inline static const set<string> classWords={"CLASS","ECLASS","PUBLIC","NEW","EXTENDS","SUPER"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
+ inline static const set<string> laterWords={"PRIVATE","PROTECTED","STATIC","CONSTRUCTOR","IMPLEMENTS","INTERFACE"};
+ inline static const set<string> classWords={"CLASS","ECLASS","PUBLIC","NEW","EXTENDS","SUPER","VIRT","OVRD","ABSTRACT","FINAL"},modifiers={"VIRT","OVRD","ABSTRACT","FINAL"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
  static constexpr const char* thisOutside="this apenas em metodo ou construtor de CLASS";
  static constexpr const char* superOutside="SUPER apenas em construtor de CLASS com EXTENDS";
  static constexpr const char* superLate="SUPER precisa ser a primeira instrucao do construtor";
@@ -501,7 +509,7 @@ struct Compiler: Libraries {
   if(is("this")&&!vars.count("this"))classErr(thisOutside);
   misplacedExtends();
   if(is("SUPER")){
-   if(is(".",1))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
+   if(is(".",1)){const size_t at=p++;superMethod();p=at;return;}
    if(!derivedConstructor())classErr(superOutside);
    if(is("(",1))classErr(superLate);
    ++p;need("(");
@@ -509,6 +517,9 @@ struct Compiler: Libraries {
   thisSpelling();
   string upper=t[p].s;
   for(char& c:upper)c=toupper((unsigned char)c);
+  if(modifiers.count(t[p].s))classErr({upper=="VIRT"||upper=="OVRD"?"{0} apenas em metodo de CLASS":"{0} apenas em CLASS ou metodo de CLASS",{upper}});
+  if(upper=="VIRTUAL")upper="VIRT";
+  if(upper=="OVERRIDE")upper="OVRD";
   if(upper!=t[p].s&&classWords.count(upper))classErr({"grafia invalida: {0}; use {1}",{t[p].s,upper}});
  }
  Ty type(bool fback=false){
@@ -625,32 +636,70 @@ struct Compiler: Libraries {
  // A method or constructor, in the order of the program. It is a function whose
  // name in funcs is Classe.Fcc_NOME, or Classe.Classe for the constructor. Its
  // types are read after every declaration, so they can come later in the file.
- struct Method { size_t start,at; string name,type; bool constructor; }; // start is that of the CLASS
+ // modifier is VIRT, OVRD, ABSTRACT or empty.
+ struct Method { size_t start,at; string name,type; bool constructor; string modifier; bool final; int slot; }; // start is that of the CLASS
  vector<Method> methods;
  map<size_t,size_t> methodAt; // by its first token
+ map<string,size_t> methodNames;
+ // The method with this name in the CLASS or in its nearest base.
+ const Method* declaredMethod(Ty ty,const string& name){
+  for(;isClass(ty);ty=record(ty).base){
+   auto found=methodNames.find(record(ty).name+"."+name);
+   if(found!=methodNames.end())return &methods[found->second];
+  }
+  return nullptr;
+ }
+ // VIRT, OVRD, ABSTRACT and FINAL, before a method or CLASS. They are not
+ // reserved: before a name, one of them can still be a type of the program.
+ vector<size_t> modifierWords(const string& owner){
+  vector<size_t> found;
+  while(word(modifiers)&&!(is(owner)&&is("(",1))&&!((isType()||instanceName())&&!t[p+1].literal&&(functionToken(p+1)||t[p+1].s[0]=='$')))found.push_back(p++);
+  return found;
+ }
+ string spelled(const vector<size_t>& at){string s;for(size_t i:at)s+=(s.empty()?"":" ")+t[i].s;return s;}
  bool functionToken(size_t at){return at<t.size()&&!t[at].literal&&t[at].s.rfind("Fcc_",0)==0;}
  // Checks the name and skips the rest, up to ::EFcc.
- void methodDeclaration(const string& owner,Ty base,size_t start,bool visible,bool constructor,bool result){
+ void methodDeclaration(StructType& record,size_t start,bool visible,bool constructor,bool result,const vector<size_t>& words){
   const size_t at=p;
+  const string& owner=record.name;
+  const Ty base=record.base;
   if(result)errAt(p+1,{"construtor de CLASS nao tem retorno: {0}",{owner}});
   if(!constructor)++p;
   if(!visible)err({"metodo de CLASS exige PUBLIC: {0}",{t[p].s}});
   const string name=owner+"."+(constructor?t[p++].s:newFunctionName());
   if(name==owner+".Fcc_MAIN")errAt(p-1,"Fcc_MAIN nao pode ser metodo de CLASS");
-  for(auto& m:methods)if(m.name==name)
+  if(methodNames.count(name))
    errAt(p-1,constructor?Message("CLASS aceita um so construtor: {0}",{owner}):Message("metodo de CLASS repetido: {0}",{t[p-1].s}));
-  for(;!constructor&&isClass(base);base=record(base).base)for(auto& m:methods)if(m.name==record(base).name+"."+t[p-1].s)
-   errAt(p-1,{"metodo ja existe na base {0}: {1}",{m.type,t[p-1].s}});
+  const string own=t[p-1].s,modifier=words.empty()?"":t[words[0]].s;
+  const Method* above=constructor?nullptr:declaredMethod(base,own);
+  if(modifier=="FINAL"&&words.size()==1)errAt(words[0],{"FINAL em metodo exige OVRD: {0}",{own}});
+  if(words.size()>1&&spelled(words)!="OVRD FINAL")errAt(words[1],{"combinacao invalida de modificadores: {0}",{spelled(words)}});
+  if(above&&above->slot<0)errAt(p-1,{"metodo ja existe na base {0}: {1}",{above->type,own}});
+  if(above&&above->final)errAt(p-1,{"metodo FINAL na classe {0}: {1}",{above->type,own}});
+  if(above&&modifier!="OVRD")errAt(p-1,{"metodo {0} ja existe na base {1}: {2}; use OVRD",{above->modifier,above->type,own}});
+  if(!above&&modifier=="OVRD")errAt(p-1,{"OVRD sem metodo VIRT ou ABSTRACT na base: {0}",{own}});
+  if(modifier=="ABSTRACT"&&!record.abstract)errAt(p-1,{"metodo ABSTRACT exige ABSTRACT CLASS: {0}",{own}});
+  int slot=-1;
+  if(above){slot=above->slot;record.table[slot]=methods.size();}
+  else if(!modifier.empty()){slot=record.table.size();record.table.push_back(methods.size());}
   need("(");
+  if(modifier=="ABSTRACT"){
+   while(!is("<EOF>")&&!is(")")&&!is(";")&&!is("::"))++p;
+   need(")");
+   if(is("::"))err({"metodo ABSTRACT nao tem corpo: {0}",{own}});
+   need(";");
+  }else{
   while(!is("<EOF>")&&!(is("::")&&(is("EFcc",1)||is("ECLASS",1))))++p;
   need("::");need("EFcc");
+  }
   methodAt.emplace(at,methods.size());
-  methods.push_back({start,at,name,owner,constructor});
+  methodNames.emplace(name,methods.size());
+  methods.push_back({start,at,name,owner,constructor,modifier,words.size()>1,slot});
  }
  // CLASS Nome :: with PUBLIC attributes, methods and a constructor, closed by
  // ::ECLASS. The rest of object orientation is refused by name.
- void classDeclaration(){
-  try{classBody();}catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
+ void classDeclaration(const vector<size_t>& words={}){
+  try{classBody(words);}catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
  }
  // Whether there is an ::ECLASS ahead besides those of other CLASSes. If not, the
  // declaration at hand is of the file, and the CLASS was left open.
@@ -676,36 +725,50 @@ struct Compiler: Libraries {
   require(p++);
   if(is(","))err({"CLASS aceita uma so base: {0}",{derived.name}});
   const StructType& from=record(*base);
+  if(from.final)errAt(p-1,{"CLASS FINAL nao aceita EXTENDS: {0}",{from.name}});
   derived.base=*base;
+  derived.table=from.table;
   derived.start=from.start+from.words+(from.words+7)/8;
   derived.above=from.above+from.words;
  }
- void classBody(){
+ // The words before CLASS: none, ABSTRACT or FINAL.
+ void classWordsAhead(StructType& record,const vector<size_t>& words){
+  for(size_t at:words)if(t[at].s=="VIRT"||t[at].s=="OVRD")errAt(at,{"{0} apenas em metodo de CLASS",{t[at].s}});
+  if(words.size()>1)errAt(words[1],{"combinacao invalida de modificadores: {0}",{spelled(words)}});
+  if(!words.empty())(t[words[0]].s=="FINAL"?record.final:record.abstract)=true;
+ }
+ void classBody(const vector<size_t>& words){
   const FieldTexts texts={"atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}",
    "atributo de CLASS repetido: {0}","atributo de CLASS nao aceita array","atributo de CLASS nao aceita valor inicial","limite de 8192 atributos por CLASS excedido"};
   unique(p);
   if(classTypes.count(t[p].s))err({"CLASS duplicada: {0}",{t[p].s}});
   const size_t start=p;
   StructType record;
+  classWordsAhead(record,words);
   record.name=newName("CLASS");
   if(take("EXTENDS"))baseClass(record);
   if(!is("::"))rejectObjectWords();
   need("::");
   while(!is("::")){
    const bool visible=take("PUBLIC");
+   const vector<size_t> before=modifierWords(record.name);
    if(is("<EOF>"))classOpen(start);
+   if(!before.empty()&&is("PUBLIC"))err({"combinacao invalida de modificadores: {0}",{spelled(before)+" PUBLIC"}});
    const bool result=!t[p+1].literal&&t[p+1].s==record.name&&is("(",2); // a type before the constructor
    const bool constructor=result||(is(record.name)&&is("(",1)),function=constructor||functionToken(p+1);
    if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
    if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
    if(!isType()&&!instanceName())rejectObjectWords();
-   if(function){methodDeclaration(record.name,record.base,start,visible,constructor,result);continue;}
+   if(!before.empty()&&(constructor||!function))errAt(before[0],{"{0} apenas em metodo de CLASS",{t[before[0]].s}});
+   if(function){methodDeclaration(record,start,visible,constructor,result,before);continue;}
    if(!visible)err("atributo de CLASS exige PUBLIC");
    fieldDeclaration(record,false,true,texts);
   }
   need("::");
   if(!take("ECLASS")){rejectObjectWords();classOpen(start);}
   if(record.fields.empty()&&!isClass(record.base)&&(methods.empty()||methods.back().start!=start))errAt(start,"CLASS exige ao menos um atributo, metodo ou construtor");
+  if(!record.abstract)for(size_t i:record.table)if(methods[i].modifier=="ABSTRACT")
+   errAt(start,{"CLASS {0} precisa de OVRD para o metodo ABSTRACT de {1}: {2}",{record.name,methods[i].type,methods[i].name.substr(methods[i].type.size()+1)}});
   const Ty ty=classNames.at(record.name);
   classTypes.emplace(record.name,ty);
   classes[ty-CLASS]=record;
@@ -729,6 +792,12 @@ struct Compiler: Libraries {
   fbackTypes.emplace(fback.name,Ty(FBACK+fbacks.size()));
   fbacks.push_back(fback);
  }
+ // Whether CLASS follows one or more of the words of modifierWords().
+ bool classAhead(){
+  size_t at=p;
+  while(!t[at].literal&&modifiers.count(t[at].s))++at;
+  return at>p&&!t[at].literal&&t[at].s=="CLASS";
+ }
  void definitions(){
   for(;;){
    if(take("DEFINITION"))definition();
@@ -736,6 +805,7 @@ struct Compiler: Libraries {
    else if(take("STRUCT"))structure(false);
    else if(take("LIVE")){need("STRUCT");structure(true);}
    else if(take("CLASS"))classDeclaration();
+   else if(classAhead()){const vector<size_t> words=modifierWords("");++p;classDeclaration(words);}
    else if(take("FBACK"))fbackDeclaration();
    else break;
   }
@@ -807,7 +877,9 @@ struct Compiler: Libraries {
    references(ty,0,refs);
    refs.insert(refs.begin(),{uint64_t(sizeWords(ty)),refs.size()});
    int l=a.label();
-   a.data.push_back({l,string((const char*)refs.data(),8*refs.size())});
+   const string text((const char*)refs.data(),8*refs.size());
+   if(record(ty).table.empty())a.data.push_back({l,text});
+   else tables.push_back({l,ty,text});
    known=descriptors.emplace(ty,l).first;
   }
   a.emit({0x48,0x8d,0x3d});a.rel(known->second); // rdi=descriptor
@@ -1286,10 +1358,38 @@ struct Compiler: Libraries {
   if(slot){a.emit({0xff,0x95});a.u32(slot);} // call [rbp+slot]
   else a.call(tracked?variant(f.label):f.label);
  }
+ // Two words of 4 bytes for each method, going back from the descriptor: the
+ // distance from the end of the word to the normal entry, and to the tracked
+ // one. The object is the first argument, size words above the top.
+ void callVirtual(const Func& f,int size){
+  const int at=-8*(f.slot+1)+4*tracked;
+  if(tracked)for(size_t i=0;i<classes.size();i++)if(derives(Ty(CLASS+i),f.args[0])){
+   const Func& version=funcs.at(methods[classes[i].table[f.slot]].name);
+   if(!version.abstract)variant(version.label);
+  }
+  a.emit({0x48,0x8b,0x8c,0x24});a.u32(8*(size-1)); // rcx=object
+  a.emit({0x48,0x8b,0x09});                      // rcx=descriptor
+  a.emit({0x4c,0x63,0x99});a.u32(at);            // r11=distance
+  a.emit({0x4d,0x8d,0x9c,0x0b});a.u32(at+4);     // r11=entry
+  a.emit({0x41,0xff,0xd3});
+ }
+ void emitTables(){
+  for(auto& table:tables){
+   const vector<size_t>& versions=record(table.ty).table;
+   for(size_t i=versions.size();i--;){
+    const int label=funcs.at(methods[versions[i]].name).label;
+    a.rel(label);
+    if(variants.count(label))a.rel(variants.at(label));else a.u32(0);
+   }
+   a.mark(table.label);
+   a.b.insert(a.b.end(),table.text.begin(),table.text.end());
+  }
+ }
  bool constructing=false; // the function being compiled is a constructor
  // The object of a method is in RAX, already checked.
  // Without arguments in the source, there are no parentheses to read.
- void userCall(const Func& f,int slot=0,bool written=true){
+ void userCall(const Func& f,int slot=0,bool written=true,bool direct=false){
+  const auto call=[&](int size){if(f.slot<0||direct)callFunction(f,slot);else callVirtual(f,size);};
   int size=0,result=0,hidden=0;
   const size_t first=f.method;
   for(Ty ty:f.args)size+=words(ty);
@@ -1321,10 +1421,10 @@ struct Compiler: Libraries {
    if(!f.args.empty()||f.ty!=VOID_RETURN){
     a.emit({0x4c,0x8d,0x95});tagOffset(depth);
    }
-   callFunction(f,slot);
+   call(size);
    if(isStruct(f.ty))clean(); // the marks are in the result area
    else if(f.ty!=VOID_RETURN)putTag();
-  }else callFunction(f,slot);
+  }else call(size);
   if(size+hidden){
    a.emit({0x48,0x81,0xc4});
    a.u32(8*(size+hidden));
@@ -1361,6 +1461,23 @@ struct Compiler: Libraries {
   userCall(*found);
   return found->ty;
  }
+ // SUPER.Fcc_NOME(...), after SUPER. Always the version above this CLASS.
+ Ty superMethod(){
+  const auto self=vars.find("this");
+  if(self==vars.end()||!hasBase(self->second.ty))classErrAt(p-1,"SUPER.Fcc_ apenas em CLASS com EXTENDS");
+  need(".");
+  if(varToken())classErr("SUPER nao da acesso a atributo; use this");
+  const Ty base=record(self->second.ty).base;
+  const string name=ident("Fcc_");
+  const Func* found=findMethod(base,name);
+  if(!found)classErrAt(p-1,{"metodo inexistente em {0}: {1}",{record(base).name,name}});
+  if(found->abstract)classErrAt(p-1,{"metodo ABSTRACT nao pode ser chamado com SUPER: {0}",{name}});
+  need("(");
+  loadSlot(self->second);
+  userCall(*found,0,true,true);
+  return found->ty;
+ }
+ bool superAhead(){return is("SUPER")&&is(".",1);}
  // The constructor of the base, on the object of the one being compiled. The
  // nearest base that has one starts those before it.
  size_t superAt=0; // where SUPER(...) is accepted, or zero
@@ -1413,6 +1530,7 @@ struct Compiler: Libraries {
   const Ty* known=resolveType();
   if(!known)typeElsewhere();
   if(!known||!isClass(*known))classErr({"NEW requer uma CLASS, recebido {0}",{known?displayType(*known,p):t[p].s}});
+  if(record(*known).abstract)classErr({"CLASS ABSTRACT nao aceita NEW: {0}",{record(*known).name}});
   require(p++);
   if(!take("("))classErrAt(at,{"NEW requer parenteses: NEW {0}()",{t[at].s}});
   newInstance(*known);
@@ -1471,6 +1589,12 @@ struct Compiler: Libraries {
  bool statement=false; // the call being compiled is a whole statement
  Ty primary(){const bool statement=this->statement;this->statement=false;clean();rejectRef();
   if(take("NEW"))return creation();
+  if(superAhead()){
+   const size_t at=++p+1;
+   const Ty ty=superMethod();
+   if(ty==VOID_RETURN)errAt(at,"chamada VOID sem valor: use como instrucao");
+   return ty;
+  }
   if(!t[p].literal && aliases.count(t[p].s))err({"alias nao e construtor: {0}",{displayType(aliases.at(t[p].s).base,p)}});
   if(t[p].radixValue>=0){a.imm(t[p++].radixValue);return I;}
   if(t[p].scalar>=0){a.imm(t[p++].scalar);return CHAR;}
@@ -1859,7 +1983,7 @@ struct Compiler: Libraries {
   }}
  void rejectDeclaration(){
   static const set<string> words={"IMPORT","IMPORT_LIB","LIB","DEFINITION","ENUM","STRUCT","LIVE","FBACK"};
-  if(is("CLASS"))classErr({"{0} antes das funcoes",{t[p].s}});
+  if(is("CLASS")||classAhead())classErr({"{0} antes das funcoes",{"CLASS"}});
   if(word(words))err({"{0} antes das funcoes",{is("LIVE")?"LIVE STRUCT":t[p].s}});
  }
  bool stmtImpl(){rejectDeclaration();if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
@@ -1894,6 +2018,7 @@ struct Compiler: Libraries {
    if(it!=vars.end()&&isFback(it->second.ty)){++p;fbackCall(it->second);need(";");return false;}
   }
   if(is("SUPER")&&is("(",1)&&(derivedConstructor()||!isType())){superCall();need(";");return false;}
+  if(superAhead()){++p;superMethod();need(";");return false;}
   if(methodAhead()){methodCall(field(variable(varIdent())));need(";");return false;}
   if(isType()||varToken()){assignment(false,true);need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
@@ -1951,8 +2076,15 @@ struct Compiler: Libraries {
     const Ty ty=m.constructor||take("VOID")?VOID_RETURN:type();
     ++p;
     Func f{a.label(),ty,{classTypes.at(m.type)},m.at,{m.at}};
-    f.method=true;
-    parameters(f.args,f.argAt);need("::");
+    f.method=true;f.slot=m.slot;f.abstract=m.modifier=="ABSTRACT";
+    parameters(f.args,f.argAt);need(f.abstract?";":"::");
+    if(m.modifier=="OVRD"){
+     const string name=m.name.substr(m.type.size()+1);
+     const Method& above=*declaredMethod(record(f.args[0]).base,name);
+     const Func& other=funcs.at(above.name);
+     if(f.ty!=other.ty||!equal(f.args.begin()+1,f.args.end(),other.args.begin()+1,other.args.end()))
+      errAt(m.at+1,{"assinatura de OVRD diferente da base {0}: {1}",{above.type,name}});
+    }
     funcs.emplace(m.name,f);
    }catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
   }
@@ -2267,11 +2399,11 @@ struct Compiler: Libraries {
    a.data.push_back({m.source,(m.imported?m.path:sourceName)+'\0'});
   }
   if(program&&funcs.count("Fcc_MAIN")){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();a.jmp(funcs.at("Fcc_MAIN").label);}
-  for(Module* m:order){enter(*m);for(auto& own:methods)if(t[own.at].module==m){p=own.at;function();}p=m->functions;while(!atEnd())function();}
+  for(Module* m:order){enter(*m);for(auto& own:methods)if(t[own.at].module==m&&own.modifier!="ABSTRACT"){p=own.at;function();}p=m->functions;while(!atEnd())function();}
   if(!program&&!editor)errAt(main.libraryAt,"LIB nao e um programa: use IMPORT_LIB em um arquivo com Fcc_MAIN");
   tracked=true;
   for(size_t i=0;i<pending.size();i++){p=starts.at(pending[i]);function();}
-  a.finish();if(dynamic())a.nativeRuntime();return a.b;}
+  emitTables();a.finish();if(dynamic())a.nativeRuntime();return a.b;}
 };
 void elf(const string& out,const vector<uint8_t>& code,bool native){vector<uint8_t> b(runtime_blob,runtime_blob+sizeof(runtime_blob));if(native)b.assign(runtime_native_blob,runtime_native_blob+sizeof(runtime_native_blob));Elf64_Ehdr h;memcpy(&h,b.data(),sizeof h);size_t off=(b.size()+4095)&~size_t(4095);bool found=false;for(int i=0;i<h.e_phnum;i++){size_t pos=h.e_phoff+i*h.e_phentsize;Elf64_Phdr ph;memcpy(&ph,b.data()+pos,sizeof ph);if(ph.p_type==PT_NOTE){ph={};ph.p_type=PT_LOAD;ph.p_flags=PF_R|PF_X;ph.p_offset=off;ph.p_vaddr=ph.p_paddr=0x10000000;ph.p_filesz=ph.p_memsz=code.size();ph.p_align=4096;memcpy(b.data()+pos,&ph,sizeof ph);found=true;break;}}if(!found)throw runtime_error("runtime ELF sem segmento disponivel");b.resize(off);b.insert(b.end(),code.begin(),code.end());ofstream f(out,ios::binary|ios::trunc);if(!f)throw runtime_error("nao foi possivel criar executavel");f.write((const char*)b.data(),b.size());f.close();if(!f||chmod(out.c_str(),0755))throw runtime_error("falha ao gravar ou tornar executavel");}
 string jsonstr(const string& s){string o="\"";const char* hex="0123456789abcdef";for(unsigned char c:s){if(c=='"'||c=='\\'){o+='\\';o+=c;}else if(c<32){o+="\\u00";o+=hex[c>>4];o+=hex[c&15];}else o+=c;}return o+'"';}

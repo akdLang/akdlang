@@ -393,4 +393,11 @@ several(main('$VR_Z=1;', before=PARENT+'CLASS B EXTENDS A :: PUBLIC B() ::\n $VR
 several(main('$VR_Z=1;', before=PARENT+'CLASS B EXTENDS A :: PUBLIC B() :: Int $VR_W=1;\n SUPER(1);\n::EFcc ::ECLASS\n'),
         (3, 'SUPER precisa ser a primeira instrucao do construtor'), (6, 'variavel nao declarada: $VR_Z'))
 group('heranca com varios erros')
+
+# ---- polymorphism ----
+# A wrong method does not hide the errors in the bodies of the others.
+VIRTUAL = 'ABSTRACT CLASS A :: PUBLIC ABSTRACT Int Fcc_Z(); PUBLIC VIRT Int Fcc_V() :: ret 1; ::EFcc ::ECLASS\n'
+several(main('$VR_Z=1;\nA $VR_A=NEW A();', before=VIRTUAL+'CLASS B EXTENDS A ::\n PUBLIC OVRD Int Fcc_Z() :: ret SUPER.Fcc_Z(); ::EFcc\n PUBLIC OVRD Int Fcc_V() :: ret SUPER.$VR_X; ::EFcc\n::ECLASS\n'),
+        (3, 'metodo ABSTRACT nao pode ser chamado com SUPER: Fcc_Z'), (4, 'SUPER nao da acesso a atributo; use this'), (7, 'variavel nao declarada: $VR_Z'), (8, 'CLASS ABSTRACT nao aceita NEW: A'))
+group('polimorfismo com varios erros')
 sys.exit(failures != 0)

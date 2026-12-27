@@ -2,6 +2,8 @@
 
 **Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-03](POO-03.md), que deu métodos, `this` e construtor às classes. O número 04 continua reservado ao encapsulamento. Exemplo completo: [heranca.akdl](../examples/poo/heranca.akdl). Testes: [evidências](testes/poo-05.md).
 
+> **Atualização:** a [POO-06](POO-06.md) implementou `VIRT`, `OVRD`, `ABSTRACT`, `FINAL` e `SUPER.Fcc_X()`. Um método `VIRT` ou `ABSTRACT` herdado pode ser substituído com `OVRD`. O que este documento diz sobre a recusa dessas palavras vale para a versão da POO-05.
+
 A herança vem em duas entregas. Esta traz `EXTENDS`, `SUPER(...)` e a compatibilidade entre ancestral e derivado. A seguinte, POO-06, traz `VIRT`, `OVRD`, `FINAL`, classes e métodos abstratos e o despacho dinâmico.
 
 ```akdl

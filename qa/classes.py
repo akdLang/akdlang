@@ -153,11 +153,11 @@ def register(case):
         ('private', 'CLASS X ::\n PRIVATE Int $VR_A;\n::ECLASS', '', 2, 'PRIVATE'+later),
         ('metodo-privado', 'CLASS X ::\n PRIVATE VOID Fcc_VALIDAR() :: ::EFcc\n::ECLASS', '', 2, 'PRIVATE'+later),
         ('protected', 'CLASS X ::\n PROTECTED VOID Fcc_ATUALIZAR() :: ::EFcc\n::ECLASS', '', 2, 'PROTECTED'+later),
-        *[('public-'+word.lower(), f'CLASS X ::\n PUBLIC {word} VOID Fcc_EXECUTAR() :: ::EFcc\n::ECLASS', '', 2, word+later) for word in ['STATIC', 'VIRTUAL', 'ABSTRACT', 'OVERRIDE', 'FINAL']],
+        *[('public-'+word.lower(), f'CLASS X ::\n PUBLIC {word} VOID Fcc_EXECUTAR() :: ::EFcc\n::ECLASS', '', 2, message) for word, message in [('STATIC', 'STATIC'+later), ('VIRTUAL', 'grafia invalida: VIRTUAL; use VIRT'), ('ABSTRACT', 'metodo ABSTRACT exige ABSTRACT CLASS: Fcc_EXECUTAR'), ('OVERRIDE', 'grafia invalida: OVERRIDE; use OVRD'), ('FINAL', 'FINAL em metodo exige OVRD: Fcc_EXECUTAR')]],
         ('heranca', pessoa+'\nCLASS Aluno EXTENDS Pessoa :: PUBLIC Int $VR_N; ::ECLASS', '', 5, None),
         ('implements', 'CLASS Aluno IMPLEMENTS Gente :: PUBLIC Int $VR_N; ::ECLASS', '', 1, 'IMPLEMENTS'+later),
         ('interface', 'INTERFACE Gente :: ::EINTERFACE', '', 1, 'INTERFACE'+later),
-        ('classe-abstrata', 'ABSTRACT CLASS X :: PUBLIC Int $VR_A; ::ECLASS', '', 1, 'ABSTRACT'+later)]:
+        ('classe-abstrata', 'ABSTRACT CLASS X :: PUBLIC Int $VR_A; ::ECLASS', '', 1, None)]:
         check(450, key, header, message if not message or message.startswith('erro: ') else at(line, message), body=body)
 
     # IMPORT: CLASS follows the names of the other types.

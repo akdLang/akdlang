@@ -781,6 +781,22 @@ C285	SUPER is only for the constructor of a CLASS with EXTENDS
 C286	SUPER must be the first statement of the constructor
 C287	the constructor of the base {0} requires arguments: use SUPER(...) in the constructor of {1}
 C288	EXTENDS goes only after the name of a CLASS
+C289	the base {1} already has this {0} method: {2}; use OVRD
+C290	OVRD without a VIRT or ABSTRACT method in the base: {0}
+C291	the OVRD signature differs from that of the base {0}: {1}
+C292	the method is FINAL in the class {0}: {1}
+C293	a FINAL CLASS does not accept EXTENDS: {0}
+C294	an ABSTRACT CLASS does not accept NEW: {0}
+C295	CLASS {0} needs OVRD for the ABSTRACT method of {1}: {2}
+C296	an ABSTRACT method requires an ABSTRACT CLASS: {0}
+C297	an ABSTRACT method has no body: {0}
+C298	{0} is only for a CLASS method
+C299	{0} is only for a CLASS or a CLASS method
+C300	FINAL on a method requires OVRD: {0}
+C301	invalid combination of modifiers: {0}
+C302	an ABSTRACT method cannot be called with SUPER: {0}
+C303	SUPER.Fcc_ is only for a CLASS with EXTENDS
+C304	SUPER does not give access to attributes; use this
 R502	invalid or excessively long text
 R503	test case limit exceeded
 R504	duplicate test case name

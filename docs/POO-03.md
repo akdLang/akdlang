@@ -2,7 +2,7 @@
 
 **Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-02](POO-02.md), que cria objetos só com atributos. Esta parte dá comportamento a eles e é a base da herança. Exemplo completo: [metodos.akdl](../examples/poo/metodos.akdl). Testes: [evidências](testes/poo-03.md).
 
-> **Atualização:** a [POO-05](POO-05.md) implementou `EXTENDS` e `SUPER(...)`. As outras palavras da herança continuam recusadas.
+> **Atualização:** a [POO-05](POO-05.md) implementou `EXTENDS` e `SUPER(...)`. A [POO-06](POO-06.md) implementou `VIRT`, `OVRD`, `ABSTRACT` e `FINAL`.
 
 ```akdl
 CLASS Conta ::

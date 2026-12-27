@@ -417,5 +417,41 @@ for i, (header, line, message, arguments) in enumerate(INHERITANCE):
 check('exemplo de heranca nos 7 idiomas', same(ROOT/'examples/poo/heranca.akdl')[1], (1, 1))
 check('exemplo de heranca', compiler('exec', ROOT/'examples/poo/heranca.akdl')[:2], (0, 'Ana: 150\nBia: 20\n200 1\n'))
 group('erros de heranca')
+
+# Polymorphism: the messages of VIRT, OVRD, ABSTRACT, FINAL and SUPER.Fcc_
+ABSTRACT = 'ABSTRACT CLASS P :: PUBLIC ABSTRACT Int Fcc_A(); PUBLIC VIRT Int Fcc_V() :: ret 1; ::EFcc ::ECLASS\n'
+DERIVED = ABSTRACT+'CLASS Q EXTENDS P :: PUBLIC OVRD FINAL Int Fcc_A() :: ret 1; ::EFcc\n PUBLIC '
+BODY = ' :: ret 1; ::EFcc\n::ECLASS'
+POLYMORPHISM = [
+    (DERIVED+'Int Fcc_V()'+BODY, 3, 'metodo {0} ja existe na base {1}: {2}; use OVRD', ['VIRT', 'P', 'Fcc_V']),
+    (DERIVED+'OVRD Int Fcc_X()'+BODY, 3, 'OVRD sem metodo VIRT ou ABSTRACT na base: {0}', ['Fcc_X']),
+    (DERIVED+'OVRD Str Fcc_V()'+BODY, 3, 'assinatura de OVRD diferente da base {0}: {1}', ['P', 'Fcc_V']),
+    (DERIVED+'Int $VR_X;\n::ECLASS\nCLASS R EXTENDS Q ::\n PUBLIC OVRD Int Fcc_A()'+BODY, 6, 'metodo FINAL na classe {0}: {1}', ['Q', 'Fcc_A']),
+    ('FINAL CLASS P :: PUBLIC Int $VR_X; ::ECLASS\nCLASS Q EXTENDS P :: ::ECLASS', 2, 'CLASS FINAL nao aceita EXTENDS: {0}', ['P']),
+    (ABSTRACT+'P Fcc_F() :: ret NEW P(); ::EFcc', 2, 'CLASS ABSTRACT nao aceita NEW: {0}', ['P']),
+    (ABSTRACT+'CLASS Q EXTENDS P :: ::ECLASS', 2, 'CLASS {0} precisa de OVRD para o metodo ABSTRACT de {1}: {2}', ['Q', 'P', 'Fcc_A']),
+    ('CLASS P ::\n PUBLIC ABSTRACT Int Fcc_A();\n::ECLASS', 2, 'metodo ABSTRACT exige ABSTRACT CLASS: {0}', ['Fcc_A']),
+    ('ABSTRACT CLASS P ::\n PUBLIC ABSTRACT Int Fcc_A()'+BODY, 2, 'metodo ABSTRACT nao tem corpo: {0}', ['Fcc_A']),
+    ('CLASS P ::\n PUBLIC VIRT Int $VR_X;\n::ECLASS', 2, '{0} apenas em metodo de CLASS', ['VIRT']),
+    ('\nFINAL Int Fcc_F() :: ret 1; ::EFcc', 2, '{0} apenas em CLASS ou metodo de CLASS', ['FINAL']),
+    ('CLASS P ::\n PUBLIC FINAL Int Fcc_X()'+BODY, 2, 'FINAL em metodo exige OVRD: {0}', ['Fcc_X']),
+    (DERIVED+'VIRT OVRD Int Fcc_V()'+BODY, 3, 'combinacao invalida de modificadores: {0}', ['VIRT OVRD']),
+    (DERIVED+'Int Fcc_X() :: ret SUPER.Fcc_A(); ::EFcc\n::ECLASS', 3, 'metodo ABSTRACT nao pode ser chamado com SUPER: {0}', ['Fcc_A']),
+    ('CLASS P ::\n PUBLIC Int Fcc_X() :: ret SUPER.Fcc_X(); ::EFcc\n::ECLASS', 2, 'SUPER.Fcc_ apenas em CLASS com EXTENDS', []),
+    (DERIVED+'Int Fcc_X() :: ret SUPER.$VR_X; ::EFcc\n::ECLASS', 3, 'SUPER nao da acesso a atributo; use this', []),
+]
+check('todas as mensagens de polimorfismo', {IDS['C', m] for _, _, m, _ in POLYMORPHISM}, {f'C{n}' for n in range(289, 305)})
+for i, (header, line, message, arguments) in enumerate(POLYMORPHISM):
+    p = write(f'polimorfismo/{i}.akdl', header+'\n'+main(''))
+    for code in LANGUAGES:
+        text = TEXTS[code][IDS['C', message]]
+        for n, x in enumerate(arguments):
+            text = text.replace(f'{{{n}}}', x)
+        where = f'{p}: ' + TEXTS[code]['C001'].replace('{0}', str(line)).replace('{1}', text)
+        rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
+        check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
+check('exemplo de polimorfismo nos 7 idiomas', same(ROOT/'examples/poo/polimorfismo.akdl')[1], (1, 1))
+check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/poo/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3\n7\n'))
+group('erros de polimorfismo')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)

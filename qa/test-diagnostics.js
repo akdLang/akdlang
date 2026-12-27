@@ -146,6 +146,28 @@ cases.push(
  ['INHERIT ancestor to derived',filha+program('Conta $VR_C; Filha $VR_F = $VR_C;'),'AKD304','$VR_C'],
  ['INHERIT SUPER argument type',filha.replace('SUPER(1)','SUPER("ação")')+program(''),'AKD304','"ação"'],
 );
+const forma='ABSTRACT CLASS Forma ::\n PUBLIC ABSTRACT Int Fcc_AREA(); /* ação 😀 */ PUBLIC VIRT Int Fcc_LADOS() :: ret 0; ::EFcc\n PUBLIC VOID Fcc_C() :: ::EFcc\n::ECLASS\n';
+const quadrado=forma+'CLASS Quadrado EXTENDS Forma :: /* ação 😀 */ PUBLIC OVRD Int Fcc_AREA() :: ret 1; ::EFcc PUBLIC OVRD FINAL Int Fcc_LADOS() :: ret SUPER.Fcc_LADOS()+4; ::EFcc\n::ECLASS\n';
+cases.push(
+ ['VIRTUAL valid',quadrado+program('Forma $VR_F = NEW Quadrado(); Psh >> $VR_F.Fcc_LADOS();'),null],
+ ['VIRTUAL without OVRD',quadrado.replace('OVRD Int Fcc_AREA','Int Fcc_AREA')+program(''),'AKD318','Fcc_AREA'],
+ ['VIRTUAL repeated common method',quadrado.replace('OVRD Int Fcc_AREA','VOID Fcc_C')+program(''),'AKD318','Fcc_C'],
+ ['VIRTUAL OVRD without a base method',quadrado.replace('OVRD Int Fcc_AREA','OVRD Int Fcc_ARAE')+program(''),'AKD318','Fcc_ARAE'],
+ ['VIRTUAL signature',quadrado.replace('OVRD Int Fcc_AREA()','OVRD Int Fcc_AREA(Int $VR_X)')+program(''),'AKD318','Fcc_AREA'],
+ ['VIRTUAL FINAL method',quadrado+'CLASS B EXTENDS Quadrado :: /* ação */ PUBLIC OVRD Int Fcc_LADOS() :: ret 1; ::EFcc ::ECLASS\n'+program(''),'AKD318','Fcc_LADOS'],
+ ['VIRTUAL FINAL class',quadrado.replace('CLASS Quadrado','FINAL CLASS Quadrado')+'CLASS B EXTENDS Quadrado :: ::ECLASS\n'+program(''),'AKD318','Quadrado'],
+ ['VIRTUAL NEW of an ABSTRACT CLASS',quadrado+program('Psh >> "ação"; Forma $VR_F = NEW Forma();'),'AKD318','Forma'],
+ ['VIRTUAL missing abstract method',quadrado.replace('OVRD Int Fcc_AREA','Int Fcc_ZERO')+program(''),'AKD318','Quadrado'],
+ ['VIRTUAL abstract method in a common CLASS',forma.replace('ABSTRACT CLASS','CLASS')+program(''),'AKD318','Fcc_AREA'],
+ ['VIRTUAL abstract method with a body',forma.replace('Fcc_AREA();','Fcc_AREA() :: ret 1; ::EFcc')+program(''),'AKD318','::'],
+ ['VIRTUAL attribute',quadrado.replace('OVRD Int Fcc_AREA','VIRT Int $VR_X; PUBLIC OVRD Int Fcc_AREA')+program(''),'AKD318','VIRT'],
+ ['VIRTUAL FINAL without OVRD',quadrado.replace('OVRD Int Fcc_AREA','FINAL Int Fcc_AREA')+program(''),'AKD318','FINAL'],
+ ['VIRTUAL combination',quadrado.replace('OVRD FINAL','VIRT OVRD')+program(''),'AKD318','OVRD'],
+ ['VIRTUAL SUPER of an abstract method',quadrado.replace('SUPER.Fcc_LADOS','SUPER.Fcc_AREA')+program(''),'AKD318','Fcc_AREA'],
+ ['VIRTUAL SUPER in a function',quadrado+program('Psh >> "ação"; SUPER.Fcc_LADOS();'),'AKD318','SUPER'],
+ ['VIRTUAL SUPER attribute',quadrado.replace('SUPER.Fcc_LADOS()','SUPER.$VR_X')+program(''),'AKD318','$VR_X'],
+ ['VIRTUAL spelling',quadrado.replace('OVRD FINAL','OVERRIDE FINAL')+program(''),'AKD318','OVERRIDE'],
+);
 const recebe='VOID Fcc_F(Int $VR_X[]) :: ::EFcc\n';
 cases.push(
  ['ARRAY valid',recebe+program('Int $VR_N=2; Int $VR_A[$VR_N]; Double $VR_M[3][4]; Fcc_F($VR_A); Psh >> "ação" >> Fcc_LEN($VR_M);'),null],

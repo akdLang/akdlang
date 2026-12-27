@@ -1,8 +1,8 @@
 # akdLang · POO-06: polimorfismo
 
-**Situação: proposta, aguardando aprovação do responsável.** Nada aqui está implementado. Parte da [POO-05](POO-05.md), que deu `EXTENDS`, `SUPER(...)` e a compatibilidade entre ancestral e derivada. Encerra a Sprint 2. O número 04 continua reservado ao encapsulamento.
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-05](POO-05.md), que deu `EXTENDS`, `SUPER(...)` e a compatibilidade entre ancestral e derivada. Encerra a Sprint 2. O número 04 continua reservado ao encapsulamento. Exemplo completo: [polimorfismo.akdl](../examples/poo/polimorfismo.akdl). Testes: [evidências](testes/poo-06.md).
 
-Hoje o método é escolhido na compilação, pelo tipo da variável, e uma classe derivada não pode repetir o nome de um método herdado. Com esta parte, a base marca com `VIRT` ou `ABSTRACT` o que pode ser substituído, a derivada substitui com `OVRD`, e o programa escolhe a versão pelo objeto real.
+Na POO-05 o método é escolhido na compilação, pelo tipo da variável, e uma classe derivada não pode repetir o nome de um método herdado. Com esta parte, a base marca com `VIRT` ou `ABSTRACT` o que pode ser substituído, a derivada substitui com `OVRD`, e o programa escolhe a versão pelo objeto real.
 
 ```akdl
 ABSTRACT CLASS Forma ::
@@ -52,9 +52,9 @@ Int Fcc_MAIN() ::
 
 Saída esperada: `forma: 6` e `quadrado, uma forma: 16`.
 
-## Decisões a aprovar
+## Decisões aprovadas
 
-| Nº | Questão | Proposta | Alternativa |
+| Nº | Questão | Decisão | Alternativa recusada |
 |---|---|---|---|
 | D1 | Lugar das palavras | Depois de `PUBLIC` no método, antes de `CLASS` na classe | Antes de `PUBLIC`, ou em qualquer ordem |
 | D2 | Substituir um método | `OVRD` obrigatório, e só para método `VIRT` ou `ABSTRACT` | `OVRD` opcional |
@@ -72,7 +72,7 @@ Saída esperada: `forma: 6` e `quadrado, uma forma: 16`.
 - **D5.** Quem lê a primeira linha da classe já sabe que ela não aceita `NEW`.
 - **D6.** Um método comum já não pode ser substituído, então `FINAL` nele não diria nada. Aceitar depois não quebra programas.
 - **D7.** A chamada é direta e útil também fora da substituição, como em um construtor.
-- **D8.** Hoje essas palavras podem ser nomes de tipos do programa, e continuam podendo. `PUBLIC VIRT $VR_X;` ainda declara um atributo do tipo `VIRT`, se ele existir.
+- **D8.** Essas palavras já podiam ser nomes de tipos do programa, e continuam podendo. `PUBLIC VIRT $VR_X;` ainda declara um atributo do tipo `VIRT`, se ele existir.
 
 ## Sintaxe
 
@@ -133,9 +133,9 @@ CLASS Filha EXTENDS Base ::
 ::ECLASS
 ```
 
-Com a D4 proposta, `NEW Filha()` mostra `filha[]`: executa a versão de `Filha`, mas `$VR_S` ainda tem o valor padrão. Com a alternativa, mostraria `base`.
+Pela D4, `NEW Filha()` mostra `filha[]`: executa a versão de `Filha`, mas `$VR_S` ainda tem o valor padrão. Com a alternativa, mostraria `base`.
 
-- **A favor da proposta:** a regra é uma só em todo o programa, e um método abstrato chamado no construtor sempre tem uma versão para executar. Os atributos já têm os padrões da POO-02, então nunca há lixo de memória.
+- **A favor:** a regra é uma só em todo o programa, e um método abstrato chamado no construtor sempre tem uma versão para executar. Os atributos já têm os padrões da POO-02, então nunca há lixo de memória.
 - **Contra:** o método novo pode ver atributos que o construtor da derivada ainda não preencheu.
 - **Custo da alternativa:** o objeto mudaria de classe durante a construção, e chamar um método abstrato no construtor passaria a ser um erro de execução.
 
@@ -158,6 +158,7 @@ O coletor não muda. Em cálculos com callback numérico, a chamada virtual exec
 | Método abstrato em classe comum | `metodo ABSTRACT exige ABSTRACT CLASS: Fcc_AREA` |
 | Método abstrato com corpo | `metodo ABSTRACT nao tem corpo: Fcc_AREA` |
 | `VIRT`, `OVRD`, `ABSTRACT` ou `FINAL` em atributo ou construtor | `VIRT apenas em metodo de CLASS` |
+| `ABSTRACT` ou `FINAL` em função comum | `FINAL apenas em CLASS ou metodo de CLASS` |
 | `FINAL` em método sem `OVRD` | `FINAL em metodo exige OVRD: Fcc_X` |
 | Palavras repetidas, fora de ordem ou que não combinam | `combinacao invalida de modificadores: VIRT OVRD` |
 | `SUPER.Fcc_X()` de método abstrato | `metodo ABSTRACT nao pode ser chamado com SUPER: Fcc_AREA` |
@@ -167,13 +168,13 @@ O coletor não muda. Em cálculos com callback numérico, a chamada virtual exec
 | `VIRTUAL` ou `OVERRIDE` | `grafia invalida: VIRTUAL; use VIRT` |
 | `virt`, `Ovrd`, `Final` e semelhantes | `grafia invalida: virt; use VIRT` |
 
-As mensagens novas informam arquivo e linha, existem nos sete idiomas e usam números a partir de C289. Uma palavra só é apontada onde o programa já estaria errado.
+As mensagens novas informam arquivo e linha, existem nos sete idiomas e usam os números C289 a C304. A de `ABSTRACT` ou `FINAL` em função comum não estava na proposta: a mensagem de `VIRT` diria que `FINAL` não vale antes de `CLASS`. Uma palavra só é apontada onde o programa já estaria errado.
 
-## Implementação prevista
+## Implementação
 
 - **Tabela de métodos:** uma por classe que tenha método virtual, próprio ou herdado, antes do descritor, como previsto na [POO-01](POO-01.md#disposição-dos-objetos). O objeto já guarda o endereço do descritor, então não cresce e nenhum atributo muda de lugar.
 - **Posições:** a derivada repete as da base e acrescenta as suas no fim. A mesma posição serve para qualquer objeto da linha de herança.
-- **Duas versões:** o compilador já gera uma segunda versão das funções alcançadas por callbacks numéricos, com as marcas de underflow. A tabela aponta também para ela, e a chamada usa a que corresponde a quem chama. Se um método virtual é chamado nesse contexto, todas as substituições dele ganham a segunda versão.
+- **Duas versões:** o compilador já gera uma segunda versão das funções alcançadas por callbacks numéricos, com as marcas de underflow. Cada posição da tabela tem 8 bytes: a distância até a versão comum e até essa. A chamada usa a que corresponde a quem chama. Se um método virtual é chamado nesse contexto, todas as substituições dele ganham a segunda versão.
 - **Chamadas diretas:** `SUPER.Fcc_X()` e métodos sem `VIRT` mantêm o endereço fixo.
 - **Editor e depurador:** palavras novas no realce, nas sugestões e em um snippet. A navegação leva ao método da classe da variável. O depurador mostra a versão que executa: `Quadrado.Fcc_NOME`.
 - **Binários:** um programa sem método virtual gera o mesmo arquivo de antes, byte a byte, mesmo com `EXTENDS`.
@@ -198,6 +199,16 @@ As mensagens novas informam arquivo e linha, existem nos sete idiomas e usam nú
 | 14 | Hierarquias aleatórias | Programas gerados e comparados com um modelo independente, no modo normal e no de estresse |
 
 Os casos das partes anteriores que esperam a recusa dessas palavras ou de `SUPER.Fcc_X()` mudam de resultado. Cada um mantém o nome, o ID e o programa, e recebe justificativa nas evidências.
+
+## Reproduzir
+
+```bash
+python3 qa/suite.py --seed 20261215      # inclui qa/polymorphism.py
+python3 qa/test-memory.py                # contadores do coletor
+python3 qa/test-idiomas.py ./akdlangc    # mensagens nos sete idiomas
+./testar-ferramentas.sh                  # editor e depurador
+./testar-memoria-sanitizada.sh           # ASan, UBSan e falhas simuladas
+```
 
 ## Fora desta parte
 

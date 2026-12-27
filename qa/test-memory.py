@@ -106,6 +106,18 @@ for name,body,objects in [
 add('heranca_vivos','Base $VR_A=NEW Filha("a"); $VR_A.$VR_P=NEW Filha("b"); Str $VR_Z="y"+"z"; Psh >> $VR_A.$VR_S >> $VR_A.$VR_P.$VR_S \\L;','ab\n',objects=5,alive=5)
 add('heranca_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F(Str($VR_I)); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
     'VOID Fcc_F(Str $VR_N) :: Filha $VR_A=NEW Filha($VR_N); Filha $VR_B=NEW Filha($VR_N); $VR_A.$VR_Q=$VR_B; $VR_B.$VR_P=$VR_A; ::EFcc',limit=32,reclaimed=499000)
+# Polymorphism: the version of the object allocates, in a constructor of the base and with SUPER.Fcc_.
+libs=('ABSTRACT CLASS Forma :: PUBLIC Str $VR_S; PUBLIC Forma $VR_P; PUBLIC Forma() :: this.Fcc_INICIA(); ::EFcc PUBLIC ABSTRACT VOID Fcc_INICIA(); PUBLIC VIRT Forma Fcc_COPIA() :: ret this; ::EFcc ::ECLASS\n'
+      'CLASS Uma EXTENDS Forma :: PUBLIC OVRD VOID Fcc_INICIA() :: this.$VR_S="u"+"m"; ::EFcc ::ECLASS\n'
+      'CLASS Outra EXTENDS Forma :: '+' '.join(f'PUBLIC Int $VR_K{i};' for i in range(8))+' PUBLIC Forma $VR_Q; PUBLIC OVRD VOID Fcc_INICIA() :: this.$VR_Q=NEW Uma(); ::EFcc PUBLIC OVRD Forma Fcc_COPIA() :: Forma $VR_X=NEW Outra(); $VR_X.$VR_P=SUPER.Fcc_COPIA(); ret $VR_X; ::EFcc ::ECLASS\n')
+for name,body,objects in [
+    ('construtor','Forma $VR_A=NEW Outra();',3),
+    ('retorno','Forma $VR_A=NEW Outra(); $VR_A=$VR_A.Fcc_COPIA();',6),
+    ('ciclo','Forma $VR_A=NEW Outra(); $VR_A.$VR_P=$VR_A.Fcc_COPIA();',6)]:
+    add('polimorfismo_abandono_'+name,'Fcc_F(); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F() :: '+body+' ::EFcc',objects=objects+1,alive=1)
+add('polimorfismo_chamada_sem_alocacao','Forma $VR_A=NEW Uma(); Int $VR_I; FOR $VR_I=0; $VR_I<1000; $VR_I++ :: $VR_A.Fcc_COPIA(); ::EFOR Psh >> $VR_A.$VR_S \\L;','um\n',objects=2,alive=2)
+add('polimorfismo_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F(); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
+    'VOID Fcc_F() :: Forma $VR_A=NEW Outra(); $VR_A.$VR_P=$VR_A.Fcc_COPIA(); ::EFcc',limit=32,reclaimed=599000)
 libs=('CLASS G :: '+' '.join(f'PUBLIC Int $VR_F{i};' for i in range(4000))+' PUBLIC G $VR_P; ::ECLASS\nCLASS H EXTENDS G :: '+' '.join(f'PUBLIC Int $VR_H{i};' for i in range(4191))+' ::ECLASS\n')
 add('heranca_limite','H $VR_L; Int $VR_I=0; WHILE $VR_I<1000 :: H $VR_A=NEW H(); $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria de objetos excedido')
 libs=''
