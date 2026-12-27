@@ -9764,3 +9764,8 @@ PASS: CLASS520/underflow-estatico
 PASS: CLASS520/limpa-marca
 PASS: CLASS520/fabrica-estatica
 PASS: CLASS520/fabrica-livre
+PASS: CLASS521/entidade
+PASS: CLASS521/incompleto
+PASS: CLASS521/nome
+PASS: CLASS521/argumento
+PASS: CLASS521/repetido

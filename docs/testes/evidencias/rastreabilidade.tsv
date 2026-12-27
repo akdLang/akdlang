@@ -10245,3 +10245,8 @@ CEN-520	CT-10243	cenarios/CEN-520.md#ct-10243	qa/member_regressions.py#L8	amplia
 CEN-520	CT-10244	cenarios/CEN-520.md#ct-10244	qa/member_regressions.py#L9	ampliada.txt#L9764	poo-regressoes.jsonl#L2
 CEN-520	CT-10245	cenarios/CEN-520.md#ct-10245	qa/member_regressions.py#L10	ampliada.txt#L9765	poo-regressoes.jsonl#L3
 CEN-520	CT-10246	cenarios/CEN-520.md#ct-10246	qa/member_regressions.py#L10	ampliada.txt#L9766	poo-regressoes.jsonl#L4
+CEN-521	CT-10247	cenarios/CEN-521.md#ct-10247	qa/metadata.py#L10	ampliada.txt#L9767	poo-13.jsonl#L1
+CEN-521	CT-10248	cenarios/CEN-521.md#ct-10248	qa/metadata.py#L11	ampliada.txt#L9768	poo-13.jsonl#L2
+CEN-521	CT-10249	cenarios/CEN-521.md#ct-10249	qa/metadata.py#L11	ampliada.txt#L9769	poo-13.jsonl#L3
+CEN-521	CT-10250	cenarios/CEN-521.md#ct-10250	qa/metadata.py#L12	ampliada.txt#L9770	poo-13.jsonl#L4
+CEN-521	CT-10251	cenarios/CEN-521.md#ct-10251	qa/metadata.py#L12	ampliada.txt#L9771	poo-13.jsonl#L5

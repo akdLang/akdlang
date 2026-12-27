@@ -10249,3 +10249,8 @@
 | [CT-10244](cenarios/CEN-520.md#ct-10244) | CEN-520 | ampliada | limpa-marca |
 | [CT-10245](cenarios/CEN-520.md#ct-10245) | CEN-520 | ampliada | fabrica-estatica |
 | [CT-10246](cenarios/CEN-520.md#ct-10246) | CEN-520 | ampliada | fabrica-livre |
+| [CT-10247](cenarios/CEN-521.md#ct-10247) | CEN-521 | ampliada | entidade |
+| [CT-10248](cenarios/CEN-521.md#ct-10248) | CEN-521 | ampliada | incompleto |
+| [CT-10249](cenarios/CEN-521.md#ct-10249) | CEN-521 | ampliada | nome |
+| [CT-10250](cenarios/CEN-521.md#ct-10250) | CEN-521 | ampliada | argumento |
+| [CT-10251](cenarios/CEN-521.md#ct-10251) | CEN-521 | ampliada | repetido |
