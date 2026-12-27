@@ -227,3 +227,23 @@ PASS: METHOD definition and hover
 PASS: METHOD and constructor signature help
 PASS: METHOD and this in native debug preview
 PASS akdLang class with methods
+PASS: INHERIT valid
+PASS: INHERIT base that is not a class
+PASS: INHERIT base declared later
+PASS: INHERIT two bases
+PASS: INHERIT repeated attribute
+PASS: INHERIT repeated method
+PASS: INHERIT without SUPER
+PASS: INHERIT late SUPER
+PASS: INHERIT SUPER in a function
+PASS: INHERIT spelling
+PASS: INHERIT misplaced EXTENDS
+PASS: INHERIT ancestor to derived
+PASS: INHERIT SUPER argument type
+PASS: INHERIT words syntax highlighting
+PASS: INHERIT completion with the members of the bases
+PASS: INHERIT definition in the base
+PASS: INHERIT signature of SUPER and of inherited methods
+PASS: INHERIT members of a base in another file
+PASS: INHERIT methods of the base in native debug preview
+PASS akdLang derived class

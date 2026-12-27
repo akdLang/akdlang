@@ -384,4 +384,13 @@ check('caminho com quebra', compiler('--debug', d / 'case.akdl', '-o', d / 'case
 check('mapa sem o caminho', (d / 'case.modules').read_text(), '')
 (d / 'case').unlink()
 group('dados para o depurador')
+
+# ---- inheritance ----
+# A missing or late SUPER does not hide the other errors, and appears once.
+PARENT = 'CLASS A :: PUBLIC A(Int $VR_X) :: ::EFcc ::ECLASS\n'
+several(main('$VR_Z=1;', before=PARENT+'CLASS B EXTENDS A :: PUBLIC B() ::\n $VR_W=1;\n::EFcc ::ECLASS\n'),
+        (2, 'construtor da base A exige argumentos: use SUPER(...) no construtor de B'), (3, 'variavel nao declarada: $VR_W'), (6, 'variavel nao declarada: $VR_Z'))
+several(main('$VR_Z=1;', before=PARENT+'CLASS B EXTENDS A :: PUBLIC B() :: Int $VR_W=1;\n SUPER(1);\n::EFcc ::ECLASS\n'),
+        (3, 'SUPER precisa ser a primeira instrucao do construtor'), (6, 'variavel nao declarada: $VR_Z'))
+group('heranca com varios erros')
 sys.exit(failures != 0)

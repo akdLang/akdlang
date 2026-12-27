@@ -5,7 +5,7 @@ const {say,describe}=require('./textos');
 const types=['Int','Float','Double','Str','String','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
 // Types that only a library creates, such as Json.
 for(const {ret} of catalog)if(/^[A-Z][a-z]\w*$/.test(ret)&&!types.includes(ret))types.push(ret);
-const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','CLASS','PUBLIC','::ECLASS','NEW','this','VOID','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
+const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','CLASS','EXTENDS','PUBLIC','::ECLASS','NEW','SUPER','this','VOID','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
 // Preserve positions, ignoring quoted text and comments.
 function mask(text){return text.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g,s=>s.replace(/[^\r\n]/g,' '));}
 // The files named by IMPORT and IMPORT_LIB. A path is relative to its file.
@@ -66,7 +66,7 @@ function classMembers(name,body,from){
  return {methods,attributes};
 }
 function symbols(text,offset,file,open=new Set()){const clean=mask(text);
- const aliases=[],values=[],structs=new Map(),methods=new Map(),classes=[],bases=new Map(types.map(name=>[name,name]));
+ const aliases=[],values=[],structs=new Map(),methods=new Map(),classes=[],parents=new Map(),bases=new Map(types.map(name=>[name,name]));
  const outer=[];
  const inside=new Set([...open,file]);
  for(const next of importPaths(text,file)){
@@ -75,12 +75,12 @@ function symbols(text,offset,file,open=new Set()){const clean=mask(text);
   outer.push(m);
   for(const x of m.aliases){bases.set(x.name,m.baseOf(x.name));const from=y=>({file:m.file,text:m.text,...y});if(m.fieldsOf(x.name).length)structs.set(m.baseOf(x.name),m.fieldsOf(x.name).map(from));if(m.methodsOf(x.name).length)methods.set(m.baseOf(x.name),m.methodsOf(x.name).map(from));}
  }
- const header=/\s*(?:CALL_LIB\s+\w+\s*;|IMPORT(?:_LIB)?\s*;|LIB\s+\w+\s*::|DEFINITION\s+([A-Z]\w*)\s*=\s*([A-Z]\w*)\s*;|ENUM\s+([A-Z]\w*)\s*::([\w\s,]*)::\s*EENUM\b|(LIVE\s+)?STRUCT\s+([A-Z]\w*)\s*::([\w\s$;]*)::\s*ESTRUCT\b|CLASS\s+([A-Z]\w*)\s*::((?:(?!\bCLASS\b)[\s\S])*?)::\s*ECLASS\b|FBACK\s+[A-Z]\w*\s+([A-Z]\w*)\s*\([^()]*\)\s*;)/y;
+ const header=/\s*(?:CALL_LIB\s+\w+\s*;|IMPORT(?:_LIB)?\s*;|LIB\s+\w+\s*::|DEFINITION\s+([A-Z]\w*)\s*=\s*([A-Z]\w*)\s*;|ENUM\s+([A-Z]\w*)\s*::([\w\s,]*)::\s*EENUM\b|(LIVE\s+)?STRUCT\s+([A-Z]\w*)\s*::([\w\s$;]*)::\s*ESTRUCT\b|CLASS\s+([A-Z]\w*)(?:\s+EXTENDS\s+([A-Z]\w*))?\s*::((?:(?!\bCLASS\b)[\s\S])*?)::\s*ECLASS\b|FBACK\s+[A-Z]\w*\s+([A-Z]\w*)\s*\([^()]*\)\s*;)/y;
  // Fields may use a LIVE STRUCT or CLASS that is declared later.
  const live=new Set([...clean.matchAll(/\b(?:LIVE\s+STRUCT|CLASS)\s+([A-Z]\w*)/g)].map(x=>x[1]));
  let match;
  while((match=header.exec(clean))){
-  const [,name,base,own,list,shared,struct,inner,object,attributes,fback]=match,record=struct||object;
+  const [,name,base,own,list,shared,struct,inner,object,parent,attributes,fback]=match,record=struct||object;
   if(fback){
    if(bases.has(fback))continue;
    bases.set(fback,fback);
@@ -89,18 +89,20 @@ function symbols(text,offset,file,open=new Set()){const clean=mask(text);
   }
   if(record){
    if(bases.has(record))continue;
-   const from=match.index+match[0].indexOf('::')+2,fields=[];
+   const from=match.index+match[0].indexOf('::')+2,fields=[],above=bases.get(parent);
    let body=inner;
    if(object){
     const members=classMembers(object,attributes,from);
     body=members.attributes;
-    methods.set(object,members.methods);
+    // Those of the base come after its own.
+    methods.set(object,[...members.methods,...(methods.get(above)||[])]);
+    if(above)parents.set(object,above);
     classes.push({name:object,start:from,end:from+attributes.length});
    }
    for(const x of body.matchAll(/([A-Z]\w*)\s+(\$(?:VR_|VT_)\w+)\s*;/g))if(bases.has(x[1])||live.has(x[1]))
     fields.push({name:x[2],type:x[1],offset:from+x.index+x[0].indexOf('$')});
    bases.set(record,record);
-   structs.set(record,fields);
+   structs.set(record,[...fields,...(structs.get(above)||[])]);
    const word=object?'CLASS':'STRUCT';
    aliases.push({name:record,type:shared?'LIVE STRUCT':word,offset:match.index+match[0].indexOf(record,match[0].indexOf(word)+word.length)});
    continue;
@@ -125,7 +127,7 @@ function symbols(text,offset,file,open=new Set()){const clean=mask(text);
   if(m[4]!=='::'||m.index+x.index<fn.lastIndex||(!scalarTypes.has(base)&&!isEnum)||/\b(?:CONST|FOR)\s*$/.test(region.slice(0,x.index)))continue;
   for(const n of moreDeclarators(region,v.lastIndex))variables.push({name:n.name,type:x[1],offset:m.index+n.offset});
  }}if(end>=0)fn.lastIndex=end+(m[4]==='='?1:6);}const imports=[...clean.matchAll(/\bCALL_LIB\s+(\w+)\s*;/g)].map(x=>({MATH:'AKMATH',FILE:'AKFILE'}[x[1]]||x[1]));const visible=key=>outer.flatMap(m=>m[key].map(x=>({...x,file:m.file,text:m.text})));
- return {functions,variables,imports,aliases,values,outer:{functions:visible('functions'),aliases:visible('aliases'),values:visible('values')},baseOf:type=>bases.get(type),fieldsOf:type=>structs.get(bases.get(type))||[],methodsOf:type=>methods.get(bases.get(type))||[]};}
+ return {functions,variables,imports,aliases,values,outer:{functions:visible('functions'),aliases:visible('aliases'),values:visible('values')},baseOf:type=>bases.get(type),parentOf:type=>parents.get(type),fieldsOf:type=>structs.get(bases.get(type))||[],methodsOf:type=>methods.get(bases.get(type))||[]};}
 // Files that an IMPORT can name, for the part of the path already written.
 function importEntries(file,written,library){
  const dir=path.resolve(path.dirname(file),written.slice(0,written.lastIndexOf('/')+1)||'.');
@@ -148,10 +150,10 @@ function pathFields(s,before){
  for(const name of path.slice(1))type=s.fieldsOf(type).find(f=>f.name===name)?.type;
  return [...s.fieldsOf(type),...s.methodsOf(type).filter(x=>x.type)];
 }
-function register(vscode,context){const selector={language:'akdlang'};const id=/\$(?:VR_|VT_)\w+|Fcc_\w+|[A-Z]\w*|\bthis\b/;const word=(doc,pos)=>{const r=doc.getWordRangeAtPosition(pos,id);return r?doc.getText(r):'';};const lookup=(doc,pos)=>symbols(doc.getText(),doc.offsetAt(pos),doc.uri?.fsPath);const libs=[...new Set(catalog.map(x=>x.lib))];const find=(doc,pos)=>{const n=word(doc,pos),s=lookup(doc,pos);const r=doc.getWordRangeAtPosition(pos,id),fields=r&&pathFields(s,mask(doc.getText()).slice(0,doc.offsetAt(r.start)));if(fields)return fields.find(x=>x.name===n);const own=r&&s.aliases.flatMap(x=>s.methodsOf(x.name)).find(x=>x.type&&x.offset===doc.offsetAt(r.start));if(own)return own;return [...s.variables,...s.functions,...s.aliases,...s.values,...s.outer.functions,...s.outer.aliases,...s.outer.values].find(x=>x.name===n)||catalog.find(x=>x.name===n);};
+function register(vscode,context){const selector={language:'akdlang'};const id=/\$(?:VR_|VT_)\w+|Fcc_\w+|[A-Z]\w*|\bthis\b/;const word=(doc,pos)=>{const r=doc.getWordRangeAtPosition(pos,id);return r?doc.getText(r):'';};const lookup=(doc,pos)=>symbols(doc.getText(),doc.offsetAt(pos),doc.uri?.fsPath);const libs=[...new Set(catalog.map(x=>x.lib))];const find=(doc,pos)=>{const n=word(doc,pos),s=lookup(doc,pos);const r=doc.getWordRangeAtPosition(pos,id),fields=r&&pathFields(s,mask(doc.getText()).slice(0,doc.offsetAt(r.start)));if(fields)return fields.find(x=>x.name===n);const own=r&&s.aliases.flatMap(x=>s.methodsOf(x.name)).find(x=>x.type&&!x.file&&x.offset===doc.offsetAt(r.start));if(own)return own;return [...s.variables,...s.functions,...s.aliases,...s.values,...s.outer.functions,...s.outer.aliases,...s.outer.values].find(x=>x.name===n)||catalog.find(x=>x.name===n);};
 const complete={provideCompletionItems(doc,pos){const s=lookup(doc,pos),prefix=doc.lineAt(pos.line).text.slice(0,pos.character);const fragment=prefix.match(/(?:\$[\w]*|::\w*|[\w]+)$/)?.[0];const range=fragment?new vscode.Range(doc.positionAt(doc.offsetAt(pos)-fragment.length),pos):undefined;const create=(label,kind,detail,insert)=>{const c=new vscode.CompletionItem(label,kind);c.detail=detail;if(range)c.range=range;if(insert)c.insertText=insert;return c;};const fields=pathFields(s,mask(doc.getText()).slice(0,doc.offsetAt(pos)-(fragment?.length||0)));if(fields)return fields.map(x=>create(x.name,vscode.CompletionItemKind[x.args===undefined?'Field':'Method'],x.args===undefined?x.type:`${x.type} (${x.args})`));const written=doc.uri?.fsPath&&prefix.match(/\bIMPORT(_LIB)?\s+"([^"]*)$/);if(written)return importEntries(doc.uri.fsPath,written[2],!!written[1]).map(name=>{const c=new vscode.CompletionItem(name,vscode.CompletionItemKind[name.endsWith('/')?'Folder':'File']);c.detail=written[1]?say('Biblioteca do projeto'):say('Módulo do projeto');c.range=new vscode.Range(doc.positionAt(doc.offsetAt(pos)-written[2].slice(written[2].lastIndexOf('/')+1).length),pos);return c;});const from=x=>x.file?' — '+path.basename(x.file):'';if(/\bCALL_LIB\s+\w*$/.test(prefix))return libs.map(l=>create(l,vscode.CompletionItemKind.Module,say('Biblioteca akdLang')));return [...types.map(x=>create(x,vscode.CompletionItemKind.TypeParameter,say('Tipo akdLang'))),...[...s.aliases,...s.outer.aliases].map(x=>create(x.name,vscode.CompletionItemKind.TypeParameter,x.type+from(x))),...[...s.values,...s.outer.values].map(x=>create(x.name,vscode.CompletionItemKind.EnumMember,x.type+from(x))),...words.map(x=>create(x,vscode.CompletionItemKind.Keyword,say('Sintaxe akdLang'))),...s.variables.map(x=>create(x.name,vscode.CompletionItemKind.Variable,x.type)),...[...s.functions,...s.outer.functions].map(x=>create(x.name,vscode.CompletionItemKind.Function,`${x.type} ${x.name}(${x.args})${from(x)}`)),...catalog.filter(x=>![...s.functions,...s.outer.functions].some(f=>f.name===x.name)).map(x=>{const c=create(x.name,vscode.CompletionItemKind.Function,`${x.lib} — ${x.ret} ${x.name}(${x.args.join(', ')})`);c.documentation=describe(x)||x.lib;if(!s.imports.includes(x.lib)&&!s.imports.includes(x.also)){c.detail+=say(' (requer importação)');}return c;})];}};
 const hover={provideHover(doc,pos){const x=find(doc,pos);if(!x)return;const text=x.lib?`${x.ret} ${x.name}(${x.args.join(', ')})\nCALL_LIB ${x.also&&lookup(doc,pos).imports.includes(x.also)?x.also:x.lib};`:x.args!==undefined?(`${x.type} ${x.name}(${x.args})`):`${x.type} ${x.name}`;const m=new vscode.MarkdownString();m.appendCodeblock(text,'akdlang');if(x.description)m.appendText(describe(x));if(x.file)m.appendText(say('Importado de {0}',path.basename(x.file)));return new vscode.Hover(m);}};
 const definition={provideDefinition(doc,pos){const file=doc.uri?.fsPath,at=doc.offsetAt(pos);const named=importPaths(doc.getText(),file).find(x=>at>=x.start&&at<=x.start+x.length);if(named)return new vscode.Location(vscode.Uri.file(named.file),new vscode.Position(0,0));const x=find(doc,pos);if(!x||x.offset===undefined)return;if(x.file){const lines=x.text.slice(0,x.offset).split('\n');return new vscode.Location(vscode.Uri.file(x.file),new vscode.Position(lines.length-1,lines.at(-1).length));}return new vscode.Location(doc.uri,doc.positionAt(x.offset));}};
-const signature={provideSignatureHelp(doc,pos){const txt=mask(doc.getText()).slice(0,doc.offsetAt(pos));let depth=0,commas=0,i=txt.length-1;for(;i>=0;i--){if(txt[i]===')')depth++;else if(txt[i]==='('){if(!depth)break;depth--;}else if(!depth&&txt[i]===',')commas++;}if(i<0)return;const call=txt.slice(0,i),created=call.match(/\bNEW\s+([A-Z]\w*)\s*$/)?.[1],name=created||call.match(/(Fcc_\w+)\s*$/)?.[1];if(!name)return;const s=lookup(doc,pos);const members=created?s.methodsOf(created).filter(f=>!f.type):pathFields(s,call.replace(/Fcc_\w+\s*$/,''));const x=members?members.find(f=>created||f.name===name):[...s.functions,...s.outer.functions].find(f=>f.name===name)||catalog.find(f=>f.name===name);if(!x||x.args===undefined)return;const args=Array.isArray(x.args)?x.args:x.args.split(',').map(a=>a.trim()).filter(Boolean);const sig=new vscode.SignatureInformation(`${x.ret||x.type||'NEW'} ${name}(${args.join(', ')})`,describe(x)||x.lib);sig.parameters=args.map(a=>new vscode.ParameterInformation(a));const h=new vscode.SignatureHelp();h.signatures=[sig];h.activeSignature=0;h.activeParameter=Math.min(commas,Math.max(0,args.length-1));return h;}};
+const signature={provideSignatureHelp(doc,pos){const txt=mask(doc.getText()).slice(0,doc.offsetAt(pos));let depth=0,commas=0,i=txt.length-1;for(;i>=0;i--){if(txt[i]===')')depth++;else if(txt[i]==='('){if(!depth)break;depth--;}else if(!depth&&txt[i]===',')commas++;}if(i<0)return;const call=txt.slice(0,i),above=/\bSUPER\s*$/.test(call)&&!/\bNEW\s+SUPER\s*$/.test(call),name=call.match(/\bNEW\s+([A-Z]\w*)\s*$/)?.[1]||call.match(/(Fcc_\w+|\bSUPER)\s*$/)?.[1];if(!name)return;const s=lookup(doc,pos);const created=above?s.parentOf(s.variables.find(v=>v.name==='this')?.type):name.startsWith('Fcc_')?undefined:name;if(above&&!created)return;const members=created?s.methodsOf(created).filter(f=>!f.type):pathFields(s,call.replace(/Fcc_\w+\s*$/,''));const x=members?members.find(f=>created||f.name===name):[...s.functions,...s.outer.functions].find(f=>f.name===name)||catalog.find(f=>f.name===name);if(!x||x.args===undefined)return;const args=Array.isArray(x.args)?x.args:x.args.split(',').map(a=>a.trim()).filter(Boolean);const sig=new vscode.SignatureInformation(`${x.ret||x.type||(above?'':'NEW')} ${name}(${args.join(', ')})`.trim(),describe(x)||x.lib);sig.parameters=args.map(a=>new vscode.ParameterInformation(a));const h=new vscode.SignatureHelp();h.signatures=[sig];h.activeSignature=0;h.activeParameter=Math.min(commas,Math.max(0,args.length-1));return h;}};
 context.subscriptions.push(vscode.languages.registerCompletionItemProvider(selector,complete,'$','_','.','"','/'),vscode.languages.registerHoverProvider(selector,hover),vscode.languages.registerDefinitionProvider(selector,definition),vscode.languages.registerSignatureHelpProvider(selector,signature,'(',','));}
 module.exports={register,symbols,mask,catalog,importEntries};

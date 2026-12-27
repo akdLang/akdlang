@@ -772,6 +772,15 @@ C276	un método no se puede pasar como FBACK: {0}
 C277	la llamada a un método requiere un objeto de CLASS; recibido {0}
 C278	método inexistente en {0}: {1}
 C279	la llamada a un método requiere una variable o this
+C280	EXTENDS requiere una CLASS, se recibió {0}
+C281	la CLASS base debe declararse antes: {0}
+C282	una CLASS admite una sola base: {0}
+C283	el atributo ya existe en la base {0}: {1}
+C284	el método ya existe en la base {0}: {1}
+C285	SUPER solo en el constructor de una CLASS con EXTENDS
+C286	SUPER debe ser la primera instrucción del constructor
+C287	el constructor de la base {0} exige argumentos: use SUPER(...) en el constructor de {1}
+C288	EXTENDS solo después del nombre de una CLASS
 R502	texto inválido o demasiado largo
 R503	límite de casos superado
 R504	nombre de caso duplicado
