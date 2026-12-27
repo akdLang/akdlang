@@ -36,7 +36,7 @@ The extension groups the compilation errors under these codes.
 | AKD315 | Semantics | Write REF in the parameter and in the call: VOID Fcc_F(REF Int $VR_X) and Fcc_F(REF $VR_A). The argument is a variable, a field or an array element, not an expression. A whole array is already shared, without REF. |
 | AKD316 | Semantics | Declare FBACK Type Name(parameters); before the functions and use Name only in a parameter. Pass the name of a function with the same signature, without quotes or parentheses. The parameter can only be called or passed on. |
 | AKD317 | Modules | The path is relative to the folder of this file. Use IMPORT for ordinary source and IMPORT_LIB for a file with LIB. Each file imports directly what it uses, without cycles or repeated names. |
-| AKD318 | Semantics | Declare CLASS before the functions, with one or more attributes PUBLIC Type $VR_NAME; and close with ::ECLASS. For now, CLASS only declares attributes: objects, methods, constructor, PRIVATE, inheritance and interfaces come later. |
+| AKD318 | Semantics | Declare CLASS before the functions, with one or more attributes PUBLIC Type $VR_NAME; and close with ::ECLASS. Create the object with Name $VR_A = NEW Name(); and use $VR_A.$VR_NAME. Methods, constructor, PRIVATE, inheritance and interfaces come later. |
 | AKD900 | Editor | The compiler could not be run. |
 
 ## Compiler
@@ -286,11 +286,10 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C239 | statistics |
 | C241 | source file must use the .akdl extension: {0} |
 | C240 | tests and quality reports |
-| C242 | a CLASS type is not accepted yet in a variable, attribute, parameter, result or DEFINITION: {0} |
 | C243 | {0} is not accepted yet in this version |
 | C244 | PUBLIC only at the start of a CLASS attribute |
 | C245 | invalid spelling: {0}; use {1} |
-| C246 | CLASS attribute requires Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT or LIVE STRUCT, got {0} |
+| C246 | CLASS attribute requires Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT or CLASS, got {0} |
 | C247 | repeated CLASS attribute: {0} |
 | C248 | a CLASS attribute cannot be an array |
 | C249 | a CLASS attribute cannot have an initial value |
@@ -302,6 +301,15 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C255 | a CLASS attribute requires PUBLIC |
 | C256 | a CLASS needs at least one attribute |
 | C257 | declaration inside a CLASS is not accepted: {0} |
+| C258 | a CLASS name is not a value: {0}; use NEW to create the object |
+| C259 | the CLASS must be declared before this use: {0} |
+| C260 | {0} has no attribute {1} |
+| C261 | to access an attribute, store the object in a variable first |
+| C262 | NEW requires a CLASS, got {0} |
+| C263 | NEW requires parentheses: NEW {0}() |
+| C264 | NEW does not accept arguments yet: {0} |
+| C265 | Psh does not print an object of a CLASS: {0} |
+| C266 | the object created by NEW must be stored: {0} |
 
 ## Running program and libraries
 
@@ -813,3 +821,5 @@ Exit code 2 when the message stops the program. The others are returned by funct
 | R502 | invalid or excessively long text |
 | R503 | test case limit exceeded |
 | R504 | duplicate test case name |
+| R505 | object memory limit exceeded |
+| R506 | access to an attribute of a NULL object: %.255s |

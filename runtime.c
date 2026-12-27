@@ -162,16 +162,26 @@ uint64_t ak_byte(uint64_t x){
  if(x>UINT8_MAX)fail("Byte fora do intervalo 0..255");
  return x;
 }
-uint64_t ak_live_new(const unsigned char* type){
- size_t words=live_type(type,0),n=sizeof(Live)+9*words;
- if(n>LIVE_LIMIT-live_bytes)fail("limite de memoria LIVE STRUCT excedido");
+static uint64_t live_new(const unsigned char* type,size_t n,const char* error){
+ if(n>LIVE_LIMIT-live_bytes)fail(error);
  Live*x=gc_alloc(n,GC_LIVE);
  live_bytes+=n;x->type=type;
  return (uintptr_t)x;
 }
+uint64_t ak_live_new(const unsigned char* type){return live_new(type,sizeof(Live)+9*live_type(type,0),"limite de memoria LIVE STRUCT excedido");}
+// An object of a CLASS: the same layout, with the marks completed up to a
+// multiple of 8, where the block of a derived CLASS will start.
+uint64_t ak_object_new(const unsigned char* type){
+ size_t words=live_type(type,0);
+ return live_new(type,sizeof(Live)+8*words+((words+7)&~(size_t)7),"limite de memoria de objetos excedido");
+}
 void ak_live_null(const char* field){
  char text[320];
  snprintf(text,sizeof text,tr("acesso a campo de LIVE STRUCT NULL: %.255s"),field);
+ fail(text);}
+void ak_object_null(const char* attribute){
+ char text[320];
+ snprintf(text,sizeof text,tr("acesso a atributo de objeto NULL: %.255s"),attribute);
  fail(text);}
 uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de array fora dos limites");return x;}
 // Numeric array in the heap. The descriptor lives in the frame of its owner and

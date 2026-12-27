@@ -1,4 +1,5 @@
-"""CLASS with PUBLIC attributes (POO-01). Expected values are derived from the
+"""CLASS with PUBLIC attributes (POO-01). The cases that POO-02 changed keep
+their names, and docs/testes/poo-02.md lists them. Expected values are derived from the
 approved rules, not from the compiler output.
   classes.py FOLDER   writes the programs of one file, for the simulated failures"""
 from pathlib import Path
@@ -32,11 +33,13 @@ def register(case):
         ('limite-8192', f'CLASS P :: {many} ::ECLASS', 'Psh >> 1;', '1'),
         ('palavras-em-prefixos', '', 'Int $VR_CLASS=1; Int $VR_PUBLIC=2; Int $VR_this=3; Psh >> $VR_CLASS >> $VR_PUBLIC >> $VR_this;', '123'),
         # The words of the next parts are not reserved.
-        ('palavras-livres-em-enum', 'ENUM Estado :: NEW, PRIVATE, PROTECTED, STATIC, VIRTUAL, ABSTRACT, OVERRIDE, FINAL ::EENUM', 'Estado $VR_E=FINAL; Psh >> Str($VR_E) >> Str(NEW);', 'FINALNEW'),
+        ('palavras-livres-em-enum', 'ENUM Estado :: PRIVATE, PROTECTED, STATIC, VIRTUAL, ABSTRACT, OVERRIDE, FINAL ::EENUM', 'Estado $VR_E=FINAL; Psh >> Str($VR_E) >> Str(PRIVATE);', 'FINALPRIVATE'),
         ('palavra-livre-como-tipo', 'DEFINITION PRIVATE = Int;\nCLASS P :: PUBLIC PRIVATE $VR_X; ::ECLASS', 'PRIVATE $VR_X=2; Psh >> $VR_X;', '2'),
-        *[('live-posterior-de-nome-livre-'+word, f'CLASS P :: PUBLIC {word} $VR_X; ::ECLASS\nLIVE STRUCT {word} :: Int $VR_V; ::ESTRUCT', f'{word} $VR_N; $VR_N.$VR_V=5; Psh >> $VR_N.$VR_V;', '5') for word in ['FINAL', 'NEW', 'Class', 'Public']],
+        *[('live-posterior-de-nome-livre-'+word, f'CLASS P :: PUBLIC {word} $VR_X; ::ECLASS\nLIVE STRUCT {word} :: Int $VR_V; ::ESTRUCT', f'{word} $VR_N; $VR_N.$VR_V=5; Psh >> $VR_N.$VR_V;', '5') for word in ['FINAL', 'Class', 'Public']],
         ('palavra-livre-como-funcao', 'Int Fcc_NEW() :: ret 6; ::EFcc', 'Psh >> Fcc_NEW();', '6')]:
         check(448, key, header, expected=out, body=body)
+    # NEW was free until POO-02.
+    check(448, 'live-posterior-de-nome-livre-NEW', 'CLASS P :: PUBLIC NEW $VR_X; ::ECLASS\nLIVE STRUCT NEW :: Int $VR_V; ::ESTRUCT', 'linha 2: nome de STRUCT invalido ou reservado: NEW')
 
     # Rejected declarations.
     open_, public = 'CLASS sem fechamento: Pessoa; esperado ::ECLASS', 'atributo de CLASS exige PUBLIC'
@@ -61,7 +64,7 @@ def register(case):
         ('nome-literal', attribute.format(' PUBLIC Int "Fcc_A";'), 2, 'identificador esperado: $VR_'),
         ('tipo-desconhecido', attribute.format(' PUBLIC Nada $VR_A;'), 2, 'tipo esperado'),
         ('tipo-literal', attribute.format(' PUBLIC "a" $VR_A;'), 2, 'tipo esperado'),
-        *[('tipo-'+ty, attribute.format(f' PUBLIC {ty} $VR_A;'), 2, f'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT ou LIVE STRUCT, recebido {ty}') for ty in ['File', 'Complex', 'BigInt', 'BigRat', 'Matrix', 'Vector']],
+        *[('tipo-'+ty, attribute.format(f' PUBLIC {ty} $VR_A;'), 2, f'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {ty}') for ty in ['File', 'Complex', 'BigInt', 'BigRat', 'Matrix', 'Vector']],
         ('acima-de-8192', f'CLASS P :: {many}\nPUBLIC Int $VR_Z; ::ECLASS', 2, 'limite de 8192 atributos por CLASS excedido'),
         *[('declaracao-interna-'+key, 'CLASS A ::\n PUBLIC Int $VR_A;\n '+text+'\n::ECLASS', 3, 'declaracao dentro de CLASS nao e aceita: '+word) for key, word, text in [
             ('struct', 'STRUCT', 'STRUCT B :: Int $VR_X; ::ESTRUCT'), ('class', 'CLASS', 'CLASS B :: PUBLIC Int $VR_X; ::ECLASS'), ('public-struct', 'STRUCT', 'PUBLIC STRUCT B :: Int $VR_X; ::ESTRUCT')]],
@@ -97,7 +100,7 @@ def register(case):
         ('scn', 'Scn << FINAL;', 'identificador esperado: $VR_'), ('instrucao', 'FINAL;', 'instrucao nao suportada'),
         ('ref', 'Fcc_F(REF FINAL);', 'REF requer variavel, campo ou elemento de array, sem expressao')]:
         check(449, 'palavra-declarada-em-'+key, final, f'erro: linha 4: {message} (encontrado: FINAL)', body=body)
-    check(449, 'alias-declarado-em-case', 'DEFINITION NEW = Int;', 'erro: linha 3: CASE requer constante Int (encontrado: NEW)', body='SWITCH 1 :: CASE NEW :: ::ECASE ::ESWITCH')
+    check(449, 'alias-declarado-em-case', 'DEFINITION PRIVATE = Int;', 'erro: linha 3: CASE requer constante Int (encontrado: PRIVATE)', body='SWITCH 1 :: CASE PRIVATE :: ::ECASE ::ESWITCH')
     # The same before the declaration: the error is the order.
     order = 'erro: linha 1: base de DEFINITION deve ser tipo declaravel ou alias anterior (encontrado: FINAL)'
     check(449, 'palavra-declarada-depois', 'DEFINITION X = FINAL;\nDEFINITION FINAL = Int;', order)
@@ -112,34 +115,35 @@ def register(case):
     for key, text, kind in [('struct', 'STRUCT Pessoa :: Int $VR_X; ::ESTRUCT', 'STRUCT'), ('definition', 'DEFINITION Pessoa = Int;', 'DEFINITION'), ('enum', 'ENUM Pessoa :: A ::EENUM', 'ENUM'), ('fback', 'FBACK Int Pessoa();', 'FBACK')]:
         check(449, 'nome-ja-usado-por-class-em-'+key, pessoa+'\n'+text, f'linha 5: nome de {kind} invalido ou reservado: Pessoa')
 
-    # Out of this part: each use says so, with the file and the line.
-    as_type = 'tipo CLASS ainda nao e aceito em variavel, atributo, parametro, retorno ou DEFINITION: Pessoa'
+    # Out of POO-01: each use still refused says so, with the file and the line.
+    # A message of None is a use that POO-02 accepts.
+    value = 'nome de CLASS nao e um valor: Pessoa; use NEW para criar o objeto'
     later = ' ainda nao e aceito nesta versao'
     for key, header, body, line, message in [
-        ('variavel', pessoa, 'Pessoa $VR_P;', 6, as_type),
-        ('variavel-com-new', pessoa, 'Pessoa $VR_P = NEW Pessoa();', 6, as_type),
-        ('new-em-expressao', pessoa, 'Psh >> NEW Pessoa();', 6, 'NEW'+later),
-        ('new-em-instrucao', pessoa, 'NEW Pessoa();', 6, 'NEW'+later),
-        ('new-sem-classe', '', 'Psh >> NEW Nada();', 3, 'NEW'+later),
-        ('nome-em-expressao', pessoa, 'Psh >> Pessoa;', 6, as_type),
-        ('nome-em-instrucao', pessoa.replace('Pessoa', 'Outra')+'\n', 'Outra.$VR_NOME="a";', 7, as_type.replace('Pessoa', 'Outra')),
+        ('variavel', pessoa, 'Pessoa $VR_P;', 6, None),
+        ('variavel-com-new', pessoa, 'Pessoa $VR_P = NEW Pessoa();', 6, None),
+        ('new-em-expressao', pessoa, 'Psh >> NEW Pessoa();', 6, 'Psh nao imprime objeto de CLASS: Pessoa'),
+        ('new-em-instrucao', pessoa, 'NEW Pessoa();', 6, 'objeto criado por NEW precisa ser guardado: Pessoa'),
+        ('new-sem-classe', '', 'Psh >> NEW Nada();', 3, 'NEW requer uma CLASS, recebido Nada'),
+        ('nome-em-expressao', pessoa, 'Psh >> Pessoa;', 6, value),
+        ('nome-em-instrucao', pessoa.replace('Pessoa', 'Outra')+'\n', 'Outra.$VR_NOME="a";', 7, 'erro: linha 7: identificador esperado: $VR_ (encontrado: .)'),
         ('this-em-instrucao', pessoa, 'this.$VR_NOME="a";', 6, 'this'+later),
         ('this-em-scn', pessoa, 'Scn << this.$VR_NOME;', 6, 'this'+later),
         ('this-em-ref', pessoa+'\nVOID Fcc_F(REF Int $VR_A) :: ::EFcc', 'Fcc_F(REF this.$VR_IDADE);', 7, 'this'+later),
-        ('nome-em-case', pessoa, 'SWITCH 1 :: CASE Pessoa :: ::ECASE ::ESWITCH', 6, as_type),
-        ('nome-em-case-char', pessoa, "SWITCH 'a' :: CASE Pessoa :: ::ECASE ::ESWITCH", 6, as_type),
-        ('nome-em-case-enum', cor+pessoa, 'SWITCH AZUL :: CASE Pessoa :: ::ECASE ::ESWITCH', 7, as_type),
-        ('definition-antes-da-classe', 'DEFINITION Gente = Pessoa;\n'+pessoa, '', 1, as_type),
+        ('nome-em-case', pessoa, 'SWITCH 1 :: CASE Pessoa :: ::ECASE ::ESWITCH', 6, value),
+        ('nome-em-case-char', pessoa, "SWITCH 'a' :: CASE Pessoa :: ::ECASE ::ESWITCH", 6, value),
+        ('nome-em-case-enum', cor+pessoa, 'SWITCH AZUL :: CASE Pessoa :: ::ECASE ::ESWITCH', 7, value),
+        ('definition-antes-da-classe', 'DEFINITION Gente = Pessoa;\n'+pessoa, '', 1, 'CLASS precisa ser declarada antes deste uso: Pessoa'),
         ('this-em-expressao', pessoa, 'Psh >> this.$VR_NOME;', 6, 'this'+later),
-        ('parametro', pessoa+'\nVOID Fcc_F(Pessoa $VR_P) :: ::EFcc', '', 5, as_type),
-        ('parametro-ref', pessoa+'\nVOID Fcc_F(REF Pessoa $VR_P) :: ::EFcc', '', 5, as_type),
-        ('retorno', pessoa+'\nPessoa Fcc_F() :: ::EFcc', '', 5, as_type),
-        ('fback', pessoa+'\nFBACK Pessoa Acao();', '', 5, as_type),
-        ('definition', pessoa+'\nDEFINITION Gente = Pessoa;', '', 5, as_type),
-        ('campo-de-struct', pessoa+'\nSTRUCT X :: Pessoa $VR_P; ::ESTRUCT', '', 5, as_type),
-        ('atributo', pessoa+'\nCLASS X :: PUBLIC Pessoa $VR_P; ::ECLASS', '', 5, as_type),
-        ('atributo-do-proprio-tipo', 'CLASS Pessoa ::\n PUBLIC Pessoa $VR_P; ::ECLASS', '', 2, as_type),
-        ('atributo-de-classe-posterior', 'CLASS X ::\n PUBLIC Pessoa $VR_P; ::ECLASS\n'+pessoa, '', 2, as_type),
+        ('parametro', pessoa+'\nVOID Fcc_F(Pessoa $VR_P) :: ::EFcc', '', 5, None),
+        ('parametro-ref', pessoa+'\nVOID Fcc_F(REF Pessoa $VR_P) :: ::EFcc', '', 5, None),
+        ('retorno', pessoa+'\nPessoa Fcc_F() :: ::EFcc', '', 5, 'erro: linha 5: retorno Pessoa obrigatorio em todos os caminhos'),
+        ('fback', pessoa+'\nFBACK Pessoa Acao();', '', 5, None),
+        ('definition', pessoa+'\nDEFINITION Gente = Pessoa;', '', 5, None),
+        ('campo-de-struct', pessoa+'\nSTRUCT X :: Pessoa $VR_P; ::ESTRUCT', '', 5, 'erro: linha 5: campo de STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM ou STRUCT, recebido Pessoa'),
+        ('atributo', pessoa+'\nCLASS X :: PUBLIC Pessoa $VR_P; ::ECLASS', '', 5, None),
+        ('atributo-do-proprio-tipo', 'CLASS Pessoa ::\n PUBLIC Pessoa $VR_P; ::ECLASS', '', 2, None),
+        ('atributo-de-classe-posterior', 'CLASS X ::\n PUBLIC Pessoa $VR_P; ::ECLASS\n'+pessoa, '', 2, None),
         ('metodo', 'CLASS X ::\n PUBLIC VOID Fcc_EXIBIR() :: ::EFcc\n::ECLASS', '', 2, 'metodo de CLASS ainda nao e aceito: Fcc_EXIBIR'),
         ('metodo-com-tipo', 'CLASS X ::\n PUBLIC Int $VR_A;\n PUBLIC Int Fcc_SOMAR() :: ret 1; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS ainda nao e aceito: Fcc_SOMAR'),
         ('metodo-sem-modificador', 'CLASS X ::\n PUBLIC Int $VR_A;\n VOID Fcc_EXIBIR() :: Psh >> "ECLASS"; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS ainda nao e aceito: Fcc_EXIBIR'),
@@ -153,7 +157,7 @@ def register(case):
         ('implements', 'CLASS Aluno IMPLEMENTS Gente :: PUBLIC Int $VR_N; ::ECLASS', '', 1, 'IMPLEMENTS'+later),
         ('interface', 'INTERFACE Gente :: ::EINTERFACE', '', 1, 'INTERFACE'+later),
         ('classe-abstrata', 'ABSTRACT CLASS X :: PUBLIC Int $VR_A; ::ECLASS', '', 1, 'ABSTRACT'+later)]:
-        check(450, key, header, at(line, message), body=body)
+        check(450, key, header, message if not message or message.startswith('erro: ') else at(line, message), body=body)
 
     # IMPORT: CLASS follows the names of the other types.
     nome = 'CLASS Nome :: PUBLIC Int $VR_X; ::ECLASS\n'
@@ -171,7 +175,7 @@ def register(case):
     check(451, 'repetida-entre-modulos', 'IMPORT "a.akdl";\nIMPORT "b.akdl";\n', at(1, twice+'a.akdl:1 e b.akdl:1', 'b.akdl'), files={'a.akdl': nome, 'b.akdl': nome})
     check(451, 'nao-importada-diretamente', module, 'linha 4: Nome esta em c.akdl; importe "c.akdl"', body='Nome $VR_N;', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': nome})
     check(451, 'texto-class-em-modulo-indireto', module+'Int Fcc_G(;) :: ::EFcc', 'erro: linha 2: tipo esperado (encontrado: ;)', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': 'VOID Fcc_C() :: Psh >> "CLASS"; ::EFcc\n'})
-    check(451, 'variavel-de-classe-importada', module, at(4, as_type.replace('Pessoa', 'Nome')), body='Nome $VR_N;', files={'util.akdl': nome})
+    check(451, 'variavel-de-classe-importada', module, body='Nome $VR_N;', files={'util.akdl': nome})
     check(451, 'erro-no-modulo', module, at(3, 'PRIVATE'+later, 'util.akdl'), files={'util.akdl': 'CLASS Nome ::\n PUBLIC Int $VR_X;\n PRIVATE Int $VR_Y;\n::ECLASS\n'})
     # The next file does not close the CLASS of this one.
     check(451, 'sem-fechamento-no-modulo', module, at(2, 'CLASS sem fechamento: Nome; esperado ::ECLASS', 'util.akdl'), files={'util.akdl': '\nCLASS Nome ::\n PUBLIC Int $VR_X;\n PUBLIC'})

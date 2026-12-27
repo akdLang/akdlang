@@ -377,6 +377,24 @@ int main(void){
  COLLECT();assert(!gc_count && !live_bytes && !gc_live_kept);
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS LIVE365 long list without recursion");
+ // Objects of a CLASS. The marks end at a multiple of 8, and the last byte of
+ // the object is still an interior address.
+ for(uint64_t words=1;words<=17;words++){
+  uint64_t shape[3]={words,1,words-1};
+  size_t size=8+8*words+(words+7)/8*8;
+  Live*x=(Live*)(uintptr_t)ak_object_new((const unsigned char*)shape);
+  assert(live_bytes==size && gc_bytes==size && size%8==0);
+  for(uint64_t i=0;i<size-8;i++)assert(!((unsigned char*)x->v)[i]);
+  memset((unsigned char*)(x->v+words),1,size-8-8*words); // marks are not references
+  Live*y=(Live*)(uintptr_t)ak_object_new((const unsigned char*)shape);
+  x->v[words-1]=(uintptr_t)y;y->v[words-1]=(uintptr_t)x;
+  live_roots[0]=(uintptr_t)x+size-1;
+  COLLECT();assert(gc_count==2);
+  live_roots[0]=(uintptr_t)x+size;
+  COLLECT();assert(!gc_count && !live_bytes);
+ }
+ gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS CLASS463 object size marks and cycles");
  // Numeric arrays: shapes, marks and the collection before an allocation that
  // only fits after the previous array is released.
  {

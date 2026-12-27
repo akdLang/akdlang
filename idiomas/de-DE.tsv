@@ -740,11 +740,10 @@ R499	nicht endliches Ergebnis von %s
 R500	Systemkomponente fehlt: %.*s; installieren Sie das Paket %s
 R501	inkompatible Version von %.*s: %s fehlt
 C240	Tests und Qualitätsberichte
-C242	ein CLASS-Typ ist in Variable, Attribut, Parameter, Rückgabe oder DEFINITION noch nicht erlaubt: {0}
 C243	{0} ist in dieser Version noch nicht erlaubt
 C244	PUBLIC nur am Anfang eines CLASS-Attributs
 C245	ungültige Schreibweise: {0}; verwenden Sie {1}
-C246	CLASS-Attribut erfordert Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT oder LIVE STRUCT, erhalten {0}
+C246	CLASS-Attribut erfordert Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT oder CLASS, erhalten {0}
 C247	wiederholtes CLASS-Attribut: {0}
 C248	ein CLASS-Attribut darf kein Array sein
 C249	ein CLASS-Attribut darf keinen Anfangswert haben
@@ -756,6 +755,17 @@ C254	eine CLASS-Methode ist noch nicht erlaubt: {0}
 C255	ein CLASS-Attribut erfordert PUBLIC
 C256	eine CLASS braucht mindestens ein Attribut
 C257	eine Deklaration innerhalb einer CLASS ist nicht erlaubt: {0}
+C258	ein CLASS-Name ist kein Wert: {0}; erstellen Sie das Objekt mit NEW
+C259	die CLASS muss vor dieser Verwendung deklariert werden: {0}
+C260	Attribut existiert nicht in {0}: {1}
+C261	der Zugriff auf ein Attribut erfordert eine Variable
+C262	NEW erfordert eine CLASS, erhalten {0}
+C263	NEW erfordert Klammern: NEW {0}()
+C264	NEW akzeptiert noch keine Argumente: {0}
+C265	Psh gibt kein Objekt einer CLASS aus: {0}
+C266	das mit NEW erstellte Objekt muss gespeichert werden: {0}
 R502	ungültiger oder zu langer Text
 R503	Testfallgrenze überschritten
 R504	doppelter Testfallname
+R505	Speichergrenze für Objekte überschritten
+R506	Zugriff auf ein Attribut eines Objekts, das NULL ist: %.255s

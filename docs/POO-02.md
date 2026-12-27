@@ -1,6 +1,6 @@
 # akdLang · POO-02: ciclo de vida dos objetos
 
-**Situação: proposta de contrato, ainda não aprovada e não implementada.** Parte da [POO-01](POO-01.md), que só declara classes. Esta parte cria objetos, lê e escreve atributos e entrega a memória ao coletor. Os pontos marcados com **D1 a D4** dependem do responsável.
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-01](POO-01.md), que só declara classes. Esta parte cria objetos, lê e escreve atributos e entrega a memória ao coletor. Exemplo completo: [objetos.akdl](../examples/poo/objetos.akdl). Testes: [evidências](testes/poo-02.md).
 
 ```akdl
 CLASS Pessoa ::
@@ -19,9 +19,9 @@ Int Fcc_MAIN() ::
 
 Saída esperada: `30 1`.
 
-## Decisões pendentes
+## Decisões aprovadas
 
-| Nº | Questão | Proposta | Alternativa |
+| Nº | Questão | Decisão | Alternativa descartada |
 |---|---|---|---|
 | D1 | O que `Pessoa $VR_P;` faz | Começa em `NULL`. Só `NEW` cria objeto | Criar o objeto, como a `LIVE STRUCT` |
 | D2 | `NEW` como palavra | Reservada, como `CLASS` | Reconhecida só antes de um nome, sem quebrar programas |
@@ -29,7 +29,7 @@ Saída esperada: `30 1`.
 | D4 | Objeto em parâmetro, retorno, `REF` e `FBACK` | Aceito, compartilhando a referência | Adiar: só variável local |
 
 - **D1.** A `LIVE STRUCT` cria na declaração, por decisão anterior do responsável, e as duas passam a diferir. Com construtores, `Pessoa $VR_P;` não teria de onde tirar os argumentos. Com classes abstratas, não poderia criar nada.
-- **D2.** Hoje `ENUM E :: NEW ::EENUM`, `STRUCT NEW` e `DEFINITION NEW = Int;` compilam, e a POO-01 testa parte disso. Reservar quebra esses programas e muda esses testes. A alternativa é viável: um nome logo depois de `NEW` nunca é válido hoje em uma expressão. A proposta prefere uma regra igual à das outras palavras, enquanto a V1 não saiu.
+- **D2.** **Incompatibilidade:** `ENUM E :: NEW ::EENUM`, `STRUCT NEW`, `DEFINITION NEW = Int;`, `FBACK` e `LIB` com esse nome compilavam e deixam de compilar. Nomes com prefixo, como `$VR_NEW` e `Fcc_NEW`, continuam válidos. A regra fica igual à das outras palavras, enquanto a V1 não saiu.
 - **D3.** Sem isso não há objeto que aponte para outro, e o teste de ciclos no coletor fica impossível.
 - **D4.** Sem isso, um objeto não sai da função que o criou, porque os métodos ainda não existem.
 
@@ -41,7 +41,7 @@ declara   = NomeDeClasse $VR_NOME [ "=" expressao ] ";"
 acesso    = variavel { "." atributo }
 ```
 
-1. `NEW Pessoa()` é uma expressão. Vale onde cabe um valor do tipo `Pessoa`: inicialização, atribuição, comparação, argumento e `ret` (os dois últimos conforme D4).
+1. `NEW Pessoa()` é uma expressão. Vale onde cabe um valor do tipo `Pessoa`: inicialização, atribuição, comparação, argumento e `ret`.
 2. Os parênteses são obrigatórios e vazios. Argumentos ficam para os construtores.
 3. O nome pode vir por `DEFINITION`, e a classe precisa ser visível no arquivo, por declaração ou `IMPORT`.
 4. A variável usa o prefixo `$VR_`. Cada declaração tem um só nome, sem array e sem `CONST`, como na `LIVE STRUCT`.
@@ -87,6 +87,9 @@ acesso    = variavel { "." atributo }
 |---|---|
 | Atribuir outro tipo ou outra classe | `tipos incompativeis: esperado Pessoa, recebido Curso` (já existe) |
 | Atributo que não existe | `atributo inexistente em Pessoa: $VR_X` |
+| Nome da classe como valor: `Psh >> Pessoa;`, `Pessoa()` | `nome de CLASS nao e um valor: Pessoa; use NEW para criar o objeto` |
+| `DEFINITION` ou `FBACK` antes da classe que usa | `CLASS precisa ser declarada antes deste uso: Pessoa` |
+| `Psh >> $VR_P;` | `Psh nao imprime objeto de CLASS: Pessoa` |
 | `NEW Int()`, `NEW Aluno()` com `STRUCT`, `NEW Nada()` | `NEW requer uma CLASS, recebido Int` |
 | `NEW Pessoa` sem parênteses | `NEW requer parenteses: NEW Pessoa()` |
 | `NEW Pessoa("Ana")` | `argumentos de NEW ainda nao sao aceitos: Pessoa` |
@@ -96,12 +99,13 @@ acesso    = variavel { "." atributo }
 | Execução: atributo de `NULL` | `acesso a atributo de objeto NULL: $VR_X` |
 | Execução: limite de memória | `limite de memoria de objetos excedido` |
 
-Os erros de compilação informam arquivo e linha, como na POO-01. As mensagens novas existem nos sete idiomas, e no editor usam o AKD318.
+As mensagens novas informam arquivo e linha, como na POO-01, existem nos sete idiomas (C258 a C266, R505 e R506) e no editor usam o AKD318. As que já existiam, como `tipos incompativeis`, continuam a mostrar só a linha quando o erro está no arquivo principal. A C242, que recusava a classe como tipo, saiu, e o número não volta a ser usado.
 
-## Implementação prevista
+## Implementação
 
 - **Disposição:** a [aprovada na POO-01](POO-01.md#disposição-dos-objetos), sem mudança. `Pessoa` ocupa 32 bytes.
-- **Diferença para a `LIVE STRUCT`:** ela reserva 1 byte de marca por palavra, sem completar até 8. A classe completa, então o tamanho precisa de cálculo próprio em `runtime.c`. A marcação do coletor pode ser reaproveitada, porque as posições das referências têm o mesmo formato.
+- **Diferença para a `LIVE STRUCT`:** ela reserva 1 byte de marca por palavra, sem completar até 8. A classe completa, então o tamanho tem cálculo próprio em `runtime.c`. A marcação do coletor é a mesma, porque as posições das referências têm o mesmo formato.
+- **Editor e depurador:** sugestões e navegação dos atributos, realce de `NEW` e um snippet. O depurador mostra a variável como `<referencia>` ou `<nulo>`, como na `LIVE STRUCT`.
 - **Descritor:** só o tamanho e as referências. Classe base, nome e tabela de métodos entram antes dele quando houver uso, sem mover o que já existe.
 - **Binários:** um programa que declara a classe e não cria objetos nem usa variáveis dela gera o mesmo código com ou sem a classe.
 
@@ -120,8 +124,19 @@ Os erros de compilação informam arquivo e linha, como na POO-01. As mensagens 
 | 9 | `IMPORT` | Classe de outro arquivo, com e sem importação direta |
 | 10 | Preservação | `STRUCT`, `LIVE STRUCT` e programas sem `CLASS` sem mudança |
 
-Os casos da POO-01 que esperam `NEW ainda nao e aceito` ou recusam a classe como tipo mudam de resultado. Cada um precisa da justificativa exigida em [CONTRIBUTING](../CONTRIBUTING.md), com o ID preservado.
+Os casos da POO-01 que esperavam `NEW ainda nao e aceito` ou a recusa da classe como tipo mudaram de resultado, com o ID preservado. A lista e a justificativa de cada um estão nas [evidências](testes/poo-02.md).
 
 ## Fora desta parte
 
-Métodos, `this`, construtores, herança e encapsulamento. Também ficam recusados: atributo de classe em `STRUCT` ou `LIVE STRUCT`, array de objetos, `CONST` de objeto, cópia de objeto e `Matrix` ou `Vector` como atributo. O destino é a `develop`. A `main` não muda.
+Métodos, `this`, construtores, herança e encapsulamento. Também ficam recusados: atributo de classe em `STRUCT` ou `LIVE STRUCT`, array de objetos, `CONST` de objeto, cópia de objeto e `Matrix` ou `Vector` como atributo.
+
+## Reproduzir
+
+```bash
+./build.sh
+python3 qa/suite.py --seed 20261215   # grupos CLASS448 a CLASS461
+python3 qa/test-memory.py             # objeto_*
+./testar-memoria-sanitizada.sh
+./testar-ferramentas.sh               # editor
+python3 qa/test-idiomas.py ./akdlangc
+```

@@ -11,6 +11,8 @@ CLASS Pessoa ::
 
 [Exemplo executável](../examples/poo/pessoa.akdl) · [Validação](testes/poo-01.md) · [Testes](../qa/classes.py)
 
+> **Atualização:** a [POO-02](POO-02.md) implementou `NEW`, que passou a ser reservada, e aceitou a classe como tipo. O que este documento diz sobre esses dois pontos vale para a versão da POO-01.
+
 ## Regras aprovadas
 
 1. **Lugar.** A classe é declarada no topo, junto com `DEFINITION`, `ENUM`, `STRUCT` e `FBACK`, em qualquer ordem entre eles e antes das funções.

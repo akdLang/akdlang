@@ -63,6 +63,25 @@ add('live_lista_200000','No $VR_L=NULL; Int $VR_I=0; WHILE $VR_I<200000 :: No $V
 libs='LIVE STRUCT G :: '+' '.join(f'Int $VR_F{i};' for i in range(8191))+' G $VR_P; ::ESTRUCT\n'
 add('live_limite','G $VR_L=NULL; Int $VR_I=0; WHILE $VR_I<1000 :: G $VR_A; $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria LIVE STRUCT excedido')
 add('live_limite_simultaneo','Int $VR_I=0; WHILE $VR_I<5000 :: G $VR_A; $VR_A.$VR_P=$VR_A; $VR_I++; ::EWHILE Psh >> $VR_I \\L;','5000\n',limit=32,reclaimed=4900)
+# Objects of a CLASS: the same, with NEW.
+libs=('LIVE STRUCT Item :: Str $VR_S; ::ESTRUCT\nSTRUCT Par :: Str $VR_S; Item $VR_L; ::ESTRUCT\n'
+      'CLASS Obj :: PUBLIC Int $VR_V; PUBLIC Obj $VR_P; PUBLIC Str $VR_S; PUBLIC Par $VR_D; ::ECLASS\n')
+for name,body,objects in [
+    ('simples','Obj $VR_A=NEW Obj(); $VR_A.$VR_S="a"+"b";',2),
+    ('atributos','Obj $VR_A=NEW Obj(); Item $VR_L; $VR_L.$VR_S="a"+"b"; $VR_A.$VR_D.$VR_S="c"+"d"; $VR_A.$VR_D.$VR_L=$VR_L;',4),
+    ('proprio','Obj $VR_A=NEW Obj(); $VR_A.$VR_P=$VR_A;',1),
+    ('par','Obj $VR_A=NEW Obj(); Obj $VR_B=NEW Obj(); $VR_A.$VR_P=$VR_B; $VR_B.$VR_P=$VR_A;',2),
+    ('anel','Obj $VR_A=NEW Obj(); Obj $VR_U=$VR_A; Int $VR_I; FOR $VR_I=1; $VR_I<300; $VR_I++ :: Obj $VR_B=NEW Obj(); $VR_U.$VR_P=$VR_B; $VR_U=$VR_B; ::EFOR $VR_U.$VR_P=$VR_A;',300),
+    ('substituido','Obj $VR_A=NEW Obj(); $VR_A=NEW Obj(); $VR_A=NULL;',2)]:
+    add('objeto_abandono_'+name,'Fcc_F(); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F() :: '+body+' ::EFcc',objects=objects+1,alive=1)
+add('objeto_declaracao_sem_alocacao','Obj $VR_A; Obj $VR_B=$VR_A; Psh >> ($VR_B==NULL) \\L;','1\n',noalloc=True)
+add('objeto_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F($VR_I); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
+    'VOID Fcc_F(Int $VR_N) :: Obj $VR_A=NEW Obj(); Obj $VR_B=NEW Obj(); $VR_A.$VR_P=$VR_B; $VR_B.$VR_P=$VR_A; $VR_A.$VR_S=Str($VR_N); ::EFcc',limit=32,reclaimed=299000)
+add('objeto_lista_200000','Obj $VR_L; Int $VR_I=0; WHILE $VR_I<200000 :: Obj $VR_A=NEW Obj(); $VR_A.$VR_V=$VR_I; $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE '
+    'Int $VR_T; WHILE $VR_L!=NULL :: $VR_T+=$VR_L.$VR_V; $VR_L=$VR_L.$VR_P; ::EWHILE Psh >> $VR_T \\L;','19999900000\n',limit=128,stack=256)
+libs='CLASS G :: '+' '.join(f'PUBLIC Int $VR_F{i};' for i in range(8191))+' PUBLIC G $VR_P; ::ECLASS\n'
+add('objeto_limite','G $VR_L; Int $VR_I=0; WHILE $VR_I<1000 :: G $VR_A=NEW G(); $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria de objetos excedido')
+add('objeto_limite_simultaneo','Int $VR_I=0; WHILE $VR_I<5000 :: G $VR_A=NEW G(); $VR_A.$VR_P=$VR_A; $VR_I++; ::EWHILE Psh >> $VR_I \\L;','5000\n',limit=32,reclaimed=4900)
 libs=''
 add('array_laco_10000','Int $VR_N=8192; Int $VR_I=0; WHILE $VR_I<10000 :: Double $VR_A[$VR_N]; $VR_A[8191]=9; $VR_I++; ::EWHILE Psh >> $VR_A[8191] \\L;','9\n',limit=32,reclaimed=9900)
 add('array_abandono','Fcc_F(3); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F(Int $VR_N) :: Int $VR_A[$VR_N]; Double $VR_B[$VR_N][2]; $VR_A[2]=1; $VR_B[2][1]=1; ::EFcc',objects=3,alive=1)

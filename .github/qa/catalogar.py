@@ -30,7 +30,11 @@ SCENARIOS = {
     443: ('Bibliotecas', 'falhas de rede, bancos, criptografia e componentes'), 444: ('Compilador', 'programas inválidos, arquivos e falta de memória'),
     445: ('AKMATH', 'arredondamento com casas decimais'), 446: ('Idiomas e comando', 'catálogos, escolha do idioma, mensagens, exec e códigos de saída'),
     448: ('CLASS', 'declarações aceitas'), 449: ('CLASS', 'declarações recusadas, com arquivo e linha'), 450: ('CLASS', 'recursos de orientação a objetos fora da POO-01'),
-    451: ('CLASS', 'nomes entre arquivos importados'), 452: ('Editor', 'CLASS em diagnósticos, sugestões, realce e snippet'), 453: ('Idiomas', 'mensagens de CLASS nos sete idiomas')}
+    451: ('CLASS', 'nomes entre arquivos importados'), 452: ('Editor', 'CLASS em diagnósticos, sugestões, realce e snippet'), 453: ('Idiomas', 'mensagens de CLASS nos sete idiomas'),
+    454: ('Objetos', 'criação com NEW'), 455: ('Objetos', 'leitura e escrita de atributos, com marcas de underflow'), 456: ('Objetos', 'isolamento entre instâncias'),
+    457: ('Objetos', 'identidade e referências compartilhadas'), 458: ('Objetos', 'referências nulas'), 459: ('Objetos', 'tipos incompatíveis e usos recusados'),
+    460: ('Objetos', 'coletor de memória'), 461: ('Objetos', 'classes de arquivos importados'), 462: ('Editor', 'objetos em diagnósticos, sugestões, realce, snippet e depurador'),
+    463: ('Objetos', 'tamanho, marcas, ciclos e limite no runtime'), 464: ('Idiomas', 'mensagens de objetos nos sete idiomas')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
@@ -117,7 +121,7 @@ def block(file, label, start):
 
 def editor_class(name):
     """A check of CLASS in the editor: one row, one pass() or one snippet."""
-    if name == 'akdLang class':
+    if name.startswith('akdLang '):
         file = Path('qa/snippets/akdlang.json')
         at = next(i for i, x in enumerate(file.read_text().splitlines()) if f'"{name}"' in x)
         return f'{file}#L{at+1}', json.dumps(json.loads(file.read_text())[name], ensure_ascii=False, indent=2)
@@ -125,7 +129,7 @@ def editor_class(name):
         lines = Path(file).read_text().splitlines()
         row = next((i for i, x in enumerate(lines) if x.startswith(f" ['{name}',")), None)
         if row is not None:
-            shared = next(x for x in lines if x.startswith('const pessoa='))
+            shared = '\n'.join(x for x in lines if x.startswith(('const pessoa=', 'const ana=')))
             return f'{file}#L{row+1}', shared+'\n'+lines[row]
         if any(f"pass('{name}')" in x for x in lines):
             return block(Path(file), f"pass('{name}')", start)
@@ -157,11 +161,15 @@ for log in RUN:
         elif 'FALHAS textos de terceiros' in label:
             number = 446
         elif label.startswith('PASS FALHAS '):
-            number = failure(label)[0]
+            number = 463 if 'objetos de CLASS' in label else failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
-            number = 453 if 'CLASS' in label else 446
+            number = 453 if 'CLASS' in label else 464 if 'objetos' in label else 446
         elif log == 'editor' and re.search(r'\bE?CLASS |akdLang class$', label):
             number = 452
+        elif log == 'editor' and re.search(r'\bOBJECT |akdLang object$', label):
+            number = 462
+        elif label.startswith('PASS CLASS463 '):
+            number = 463
         else:
             number = 439 if log == 'sanitizers' else 437 if 'MODULES' in label else 438
         groups.setdefault(number, []).append((log, label))
@@ -192,7 +200,7 @@ for number in sorted(groups):
             code = suite_line(number, short)
             given, wanted, got, margin = suite_card(record)
         else:
-            if number == 452:
+            if number in (452, 462):
                 code, source = editor_class(short)
                 given = 'Trecho do teste:\n\n'+fence(source, 'js')
             elif log == 'editor':
@@ -208,6 +216,10 @@ for number in sorted(groups):
                 key = re.sub(r'^PASS IDIOMAS | \(\d+ verificacoes\)$', '', label)
                 code, source = block(file, f"group('{key}')", r'^group\(')
                 given = 'Trecho do teste, com o compilador instrumentado com ASan e UBSan:\n\n'+fence(source, 'python')
+            elif number == 463:
+                file = Path('qa/test-memory-sanitized.c')
+                code, source = block(file, label.removeprefix('PASS '), r'puts\(')
+                given = 'Trecho do teste, compilado com ASan e UBSan:\n\n'+fence(source, 'c')
             else:
                 file = Path('qa/test-libraries-sanitized.c')
                 key = short.removeprefix('LIBS ')

@@ -235,24 +235,39 @@ Int Fcc_MAIN() ::
 
 ## Classes
 
-Object orientation arrives in parts. This version only **declares** classes with public attributes. There are no objects yet: `NEW`, variables of a class, methods, `this`, constructors, `PRIVATE`, inheritance and interfaces are refused with the file and the line.
+Object orientation arrives in parts. This version has classes with public attributes, and objects created with `NEW`. Methods, `this`, constructors, `PRIVATE`, inheritance and interfaces are refused with the file and the line.
 
 ```akdlang
 CLASS Person ::
     PUBLIC Str $VR_NAME;
     PUBLIC Int $VR_AGE;
+    PUBLIC Person $VR_FRIEND;
 ::ECLASS
 
 Int Fcc_MAIN() ::
-    Psh >> "declared" \L;
+    Person $VR_A = NEW Person();
+    Person $VR_B = $VR_A;
+    $VR_B.$VR_AGE = 30;
+    $VR_A.$VR_FRIEND = NEW Person();
+    $VR_A.$VR_FRIEND.$VR_NAME = "Bia";
+
+    Person $VR_NONE;
+    Psh >> $VR_A.$VR_AGE >> " " >> ($VR_A == $VR_B) >> " " >> ($VR_NONE == NULL) \L;
+    Psh >> $VR_B.$VR_FRIEND.$VR_NAME \L;
     ret 0;
 ::EFcc
 ```
 ```output
-declared
+30 1 1
+Bia
 ```
 
-Write `CLASS`, `PUBLIC` and `::ECLASS` in capital letters. Every attribute needs `PUBLIC`, and its type is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT` or `LIVE STRUCT`. An attribute has no initial value and is not an array. `CLASS`, `ECLASS` and `PUBLIC` are reserved words. The full contract, in Portuguese, is in [POO-01](../POO-01.md).
+- **Creation.** Only `NEW Person()` creates an object. `Person $VR_P;` starts as `NULL`, unlike a `LIVE STRUCT`. The attributes start with the default value of their type, and those that hold references start as `NULL`.
+- **References.** An assignment, an argument and `ret` share the object. `==` and `!=` compare identity, not the attributes.
+- **`NULL`.** Reading or writing an attribute of `NULL` stops the program with exit code 2 and the line.
+- **Memory.** An object that the program can no longer reach is collected, cycles included. Objects and `LIVE STRUCT` instances share a limit of 64 MiB.
+
+Write `CLASS`, `PUBLIC`, `NEW` and `::ECLASS` in capital letters. Every attribute needs `PUBLIC`, and its type is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md) and [POO-02](../POO-02.md).
 
 ## Checks
 
