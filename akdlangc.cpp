@@ -216,6 +216,7 @@ struct Asm {
  void write(const string& s){if(s.empty())return;int l=label();data.push_back({l,s});emit({0xb8,1,0,0,0,0xbf,1,0,0,0,0x48,0x8d,0x35});rel(l);emit({0xba});u32(s.size());emit({0x0f,0x05});}
  void finish(){for(auto& d:data){mark(d.first);b.insert(b.end(),d.second.begin(),d.second.end());}for(auto f:fix){if(labels[f.id]<0)throw runtime_error("rotulo nao resolvido");patch(f.at,labels[f.id]-f.at-4);}}
 };
+string jsonstr(const string&);
 struct Compiler: Libraries {
  // Each ENUM of the program is the type ENUM+k, each STRUCT is STRUCT+k, each
  // LIVE STRUCT is LIVE+k and each CLASS is CLASS+k, in declaration order.
@@ -826,6 +827,15 @@ struct Compiler: Libraries {
   if(!is("::"))rejectObjectWords();
   need("::");
   while(!is("::")){
+   size_t first=annotationsAt();
+   if(first!=annotations.size()){
+    size_t i=p;
+    while(i<t.size()&&!t[i].literal&&(modifiers.count(t[i].s)||t[i].s=="PUBLIC"||t[i].s=="PRIVATE"||
+          t[i].s=="PROTECTED"||t[i].s=="STATIC"||t[i].s=="CONST"))++i;
+    if(i+1>=t.size())err("tipo esperado");
+    if(t[i+1].s!="(")++i;
+    annotate(first,record.name+"."+t[i].s);
+   }
    if(contract){
     take("PUBLIC");
     if(is("<EOF>")||!functionToken(p+1))err("INTF exige assinatura de metodo publico");
@@ -923,8 +933,66 @@ struct Compiler: Libraries {
   while(!t[at].literal&&modifiers.count(t[at].s))++at;
   return at>p&&!t[at].literal&&t[at].s=="CLASS";
  }
+ struct Annotation { string target,name; int line; vector<string> args; };
+ vector<Annotation> annotations;
+ size_t annotationsAt(){
+  const size_t first=annotations.size();
+  while(is("%")&&is("<",1)){
+   p+=2;
+   auto identifier=[&](){
+    if(t[p].literal||t[p].s.empty()||!isupper((unsigned char)t[p].s[0])||
+       t[p].s.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789")!=string::npos)
+     err({"nome de {0} invalido ou reservado: {1}",{"%",t[p].s}});
+    return t[p++].s;
+   };
+   int line=t[p].line;
+   string name=identifier();
+   Annotation item{"",name,line,{}};
+   set<string> keys;
+   if(take("(")){
+    if(!is(")"))do{
+     string key;
+     if(is("=",1)){
+      key=identifier();need("=");
+      if(!keys.insert(key).second)errAt(p-2,{"nome de {0} invalido ou reservado: {1}",{"%",key}});
+     }
+     const auto& value=t[p];
+     bool numericLiteral=!value.literal&&!value.s.empty()&&isdigit((unsigned char)value.s[0]);
+     if(!value.literal&&!numericLiteral&&!is("TRUE")&&!is("FALSE"))
+      err({"CONST exige valor literal {0}",{name}});
+     string kind=value.literal?(value.scalar>=0?"char":"str"):numericLiteral?"number":"bool";
+     item.args.push_back("{\"key\":"+jsonstr(key)+",\"type\":"+jsonstr(kind)+",\"value\":"+jsonstr(value.s)+"}");
+     ++p;
+    }while(take(","));
+    need(")");
+   }
+   need(">");
+   annotations.push_back(item);
+  }
+  return first;
+ }
+ void annotate(size_t first,const string& target){
+  for(size_t i=first;i<annotations.size();++i)annotations[i].target=target;
+ }
+ void metadata()const{
+  cout<<"[";
+  bool comma=false;
+  for(const auto& row:annotations){
+   cout<<(comma?",":"")<<"{\"target\":"<<jsonstr(row.target)<<",\"name\":"<<jsonstr(row.name)<<",\"line\":"<<row.line<<",\"args\":[";
+   for(size_t i=0;i<row.args.size();++i)cout<<(i?",":"")<<row.args[i];
+   cout<<"]}";comma=true;
+  }
+  cout<<"]\n";
+ }
  void definitions(){
   for(;;){
+   size_t first=annotationsAt();
+   if(first!=annotations.size()){
+    size_t i=p;
+    while(i<t.size()&&!t[i].literal&&modifiers.count(t[i].s))++i;
+    if(i+1>=t.size()||t[i].literal||(t[i].s!="CLASS"&&t[i].s!="INTF"))need("CLASS");
+    annotate(first,t[i+1].s);
+   }
    if(take("DEFINITION"))definition();
    else if(take("ENUM"))enumeration();
    else if(take("STRUCT"))structure(false);
@@ -2803,12 +2871,12 @@ static int configure(const vector<string>& words){
  if(!file||ec){filesystem::remove(fresh,ec);return failed(say("falha ao gravar configuracao: {0}",{target}));}
  return 0;
 }
-enum class Mode { build, check, checkAll, editor, debug };
+enum class Mode { metadata, build, check, checkAll, editor, debug };
 // Compiles src. Without out, only verifies.
 static bool sourceName(const string& name,const char* extension=".akdl"){return filesystem::path(name).extension()==extension;}
 static int badSourceName(const string& name){return failed(say("arquivo fonte deve usar a extensao .akdl: {0}",{name}),2);}
 static int compile(const string& src,const string& out,Mode mode){
- const bool editor=mode==Mode::editor,all=editor||mode==Mode::checkAll,debug=mode==Mode::debug,check=all||mode==Mode::check;
+ const bool editor=mode==Mode::editor,all=editor||mode==Mode::checkAll,debug=mode==Mode::debug,check=all||mode==Mode::check||mode==Mode::metadata;
  string s;
  if(editor)s.assign(istreambuf_iterator<char>(cin),{}); // the text on screen, which may not be saved
  else{ifstream f(src,ios::binary);if(!f)throw runtime_error("nao foi possivel abrir arquivo fonte");s.assign(istreambuf_iterator<char>(f),{});}
@@ -2816,6 +2884,7 @@ static int compile(const string& src,const string& out,Mode mode){
  Compiler c(s,all,debug,filesystem::absolute(src).lexically_normal().string());vector<uint8_t> code;c.editor=editor;const Compiler* where=editor?&c:nullptr;
  try{code=c.compile();}catch(const SourceError& e){for(auto& d:c.errors)printDiag(d,check,where);if(c.errors.empty()||c.errors.back().token.offset!=e.token.offset||c.errors.back().detail!=e.detail)printDiag(e,check,where);return 1;}
  if(!c.errors.empty()){for(auto& d:c.errors)printDiag(d,check,where);return 1;}
+ if(mode==Mode::metadata)c.metadata();
  if(check)return 0;
  error_code ec;const string target=filesystem::weakly_canonical(out,ec).string();
  for(auto& m:c.modules)if(m.imported&&m.path==target)throw runtime_error("saida igual a arquivo importado");
@@ -2897,6 +2966,7 @@ static int command(int argc,char** argv){
  if(n==1&&first=="--libs")return listLibraries();
  if(n>1&&first=="config")return configure(words);
  if(n>1&&first=="exec"){if(!sourceName(words[1]))return badSourceName(words[1]);return execute(argv+2,argc-2);}
+ if(n==2&&first=="--metadata")return guarded(words[1],"",Mode::metadata);
  if(n==2&&first=="--check")return guarded(words[1],"",Mode::check);
  if(n==2&&first=="--check-all")return guarded(words[1],"",Mode::checkAll);
  if(n==2&&first=="--check-editor")return guarded(words[1],"",Mode::editor);
