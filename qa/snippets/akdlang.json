@@ -243,6 +243,20 @@
     ],
     "description": "Estrutura compartilhada por referência, antes das funções"
   },
+  "akdLang class": {
+    "prefix": [
+      "class",
+      "CLASS"
+    ],
+    "body": [
+      "CLASS ${1:Pessoa} ::",
+      "    PUBLIC ${2:Str} \\$VR_${3:NOME};",
+      "    PUBLIC ${4:Int} \\$VR_${5:IDADE};",
+      "::ECLASS",
+      "$0"
+    ],
+    "description": "Classe com atributos públicos, antes das funções"
+  },
   "akdLang assert": {
     "prefix": [
       "assert",

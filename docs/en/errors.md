@@ -36,6 +36,7 @@ The extension groups the compilation errors under these codes.
 | AKD315 | Semantics | Write REF in the parameter and in the call: VOID Fcc_F(REF Int $VR_X) and Fcc_F(REF $VR_A). The argument is a variable, a field or an array element, not an expression. A whole array is already shared, without REF. |
 | AKD316 | Semantics | Declare FBACK Type Name(parameters); before the functions and use Name only in a parameter. Pass the name of a function with the same signature, without quotes or parentheses. The parameter can only be called or passed on. |
 | AKD317 | Modules | The path is relative to the folder of this file. Use IMPORT for ordinary source and IMPORT_LIB for a file with LIB. Each file imports directly what it uses, without cycles or repeated names. |
+| AKD318 | Semantics | Declare CLASS before the functions, with one or more attributes PUBLIC Type $VR_NAME; and close with ::ECLASS. For now, CLASS only declares attributes: objects, methods, constructor, PRIVATE, inheritance and interfaces come later. |
 | AKD900 | Editor | The compiler could not be run. |
 
 ## Compiler
@@ -285,6 +286,22 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C239 | statistics |
 | C241 | source file must use the .akdl extension: {0} |
 | C240 | tests and quality reports |
+| C242 | a CLASS type is not accepted yet in a variable, attribute, parameter, result or DEFINITION: {0} |
+| C243 | {0} is not accepted yet in this version |
+| C244 | PUBLIC only at the start of a CLASS attribute |
+| C245 | invalid spelling: {0}; use {1} |
+| C246 | CLASS attribute requires Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT or LIVE STRUCT, got {0} |
+| C247 | repeated CLASS attribute: {0} |
+| C248 | a CLASS attribute cannot be an array |
+| C249 | a CLASS attribute cannot have an initial value |
+| C250 | limit of 8192 attributes per CLASS exceeded |
+| C251 | duplicate CLASS: {0} |
+| C252 | CLASS not closed: {0}; expected ::ECLASS |
+| C253 | a CLASS constructor is not accepted yet: {0} |
+| C254 | a CLASS method is not accepted yet: {0} |
+| C255 | a CLASS attribute requires PUBLIC |
+| C256 | a CLASS needs at least one attribute |
+| C257 | declaration inside a CLASS is not accepted: {0} |
 
 ## Running program and libraries
 

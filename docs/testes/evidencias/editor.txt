@@ -176,3 +176,17 @@ PASS: LIBRARIES hover and signature
 PASS: LIBRARIES diagnostics
 PASS: LIBRARIES glibc 2.35 is enough
 PASS: LIBRARIES objects in the debugger
+PASS: CLASS valid
+PASS: CLASS attribute without PUBLIC
+PASS: CLASS repeated attribute
+PASS: CLASS PRIVATE
+PASS: CLASS spelling
+PASS: CLASS not closed
+PASS: CLASS variable
+PASS: CLASS in a text
+PASS: CLASS as a DEFINITION name
+PASS: CLASS semicolon
+PASS: ECLASS delimiter
+PASS: CLASS symbols completion and hover
+PASS: CLASS syntax highlighting
+PASS akdLang class

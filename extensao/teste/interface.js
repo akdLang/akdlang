@@ -61,6 +61,7 @@ const BAD='Int Fcc_MAIN() ::\n    Psh >> $VR_FALTA;\n    ret 0;\n::EFcc\n';
  fs.writeFileSync(path.join(project,'util.akdl'),'Int Fcc_DOBRO(Int $VR_N) ::\n    Int $VR_D = 2*$VR_N;\n    ret $VR_D;\n::EFcc\n');
  fs.writeFileSync(path.join(project,'conserto.akdl'),'Int Fcc_MAIN() ::\n    Psh >> 1\n    ret 0;\n::EFcc\n');
  fs.writeFileSync(path.join(project,'digitar.akdl'),'CALL_LIB AKMATH;\nInt Fcc_MAIN() ::\n    \n    ret 0;\n::EFcc\n');
+ fs.writeFileSync(path.join(project,'classe.akdl'),'STRUCT Casa ::\n    Int $VR_N;\n::ESTRUCT\n\nCLASS Pessoa ::\n    PUBLIC Str $VR_NOME;\n    PUBLIC Int $VR_IDADE;\n::ECLASS\n\nInt Fcc_MAIN() ::\n    ret 0;\n::EFcc\n');
  settings({'akdlang.language':'en-US'});
  // The choice stored by the compiler is not the one of who runs the test.
  const env={...process.env,XDG_CONFIG_HOME:at('config'),HOME:at('casa'),DONT_PROMPT_WSL_INSTALL:'1'};
@@ -82,6 +83,12 @@ const BAD='Int Fcc_MAIN() ::\n    Psh >> $VR_FALTA;\n    ret 0;\n::EFcc\n';
    const color=async t=>page.locator('.view-line span span',{hasText:t}).first().evaluate(e=>getComputedStyle(e).color);
    await until('cores',async()=>new Set([await color('CALL_LIB'),await color('Fcc_SQRT'),await color('// raiz'),await color('$VR_A')]).size===4);
    await shot('destaque');
+  });
+  await check('destaque de CLASS',async()=>{
+   await open('classe.akdl');
+   const color=async t=>page.locator('.view-line span span',{hasText:t}).first().evaluate(e=>getComputedStyle(e).color);
+   await until('cores',async()=>await color('CLASS')===await color('STRUCT')&&await color('PUBLIC')===await color('STRUCT')&&await color('::ECLASS')===await color('::ESTRUCT')&&await color('PUBLIC')!==await color('$VR_NOME'));
+   await until('sem erros',async()=>!(await page.locator('.squiggly-error').count()));await shot('classe');await open('bom.akdl');
   });
   await check('icone dos arquivos .akdl',async()=>{
    await until('icone de bom.akdl',()=>page.locator('.explorer-folders-view .monaco-list-row',{hasText:'bom.akdl'}).locator('.monaco-icon-label').first().evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('/akade-file.png')));

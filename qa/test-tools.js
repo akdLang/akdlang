@@ -180,6 +180,17 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('LIVE STRUCT reference in native debug preview');
  await req('disconnect');
  adapter.dispose();
+ const classSource='/* CLASS Fake :: */ CLASS Pessoa ::\n PUBLIC Str $VR_NOME; PUBLIC Int $VR_IDADE;\n::ECLASS\nSTRUCT Casa :: Int $VR_N; ::ESTRUCT\nCLASS Pessoa :: PUBLIC Int $VR_X; ::ECLASS\nInt Fcc_MAIN() ::\n Casa $VR_C;\n ret 0;\n::EFcc\n';
+ const classDoc=document(classSource),classEnd=classDoc.positionAt(classSource.indexOf(' ret 0'));
+ assert.deepEqual(symbols(classSource,classSource.indexOf(' ret 0')).aliases.map(v=>[v.name,v.type,classDoc.positionAt(v.offset).line]),[['Pessoa','CLASS',0],['Casa','STRUCT',3]]);
+ for(const label of ['CLASS','PUBLIC','::ECLASS','Pessoa','Casa','$VR_C'])assert.ok(providers.completion.provideCompletionItems(classDoc,classEnd).some(x=>x.label===label),label);
+ assert.ok(providers.hover.provideHover(classDoc,classDoc.positionAt(classSource.indexOf('Pessoa')+1)).contents.value.includes('CLASS Pessoa'));
+ pass('CLASS symbols completion and hover');
+ execFileSync('python3',[path.join(__dirname,'../extensao/gerar.py'),path.join(tmp,'extensao')]);
+ const grammar=JSON.parse(await fs.readFile(path.join(tmp,'extensao/syntaxes/akdlang.tmLanguage.json'),'utf8')).patterns;
+ const scope=text=>grammar.find(x=>x.match&&new RegExp(x.match).test(text)).name;
+ assert.deepEqual(['CLASS','PUBLIC','::ECLASS','STRUCT','::ESTRUCT'].map(scope),['storage.modifier.akdlang','storage.modifier.akdlang','keyword.control.block.akdlang','storage.modifier.akdlang','keyword.control.block.akdlang']);
+ pass('CLASS syntax highlighting');
  const failed=path.join(tmp,'assert.akdl');
  await fs.writeFile(failed,'Int Fcc_MAIN () ::\n ASSERT 1, "a";\n ASSERT 1 == 2, "ação";\n ret 0;\n::EFcc\n');
  execFileSync(compiler,[failed,'-o',bin]);

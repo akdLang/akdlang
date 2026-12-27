@@ -45,7 +45,8 @@ for pid in $a $b $c $d; do wait "$pid" || status=1; done
   for source in "$dir"/fontes/*/case.akdl; do
     set -- "$@" "o:$source" "check-all:$source" "check-editor:$source" "debug:$source"
   done
-  for source in "$root"/examples/*.akdl "$root"/examples/bibliotecas/*.akdl; do set -- "$@" "o:$source"; done
+  python3 "$root/qa/classes.py" "$dir/classes"
+  for source in "$root"/examples/*.akdl "$root"/examples/bibliotecas/*.akdl "$root"/examples/poo/*.akdl "$dir"/classes/*.akdl; do set -- "$@" "o:$source"; done
   for language in C de-DE ja-JP; do
     for words in --help --libs --version '--lang xx' --nada 'config set language pt-BR' 'config set language xx' 'config get language' 'config reset language' "exec $root/examples/primos.akdl" "--check-all $dir/fontes/0001/case.akdl" "$root/examples/bibliotecas/"nada.akdl; do
       if [ $language != C ]; then words="--lang $language $words"; fi

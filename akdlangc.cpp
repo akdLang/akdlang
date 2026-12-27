@@ -116,10 +116,11 @@ struct Message {
 };
 struct SourceError: runtime_error {
  Token token; Message message; string detail; // detail is the reference text
- SourceError(Token t,const Message& m,bool found=true):runtime_error(place(t,m,found)),token(t),message(m),detail(m.source){}
- static string place(const Token& t,const Message& m,bool found){
+ // named also shows the path when the error is in the main file.
+ SourceError(Token t,const Message& m,bool found=true,bool named=false):runtime_error(place(t,m,found,named)),token(t),message(m),detail(m.source){}
+ static string place(const Token& t,const Message& m,bool found,bool named){
   const string text=Message("linha {0}: {1}",{to_string(t.line),m.text}).text;
-  return (t.imported()?t.module->path+": ":"")+text+(found?Message(" (encontrado: {0})",{t.s}).text:"");
+  return (t.imported()||named?t.module->path+": ":"")+text+(found?Message(" (encontrado: {0})",{t.s}).text:"");
  }
 };
 static bool compoundToken(const string& s){
@@ -216,12 +217,12 @@ struct Asm {
  void finish(){for(auto& d:data){mark(d.first);b.insert(b.end(),d.second.begin(),d.second.end());}for(auto f:fix){if(labels[f.id]<0)throw runtime_error("rotulo nao resolvido");patch(f.at,labels[f.id]-f.at-4);}}
 };
 struct Compiler: Libraries {
- // Each ENUM of the program is the type ENUM+k, each STRUCT is STRUCT+k and
- // each LIVE STRUCT is LIVE+k, in declaration order. ARRAY+k is only the type
- // of a parameter: the element type, plus 3 for two dimensions. REF+k is only
+ // Each ENUM of the program is the type ENUM+k, each STRUCT is STRUCT+k, each
+ // LIVE STRUCT is LIVE+k and each CLASS is CLASS+k, in declaration order.
+ // ARRAY+k is only the type of a parameter: the element type, plus 3 for two dimensions. REF+k is only
  // the type of a parameter that receives the address of a k. FBACK+k is the
  // type of a parameter that receives a function with that signature.
- enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,OPAQUE=(1<<24)-64,STRUCT=1<<24,LIVE=1<<25,ARRAY=1<<26,REF=1<<27,FBACK=1<<28};
+ enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,OPAQUE=(1<<24)-64,STRUCT=1<<24,LIVE=1<<25,CLASS=3<<24,ARRAY=1<<26,REF=1<<27,FBACK=1<<28};
  static bool isEnum(Ty ty){return ty>=ENUM&&ty<OPAQUE;}
  // A type of a library: one word, the address of a collected object, or 0.
  // Its name exists only in a file that imports one of the libraries.
@@ -236,7 +237,8 @@ struct Compiler: Libraries {
   return types;
  }
  static bool isStruct(Ty ty){return ty>=STRUCT&&ty<LIVE;}
- static bool isLive(Ty ty){return ty>=LIVE&&ty<ARRAY;}
+ static bool isLive(Ty ty){return ty>=LIVE&&ty<CLASS;}
+ static bool isClass(Ty ty){return ty>=CLASS&&ty<ARRAY;}
  static bool isArray(Ty ty){return ty>=ARRAY&&ty<REF;}
  static bool isRef(Ty ty){return ty>=REF&&ty<FBACK;}
  static bool isFback(Ty ty){return ty>=FBACK;}
@@ -293,7 +295,7 @@ struct Compiler: Libraries {
  bool is(string_view s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string_view s){if(is(s)){p++;return true;}return false;}
  [[noreturn]] void errAt(size_t pos,const Message& s){throw SourceError(t.at(min(pos,t.size()-1)),s);}
  [[noreturn]] void err(const Message& s){errAt(p,s);}
- void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size())err({"identificador esperado: {0}",{prefix}});string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
+ void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size()){if(is("this"))rejectObjectWords();err({"identificador esperado: {0}",{prefix}});}string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
  struct Alias { Ty base; size_t declaration; };
  map<string,Alias> aliases;
  vector<string> enums;
@@ -311,6 +313,10 @@ struct Compiler: Libraries {
  vector<StructType> lives;
  map<string,Ty> liveNames;
  map<int,int> descriptors;
+ // A CLASS is only declared for now: type() refuses its name, so no value of it
+ // exists. The offsets count from its first attribute, as in a LIVE STRUCT.
+ vector<StructType> classes;
+ map<string,Ty> classTypes;
  const StructType& record(Ty ty){return isLive(ty)?lives[ty-LIVE]:structs[ty-STRUCT];}
  // The names of the parameters only document the signature. A parameter of an
  // FBACK type is one word, the address of the function: the normal entry in
@@ -375,8 +381,8 @@ struct Compiler: Libraries {
  void typeElsewhere(){
   if(t[p].literal)return;
   for(size_t i=2;i<t.size();i++)
-   if(!t[i].literal&&t[i].s==t[p].s&&!sees(t[i].module)&&
-      (t[i-1].s=="DEFINITION"||t[i-1].s=="ENUM"||t[i-1].s=="STRUCT"||t[i-2].s=="FBACK"))unseen(*t[i].module,p);
+   if(!t[i].literal&&!t[i-1].literal&&t[i].s==t[p].s&&!sees(t[i].module)&&
+      (t[i-1].s=="DEFINITION"||t[i-1].s=="ENUM"||t[i-1].s=="STRUCT"||t[i-1].s=="CLASS"||t[i-2].s=="FBACK"))unseen(*t[i].module,p);
  }
  const Func* findFunction(size_t at){
   auto it=funcs.find(t[at].s);
@@ -415,17 +421,46 @@ struct Compiler: Libraries {
   if(own!=enumTypes.end())return &own->second;
   auto record=structTypes.find(name);
   if(record!=structTypes.end())return &record->second;
+  auto declared=classTypes.find(name);
+  if(declared!=classTypes.end())return &declared->second;
   auto fback=fbackTypes.find(name);
   return fback==fbackTypes.end()?nullptr:&fback->second;
  }
  bool isType(){return resolveType()!=nullptr;}
  void rejectRef(){if(is("REF"))err("REF apenas em parametro e no argumento correspondente");}
+ // Every error of CLASS tells the file and the line.
+ [[noreturn]] void classErr(const Message& s){throw SourceError(t.at(p),s,true,true);}
+ [[noreturn]] void classAsType(){classErr({"tipo CLASS ainda nao e aceito em variavel, atributo, parametro, retorno ou DEFINITION: {0}",{t[p].s}});}
+ // Whether the program declares the name at hand after one of these words, even
+ // further ahead. The name of an FBACK comes after its result.
+ bool declares(const set<string>& kinds,bool fback){
+  for(size_t i=1;i<t.size();i++)
+   if(!t[i].literal&&t[i].s==t[p].s&&((!t[i-1].literal&&kinds.count(t[i-1].s))||(fback&&i>1&&!t[i-2].literal&&t[i-2].s=="FBACK")))return true;
+  return false;
+ }
+ // Object orientation arrives in parts. The words of the next ones are not
+ // reserved yet, so this runs only where the program is already wrong, and
+ // never refuses a word that the program declared as a type or ENUM value.
+ inline static const set<string> laterWords={"PRIVATE","PROTECTED","STATIC","VIRTUAL","ABSTRACT","OVERRIDE","FINAL","NEW","this","CONSTRUCTOR","EXTENDS","IMPLEMENTS","INTERFACE"};
+ inline static const set<string> classWords={"CLASS","ECLASS","PUBLIC"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
+ void rejectObjectWords(){
+  if(enumValues.count(t[p].s)||declares({"DEFINITION","ENUM","STRUCT"},true))return;
+  if(word(laterWords))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
+  if(is("PUBLIC"))classErr("PUBLIC apenas no inicio de um atributo de CLASS");
+  if(t[p].literal)return;
+  string upper=t[p].s;
+  for(char& c:upper)c=toupper((unsigned char)c);
+  if(upper!=t[p].s&&classWords.count(upper))classErr({"grafia invalida: {0}; use {1}",{t[p].s,upper}});
+  // A CLASS used before its declaration, or inside it.
+  if(declares({"CLASS"},false))classAsType();
+ }
  Ty type(bool fback=false){
   if(is("VOID"))err("VOID apenas como retorno de funcao");
   rejectRef();
   const Ty* ty=resolveType();
-  if(!ty){typeElsewhere();err("tipo esperado");}
+  if(!ty){typeElsewhere();rejectObjectWords();err("tipo esperado");}
   require(p);
+  if(isClass(*ty))classAsType();
   if(isFback(*ty)&&!fback)err("FBACK apenas como tipo de parametro");
   ++p;
   return *ty;
@@ -435,12 +470,12 @@ struct Compiler: Libraries {
  }
  // The spelling shared by types, ENUM values and libraries.
  bool validName(){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","CLASS","ECLASS","PUBLIC","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION"};
   const string& name=t[p].s;
   return !t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos && !isType() && !reserved.count(name) && name.rfind("Fcc_",0)!=0;
  }
- // Shared by DEFINITION, ENUM, STRUCT and the ENUM values: one namespace, one spelling.
+ // Shared by DEFINITION, ENUM, STRUCT, CLASS and the ENUM values: one namespace, one spelling.
  string newName(const string& kind){
   const string& name=t[p].s;
   if(!validName() || enumValues.count(name) || libraryName(name))
@@ -454,7 +489,7 @@ struct Compiler: Libraries {
   if(aliases.count(t[p].s))err({"alias duplicado: {0}",{t[p].s}});
   string name=newName("DEFINITION");
   need("=");
-  if(!isType()){typeElsewhere();err("base de DEFINITION deve ser tipo declaravel ou alias anterior");}
+  if(!isType()){typeElsewhere();rejectObjectWords();err("base de DEFINITION deve ser tipo declaravel ou alias anterior");}
   Ty base=type();
   need(";");
   aliases.emplace(name,Alias{base,at});
@@ -476,29 +511,36 @@ struct Compiler: Libraries {
   }while(take(","));
   need("::");need("EENUM");
  }
+ // One field, from its type to the semicolon, for STRUCT and CLASS.
+ struct FieldTexts{const char *type,*repeated,*array,*initial,*limit;};
+ void fieldDeclaration(StructType& record,bool live,const FieldTexts& texts){
+  size_t at=p;
+  auto later=t[p].literal?liveNames.end():liveNames.find(t[p].s);
+  Ty ty;
+  if(!isType()&&later!=liveNames.end()){ty=later->second;++p;}
+  else ty=type();
+  if(!isLive(ty)&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
+   errAt(at,{texts.type,{displayType(ty,at)}});
+  string name=typedIdent(ty);
+  for(auto& field:record.fields)if(field.name==name)errAt(p-1,{texts.repeated,{name}});
+  if(is("["))err(texts.array);
+  if(is("="))err(texts.initial);
+  need(";");
+  record.fields.push_back({name,ty,record.words,at});
+  record.words+=words(ty);
+  if(record.words>maxStructWords)errAt(at,texts.limit);
+ }
  void structure(bool live){
   unique(p);
   if(structTypes.count(t[p].s))err({"STRUCT duplicada: {0}",{t[p].s}});
   StructType record;
   record.name=newName("STRUCT");
   need("::");
+  const FieldTexts texts={live?"campo de LIVE STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT, Matrix ou Vector, recebido {0}":"campo de STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM ou STRUCT, recebido {0}",
+   "campo de STRUCT repetido: {0}","campo de STRUCT nao aceita array","campo de STRUCT nao aceita valor inicial","limite de 8192 campos por STRUCT excedido"};
   while(!is("::")){
    if(!live&&is(record.name))err({"campo de STRUCT requer tipo ja declarado: {0}",{record.name}});
-   size_t at=p;
-   auto later=t[p].literal?liveNames.end():liveNames.find(t[p].s);
-   Ty ty;
-   if(!isType()&&later!=liveNames.end()){ty=later->second;++p;}
-   else ty=type();
-   if(!isLive(ty)&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
-    errAt(at,{live?"campo de LIVE STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT, Matrix ou Vector, recebido {0}":"campo de STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM ou STRUCT, recebido {0}",{displayType(ty,at)}});
-   string name=typedIdent(ty);
-   for(auto& field:record.fields)if(field.name==name)errAt(p-1,{"campo de STRUCT repetido: {0}",{name}});
-   if(is("["))err("campo de STRUCT nao aceita array");
-   if(is("="))err("campo de STRUCT nao aceita valor inicial");
-   need(";");
-   record.fields.push_back({name,ty,record.words,at});
-   record.words+=words(ty);
-   if(record.words>maxStructWords)errAt(at,"limite de 8192 campos por STRUCT excedido");
+   fieldDeclaration(record,live,texts);
   }
   if(record.fields.empty())err("STRUCT exige ao menos um campo");
   need("::");need("ESTRUCT");
@@ -510,6 +552,50 @@ struct Compiler: Libraries {
    structTypes.emplace(record.name,Ty(STRUCT+structs.size()));
    structs.push_back(record);
   }
+ }
+ // CLASS Nome :: with one PUBLIC attribute per line, closed by ::ECLASS. The
+ // rest of object orientation is refused by name.
+ void classDeclaration(){
+  try{classBody();}catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
+ }
+ // Whether there is an ::ECLASS ahead besides those of other CLASSes. If not, the
+ // declaration at hand is of the file, and the CLASS was left open.
+ bool closedAhead(){
+  int others=0;
+  for(size_t i=p;t[i].s!="<EOF>";i++)if(!t[i].literal){
+   if(t[i].s=="ECLASS"&&!others--)return true;
+   if(t[i].s=="CLASS")++others;
+  }
+  return false;
+ }
+ [[noreturn]] void classOpen(size_t start){errAt(start,{"CLASS sem fechamento: {0}; esperado ::ECLASS",{t[start].s}});}
+ void classBody(){
+  const FieldTexts texts={"atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT ou LIVE STRUCT, recebido {0}",
+   "atributo de CLASS repetido: {0}","atributo de CLASS nao aceita array","atributo de CLASS nao aceita valor inicial","limite de 8192 atributos por CLASS excedido"};
+  unique(p);
+  if(classTypes.count(t[p].s))err({"CLASS duplicada: {0}",{t[p].s}});
+  const size_t start=p;
+  StructType record;
+  record.name=newName("CLASS");
+  if(!is("::"))rejectObjectWords();
+  need("::");
+  while(!is("::")){
+   const bool visible=take("PUBLIC");
+   if(is("<EOF>"))classOpen(start);
+   const bool function=!t[p+1].literal&&t[p+1].s.rfind("Fcc_",0)==0;
+   if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
+   if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
+   if(is(record.name)&&is("(",1))err({"construtor de CLASS ainda nao e aceito: {0}",{record.name}});
+   if(!isType()&&!liveNames.count(t[p].s))rejectObjectWords();
+   if(function)errAt(p+1,{"metodo de CLASS ainda nao e aceito: {0}",{t[p+1].s}});
+   if(!visible)err("atributo de CLASS exige PUBLIC");
+   fieldDeclaration(record,false,texts);
+  }
+  need("::");
+  if(!take("ECLASS")){rejectObjectWords();classOpen(start);}
+  if(record.fields.empty())errAt(start,"CLASS exige ao menos um atributo");
+  classTypes.emplace(record.name,Ty(CLASS+classes.size()));
+  classes.push_back(record);
  }
  // FBACK Tipo Nome(parametros); with the parameters written as in a function.
  void fbackDeclaration(){
@@ -536,6 +622,7 @@ struct Compiler: Libraries {
    else if(take("ENUM"))enumeration();
    else if(take("STRUCT"))structure(false);
    else if(take("LIVE")){need("STRUCT");structure(true);}
+   else if(take("CLASS"))classDeclaration();
    else if(take("FBACK"))fbackDeclaration();
    else break;
   }
@@ -947,7 +1034,7 @@ struct Compiler: Libraries {
   if(!take("REF"))err("parametro REF exige REF tambem na chamada");
   const char* accepted="REF requer variavel, campo ou elemento de array, sem expressao";
   size_t start=p;
-  if(!varToken())err(accepted);
+  if(!varToken()){rejectObjectWords();err(accepted);}
   Var v=field(writable(varIdent()));
   if(aggregate(v.ty)&&is("["))err("REF nao aceita elemento de Matrix ou Vector");
   if(v.array()&&!is("["))errAt(start,"REF requer elemento do array. O array inteiro ja e compartilhado");
@@ -1217,6 +1304,7 @@ struct Compiler: Libraries {
    userCall(*f);
    return f->ty;
   }
+  rejectObjectWords();
   err("expressao numerica esperada");}
  Ty power(){Ty x=primary();if(take("^")){a.emit({0x50});if(tracked)++depth;Ty y=unary();merge();return binary("^",x,y);}return x;}
  void negate(Ty x){if(x==I){rdi();rt(AK_INEG);}else{a.emit({0x48,0xb9});a.u64(1ULL<<63);a.emit({0x48,0x31,0xc8});}}
@@ -1436,12 +1524,12 @@ struct Compiler: Libraries {
   }
   if(ty>=ENUM){
    const EnumValue* value=findEnumValue();
-   if(!value||value->ty!=ty)err({"CASE requer valor de ENUM {0}",{tyName(ty)}});
+   if(!value||value->ty!=ty){if(!value)rejectObjectWords();err({"CASE requer valor de ENUM {0}",{tyName(ty)}});}
    ++p;
    return value->ordinal;
   }
   if(ty==CHAR){
-   if(t[p].scalar<0)err("CASE requer constante Char");
+   if(t[p].scalar<0){rejectObjectWords();err("CASE requer constante Char");}
    return t[p++].scalar;
   }
   bool negative=take("-");
@@ -1449,7 +1537,7 @@ struct Compiler: Libraries {
   const Token& token=t[p];
   int64_t value=token.radixValue;
   if(value<0){
-   if(token.literal||token.s.find_first_not_of("0123456789")!=string::npos)errAt(at,"CASE requer constante Int");
+   if(token.literal||token.s.find_first_not_of("0123456789")!=string::npos){rejectObjectWords();errAt(at,"CASE requer constante Int");}
    const char* last=token.s.data()+token.s.size();
    if(from_chars(token.s.data(),last,value).ec!=errc())err("inteiro fora do intervalo");
   }
@@ -1525,6 +1613,7 @@ struct Compiler: Libraries {
   }}
  void rejectDeclaration(){
   static const set<string> words={"IMPORT","IMPORT_LIB","LIB","DEFINITION","ENUM","STRUCT","LIVE","FBACK"};
+  if(is("CLASS"))classErr({"{0} antes das funcoes",{t[p].s}});
   if(word(words))err({"{0} antes das funcoes",{is("LIVE")?"LIVE STRUCT":t[p].s}});
  }
  bool stmtImpl(){rejectDeclaration();if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
@@ -1567,6 +1656,7 @@ struct Compiler: Libraries {
    return false;
   }
   rejectRef();
+  rejectObjectWords();
   err("instrucao nao suportada");
  }
  Ty returnType(){rejectDeclaration();if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}

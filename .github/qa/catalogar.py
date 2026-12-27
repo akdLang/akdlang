@@ -28,7 +28,11 @@ SCENARIOS = {
     436: ('IMPORT_LIB', 'protótipo C e int de 32 bits'), 437: ('Editor', 'arquivos que importam outros'), 438: ('Editor', 'bibliotecas da Sprint 09'), 439: ('Bibliotecas', 'ASan, UBSan e LeakSanitizer'),
     440: ('Runtime', 'falhas de memória, entrada, arquivos e limites numéricos'), 441: ('Bibliotecas', 'falhas em textos, datas, arquivos e dados'), 442: ('Bibliotecas', 'domínios e limites de ciência e sinais'),
     443: ('Bibliotecas', 'falhas de rede, bancos, criptografia e componentes'), 444: ('Compilador', 'programas inválidos, arquivos e falta de memória'),
-    445: ('AKMATH', 'arredondamento com casas decimais'), 446: ('Idiomas e comando', 'catálogos, escolha do idioma, mensagens, exec e códigos de saída')}
+    445: ('AKMATH', 'arredondamento com casas decimais'), 446: ('Idiomas e comando', 'catálogos, escolha do idioma, mensagens, exec e códigos de saída'),
+    448: ('CLASS', 'declarações aceitas'), 449: ('CLASS', 'declarações recusadas, com arquivo e linha'), 450: ('CLASS', 'recursos de orientação a objetos fora da POO-01'),
+    451: ('CLASS', 'nomes entre arquivos importados'), 452: ('Editor', 'CLASS em diagnósticos, sugestões, realce e snippet'), 453: ('Idiomas', 'mensagens de CLASS nos sete idiomas')}
+# Where each check of CLASS in the editor is, and what starts its code.
+EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
 FAILURES = {440: ['qa/test-falhas.c'], 441: ['qa/test-falhas-bibliotecas.c'], 442: ['qa/test-falhas-ciencia.c'], 443: ['qa/test-falhas-nativas.c'], 444: ['qa/test-comando.py', 'qa/test-falhas-compilador.cpp']}
 RUN = {'ampliada': 'python3 qa/suite.py --seed 20261215', 'editor': 'node qa/test-tools.js ./akdlangc', 'sanitizers': './testar-memoria-sanitizada.sh'}
@@ -80,7 +84,7 @@ def expected(case):
 
 def suite_card(record):
     case = record['case']
-    text = f'`stdin = {json.dumps(case["stdin"], ensure_ascii=False)}`. Arquivo principal `case.akd`:\n\n{fence(case["source"], "akdl")}'
+    text = f'`stdin = {json.dumps(case["stdin"], ensure_ascii=False)}`. Arquivo principal `case.akdl`:\n\n{fence(case["source"], "akdl")}'
     for name, data in {**case['files'], **case['native']}.items():
         text += f'\n\nArquivo `{name}`:\n\n{content(data)}'
     got = f'Fase {record["phase"]}, código {record["code"]}, stdout {quoted(record["stdout"])}, stderr {quoted(record["stderr"])}.'
@@ -94,11 +98,11 @@ def suite_line(group, name):
     """Where the test is: its name in the module of the group, or the group."""
     for file in sorted(Path('qa').rglob('*.py')):
         lines = file.read_text().splitlines()
-        starts = [i for i, x in enumerate(lines) if re.search(rf"\(case, {group},|'LIB{group}'|check\({group},", x)]
+        starts = [i for i, x in enumerate(lines) if re.search(rf"\(case, {group},|'(?:LIB|CLASS){group}'|check\({group},", x)]
         if starts:
             found = [i for i, x in enumerate(lines) if i >= starts[0] and f"'{name}'" in x]
             return f'{file}#L{(found or starts)[0]+1}'
-    raise SystemExit(f'teste de LIB{group} ausente')
+    raise SystemExit(f'teste do grupo {group} ausente')
 
 
 def block(file, label, start):
@@ -109,6 +113,23 @@ def block(file, label, start):
     while first and not re.search(start, lines[first-1]):
         first -= 1
     return f'{file}#L{end+1}', '\n'.join(lines[first:end+1]).strip('\n')
+
+
+def editor_class(name):
+    """A check of CLASS in the editor: one row, one pass() or one snippet."""
+    if name == 'akdLang class':
+        file = Path('qa/snippets/akdlang.json')
+        at = next(i for i, x in enumerate(file.read_text().splitlines()) if f'"{name}"' in x)
+        return f'{file}#L{at+1}', json.dumps(json.loads(file.read_text())[name], ensure_ascii=False, indent=2)
+    for file, start in EDITOR.items():
+        lines = Path(file).read_text().splitlines()
+        row = next((i for i, x in enumerate(lines) if x.startswith(f" ['{name}',")), None)
+        if row is not None:
+            shared = next(x for x in lines if x.startswith('const pessoa='))
+            return f'{file}#L{row+1}', shared+'\n'+lines[row]
+        if any(f"pass('{name}')" in x for x in lines):
+            return block(Path(file), f"pass('{name}')", start)
+    raise SystemExit('origem ausente: ' + name)
 
 
 def failure(label):
@@ -132,13 +153,15 @@ for log in RUN:
             known[label] -= 1
             continue
         if log == 'ampliada':
-            number = int(re.match(r'PASS: LIB(\d+)/', label)[1])
+            number = int(re.match(r'PASS: (?:LIB|CLASS)(\d+)/', label)[1])
         elif 'FALHAS textos de terceiros' in label:
             number = 446
         elif label.startswith('PASS FALHAS '):
             number = failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
-            number = 446
+            number = 453 if 'CLASS' in label else 446
+        elif log == 'editor' and re.search(r'\bE?CLASS |akdLang class$', label):
+            number = 452
         else:
             number = 439 if log == 'sanitizers' else 437 if 'MODULES' in label else 438
         groups.setdefault(number, []).append((log, label))
@@ -160,7 +183,7 @@ for number in sorted(groups):
     for log, label in groups[number]:
         last += 1
         case = f'CT-{last}'
-        short = re.sub(r'^PASS:? ?(LIB\d+/)?', '', label)
+        short = re.sub(r'^PASS:? ?((?:LIB|CLASS)\d+/)?', '', label)
         with (proof/(log+'.txt')).open('a') as stream:
             stream.write(label+'\n')
         line = len((proof/(log+'.txt')).read_text().splitlines())
@@ -169,7 +192,10 @@ for number in sorted(groups):
             code = suite_line(number, short)
             given, wanted, got, margin = suite_card(record)
         else:
-            if log == 'editor':
+            if number == 452:
+                code, source = editor_class(short)
+                given = 'Trecho do teste:\n\n'+fence(source, 'js')
+            elif log == 'editor':
                 file = Path('qa/test-modules.js' if number == 437 else 'qa/test-libraries.js')
                 code, source = block(file, short, r"pass\('|module\.exports")
                 given = 'Trecho do teste, em pasta temporária:\n\n'+fence(source, 'js')
@@ -249,7 +275,7 @@ for which in ('base', 'pr'):
 names = [k for k, which in metrics if which == 'base']
 percent = lambda v: f'{v:.2f}%'.replace('.', ',')
 coverage = '| Cobertura | Base | Esta entrega |\n|---|---:|---:|\n'+'\n'.join(f'| {k} | {percent(metrics[k, "base"])} | {percent(metrics[k, "pr"])} |' for k in names)
-cases = '| Cenário | Casos | O que confere |\n|---|---:|---|\n'+'\n'.join(f'| [CEN-{n}](cenarios/CEN-{n}.md) · {SCENARIOS[n][0]} | {len(groups[n])} | {SCENARIOS[n][1].capitalize() if SCENARIOS[n][1][0].islower() else SCENARIOS[n][1]} |' for n in sorted(groups))
+cases = '| Cenário | Casos | O que confere |\n|---|---:|---|\n'+'\n'.join(f'| [CEN-{n}](cenarios/CEN-{n}.md) · {SCENARIOS[n][0]} | {len(groups[n])} | {SCENARIOS[n][1][0].upper()+SCENARIOS[n][1][1:]} |' for n in sorted(groups))
 (docs/(theme+'.md')).write_text(f'''# {title} · Evidências
 
 Compilação isolada de `{revision}`, com {dots(before)} verificações antes desta entrega. As [capturas](evidencias/{theme}.jsonl) vão de CT-{first} a CT-{last}. O [catálogo](README.md#{anchor}) passa a {dots(total)} verificações em {dots(scenarios)} cenários. Consulte a [rastreabilidade](evidencias/rastreabilidade.tsv).

@@ -740,6 +740,22 @@ R499	%s 的结果不是有限值
 R500	缺少系统组件: %.*s；请安装软件包 %s
 R501	%.*s 的版本不兼容: 缺少 %s
 C240	测试与质量报告
+C242	CLASS 类型暂不能用于变量、属性、参数、返回值或 DEFINITION: {0}
+C243	此版本暂不支持 {0}
+C244	PUBLIC 只能用于 CLASS 属性的开头
+C245	拼写无效: {0}；请使用 {1}
+C246	CLASS 属性需要 Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT 或 LIVE STRUCT，实际为 {0}
+C247	CLASS 属性重复: {0}
+C248	CLASS 属性不能是数组
+C249	CLASS 属性不能有初始值
+C250	超过每个 CLASS 8192 个属性的上限
+C251	CLASS 重复: {0}
+C252	CLASS 未关闭: {0}；应为 ::ECLASS
+C253	暂不支持 CLASS 构造函数: {0}
+C254	暂不支持 CLASS 方法: {0}
+C255	CLASS 属性需要 PUBLIC
+C256	CLASS 至少需要一个属性
+C257	CLASS 内不允许声明: {0}
 R502	文本无效或过长
 R503	测试用例数量超过限制
 R504	测试用例名称重复

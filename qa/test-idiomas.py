@@ -292,5 +292,39 @@ check('arquivo inexistente', compiler('--check', 'nada.akdl', env=E), (1, '', 'a
 check('comando desconhecido', compiler('--nada', env=E)[0], 2)
 check('sem argumentos', compiler(env=E)[0], 2)
 group('exec e codigos de saida')
+
+# CLASS: each message in each language, with the file and the line
+AS_TYPE = 'tipo CLASS ainda nao e aceito em variavel, atributo, parametro, retorno ou DEFINITION: {0}'
+CLASSES = [
+    ('CLASS P ::\n PUBLIC P $VR_A;\n::ECLASS', 2, AS_TYPE, ['P']),
+    ('CLASS P ::\n PRIVATE Int $VR_A;\n::ECLASS', 2, '{0} ainda nao e aceito nesta versao', ['PRIVATE']),
+    ('\nPUBLIC Int $VR_A;', 2, 'PUBLIC apenas no inicio de um atributo de CLASS', []),
+    ('\nClass P ::\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'grafia invalida: {0}; use {1}', ['Class', 'CLASS']),
+    ('CLASS P ::\n PUBLIC File $VR_A;\n::ECLASS', 2, 'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT ou LIVE STRUCT, recebido {0}', ['File']),
+    ('CLASS P :: PUBLIC Int $VR_A;\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS repetido: {0}', ['$VR_A']),
+    ('CLASS P ::\n PUBLIC Int $VR_A[2];\n::ECLASS', 2, 'atributo de CLASS nao aceita array', []),
+    ('CLASS P ::\n PUBLIC Int $VR_A = 1;\n::ECLASS', 2, 'atributo de CLASS nao aceita valor inicial', []),
+    ('CLASS P ::'+''.join(f' PUBLIC Int $VR_A{i};' for i in range(8192))+'\n PUBLIC Int $VR_Z;\n::ECLASS', 2, 'limite de 8192 atributos por CLASS excedido', []),
+    ('CLASS P :: PUBLIC Int $VR_A; ::ECLASS\nCLASS P :: PUBLIC Int $VR_A; ::ECLASS', 2, 'CLASS duplicada: {0}', ['P']),
+    ('\nCLASS P ::\n PUBLIC Int $VR_A;', 2, 'CLASS sem fechamento: {0}; esperado ::ECLASS', ['P']),
+    ('CLASS P ::\n PUBLIC P() :: ::EFcc\n::ECLASS', 2, 'construtor de CLASS ainda nao e aceito: {0}', ['P']),
+    ('CLASS P ::\n PUBLIC VOID Fcc_A() :: ::EFcc\n::ECLASS', 2, 'metodo de CLASS ainda nao e aceito: {0}', ['Fcc_A']),
+    ('CLASS P ::\n Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS exige PUBLIC', []),
+    ('CLASS P ::\n STRUCT Q :: Int $VR_A; ::ESTRUCT\n::ECLASS', 2, 'declaracao dentro de CLASS nao e aceita: {0}', ['STRUCT']),
+    ('\nCLASS P ::\n::ECLASS', 2, 'CLASS exige ao menos um atributo', []),
+]
+check('todas as mensagens de CLASS', {IDS['C', m] for _, _, m, _ in CLASSES}, {f'C{n}' for n in range(242, 258)})
+for i, (header, line, message, arguments) in enumerate(CLASSES):
+    p = write(f'classes/{i}.akdl', header+'\n'+main(''))
+    for code in LANGUAGES:
+        text = TEXTS[code][IDS['C', message]]
+        for n, x in enumerate(arguments):
+            text = text.replace(f'{{{n}}}', x)
+        where = f'{p}: ' + TEXTS[code]['C001'].replace('{0}', str(line)).replace('{1}', text)
+        rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
+        check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
+check('exemplo de CLASS nos 7 idiomas', same(ROOT/'examples/poo/pessoa.akdl')[1], (1, 1))
+check('exemplo de CLASS', compiler('exec', ROOT/'examples/poo/pessoa.akdl')[:2], (0, 'Rua das Flores, 20, TARDE\n'))
+group('erros de CLASS')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)
