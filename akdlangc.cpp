@@ -315,6 +315,9 @@ struct Compiler: Libraries {
  map<string,Ty> enumTypes;
  // A STRUCT value is a run of consecutive words, with nested ones in line.
  enum class Access { Private, Protected, Public };
+ struct ClassSlot {Ty ty; Access access; size_t literal; int index; bool constant;};
+ map<string,ClassSlot> classSlots;
+ Ty lexicalClass=I;
  struct Field { string name; Ty ty; int offset; size_t typeAt; Access access=Access::Public; };
  // In a CLASS, fields and words are only its own. The block of the base comes
  // before start, which counts 8 bytes at a time from the end of the descriptor
@@ -480,9 +483,7 @@ struct Compiler: Libraries {
  // Check the lexical caller against the declaring class before generating code.
  void checkAccess(Ty owner,Access access,const string& name,size_t at){
   if(access==Access::Public)return;
-  auto self=vars.find("this");
-  if(self!=vars.end() && (self->second.ty==owner ||
-     (access==Access::Protected && derives(self->second.ty,owner))))return;
+  if(lexicalClass==owner||(access==Access::Protected&&derives(lexicalClass,owner)))return;
   classErrAt(at,{"acesso negado a membro {0}: {1}.{2}",
     {access==Access::Private?"PRIVATE":"PROTECTED",record(owner).name,name}});
  }
@@ -490,6 +491,7 @@ struct Compiler: Libraries {
   for(;;ty=record(ty).base){
    auto found=funcs.find(record(ty).name+"."+name);
    if(found!=funcs.end()){
+    if(!found->second.method)return nullptr;
     checkAccess(ty,methods.at(methodNames.at(found->first)).access,name,at);
     return &found->second;
    }
@@ -669,7 +671,7 @@ struct Compiler: Libraries {
  // name in funcs is Classe.Fcc_NOME, or Classe.Classe for the constructor. Its
  // types are read after every declaration, so they can come later in the file.
  // modifier is VIRT, OVRD, ABSTRACT or empty.
- struct Method { size_t start,at; string name,type; bool constructor; string modifier; bool final; int slot; Access access; }; // start is that of the CLASS
+ struct Method { size_t start,at; string name,type; bool constructor; string modifier; bool final; int slot; Access access; bool shared=false; }; // start is that of the CLASS
  vector<Method> methods;
  map<size_t,size_t> methodAt; // by its first token
  map<string,size_t> methodNames;
@@ -811,6 +813,33 @@ struct Compiler: Libraries {
     if(is("PROTECTED"))access=Access::Protected;
     ++p;
    }
+   const bool shared=visible&&is("STATIC")&&!functionToken(p+1)&&t[p+1].s.rfind("$",0)!=0&&take("STATIC");
+   const bool constant=visible&&!functionToken(p+2)&&take("CONST");
+   if(constant||(shared&&!functionToken(p+1))){
+    size_t at=p;
+    const Ty* later=isType()?nullptr:instanceName();
+    Ty ty=later?*later:type();
+    if(later)++p;
+    if(isStruct(ty)||isFback(ty)||ty==H)errAt(at,{"CONST requer Int, Float, Double, Bool, Char, Str ou ENUM, recebido {0}",{tyName(ty)}});
+    string name=typedIdent(ty);
+    string key=record.name+"."+name;
+    if(classSlots.count(key)||any_of(record.fields.begin(),record.fields.end(),[&](const Field& f){return f.name==name;}))
+     errAt(p-1,{texts.repeated,{name}});
+    if(classSlots.size()>=8192)err(texts.limit);
+    size_t literal=string::npos;
+    if(constant||is("=")){
+     need("=");
+     literal=p;
+     if(!numeric(ty)&&ty!=BOOL&&ty!=CHAR&&ty!=S&&!isEnum(ty))
+      errAt(at,{"CONST requer Int, Float, Double, Bool, Char, Str ou ENUM, recebido {0}",{tyName(ty)}});
+     if(is("+")||is("-"))++p;
+     if(is("<EOF>"))err("tipo esperado");
+     ++p;
+    }
+    need(";");
+    classSlots.emplace(key,ClassSlot{ty,access,literal,int(classSlots.size()),constant});
+    continue;
+   }
    const vector<size_t> before=modifierWords(record.name);
    if(is("<EOF>"))classOpen(start);
    if(!before.empty()&&is("PUBLIC"))err({"combinacao invalida de modificadores: {0}",{spelled(before)+" PUBLIC"}});
@@ -822,15 +851,21 @@ struct Compiler: Libraries {
     errAt(p+1,{"combinacao invalida de modificadores: {0}",{spelled(before)+(before.empty()?"":" ")+t[p].s+" "+t[p+1].s}});
    if(!isType()&&!instanceName())rejectObjectWords();
    if(!before.empty()&&(constructor||(!function&&!functionToken(p))))errAt(before[0],{"{0} apenas em metodo de CLASS",{t[before[0]].s}});
-   if(function){methodDeclaration(record,start,visible,access,constructor,result,before);continue;}
+   if(function){
+    if(shared&&!before.empty())err({"combinacao invalida de modificadores: {0}",{"STATIC "+spelled(before)}});
+    methodDeclaration(record,start,visible,access,constructor,result,before);
+    methods.back().shared=shared;
+    continue;
+   }
    if(!visible)err("atributo de CLASS exige PUBLIC, PRIVATE ou PROTECTED");
    fieldDeclaration(record,false,true,texts);
+   if(classSlots.count(record.name+"."+record.fields.back().name))errAt(p-2,{texts.repeated,{record.fields.back().name}});
    record.fields.back().access=access;
   }
   need("::");
   if(contract)need("EINTF");
   else if(!take("ECLASS")){rejectObjectWords();classOpen(start);}
-  if(record.fields.empty()&&!isClass(record.base)&&(methods.empty()||methods.back().start!=start))errAt(start,"CLASS exige ao menos um atributo, metodo ou construtor");
+  if(record.fields.empty()&&none_of(classSlots.begin(),classSlots.end(),[&](auto& x){return x.first.rfind(record.name+".",0)==0;})&&!isClass(record.base)&&(methods.empty()||methods.back().start!=start))errAt(start,"CLASS exige ao menos um atributo, metodo ou construtor");
   if(!record.abstract)for(size_t i:record.table)if(methods[i].modifier=="ABSTRACT")
    errAt(start,{"CLASS {0} precisa de OVRD para o metodo ABSTRACT de {1}: {2}",{record.name,methods[i].type,methods[i].name.substr(methods[i].type.size()+1)}});
   const Ty ty=classNames.at(record.name);
@@ -1678,8 +1713,47 @@ struct Compiler: Libraries {
   rdi();a.emit({0x48,0x8d,0x35});a.rel(l); // rsi=table
   rt(AK_ENUM_STR);
  }
+ bool classAccess(){return !t[p].literal&&classTypes.count(t[p].s)&&is(".",1);}
+ void staticAddress(int i){a.emit({0x48,0xb8});a.address(AK_CLASS_STATICS);a.emit({0x48,0x05});a.u32(8*i);}
+ Ty staticMember(bool instruction){
+  const Ty owner=type();
+  need(".");
+  const size_t at=p;
+  const string name=t[p].s,key=record(owner).name+"."+name;
+  if(functionToken(p)){
+   const auto m=methodNames.find(key);
+   if(m==methodNames.end()||!methods[m->second].shared)classErr({"metodo inexistente em {0}: {1}",{record(owner).name,name}});
+   checkAccess(owner,methods[m->second].access,name,at);
+   const Func& f=funcs.at(key);
+   if(!instruction&&f.ty==VOID_RETURN)err("chamada VOID sem valor: use como instrucao");
+   ++p;need("(");userCall(f);return f.ty;
+  }
+  auto it=classSlots.find(key);
+  if(it==classSlots.end()||t[p].literal)classErr({"atributo inexistente em {0}: {1}",{record(owner).name,name}});
+  const ClassSlot& slot=it->second;
+  checkAccess(owner,slot.access,name,p++);
+  if(instruction){
+   if(slot.constant)errAt(at,{"CONST nao pode ser alterada: {0}",{name}});
+   need("=");size_t start=p;Ty from=expr();convert(from,slot.ty,start);
+   a.emit({0x50});staticAddress(slot.index);a.emit({0x59,0x48,0x89,0x08});
+  }else{staticAddress(slot.index);deref();clean();}
+  return slot.ty;
+ }
+ void initializeStatics(){
+  if(classSlots.empty())return;
+  a.emit({0x48,0xb8});a.address(AK_STATIC_COUNT);a.emit({0x48,0xc7,0x00});a.u32(classSlots.size());
+  for(auto& pair:classSlots){
+   const auto& slot=pair.second;
+   if(slot.literal==string::npos)continue;
+   size_t saved=p;p=slot.literal;
+   constantValue(Var{0,slot.ty});
+   p=saved;
+   a.emit({0x50});staticAddress(slot.index);a.emit({0x59,0x48,0x89,0x08});
+  }
+ }
  bool statement=false; // the call being compiled is a whole statement
  Ty primary(){const bool statement=this->statement;this->statement=false;clean();rejectRef();
+  if(classAccess())return staticMember(false);
   if(take("NEW"))return creation();
   if(superAhead()){
    const size_t at=++p+1;
@@ -2111,6 +2185,7 @@ struct Compiler: Libraries {
   }
   if(is("SUPER")&&is("(",1)&&(derivedConstructor()||!isType())){superCall();need(";");return false;}
   if(superAhead()){++p;superMethod();need(";");return false;}
+  if(classAccess()){staticMember(true);need(";");return false;}
   if(methodAhead()){methodCall(field(variable(varIdent())));need(";");return false;}
   if(isType()||varToken()){assignment(false,true);need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
@@ -2192,7 +2267,7 @@ struct Compiler: Libraries {
     for(size_t j:implementers){
      auto& target=classes[j];
      const Method* impl=declaredMethod(Ty(CLASS+j),name);
-     if(!impl||impl->access!=Access::Public)
+     if(!impl||impl->shared||impl->access!=Access::Public)
       classErrAt(origin.at(target.name),{"{0} exige metodo publico para {1}",{target.name,method.name}});
      const Func& f=funcs.at(impl->name);
      if(f.ty!=signature.ty||!equal(f.args.begin()+1,f.args.end(),signature.args.begin()+1,signature.args.end()))
@@ -2211,7 +2286,8 @@ struct Compiler: Libraries {
     const Ty ty=m.constructor||take("VOID")?VOID_RETURN:type();
     ++p;
     Func f{a.label(),ty,{classTypes.at(m.type)},m.at,{m.at}};
-    f.method=true;f.slot=m.slot;f.abstract=m.modifier=="ABSTRACT";
+    if(m.shared){f.args.clear();f.argAt.clear();}
+    f.method=!m.shared;f.slot=m.slot;f.abstract=m.modifier=="ABSTRACT";
     parameters(f.args,f.argAt,f.abstract);need(f.abstract?";":"::");
     if(m.modifier=="OVRD"){
      const string name=m.name.substr(m.type.size()+1);
@@ -2366,7 +2442,8 @@ struct Compiler: Libraries {
   const auto method=methodAt.find(p);const Method* m=method==methodAt.end()?nullptr:&methods[method->second];
   constructing=m&&m->constructor;
   retTy=constructing?VOID_RETURN:returnType();const string s=t[p++].s;functionName=m?m->name:s;auto& f=funcs.at(functionName);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");
-  if(m)params.push_back(declareParameter("this",f.args[0],m->at));
+  lexicalClass=m?classTypes.at(m->type):I;
+  if(m&&!m->shared)params.push_back(declareParameter("this",f.args[0],m->at));
   if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");if(is("=")){nativeFunction(f,start);return;}need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
   int at=0; // word of the argument, counted from the first one
   for(size_t i=0;i<params.size();at+=words(f.args[i++])){
@@ -2534,7 +2611,7 @@ struct Compiler: Libraries {
    m.source=a.label();
    a.data.push_back({m.source,(m.imported?m.path:sourceName)+'\0'});
   }
-  if(program&&funcs.count("Fcc_MAIN")){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();a.jmp(funcs.at("Fcc_MAIN").label);}
+  if(program&&funcs.count("Fcc_MAIN")){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();initializeStatics();a.jmp(funcs.at("Fcc_MAIN").label);}
   for(Module* m:order){enter(*m);for(auto& own:methods)if(t[own.at].module==m&&own.modifier!="ABSTRACT"){p=own.at;function();}p=m->functions;while(!atEnd())function();}
   if(!program&&!editor)errAt(main.libraryAt,"LIB nao e um programa: use IMPORT_LIB em um arquivo com Fcc_MAIN");
   // A statement with an error took back the labels of its descriptors.

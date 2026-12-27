@@ -81,6 +81,7 @@ static int gc_stress;
 #define NUMERICAL_DEPTH 32
 static uintptr_t system_inputs[NUMERICAL_DEPTH];
 uintptr_t ak_stack_top;
+uint64_t ak_class_statics[8192], ak_static_count;
 uint64_t ak_gc_pending;
 static void gc_destroy(GcObject *o);
 static void *gc_alloc(size_t n,unsigned kind){
@@ -121,6 +122,7 @@ static void gc_collect(uintptr_t low){
  for(size_t i=0;i<NUMERICAL_DEPTH;i++)if(system_inputs[i])gc_mark(system_inputs[i]);
  /* Scan active frames (including native AKFLUX bridges), including pushed expression operands. */
  for(uintptr_t p=low;p<ak_stack_top;p+=sizeof(uintptr_t)){uintptr_t v;memcpy(&v,(const void*)p,sizeof v);gc_mark(v);}
+ for(size_t i=0;i<ak_static_count;i++)gc_mark(ak_class_statics[i]);
  gc_trace();gc_live_kept=0;
  size_t keep=0;for(size_t i=0;i<gc_count;i++){GcObject*o=&gc_objects[i];if(o->mark){o->mark=0;gc_live_kept+=o->kind==GC_LIVE;gc_objects[keep++]=*o;}else gc_destroy(o);}
  gc_count=keep;gc_cycles++;gc_debt=gc_new=0;ak_gc_pending=0;

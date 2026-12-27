@@ -1,0 +1,14 @@
+CLASS Sequencia ::
+    PRIVATE STATIC Int $VR_ATUAL = 0;
+    PUBLIC CONST Int $VR_PASSO = 2;
+
+    PUBLIC STATIC Int Fcc_PROXIMO() ::
+        Sequencia.$VR_ATUAL = Sequencia.$VR_ATUAL + Sequencia.$VR_PASSO;
+        ret Sequencia.$VR_ATUAL;
+    ::EFcc
+::ECLASS
+
+Int Fcc_MAIN() ::
+    Psh >> Sequencia.Fcc_PROXIMO() >> Sequencia.Fcc_PROXIMO() \L;
+    ret 0;
+::EFcc
