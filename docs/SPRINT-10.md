@@ -72,7 +72,7 @@ O pacote tem 1,5 MB, e o compilador, 5,4 MB. Dois builds do mesmo commit, em pas
 - [x] Licença do projeto: Apache 2.0 com a exceção do LLVM.
 - [x] Titular do copyright: Thiago Alan.
 - [x] Política de revisão. Vale a partir do PR 69. Os PRs 60 a 68 não tiveram revisão cruzada por IA registrada.
-- [x] Ícones oficiais: `akade-alpha.png` para a extensão e `akade-file.png` para os arquivos `.akdl` e `.akd`.
+- [x] Ícones oficiais: `akade-alpha.png` para a extensão e `akade-file.png` para os arquivos `.akdl`.
 - [ ] Logotipo oficial.
 - [ ] Nome e e-mail do mantenedor do pacote, conta no Launchpad e nome do publicador da extensão.
 - [x] Traduções aceitas como estão na Alpha. A revisão por falantes nativos fica para a Beta.
