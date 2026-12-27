@@ -12,6 +12,7 @@ uint64_t ak_jacobi(uint64_t,uint64_t,uint64_t,uint64_t,int64_t),ak_gaussseidel(u
 uint64_t ak_interplin(uint64_t,uint64_t,uint64_t),ak_lagrange(uint64_t,uint64_t,uint64_t);
 Tagged ak_mat_tagged(uint64_t,uint64_t,uint64_t),ak_sci_tagged(uint64_t,uint64_t,uint64_t,uint64_t),ak_interplin_tagged(uint64_t,uint64_t,uint64_t),ak_lagrange_tagged(uint64_t,uint64_t,uint64_t);
 uint64_t ak_live_new(const unsigned char*);void ak_live_null(const char*);
+uint64_t ak_object_new(const unsigned char*);void ak_object_null(const char*);
 void ak_array_new(int64_t,int64_t,uintptr_t,uint64_t*,uint64_t);
 WRAP(void*,malloc,NULL,(size_t n),n)
 WRAP(void*,calloc,NULL,(size_t n,size_t k),n,k)
@@ -61,6 +62,21 @@ static void memory(void){
  WORKS(uint64_t a[8]={0};for(int i=0;i<4;i++){ak_array_new(5000000,1,(uintptr_t)roots,a,0);CHECK(a[1]==5000000&&a[2]==1&&!a[3]);}); // collects the previous one
  STOPS("limite de objetos AKMAG/AKCOMPLEX excedido",for(int i=0;i<=8192;i++)GMP("7"));
  done("memoria e coletor");
+}
+// Objects of a CLASS share the limit of LIVE STRUCT. The descriptor is the same.
+static void objects(void){
+ static const uint64_t big[]={1000000,0},one[]={1,1,0};
+ #define OBJECT(type) ak_object_new((const unsigned char*)type)
+ STOPS("limite de memoria de objetos excedido",for(;;)OBJECT(big));
+ STOPS("limite de memoria de objetos excedido",for(int i=0;i<7;i++)ak_live_new((const unsigned char*)big);OBJECT(big));
+ STOPS("limite de memoria LIVE STRUCT excedido",for(int i=0;i<7;i++)OBJECT(big);ak_live_new((const unsigned char*)big));
+ STOPS("memoria GC insuficiente",fault(calloc,1,ENOMEM);OBJECT(one));
+ STOPS("acesso a atributo de objeto NULL: $VR_A",ak_object_null("$VR_A"));
+ WORKS( // an abandoned object gives its memory back, and a cycle too
+  for(int i=0;i<100;i++){uint64_t x=OBJECT(big);((uint64_t*)(uintptr_t)x)[1]=x;collect();}
+  for(int i=0;i<100;i++){uint64_t x=OBJECT(one);((uint64_t*)(uintptr_t)x)[1]=x;}
+  roots[0]=OBJECT(one);collect();CHECK(((uint64_t*)(uintptr_t)roots[0])[0]==(uintptr_t)one));
+ done("objetos de CLASS");
 }
 // The marks of lost precision live outside the matrices and share their limit.
 static void marks(void){
@@ -437,6 +453,6 @@ static void algebra(void){
  done("AKTRIX, LU e interpolacao");
 }
 int __wrap_main(void){
- memory();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();
+ memory();objects();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();
  return failures!=0;
 }

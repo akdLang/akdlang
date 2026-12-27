@@ -740,11 +740,10 @@ R499	%s 的结果不是有限值
 R500	缺少系统组件: %.*s；请安装软件包 %s
 R501	%.*s 的版本不兼容: 缺少 %s
 C240	测试与质量报告
-C242	CLASS 类型暂不能用于变量、属性、参数、返回值或 DEFINITION: {0}
 C243	此版本暂不支持 {0}
 C244	PUBLIC 只能用于 CLASS 属性的开头
 C245	拼写无效: {0}；请使用 {1}
-C246	CLASS 属性需要 Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT 或 LIVE STRUCT，实际为 {0}
+C246	CLASS 属性需要 Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT 或 CLASS，实际为 {0}
 C247	CLASS 属性重复: {0}
 C248	CLASS 属性不能是数组
 C249	CLASS 属性不能有初始值
@@ -756,6 +755,17 @@ C254	暂不支持 CLASS 方法: {0}
 C255	CLASS 属性需要 PUBLIC
 C256	CLASS 至少需要一个属性
 C257	CLASS 内不允许声明: {0}
+C258	CLASS 名称不是值: {0}；请用 NEW 创建对象
+C259	CLASS 必须在此使用之前声明: {0}
+C260	{0} 中不存在属性: {1}
+C261	访问属性需要变量
+C262	NEW 需要 CLASS，实际为 {0}
+C263	NEW 需要括号: NEW {0}()
+C264	NEW 尚不接受参数: {0}
+C265	Psh 不输出 CLASS 的对象: {0}
+C266	NEW 创建的对象必须保存: {0}
 R502	文本无效或过长
 R503	测试用例数量超过限制
 R504	测试用例名称重复
+R505	超过对象内存上限
+R506	访问了值为 NULL 的对象的属性: %.255s

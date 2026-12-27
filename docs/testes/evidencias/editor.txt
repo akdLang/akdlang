@@ -190,3 +190,20 @@ PASS: ECLASS delimiter
 PASS: CLASS symbols completion and hover
 PASS: CLASS syntax highlighting
 PASS akdLang class
+PASS: OBJECT valid
+PASS: OBJECT unknown attribute
+PASS: OBJECT printed
+PASS: OBJECT of a type that is not a class
+PASS: OBJECT without parentheses
+PASS: OBJECT with arguments
+PASS: OBJECT not stored
+PASS: OBJECT without NEW
+PASS: OBJECT attribute of NEW
+PASS: OBJECT spelling
+PASS: OBJECT to Int
+PASS: OBJECT semicolon
+PASS: OBJECT NEW as a DEFINITION name
+PASS: OBJECT NEW syntax highlighting
+PASS: OBJECT attribute completion and navigation
+PASS: OBJECT reference in native debug preview
+PASS akdLang object

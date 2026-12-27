@@ -257,6 +257,17 @@
     ],
     "description": "Classe com atributos públicos, antes das funções"
   },
+  "akdLang object": {
+    "prefix": [
+      "new",
+      "NEW"
+    ],
+    "body": [
+      "${1:Pessoa} \\$VR_${2:P} = NEW ${1}();",
+      "$0"
+    ],
+    "description": "Objeto de uma classe já declarada"
+  },
   "akdLang assert": {
     "prefix": [
       "assert",

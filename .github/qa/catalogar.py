@@ -30,12 +30,16 @@ SCENARIOS = {
     443: ('Bibliotecas', 'falhas de rede, bancos, criptografia e componentes'), 444: ('Compilador', 'programas inválidos, arquivos e falta de memória'),
     445: ('AKMATH', 'arredondamento com casas decimais'), 446: ('Idiomas e comando', 'catálogos, escolha do idioma, mensagens, exec e códigos de saída'),
     448: ('CLASS', 'declarações aceitas'), 449: ('CLASS', 'declarações recusadas, com arquivo e linha'), 450: ('CLASS', 'recursos de orientação a objetos fora da POO-01'),
-    451: ('CLASS', 'nomes entre arquivos importados'), 452: ('Editor', 'CLASS em diagnósticos, sugestões, realce e snippet'), 453: ('Idiomas', 'mensagens de CLASS nos sete idiomas')}
+    451: ('CLASS', 'nomes entre arquivos importados'), 452: ('Editor', 'CLASS em diagnósticos, sugestões, realce e snippet'), 453: ('Idiomas', 'mensagens de CLASS nos sete idiomas'),
+    454: ('Objetos', 'criação com NEW'), 455: ('Objetos', 'leitura e escrita de atributos, com marcas de underflow'), 456: ('Objetos', 'isolamento entre instâncias'),
+    457: ('Objetos', 'identidade e referências compartilhadas'), 458: ('Objetos', 'referências nulas'), 459: ('Objetos', 'tipos incompatíveis e usos recusados'),
+    460: ('Objetos', 'coletor de memória'), 461: ('Objetos', 'classes de arquivos importados'), 462: ('Editor', 'objetos em diagnósticos, sugestões, realce, snippet e depurador'),
+    463: ('Objetos', 'tamanho, marcas, ciclos e limite no runtime'), 464: ('Idiomas', 'mensagens de objetos nos sete idiomas'), 465: ('Objetos', 'contadores do coletor, ciclos abandonados e limites de memória')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
 FAILURES = {440: ['qa/test-falhas.c'], 441: ['qa/test-falhas-bibliotecas.c'], 442: ['qa/test-falhas-ciencia.c'], 443: ['qa/test-falhas-nativas.c'], 444: ['qa/test-comando.py', 'qa/test-falhas-compilador.cpp']}
-RUN = {'ampliada': 'python3 qa/suite.py --seed 20261215', 'editor': 'node qa/test-tools.js ./akdlangc', 'sanitizers': './testar-memoria-sanitizada.sh'}
+RUN = {'ampliada': 'python3 qa/suite.py --seed 20261215', 'memoria': 'python3 qa/test-memory.py', 'editor': 'node qa/test-tools.js ./akdlangc', 'sanitizers': './testar-memoria-sanitizada.sh'}
 
 
 def fence(text, language=''):
@@ -94,11 +98,43 @@ def suite_card(record):
     return text, expected(case), got, exact
 
 
+def memory_card(record):
+    kw, stress = record['kw'], record['mode'] == 'stress'
+    text = f'`stdin = ""`, pois os dados estão no programa. Sem arquivos auxiliares.\n\n{fence(record["source"], "akdl")}'
+    if stress:
+        text += '\n\n`AKDLANG_GC_STRESS=1`.'
+    for key, unit, name in (('limit', 'MiB', 'Memória'), ('stack', 'KiB', 'Pilha')):
+        if key in kw:
+            text += f'\n\n{name} limitada a {kw[key]} {unit}.'
+    if 'error' in kw:
+        wanted = [f'Código 2, stderr com `{kw["error"]}`']
+    else:
+        wanted = [f'Código 0, stdout {quoted(record["out"])}']
+        if 'objects' in kw:
+            wanted.append(f'{kw["objects"]} objetos alocados' + (f' e {kw["alive"]} vivo no fim' if stress else ''))
+        if 'reclaimed' in kw:
+            wanted.append(f'ao menos {kw["reclaimed"]} objetos recolhidos')
+        if kw.get('noalloc'):
+            wanted.append('nenhum objeto no heap')
+        wanted[-1] += '. Todo objeto alocado é recolhido ou continua contado'
+    got = f'Código {record["code"]}, stdout {quoted(record["stdout"])}, stderr {quoted(record["stderr"])}.'
+    return text, ', '.join(wanted)+'.', got, 'Comparação exata das asserções.'
+
+
+def memory_line(name):
+    """The line of a scenario, or of its row in the list of abandoned objects."""
+    lines = Path('qa/test-memory.py').read_text().splitlines()
+    prefix = 'objeto_abandono_'
+    begin = next(i for i, x in enumerate(lines) if x.startswith('# Objects of a CLASS'))
+    key = f"('{name.removeprefix(prefix)}'"
+    return f'qa/test-memory.py#L{next(i for i, x in enumerate(lines) if i > begin and key in x)+1}'
+
+
 def suite_line(group, name):
     """Where the test is: its name in the module of the group, or the group."""
     for file in sorted(Path('qa').rglob('*.py')):
         lines = file.read_text().splitlines()
-        starts = [i for i, x in enumerate(lines) if re.search(rf"\(case, {group},|'(?:LIB|CLASS){group}'|check\({group},", x)]
+        starts = [i for i, x in enumerate(lines) if re.search(rf"\(case, {group},|'(?:LIB|CLASS){group}'|(?:check|rows)\({group},", x)]
         if starts:
             found = [i for i, x in enumerate(lines) if i >= starts[0] and f"'{name}'" in x]
             return f'{file}#L{(found or starts)[0]+1}'
@@ -117,7 +153,7 @@ def block(file, label, start):
 
 def editor_class(name):
     """A check of CLASS in the editor: one row, one pass() or one snippet."""
-    if name == 'akdLang class':
+    if name.startswith('akdLang '):
         file = Path('qa/snippets/akdlang.json')
         at = next(i for i, x in enumerate(file.read_text().splitlines()) if f'"{name}"' in x)
         return f'{file}#L{at+1}', json.dumps(json.loads(file.read_text())[name], ensure_ascii=False, indent=2)
@@ -125,7 +161,7 @@ def editor_class(name):
         lines = Path(file).read_text().splitlines()
         row = next((i for i, x in enumerate(lines) if x.startswith(f" ['{name}',")), None)
         if row is not None:
-            shared = next(x for x in lines if x.startswith('const pessoa='))
+            shared = '\n'.join(x for x in lines if x.startswith(('const pessoa=', 'const ana=')))
             return f'{file}#L{row+1}', shared+'\n'+lines[row]
         if any(f"pass('{name}')" in x for x in lines):
             return block(Path(file), f"pass('{name}')", start)
@@ -144,6 +180,7 @@ def failure(label):
 
 groups = {}
 suite = {'PASS: '+r['case']['cat']+'/'+r['case']['name']: r for r in map(json.loads, (out/'suite.jsonl').read_text().splitlines())}
+memory = {f"PASS {r['name']} [{r['mode']}]": r for r in map(json.loads, (out/'test-memory.jsonl').read_text().splitlines())}
 for log in RUN:
     known = Counter(x for x in (proof/(log+'.txt')).read_text().splitlines() if x.startswith('PASS'))
     for label in (out/(log+'.log')).read_text().splitlines():
@@ -154,14 +191,20 @@ for log in RUN:
             continue
         if log == 'ampliada':
             number = int(re.match(r'PASS: (?:LIB|CLASS)(\d+)/', label)[1])
+        elif log == 'memoria':
+            number = 465
         elif 'FALHAS textos de terceiros' in label:
             number = 446
         elif label.startswith('PASS FALHAS '):
-            number = failure(label)[0]
+            number = 463 if 'objetos de CLASS' in label else failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
-            number = 453 if 'CLASS' in label else 446
+            number = 453 if 'CLASS' in label else 464 if 'objetos' in label else 446
         elif log == 'editor' and re.search(r'\bE?CLASS |akdLang class$', label):
             number = 452
+        elif log == 'editor' and re.search(r'\bOBJECT |akdLang object$', label):
+            number = 462
+        elif label.startswith('PASS CLASS463 '):
+            number = 463
         else:
             number = 439 if log == 'sanitizers' else 437 if 'MODULES' in label else 438
         groups.setdefault(number, []).append((log, label))
@@ -191,8 +234,12 @@ for number in sorted(groups):
             record = suite[label]
             code = suite_line(number, short)
             given, wanted, got, margin = suite_card(record)
+        elif log == 'memoria':
+            record = memory[label]
+            code = memory_line(record['name'])
+            given, wanted, got, margin = memory_card(record)
         else:
-            if number == 452:
+            if number in (452, 462):
                 code, source = editor_class(short)
                 given = 'Trecho do teste:\n\n'+fence(source, 'js')
             elif log == 'editor':
@@ -208,6 +255,10 @@ for number in sorted(groups):
                 key = re.sub(r'^PASS IDIOMAS | \(\d+ verificacoes\)$', '', label)
                 code, source = block(file, f"group('{key}')", r'^group\(')
                 given = 'Trecho do teste, com o compilador instrumentado com ASan e UBSan:\n\n'+fence(source, 'python')
+            elif number == 463:
+                file = Path('qa/test-memory-sanitized.c')
+                code, source = block(file, label.removeprefix('PASS '), r'puts\(')
+                given = 'Trecho do teste, compilado com ASan e UBSan:\n\n'+fence(source, 'c')
             else:
                 file = Path('qa/test-libraries-sanitized.c')
                 key = short.removeprefix('LIBS ')
@@ -291,7 +342,7 @@ if drops:
 
 sums = proof/'SHA256SUMS'
 digests = dict(reversed(x.split('  ', 1)) for x in sums.read_text().splitlines())
-for name in ['ampliada.txt', 'editor.txt', 'sanitizers.txt', 'rastreabilidade.tsv', theme+'.jsonl']:
+for name in ['ampliada.txt', 'memoria.txt', 'editor.txt', 'sanitizers.txt', 'rastreabilidade.tsv', theme+'.jsonl']:
     digests[name] = hashlib.sha256((proof/name).read_bytes()).hexdigest()
 sums.write_text(''.join(f'{v}  {k}\n' for k, v in digests.items()))
 print(f'CT-{first} a CT-{last}: {total} verificações em {scenarios} cenários')

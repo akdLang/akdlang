@@ -740,11 +740,10 @@ R499	résultat %s non fini
 R500	composant du système absent : %.*s ; installez le paquet %s
 R501	version incompatible de %.*s : il manque %s
 C240	tests et rapports de qualité
-C242	le type CLASS n'est pas encore accepté dans une variable, un attribut, un paramètre, un retour ou DEFINITION : {0}
 C243	{0} n'est pas encore accepté dans cette version
 C244	PUBLIC uniquement au début d'un attribut de CLASS
 C245	graphie non valide : {0} ; utilisez {1}
-C246	un attribut de CLASS exige Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT ou LIVE STRUCT ; reçu {0}
+C246	un attribut de CLASS exige Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS ; reçu {0}
 C247	attribut de CLASS répété : {0}
 C248	un attribut de CLASS n'accepte pas de tableau
 C249	un attribut de CLASS n'accepte pas de valeur initiale
@@ -756,6 +755,17 @@ C254	la méthode de CLASS n'est pas encore acceptée : {0}
 C255	un attribut de CLASS exige PUBLIC
 C256	CLASS exige au moins un attribut
 C257	une déclaration à l'intérieur de CLASS n'est pas acceptée : {0}
+C258	le nom d'une CLASS n'est pas une valeur : {0} ; utilisez NEW pour créer l'objet
+C259	la CLASS doit être déclarée avant cet usage : {0}
+C260	attribut inexistant dans {0} : {1}
+C261	l'accès à un attribut exige une variable
+C262	NEW exige une CLASS ; reçu {0}
+C263	NEW exige des parenthèses : NEW {0}()
+C264	NEW n'accepte pas encore d'arguments : {0}
+C265	Psh n'affiche pas un objet de CLASS : {0}
+C266	l'objet créé par NEW doit être conservé : {0}
 R502	texte invalide ou trop long
 R503	limite de cas dépassée
 R504	nom de cas dupliqué
+R505	limite de mémoire des objets dépassée
+R506	accès à un attribut d'un objet NULL : %.255s

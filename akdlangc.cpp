@@ -239,6 +239,8 @@ struct Compiler: Libraries {
  static bool isStruct(Ty ty){return ty>=STRUCT&&ty<LIVE;}
  static bool isLive(Ty ty){return ty>=LIVE&&ty<CLASS;}
  static bool isClass(Ty ty){return ty>=CLASS&&ty<ARRAY;}
+ // One word, the address of a collected instance with fields, or 0.
+ static bool isInstance(Ty ty){return isLive(ty)||isClass(ty);}
  static bool isArray(Ty ty){return ty>=ARRAY&&ty<REF;}
  static bool isRef(Ty ty){return ty>=REF&&ty<FBACK;}
  static bool isFback(Ty ty){return ty>=FBACK;}
@@ -289,7 +291,7 @@ struct Compiler: Libraries {
     {Var next{v.off+8*field.offset,field.ty};next.ref=v.ref;describe(desc,name+"."+field.name,next);}
    return;
   }
-  desc+=name+" "+to_string(v.ref?v.ref:v.off)+" "+to_string(isOpaque(v.ty)?ENUM+3:isFback(v.ty)?ENUM+2:isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+" "+to_string(v.ref?v.off:-1)+"\n";
+  desc+=name+" "+to_string(v.ref?v.ref:v.off)+" "+to_string(isClass(v.ty)?ENUM+4:isOpaque(v.ty)?ENUM+3:isFback(v.ty)?ENUM+2:isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+" "+to_string(v.ref?v.off:-1)+"\n";
  }
 
  bool is(string_view s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string_view s){if(is(s)){p++;return true;}return false;}
@@ -313,11 +315,11 @@ struct Compiler: Libraries {
  vector<StructType> lives;
  map<string,Ty> liveNames;
  map<int,int> descriptors;
- // A CLASS is only declared for now: type() refuses its name, so no value of it
- // exists. The offsets count from its first attribute, as in a LIVE STRUCT.
+ // An object is an instance too, but only NEW creates it. classTypes has the
+ // declarations already read, and classNames also has those further ahead.
  vector<StructType> classes;
- map<string,Ty> classTypes;
- const StructType& record(Ty ty){return isLive(ty)?lives[ty-LIVE]:structs[ty-STRUCT];}
+ map<string,Ty> classTypes,classNames;
+ const StructType& record(Ty ty){return isClass(ty)?classes[ty-CLASS]:isLive(ty)?lives[ty-LIVE]:structs[ty-STRUCT];}
  // The names of the parameters only document the signature. A parameter of an
  // FBACK type is one word, the address of the function: the normal entry in
  // normal code, the tracked entry in tracked code. It never crosses from one to
@@ -325,9 +327,12 @@ struct Compiler: Libraries {
  struct FbackType { string name; Func sign; };
  vector<FbackType> fbacks;
  map<string,Ty> fbackTypes;
- void scanLive(){
+ void scanInstances(){
   for(size_t i=p;i+2<t.size()&&t[i+2].module==module;i++)
-   if(!t[i].literal&&t[i].s=="LIVE"&&!t[i+1].literal&&t[i+1].s=="STRUCT"&&!t[i+2].literal){
+   if(!t[i].literal&&t[i].s=="CLASS"&&!t[i+1].literal){
+    // classBody() checks the name, and tells the file in its errors.
+    if(classNames.emplace(t[i+1].s,Ty(CLASS+classes.size())).second)classes.push_back({t[i+1].s,{}});
+   }else if(!t[i].literal&&t[i].s=="LIVE"&&!t[i+1].literal&&t[i+1].s=="STRUCT"&&!t[i+2].literal){
     unique(i+2);
     if(liveNames.emplace(t[i+2].s,Ty(LIVE+lives.size())).second)lives.push_back({t[i+2].s,{}});
    }
@@ -429,8 +434,8 @@ struct Compiler: Libraries {
  bool isType(){return resolveType()!=nullptr;}
  void rejectRef(){if(is("REF"))err("REF apenas em parametro e no argumento correspondente");}
  // Every error of CLASS tells the file and the line.
- [[noreturn]] void classErr(const Message& s){throw SourceError(t.at(p),s,true,true);}
- [[noreturn]] void classAsType(){classErr({"tipo CLASS ainda nao e aceito em variavel, atributo, parametro, retorno ou DEFINITION: {0}",{t[p].s}});}
+ [[noreturn]] void classErrAt(size_t pos,const Message& s){throw SourceError(t.at(pos),s,true,true);}
+ [[noreturn]] void classErr(const Message& s){classErrAt(p,s);}
  // Whether the program declares the name at hand after one of these words, even
  // further ahead. The name of an FBACK comes after its result.
  bool declares(const set<string>& kinds,bool fback){
@@ -441,8 +446,8 @@ struct Compiler: Libraries {
  // Object orientation arrives in parts. The words of the next ones are not
  // reserved yet, so this runs only where the program is already wrong, and
  // never refuses a word that the program declared as a type or ENUM value.
- inline static const set<string> laterWords={"PRIVATE","PROTECTED","STATIC","VIRTUAL","ABSTRACT","OVERRIDE","FINAL","NEW","this","CONSTRUCTOR","EXTENDS","IMPLEMENTS","INTERFACE"};
- inline static const set<string> classWords={"CLASS","ECLASS","PUBLIC"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
+ inline static const set<string> laterWords={"PRIVATE","PROTECTED","STATIC","VIRTUAL","ABSTRACT","OVERRIDE","FINAL","this","CONSTRUCTOR","EXTENDS","IMPLEMENTS","INTERFACE"};
+ inline static const set<string> classWords={"CLASS","ECLASS","PUBLIC","NEW"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
  void rejectObjectWords(){
   if(enumValues.count(t[p].s)||declares({"DEFINITION","ENUM","STRUCT"},true))return;
   if(word(laterWords))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
@@ -451,8 +456,8 @@ struct Compiler: Libraries {
   string upper=t[p].s;
   for(char& c:upper)c=toupper((unsigned char)c);
   if(upper!=t[p].s&&classWords.count(upper))classErr({"grafia invalida: {0}; use {1}",{t[p].s,upper}});
-  // A CLASS used before its declaration, or inside it.
-  if(declares({"CLASS"},false))classAsType();
+  if(classTypes.count(t[p].s))classErr({"nome de CLASS nao e um valor: {0}; use NEW para criar o objeto",{t[p].s}});
+  if(declares({"CLASS"},false))classErr({"CLASS precisa ser declarada antes deste uso: {0}",{t[p].s}});
  }
  Ty type(bool fback=false){
   if(is("VOID"))err("VOID apenas como retorno de funcao");
@@ -460,7 +465,6 @@ struct Compiler: Libraries {
   const Ty* ty=resolveType();
   if(!ty){typeElsewhere();rejectObjectWords();err("tipo esperado");}
   require(p);
-  if(isClass(*ty))classAsType();
   if(isFback(*ty)&&!fback)err("FBACK apenas como tipo de parametro");
   ++p;
   return *ty;
@@ -470,7 +474,7 @@ struct Compiler: Libraries {
  }
  // The spelling shared by types, ENUM values and libraries.
  bool validName(){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","CLASS","ECLASS","PUBLIC","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","CLASS","ECLASS","PUBLIC","NEW","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION"};
   const string& name=t[p].s;
   return !t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos && !isType() && !reserved.count(name) && name.rfind("Fcc_",0)!=0;
@@ -513,13 +517,22 @@ struct Compiler: Libraries {
  }
  // One field, from its type to the semicolon, for STRUCT and CLASS.
  struct FieldTexts{const char *type,*repeated,*array,*initial,*limit;};
- void fieldDeclaration(StructType& record,bool live,const FieldTexts& texts){
+ // A LIVE STRUCT or CLASS of this file, declared before or after this point.
+ const Ty* instanceName(){
+  if(t[p].literal)return nullptr;
+  for(auto* names:{&liveNames,&classNames}){
+   auto found=names->find(t[p].s);
+   if(found!=names->end())return &found->second;
+  }
+  return nullptr;
+ }
+ void fieldDeclaration(StructType& record,bool live,bool object,const FieldTexts& texts){
   size_t at=p;
-  auto later=t[p].literal?liveNames.end():liveNames.find(t[p].s);
+  const Ty* later=isType()?nullptr:instanceName();
   Ty ty;
-  if(!isType()&&later!=liveNames.end()){ty=later->second;++p;}
+  if(later){ty=*later;++p;}
   else ty=type();
-  if(!isLive(ty)&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
+  if(!isLive(ty)&&!(object&&isClass(ty))&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
    errAt(at,{texts.type,{displayType(ty,at)}});
   string name=typedIdent(ty);
   for(auto& field:record.fields)if(field.name==name)errAt(p-1,{texts.repeated,{name}});
@@ -540,7 +553,7 @@ struct Compiler: Libraries {
    "campo de STRUCT repetido: {0}","campo de STRUCT nao aceita array","campo de STRUCT nao aceita valor inicial","limite de 8192 campos por STRUCT excedido"};
   while(!is("::")){
    if(!live&&is(record.name))err({"campo de STRUCT requer tipo ja declarado: {0}",{record.name}});
-   fieldDeclaration(record,live,texts);
+   fieldDeclaration(record,live,false,texts);
   }
   if(record.fields.empty())err("STRUCT exige ao menos um campo");
   need("::");need("ESTRUCT");
@@ -570,7 +583,7 @@ struct Compiler: Libraries {
  }
  [[noreturn]] void classOpen(size_t start){errAt(start,{"CLASS sem fechamento: {0}; esperado ::ECLASS",{t[start].s}});}
  void classBody(){
-  const FieldTexts texts={"atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT ou LIVE STRUCT, recebido {0}",
+  const FieldTexts texts={"atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}",
    "atributo de CLASS repetido: {0}","atributo de CLASS nao aceita array","atributo de CLASS nao aceita valor inicial","limite de 8192 atributos por CLASS excedido"};
   unique(p);
   if(classTypes.count(t[p].s))err({"CLASS duplicada: {0}",{t[p].s}});
@@ -586,16 +599,17 @@ struct Compiler: Libraries {
    if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
    if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
    if(is(record.name)&&is("(",1))err({"construtor de CLASS ainda nao e aceito: {0}",{record.name}});
-   if(!isType()&&!liveNames.count(t[p].s))rejectObjectWords();
+   if(!isType()&&!instanceName())rejectObjectWords();
    if(function)errAt(p+1,{"metodo de CLASS ainda nao e aceito: {0}",{t[p+1].s}});
    if(!visible)err("atributo de CLASS exige PUBLIC");
-   fieldDeclaration(record,false,texts);
+   fieldDeclaration(record,false,true,texts);
   }
   need("::");
   if(!take("ECLASS")){rejectObjectWords();classOpen(start);}
   if(record.fields.empty())errAt(start,"CLASS exige ao menos um atributo");
-  classTypes.emplace(record.name,Ty(CLASS+classes.size()));
-  classes.push_back(record);
+  const Ty ty=classNames.at(record.name);
+  classTypes.emplace(record.name,ty);
+  classes[ty-CLASS]=record;
  }
  // FBACK Tipo Nome(parametros); with the parameters written as in a function.
  void fbackDeclaration(){
@@ -652,23 +666,25 @@ struct Compiler: Libraries {
   return v;
  }
  // Follow .campo from a variable. The offset is known at compile time, except
- // that each LIVE STRUCT on the way is loaded and checked, and stays in RAX.
+ // that each instance on the way is loaded and checked, and stays in RAX.
  Var field(Var v){
   while(is(".")){
-   if(!isStruct(v.ty)&&!isLive(v.ty))err({"acesso a campo requer STRUCT, recebido {0}",{(v.array()?"array":tyName(v.ty))}});
+   if(!isStruct(v.ty)&&!isInstance(v.ty))err({"acesso a campo requer STRUCT, recebido {0}",{(v.array()?"array":tyName(v.ty))}});
    ++p;
    string name=varToken()?varIdent():ident("$VR_");
    const StructType& type=record(v.ty);
    auto found=find_if(type.fields.begin(),type.fields.end(),[&](const Field& f){return f.name==name;});
+   if(found==type.fields.end()&&isClass(v.ty))classErrAt(p-1,{"atributo inexistente em {0}: {1}",{type.name,name}});
    if(found==type.fields.end())errAt(p-1,{"campo inexistente em {0}: {1}",{type.name,name}});
    Var next{v.off+8*found->offset,found->ty,0,found->typeAt};
-   if(isLive(v.ty)){
+   if(isInstance(v.ty)){
     loadSlot(v);
     int ok=a.label();
     a.test();a.jnz(ok);
-    strlit(name);rdi();rt(AK_LIVE_NULL);
+    strlit(name);rdi();rt(isClass(v.ty)?AK_OBJECT_NULL:AK_LIVE_NULL);
     a.mark(ok);
-    // Descriptor, words, then one mark byte per word.
+    // Descriptor, words, then one mark byte per word. In an object, the marks
+    // are completed up to a multiple of 8, for the block of a derived CLASS.
     next.off=8+8*found->offset;
     next.marks=8*type.words-7*found->offset;
    }else{
@@ -683,7 +699,7 @@ struct Compiler: Libraries {
  void slotAddress(const Var& v){if(v.ref)a.load(v.ref);a.emit({0x48,0x8d,v.marks||v.ref?0x80:0x85});a.u32(v.off);}
  // Create an instance, zeroed, which is the default of every field. The
  // descriptor lists the size and the words that hold references.
- void newLive(Ty ty){
+ void newInstance(Ty ty){
   auto known=descriptors.find(ty);
   if(known==descriptors.end()){
    vector<uint64_t> refs;
@@ -694,12 +710,12 @@ struct Compiler: Libraries {
    known=descriptors.emplace(ty,l).first;
   }
   a.emit({0x48,0x8d,0x3d});a.rel(known->second); // rdi=descriptor
-  rt(AK_LIVE_NEW);
+  rt(isClass(ty)?AK_OBJECT_NEW:AK_LIVE_NEW);
  }
  void references(Ty ty,int at,vector<uint64_t>& refs){
   for(auto& f:record(ty).fields){
    if(isStruct(f.ty))references(f.ty,at+f.offset,refs);
-   else if(f.ty==S||aggregate(f.ty)||isLive(f.ty)||isOpaque(f.ty))refs.push_back(at+f.offset);
+   else if(f.ty==S||aggregate(f.ty)||isInstance(f.ty)||isOpaque(f.ty))refs.push_back(at+f.offset);
   }
  }
  // Emit a second entry only for functions reachable from a numerical
@@ -886,8 +902,8 @@ struct Compiler: Libraries {
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
   location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.address(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
- string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(Ty((ty-ARRAY)%3))+(ty-ARRAY>=3?"[][]":"[]");if(isStruct(ty)||isLive(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
- void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to|| (from==N&&(to==H||isLive(to)||isOpaque(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
+ string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(Ty((ty-ARRAY)%3))+(ty-ARRAY>=3?"[][]":"[]");if(isStruct(ty)||isInstance(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
+ void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to|| (from==N&&(to==H||isInstance(to)||isOpaque(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
    if(start<p && !t[start].literal){
     auto v=vars.find(t[start].s);
@@ -1192,7 +1208,25 @@ struct Compiler: Libraries {
    a.u32(8*(size+hidden));
   }
   if(isStruct(f.ty)){a.emit({0x48,0x8d,0x85});a.u32(result);}
+  objectAccess(f.ty);
   if((isStruct(f.ty)||isLive(f.ty))&&is("."))err("acesso a campo do retorno requer variavel STRUCT");
+ }
+ // An attribute is reached only from a variable, as the field of a STRUCT.
+ void objectAccess(Ty ty){if(isClass(ty)&&is("."))classErr("acesso a atributo requer variavel");}
+ // NEW Nome(), after NEW. The object is in RAX, with the default of each
+ // attribute. While it waits as an operand, the machine stack is its root.
+ Ty creation(){
+  const size_t at=p;
+  const Ty* known=resolveType();
+  if(!known)typeElsewhere();
+  if(!known||!isClass(*known))classErr({"NEW requer uma CLASS, recebido {0}",{known?displayType(*known,p):t[p].s}});
+  require(p++);
+  if(!take("("))classErrAt(at,{"NEW requer parenteses: NEW {0}()",{t[at].s}});
+  if(!take(")"))classErr({"argumentos de NEW ainda nao sao aceitos: {0}",{t[at].s}});
+  newInstance(*known);
+  clean();
+  objectAccess(*known);
+  return *known;
  }
  // Explicit Tipo(valor). The operand is already in RAX and was evaluated once.
  void construct(Ty dest,Ty source,size_t start){
@@ -1236,6 +1270,7 @@ struct Compiler: Libraries {
  }
  bool statement=false; // the call being compiled is a whole statement
  Ty primary(){const bool statement=this->statement;this->statement=false;clean();rejectRef();
+  if(take("NEW"))return creation();
   if(!t[p].literal && aliases.count(t[p].s))err({"alias nao e construtor: {0}",{displayType(aliases.at(t[p].s).base,p)}});
   if(t[p].radixValue>=0){a.imm(t[p++].radixValue);return I;}
   if(t[p].scalar>=0){a.imm(t[p++].scalar);return CHAR;}
@@ -1253,7 +1288,7 @@ struct Compiler: Libraries {
    if(expr()!=I)errAt(start,"Byte requer Int");
    need(")");rdi();rt(AK_BYTE);return BYTE;
   }
-  if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");if((isStruct(x)||isLive(x))&&is("."))err("acesso a campo requer variavel STRUCT");return x;}if(take("TRUE")){a.imm(1);return BOOL;}if(take("FALSE")){a.imm(0);return BOOL;}
+  if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");objectAccess(x);if((isStruct(x)||isLive(x))&&is("."))err("acesso a campo requer variavel STRUCT");return x;}if(take("TRUE")){a.imm(1);return BOOL;}if(take("FALSE")){a.imm(0);return BOOL;}
   if(math&&(is("PI")||is("E"))){bool pi=take("PI");if(!pi)need("E");a.imm(bits(pi?3.14159265358979323846:2.71828182845904523536));return D;}
   if(!t[p].literal&&!t[p].s.empty()&&(isdigit((unsigned char)t[p].s[0])||t[p].s[0]=='.')){string s=t[p++].s;size_t n=0;if(s.find_first_of(".eE")!=string::npos){double x;try{x=stod(s,&n);}catch(const logic_error&){err("decimal fora do intervalo");}if(n!=s.size()||!isfinite(x))err("decimal invalido");a.imm(bits(x));return D;}long long x;try{x=stoll(s,&n);}catch(const logic_error&){err("inteiro fora do intervalo");}if(n!=s.size())err("inteiro invalido");a.imm(x);return I;}
   if(const EnumValue* value=findEnumValue()){
@@ -1353,7 +1388,7 @@ struct Compiler: Libraries {
  Ty binary(const string& op,Ty l,Ty r){l=promoted(l);r=promoted(r);bool cmp=op=="=="||op=="!="||op=="<"||op=="<="||op==">"||op==">=";
   if(cmp&&l==CHAR&&r==CHAR)l=r=I; // ordinal comparisons only
   if((op=="=="||op=="!=")&&isEnum(l)&&l==r)l=r=I; // identity within one ENUM
-  auto reference=[&](Ty ty){return isLive(ty)||isOpaque(ty);};
+  auto reference=[&](Ty ty){return isInstance(ty)||isOpaque(ty);};
   if((op=="=="||op=="!=")&&((reference(l)&&(r==l||r==N))||(l==N&&reference(r)))){
    a.emit({0x48,0x89,0xc1,0x58,0x48,0x39,0xc8});a.boolean(op=="=="?0x94:0x95);return BOOL;}
   Ty ty=max(l,r);
@@ -1458,7 +1493,7 @@ struct Compiler: Libraries {
   for(;;){
    Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
    if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
-   if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
+   if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newInstance(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
    // Finish this initializer before declaring the next name. Reuse the
    // original type token so aliases and their diagnostics stay identical.
    if(!allowMultiple||!decl||!is(",")||!scalarDeclarator(ty))return;
@@ -1623,7 +1658,7 @@ struct Compiler: Libraries {
   if(take("SWITCH"))return switchBody();
   if(is("BREAK")||is("CONTINUE")){loopJump();return false;}
   if(take("ASSERT")){assertion();return false;}
-  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
+  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(isClass(x))classErr({"Psh nao imprime objeto de CLASS: {0}",{tyName(x)}});if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
   if(take("Scn")){need("<<");do{auto v=field(writable(varIdent()));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
    a.emit({0x50});
    if(v.ty==CHAR)rt(AK_CHAR_INPUT);
@@ -1656,6 +1691,10 @@ struct Compiler: Libraries {
    return false;
   }
   rejectRef();
+  if(is("NEW")){
+   const size_t at=p++;
+   classErrAt(at,{"objeto criado por NEW precisa ser guardado: {0}",{tyName(creation())}});
+  }
   rejectObjectWords();
   err("instrucao nao suportada");
  }
@@ -1970,7 +2009,7 @@ struct Compiler: Libraries {
   for(Module* m:order){
    enter(*m);p=m->body;
    libraryConflicts();
-   scanLive();definitions();
+   scanInstances();definitions();
    if(m->library.empty()&&!m->natives.empty())errAt(m->nativeAt,"IMPORT_LIB de biblioteca compilada so vale em arquivo com LIB");
    m->functions=p;
    signatures();

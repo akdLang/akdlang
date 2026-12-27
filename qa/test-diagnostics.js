@@ -91,11 +91,27 @@ cases.push(
  ['CLASS PRIVATE',pessoa.replace('PUBLIC Int','PRIVATE Int')+program(''),'AKD318','PRIVATE'],
  ['CLASS spelling',pessoa.replace('CLASS','Class')+program(''),'AKD318','Class'],
  ['CLASS not closed',pessoa.replace('::ECLASS\n','')+program(''),'AKD318','Pessoa'],
- ['CLASS variable',pessoa+program('Pessoa $VR_P;'),'AKD318','Pessoa'],
+ ['CLASS variable',pessoa+program('Pessoa $VR_P;'),null],
  ['CLASS in a text',program('Psh >> "CLASS"; Int $VR_A = ;'),'AKD203',';'],
  ['CLASS as a DEFINITION name','DEFINITION CLASS = Int;\n'+program(''),'AKD199','CLASS'],
  ['CLASS semicolon',pessoa.replace('IDADE;','IDADE')+program(''),'AKD201','',';'],
  ['ECLASS delimiter',pessoa.replace('::ECLASS',':ECLASS')+program(''),'AKD101',':','::'],
+);
+const ana='Pessoa $VR_P = NEW Pessoa(); ';
+cases.push(
+ ['OBJECT valid',pessoa+program(ana+'$VR_P.$VR_IDADE=2; Pessoa $VR_Q=$VR_P; Psh >> ($VR_P==$VR_Q);'),null],
+ ['OBJECT unknown attribute',pessoa+program(ana+'Psh >> "ação" >> $VR_P.$VR_X;'),'AKD318','$VR_X'],
+ ['OBJECT printed',pessoa+program(ana+'Psh >> $VR_P;'),'AKD318',';'],
+ ['OBJECT of a type that is not a class',pessoa+program('Pessoa $VR_P = NEW Int();'),'AKD318','Int'],
+ ['OBJECT without parentheses',pessoa+program('Pessoa $VR_P = NEW Pessoa;'),'AKD318','Pessoa'],
+ ['OBJECT with arguments',pessoa+program('Pessoa $VR_P = NEW Pessoa("a");'),'AKD318','"a"'],
+ ['OBJECT not stored',pessoa+program('NEW Pessoa();'),'AKD318','NEW'],
+ ['OBJECT without NEW',pessoa+program('Pessoa $VR_P = Pessoa();'),'AKD318','Pessoa'],
+ ['OBJECT attribute of NEW',pessoa+program('Psh >> NEW Pessoa().$VR_IDADE;'),'AKD318','.'],
+ ['OBJECT spelling',pessoa+program('Pessoa $VR_P = new Pessoa();'),'AKD318','new'],
+ ['OBJECT to Int',pessoa+program(ana+'Int $VR_I=$VR_P;'),'AKD304','$VR_P'],
+ ['OBJECT semicolon',pessoa+program('Pessoa $VR_P = NEW Pessoa()'),'AKD201','',';'],
+ ['OBJECT NEW as a DEFINITION name','DEFINITION NEW = Int;\n'+program(''),'AKD199','NEW'],
 );
 const recebe='VOID Fcc_F(Int $VR_X[]) :: ::EFcc\n';
 cases.push(

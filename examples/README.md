@@ -8,6 +8,7 @@ Run these commands from the repository root using a freshly built compiler (`./b
 | Control flow and arrays | [controle-fluxo.akdl](controle-fluxo.akdl), [arrays-dinamicos.akdl](arrays-dinamicos.akdl) |
 | Types and structures | [struct.akdl](struct.akdl), [live-struct.akdl](live-struct.akdl), [definition.akdl](definition.akdl) |
 | Classes with public attributes | [poo/pessoa.akdl](poo/pessoa.akdl) |
+| Objects: `NEW`, shared references and `NULL` | [poo/objetos.akdl](poo/objetos.akdl) |
 | References and callbacks | [ref.akdl](ref.akdl), [fback.akdl](fback.akdl) |
 | Numerical methods | [matrizes.akdl](matrizes.akdl), [gauss-seidel.akdl](gauss-seidel.akdl), [lagrange.akdl](lagrange.akdl) |
 | Standard library samples | [bibliotecas/](bibliotecas/) |

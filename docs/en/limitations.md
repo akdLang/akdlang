@@ -8,7 +8,7 @@ The published version is an alpha pre-release. The project is in beta testing; d
 
 **Language**
 
-- `CLASS` only declares public attributes. There are [no objects, methods or inheritance yet](language.md#classes).
+- Objects have public attributes only. There are [no methods, constructors, `PRIVATE` or inheritance yet](language.md#classes), and no arrays of objects.
 
 **Platform**
 
