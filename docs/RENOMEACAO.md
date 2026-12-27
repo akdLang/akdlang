@@ -33,6 +33,14 @@ Os módulos novos ainda entendem as mensagens de um compilador `akadec` antigo.
 
 ## O que mantém o nome anterior
 
-- Fichas, logs e relatórios de campanhas anteriores, inclusive `qa-results/`, `TESTES-*` e `QA*.md`. Eles registram commits em que o nome era Akade.
+- Fichas, logs e relatórios de campanhas anteriores, inclusive `qa-results/` e [relatórios e logs arquivados](archive/qa/README.md). Eles registram commits em que o nome era Akade.
 - Textos usados como dados em `tests/`, como `akade-test.txt`, para preservar os valores esperados.
-- O endereço do repositório, `akade-lang`, que só o responsável pode alterar nas configurações do GitHub.
+- Referências históricas ao antigo endereço `akade-lang`. O endereço oficial atual é [thiagoalanjs/akdlang](https://github.com/thiagoalanjs/akdlang). Para atualizar um clone existente: `git remote set-url origin https://github.com/thiagoalanjs/akdlang.git`.
+
+## Standard Edition
+
+A denominação passa de Standard Version (SV) para **Standard Edition (SE)**. A mudança inicial de identidade não alterou a versão numérica nem o comportamento dos programas. A migração de extensão descrita abaixo é uma alteração separada. O pacote alpha já publicado conserva a nomenclatura usada na época; compile o código atualizado para ver o novo nome.
+
+## Extensão única e comando oficial
+
+A partir da revisão SE, fontes e módulos devem usar `.akdl`. A extensão legada `.akd` é rejeitada. Renomeie os arquivos e atualize os caminhos de `IMPORT`, `IMPORT_LIB`, scripts e configurações do editor. O comando oficial é `akdlang exec nome.akdl`; `akdlangc` continua disponível como compilador compatível para scripts existentes. Recompile e reinstale o editor/pacote antes de testar.

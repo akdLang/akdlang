@@ -112,5 +112,5 @@ def register(case):
         ('str-char-nul', 'Str(Char(0))', 'Char NUL nao representavel em Str')]:
         check(344, key, show % e, error=message, rc=2)
     check(344, 'str-sem-valor', 'Str $VR_S; Psh >> Int($VR_S);', error='texto Int invalido', rc=2)
-    check(344, 'linha', 'Psh >> 1;\nPsh >> Int("x");', '1', error='case.akd:3: texto Int invalido', rc=2)
+    check(344, 'linha', 'Psh >> 1;\nPsh >> Int("x");', '1', error='case.akdl:3: texto Int invalido', rc=2)
     check(344, 'ramo-ignorado', 'Psh >> (FALSE && Int("x"));', '0')

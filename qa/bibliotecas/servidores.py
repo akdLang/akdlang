@@ -229,8 +229,8 @@ def mongo(d, env):
               f' Database $VR_D=Fcc_DBOPEN("mongodb","mongodb://127.0.0.1:{port}/admin?directConnection=true",20000); IF !($VR_D!=NULL) :: Psh >> Fcc_DBERR(); ret 9; ::EIF\n'
               f' IF !(Fcc_DBCOMMAND($VR_D,Fcc_JSONPARSE({json.dumps(config)}))!=NULL) :: Psh >> Fcc_DBERR(); ret 9; ::EIF\n'
               ' Int $VR_I; FOR $VR_I=0; $VR_I<400; $VR_I++ :: IF Fcc_JSONBOOL(Fcc_JSONGET(Fcc_DBCOMMAND($VR_D,Fcc_JSONPARSE("{\\"hello\\":1}")),"isWritablePrimary")) :: ret 0; ::EIF Fcc_SLEEP(50); ::EFOR ret 1;\n::EFcc\n')
-    (d/'inicio.akd').write_text(source)
-    quiet([str(pathlib.Path(__file__).parents[2]/'akdlangc'), str(d/'inicio.akd'), '-o', str(d/'inicio')])
+    (d/'inicio.akdl').write_text(source)
+    quiet([str(pathlib.Path(__file__).parents[2]/'akdlangc'), str(d/'inicio.akdl'), '-o', str(d/'inicio')])
     quiet([str(d/'inicio')])
 
 

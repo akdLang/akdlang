@@ -1,6 +1,6 @@
 # Sprint 10 · Finalização da Alpha
 
-akdLang SV 1.0.0-alpha.1. **O desenvolvimento está concluído**, e a versão está no [GitHub Releases](https://github.com/thiagoalanjs/akade-lang/releases/tag/v1.0.0-alpha.1). O PPA e outros itens ainda dependem das [decisões do responsável](#decisões-do-responsável).
+akdLang SV 1.0.0-alpha.1 (denominação histórica da entrega; veja a [mudança para Standard Edition](RENOMEACAO.md#standard-edition)). **O desenvolvimento está concluído**, e a versão está no [GitHub Releases](https://github.com/thiagoalanjs/akade-lang/releases/tag/v1.0.0-alpha.1). O PPA e outros itens ainda dependem das [decisões do responsável](#decisões-do-responsável).
 
 ## Entregas
 

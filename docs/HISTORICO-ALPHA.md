@@ -37,16 +37,16 @@
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](../AKFLUX.md).
-Use `Fcc_INTERPLIN(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação linear sem extrapolação](../AKFLUX.md#interpolação-linear). [Exemplo](../examples/interplin.akd) · [Validação](testes/interplin.md).
+Use `Fcc_INTERPLIN(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação linear sem extrapolação](../AKFLUX.md#interpolação-linear). [Exemplo](../examples/interplin.akdl) · [Validação](testes/interplin.md).
 
-Use `Fcc_LAGRANGE(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação polinomial](../AKFLUX.md#interpolação-polinomial-de-lagrange). [Exemplo](../examples/lagrange.akd) · [Validação](testes/lagrange.md).
+Use `Fcc_LAGRANGE(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação polinomial](../AKFLUX.md#interpolação-polinomial-de-lagrange). [Exemplo](../examples/lagrange.akdl) · [Validação](testes/lagrange.md).
 Veja também [AKSOLVER — Newton-Raphson, bisseção, secante, Gauss, Gauss-Jordan, decomposição LU, Jacobi e Gauss-Seidel](../AKSOLVER.md).
-Para resolver F(X) = 0, consulte [Fcc_NEWTONSYSTEM e o contrato Vector(Vector)](../AKSOLVER.md#sistemas-não-lineares), o [programa executável](../examples/nonlinear-system.akd) e o [relatório com medições](testes/newton-system.md).
-Para resolver sistemas iterativamente, veja [Fcc_JACOBI e os critérios de convergência](../AKSOLVER.md#jacobi), o [exemplo](../examples/jacobi.akd) e o [benchmark](testes/jacobi.md).
-Para usar imediatamente os valores recém-calculados, consulte [Fcc_GAUSSSEIDEL](../AKSOLVER.md#gauss-seidel), o [exemplo sequencial](../examples/gauss-seidel.akd) e a [comparação dos seis métodos](testes/gauss-seidel.md).
-Com `CALL_LIB AKSOLVER;`, use `Fcc_GAUSSJORDAN(A,b)` para solução única, `Fcc_RREF(A)` para forma reduzida e `Fcc_RANK(A)` para posto numérico. [Exemplo executável](../examples/gauss-jordan.akd) · [Precisão e desempenho](testes/gauss-jordan.md).
-Para vários vetores com a mesma matriz, use `Fcc_LU` uma vez, reutilize os fatores em `Fcc_LUSOLVE` e consulte `Fcc_LUDET`. [Contrato da LU](../AKSOLVER.md#decomposição-lu) · [Exemplo](../examples/lu.akd) · [Medições](testes/lu.md).
-Use `Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100)` com duas estimativas distintas. Veja o [exemplo executável](../examples/secant.akd).
+Para resolver F(X) = 0, consulte [Fcc_NEWTONSYSTEM e o contrato Vector(Vector)](../AKSOLVER.md#sistemas-não-lineares), o [programa executável](../examples/nonlinear-system.akdl) e o [relatório com medições](testes/newton-system.md).
+Para resolver sistemas iterativamente, veja [Fcc_JACOBI e os critérios de convergência](../AKSOLVER.md#jacobi), o [exemplo](../examples/jacobi.akdl) e o [benchmark](testes/jacobi.md).
+Para usar imediatamente os valores recém-calculados, consulte [Fcc_GAUSSSEIDEL](../AKSOLVER.md#gauss-seidel), o [exemplo sequencial](../examples/gauss-seidel.akdl) e a [comparação dos seis métodos](testes/gauss-seidel.md).
+Com `CALL_LIB AKSOLVER;`, use `Fcc_GAUSSJORDAN(A,b)` para solução única, `Fcc_RREF(A)` para forma reduzida e `Fcc_RANK(A)` para posto numérico. [Exemplo executável](../examples/gauss-jordan.akdl) · [Precisão e desempenho](testes/gauss-jordan.md).
+Para vários vetores com a mesma matriz, use `Fcc_LU` uma vez, reutilize os fatores em `Fcc_LUSOLVE` e consulte `Fcc_LUDET`. [Contrato da LU](../AKSOLVER.md#decomposição-lu) · [Exemplo](../examples/lu.akdl) · [Medições](testes/lu.md).
+Use `Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100)` com duas estimativas distintas. Veja o [exemplo executável](../examples/secant.akdl).
 
 [Política de contribuição e garantia de qualidade](../CONTRIBUTING.md)
 
@@ -375,7 +375,7 @@ Saída: `[[19, 22], [43, 50]]` e `[1, 2]`.
 | Fcc_ROWS(Matrix), Fcc_COLS(Matrix) | Dimensões: Int |
 | Fcc_LEN(Vector) | Tamanho: Int. Também aceita array numérico, sem importar AKTRIX |
 
-Determinante, inversa e resolução usam eliminação gaussiana com pivotamento parcial e exigem entradas finitas. Fcc_SOLVE usa a política histórica de pivô nulo quando AKTRIX está importada. Com AKSOLVER sem AKTRIX, distingue sistemas incompatíveis, indeterminados e pivôs numericamente inseguros. Veja o [exemplo](../examples/gauss.akd) e os [critérios numéricos](../AKSOLVER.md#sistemas-lineares). Matrizes mal condicionadas podem apresentar resultados imprecisos; não há estimativa de condicionamento ou precisão garantida. Determinantes podem sofrer underflow/overflow intermediário; resultados não finitos da eliminação são rejeitados. As demais operações usam Double/IEEE 754, sem rejeição geral de NaN/Inf. Multiplicação é cúbica no caso quadrado, sem BLAS, SIMD ou paralelização. `AKGEOMATH`, `AKPHYS` e `AKPIXEL` continuam planejadas.
+Determinante, inversa e resolução usam eliminação gaussiana com pivotamento parcial e exigem entradas finitas. Fcc_SOLVE usa a política histórica de pivô nulo quando AKTRIX está importada. Com AKSOLVER sem AKTRIX, distingue sistemas incompatíveis, indeterminados e pivôs numericamente inseguros. Veja o [exemplo](../examples/gauss.akdl) e os [critérios numéricos](../AKSOLVER.md#sistemas-lineares). Matrizes mal condicionadas podem apresentar resultados imprecisos; não há estimativa de condicionamento ou precisão garantida. Determinantes podem sofrer underflow/overflow intermediário; resultados não finitos da eliminação são rejeitados. As demais operações usam Double/IEEE 754, sem rejeição geral de NaN/Inf. Multiplicação é cúbica no caso quadrado, sem BLAS, SIMD ou paralelização. `AKGEOMATH`, `AKPHYS` e `AKPIXEL` continuam planejadas.
 
 ## AKSTAT, AKRAND e AKPROB (alpha.5)
 

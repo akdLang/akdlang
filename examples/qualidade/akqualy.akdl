@@ -1,0 +1,17 @@
+CALL_LIB AKQUALY;
+
+Bool Fcc_SOMA() ::
+    ret Fcc_ASSERTEQUALINT(1500+2750,4250);
+::EFcc
+
+Int Fcc_MAIN() ::
+    Qualy $VR_Q=Fcc_SUITE("Financeiro");
+    Fcc_TEST($VR_Q,"Soma em centavos",Fcc_SOMA);
+    Fcc_CHECK($VR_Q,"Raiz",Fcc_ASSERTNEAR(2.0*2.0,4.0,0.000001),"Resultado incorreto");
+    Psh >> Fcc_TESTPASSED($VR_Q) >> "/" >> Fcc_TESTCOUNT($VR_Q) \L;
+    IF !Fcc_REPORTJSON($VR_Q,"resultado.json") || !Fcc_REPORTJUNIT($VR_Q,"junit.xml") ::
+        Psh >> Fcc_QUALYERR() \L;
+        ret 1;
+    ::EIF
+    ret Fcc_TESTEXIT($VR_Q);
+::EFcc

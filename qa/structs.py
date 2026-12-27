@@ -95,7 +95,7 @@ def register(case):
         ('condicao-e-expressao', 'T $VR_T; $VR_T.$VR_I=3; IF $VR_T.$VR_I :: Psh >> -$VR_T.$VR_I^2+$VR_T.$VR_I*2; ::EIF', '-3', '')]:
         check(350, key, body, out, header=header, stdin=stdin)
     check(350, 'readline', 'T $VR_T; File $VR_F=Fcc_OPEN("a","r"); Psh >> Fcc_READLINE($VR_F,$VR_T.$VR_S) >> $VR_T.$VR_S >> $VR_T.$VR_I; Fcc_CLOSE($VR_F);', '1linha0', header='CALL_LIB AKFILE;\n'+header, files={'a': b'linha\n'})
-    check(350, 'overflow', 'T $VR_T;\n$VR_T.$VR_I=9223372036854775807;\n$VR_T.$VR_I++;', error='case.akd:7: overflow Int', rc=2, header=header)
+    check(350, 'overflow', 'T $VR_T;\n$VR_T.$VR_I=9223372036854775807;\n$VR_T.$VR_I++;', error='case.akdl:7: overflow Int', rc=2, header=header)
 
     # Newton compiles its callback a second time, with one provenance mark per
     # word. A lost sample of Fcc_DERIV must reach the solver through every copy,

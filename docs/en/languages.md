@@ -9,7 +9,7 @@ The errors and messages of the compiler, of the compiled programs and of the ext
 The first one that exists:
 
 1. `--lang`, for one command. The extension also uses this level.
-2. The choice of the user: `akdlangc config set language de-DE`.
+2. The choice of the user: `akdlang config set language de-DE`.
 3. The choice made at the installation.
 4. English.
 

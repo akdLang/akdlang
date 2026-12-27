@@ -1,4 +1,4 @@
-// akdLang SV -- standalone x86-64 Linux machine-code compiler.
+// akdLang SE -- standalone x86-64 Linux machine-code compiler.
 #include <algorithm>
 #include <charconv>
 #include <cmath>
@@ -393,7 +393,7 @@ struct Compiler: Libraries {
  static constexpr int descriptor=4;
  int words(Ty ty){return isStruct(ty)?structs[ty-STRUCT].words:isArray(ty)?descriptor:isRef(ty)?2:1;}
  const Ty* resolveType(){
-  static const map<string,Ty> types={{"Char",CHAR},{"Byte",BYTE},{"Bool",BOOL},{"Int",I},{"Float",F},{"Double",D},{"Str",S},{"File",H},{"Matrix",M},{"Vector",V},{"Complex",C},{"BigInt",B},{"BigRat",Q}};
+  static const map<string,Ty> types={{"Char",CHAR},{"Byte",BYTE},{"Bool",BOOL},{"Int",I},{"Float",F},{"Double",D},{"Str",S},{"String",S},{"File",H},{"Matrix",M},{"Vector",V},{"Complex",C},{"BigInt",B},{"BigRat",Q}};
   if(t[p].literal)return nullptr;
   const string& name=t[p].s;
   static const map<string,Ty> objects=[]{
@@ -1008,7 +1008,7 @@ struct Compiler: Libraries {
  }
  // Functions that a library can call. The letters are those of libs.def.
  static const Func* libraryCallback(char letter){
-  static const map<char,Func> kinds={{'1',{-1,D,{D},0,{}}},{'2',{-1,D,{D,D},0,{}}},{'3',{-1,D,{V},0,{}}},{'4',{-1,V,{V},0,{}}},{'5',{-1,V,{D,V},0,{}}}};
+  static const map<char,Func> kinds={{'1',{-1,D,{D},0,{}}},{'2',{-1,D,{D,D},0,{}}},{'3',{-1,D,{V},0,{}}},{'4',{-1,V,{V},0,{}}},{'5',{-1,V,{D,V},0,{}}},{'6',{-1,BOOL,{},0,{}}}};
   auto found=kinds.find(letter);
   return found==kinds.end()?nullptr:&found->second;
  }
@@ -1152,7 +1152,7 @@ struct Compiler: Libraries {
   if(!t[p].literal && aliases.count(t[p].s))err({"alias nao e construtor: {0}",{displayType(aliases.at(t[p].s).base,p)}});
   if(t[p].radixValue>=0){a.imm(t[p++].radixValue);return I;}
   if(t[p].scalar>=0){a.imm(t[p++].scalar);return CHAR;}
-  if(is("Char")||is("Int")||is("Str")||is("Float")||is("Double")||is("Bool")){
+  if(is("Char")||is("Int")||is("Str")||is("String")||is("Float")||is("Double")||is("Bool")){
    Ty dest=type();need("(");size_t start=p;
    Ty source=expr();need(")");
    construct(dest,source,start);
@@ -1353,7 +1353,10 @@ struct Compiler: Libraries {
   if(dims==1)list(rows,"inicializadores excedem tamanho do array",[&](int i){element(i,0);});
   else list(rows,"inicializadores excedem linhas",[&](int i){list(cols,"inicializadores excedem colunas",[&](int j){element(i,j);});});
  }
- void assignment(bool forInit=false){size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
+ // Comma-separated declarations are limited to local scalar values, not
+ // arrays, matrices, records, file/connection handles or FOR clauses.
+ bool scalarDeclarator(Ty ty){return ty<=S||(ty>=C&&ty<=CHAR)||isEnum(ty);}
+ void assignment(bool forInit=false,bool allowMultiple=false){size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
   if(decl&&aggregate(ty)&&take("[")){int r=dimension(),c=1;if(ty==M){need("[");c=dimension();}if(r*c>8192)err("limite de 8192 elementos Matrix/Vector");Var v=declare(s,ty,0,declAt);matinit(v,r,c);return;}
   if(decl&&take("[")){if(!numeric(ty))err("array deve ter tipo numerico");int64_t size=literalSize();if(size<1||size>8192||is("[",2)){arrayDeclaration(s,ty,declAt);return;}int count=size;p++;need("]");Var v=declare(s,ty,count,declAt);
    a.emit({0x48,0x8d,0xbd});a.u32(v.off);a.emit({0x31,0xc0,0xb9});a.u32(count);a.emit({0xf3,0x48,0xab});
@@ -1364,9 +1367,17 @@ struct Compiler: Libraries {
     a.emit({0xb9});a.u32(count);a.emit({0xf3,0xaa});
    }
    if(take("=")){need("{");int i=0;if(!is("}")){do{if(i>=count)err("inicializadores excedem tamanho do array");size_t exprpos=p;Ty x=expr();convert(x,ty,exprpos,declAt);directTag(v.off+8*i);a.store(v.off+8*i++);}while(take(","));}need("}");}return;}
-  Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
-  if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
-  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");}
+  for(;;){
+   Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
+   if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
+   if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
+   // Finish this initializer before declaring the next name. Reuse the
+   // original type token so aliases and their diagnostics stay identical.
+   if(!allowMultiple||!decl||!is(",")||!scalarDeclarator(ty))return;
+   ++p;
+   s=typedIdent(ty);
+  }
+ }
  // Innermost loop last. SWITCH does not add an entry, so BREAK inside a CASE
  // leaves the enclosing loop. Statements keep the native stack balanced, so a
  // plain jump is enough.
@@ -1546,7 +1557,7 @@ struct Compiler: Libraries {
    auto it=vars.find(t[p].s);
    if(it!=vars.end()&&isFback(it->second.ty)){++p;fbackCall(it->second);need(";");return false;}
   }
-  if(isType()||varToken()){assignment();need(";");return false;}
+  if(isType()||varToken()){assignment(false,true);need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
    const Func* f=findFunction(p);
    if(f&&f->ty==VOID_RETURN){
@@ -1831,6 +1842,7 @@ struct Compiler: Libraries {
   ifstream input;
   if(!ec&&filesystem::is_regular_file(file,ec))input.open(file,ios::binary);
   if(!input.is_open())errAt(at,{"arquivo importado ilegivel: {0}",{written}});
+  if(filesystem::path(name).extension()!=".akdl")errAt(at,{"arquivo fonte deve usar a extensao .akdl: {0}",{written}});
   auto known=find_if(modules.begin(),modules.end(),[&](const Module& m){return m.path==file.string();});
   auto open=find_if(loading.begin(),loading.end(),[&](const Module* m){return m->path==file.string();});
   if(open!=loading.end()){
@@ -1913,12 +1925,12 @@ static const LibraryNote libraryNotes[]={
  {"AKCSV","leitura e escrita de CSV"},{"AKDB","SQLite, PostgreSQL, MySQL, MariaDB, MongoDB e Redis"},{"AKFFT","transformada de Fourier"},{"AKFILE","arquivos e pastas"},{"AKFLUX","derivada, integral e interpolação"},
  {"AKFORMAT","formatação de números, dinheiro e texto"},{"AKGEOMATH","geometria, coordenadas e rotações"},{"AKJSON","leitura, escrita e edição de JSON"},{"AKMAG","inteiros e frações exatos"},{"AKMATH","funções matemáticas elementares"},
  {"AKNET","TCP, UDP, DNS, HTTP e HTTPS"},{"AKODE","equações diferenciais ordinárias"},{"AKOPT","otimização"},{"AKPHYS","fórmulas e constantes físicas"},{"AKPIXEL","processamento de imagens"},{"AKPROB","probabilidade e combinatória"},
- {"AKRAND","números aleatórios"},{"AKREGEX","expressões regulares"},{"AKSIGNAL","sinais, janelas e filtros"},{"AKSOLVER","raízes e sistemas de equações"},{"AKSTAT","estatística"},{"AKSTR","texto Unicode e listas de texto"},
+ {"AKQUALY","testes e relatorios de qualidade"},{"AKRAND","números aleatórios"},{"AKREGEX","expressões regulares"},{"AKSIGNAL","sinais, janelas e filtros"},{"AKSOLVER","raízes e sistemas de equações"},{"AKSTAT","estatística"},{"AKSTR","texto Unicode e listas de texto"},
  {"AKSYS","informações do sistema e do processo"},{"AKTIME","datas, horas e fusos"},{"AKTRIX","matrizes e vetores"},{"AKUNIT","unidades de medida"}};
 static string say(const char* format,const Arguments& args=Arguments()){return Message(format,args).text;}
-static int failed(const string& why){cerr<<say("akdLang: erro: {0}",{why})<<"\n";return 1;}
+static int failed(const string& why,int status=1){cerr<<say("akdLang: erro: {0}",{why})<<"\n";return status;}
 static int usage(){
- cerr<<say("Uso: akdlangc arquivo.akd -o executavel | akdlangc exec arquivo.akd | akdlangc --check arquivo.akd | akdlangc --debug arquivo.akd -o executavel | akdlangc --help")<<"\n";
+ cerr<<say("Uso: akdlang arquivo.akdl -o executavel | akdlang exec arquivo.akdl | akdlang --check arquivo.akdl | akdlang --debug arquivo.akdl -o executavel | akdlang --help")<<"\n";
  return 2;
 }
 static int unknownLanguage(const string& asked){
@@ -1929,20 +1941,20 @@ static int unknownLanguage(const string& asked){
 }
 static int help(){
  const pair<const char*,const char*> lines[]={
-  {"akdlangc prog.akdl [-o prog]","compila e grava o executável"},
-  {"akdlangc exec prog.akdl [...]","compila e executa, sem deixar arquivos"},
-  {"akdlangc --check prog.akdl","verifica até o primeiro erro, sem gravar"},
-  {"akdlangc --check-all prog.akdl","verifica e mostra até 20 erros"},
-  {"akdlangc --check-editor prog.akdl","o mesmo, com o texto na entrada padrão"},
-  {"akdlangc --debug prog.akdl -o prog","compila para o depurador do VS Code"},
-  {"akdlangc --libs","lista as bibliotecas"},
-  {"akdlangc --version","mostra a versão"},
-  {"akdlangc --help","mostra esta ajuda"},
-  {"akdlangc config set language pt-BR","guarda o idioma das mensagens"},
-  {"akdlangc config get language","mostra o idioma guardado"},
-  {"akdlangc config reset language","volta ao idioma da instalação"},
-  {"akdlangc --lang pt-BR ...","usa o idioma só neste comando"}};
- cout<<"akdLang SV " AKDLANG_VERSION "\n\n"<<say("Comandos:")<<"\n";
+  {"akdlang prog.akdl [-o prog]","compila e grava o executável"},
+  {"akdlang exec prog.akdl [...]","compila e executa, sem deixar arquivos"},
+  {"akdlang --check prog.akdl","verifica até o primeiro erro, sem gravar"},
+  {"akdlang --check-all prog.akdl","verifica e mostra até 20 erros"},
+  {"akdlang --check-editor prog.akdl","o mesmo, com o texto na entrada padrão"},
+  {"akdlang --debug prog.akdl -o prog","compila para o depurador do VS Code"},
+  {"akdlang --libs","lista as bibliotecas"},
+  {"akdlang --version","mostra a versão"},
+  {"akdlang --help","mostra esta ajuda"},
+  {"akdlang config set language pt-BR","guarda o idioma das mensagens"},
+  {"akdlang config get language","mostra o idioma guardado"},
+  {"akdlang config reset language","volta ao idioma da instalação"},
+  {"akdlang --lang pt-BR ...","usa o idioma só neste comando"}};
+ cout<<"akdLang SE " AKDLANG_VERSION "\n\n"<<say("Comandos:")<<"\n";
  for(auto& [command,text]:lines)cout<<"  "<<command<<string(38-strlen(command),' ')<<say(text)<<"\n";
  cout<<"\n"<<say("Idiomas:")<<"\n";
  for(int l=0;l<LANGUAGE_COUNT;l++)cout<<"  "<<language_codes[l]<<"  "<<language_names[l]<<"\n";
@@ -1986,6 +1998,8 @@ static int configure(const vector<string>& words){
 }
 enum class Mode { build, check, checkAll, editor, debug };
 // Compiles src. Without out, only verifies.
+static bool sourceName(const string& name,const char* extension=".akdl"){return filesystem::path(name).extension()==extension;}
+static int badSourceName(const string& name){return failed(say("arquivo fonte deve usar a extensao .akdl: {0}",{name}),2);}
 static int compile(const string& src,const string& out,Mode mode){
  const bool editor=mode==Mode::editor,all=editor||mode==Mode::checkAll,debug=mode==Mode::debug,check=all||mode==Mode::check;
  string s;
@@ -2007,6 +2021,7 @@ static int compile(const string& src,const string& out,Mode mode){
  return 0;
 }
 static int guarded(const string& src,const string& out,Mode mode){
+ if(!sourceName(src))return badSourceName(src);
  const bool check=mode!=Mode::build&&mode!=Mode::debug;
  try{return compile(src,out,mode);}
  catch(const SourceError& e){printDiag(e,check);return 1;}
@@ -2048,7 +2063,6 @@ static int execute(char** argv,int argc){
  while(waitpid(child,&status,0)<0&&errno==EINTR);
  return WIFSIGNALED(status)?128+WTERMSIG(status):WEXITSTATUS(status);
 }
-static bool sourceName(const string& name){const string kind=filesystem::path(name).extension().string();return kind==".akd"||kind==".akdl";}
 static int command(int argc,char** argv){
  // --lang comes first. Programs started from here receive it too.
  if(argc>1&&(!strcmp(argv[1],"--lang")||!strncmp(argv[1],"--lang=",7))){
@@ -2063,11 +2077,19 @@ static int command(int argc,char** argv){
  const vector<string> words(argv+1,argv+argc);
  const size_t n=words.size();
  const string first=n?words[0]:"";
- if(n==1&&first=="--version"){cout<<"akdLang SV " AKDLANG_VERSION "\nStandard Version\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n";return 0;}
+ if(n==1&&first=="--version"){
+  const bool colour=isatty(STDOUT_FILENO)&&!getenv("NO_COLOR");
+  if(colour)cout<<"\033[1;38;5;93m";
+  cout<<"akdLang SE " AKDLANG_VERSION;
+  if(colour)cout<<"\033[0m\n\033[38;5;250m";else cout<<"\n";
+  cout<<"Standard Edition";
+  if(colour)cout<<"\033[0m";
+  cout<<"\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n";return 0;
+ }
  if(n==1&&(first=="--help"||first=="-h"))return help();
  if(n==1&&first=="--libs")return listLibraries();
  if(n>1&&first=="config")return configure(words);
- if(n>1&&first=="exec")return execute(argv+2,argc-2);
+ if(n>1&&first=="exec"){if(!sourceName(words[1]))return badSourceName(words[1]);return execute(argv+2,argc-2);}
  if(n==2&&first=="--check")return guarded(words[1],"",Mode::check);
  if(n==2&&first=="--check-all")return guarded(words[1],"",Mode::checkAll);
  if(n==2&&first=="--check-editor")return guarded(words[1],"",Mode::editor);
@@ -2076,6 +2098,7 @@ static int command(int argc,char** argv){
  if(debug&&words[2]=="-o"){src=words[1];out=words[3];}
  else if(n==3&&words[1]=="-o"){src=first;out=words[2];}
  else if(n==1&&sourceName(first)){src=first;out=filesystem::path(first).stem().string();}
+ else if(n==1&&sourceName(first,".akd")&&first[0]!='-')return badSourceName(first);
  else return usage();
  const string done=say("akdLang: compilado para {0}",{out}); // before the file exists
  const int rc=guarded(src,out,debug?Mode::debug:Mode::build);

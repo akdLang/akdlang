@@ -104,7 +104,7 @@ def register(case):
         ('ler', 'No $VR_A=NULL;\nPsh >> $VR_A.$VR_V;', '$VR_V'), ('gravar', 'No $VR_A=NULL;\n$VR_A.$VR_S="x";', '$VR_S'),
         ('incrementar', 'No $VR_A=NULL;\n$VR_A.$VR_V++;', '$VR_V'), ('campo-de-campo', 'No $VR_A;\n$VR_A.$VR_P.$VR_V=1;', '$VR_V'),
         ('scn', 'No $VR_A=NULL;\nScn << $VR_A.$VR_V;', '$VR_V')]:
-        check(361, 'erro-'+key, body, error='case.akd:4: acesso a campo de LIVE STRUCT NULL: '+field, rc=2, header=no, stdin='1')
+        check(361, 'erro-'+key, body, error='case.akdl:4: acesso a campo de LIVE STRUCT NULL: '+field, rc=2, header=no, stdin='1')
 
     # 8. Collector. Every reference kind survives through a field only.
     fill = ('Corpo Fcc_CORPO(Int $VR_N) :: Corpo $VR_A; $VR_A.$VR_S="s"+Str($VR_N); Matrix $VT_M[2][2]; $VT_M[1][0]=$VR_N; $VR_A.$VT_M=$VT_M; Vector $VT_V[3]; $VT_V[2]=$VR_N+1; $VR_A.$VT_V=$VT_V; ret $VR_A; ::EFcc\n')

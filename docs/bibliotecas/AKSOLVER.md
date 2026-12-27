@@ -2,7 +2,7 @@
 
 Raízes de funções e sistemas lineares e não lineares. O contrato de cada método está em [AKSOLVER.md](../../AKSOLVER.md).
 
-[Exemplo executável](../../examples/gauss.akd) · [Todas as bibliotecas](README.md)
+[Exemplo executável](../../examples/gauss.akdl) · [Todas as bibliotecas](README.md)
 
 ## Funções
 

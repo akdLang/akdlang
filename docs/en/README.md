@@ -1,18 +1,27 @@
-# akdLang documentation
+# akdLang Standard Edition documentation
 
-**akdLang — Academic Knowledge Development Language**, Standard Version 1.0.0-alpha.1, for Linux x86-64. English is the reference for this documentation; the technical records of each delivery are in Portuguese, in [docs](..).
+**Academic Knowledge Development Language (SE)** for Linux x86-64. The current source version is `1.0.0-alpha.2`; the project is under beta testing after the feature freeze, and no beta package has been released. Use the `akdlang` command and `.akdl` source files for this revision. English is the reference language for the user manual. [Technical records](../README.md) are mostly in Portuguese.
 
-1. [Installation](install.md)
-2. [First steps](first-steps.md)
-3. [Language reference](language.md)
-4. [Command line](cli.md)
-5. [Libraries](libraries.md): 30 libraries, 616 functions
-6. [Debugging and the VS Code extension](debugging.md)
-7. [Errors and messages](errors.md)
-8. [Message languages](languages.md)
-9. [Known limitations](limitations.md)
-10. [Applications](../../aplicacoes/README.md), nine complete programs (in Portuguese)
-11. [Licensing](licensing.md), also for the programs that you distribute
-12. [How to contribute](../../CONTRIBUTING.md) (in Portuguese)
+## Start programming
 
-Every program in these pages is compiled and run by `qa/test-docs.py`.
+- [Installation](install.md): tested candidate package, source build and clean-machine verification
+- [Alpha.2 candidate release notes](../RELEASE-1.0.0-alpha.2.md)
+- [First steps](first-steps.md): your first program, functions, vectors and matrices
+- [Language reference](language.md): types, operators, flow control, modules, structures and memory
+- [Examples](../../examples/README.md) and [nine applications](../../aplicacoes/README.md)
+
+## Reference and tools
+
+- [Command line](cli.md)
+- [Standard library API](libraries.md): 31 libraries, 638 functions
+- [Debugging and VS Code](debugging.md)
+- [Errors and messages](errors.md) and [message languages](languages.md)
+- [Quality and testing](../../QA.md), including [AKQUALY](../bibliotecas/AKQUALY.md)
+
+## Distribution and limitations
+
+- [Known limitations](limitations.md)
+- [Licensing](licensing.md)
+- [Contributing](../../CONTRIBUTING.md)
+
+The code examples in this manual are compiled and run by `qa/test-docs.py`; relative links and generated reference pages are also checked.

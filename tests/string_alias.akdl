@@ -1,0 +1,18 @@
+STRUCT Message ::
+    String $VR_TEXT;
+::ESTRUCT
+
+String Fcc_JOIN(Str $VR_A, String $VR_B) ::
+    ret $VR_A + $VR_B;
+::EFcc
+
+Int Fcc_MAIN() ::
+    CONST String $VR_LABEL = "São Paulo ";
+    Str $VR_OLD = String(42);
+    String $VR_NEW = Str(42);
+    Message $VR_M;
+    $VR_M.$VR_TEXT = Fcc_JOIN($VR_LABEL, $VR_OLD);
+    ASSERT $VR_NEW == $VR_OLD;
+    Psh >> $VR_M.$VR_TEXT \L;
+    ret 0;
+::EFcc

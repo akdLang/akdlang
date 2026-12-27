@@ -69,3 +69,6 @@ PASS: math_nonfinite
 Akade: compilado para /tmp/tmp.eErr2TCRpU/integral
 PASS: integral
 40/40 testes passaram.
+
+# akdLang 38425c0 · regressão adicional
+PASS: string_alias

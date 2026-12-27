@@ -40,7 +40,7 @@ static uint64_t lib_error_text(const LibError*e){return str_copy(e->text,strlen(
    many of them collects in time and has a limit. */
 #define OBJECT_LIMIT (256UL*1024*1024)
 typedef struct Object { void (*release)(struct Object*); int kind; size_t bytes; } Object;
-enum { OBJ_LIST=1, OBJ_JSON, OBJ_CSV, OBJ_IMAGE, OBJ_SOCKET, OBJ_HTTP, OBJ_DB, OBJ_RESULT };
+enum { OBJ_LIST=1, OBJ_JSON, OBJ_CSV, OBJ_IMAGE, OBJ_SOCKET, OBJ_HTTP, OBJ_DB, OBJ_RESULT, OBJ_QUALY };
 static size_t object_bytes;
 static void object_charge(Object*o,size_t n){
  if(n>OBJECT_LIMIT-object_bytes)fail("limite de memoria de objetos de biblioteca excedido");
@@ -183,6 +183,7 @@ static uint64_t finite_out(Mat*m,const char*lib){for(size_t i=0;i<m->r*m->c;i++)
 #include "aktime.c"
 #include "akfile.c"
 #include "akjson.c"
+#include "akqualy.c"
 #include "akcsv.c"
 #include "aksys.c"
 #include "akgeomath.c"

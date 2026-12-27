@@ -43,7 +43,7 @@ def register(case):
     check(387, 'ordenacao', 'Int $VR_V[5]={3,1,5,2,4}; Fcc_ORDENAR($VR_V,Fcc_MENOR); Psh >> $VR_V[0] >> $VR_V[1] >> $VR_V[2] >> $VR_V[3] >> $VR_V[4]; Fcc_ORDENAR($VR_V,Fcc_MAIOR); Psh >> $VR_V[0] >> $VR_V[4];', '1234551', header='FBACK Bool Antes(Int $VR_A, Int $VR_B);\n',
           helper='Bool Fcc_MENOR(Int $VR_A, Int $VR_B) :: ret $VR_A<$VR_B; ::EFcc\nBool Fcc_MAIOR(Int $VR_A, Int $VR_B) :: ret $VR_A>$VR_B; ::EFcc\n'
                  'VOID Fcc_ORDENAR(Int $VR_V[], Antes $VR_F) :: Int $VR_I; Int $VR_J; Int $VR_T; FOR $VR_I=0; $VR_I<Fcc_LEN($VR_V); $VR_I++ :: FOR $VR_J=$VR_I+1; $VR_J<Fcc_LEN($VR_V); $VR_J++ :: IF $VR_F($VR_V[$VR_J],$VR_V[$VR_I]) :: $VR_T=$VR_V[$VR_I]; $VR_V[$VR_I]=$VR_V[$VR_J]; $VR_V[$VR_J]=$VR_T; ::EIF ::EFOR ::EFOR ::EFcc\n')
-    check(387, 'erro-dentro-da-funcao', 'Psh >> Fcc_APLICAR(Fcc_DIV,1,0);', '', 'case.akd:6: divisao Int por zero', 2, header=op, helper='Int Fcc_DIV(Int $VR_A, Int $VR_B) :: ret $VR_A/$VR_B; ::EFcc\n'+aplicar)
+    check(387, 'erro-dentro-da-funcao', 'Psh >> Fcc_APLICAR(Fcc_DIV,1,0);', '', 'case.akdl:6: divisao Int por zero', 2, header=op, helper='Int Fcc_DIV(Int $VR_A, Int $VR_B) :: ret $VR_A/$VR_B; ::EFcc\n'+aplicar)
     check(387, 'coletor', 'Str $VR_S="x"+"y"; Psh >> Fcc_G(Fcc_F,$VR_S) >> $VR_S;', 'xyzxyzxy', header='FBACK Str T(Str $VR_A);\n', helper=lixo+'Str Fcc_F(Str $VR_A) :: Fcc_LIXO(); ret $VR_A+"z"; ::EFcc\nStr Fcc_G(T $VR_F, Str $VR_S) :: ret $VR_F($VR_S)+$VR_F($VR_S); ::EFcc\n')
 
     # Solvers: the name with or without quotes, and FBACK inside a callback.

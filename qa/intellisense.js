@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');
 const catalog=require('./catalog.json');
 const {say,describe}=require('./textos');
-const types=['Int','Float','Double','Str','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
+const types=['Int','Float','Double','Str','String','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
 // Types that only a library creates, such as Json.
 for(const {ret} of catalog)if(/^[A-Z][a-z]\w*$/.test(ret)&&!types.includes(ret))types.push(ret);
 const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','VOID','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
@@ -23,13 +23,35 @@ const cache=new Map();
 function moduleSymbols(file,open){
  let real,stat;
  try{real=fs.realpathSync(file);stat=fs.statSync(real);}catch(_){return null;}
- if(!stat.isFile()||stat.size>4*1024*1024||!/\.akdl?$/.test(real)||open.has(real))return null;
+ if(!stat.isFile()||stat.size>4*1024*1024||!/\.akdl$/.test(real)||open.has(real))return null;
  let known=cache.get(real);
  if(!known||known.time!==stat.mtimeMs||known.size!==stat.size){
   known={time:stat.mtimeMs,size:stat.size,text:fs.readFileSync(real,'utf8')};
   cache.set(real,known);
  }
  return {...symbols(known.text,-1,real,open),file:real,text:known.text};
+}
+// Names after a scalar declarator. Ignore commas nested in calls, subscripts
+// and literals (mask has already hidden quoted text and comments).
+const scalarTypes=new Set(['Int','Float','Double','Str','String','Complex','BigInt','BigRat','Bool','Byte','Char']);
+function moreDeclarators(region,start){
+ const found=[];let depth=0;
+ if(/^\s*\[/.test(region.slice(start)))return found;
+ for(let i=start;i<region.length;i++){
+  const ch=region[i];
+  if('([{'.includes(ch)){depth++;continue;}
+  if(')]}'.includes(ch)){if(!depth)break;depth--;continue;}
+  if(depth)continue;
+  if(ch===';'||region.startsWith('::',i))break;
+  if(ch!==',')continue;
+  const next=/^\s*(\$VR_\w+)/.exec(region.slice(i+1));
+  if(!next)break;
+  const offset=i+1+next[0].indexOf('$'),end=offset+next[1].length;
+  if(/^\s*\[/.test(region.slice(end)))break;
+  found.push({name:next[1],offset});
+  i=end-1;
+ }
+ return found;
 }
 function symbols(text,offset,file,open=new Set()){const clean=mask(text);
  const aliases=[],values=[],structs=new Map(),bases=new Map(types.map(name=>[name,name]));
@@ -76,7 +98,13 @@ function symbols(text,offset,file,open=new Set()){const clean=mask(text);
   bases.set(name,bases.get(base));
   aliases.push({name,type:bases.get(base),offset:match.index+match[0].indexOf(name,start)});
  }
- const fn=/\b([A-Z]\w*)\s+(Fcc_\w+)\s*\(([^)]*)\)\s*(::|=)/g;let m;const functions=[],variables=[];while((m=fn.exec(clean))){if(!bases.has(m[1])&&m[1]!=="VOID")continue;const end=m[4]==='='?clean.indexOf(';',fn.lastIndex):clean.indexOf('::EFcc',fn.lastIndex);const stop=end<0?clean.length:end;functions.push({name:m[2],type:m[1],args:m[3],offset:m.index+m[0].indexOf(m[2])});if(offset>=m.index&&offset<=stop){const region=clean.slice(m.index,Math.min(offset,stop));const v=/\b([A-Z]\w*)\s+(\$(?:VR_|VT_)\w+)/g;let x;while((x=v.exec(region)))if(bases.has(x[1]))variables.push({name:x[2],type:x[1],offset:m.index+x.index+x[0].indexOf(x[2])});}if(end>=0)fn.lastIndex=end+(m[4]==='='?1:6);}const imports=[...clean.matchAll(/\bCALL_LIB\s+(\w+)\s*;/g)].map(x=>({MATH:'AKMATH',FILE:'AKFILE'}[x[1]]||x[1]));const visible=key=>outer.flatMap(m=>m[key].map(x=>({...x,file:m.file,text:m.text})));
+ const fn=/\b([A-Z]\w*)\s+(Fcc_\w+)\s*\(([^)]*)\)\s*(::|=)/g;let m;const functions=[],variables=[];while((m=fn.exec(clean))){if(!bases.has(m[1])&&m[1]!=="VOID")continue;const end=m[4]==='='?clean.indexOf(';',fn.lastIndex):clean.indexOf('::EFcc',fn.lastIndex);const stop=end<0?clean.length:end;functions.push({name:m[2],type:m[1],args:m[3],offset:m.index+m[0].indexOf(m[2])});if(offset>=m.index&&offset<=stop){const region=clean.slice(m.index,Math.min(offset,stop));const v=/\b([A-Z]\w*)\s+(\$(?:VR_|VT_)\w+)/g;let x;
+ while((x=v.exec(region)))if(bases.has(x[1])){
+  variables.push({name:x[2],type:x[1],offset:m.index+x.index+x[0].indexOf(x[2])});
+  const base=bases.get(x[1]),isEnum=[...aliases,...outer.flatMap(o=>o.aliases)].some(a=>a.name===base&&a.type==='ENUM');
+  if(m[4]!=='::'||m.index+x.index<fn.lastIndex||(!scalarTypes.has(base)&&!isEnum)||/\b(?:CONST|FOR)\s*$/.test(region.slice(0,x.index)))continue;
+  for(const n of moreDeclarators(region,v.lastIndex))variables.push({name:n.name,type:x[1],offset:m.index+n.offset});
+ }}if(end>=0)fn.lastIndex=end+(m[4]==='='?1:6);}const imports=[...clean.matchAll(/\bCALL_LIB\s+(\w+)\s*;/g)].map(x=>({MATH:'AKMATH',FILE:'AKFILE'}[x[1]]||x[1]));const visible=key=>outer.flatMap(m=>m[key].map(x=>({...x,file:m.file,text:m.text})));
  return {functions,variables,imports,aliases,values,outer:{functions:visible('functions'),aliases:visible('aliases'),values:visible('values')},baseOf:type=>bases.get(type),fieldsOf:type=>structs.get(bases.get(type))||[]};}
 // Files that an IMPORT can name, for the part of the path already written.
 function importEntries(file,written,library){
@@ -87,7 +115,7 @@ function importEntries(file,written,library){
   const full=path.join(dir,x.name);
   if(x.isDirectory())return true;
   if(library&&/\.so(?:\.|$)/.test(x.name))return true;
-  if(!/\.akdl?$/.test(x.name)||full===file)return false;
+  if(!/\.akdl$/.test(x.name)||full===file)return false;
   try{return /(?:^|[;\s])LIB\s+[A-Z]\w*\s*::/.test(mask(fs.readFileSync(full,'utf8')))===library;}catch(_){return false;}
  }).map(x=>x.name+(x.isDirectory()?'/':'')).sort();
 }

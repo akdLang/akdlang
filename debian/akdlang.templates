@@ -2,10 +2,18 @@ Template: akdlang/language
 Type: select
 Choices: en-US English, pt-BR Português (Brasil), es-ES Español, fr-FR Français, de-DE Deutsch, ja-JP 日本語, zh-CN 简体中文
 Default: en-US English
-_Description: Language of the akdLang messages:
- The compiler, the programs and the libraries show their messages in this
- language. The words of the language, the types and the functions are the same
- in every language.
- .
- Each user can choose another language later, without administrator rights:
- akdlangc config set language pt-BR
+Description: Language of the akdLang messages:
+                            ========      =====
+                         =============    ====
+                       =====     ======  ====
+                      ====        ===== ====
+                     ====         =========
+                    =====         ========
+                    =====        ========
+                    ======     ===== =====
+                     =============   ==========
+                       ========      ========
+                    akdLang SE @AKDLANG_VERSION@
+                       Standard Edition
+           Academic Knowledge Development Language
+ Change later (no admin rights): akdlang config set language <your_lang>

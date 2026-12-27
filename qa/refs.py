@@ -43,7 +43,7 @@ def register(case):
     check(381, 'elemento-2d', 'Int $VR_A[2][2]={{1,2},{3,4}}; Fcc_TROCAR(REF $VR_A[0][1], REF $VR_A[1][0]); Psh >> $VR_A[0][0] >> $VR_A[0][1] >> $VR_A[1][0] >> $VR_A[1][1];', '1324', helper=trocar)
     check(381, 'elemento-de-parametro', 'Int $VR_A[2]={3,4}; Fcc_G($VR_A); Psh >> $VR_A[0] >> $VR_A[1];', '38', helper=dobrar+'VOID Fcc_G(Int $VR_V[]) :: Fcc_DOBRAR(REF $VR_V[1]); ::EFcc\n')
     check(381, 'indice-avaliado-uma-vez', 'Int $VR_I; Int $VR_A[3]={1,2,3}; Fcc_DOBRAR(REF $VR_A[Fcc_PROX(REF $VR_I)]); Psh >> $VR_I >> $VR_A[0] >> $VR_A[1] >> $VR_A[2];', '1143', helper=dobrar+'Int Fcc_PROX(REF Int $VR_X) :: $VR_X++; ret $VR_X; ::EFcc\n')
-    check(381, 'indice-fora', 'Int $VR_A[3];\nFcc_DOBRAR(REF $VR_A[3]);', '', 'case.akd:3: indice de array fora dos limites', 2, helper=dobrar)
+    check(381, 'indice-fora', 'Int $VR_A[3];\nFcc_DOBRAR(REF $VR_A[3]);', '', 'case.akdl:3: indice de array fora dos limites', 2, helper=dobrar)
     check(381, 'array-nao-criado', 'Int $VR_N=2; IF 0 :: Int $VR_A[$VR_N]; ::EIF Fcc_DOBRAR(REF $VR_A[0]);', '', 'array nao inicializado', 2, helper=dobrar)
     check(381, 'campo', 'Ponto $VR_P; $VR_P.$VR_X=1; $VR_P.$VR_Y=2; Fcc_TROCAR(REF $VR_P.$VR_X, REF $VR_P.$VR_Y); Psh >> $VR_P.$VR_X >> $VR_P.$VR_Y;', '21', header=ponto, helper=trocar)
     check(381, 'campo-aninhado', 'Reta $VR_R; $VR_R.$VR_Q.$VR_Y=4; Fcc_DOBRAR(REF $VR_R.$VR_Q.$VR_Y); Psh >> $VR_R.$VR_P.$VR_Y >> $VR_R.$VR_Q.$VR_X >> $VR_R.$VR_Q.$VR_Y >> $VR_R.$VR_K;', '0080', header=ponto, helper=dobrar)
@@ -55,7 +55,7 @@ def register(case):
     check(381, 'campo-de-live', 'No $VR_N; $VR_N.$VR_V=4; $VR_N.$VR_P.$VR_Y=5; Fcc_DOBRAR(REF $VR_N.$VR_V); Fcc_DOBRAR(REF $VR_N.$VR_P.$VR_Y); Psh >> $VR_N.$VR_V >> $VR_N.$VR_P.$VR_X >> $VR_N.$VR_P.$VR_Y;', '8010', header=ponto+no, helper=dobrar)
     check(381, 'live-inteira', 'No $VR_N; $VR_N.$VR_V=4; Fcc_F(REF $VR_N); Psh >> $VR_N.$VR_V >> $VR_N.$VR_N.$VR_V;', '14', header=ponto+no, helper='VOID Fcc_F(REF No $VR_X) :: No $VR_M; $VR_M.$VR_V=1; $VR_M.$VR_N=$VR_X; $VR_X=$VR_M; ::EFcc\n')
     check(381, 'live-recebe-null', 'No $VR_N; Fcc_F(REF $VR_N); Psh >> ($VR_N==NULL);', '1', header=ponto+no, helper='VOID Fcc_F(REF No $VR_X) :: $VR_X=NULL; ::EFcc\n')
-    check(381, 'campo-de-live-null', 'No $VR_N=NULL;\nFcc_DOBRAR(REF $VR_N.$VR_V);', '', 'case.akd:6: acesso a campo de LIVE STRUCT NULL: $VR_V', 2, header=ponto+no, helper=dobrar)
+    check(381, 'campo-de-live-null', 'No $VR_N=NULL;\nFcc_DOBRAR(REF $VR_N.$VR_V);', '', 'case.akdl:6: acesso a campo de LIVE STRUCT NULL: $VR_V', 2, header=ponto+no, helper=dobrar)
     check(381, 'vector-em-campo', 'Caixa $VR_C; Vector $VT_A[1]={3}; $VR_C.$VT_V=$VT_A; Fcc_F(REF $VR_C.$VT_V); Psh >> $VR_C.$VT_V[0] >> $VT_A[0];', '93', header='LIVE STRUCT Caixa :: Vector $VT_V; ::ESTRUCT\n', helper='VOID Fcc_F(REF Vector $VT_X) :: Vector $VT_N[1]={9}; $VT_X=$VT_N; ::EFcc\n')
 
     # Calls. A reference can be passed on, and lasts for the call only.

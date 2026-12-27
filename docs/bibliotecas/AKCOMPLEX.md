@@ -2,7 +2,7 @@
 
 Números complexos de precisão Double. Consulte também o [README](../../README.md#akcomplex--números-complexos). A AKFFT troca valores com esta biblioteca por `FFTBIN` e `FFTSETBIN`.
 
-[Exemplo executável](../../examples/complexos.akd) · [Todas as bibliotecas](README.md)
+[Exemplo executável](../../examples/complexos.akdl) · [Todas as bibliotecas](README.md)
 
 ## Funções
 

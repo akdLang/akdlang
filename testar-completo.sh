@@ -8,4 +8,6 @@ status=0
 ./testar-regressao.sh > qa-results/regressao.log 2>&1 || status=1
 cat qa-results/regressao.log
 python3 qa/suite.py "$@" || status=1
+python3 qa/test-akqualy.py ./akdlangc || status=1
+AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc || status=1
 exit "$status"

@@ -207,7 +207,7 @@ C206	Informationen zu System und Prozess
 C207	Datum, Uhrzeit und Zeitzonen
 C208	Matrizen und Vektoren
 C209	Maßeinheiten
-C210	Verwendung: akdlangc datei.akdl -o programm | akdlangc exec datei.akdl | akdlangc --check datei.akdl | akdlangc --debug datei.akdl -o programm | akdlangc --help
+C210	Verwendung: akdlang datei.akdl -o programm | akdlang exec datei.akdl | akdlang --check datei.akdl | akdlang --debug datei.akdl -o programm | akdlang --help
 C211	unbekannte Sprache: {0}; möglich sind:{1}
 C212	kompiliert und schreibt die ausführbare Datei
 C213	kompiliert und führt aus, ohne Dateien zu hinterlassen
@@ -237,6 +237,7 @@ C236	das Programm konnte nicht gestartet werden
 C237	akdLang: kompiliert nach {0}
 C238	Optimierung
 C239	Statistik
+C241	Quelldatei muss die Erweiterung .akdl verwenden: {0}
 R001	ASSERT fehlgeschlagen
 R002	Grenze der GC-Metadaten überschritten
 R003	nicht genug GC-Speicher
@@ -738,3 +739,7 @@ R498	%s erfordert endliche Werte
 R499	nicht endliches Ergebnis von %s
 R500	Systemkomponente fehlt: %.*s; installieren Sie das Paket %s
 R501	inkompatible Version von %.*s: %s fehlt
+C240	Tests und Qualitätsberichte
+R502	ungültiger oder zu langer Text
+R503	Testfallgrenze überschritten
+R504	doppelter Testfallname

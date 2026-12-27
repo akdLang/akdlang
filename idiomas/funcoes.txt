@@ -615,3 +615,25 @@ IMGFROMMATRIX|Image in shades of gray|Imagen en tonos de gris|Image en niveaux d
 IMGERR|Reason of the last failure|Motivo del último fallo|Motif du dernier échec|Grund des letzten Fehlers|直前の失敗理由|最近一次失败的原因
 IMGLOAD|Reads PNG, JPEG, BMP, PPM or PGM, or returns NULL|Lee PNG, JPEG, BMP, PPM o PGM, o devuelve NULL|Lit PNG, JPEG, BMP, PPM ou PGM, ou renvoie NULL|Liest PNG, JPEG, BMP, PPM oder PGM oder liefert NULL|PNG、JPEG、BMP、PPM、PGM を読む。失敗は NULL|读取 PNG、JPEG、BMP、PPM 或 PGM,失败返回 NULL
 IMGSAVE|Writes PNG, JPEG, BMP or PPM, by the extension|Guarda PNG, JPEG, BMP o PPM, según la extensión|Écrit PNG, JPEG, BMP ou PPM, selon l'extension|Schreibt PNG, JPEG, BMP oder PPM je nach Dateiendung|拡張子に応じて PNG、JPEG、BMP、PPM を保存する|按扩展名保存为 PNG、JPEG、BMP 或 PPM
+SUITE|Creates an independent suite|Crea una suite independiente|Crée une suite indépendante|Erstellt eine unabhängige Testsuite|独立したテストスイートを作成|创建独立测试套件
+CHECK|Records a case and returns the condition|Registra un caso y devuelve la condición|Enregistre un cas et renvoie la condition|Erfasst einen Testfall und gibt die Bedingung zurück|ケースを記録し条件を返す|记录用例并返回条件
+TEST|Runs a Bool callback and records its result|Ejecuta un callback Bool y registra el resultado|Exécute un callback Bool et enregistre le résultat|Führt einen Bool-Callback aus und erfasst das Ergebnis|Bool コールバックを実行して結果を記録|执行 Bool 回调并记录结果
+TESTWITH|Runs setup, test and teardown|Ejecuta preparación, prueba y cierre|Exécute la préparation, le test et le nettoyage|Führt Vorbereitung, Test und Aufräumen aus|準備、テスト、後処理を実行|执行准备、测试和清理
+SKIP|Records a skipped case with a reason|Registra un caso omitido con motivo|Enregistre un cas ignoré avec sa raison|Erfasst einen übersprungenen Testfall mit Grund|理由付きでスキップを記録|记录跳过的用例及原因
+TESTCOUNT|Number of recorded cases|Número de casos registrados|Nombre de cas enregistrés|Anzahl erfasster Testfälle|記録済みケース数|已记录用例数
+TESTPASSED|Number of passed cases|Número de casos aprobados|Nombre de cas réussis|Anzahl bestandener Testfälle|成功したケース数|通过的用例数
+TESTFAILED|Number of failed cases|Número de casos fallidos|Nombre de cas échoués|Anzahl fehlgeschlagener Testfälle|失敗したケース数|失败的用例数
+TESTSKIPPED|Number of skipped cases|Número de casos omitidos|Nombre de cas ignorés|Anzahl übersprungener Testfälle|スキップされたケース数|跳过的用例数
+TESTEXIT|Zero with a pass and no failures; one otherwise|Cero con un aprobado y sin fallos; uno en otro caso|Zéro avec un succès et aucun échec, sinon un|Null bei Erfolg ohne Fehlschlag, sonst eins|成功があり失敗がなければゼロ、それ以外は1|至少一个通过且无失败时为零，否则为一
+TESTDURATION|Total duration in nanoseconds|Duración total en nanosegundos|Durée totale en nanosecondes|Gesamtdauer in Nanosekunden|合計所要時間（ナノ秒）|总耗时（纳秒）
+ASSERTEQUALINT|Compares integers exactly|Compara enteros exactamente|Compare exactement des entiers|Vergleicht Ganzzahlen exakt|整数の完全一致を確認|精确比较整数
+ASSERTNOTEQUALINT|Checks integer inequality|Comprueba desigualdad de enteros|Vérifie l’inégalité des entiers|Prüft Ganzzahlen auf Ungleichheit|整数の不一致を確認|检查整数不相等
+ASSERTEQUALSTR|Compares texts exactly|Compara textos exactamente|Compare exactement des textes|Vergleicht Texte exakt|文字列の完全一致を確認|精确比较文本
+ASSERTNOTEQUALSTR|Checks text inequality|Comprueba desigualdad de textos|Vérifie l’inégalité des textes|Prüft Texte auf Ungleichheit|文字列の不一致を確認|检查文本不相等
+ASSERTTRUE|Checks a true condition|Comprueba una condición verdadera|Vérifie une condition vraie|Prüft eine wahre Bedingung|条件が真であることを確認|检查条件为真
+ASSERTFALSE|Checks a false condition|Comprueba una condición falsa|Vérifie une condition fausse|Prüft eine falsche Bedingung|条件が偽であることを確認|检查条件为假
+ASSERTNEAR|Compares finite values by absolute tolerance|Compara valores finitos con tolerancia absoluta|Compare des valeurs finies avec une tolérance absolue|Vergleicht endliche Werte mit absoluter Toleranz|有限値を絶対許容誤差で比較|按绝对容差比较有限值
+ASSERTCONTAINS|Checks whether text contains a substring|Comprueba si un texto contiene una subcadena|Vérifie si un texte contient une sous-chaîne|Prüft, ob ein Text eine Teilzeichenfolge enthält|部分文字列の存在を確認|检查文本是否包含子串
+REPORTJSON|Writes the JSON report atomically|Escribe el informe JSON de forma atómica|Écrit le rapport JSON de manière atomique|Schreibt den JSON-Bericht atomar|JSON レポートを原子的に書き込む|原子写入 JSON 报告
+REPORTJUNIT|Writes the JUnit XML report atomically|Escribe el informe JUnit XML de forma atómica|Écrit le rapport JUnit XML de manière atomique|Schreibt den JUnit-XML-Bericht atomar|JUnit XML レポートを原子的に書き込む|原子写入 JUnit XML 报告
+QUALYERR|Reason of the last write failure|Motivo del último fallo de escritura|Motif du dernier échec d’écriture|Grund des letzten Schreibfehlers|直前の書き込み失敗の理由|最近一次写入失败的原因

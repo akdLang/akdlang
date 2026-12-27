@@ -1,3 +1,13 @@
+akdlang (1.0.0~alpha.2) noble; urgency=medium
+
+  * Standard Edition, official akdlang CLI and .akdl source files.
+  * Explicit legacy-extension diagnostic and restored target in --version.
+  * Validate installer on an 80x24 terminal and clean Ubuntu package flows.
+  * Support multiple local scalar declarations and include the AKQUALY library.
+  * Update repository URLs, installation guide and release-candidate packaging.
+
+ -- akdLang <noreply@akdlang.invalid>  Sat, 26 Dec 2026 04:45:00 +0000
+
 akdlang (1.0.0~alpha.1) noble; urgency=medium
 
   * First package: compiler, 30 libraries, examples and documentation.

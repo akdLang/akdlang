@@ -1,6 +1,6 @@
 # Libraries
 
-30 libraries, 616 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
+31 libraries, 638 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
 
 - [AKMATH](#akmath): Mathematics
 - [AKFILE](#akfile): Files and folders
@@ -28,6 +28,7 @@
 - [AKFFT](#akfft): Fourier transform
 - [AKSIGNAL](#aksignal): Signals and filters
 - [AKPIXEL](#akpixel): Images
+- [AKQUALY](#akqualy): Testing and quality reports
 - [AKREGEX](#akregex): Regular expressions
 - [AKCRYPTO](#akcrypto): Cryptography
 - [AKDB](#akdb): Databases
@@ -756,6 +757,35 @@ Images. [Contract and limits](../bibliotecas/AKPIXEL.md) (in Portuguese).
 | `Fcc_IMGERR()` | Str | Reason of the last failure |
 | `Fcc_IMGLOAD(Str Caminho)` | Image | Reads PNG, JPEG, BMP, PPM or PGM, or returns NULL |
 | `Fcc_IMGSAVE(Image Imagem, Str Caminho)` | Bool | Writes PNG, JPEG, BMP or PPM, by the extension |
+
+## AKQUALY
+
+Testing and quality reports. [Contract and limits](../bibliotecas/AKQUALY.md) (in Portuguese).
+
+| Function | Returns | Description |
+|---|---|---|
+| `Fcc_SUITE(Str Nome)` | Qualy | Creates an independent suite |
+| `Fcc_CHECK(Qualy Suite, Str Nome, Bool Condicao, Str Mensagem)` | Bool | Records a case and returns the condition |
+| `Fcc_TEST(Qualy Suite, Str Nome, FBACK Bool() Caso)` | Bool | Runs a Bool callback and records its result |
+| `Fcc_TESTWITH(Qualy Suite, Str Nome, FBACK Bool() Antes, FBACK Bool() Caso, FBACK Bool() Depois)` | Bool | Runs setup, test and teardown |
+| `Fcc_SKIP(Qualy Suite, Str Nome, Str Motivo)` | VOID | Records a skipped case with a reason |
+| `Fcc_TESTCOUNT(Qualy Suite)` | Int | Number of recorded cases |
+| `Fcc_TESTPASSED(Qualy Suite)` | Int | Number of passed cases |
+| `Fcc_TESTFAILED(Qualy Suite)` | Int | Number of failed cases |
+| `Fcc_TESTSKIPPED(Qualy Suite)` | Int | Number of skipped cases |
+| `Fcc_TESTEXIT(Qualy Suite)` | Int | Zero with a pass and no failures; one otherwise |
+| `Fcc_TESTDURATION(Qualy Suite)` | Int | Total duration in nanoseconds |
+| `Fcc_ASSERTEQUALINT(Int Obtido, Int Esperado)` | Bool | Compares integers exactly |
+| `Fcc_ASSERTNOTEQUALINT(Int Obtido, Int Esperado)` | Bool | Checks integer inequality |
+| `Fcc_ASSERTEQUALSTR(Str Obtido, Str Esperado)` | Bool | Compares texts exactly |
+| `Fcc_ASSERTNOTEQUALSTR(Str Obtido, Str Esperado)` | Bool | Checks text inequality |
+| `Fcc_ASSERTTRUE(Bool Condicao)` | Bool | Checks a true condition |
+| `Fcc_ASSERTFALSE(Bool Condicao)` | Bool | Checks a false condition |
+| `Fcc_ASSERTNEAR(Double Obtido, Double Esperado, Double Tolerancia)` | Bool | Compares finite values by absolute tolerance |
+| `Fcc_ASSERTCONTAINS(Str Texto, Str Procurado)` | Bool | Checks whether text contains a substring |
+| `Fcc_REPORTJSON(Qualy Suite, Str Arquivo)` | Bool | Writes the JSON report atomically |
+| `Fcc_REPORTJUNIT(Qualy Suite, Str Arquivo)` | Bool | Writes the JUnit XML report atomically |
+| `Fcc_QUALYERR()` | Str | Reason of the last write failure |
 
 ## AKREGEX
 

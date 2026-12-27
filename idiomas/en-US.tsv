@@ -207,7 +207,7 @@ C206	system and process information
 C207	dates, times and time zones
 C208	matrices and vectors
 C209	units of measurement
-C210	Usage: akdlangc file.akdl -o program | akdlangc exec file.akdl | akdlangc --check file.akdl | akdlangc --debug file.akdl -o program | akdlangc --help
+C210	Usage: akdlang file.akdl -o program | akdlang exec file.akdl | akdlang --check file.akdl | akdlang --debug file.akdl -o program | akdlang --help
 C211	unknown language: {0}; accepted:{1}
 C212	compiles and writes the executable
 C213	compiles and runs, leaving no files
@@ -237,6 +237,7 @@ C236	could not start the program
 C237	akdLang: compiled to {0}
 C238	optimization
 C239	statistics
+C241	source file must use the .akdl extension: {0}
 R001	ASSERT failed
 R002	GC metadata limit exceeded
 R003	not enough GC memory
@@ -738,3 +739,7 @@ R498	%s requires finite values
 R499	non-finite %s result
 R500	system component missing: %.*s; install the package %s
 R501	incompatible version of %.*s: %s is missing
+C240	tests and quality reports
+R502	invalid or excessively long text
+R503	test case limit exceeded
+R504	duplicate test case name

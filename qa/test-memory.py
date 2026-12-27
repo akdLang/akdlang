@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as tmp:
     d=pathlib.Path(tmp); (d/'input.txt').write_bytes((b'x'*1024+b'\n')*70000)
     for name,source,out,kw in cases:
         try:
-            src=d/(name+'.akd'); src.write_text(source); exe=d/'prog'
+            src=d/(name+'.akdl'); src.write_text(source); exe=d/'prog'
             subprocess.run([compiler,str(src),'-o',str(exe)],check=True,capture_output=True,timeout=20)
             modes=['normal'] if kw.get('error') or kw.get('limit') else ['normal','stress']
             for mode in modes:

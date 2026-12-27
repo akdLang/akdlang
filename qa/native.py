@@ -167,7 +167,7 @@ def register(case):
     everything = 'CALL_LIB AKTRIX;\nCALL_LIB AKFILE;\nIMPORT_LIB "util.akdl";\n'
     check(413, 'com-bibliotecas-nativas', main('Matrix $VT_A[2][2]={{4,1},{2,3}}; File $VR_F=Fcc_OPEN("libx.so","r"); Fcc_CLOSE($VR_F); Psh >> $VT_A[0][0] >> Fcc_METADE($VT_A[1][1]) >> " " >> Fcc_BIGINT("99999999999999999999");', everything+'CALL_LIB AKMAG;\n'),
           {'util.akdl': lib(declare('Double', 'METADE', 'Double'))}, '41.5 99999999999999999999', native={'libx.so': TYPES})
-    check(413, 'erro-depois-da-chamada', '\n'+main('Int $VR_Z=0;\nPsh >> Fcc_MENOS(1,1) >> 1/$VR_Z;'), {'util.akdl': lib(declare('Int', 'MENOS', 'Int,Int'))}, '0', 'case.akd:5: divisao Int por zero', 2, native={'libx.so': TYPES})
+    check(413, 'erro-depois-da-chamada', '\n'+main('Int $VR_Z=0;\nPsh >> Fcc_MENOS(1,1) >> 1/$VR_Z;'), {'util.akdl': lib(declare('Int', 'MENOS', 'Int,Int'))}, '0', 'case.akdl:5: divisao Int por zero', 2, native={'libx.so': TYPES})
 
     # A C prototype in place of the name: int has 32 bits and the types are compared.
     narrow = '''#include <stdint.h>
