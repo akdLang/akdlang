@@ -377,7 +377,7 @@ METHODS = [
     ('', 'Psh >> this;', None, 'this apenas em metodo ou construtor de CLASS', []),
     ('', 'Fcc_F($VR_P.Fcc_A);', None, 'metodo nao pode ser passado como FBACK: {0}', ['Fcc_A']),
     ('', '$VR_P.Fcc_X();', None, 'metodo inexistente em {0}: {1}', ['P', 'Fcc_X']),
-    ('', 'NEW P().Fcc_A();', None, 'chamada de metodo requer variavel ou this', []),
+    ('', 'Psh >> ($VR_P).Fcc_A();', None, 'chamada de metodo requer variavel ou this', []),
 ]
 check('todas as mensagens de metodos', {IDS['C', m] for _, _, _, m, _ in METHODS}, {f'C{n}' for n in [267, 269, 271, 273, 275, 276, 278, 279]})
 for i, (header, body, line, message, arguments) in enumerate(METHODS):

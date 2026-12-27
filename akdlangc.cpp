@@ -487,9 +487,30 @@ struct Compiler: Libraries {
   classErrAt(at,{"acesso negado a membro {0}: {1}.{2}",
     {access==Access::Private?"PRIVATE":"PROTECTED",record(owner).name,name}});
  }
+ // Count top-level arguments only. Normal parsing still checks every type.
+ size_t arity(size_t open){
+  if(open>=t.size()||t[open].s!="("||open+1>=t.size())return 0;
+  int depth=0;size_t count=0;
+  for(size_t i=open+1;i<t.size();i++){
+   if(!t[i].literal){
+    auto& x=t[i].s;
+    if(x==")"&&!depth)return count;
+    if(x==";"||x=="<EOF>")break;
+    if(x=="("||x=="[")++depth;
+    if(x==")"||x=="]")--depth;
+    if(x==","&&!depth)++count;
+   }
+   if(!count)count=1;
+  }
+  return count;
+ }
+ string overload(const string& key,size_t count){
+  auto choice=key+"#"+to_string(count);
+  return methodNames.count(choice)?choice:key;
+ }
  const Func* findMethod(Ty ty,const string& name,size_t at){
   for(;;ty=record(ty).base){
-   auto found=funcs.find(record(ty).name+"."+name);
+   auto found=funcs.find(overload(record(ty).name+"."+name,arity(at+1)));
    if(found!=funcs.end()){
     if(!found->second.method)return nullptr;
     checkAccess(ty,methods.at(methodNames.at(found->first)).access,name,at);
@@ -498,9 +519,9 @@ struct Compiler: Libraries {
    if(!hasBase(ty))return nullptr;
   }
  }
- const Func* findConstructor(Ty& ty){
+ const Func* findConstructor(Ty& ty,size_t count=0){
   for(;;ty=record(ty).base){
-   auto found=funcs.find(record(ty).name+"."+record(ty).name);
+   auto found=funcs.find(overload(record(ty).name+"."+record(ty).name,count));
    if(found!=funcs.end())return &found->second;
    if(!hasBase(ty))return nullptr;
   }
@@ -700,8 +721,13 @@ struct Compiler: Libraries {
   if(result)errAt(p+1,{"construtor de CLASS nao tem retorno: {0}",{owner}});
   if(!constructor)++p;
   if(!visible)err({"metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: {0}",{t[p].s}});
-  const string name=owner+"."+(constructor?t[p++].s:newFunctionName());
+  string name=owner+"."+(constructor?t[p++].s:newFunctionName());
   if(name==owner+".Fcc_MAIN")errAt(p-1,"Fcc_MAIN nao pode ser metodo de CLASS");
+  if(methodNames.count(name)){
+   const auto& first=methods[methodNames.at(name)];
+   if(words.empty()&&first.slot<0&&!record.contract&&arity(first.at+(constructor?1:2))!=arity(p))
+    name+="#"+to_string(arity(p));
+  }
   if(methodNames.count(name))
    errAt(p-1,constructor?Message("CLASS aceita um so construtor: {0}",{owner}):Message("metodo de CLASS repetido: {0}",{t[p-1].s}));
   const string own=t[p-1].s,modifier=record.contract?"ABSTRACT":words.empty()?"":t[words[0]].s;
@@ -1403,7 +1429,15 @@ struct Compiler: Libraries {
   size_t start=p;
   const Func* f=nullptr;
   Var v{0,I};
-  if(varToken()){
+  if(classAccess()){
+   Ty owner=type();need(".");
+   size_t at=p;string name=ident("Fcc_");
+   string key=overload(record(owner).name+"."+name,want.args.size());
+   auto it=methodNames.find(key);
+   if(it==methodNames.end()||!methods[it->second].shared)errAt(start,accepted);
+   checkAccess(owner,methods[it->second].access,name,at);
+   f=&funcs.at(key);
+  }else if(varToken()){
    if(const size_t at=methodAhead())classErrAt(at,{"metodo nao pode ser passado como FBACK: {0}",{t[at].s}});
    v=variable(varIdent());
    if(isFback(v.ty))f=&fbacks[v.ty-FBACK].sign;
@@ -1560,7 +1594,7 @@ struct Compiler: Libraries {
    a.u32(8*(size+hidden));
   }
   if(isStruct(f.ty)){a.emit({0x48,0x8d,0x85});a.u32(result);}
-  objectAccess(f.ty);
+  if(!is(".")||!functionToken(p+1))objectAccess(f.ty);
   if((isStruct(f.ty)||isLive(f.ty))&&is("."))err("acesso a campo do retorno requer variavel STRUCT");
  }
  // The position of Fcc_NOME in $VR_A.$VR_B.Fcc_NOME, from the variable at
@@ -1573,6 +1607,14 @@ struct Compiler: Libraries {
  }
  // After the path to the object, at the dot. The object is checked before the
  // arguments are evaluated, and stays on the stack during the call.
+ Ty chain(Ty ty){
+  if(isClass(ty)&&is(".")&&functionToken(p+1)){
+   int off=reserve(1);
+   a.store(off);
+   return methodCall(Var{off,ty});
+  }
+  return ty;
+ }
  Ty methodCall(const Var& v){
   const bool self=t[p-1].s=="this";
   ++p;
@@ -1589,7 +1631,7 @@ struct Compiler: Libraries {
    a.mark(ok);
   }
   userCall(*found);
-  return found->ty;
+  return chain(found->ty);
  }
  // SUPER.Fcc_NOME(...), after SUPER. Always the version above this CLASS.
  Ty superMethod(){
@@ -1605,15 +1647,15 @@ struct Compiler: Libraries {
   need("(");
   loadSlot(self->second);
   userCall(*found,0,true,true);
-  return found->ty;
+  return chain(found->ty);
  }
  bool superAhead(){return is("SUPER")&&is(".",1);}
  // The constructor of the base, on the object of the one being compiled. The
  // nearest base that has one starts those before it.
  size_t superAt=0; // where SUPER(...) is accepted, or zero
- const Func* baseConstructor(){
+ const Func* baseConstructor(size_t count=0){
   Ty base=record(vars.at("this").ty).base;
-  return isClass(base)?findConstructor(base):nullptr;
+  return isClass(base)?findConstructor(base,count):nullptr;
  }
  bool derivedConstructor(){return constructing&&hasBase(vars.at("this").ty);}
  void startBase(){
@@ -1646,7 +1688,7 @@ struct Compiler: Libraries {
   if(!derivedConstructor())classErr(superOutside);
   if(p!=superAt)classErr(superLate);
   p+=2;
-  const Func* f=baseConstructor();
+  const Func* f=baseConstructor(arity(p-1));
   if(!f){need(")");return;}
   loadSlot(vars.at("this"));
   userCall(*f);
@@ -1655,7 +1697,7 @@ struct Compiler: Libraries {
  void objectAccess(Ty ty){if(isClass(ty)&&is(".")&&functionToken(p+1))classErr("chamada de metodo requer variavel ou this");if(isClass(ty)&&is("."))classErr("acesso a atributo requer variavel");}
  // NEW Nome(), after NEW. The object is in RAX, with the default of each
  // attribute. While it waits as an operand, the machine stack is its root.
- Ty creation(){
+ Ty creation(bool* chained=nullptr){
   const size_t at=p;
   const Ty* known=resolveType();
   if(!known)typeElsewhere();
@@ -1666,7 +1708,7 @@ struct Compiler: Libraries {
   if(!take("("))classErrAt(at,{"NEW requer parenteses: NEW {0}()",{t[at].s}});
   newInstance(*known);
   Ty owner=*known;
-  const Func* constructor=findConstructor(owner);
+  const Func* constructor=findConstructor(owner,arity(p-1));
   if(!constructor)need(")");
   else{
    a.emit({0x50}); // the result, and a root during the call
@@ -1674,6 +1716,7 @@ struct Compiler: Libraries {
    a.emit({0x58});
   }
   clean();
+  if(is(".")&&functionToken(p+1)){if(chained)*chained=true;return chain(*known);}
   objectAccess(*known);
   return *known;
  }
@@ -1725,12 +1768,13 @@ struct Compiler: Libraries {
   const size_t at=p;
   const string name=t[p].s,key=record(owner).name+"."+name;
   if(functionToken(p)){
-   const auto m=methodNames.find(key);
+   const string choice=overload(key,arity(p+1));
+   const auto m=methodNames.find(choice);
    if(m==methodNames.end()||!methods[m->second].shared)classErr({"metodo inexistente em {0}: {1}",{record(owner).name,name}});
    checkAccess(owner,methods[m->second].access,name,at);
-   const Func& f=funcs.at(key);
+   const Func& f=funcs.at(choice);
    if(!instruction&&f.ty==VOID_RETURN)err("chamada VOID sem valor: use como instrucao");
-   ++p;need("(");userCall(f);return f.ty;
+   ++p;need("(");userCall(f);return chain(f.ty);
   }
   auto it=classSlots.find(key);
   if(it==classSlots.end()||t[p].literal)classErr({"atributo inexistente em {0}: {1}",{record(owner).name,name}});
@@ -1758,7 +1802,7 @@ struct Compiler: Libraries {
  bool statement=false; // the call being compiled is a whole statement
  Ty primary(){const bool statement=this->statement;this->statement=false;clean();rejectRef();
   if(classAccess())return staticMember(false);
-  if(take("NEW"))return creation();
+  if(take("NEW")){Ty result=creation();if(result==VOID_RETURN)err("chamada VOID sem valor: use como instrucao");return result;}
   if(superAhead()){
    const size_t at=++p+1;
    const Ty ty=superMethod();
@@ -1837,7 +1881,7 @@ struct Compiler: Libraries {
    const Func* f=findFunction(fnpos);if(!f){string lib;if(solverOps.count(s))lib="AKSOLVER";else if(fluxOps.count(s))lib="AKFLUX";else if(built.count(s))lib="AKMATH";else if(fb.count(s)||s=="Fcc_READLINE")lib="AKFILE";else if(mb.count(s))lib=mb.at(s).op>=16?"AKSOLVER":"AKTRIX";else if(ab.count(s))lib=ab.at(s).op<32?"AKCOMPLEX":"AKMAG";else if(sb.count(s))lib=sb.at(s).op<32?"AKSTAT":sb.at(s).op<64?"AKRAND":"AKPROB";else if(tableFunction(s))lib=tableFunction(s)->lib;errAt(fnpos,{lib.empty()?"funcao inexistente: {0}":"funcao inexistente: {0}; importe CALL_LIB {1};",{s,lib}});}
    if(f->ty==VOID_RETURN)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
    userCall(*f);
-   return f->ty;
+   return chain(f->ty);
   }
   rejectObjectWords();
   err("expressao numerica esperada");}
@@ -2223,7 +2267,10 @@ struct Compiler: Libraries {
   rejectRef();
   if(is("NEW")){
    const size_t at=p++;
-   classErrAt(at,{"objeto criado por NEW precisa ser guardado: {0}",{tyName(creation())}});
+   bool chained=false;
+   Ty result=creation(&chained);
+   if(chained){need(";");return false;}
+   classErrAt(at,{"objeto criado por NEW precisa ser guardado: {0}",{tyName(result)}});
   }
   rejectObjectWords();
   err("instrucao nao suportada");
