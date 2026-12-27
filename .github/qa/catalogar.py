@@ -132,9 +132,9 @@ def memory_card(record):
 def memory_line(name):
     """The line of a scenario, or of its row in the list of abandoned objects."""
     lines = Path('qa/test-memory.py').read_text().splitlines()
-    start = '# Methods and constructors' if name.startswith('metodo_') else '# Objects of a CLASS'
+    start = '# Inheritance' if name.startswith('heranca_') else '# Methods and constructors' if name.startswith('metodo_') else '# Objects of a CLASS'
     begin = next(i for i, x in enumerate(lines) if x.startswith(start))
-    key = "('" + re.sub('^(objeto|metodo)_abandono_', '', name) + "'"
+    key = "('" + re.sub('^(objeto|metodo|heranca)_abandono_', '', name) + "'"
     return f'qa/test-memory.py#L{next(i for i, x in enumerate(lines) if i > begin and key in x)+1}'
 
 
