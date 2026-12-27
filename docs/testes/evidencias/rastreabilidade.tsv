@@ -10203,3 +10203,17 @@ CEN-513	CT-10201	cenarios/CEN-513.md#ct-10201	qa/encapsulation.py#L39	ampliada.t
 CEN-513	CT-10202	cenarios/CEN-513.md#ct-10202	qa/encapsulation.py#L41	ampliada.txt#L9723	poo-04.jsonl#L13
 CEN-513	CT-10203	cenarios/CEN-513.md#ct-10203	qa/encapsulation.py#L42	ampliada.txt#L9724	poo-04.jsonl#L14
 CEN-513	CT-10204	cenarios/CEN-513.md#ct-10204	qa/test-idiomas.py#L331	sanitizers.txt#L149	poo-04.jsonl#L15
+CEN-514	CT-10205	cenarios/CEN-514.md#ct-10205	qa/interfaces.py#L11	ampliada.txt#L9725	poo-07.jsonl#L1
+CEN-514	CT-10206	cenarios/CEN-514.md#ct-10206	qa/interfaces.py#L12	ampliada.txt#L9726	poo-07.jsonl#L2
+CEN-514	CT-10207	cenarios/CEN-514.md#ct-10207	qa/interfaces.py#L13	ampliada.txt#L9727	poo-07.jsonl#L3
+CEN-514	CT-10208	cenarios/CEN-514.md#ct-10208	qa/interfaces.py#L14	ampliada.txt#L9728	poo-07.jsonl#L4
+CEN-514	CT-10209	cenarios/CEN-514.md#ct-10209	qa/interfaces.py#L15	ampliada.txt#L9729	poo-07.jsonl#L5
+CEN-514	CT-10210	cenarios/CEN-514.md#ct-10210	qa/interfaces.py#L17	ampliada.txt#L9730	poo-07.jsonl#L6
+CEN-514	CT-10211	cenarios/CEN-514.md#ct-10211	qa/interfaces.py#L19	ampliada.txt#L9731	poo-07.jsonl#L7
+CEN-514	CT-10212	cenarios/CEN-514.md#ct-10212	qa/interfaces.py#L20	ampliada.txt#L9732	poo-07.jsonl#L8
+CEN-514	CT-10213	cenarios/CEN-514.md#ct-10213	qa/interfaces.py#L21	ampliada.txt#L9733	poo-07.jsonl#L9
+CEN-514	CT-10214	cenarios/CEN-514.md#ct-10214	qa/interfaces.py#L22	ampliada.txt#L9734	poo-07.jsonl#L10
+CEN-514	CT-10215	cenarios/CEN-514.md#ct-10215	qa/interfaces.py#L23	ampliada.txt#L9735	poo-07.jsonl#L11
+CEN-514	CT-10216	cenarios/CEN-514.md#ct-10216	qa/interfaces.py#L24	ampliada.txt#L9736	poo-07.jsonl#L12
+CEN-514	CT-10217	cenarios/CEN-514.md#ct-10217	qa/interfaces.py#L25	ampliada.txt#L9737	poo-07.jsonl#L13
+CEN-514	CT-10218	cenarios/CEN-514.md#ct-10218	qa/interfaces.py#L26	ampliada.txt#L9738	poo-07.jsonl#L14

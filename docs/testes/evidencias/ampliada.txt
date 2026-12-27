@@ -9722,3 +9722,17 @@ PASS: POO04/virtual
 PASS: POO04/reduzir
 PASS: POO04/construtor
 PASS: POO04/private-virt
+PASS: CLASS514/instancia
+PASS: CLASS514/heranca
+PASS: CLASS514/nulo
+PASS: CLASS514/retorno
+PASS: CLASS514/atributo
+PASS: CLASS514/multiplas
+PASS: CLASS514/ausente
+PASS: CLASS514/privado
+PASS: CLASS514/assinatura
+PASS: CLASS514/duplicada
+PASS: CLASS514/tipo
+PASS: CLASS514/construcao
+PASS: CLASS514/campo
+PASS: CLASS514/base

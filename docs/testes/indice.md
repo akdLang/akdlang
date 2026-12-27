@@ -10207,3 +10207,17 @@
 | [CT-10202](cenarios/CEN-513.md#ct-10202) | CEN-513 | ampliada | construtor |
 | [CT-10203](cenarios/CEN-513.md#ct-10203) | CEN-513 | ampliada | private-virt |
 | [CT-10204](cenarios/CEN-513.md#ct-10204) | CEN-513 | sanitizers | idiomas |
+| [CT-10205](cenarios/CEN-514.md#ct-10205) | CEN-514 | ampliada | instancia |
+| [CT-10206](cenarios/CEN-514.md#ct-10206) | CEN-514 | ampliada | heranca |
+| [CT-10207](cenarios/CEN-514.md#ct-10207) | CEN-514 | ampliada | nulo |
+| [CT-10208](cenarios/CEN-514.md#ct-10208) | CEN-514 | ampliada | retorno |
+| [CT-10209](cenarios/CEN-514.md#ct-10209) | CEN-514 | ampliada | atributo |
+| [CT-10210](cenarios/CEN-514.md#ct-10210) | CEN-514 | ampliada | multiplas |
+| [CT-10211](cenarios/CEN-514.md#ct-10211) | CEN-514 | ampliada | ausente |
+| [CT-10212](cenarios/CEN-514.md#ct-10212) | CEN-514 | ampliada | privado |
+| [CT-10213](cenarios/CEN-514.md#ct-10213) | CEN-514 | ampliada | assinatura |
+| [CT-10214](cenarios/CEN-514.md#ct-10214) | CEN-514 | ampliada | duplicada |
+| [CT-10215](cenarios/CEN-514.md#ct-10215) | CEN-514 | ampliada | tipo |
+| [CT-10216](cenarios/CEN-514.md#ct-10216) | CEN-514 | ampliada | construcao |
+| [CT-10217](cenarios/CEN-514.md#ct-10217) | CEN-514 | ampliada | campo |
+| [CT-10218](cenarios/CEN-514.md#ct-10218) | CEN-514 | ampliada | base |
