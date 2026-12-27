@@ -203,6 +203,7 @@ def register(case):
     marcas = libs+cls('A', 'Double $VR_V;', 'VIRT Double Fcc_G(Double $VR_X) :: ret 0; ::EFcc', 'VIRT Double Fcc_ARG(Double $VR_X, Double $VR_Y) :: ret $VR_X; ::EFcc', 'VIRT Duplo Fcc_PAR(Double $VR_X) :: Duplo $VR_D; ret $VR_D; ::EFcc', 'VIRT VOID Fcc_POE(REF Double $VR_X) :: ::EFcc', 'Double Fcc_THIS() :: ret this.Fcc_G(0); ::EFcc', 'VIRT VOID Fcc_GRAVA() :: ::EFcc')
     marcas += cls('B EXTENDS A', f'OVRD Double Fcc_G(Double $VR_X) :: ret {lose}; ::EFcc', 'OVRD Double Fcc_ARG(Double $VR_X, Double $VR_Y) :: ret $VR_Y; ::EFcc', 'OVRD Duplo Fcc_PAR(Double $VR_X) :: Duplo $VR_D; $VR_D.$VR_Y=$VR_X; ret $VR_D; ::EFcc', f'OVRD VOID Fcc_POE(REF Double $VR_X) :: $VR_X={lose}; ::EFcc', f'OVRD VOID Fcc_GRAVA() :: this.$VR_V={lose}; ::EFcc')
     marcas += cls('C EXTENDS B', 'OVRD Double Fcc_G(Double $VR_X) :: SUPER.Fcc_G(0); ret 0; ::EFcc')+cls('D EXTENDS C', 'OVRD Double Fcc_G(Double $VR_X) :: ret SUPER.Fcc_G(0)+$VR_X; ::EFcc')+cls('H EXTENDS B', 'Int $VR_K;')+cls('F EXTENDS B', 'OVRD Double Fcc_G(Double $VR_X) :: ret SUPER.Fcc_G(0); ::EFcc')
+    marcas += cls('Outra', 'VIRT Double Fcc_G(Double $VR_X) :: ret 1; ::EFcc')  # not of the same line
     for key, body, bad in [
             *[(f'versao-de-{o.lower()}', f'A $VR_A=NEW {o}(); ret $VR_X+$VR_A.Fcc_G(0);', bad) for o, bad in (('A', False), ('B', True), ('C', False), ('D', False), ('H', True), ('F', True))],
             ('por-this-com-perda', 'A $VR_A=NEW B(); ret $VR_X+$VR_A.Fcc_THIS();', True), ('por-this-sem-perda', 'A $VR_A=NEW C(); ret $VR_X+$VR_A.Fcc_THIS();', False),
@@ -251,6 +252,11 @@ def register(case):
         ('abstrato-com-parametro-repetido', '\nABSTRACT CLASS B ::\n PUBLIC ABSTRACT Int Fcc_Z(Int $VR_X,\n Str $VR_X);\n::ECLASS', at(4, 'variavel duplicada: $VR_X')),
         *[('fora-de-ordem-'+w.split()[-1].lower()+f'-{i}', f'\nCLASS B ::\n PUBLIC {w} Fcc_X()'+corpo, at(3, 'combinacao invalida de modificadores: '+w)) for i, w in enumerate(('Int VIRT', 'OVRD Int FINAL', 'VOID OVRD'))], *[('fora-de-ordem-na-classe-'+w.lower(), f'\nCLASS {w} B :: PUBLIC Int $VR_N; ::ECLASS', at(2, 'combinacao invalida de modificadores: CLASS '+w)) for w in ('ABSTRACT', 'FINAL')],
         ('grafia-da-segunda-palavra', '\nABSTRACT Final CLASS B :: PUBLIC Int $VR_N; ::ECLASS', at(2, 'grafia invalida: Final; use FINAL')), ('super-sem-ponto', a+b+'Int Fcc_X() :: ret SUPER; ::EFcc\n::ECLASS', "linha 3: esperado '.'"),
+        *[(f'{w.lower()}-antes-de-texto', f'\nCLASS B ::\n PUBLIC {w} "x";\n::ECLASS', at(3, w+' apenas em metodo de CLASS')) for w in ('VIRT', 'OVRD')], ('tipo-virt-antes-de-texto', 'DEFINITION VIRT = Int;\nCLASS B ::\n PUBLIC VIRT "x";\n::ECLASS', at(3, 'VIRT apenas em metodo de CLASS')),
+        ('abstract-antes-de-texto', '\nABSTRACT "a"', at(2, 'ABSTRACT apenas em CLASS ou metodo de CLASS')), ('virt-depois-do-tipo-em-atributo', '\nCLASS B ::\n PUBLIC Int VIRT $VR_X;\n::ECLASS', at(3, 'identificador esperado: $VR_')),
+        *[(f'abstrato-com-parenteses-abertos-{i}', f'\nABSTRACT CLASS B ::\n PUBLIC ABSTRACT Int Fcc_Z({text}', at(3, "esperado ')'")) for i, text in enumerate((';\n::ECLASS', ' :: ret 1; ::EFcc\n::ECLASS'))],
+        ('fora-de-ordem-na-classe-derivada', a+'CLASS FINAL B EXTENDS A :: ::ECLASS', at(2, 'combinacao invalida de modificadores: CLASS FINAL')), *[(f'classe-final-e-{key}', f'\nCLASS FINAL {text}', at(2, "esperado '::'")) for key, text in (('texto', '"a" ::'), ('minuscula', 'ola ::'), ('ponto-e-virgula', 'B ;'))],
+        *[(f'super-sem-base-{key}', f'\nCLASS B ::\n PUBLIC Int Fcc_X() :: ret {text}; ::EFcc\n::ECLASS', at(3, 'SUPER apenas em construtor de CLASS com EXTENDS')) for key, text in (('sozinho', 'SUPER'), ('com-parenteses', 'SUPER(1)'))], ('super-com-parenteses-em-metodo', a+b+'Int Fcc_X() :: ret SUPER(1); ::EFcc\n::ECLASS', at(3, 'SUPER apenas em construtor de CLASS com EXTENDS')),
         ('modificador-antes-de-public', '\nCLASS B ::\n VIRT PUBLIC Int Fcc_X()'+corpo, at(3, 'combinacao invalida de modificadores: VIRT PUBLIC')), ('sem-public', '\nCLASS B ::\n VIRT Int Fcc_X()'+corpo, at(3, 'metodo de CLASS exige PUBLIC: Fcc_X')),
         *[('classe-'+w.lower().replace(' ', '-'), f'\n{w} CLASS B :: PUBLIC Int $VR_N; ::ECLASS', at(2, 'combinacao invalida de modificadores: '+w)) for w in ('ABSTRACT FINAL', 'FINAL ABSTRACT', 'FINAL FINAL')], *[('classe-'+w.lower(), f'\n{w} CLASS B :: PUBLIC Int $VR_N; ::ECLASS', at(2, w+' apenas em metodo de CLASS')) for w in ('VIRT', 'OVRD')],
         ('super-abstrato', z+b+'OVRD Int Fcc_Z(Int $VR_X) :: ret SUPER.Fcc_Z(1); ::EFcc\n::ECLASS', at(3, 'metodo ABSTRACT nao pode ser chamado com SUPER: Fcc_Z')), ('super-sem-base', '\nCLASS B ::\n PUBLIC Int Fcc_X() :: ret SUPER.Fcc_X(); ::EFcc\n::ECLASS', at(3, 'SUPER.Fcc_ apenas em CLASS com EXTENDS')),
@@ -264,6 +270,8 @@ def register(case):
     check(505, 'new-de-abstrata', z, 'A $VR_A=NEW A();', error=at(4, 'CLASS ABSTRACT nao aceita NEW: A'), rc=1)
     check(505, 'super-em-funcao', a, 'SUPER.Fcc_V(1);', error=at(4, 'SUPER.Fcc_ apenas em CLASS com EXTENDS'), rc=1)
     check(505, 'super-em-funcao-em-expressao', a, 'Psh >> SUPER.Fcc_V(1);', error=at(4, 'SUPER.Fcc_ apenas em CLASS com EXTENDS'), rc=1)
+
+    case('CLASS505', 'abstrato-sem-fim', source='ABSTRACT CLASS B ::\n PUBLIC ABSTRACT Int Fcc_Z(', compile_error=True, rc=1, err=at(2, "esperado ')'"))
 
     # The words are not reserved.
     for word in ('VIRT', 'OVRD', 'ABSTRACT', 'FINAL', 'VIRTUAL', 'OVERRIDE'):
