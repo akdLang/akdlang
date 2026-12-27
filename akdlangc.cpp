@@ -1560,7 +1560,7 @@ struct Compiler: Libraries {
  // arrays, matrices, records, file/connection handles or FOR clauses.
  bool scalarDeclarator(Ty ty){return ty<=S||(ty>=C&&ty<=CHAR)||isEnum(ty);}
  void assignment(bool forInit=false,bool allowMultiple=false){
-  thisSpelling();
+  if(!isType())thisSpelling(); // the program may have a type with that name
   if(!t[p].literal&&classTypes.count(t[p].s)&&is("(",1))rejectObjectWords();
   size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
   if(decl&&aggregate(ty)&&take("[")){int r=dimension(),c=1;if(ty==M){need("[");c=dimension();}if(r*c>8192)err("limite de 8192 elementos Matrix/Vector");Var v=declare(s,ty,0,declAt);matinit(v,r,c);return;}

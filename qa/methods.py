@@ -130,6 +130,9 @@ def register(case):
     check(469, 'mesmo-nome-de-biblioteca', 'CALL_LIB AKMATH;\n'+cls('A', 'Double Fcc_SQRT(Double $VR_X) :: ret Fcc_SQRT($VR_X)+100; ::EFcc', 'Int Fcc_LEN(Int $VR_X) :: ret $VR_X; ::EFcc'), 'A $VR_A=NEW A(); Psh >> $VR_A.Fcc_SQRT(9) >> Fcc_SQRT(9) >> $VR_A.Fcc_LEN(5);', '10335')
     check(469, 'parametro-e-local-como-atributo', cls('A', 'Int $VR_X;', 'VOID Fcc_X(Int $VR_X) :: $VR_X=9; this.$VR_X+=1; ::EFcc'), 'Int $VR_X=5; A $VR_A=NEW A(); $VR_A.Fcc_X($VR_X); Psh >> $VR_X >> $VR_A.$VR_X;', '51')
     check(469, 'this-em-maiusculas-declarado', 'DEFINITION THIS = Int;\nENUM E :: This ::EENUM\n'+cls('A', 'THIS Fcc_F(THIS $VR_THIS) :: ret $VR_THIS; ::EFcc'), 'A $VR_A=NEW A(); Psh >> $VR_A.Fcc_F(3) >> Str(This);', '3This')
+    # D3 reserves only this, in lower case.
+    for word in ('This', 'THIS'):
+        check(469, 'classe-'+word, cls(word, 'Int $VR_N;', 'Int Fcc_N() :: ret this.$VR_N; ::EFcc'), f'{word} $VR_A=NEW {word}(); {word} $VR_B; {word} $VR_C=NULL; $VR_A.$VR_N=4; IF $VR_B==$VR_C :: {word} $VR_E=$VR_A; $VR_E.$VR_N++; ::EIF FOR {word} $VR_D=$VR_A; $VR_D.$VR_N<7; $VR_D.$VR_N++ :: ::EFOR Psh >> $VR_A.Fcc_N();', '7')
     check(469, 'fechamentos-em-texto-e-comentario', cls('A', 'Str Fcc_F() :: /* ::EFcc ::ECLASS */ ret "::EFcc ::ECLASS"; // ::EFcc\n ::EFcc', 'Int $VR_N;'), 'A $VR_A=NEW A(); Psh >> $VR_A.Fcc_F() >> $VR_A.$VR_N;', '::EFcc ::ECLASS0')
 
     # NULL: the object is checked before the arguments, also when this is not used.
