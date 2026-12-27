@@ -803,3 +803,5 @@ R504	doppelter Testfallname
 R505	Speichergrenze für Objekte überschritten
 R506	Zugriff auf ein Attribut eines Objekts, das NULL ist: %.255s
 R507	Methodenaufruf auf einem NULL-Objekt: %.255s
+C305	Fcc_MAIN darf nicht in NAMESPACE deklariert werden
+C306	native Funktionen in NAMESPACE werden noch nicht unterstützt
