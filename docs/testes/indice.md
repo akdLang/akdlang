@@ -10235,3 +10235,9 @@
 | [CT-10230](cenarios/CEN-517.md#ct-10230) | CEN-517 | ampliada | imutavel |
 | [CT-10231](cenarios/CEN-517.md#ct-10231) | CEN-517 | ampliada | sem-this |
 | [CT-10232](cenarios/CEN-517.md#ct-10232) | CEN-517 | ampliada | raiz |
+| [CT-10233](cenarios/CEN-518.md#ct-10233) | CEN-518 | ampliada | ancestral |
+| [CT-10234](cenarios/CEN-518.md#ct-10234) | CEN-518 | ampliada | contrato |
+| [CT-10235](cenarios/CEN-518.md#ct-10235) | CEN-518 | ampliada | identidade |
+| [CT-10236](cenarios/CEN-518.md#ct-10236) | CEN-518 | ampliada | falha |
+| [CT-10237](cenarios/CEN-518.md#ct-10237) | CEN-518 | ampliada | nulo |
+| [CT-10238](cenarios/CEN-518.md#ct-10238) | CEN-518 | ampliada | escalar |

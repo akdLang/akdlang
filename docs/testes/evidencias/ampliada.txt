@@ -9750,3 +9750,9 @@ PASS: CLASS517/privado
 PASS: CLASS517/imutavel
 PASS: CLASS517/sem-this
 PASS: CLASS517/raiz
+PASS: CLASS518/ancestral
+PASS: CLASS518/contrato
+PASS: CLASS518/identidade
+PASS: CLASS518/falha
+PASS: CLASS518/nulo
+PASS: CLASS518/escalar
