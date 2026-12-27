@@ -9108,6 +9108,8 @@ PASS: CLASS472/fback
 PASS: CLASS472/fback-de-nome-solto
 PASS: CLASS472/construtor-sem-new
 PASS: CLASS472/construtor-sem-new-em-instrucao
+PASS: CLASS472/construtor-sem-new-no-for
+PASS: CLASS472/construtor-sem-new-no-passo
 PASS: CLASS472/construtor-pelo-objeto
 PASS: CLASS472/new-em-instrucao
 PASS: CLASS472/new-sem-argumentos
@@ -9125,6 +9127,8 @@ PASS: CLASS472/parametro-this
 PASS: CLASS472/grafia-THIS
 PASS: CLASS472/grafia-This
 PASS: CLASS472/grafia-em-expressao
+PASS: CLASS472/grafia-no-for
+PASS: CLASS472/grafia-no-passo
 PASS: CLASS472/grafia-em-scn
 PASS: CLASS472/construtor-sem-new-no-metodo
 PASS: CLASS472/atributo-sem-this
