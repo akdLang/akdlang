@@ -806,3 +806,8 @@ R507	appel d'une méthode sur un objet NULL : %.255s
 C305	le constructeur de CLASS exige PUBLIC
 C306	OVRD ne peut pas réduire la visibilité : {0}
 C307	accès refusé au membre {0} : {1}.{2}
+C308	IMPL exige une INTF déjà déclarée et non répétée : {0}
+C309	INTF exige une signature de méthode publique
+C310	NEW refuse INTF : {0}
+C311	{0} exige une méthode publique pour {1}
+C312	signature incompatible avec {0}

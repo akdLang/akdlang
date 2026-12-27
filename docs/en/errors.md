@@ -346,6 +346,11 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C305 | CLASS constructor requires PUBLIC |
 | C306 | OVRD cannot reduce visibility: {0} |
 | C307 | access denied to {0} member: {1}.{2} |
+| C308 | IMPL requires a previously declared, non-repeated INTF: {0} |
+| C309 | INTF requires a public method signature |
+| C310 | NEW cannot instantiate INTF: {0} |
+| C311 | {0} requires a public method for {1} |
+| C312 | signature incompatible with {0} |
 
 ## Running program and libraries
 

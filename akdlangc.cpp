@@ -316,7 +316,7 @@ struct Compiler: Libraries {
  // address. above is the number of words of every base.
  // table has, for each virtual method, the index in methods of the version that
  // an object of the CLASS runs. Those of the base come first, in the same order.
- struct StructType { string name; vector<Field> fields; int words=0; Ty base=I; int start=0,above=0; bool abstract=false,final=false; vector<size_t> table{}; };
+ struct StructType { string name; vector<Field> fields; int words=0; Ty base=I; int start=0,above=0; bool abstract=false,final=false; vector<size_t> table{}; bool contract=false; set<Ty> contracts{}; };
  static constexpr int maxStructWords=8192;
  vector<StructType> structs;
  map<string,Ty> structTypes;
@@ -343,7 +343,7 @@ struct Compiler: Libraries {
  map<string,Ty> fbackTypes;
  void scanInstances(){
   for(size_t i=p;i+2<t.size()&&t[i+2].module==module;i++)
-   if(!t[i].literal&&t[i].s=="CLASS"&&!t[i+1].literal){
+   if(!t[i].literal&&(t[i].s=="CLASS"||t[i].s=="INTF")&&!t[i+1].literal){
     // classBody() checks the name, and tells the file in its errors.
     if(classNames.emplace(t[i+1].s,Ty(CLASS+classes.size())).second)classes.push_back({t[i+1].s,{}});
    }else if(!t[i].literal&&t[i].s=="LIVE"&&!t[i+1].literal&&t[i+1].s=="STRUCT"&&!t[i+2].literal){
@@ -461,6 +461,7 @@ struct Compiler: Libraries {
  // Whether a CLASS is the other or derives from it.
  bool derives(Ty from,Ty to){
   if(!isClass(from)||!isClass(to))return false;
+  if(record(to).contract)return from==to||record(from).contracts.count(to);
   while(from!=to&&hasBase(from))from=record(from).base;
   return from==to;
  }
@@ -695,7 +696,7 @@ struct Compiler: Libraries {
   if(name==owner+".Fcc_MAIN")errAt(p-1,"Fcc_MAIN nao pode ser metodo de CLASS");
   if(methodNames.count(name))
    errAt(p-1,constructor?Message("CLASS aceita um so construtor: {0}",{owner}):Message("metodo de CLASS repetido: {0}",{t[p-1].s}));
-  const string own=t[p-1].s,modifier=words.empty()?"":t[words[0]].s;
+  const string own=t[p-1].s,modifier=record.contract?"ABSTRACT":words.empty()?"":t[words[0]].s;
   const Method* above=constructor?nullptr:declaredMethod(base,own);
   if(modifier=="FINAL"&&words.size()==1)errAt(words[0],{"FINAL em metodo exige OVRD: {0}",{own}});
   if(words.size()>1&&spelled(words)!="OVRD FINAL")errAt(words[1],{"combinacao invalida de modificadores: {0}",{spelled(words)}});
@@ -729,8 +730,8 @@ struct Compiler: Libraries {
  }
  // CLASS Nome :: with PUBLIC attributes, methods and a constructor, closed by
  // ::ECLASS. The rest of object orientation is refused by name.
- void classDeclaration(const vector<size_t>& words={}){
-  try{classBody(words);}catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
+ void classDeclaration(const vector<size_t>& words={},bool contract=false){
+  try{classBody(words,contract);}catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
  }
  // Whether there is an ::ECLASS ahead besides those of other CLASSes. If not, the
  // declaration at hand is of the file, and the CLASS was left open.
@@ -752,13 +753,14 @@ struct Compiler: Libraries {
    if(later&&isClass(*later))err({"CLASS base precisa ser declarada antes: {0}",{t[p].s}});
    typeElsewhere();
   }
-  if(!base||!isClass(*base))err({"EXTENDS requer uma CLASS, recebido {0}",{base?displayType(*base,p):t[p].s}});
+  if(!base||!isClass(*base)||record(*base).contract)err({"EXTENDS requer uma CLASS, recebido {0}",{base?displayType(*base,p):t[p].s}});
   require(p++);
   if(is(","))err({"CLASS aceita uma so base: {0}",{derived.name}});
   const StructType& from=record(*base);
   if(from.final)errAt(p-1,{"CLASS FINAL nao aceita EXTENDS: {0}",{from.name}});
   derived.base=*base;
   derived.table=from.table;
+  derived.contracts=from.contracts;
   derived.start=from.start+from.words+(from.words+7)/8;
   derived.above=from.above+from.words;
  }
@@ -768,7 +770,7 @@ struct Compiler: Libraries {
   if(words.size()>1)errAt(words[1],{"combinacao invalida de modificadores: {0}",{spelled(words)}});
   if(!words.empty())(t[words[0]].s=="FINAL"?record.final:record.abstract)=true;
  }
- void classBody(const vector<size_t>& words){
+ void classBody(const vector<size_t>& words,bool contract){
   const FieldTexts texts={"atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}",
    "atributo de CLASS repetido: {0}","atributo de CLASS nao aceita array","atributo de CLASS nao aceita valor inicial","limite de 8192 atributos por CLASS excedido"};
   unique(p);
@@ -777,11 +779,25 @@ struct Compiler: Libraries {
   const size_t start=p;
   StructType record;
   classWordsAhead(record,words);
-  record.name=newName("CLASS");
-  if(take("EXTENDS"))baseClass(record);
+  record.contract=contract;
+  record.name=newName(contract?"INTF":"CLASS");
+  if(contract)record.abstract=true;
+  if(!contract&&take("EXTENDS"))baseClass(record);
+  if(!contract&&take("IMPL"))do{
+   const Ty* ty=resolveType();
+   if(!ty||!isClass(*ty)||!this->record(*ty).contract||!record.contracts.insert(*ty).second)
+    err({"IMPL exige INTF anterior e nao repetida: {0}",{t[p].s}});
+   require(p++);
+  }while(take(","));
   if(!is("::"))rejectObjectWords();
   need("::");
   while(!is("::")){
+   if(contract){
+    take("PUBLIC");
+    if(is("<EOF>")||!functionToken(p+1))err("INTF exige assinatura de metodo publico");
+    methodDeclaration(record,start,true,Access::Public,false,false,{});
+    continue;
+   }
    const bool visible=is("PUBLIC")||is("PRIVATE")||is("PROTECTED");
    Access access=Access::Public;
    if(visible){
@@ -806,7 +822,8 @@ struct Compiler: Libraries {
    record.fields.back().access=access;
   }
   need("::");
-  if(!take("ECLASS")){rejectObjectWords();classOpen(start);}
+  if(contract)need("EINTF");
+  else if(!take("ECLASS")){rejectObjectWords();classOpen(start);}
   if(record.fields.empty()&&!isClass(record.base)&&(methods.empty()||methods.back().start!=start))errAt(start,"CLASS exige ao menos um atributo, metodo ou construtor");
   if(!record.abstract)for(size_t i:record.table)if(methods[i].modifier=="ABSTRACT")
    errAt(start,{"CLASS {0} precisa de OVRD para o metodo ABSTRACT de {1}: {2}",{record.name,methods[i].type,methods[i].name.substr(methods[i].type.size()+1)}});
@@ -845,6 +862,7 @@ struct Compiler: Libraries {
    else if(take("ENUM"))enumeration();
    else if(take("STRUCT"))structure(false);
    else if(take("LIVE")){need("STRUCT");structure(true);}
+   else if(take("INTF"))classDeclaration({},true);
    else if(take("CLASS"))classDeclaration();
    else if(classAhead()){const vector<size_t> words=modifierWords("");++p;classDeclaration(words);}
    else if(take("FBACK"))fbackDeclaration();
@@ -1405,7 +1423,7 @@ struct Compiler: Libraries {
  // one. The object is the first argument, size words above the top.
  void callVirtual(const Func& f,int size){
   const int at=-8*(f.slot+1)+4*tracked;
-  if(tracked)for(size_t i=0;i<classes.size();i++)if(derives(Ty(CLASS+i),f.args[0])){
+  if(tracked)for(size_t i=0;i<classes.size();i++)if(!classes[i].contract&&derives(Ty(CLASS+i),f.args[0])){
    const Func& version=funcs.at(methods[classes[i].table[f.slot]].name);
    if(!version.abstract)variant(version.label);
   }
@@ -1419,6 +1437,7 @@ struct Compiler: Libraries {
   for(auto& table:tables){
    const vector<size_t>& versions=record(table.ty).table;
    for(size_t i=versions.size();i--;){
+    if(versions[i]==SIZE_MAX){a.u32(0);a.u32(0);continue;}
     const int label=funcs.at(methods[versions[i]].name).label;
     a.rel(label);
     if(variants.count(label))a.rel(variants.at(label));else a.u32(0);
@@ -1572,6 +1591,7 @@ struct Compiler: Libraries {
   const Ty* known=resolveType();
   if(!known)typeElsewhere();
   if(!known||!isClass(*known))classErr({"NEW requer uma CLASS, recebido {0}",{known?displayType(*known,p):t[p].s}});
+  if(record(*known).contract)classErr({"NEW nao aceita INTF: {0}",{record(*known).name}});
   if(record(*known).abstract)classErr({"CLASS ABSTRACT nao aceita NEW: {0}",{record(*known).name}});
   require(p++);
   if(!take("("))classErrAt(at,{"NEW requer parenteses: NEW {0}()",{t[at].s}});
@@ -2122,6 +2142,38 @@ struct Compiler: Libraries {
   }while(take(","));
   need(")");
  }
+ // Bind each contract after all modules have signatures. A common slot for
+ // its implementers keeps calls identical to ordinary virtual calls.
+ void bindContracts(){
+  for(size_t i=0;i<classes.size();++i){
+   auto& contract=classes[i];
+   if(!contract.contract)continue;
+   vector<size_t> implementers;
+   size_t slot=0;
+   for(size_t j=0;j<classes.size();++j)if(classes[j].contracts.count(Ty(CLASS+i))){
+    implementers.push_back(j);
+    slot=max(slot,classes[j].table.size());
+   }
+   for(size_t index:contract.table){
+    auto& method=methods[index];
+    auto& signature=funcs.at(method.name);
+    signature.slot=slot;
+    string name=method.name.substr(contract.name.size()+1);
+    for(size_t j:implementers){
+     auto& target=classes[j];
+     const Method* impl=declaredMethod(Ty(CLASS+j),name);
+     if(!impl||impl->access!=Access::Public)
+      classErrAt(origin.at(target.name),{"{0} exige metodo publico para {1}",{target.name,method.name}});
+     const Func& f=funcs.at(impl->name);
+     if(f.ty!=signature.ty||!equal(f.args.begin()+1,f.args.end(),signature.args.begin()+1,signature.args.end()))
+      classErrAt(impl->at,{"assinatura incompativel com {0}",{method.name}});
+     target.table.resize(slot,SIZE_MAX);
+     target.table.push_back(methodNames.at(impl->name));
+    }
+    ++slot;
+   }
+  }
+ }
  void methodSignatures(){
   for(auto& m:methods)if(t[m.at].module==module){
    p=m.at;
@@ -2443,6 +2495,7 @@ struct Compiler: Libraries {
    methodSignatures();p=m->functions;
    signatures();
   }
+  bindContracts();
   // A library given on the command line is checked in full, then rejected.
   const Module& main=modules.front();
   const bool program=main.library.empty();
