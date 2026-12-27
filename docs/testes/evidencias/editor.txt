@@ -207,3 +207,23 @@ PASS: OBJECT NEW syntax highlighting
 PASS: OBJECT attribute completion and navigation
 PASS: OBJECT reference in native debug preview
 PASS akdLang object
+PASS: METHOD valid
+PASS: METHOD unknown
+PASS: METHOD without PUBLIC
+PASS: METHOD repeated
+PASS: METHOD of NEW
+PASS: METHOD of an Int
+PASS: METHOD as FBACK
+PASS: METHOD this in a function
+PASS: METHOD this assigned
+PASS: METHOD this spelling
+PASS: METHOD constructor with a type
+PASS: METHOD argument type
+PASS: METHOD body semicolon
+PASS: METHOD this syntax highlighting
+PASS: METHOD completion after an object and after this
+PASS: METHOD scope of this parameters and locals
+PASS: METHOD definition and hover
+PASS: METHOD and constructor signature help
+PASS: METHOD and this in native debug preview
+PASS akdLang class with methods
