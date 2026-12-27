@@ -1,6 +1,6 @@
 # POO-01 · Evidências
 
-Compilação isolada de `5bcce88`, com 8.978 verificações antes desta entrega. As [capturas](evidencias/poo-01.jsonl) vão de CT-8979 a CT-9158. O [catálogo](README.md#poo-01) passa a 9.158 verificações em 453 cenários. Consulte a [rastreabilidade](evidencias/rastreabilidade.tsv).
+Compilação isolada de `2929b89`, com 8.978 verificações antes desta entrega. As [capturas](evidencias/poo-01.jsonl) vão de CT-8979 a CT-9158. O [catálogo](README.md#poo-01) passa a 9.158 verificações em 453 cenários. Consulte a [rastreabilidade](evidencias/rastreabilidade.tsv).
 
 | Cenário | Casos | O que confere |
 |---|---:|---|
