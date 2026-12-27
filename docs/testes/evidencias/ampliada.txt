@@ -8725,6 +8725,16 @@ PASS: CLASS449/grafia-em-definition
 PASS: CLASS449/texto-class-em-expressao
 PASS: CLASS449/texto-class-em-instrucao
 PASS: CLASS449/texto-class-em-parametro
+PASS: CLASS449/sem-prefixo-Class
+PASS: CLASS449/sem-prefixo-Public
+PASS: CLASS449/sem-prefixo-FINAL
+PASS: CLASS449/sem-prefixo-Pessoa
+PASS: CLASS449/sem-prefixo-em-funcao
+PASS: CLASS449/palavra-declarada-em-case
+PASS: CLASS449/palavra-declarada-em-scn
+PASS: CLASS449/palavra-declarada-em-instrucao
+PASS: CLASS449/palavra-declarada-em-ref
+PASS: CLASS449/alias-declarado-em-case
 PASS: CLASS449/sem-fechamento-no-fim-do-arquivo
 PASS: CLASS449/sem-fechamento-depois-de-public
 PASS: CLASS449/reservada-em-definition-CLASS
