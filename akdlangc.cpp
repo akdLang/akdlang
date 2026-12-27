@@ -451,13 +451,17 @@ struct Compiler: Libraries {
  inline static const set<string> laterWords={"PRIVATE","PROTECTED","STATIC","VIRTUAL","ABSTRACT","OVERRIDE","FINAL","CONSTRUCTOR","EXTENDS","IMPLEMENTS","INTERFACE"};
  inline static const set<string> classWords={"CLASS","ECLASS","PUBLIC","NEW"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
  static constexpr const char* thisOutside="this apenas em metodo ou construtor de CLASS";
+ void thisSpelling(){
+  if((is("This")||is("THIS"))&&!enumValues.count(t[p].s)&&!declares({"DEFINITION","ENUM","STRUCT"},true))
+   classErr({"grafia invalida: {0}; use {1}",{t[p].s,"this"}});
+ }
  void rejectObjectWords(){
   if(enumValues.count(t[p].s)||declares({"DEFINITION","ENUM","STRUCT"},true))return;
   if(word(laterWords))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
   if(is("PUBLIC"))classErr("PUBLIC apenas no inicio de um membro de CLASS");
   if(t[p].literal)return;
   if(is("this")&&!vars.count("this"))classErr(thisOutside);
-  if(is("This")||is("THIS"))classErr({"grafia invalida: {0}; use {1}",{t[p].s,"this"}});
+  thisSpelling();
   string upper=t[p].s;
   for(char& c:upper)c=toupper((unsigned char)c);
   if(upper!=t[p].s&&classWords.count(upper))classErr({"grafia invalida: {0}; use {1}",{t[p].s,upper}});
@@ -1398,7 +1402,7 @@ struct Compiler: Libraries {
     if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
     return result;
    }
-   if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=field(writable(is("this")?varIdent():ident("$VR_")));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
+   if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");thisSpelling();auto v=field(writable(is("this")?varIdent():ident("$VR_")));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
    if(flux&&(s=="Fcc_INTERPLIN"||s=="Fcc_LAGRANGE"))return interpolationCall(s=="Fcc_LAGRANGE");
    if(flux&&fluxOps.count(s))return numericalCall(fluxOps.at(s),false);
    if(solver&&s=="Fcc_NEWTONSYSTEM")return systemCall();
@@ -1735,7 +1739,7 @@ struct Compiler: Libraries {
   if(is("BREAK")||is("CONTINUE")){loopJump();return false;}
   if(take("ASSERT")){assertion();return false;}
   if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(isClass(x))classErr({"Psh nao imprime objeto de CLASS: {0}",{tyName(x)}});if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
-  if(take("Scn")){need("<<");do{auto v=field(writable(varIdent()));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
+  if(take("Scn")){need("<<");do{thisSpelling();auto v=field(writable(varIdent()));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
    a.emit({0x50});
    if(v.ty==CHAR)rt(AK_CHAR_INPUT);
    else{arg(7,v.ty);rt(AK_INPUT);}
@@ -1759,6 +1763,7 @@ struct Compiler: Libraries {
    if(it!=vars.end()&&isFback(it->second.ty)){++p;fbackCall(it->second);need(";");return false;}
   }
   if(methodAhead()){methodCall(field(variable(varIdent())));need(";");return false;}
+  if(!t[p].literal&&classTypes.count(t[p].s)&&is("(",1))rejectObjectWords();
   if(isType()||varToken()){assignment(false,true);need(";");return false;}
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){
    const Func* f=findFunction(p);

@@ -173,7 +173,7 @@ def register(case):
         ('sobre-array', 'Int $VR_I[2]; $VR_I.Fcc_I();', at(10, 'chamada de metodo requer objeto de CLASS, recebido array')), ('nao-declarada', '$VR_Z.Fcc_I();', 'variavel nao declarada: $VR_Z'),
         ('this-em-funcao', 'Psh >> (this==NULL);', at(10, outside)), ('this-em-funcao-instrucao', 'this.Fcc_I();', at(10, outside)), ('this-em-funcao-atributo', 'this.$VR_N=1;', at(10, outside)), ('this-em-case', 'SWITCH 1 :: CASE this :: ::ECASE ::ESWITCH', at(10, outside)),
         ('fback', a+'Fcc_F($VR_A.Fcc_I);', at(10, 'metodo nao pode ser passado como FBACK: Fcc_I')), ('fback-de-nome-solto', 'Fcc_F(Fcc_I);', 'FBACK requer nome de funcao do programa ou parametro FBACK, sem parenteses'),
-        ('construtor-sem-new', 'Conta $VR_B=Conta(1);', at(10, value)), ('construtor-pelo-objeto', a+'$VR_A.Conta(1);', at(10, value)), ('new-em-instrucao', 'NEW Conta(1);', at(10, 'objeto criado por NEW precisa ser guardado: Conta')),
+        ('construtor-sem-new', 'Conta $VR_B=Conta(1);', at(10, value)), ('construtor-sem-new-em-instrucao', 'Conta(1);', at(10, value)), ('construtor-pelo-objeto', a+'$VR_A.Conta(1);', at(10, value)), ('new-em-instrucao', 'NEW Conta(1);', at(10, 'objeto criado por NEW precisa ser guardado: Conta')),
         ('new-sem-argumentos', 'Conta $VR_B=NEW Conta();', 'expressao numerica esperada'), ('new-com-argumento-de-outro-tipo', 'Conta $VR_B=NEW Conta("a");', types('Int', 'Str')), ('new-com-argumentos-demais', 'Conta $VR_B=NEW Conta(1,2);', "esperado ')'"),
         ('new-com-argumento-sem-construtor', 'Vazia $VR_B=NEW Vazia(1);', "esperado ')'")]:
         # The FBACK type shares the last line of the first class, so the lines stay the same.
@@ -184,6 +184,7 @@ def register(case):
         ('incrementar-this', 'VOID Fcc_X() :: this++; ::EFcc', at(2, 'this nao pode ser alterado')), ('scn-this', 'VOID Fcc_X() :: Scn << this; ::EFcc', at(2, 'this nao pode ser alterado')),
         ('psh-this', 'VOID Fcc_X() :: Psh >> this; ::EFcc', at(2, 'Psh nao imprime objeto de CLASS: A')), ('declarar-this', 'VOID Fcc_X() :: Int this=1; ::EFcc', 'identificador esperado: $VR_'), ('parametro-this', 'VOID Fcc_X(Int this) :: ::EFcc', at(2, 'identificador esperado: $VR_')),
         *[('grafia-'+word, f'VOID Fcc_X() :: {word}.$VR_N=1; ::EFcc', at(2, f'grafia invalida: {word}; use this')) for word in ('THIS', 'This')], ('grafia-em-expressao', 'Int Fcc_X() :: ret THIS.$VR_N; ::EFcc', at(2, 'grafia invalida: THIS; use this')),
+        ('grafia-em-scn', 'VOID Fcc_X() :: Scn << THIS.$VR_N; ::EFcc', at(2, 'grafia invalida: THIS; use this')), ('construtor-sem-new-no-metodo', 'VOID Fcc_X() :: A(); ::EFcc', at(2, 'nome de CLASS nao e um valor: A; use NEW para criar o objeto')),
         ('atributo-sem-this', 'VOID Fcc_X() :: $VR_N=1; ::EFcc', 'variavel nao declarada: $VR_N'), ('metodo-sem-this', 'VOID Fcc_X() :: Fcc_X(); ::EFcc', 'funcao inexistente: Fcc_X'), ('atributo-inexistente', 'VOID Fcc_X() :: this.$VR_Z=1; ::EFcc', at(2, 'atributo inexistente em A: $VR_Z')),
         ('construtor-pelo-this', 'VOID Fcc_X() :: this.A(); ::EFcc', at(2, 'nome de CLASS nao e um valor: A; use NEW para criar o objeto')),
         ('ret-com-valor-no-construtor', 'A() :: ret 1; ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')), ('ret-this-no-construtor', 'A() :: ret this; ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')), ('void-antes-do-construtor', 'VOID A() :: ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')),
@@ -197,6 +198,7 @@ def register(case):
         ('metodo-repetido', 'CLASS A :: PUBLIC Int Fcc_X() :: ret 1; ::EFcc\n PUBLIC VOID Fcc_X(Int $VR_A) :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS repetido: Fcc_X')), ('dois-construtores', 'CLASS A :: PUBLIC A() :: ::EFcc\n PUBLIC A(Int $VR_X) :: ::EFcc\n::ECLASS', at(2, 'CLASS aceita um so construtor: A')),
         ('construtor-sem-public', 'CLASS A ::\n A() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC: A')), ('metodo-sem-public', 'CLASS A ::\n VOID Fcc_X() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC: Fcc_X')),
         ('construtor-de-outro-nome', 'CLASS B :: PUBLIC Int $VR_N; ::ECLASS\nCLASS A ::\n PUBLIC B() :: ::EFcc\n::ECLASS', at(3, 'identificador esperado: $VR_')), ('classe-sem-fechamento', '\nCLASS A ::\n PUBLIC VOID Fcc_X() :: ::EFcc', at(2, 'CLASS sem fechamento: A; esperado ::ECLASS')),
+        ('grafia-em-readline', 'CALL_LIB AKFILE;\nCLASS L :: PUBLIC Str $VR_S;\n PUBLIC VOID Fcc_X() :: File $VR_F=Fcc_OPEN("a","r"); Fcc_READLINE($VR_F,This.$VR_S); ::EFcc\n::ECLASS', at(3, 'grafia invalida: This; use this')),
         ('reservada-this', 'DEFINITION this = Int;', 'nome de DEFINITION invalido ou reservado: this')]:
         check(472, key, text, error=message, rc=1)
 
