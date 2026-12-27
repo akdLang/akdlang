@@ -63,7 +63,7 @@ typedef struct { size_t r,c; uint64_t v[]; } Mat;
    Only LIVE STRUCT instances hold akdLang heap references, at the words that
    their descriptor lists. GMP owns its internal limbs.
    Interior roots keep a matrix alive during nested indexed assignments. */
-enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY, GC_OBJECT };
+enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY, GC_REFS, GC_MARKED_REFS, GC_OBJECT };
 #define STR_LIMIT (64UL*1024*1024)
 #define MAT_LIMIT (64UL*1024*1024)
 #define ADV_MAX 8192u
@@ -94,7 +94,7 @@ static void *gc_alloc(size_t n,unsigned kind){
  return p;
 }
 static int gc_compare(const void*a,const void*b){uintptr_t x=((const GcObject*)a)->base,y=((const GcObject*)b)->base;return (x>y)-(x<y);}
-static void gc_mark(uintptr_t v){size_t l=0,r=gc_count;while(l<r){size_t m=l+(r-l)/2;if(gc_objects[m].base<=v)l=m+1;else r=m;}if(l){GcObject*o=&gc_objects[l-1];if(v-o->base<o->size&&!o->mark){o->mark=1;if(o->kind==GC_LIVE){o->next=gc_work;gc_work=l-1;}}}}
+static void gc_mark(uintptr_t v){size_t l=0,r=gc_count;while(l<r){size_t m=l+(r-l)/2;if(gc_objects[m].base<=v)l=m+1;else r=m;}if(l){GcObject*o=&gc_objects[l-1];if(v-o->base<o->size&&!o->mark){o->mark=1;if(o->kind==GC_LIVE||o->kind==GC_REFS||o->kind==GC_MARKED_REFS){o->next=gc_work;gc_work=l-1;}}}}
 // Layout: descriptor address, words, one underflow mark byte per word. The
 // descriptor has the word count, the reference count and their positions.
 // It lies in the generated image without alignment.
@@ -105,6 +105,12 @@ static void gc_trace(void){
  while(gc_work!=GC_NONE){
   const GcObject*o=&gc_objects[gc_work];
   gc_work=o->next;
+  if(o->kind==GC_REFS||o->kind==GC_MARKED_REFS){
+   const uint64_t *items=(const uint64_t*)o->base;
+   size_t count=o->size/(o->kind==GC_REFS?8:9);
+   for(size_t i=0;i<count;i++)gc_mark(items[i]);
+   continue;
+  }
   const Live*x=(const Live*)o->base;
   for(size_t i=0,n=live_type(x->type,1);i<n;i++)gc_mark(x->v[live_type(x->type,2+i)]);
  }
@@ -195,13 +201,15 @@ uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de a
 // the address found in the frames.
 void ak_array_new(int64_t rows,int64_t cols,uintptr_t low,uint64_t* a,uint64_t marked){
  if(rows<1||cols<1)fail("tamanho de array menor que 1");
+ unsigned kind=(marked&2)?((marked&1)?GC_MARKED_REFS:GC_REFS):GC_ARRAY;
+ marked&=1;
  size_t width=marked?9:8;
  if((uint64_t)rows>ARRAY_LIMIT/width/(uint64_t)cols)fail("limite de memoria de arrays excedido");
  size_t n=(size_t)rows*(size_t)cols,size=n*width;
  // A declaration in a loop has already released the array of the last pass.
  if(size>ARRAY_LIMIT-array_bytes)gc_collect(low);
  if(size>ARRAY_LIMIT-array_bytes)fail("limite de memoria de arrays excedido");
- uint64_t*p=gc_alloc(size,GC_ARRAY);array_bytes+=size;
+ uint64_t*p=gc_alloc(size,kind);array_bytes+=size;
  a[0]=(uintptr_t)p;a[1]=(uint64_t)rows;a[2]=(uint64_t)cols;a[3]=marked?(uintptr_t)(p+n):0;
 }
 static uint64_t array_at(uint64_t i,uint64_t j,const uint64_t* a,const char* error){
@@ -934,7 +942,7 @@ typedef struct { mpq_t q; } AkRat;
 static void object_release(void*p);
 static void gc_destroy(GcObject*o){
  void*p=(void*)o->base;
- switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_ARRAY:array_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;case GC_OBJECT:object_release(p);break;default:fail("tipo GC invalido");}
+ switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_REFS:case GC_MARKED_REFS:case GC_ARRAY:array_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;case GC_OBJECT:object_release(p);break;default:fail("tipo GC invalido");}
  gc_bytes-=o->size;gc_freed++;free(p);
 }
 static void* adv_alloc(size_t n,unsigned kind){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=gc_alloc(n,kind);adv_count++;return p;}

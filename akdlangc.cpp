@@ -244,7 +244,12 @@ struct Compiler: Libraries {
  static bool isArray(Ty ty){return ty>=ARRAY&&ty<REF;}
  static bool isRef(Ty ty){return ty>=REF&&ty<FBACK;}
  static bool isFback(Ty ty){return ty>=FBACK;}
- static Ty arrayOf(Ty element,int dims){return Ty(ARRAY+3*(dims-1)+element);}
+ static Ty arrayOf(Ty element,int dims){
+  if(isClass(element))return Ty(ARRAY+8+2*(element-CLASS)+dims-1);
+  return Ty(ARRAY+3*(dims-1)+element);
+ }
+ static Ty arrayElement(Ty ty){return ty>=ARRAY+8?Ty(CLASS+(ty-ARRAY-8)/2):Ty((ty-ARRAY)%3);}
+ static int arrayDimensions(Ty ty){return 1+(ty>=ARRAY+8?(ty-ARRAY-8)%2:(ty-ARRAY)/3);}
  struct Var{int off;Ty ty;int count=0;size_t typeAt=string::npos;size_t literalAt=string::npos;bool constant()const{return literalAt!=string::npos;}
   // For a field of an instance, off counts from the instance in RAX, and marks
   // is the distance from the field to its underflow mark. Zero for a local.
@@ -889,13 +894,37 @@ struct Compiler: Libraries {
  // The type of an array becomes its element type and dims in the variable.
  Var declareParameter(string s,Ty ty,size_t at){
   Var v=declare(s,ty,0,at);
-  if(isArray(ty)){v.ty=Ty((ty-ARRAY)%3);v.dims=1+(ty-ARRAY)/3;vars[s]=v;}
+  if(isArray(ty)){v.ty=arrayElement(ty);v.dims=arrayDimensions(ty);vars[s]=v;}
   if(isRef(ty)){v.ty=Ty(ty-REF);v.ref=v.off;v.off=0;vars[s]=v;}
   return v;
  }
  // Follow .campo from a variable. The offset is known at compile time, except
  // that each instance on the way is loaded and checked, and stays in RAX.
+ // Skip complete indices only for lookahead. address() still parses and
+ // bounds-checks each index once before the object is dereferenced.
+ size_t afterIndices(size_t at){
+  while(at<t.size()&&!t[at].literal&&t[at].s=="["){
+   int depth=1;
+   while(depth&&++at<t.size())if(!t[at].literal){
+    if(t[at].s=="[")++depth;
+    if(t[at].s=="]")--depth;
+   }
+   if(depth)return t.size()-1;
+   ++at;
+  }
+  return min(at,t.size()-1);
+ }
  Var field(Var v){
+  if(isClass(v.ty)&&v.array()){
+   if(is("."))err("esperado '['");
+   if(is("[")&&t[afterIndices(p)].s=="."){
+    address(v);
+    deref();
+    int off=reserve(1);
+    a.store(off);
+    v=Var{off,v.ty,0,v.typeAt};
+   }
+  }
   while(is(".")&&!functionToken(p+1)){
    if(!isStruct(v.ty)&&!isInstance(v.ty))err({"acesso a campo requer STRUCT, recebido {0}",{(v.array()?"array":tyName(v.ty))}});
    ++p;
@@ -1148,7 +1177,7 @@ struct Compiler: Libraries {
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
   location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.address(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
- string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(Ty((ty-ARRAY)%3))+(ty-ARRAY>=3?"[][]":"[]");if(isStruct(ty)||isInstance(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
+ string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(arrayElement(ty))+(arrayDimensions(ty)==2?"[][]":"[]");if(isStruct(ty)||isInstance(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
  void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to||derives(from,to)|| (from==N&&(to==H||isInstance(to)||isOpaque(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
    if(start<p && !t[start].literal){
@@ -1498,7 +1527,7 @@ struct Compiler: Libraries {
  // hand, or zero.
  size_t methodAhead(){
   if(!varToken())return 0;
-  size_t at=p+1;
+  size_t at=afterIndices(p+1);
   while(t[at].s=="."&&!t[at].literal&&!functionToken(at+1)&&t[at+1].s!="<EOF>")at+=2;
   return t[at].s=="."&&!t[at].literal&&functionToken(at+1)?at+1:0;
  }
@@ -1853,7 +1882,7 @@ struct Compiler: Libraries {
   // Release the array of the previous pass of a loop before the allocation.
   a.imm(0);a.store(v.off);
   a.emit({0x5e,0x5f,0x48,0x89,0xe2,0x48,0x8d,0x8d});a.u32(v.off); // rsi, rdi, rdx=rsp, rcx=descriptor
-  a.emit({0x41,0xb8});a.u32(tracked);rt(AK_ARRAY_NEW);
+  a.emit({0x41,0xb8});a.u32(tracked|(isClass(ty)?2:0));rt(AK_ARRAY_NEW);
   if(!take("="))return;
   auto element=[&](int i,int j){
    arg(7,i);arg(6,j);descriptorAddress(v.off);rt(AK_ARRAY_INIT);a.emit({0x50});
@@ -1876,7 +1905,7 @@ struct Compiler: Libraries {
   if(is("(",1)&&!t[p].literal&&(classTypes.count(t[p].s)||is("SUPER")))rejectObjectWords();
   size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
   if(decl&&aggregate(ty)&&take("[")){int r=dimension(),c=1;if(ty==M){need("[");c=dimension();}if(r*c>8192)err("limite de 8192 elementos Matrix/Vector");Var v=declare(s,ty,0,declAt);matinit(v,r,c);return;}
-  if(decl&&take("[")){if(!numeric(ty))err("array deve ter tipo numerico");int64_t size=literalSize();if(size<1||size>8192||is("[",2)){arrayDeclaration(s,ty,declAt);return;}int count=size;p++;need("]");Var v=declare(s,ty,count,declAt);
+  if(decl&&take("[")){if(!numeric(ty)&&!isClass(ty))err("array deve ter tipo numerico");int64_t size=literalSize();if(size<1||size>8192||is("[",2)){arrayDeclaration(s,ty,declAt);return;}int count=size;p++;need("]");Var v=declare(s,ty,count,declAt);
    a.emit({0x48,0x8d,0xbd});a.u32(v.off);a.emit({0x31,0xc0,0xb9});a.u32(count);a.emit({0xf3,0x48,0xab});
    if(tracked){
     // A declaration can run again inside a loop. Clear all shadow bytes,
@@ -2109,7 +2138,7 @@ struct Compiler: Libraries {
   int dims=0;
   if(ref&&is("["))err("REF nao se aplica a array, que ja e compartilhado");
   while(take("[")){
-   if(!numeric(ty))err("array deve ter tipo numerico");
+   if(!numeric(ty)&&!isClass(ty))err("array deve ter tipo numerico");
    if(!take("]"))err("parametro array usa [] sem tamanho");
    if(++dims>2)err("array aceita no maximo duas dimensoes");
   }
