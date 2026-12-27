@@ -8698,6 +8698,9 @@ PASS: CLASS449/tipo-BigRat
 PASS: CLASS449/tipo-Matrix
 PASS: CLASS449/tipo-Vector
 PASS: CLASS449/acima-de-8192
+PASS: CLASS449/declaracao-interna-struct
+PASS: CLASS449/declaracao-interna-class
+PASS: CLASS449/declaracao-interna-public-struct
 PASS: CLASS449/sem-abertura
 PASS: CLASS449/sem-abertura-e-sem-atributo
 PASS: CLASS449/sem-fechamento-antes-de-funcao
@@ -8718,6 +8721,10 @@ PASS: CLASS449/grafia-public
 PASS: CLASS449/public-fora-de-classe
 PASS: CLASS449/depois-de-funcao
 PASS: CLASS449/dentro-de-funcao
+PASS: CLASS449/grafia-em-definition
+PASS: CLASS449/texto-class-em-expressao
+PASS: CLASS449/texto-class-em-instrucao
+PASS: CLASS449/texto-class-em-parametro
 PASS: CLASS449/sem-fechamento-no-fim-do-arquivo
 PASS: CLASS449/sem-fechamento-depois-de-public
 PASS: CLASS449/reservada-em-definition-CLASS
@@ -8738,6 +8745,12 @@ PASS: CLASS450/new-sem-classe
 PASS: CLASS450/nome-em-expressao
 PASS: CLASS450/nome-em-instrucao
 PASS: CLASS450/this-em-instrucao
+PASS: CLASS450/this-em-scn
+PASS: CLASS450/this-em-ref
+PASS: CLASS450/nome-em-case
+PASS: CLASS450/nome-em-case-char
+PASS: CLASS450/nome-em-case-enum
+PASS: CLASS450/definition-antes-da-classe
 PASS: CLASS450/this-em-expressao
 PASS: CLASS450/parametro
 PASS: CLASS450/parametro-ref
@@ -8784,6 +8797,7 @@ PASS: CLASS451/repetida-com-fback
 PASS: CLASS451/modulo-anterior-a-fback
 PASS: CLASS451/repetida-entre-modulos
 PASS: CLASS451/nao-importada-diretamente
+PASS: CLASS451/texto-class-em-modulo-indireto
 PASS: CLASS451/variavel-de-classe-importada
 PASS: CLASS451/erro-no-modulo
 PASS: CLASS451/sem-fechamento-no-modulo

@@ -183,6 +183,8 @@ PASS: CLASS PRIVATE
 PASS: CLASS spelling
 PASS: CLASS not closed
 PASS: CLASS variable
+PASS: CLASS in a text
+PASS: CLASS as a DEFINITION name
 PASS: CLASS semicolon
 PASS: ECLASS delimiter
 PASS: CLASS symbols completion and hover
