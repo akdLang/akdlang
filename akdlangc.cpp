@@ -517,6 +517,7 @@ struct Compiler: Libraries {
   thisSpelling();
   string upper=t[p].s;
   for(char& c:upper)c=toupper((unsigned char)c);
+  if(modifiers.count(t[p].s)&&is("class",1))classErrAt(p+1,{"grafia invalida: {0}; use {1}",{t[p+1].s,"CLASS"}});
   if(modifiers.count(t[p].s))classErr({upper=="VIRT"||upper=="OVRD"?"{0} apenas em metodo de CLASS":"{0} apenas em CLASS ou metodo de CLASS",{upper}});
   if(upper=="VIRTUAL")upper="VIRT";
   if(upper=="OVERRIDE")upper="OVRD";
@@ -759,7 +760,7 @@ struct Compiler: Libraries {
    if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
    if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
    if(!isType()&&!instanceName())rejectObjectWords();
-   if(!before.empty()&&(constructor||!function))errAt(before[0],{"{0} apenas em metodo de CLASS",{t[before[0]].s}});
+   if(!before.empty()&&(constructor||(!function&&!functionToken(p))))errAt(before[0],{"{0} apenas em metodo de CLASS",{t[before[0]].s}});
    if(function){methodDeclaration(record,start,visible,constructor,result,before);continue;}
    if(!visible)err("atributo de CLASS exige PUBLIC");
    fieldDeclaration(record,false,true,texts);
