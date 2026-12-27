@@ -9736,3 +9736,10 @@ PASS: CLASS514/tipo
 PASS: CLASS514/construcao
 PASS: CLASS514/campo
 PASS: CLASS514/base
+PASS: CLASS515/inicial
+PASS: CLASS515/referencia
+PASS: CLASS515/contrato
+PASS: CLASS515/duas-dimensoes
+PASS: CLASS515/gc
+PASS: CLASS515/invariancia
+PASS: CLASS515/indice

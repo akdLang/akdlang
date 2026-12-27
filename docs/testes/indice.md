@@ -10221,3 +10221,10 @@
 | [CT-10216](cenarios/CEN-514.md#ct-10216) | CEN-514 | ampliada | construcao |
 | [CT-10217](cenarios/CEN-514.md#ct-10217) | CEN-514 | ampliada | campo |
 | [CT-10218](cenarios/CEN-514.md#ct-10218) | CEN-514 | ampliada | base |
+| [CT-10219](cenarios/CEN-515.md#ct-10219) | CEN-515 | ampliada | inicial |
+| [CT-10220](cenarios/CEN-515.md#ct-10220) | CEN-515 | ampliada | referencia |
+| [CT-10221](cenarios/CEN-515.md#ct-10221) | CEN-515 | ampliada | contrato |
+| [CT-10222](cenarios/CEN-515.md#ct-10222) | CEN-515 | ampliada | duas-dimensoes |
+| [CT-10223](cenarios/CEN-515.md#ct-10223) | CEN-515 | ampliada | gc |
+| [CT-10224](cenarios/CEN-515.md#ct-10224) | CEN-515 | ampliada | invariancia |
+| [CT-10225](cenarios/CEN-515.md#ct-10225) | CEN-515 | ampliada | indice |

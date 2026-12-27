@@ -10217,3 +10217,10 @@ CEN-514	CT-10215	cenarios/CEN-514.md#ct-10215	qa/interfaces.py#L23	ampliada.txt#
 CEN-514	CT-10216	cenarios/CEN-514.md#ct-10216	qa/interfaces.py#L24	ampliada.txt#L9736	poo-07.jsonl#L12
 CEN-514	CT-10217	cenarios/CEN-514.md#ct-10217	qa/interfaces.py#L25	ampliada.txt#L9737	poo-07.jsonl#L13
 CEN-514	CT-10218	cenarios/CEN-514.md#ct-10218	qa/interfaces.py#L26	ampliada.txt#L9738	poo-07.jsonl#L14
+CEN-515	CT-10219	cenarios/CEN-515.md#ct-10219	qa/object_arrays.py#L15	ampliada.txt#L9739	poo-08.jsonl#L1
+CEN-515	CT-10220	cenarios/CEN-515.md#ct-10220	qa/object_arrays.py#L16	ampliada.txt#L9740	poo-08.jsonl#L2
+CEN-515	CT-10221	cenarios/CEN-515.md#ct-10221	qa/object_arrays.py#L17	ampliada.txt#L9741	poo-08.jsonl#L3
+CEN-515	CT-10222	cenarios/CEN-515.md#ct-10222	qa/object_arrays.py#L18	ampliada.txt#L9742	poo-08.jsonl#L4
+CEN-515	CT-10223	cenarios/CEN-515.md#ct-10223	qa/object_arrays.py#L19	ampliada.txt#L9743	poo-08.jsonl#L5
+CEN-515	CT-10224	cenarios/CEN-515.md#ct-10224	qa/object_arrays.py#L20	ampliada.txt#L9744	poo-08.jsonl#L6
+CEN-515	CT-10225	cenarios/CEN-515.md#ct-10225	qa/object_arrays.py#L21	ampliada.txt#L9745	poo-08.jsonl#L7
