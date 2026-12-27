@@ -9313,6 +9313,7 @@ PASS: CLASS487/underflow-marca-d-y
 PASS: CLASS487/underflow-sem-marca-alem-de-d-y
 PASS: CLASS487/underflow-marca-c0
 PASS: CLASS487/underflow-sem-marca-alem-de-c0
+PASS: CLASS487/underflow-bloco-cheio-antes-de-outro
 PASS: CLASS487/underflow-metodo-herdado
 PASS: CLASS487/underflow-metodo-herdado-outro
 PASS: CLASS487/underflow-pelo-ancestral
@@ -9370,6 +9371,11 @@ PASS: CLASS489/extends-repetido
 PASS: CLASS489/extends-no-corpo
 PASS: CLASS489/extends-sem-abertura
 PASS: CLASS489/em-struct
+PASS: CLASS489/em-live-struct
+PASS: CLASS489/em-enum
+PASS: CLASS489/em-funcao
+PASS: CLASS489/em-nome-de-variavel
+PASS: CLASS489/em-declaracao
 PASS: CLASS489/atributo-herdado
 PASS: CLASS489/atributo-da-avo
 PASS: CLASS489/atributo-repetido-na-propria
@@ -9386,7 +9392,20 @@ PASS: CLASS489/super-depois-de-instrucao
 PASS: CLASS489/super-depois-com-argumentos
 PASS: CLASS489/super-repetido
 PASS: CLASS489/super-em-if
+PASS: CLASS489/super-tardio-atribuido
+PASS: CLASS489/super-tardio-na-condicao
+PASS: CLASS489/super-tardio-no-inicio-do-for
+PASS: CLASS489/super-tardio-no-passo-do-for
+PASS: CLASS489/super-tardio-na-escrita
+PASS: CLASS489/super-tardio-no-argumento
+PASS: CLASS489/super-dentro-de-super
+PASS: CLASS489/super-depois-do-texto-EFcc
+PASS: CLASS489/super-em-expressao-de-metodo
+PASS: CLASS489/super-em-expressao-sem-base
+PASS: CLASS489/primeira-classe-do-arquivo
+PASS: CLASS489/new-SUPER-nao-e-super
 PASS: CLASS489/super-sem-parenteses
+PASS: CLASS489/super-sem-parenteses-em-expressao
 PASS: CLASS489/super-sem-ponto-e-virgula
 PASS: CLASS489/super-com-metodo
 PASS: CLASS489/super-com-metodo-em-expressao
@@ -9397,6 +9416,8 @@ PASS: CLASS489/super-sem-argumentos
 PASS: CLASS489/construtor-da-base-pelo-nome
 PASS: CLASS489/grafia-Extends
 PASS: CLASS489/grafia-extends
+PASS: CLASS489/grafia-Super-obrigatorio
+PASS: CLASS489/grafia-super-obrigatorio
 PASS: CLASS489/grafia-Super
 PASS: CLASS489/grafia-super
 PASS: CLASS489/futura-virt
@@ -9408,6 +9429,7 @@ PASS: CLASS489/futura-override
 PASS: CLASS489/classe-This-antes-da-declaracao
 PASS: CLASS489/classe-THIS-antes-da-declaracao
 PASS: CLASS489/super-em-funcao
+PASS: CLASS489/classe-SUPER-sem-new
 PASS: CLASS489/super-no-for
 PASS: CLASS489/metodo-inexistente-na-linha
 PASS: CLASS489/atributo-inexistente-na-linha

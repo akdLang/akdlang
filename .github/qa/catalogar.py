@@ -42,7 +42,8 @@ SCENARIOS = {
     480: ('Herança', 'atributos herdados'), 481: ('Herança', 'métodos herdados'), 482: ('Herança', 'compatibilidade entre ancestral e derivada, e identidade'), 483: ('Herança', 'construção com SUPER'),
     484: ('Herança', 'nomes iguais em classes irmãs, funções e bibliotecas'), 485: ('Herança', 'isolamento entre objetos'), 486: ('Herança', 'coletor de memória'), 487: ('Herança', 'marcas de underflow nos blocos da base e da derivada'),
     488: ('Herança', 'classes de arquivos importados'), 489: ('Herança', 'usos recusados'), 490: ('Herança', 'palavras novas como nomes do programa'), 491: ('Editor', 'herança em diagnósticos, sugestões, realce, snippet e depurador'),
-    492: ('Idiomas', 'mensagens de herança nos sete idiomas'), 493: ('Herança', 'contadores do coletor e limite de memória')}
+    492: ('Idiomas', 'mensagens de herança nos sete idiomas'), 493: ('Herança', 'contadores do coletor e limite de memória'),
+    494: ('Herança', 'falta ou atraso de SUPER junto de outros erros')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
@@ -204,7 +205,7 @@ for log in RUN:
         elif 'FALHAS textos de terceiros' in label:
             number = 446
         elif label.startswith('PASS FALHAS '):
-            number = 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else failure(label)[0]
+            number = 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else 494 if 'heranca' in label else failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
             number = 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 492 if 'heranca' in label else 446
         elif log == 'editor' and re.search(r'\bE?CLASS |akdLang class$', label):
