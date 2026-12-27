@@ -995,7 +995,7 @@ struct Compiler: Libraries {
  void slotAddress(const Var& v){if(v.ref)a.load(v.ref);a.emit({0x48,0x8d,v.marks||v.ref?0x80:0x85});a.u32(v.off);}
  // Create an instance, zeroed, which is the default of every field. The
  // descriptor lists the size and the words that hold references.
- void newInstance(Ty ty){
+ int descriptorLabel(Ty ty){
   auto known=descriptors.find(ty);
   if(known==descriptors.end()){
    vector<uint64_t> refs;
@@ -1007,7 +1007,11 @@ struct Compiler: Libraries {
    else tables.push_back({l,ty,text});
    known=descriptors.emplace(ty,l).first;
   }
-  a.emit({0x48,0x8d,0x3d});a.rel(known->second); // rdi=descriptor
+  return known->second;
+ }
+ void newInstance(Ty ty){
+  int descriptor=descriptorLabel(ty);
+  a.emit({0x48,0x8d,0x3d});a.rel(descriptor); // rdi=descriptor
   rt(isClass(ty)?AK_OBJECT_NEW:AK_LIVE_NEW);
  }
  // The runtime adds the marks to the number of words, for a single block. The
@@ -1837,7 +1841,27 @@ struct Compiler: Libraries {
   }
   rejectObjectWords();
   err("expressao numerica esperada");}
- Ty power(){Ty x=primary();if(take("^")){a.emit({0x50});if(tracked)++depth;Ty y=unary();merge();return binary("^",x,y);}return x;}
+ // Objects have a unique immutable descriptor. Test it without dereferencing NULL.
+ Ty checkedType(Ty source){
+  bool cast=take("as");
+  if(!cast)need("is");
+  Ty target=type();
+  if((source!=N&&!isClass(source))||!isClass(target))err("operador incompativel com tipos");
+  int miss=a.label(),match=a.label(),end=a.label();
+  a.test();a.jz(miss);
+  for(size_t i=0;i<classes.size();i++){
+   Ty concrete=Ty(CLASS+i);
+   if(classes[i].abstract||!derives(concrete,target))continue;
+   int label=descriptorLabel(concrete);
+   a.emit({0x48,0x8d,0x0d});a.rel(label);
+   a.emit({0x48,0x39,0x08});a.jz(match);
+  }
+  a.mark(miss);a.imm(0);a.jmp(end);
+  a.mark(match);if(!cast)a.imm(1);
+  a.mark(end);clean();
+  return cast?target:BOOL;
+ }
+ Ty power(){Ty x=primary();while(is("is")||is("as"))x=checkedType(x);if(take("^")){a.emit({0x50});if(tracked)++depth;Ty y=unary();merge();return binary("^",x,y);}return x;}
  void negate(Ty x){if(x==I){rdi();rt(AK_INEG);}else{a.emit({0x48,0xb9});a.u64(1ULL<<63);a.emit({0x48,0x31,0xc8});}}
  // One literal of the declared type, with an optional sign for numbers. An Int
  // literal also initializes Float and Double. Leaves the value in RAX.
