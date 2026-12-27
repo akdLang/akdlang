@@ -9760,3 +9760,7 @@ PASS: CLASS519/construtor
 PASS: CLASS519/metodo
 PASS: CLASS519/encadear
 PASS: CLASS519/callback
+PASS: CLASS520/underflow-estatico
+PASS: CLASS520/limpa-marca
+PASS: CLASS520/fabrica-estatica
+PASS: CLASS520/fabrica-livre

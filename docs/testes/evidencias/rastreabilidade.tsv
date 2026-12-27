@@ -10241,3 +10241,7 @@ CEN-519	CT-10239	cenarios/CEN-519.md#ct-10239	qa/method_extensions.py#L16	amplia
 CEN-519	CT-10240	cenarios/CEN-519.md#ct-10240	qa/method_extensions.py#L17	ampliada.txt#L9760	poo-12.jsonl#L2
 CEN-519	CT-10241	cenarios/CEN-519.md#ct-10241	qa/method_extensions.py#L18	ampliada.txt#L9761	poo-12.jsonl#L3
 CEN-519	CT-10242	cenarios/CEN-519.md#ct-10242	qa/method_extensions.py#L19	ampliada.txt#L9762	poo-12.jsonl#L4
+CEN-520	CT-10243	cenarios/CEN-520.md#ct-10243	qa/member_regressions.py#L8	ampliada.txt#L9763	poo-regressoes.jsonl#L1
+CEN-520	CT-10244	cenarios/CEN-520.md#ct-10244	qa/member_regressions.py#L9	ampliada.txt#L9764	poo-regressoes.jsonl#L2
+CEN-520	CT-10245	cenarios/CEN-520.md#ct-10245	qa/member_regressions.py#L10	ampliada.txt#L9765	poo-regressoes.jsonl#L3
+CEN-520	CT-10246	cenarios/CEN-520.md#ct-10246	qa/member_regressions.py#L10	ampliada.txt#L9766	poo-regressoes.jsonl#L4

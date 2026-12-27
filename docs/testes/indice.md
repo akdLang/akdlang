@@ -10245,3 +10245,7 @@
 | [CT-10240](cenarios/CEN-519.md#ct-10240) | CEN-519 | ampliada | metodo |
 | [CT-10241](cenarios/CEN-519.md#ct-10241) | CEN-519 | ampliada | encadear |
 | [CT-10242](cenarios/CEN-519.md#ct-10242) | CEN-519 | ampliada | callback |
+| [CT-10243](cenarios/CEN-520.md#ct-10243) | CEN-520 | ampliada | underflow-estatico |
+| [CT-10244](cenarios/CEN-520.md#ct-10244) | CEN-520 | ampliada | limpa-marca |
+| [CT-10245](cenarios/CEN-520.md#ct-10245) | CEN-520 | ampliada | fabrica-estatica |
+| [CT-10246](cenarios/CEN-520.md#ct-10246) | CEN-520 | ampliada | fabrica-livre |
