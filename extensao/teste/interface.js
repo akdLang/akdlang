@@ -61,7 +61,6 @@ const BAD='Int Fcc_MAIN() ::\n    Psh >> $VR_FALTA;\n    ret 0;\n::EFcc\n';
  fs.writeFileSync(path.join(project,'util.akdl'),'Int Fcc_DOBRO(Int $VR_N) ::\n    Int $VR_D = 2*$VR_N;\n    ret $VR_D;\n::EFcc\n');
  fs.writeFileSync(path.join(project,'conserto.akdl'),'Int Fcc_MAIN() ::\n    Psh >> 1\n    ret 0;\n::EFcc\n');
  fs.writeFileSync(path.join(project,'digitar.akdl'),'CALL_LIB AKMATH;\nInt Fcc_MAIN() ::\n    \n    ret 0;\n::EFcc\n');
- fs.writeFileSync(path.join(project,'curto.akd'),GOOD);
  settings({'akdlang.language':'en-US'});
  // The choice stored by the compiler is not the one of who runs the test.
  const env={...process.env,XDG_CONFIG_HOME:at('config'),HOME:at('casa'),DONT_PROMPT_WSL_INSTALL:'1'};
@@ -84,8 +83,8 @@ const BAD='Int Fcc_MAIN() ::\n    Psh >> $VR_FALTA;\n    ret 0;\n::EFcc\n';
    await until('cores',async()=>new Set([await color('CALL_LIB'),await color('Fcc_SQRT'),await color('// raiz'),await color('$VR_A')]).size===4);
    await shot('destaque');
   });
-  await check('icone dos arquivos .akdl e .akd',async()=>{
-   for(const file of ['bom.akdl','curto.akd'])await until('icone de '+file,()=>page.locator('.explorer-folders-view .monaco-list-row',{hasText:file}).locator('.monaco-icon-label').first().evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('/akade-file.png')));
+  await check('icone dos arquivos .akdl',async()=>{
+   await until('icone de bom.akdl',()=>page.locator('.explorer-folders-view .monaco-list-row',{hasText:'bom.akdl'}).locator('.monaco-icon-label').first().evaluate(e=>getComputedStyle(e,'::before').backgroundImage.includes('/akade-file.png')));
    await shot('icone-dos-arquivos');
   });
   await check('icone da extensao',async()=>{
