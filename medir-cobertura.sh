@@ -23,6 +23,7 @@ python3 qa/suite.py --compiler "$tmp/akdlangc-cov" --report qa-results/cobertura
 python3 qa/test-memory.py --compiler "$tmp/akdlangc-cov" > qa-results/cobertura/memoria.log || status=1
 python3 qa/test-declarations.py "$tmp/akdlangc-cov" > qa-results/cobertura/declaracoes.log || status=1
 python3 qa/test-akqualy.py "$tmp/akdlangc-cov" > qa-results/cobertura/akqualy.log || status=1
+python3 qa/test-namespaces.py "$tmp/akdlangc-cov" > qa-results/cobertura/namespaces.log || status=1
 # Exercise the native debugger through normal process exit so gcov flushes
 # the runtime counters. The editor adapter can terminate a stopped process.
 cat > "$tmp/debug.akdl" <<'EOF'

@@ -803,3 +803,5 @@ R504	nome de caso duplicado
 R505	limite de memoria de objetos excedido
 R506	acesso a atributo de objeto NULL: %.255s
 R507	chamada de metodo em objeto NULL: %.255s
+C305	Fcc_MAIN nao pode estar em NAMESPACE
+C306	funcao nativa em NAMESPACE ainda nao suportada

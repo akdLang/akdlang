@@ -1,0 +1,7 @@
+LIB STOCK_MODULE ::
+    NAMESPACE STOCK ::
+        Int Fcc_VALIDATE(Int $VR_QTY) ::
+            ret $VR_QTY + 10;
+        ::EFcc
+    ::ENSPACE
+::ELIB
