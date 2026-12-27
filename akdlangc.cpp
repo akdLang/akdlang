@@ -916,7 +916,7 @@ struct Compiler: Libraries {
  }
  Var field(Var v){
   if(isClass(v.ty)&&v.array()){
-   if(is("."))err("esperado '['");
+   if(is("."))need("[");
    if(is("[")&&t[afterIndices(p)].s=="."){
     address(v);
     deref();
