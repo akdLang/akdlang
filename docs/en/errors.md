@@ -301,6 +301,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C254 | a CLASS method is not accepted yet: {0} |
 | C255 | a CLASS attribute requires PUBLIC |
 | C256 | a CLASS needs at least one attribute |
+| C257 | declaration inside a CLASS is not accepted: {0} |
 
 ## Running program and libraries
 

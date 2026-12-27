@@ -755,6 +755,7 @@ C253	ein CLASS-Konstruktor ist noch nicht erlaubt: {0}
 C254	eine CLASS-Methode ist noch nicht erlaubt: {0}
 C255	ein CLASS-Attribut erfordert PUBLIC
 C256	eine CLASS braucht mindestens ein Attribut
+C257	eine Deklaration innerhalb einer CLASS ist nicht erlaubt: {0}
 R502	ungültiger oder zu langer Text
 R503	Testfallgrenze überschritten
 R504	doppelter Testfallname

@@ -295,7 +295,7 @@ struct Compiler: Libraries {
  bool is(string_view s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string_view s){if(is(s)){p++;return true;}return false;}
  [[noreturn]] void errAt(size_t pos,const Message& s){throw SourceError(t.at(min(pos,t.size()-1)),s);}
  [[noreturn]] void err(const Message& s){errAt(p,s);}
- void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size())err({"identificador esperado: {0}",{prefix}});string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
+ void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size()){rejectObjectWords();err({"identificador esperado: {0}",{prefix}});}string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
  struct Alias { Ty base; size_t declaration; };
  map<string,Alias> aliases;
  vector<string> enums;
@@ -381,7 +381,7 @@ struct Compiler: Libraries {
  void typeElsewhere(){
   if(t[p].literal)return;
   for(size_t i=2;i<t.size();i++)
-   if(!t[i].literal&&t[i].s==t[p].s&&!sees(t[i].module)&&
+   if(!t[i].literal&&!t[i-1].literal&&t[i].s==t[p].s&&!sees(t[i].module)&&
       (t[i-1].s=="DEFINITION"||t[i-1].s=="ENUM"||t[i-1].s=="STRUCT"||t[i-1].s=="CLASS"||t[i-2].s=="FBACK"))unseen(*t[i].module,p);
  }
  const Func* findFunction(size_t at){
@@ -443,7 +443,7 @@ struct Compiler: Libraries {
   for(char& c:upper)c=toupper((unsigned char)c);
   if(upper!=t[p].s&&classWords.count(upper))classErr({"grafia invalida: {0}; use {1}",{t[p].s,upper}});
   // A CLASS used before its declaration, or inside it.
-  for(size_t i=1;i<t.size();i++)if(!t[i].literal&&t[i].s==t[p].s&&t[i-1].s=="CLASS")classAsType();
+  for(size_t i=1;i<t.size();i++)if(!t[i].literal&&!t[i-1].literal&&t[i].s==t[p].s&&t[i-1].s=="CLASS")classAsType();
  }
  Ty type(bool fback=false){
   if(is("VOID"))err("VOID apenas como retorno de funcao");
@@ -480,7 +480,7 @@ struct Compiler: Libraries {
   if(aliases.count(t[p].s))err({"alias duplicado: {0}",{t[p].s}});
   string name=newName("DEFINITION");
   need("=");
-  if(!isType()){typeElsewhere();err("base de DEFINITION deve ser tipo declaravel ou alias anterior");}
+  if(!isType()){typeElsewhere();rejectObjectWords();err("base de DEFINITION deve ser tipo declaravel ou alias anterior");}
   Ty base=type();
   need(";");
   aliases.emplace(name,Alias{base,at});
@@ -549,12 +549,13 @@ struct Compiler: Libraries {
  void classDeclaration(){
   try{classBody();}catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
  }
- // Whether ::ECLASS comes before another CLASS. If not, the function at hand is
- // of the file, and the CLASS was left open.
+ // Whether there is an ::ECLASS ahead besides those of other CLASSes. If not, the
+ // declaration at hand is of the file, and the CLASS was left open.
  bool closedAhead(){
+  int others=0;
   for(size_t i=p;t[i].s!="<EOF>";i++)if(!t[i].literal){
-   if(t[i].s=="ECLASS")return true;
-   if(t[i].s=="CLASS")return false;
+   if(t[i].s=="ECLASS"&&!others--)return true;
+   if(t[i].s=="CLASS")++others;
   }
   return false;
  }
@@ -573,7 +574,8 @@ struct Compiler: Libraries {
    const bool visible=take("PUBLIC");
    if(is("<EOF>"))classOpen(start);
    const bool function=!t[p+1].literal&&t[p+1].s.rfind("Fcc_",0)==0;
-   if(!visible&&(word(topWords)||(function&&!closedAhead())))classOpen(start);
+   if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
+   if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
    if(is(record.name)&&is("(",1))err({"construtor de CLASS ainda nao e aceito: {0}",{record.name}});
    if(!isType())rejectObjectWords();
    if(function)errAt(p+1,{"metodo de CLASS ainda nao e aceito: {0}",{t[p+1].s}});
@@ -1023,7 +1025,7 @@ struct Compiler: Libraries {
   if(!take("REF"))err("parametro REF exige REF tambem na chamada");
   const char* accepted="REF requer variavel, campo ou elemento de array, sem expressao";
   size_t start=p;
-  if(!varToken())err(accepted);
+  if(!varToken()){rejectObjectWords();err(accepted);}
   Var v=field(writable(varIdent()));
   if(aggregate(v.ty)&&is("["))err("REF nao aceita elemento de Matrix ou Vector");
   if(v.array()&&!is("["))errAt(start,"REF requer elemento do array. O array inteiro ja e compartilhado");
@@ -1513,12 +1515,12 @@ struct Compiler: Libraries {
   }
   if(ty>=ENUM){
    const EnumValue* value=findEnumValue();
-   if(!value||value->ty!=ty)err({"CASE requer valor de ENUM {0}",{tyName(ty)}});
+   if(!value||value->ty!=ty){if(!value)rejectObjectWords();err({"CASE requer valor de ENUM {0}",{tyName(ty)}});}
    ++p;
    return value->ordinal;
   }
   if(ty==CHAR){
-   if(t[p].scalar<0)err("CASE requer constante Char");
+   if(t[p].scalar<0){rejectObjectWords();err("CASE requer constante Char");}
    return t[p++].scalar;
   }
   bool negative=take("-");
@@ -1526,7 +1528,7 @@ struct Compiler: Libraries {
   const Token& token=t[p];
   int64_t value=token.radixValue;
   if(value<0){
-   if(token.literal||token.s.find_first_not_of("0123456789")!=string::npos)errAt(at,"CASE requer constante Int");
+   if(token.literal||token.s.find_first_not_of("0123456789")!=string::npos){rejectObjectWords();errAt(at,"CASE requer constante Int");}
    const char* last=token.s.data()+token.s.size();
    if(from_chars(token.s.data(),last,value).ec!=errc())err("inteiro fora do intervalo");
   }

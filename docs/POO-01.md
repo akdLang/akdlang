@@ -24,7 +24,7 @@ Como na `STRUCT`, a classe exige ao menos um atributo, cada atributo tem sua pr�
 
 ## Palavras reservadas
 
-Só `CLASS`, `ECLASS` e `PUBLIC` passam a ser reservadas. **Incompatibilidade:** um programa que use uma delas como nome de `DEFINITION`, `ENUM`, valor de `ENUM`, `STRUCT` ou `FBACK` deixa de compilar. Nomes com prefixo, como `$VR_CLASS`, continuam válidos.
+Só `CLASS`, `ECLASS` e `PUBLIC` passam a ser reservadas. **Incompatibilidade:** um programa que use uma delas como nome de `DEFINITION`, `ENUM`, valor de `ENUM`, `STRUCT`, `FBACK` ou `LIB` deixa de compilar. Nomes com prefixo, como `$VR_CLASS`, continuam válidos.
 
 `NEW`, `PRIVATE`, `PROTECTED`, `STATIC`, `VIRTUAL`, `ABSTRACT`, `OVERRIDE`, `FINAL`, `EXTENDS`, `IMPLEMENTS`, `INTERFACE`, `CONSTRUCTOR` e `this` continuam livres. O compilador as reconhece só onde o programa já estaria errado, para explicar o motivo.
 
@@ -35,7 +35,7 @@ Cada uso abaixo é recusado com arquivo e linha:
 | Uso | Mensagem de referência |
 |---|---|
 | `NEW Pessoa()` em expressão ou instrução, `this`, `PRIVATE`, `PROTECTED`, `STATIC`, `VIRTUAL`, `ABSTRACT`, `OVERRIDE`, `FINAL`, `EXTENDS`, `IMPLEMENTS`, `INTERFACE` | `NEW ainda nao e aceito nesta versao` |
-| Classe como tipo de variável, atributo, parâmetro, retorno ou `DEFINITION` | `tipo CLASS ainda nao e aceito em variavel, atributo, parametro, retorno ou DEFINITION: Pessoa` |
+| Classe em expressão, em `CASE` ou como tipo de variável, atributo, parâmetro, retorno ou `DEFINITION` | `tipo CLASS ainda nao e aceito em variavel, atributo, parametro, retorno ou DEFINITION: Pessoa` |
 | Função dentro da classe, com ou sem modificador | `metodo de CLASS ainda nao e aceito: Fcc_EXIBIR` |
 | `Pessoa(...)` dentro da classe `Pessoa` | `construtor de CLASS ainda nao e aceito: Pessoa` |
 
@@ -45,9 +45,9 @@ Exemplo completo de saída:
 akdLang: erro: pessoa.akdl: linha 3: PRIVATE ainda nao e aceito nesta versao (encontrado: PRIVATE)
 ```
 
-As outras declarações continuam a mostrar só a linha quando o erro está no arquivo principal. As 15 mensagens novas, C242 a C256, existem nos sete idiomas. No editor, os erros próprios da `CLASS` têm o código AKD318.
+As outras declarações continuam a mostrar só a linha quando o erro está no arquivo principal. As 16 mensagens novas, C242 a C257, existem nos sete idiomas. No editor, os erros próprios da `CLASS` têm o código AKD318.
 
-Uma classe sem `::ECLASS` é apontada na linha em que começa, mesmo que o arquivo acabe ou que venha outra declaração. Um erro de sintaxe comum dentro da classe, como a falta de `;`, mantém a mensagem que já existia e ganha o arquivo.
+Uma classe sem `::ECLASS` é apontada na linha em que começa, mesmo que o arquivo acabe ou que venha outra declaração. Se o `::ECLASS` existe e há uma declaração dentro da classe, o erro aponta essa declaração. Um erro de sintaxe comum dentro da classe, como a falta de `;`, mantém a mensagem que já existia e ganha o arquivo.
 
 ## Disposição dos objetos
 

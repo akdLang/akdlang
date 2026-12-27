@@ -310,9 +310,10 @@ CLASSES = [
     ('CLASS P ::\n PUBLIC P() :: ::EFcc\n::ECLASS', 2, 'construtor de CLASS ainda nao e aceito: {0}', ['P']),
     ('CLASS P ::\n PUBLIC VOID Fcc_A() :: ::EFcc\n::ECLASS', 2, 'metodo de CLASS ainda nao e aceito: {0}', ['Fcc_A']),
     ('CLASS P ::\n Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS exige PUBLIC', []),
+    ('CLASS P ::\n STRUCT Q :: Int $VR_A; ::ESTRUCT\n::ECLASS', 2, 'declaracao dentro de CLASS nao e aceita: {0}', ['STRUCT']),
     ('\nCLASS P ::\n::ECLASS', 2, 'CLASS exige ao menos um atributo', []),
 ]
-check('todas as mensagens de CLASS', {IDS['C', m] for _, _, m, _ in CLASSES}, {f'C{n}' for n in range(242, 257)})
+check('todas as mensagens de CLASS', {IDS['C', m] for _, _, m, _ in CLASSES}, {f'C{n}' for n in range(242, 258)})
 for i, (header, line, message, arguments) in enumerate(CLASSES):
     p = write(f'classes/{i}.akdl', header+'\n'+main(''))
     for code in LANGUAGES:

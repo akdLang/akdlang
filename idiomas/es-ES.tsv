@@ -755,6 +755,7 @@ C253	el constructor de CLASS aún no se admite: {0}
 C254	el método de CLASS aún no se admite: {0}
 C255	un atributo de CLASS exige PUBLIC
 C256	CLASS exige al menos un atributo
+C257	no se admite una declaración dentro de CLASS: {0}
 R502	texto inválido o demasiado largo
 R503	límite de casos superado
 R504	nombre de caso duplicado

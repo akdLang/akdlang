@@ -92,6 +92,8 @@ cases.push(
  ['CLASS spelling',pessoa.replace('CLASS','Class')+program(''),'AKD318','Class'],
  ['CLASS not closed',pessoa.replace('::ECLASS\n','')+program(''),'AKD318','Pessoa'],
  ['CLASS variable',pessoa+program('Pessoa $VR_P;'),'AKD318','Pessoa'],
+ ['CLASS in a text',program('Psh >> "CLASS"; Int $VR_A = ;'),'AKD203',';'],
+ ['CLASS as a DEFINITION name','DEFINITION CLASS = Int;\n'+program(''),'AKD199','CLASS'],
  ['CLASS semicolon',pessoa.replace('IDADE;','IDADE')+program(''),'AKD201','',';'],
  ['ECLASS delimiter',pessoa.replace('::ECLASS',':ECLASS')+program(''),'AKD101',':','::'],
 );

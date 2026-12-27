@@ -62,6 +62,8 @@ def register(case):
         ('tipo-literal', attribute.format(' PUBLIC "a" $VR_A;'), 2, 'tipo esperado'),
         *[('tipo-'+ty, attribute.format(f' PUBLIC {ty} $VR_A;'), 2, f'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT ou LIVE STRUCT, recebido {ty}') for ty in ['File', 'Complex', 'BigInt', 'BigRat', 'Matrix', 'Vector']],
         ('acima-de-8192', f'CLASS P :: {many}\nPUBLIC Int $VR_Z; ::ECLASS', 2, 'limite de 8192 atributos por CLASS excedido'),
+        *[('declaracao-interna-'+key, 'CLASS A ::\n PUBLIC Int $VR_A;\n '+text+'\n::ECLASS', 3, 'declaracao dentro de CLASS nao e aceita: '+word) for key, word, text in [
+            ('struct', 'STRUCT', 'STRUCT B :: Int $VR_X; ::ESTRUCT'), ('class', 'CLASS', 'CLASS B :: PUBLIC Int $VR_X; ::ECLASS'), ('public-struct', 'STRUCT', 'PUBLIC STRUCT B :: Int $VR_X; ::ESTRUCT')]],
         ('sem-abertura', 'CLASS Pessoa\n PUBLIC Str $VR_NOME; ::ECLASS', 2, 'PUBLIC apenas no inicio de um atributo de CLASS'),
         ('sem-abertura-e-sem-atributo', 'CLASS Pessoa\n;', 2, "esperado '::'"),
         # Without ::ECLASS, the error is where the CLASS starts.
@@ -78,6 +80,11 @@ def register(case):
         ('depois-de-funcao', 'Int Fcc_F() :: ret 0; ::EFcc\n'+pessoa, 2, 'CLASS antes das funcoes')]:
         check(449, key, header, at(line, message))
     check(449, 'dentro-de-funcao', '', at(3, 'CLASS antes das funcoes'), body=pessoa)
+    check(449, 'grafia-em-definition', 'DEFINITION X = Class;', at(1, 'grafia invalida: Class; use CLASS'))
+    # The text "CLASS" declares nothing: these errors are those of a program without CLASS.
+    check(449, 'texto-class-em-expressao', '', 'erro: linha 4: expressao numerica esperada (encontrado: ;)', body='Psh >> "CLASS";\nInt $VR_A = ;')
+    check(449, 'texto-class-em-instrucao', '', 'erro: linha 4: instrucao nao suportada (encontrado: ;)', body='Psh >> "CLASS";\n;')
+    check(449, 'texto-class-em-parametro', 'VOID Fcc_F(;) :: Psh >> "CLASS"; ::EFcc', 'erro: linha 1: tipo esperado (encontrado: ;)')
     # The end of the file, before and after PUBLIC.
     for key, text in [('no-fim-do-arquivo', ''), ('depois-de-public', ' PUBLIC')]:
         case('CLASS449', 'sem-fechamento-'+key, source='\nCLASS Pessoa ::\n PUBLIC Int $VR_X;\n'+text, compile_error=True, rc=1, err=at(2, open_))
@@ -100,6 +107,12 @@ def register(case):
         ('nome-em-expressao', pessoa, 'Psh >> Pessoa;', 6, as_type),
         ('nome-em-instrucao', pessoa.replace('Pessoa', 'Outra')+'\n', 'Outra.$VR_NOME="a";', 7, as_type.replace('Pessoa', 'Outra')),
         ('this-em-instrucao', pessoa, 'this.$VR_NOME="a";', 6, 'this'+later),
+        ('this-em-scn', pessoa, 'Scn << this.$VR_NOME;', 6, 'this'+later),
+        ('this-em-ref', pessoa+'\nVOID Fcc_F(REF Int $VR_A) :: ::EFcc', 'Fcc_F(REF this.$VR_IDADE);', 7, 'this'+later),
+        ('nome-em-case', pessoa, 'SWITCH 1 :: CASE Pessoa :: ::ECASE ::ESWITCH', 6, as_type),
+        ('nome-em-case-char', pessoa, "SWITCH 'a' :: CASE Pessoa :: ::ECASE ::ESWITCH", 6, as_type),
+        ('nome-em-case-enum', cor+pessoa, 'SWITCH AZUL :: CASE Pessoa :: ::ECASE ::ESWITCH', 7, as_type),
+        ('definition-antes-da-classe', 'DEFINITION Gente = Pessoa;\n'+pessoa, '', 1, as_type),
         ('this-em-expressao', pessoa, 'Psh >> this.$VR_NOME;', 6, 'this'+later),
         ('parametro', pessoa+'\nVOID Fcc_F(Pessoa $VR_P) :: ::EFcc', '', 5, as_type),
         ('parametro-ref', pessoa+'\nVOID Fcc_F(REF Pessoa $VR_P) :: ::EFcc', '', 5, as_type),
@@ -140,6 +153,7 @@ def register(case):
             check(451, 'modulo-anterior-a-'+key, module+text, twice+'util.akdl:1 e case.akdl:2', files={'util.akdl': nome})
     check(451, 'repetida-entre-modulos', 'IMPORT "a.akdl";\nIMPORT "b.akdl";\n', at(1, twice+'a.akdl:1 e b.akdl:1', 'b.akdl'), files={'a.akdl': nome, 'b.akdl': nome})
     check(451, 'nao-importada-diretamente', module, 'linha 4: Nome esta em c.akdl; importe "c.akdl"', body='Nome $VR_N;', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': nome})
+    check(451, 'texto-class-em-modulo-indireto', module+'Int Fcc_G(;) :: ::EFcc', 'erro: linha 2: tipo esperado (encontrado: ;)', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': 'VOID Fcc_C() :: Psh >> "CLASS"; ::EFcc\n'})
     check(451, 'variavel-de-classe-importada', module, at(4, as_type.replace('Pessoa', 'Nome')), body='Nome $VR_N;', files={'util.akdl': nome})
     check(451, 'erro-no-modulo', module, at(3, 'PRIVATE'+later, 'util.akdl'), files={'util.akdl': 'CLASS Nome ::\n PUBLIC Int $VR_X;\n PRIVATE Int $VR_Y;\n::ECLASS\n'})
     # The next file does not close the CLASS of this one.
