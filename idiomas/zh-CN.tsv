@@ -742,7 +742,7 @@ R501	%.*s 的版本不兼容: 缺少 %s
 C240	测试与质量报告
 C243	此版本暂不支持 {0}
 C245	拼写无效: {0}；请使用 {1}
-C246	CLASS 属性需要 Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT 或 CLASS，实际为 {0}
+C246	CLASS 属性需要 Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT 或 CLASS，实际为 {0}
 C247	CLASS 属性重复: {0}
 C248	CLASS 属性不能是数组
 C249	CLASS 属性不能有初始值

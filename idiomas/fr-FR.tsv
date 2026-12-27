@@ -742,7 +742,7 @@ R501	version incompatible de %.*s : il manque %s
 C240	tests et rapports de qualité
 C243	{0} n'est pas encore accepté dans cette version
 C245	graphie non valide : {0} ; utilisez {1}
-C246	un attribut de CLASS exige Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS ; reçu {0}
+C246	un attribut de CLASS exige Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS ; reçu {0}
 C247	attribut de CLASS répété : {0}
 C248	un attribut de CLASS n'accepte pas de tableau
 C249	un attribut de CLASS n'accepte pas de valeur initiale

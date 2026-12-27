@@ -64,7 +64,7 @@ def register(case):
         ('nome-literal', attribute.format(' PUBLIC Int "Fcc_A";'), 2, 'identificador esperado: $VR_'),
         ('tipo-desconhecido', attribute.format(' PUBLIC Nada $VR_A;'), 2, 'tipo esperado'),
         ('tipo-literal', attribute.format(' PUBLIC "a" $VR_A;'), 2, 'tipo esperado'),
-        *[('tipo-'+ty, attribute.format(f' PUBLIC {ty} $VR_A;'), 2, f'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {ty}') for ty in ['File', 'Complex', 'BigInt', 'BigRat', 'Matrix', 'Vector']],
+        *[('tipo-'+ty, attribute.format(f' PUBLIC {ty} $VR_A;'), 2, f'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {ty}') for ty in ['File']],
         ('acima-de-8192', f'CLASS P :: {many}\nPUBLIC Int $VR_Z; ::ECLASS', 2, 'limite de 8192 atributos por CLASS excedido'),
         *[('declaracao-interna-'+key, 'CLASS A ::\n PUBLIC Int $VR_A;\n '+text+'\n::ECLASS', 3, 'declaracao dentro de CLASS nao e aceita: '+word) for key, word, text in [
             ('struct', 'STRUCT', 'STRUCT B :: Int $VR_X; ::ESTRUCT'), ('class', 'CLASS', 'CLASS B :: PUBLIC Int $VR_X; ::ECLASS'), ('public-struct', 'STRUCT', 'PUBLIC STRUCT B :: Int $VR_X; ::ESTRUCT')]],
@@ -83,6 +83,9 @@ def register(case):
         ('public-fora-de-classe', 'PUBLIC Int $VR_X;', 1, 'PUBLIC apenas no inicio de um membro de CLASS'),
         ('depois-de-funcao', 'Int Fcc_F() :: ret 0; ::EFcc\n'+pessoa, 2, 'CLASS antes das funcoes')]:
         check(449, key, header, at(line, message))
+    for ty in ['Complex', 'BigInt', 'BigRat', 'Matrix', 'Vector']:
+        prefix = '$VT_' if ty in ('Vector','Matrix') else '$VR_'
+        check(449, 'tipo-'+ty, attribute.format(f' PUBLIC {ty} {prefix}A;'))
     check(449, 'dentro-de-funcao', '', at(3, 'CLASS antes das funcoes'), body=pessoa)
     check(449, 'grafia-em-definition', 'DEFINITION X = Class;', at(1, 'grafia invalida: Class; use CLASS'))
     # The text "CLASS" declares nothing: these errors are those of a program without CLASS.

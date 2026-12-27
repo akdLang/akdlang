@@ -620,13 +620,14 @@ struct Compiler: Libraries {
   }
   return nullptr;
  }
+ bool scientific(Ty ty){return aggregate(ty)||ty==C||ty==B||ty==Q;}
  void fieldDeclaration(StructType& record,bool live,bool object,const FieldTexts& texts){
   size_t at=p;
   const Ty* later=isType()?nullptr:instanceName();
   Ty ty;
   if(later){ty=*later;++p;}
   else ty=type();
-  if(!isLive(ty)&&!(object&&isClass(ty))&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
+  if(!isLive(ty)&&!(object&&(isClass(ty)||scientific(ty)||isOpaque(ty)))&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
    errAt(at,{texts.type,{displayType(ty,at)}});
   string name=typedIdent(ty);
   for(auto& field:record.fields)if(field.name==name)errAt(p-1,{texts.repeated,{name}});
@@ -776,7 +777,7 @@ struct Compiler: Libraries {
   if(!words.empty())(t[words[0]].s=="FINAL"?record.final:record.abstract)=true;
  }
  void classBody(const vector<size_t>& words,bool contract){
-  const FieldTexts texts={"atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}",
+  const FieldTexts texts={"atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}",
    "atributo de CLASS repetido: {0}","atributo de CLASS nao aceita array","atributo de CLASS nao aceita valor inicial","limite de 8192 atributos por CLASS excedido"};
   unique(p);
   if(classTypes.count(t[p].s))err({"CLASS duplicada: {0}",{t[p].s}});
@@ -989,7 +990,7 @@ struct Compiler: Libraries {
   at+=record(ty).start;
   for(auto& f:record(ty).fields){
    if(isStruct(f.ty))references(f.ty,at+f.offset,refs);
-   else if(f.ty==S||aggregate(f.ty)||isInstance(f.ty)||isOpaque(f.ty))refs.push_back(at+f.offset);
+   else if(f.ty==S||scientific(f.ty)||isInstance(f.ty)||isOpaque(f.ty))refs.push_back(at+f.offset);
   }
  }
  // Emit a second entry only for functions reachable from a numerical

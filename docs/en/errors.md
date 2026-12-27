@@ -288,7 +288,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C240 | tests and quality reports |
 | C243 | {0} is not accepted yet in this version |
 | C245 | invalid spelling: {0}; use {1} |
-| C246 | CLASS attribute requires Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT or CLASS, got {0} |
+| C246 | CLASS attribute requires Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT or CLASS, got {0} |
 | C247 | repeated CLASS attribute: {0} |
 | C248 | a CLASS attribute cannot be an array |
 | C249 | a CLASS attribute cannot have an initial value |

@@ -742,7 +742,7 @@ R501	versao incompativel de %.*s: falta %s
 C240	testes e relatorios de qualidade
 C243	{0} ainda nao e aceito nesta versao
 C245	grafia invalida: {0}; use {1}
-C246	atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}
+C246	atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}
 C247	atributo de CLASS repetido: {0}
 C248	atributo de CLASS nao aceita array
 C249	atributo de CLASS nao aceita valor inicial

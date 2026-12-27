@@ -299,7 +299,7 @@ CLASSES = [
     ('CLASS P ::\n STATIC Int $VR_A;\n::ECLASS', 2, '{0} ainda nao e aceito nesta versao', ['STATIC']),
     ('\nPUBLIC Int $VR_A;', 2, '{0} apenas no inicio de um membro de CLASS', ['PUBLIC']),
     ('\nClass P ::\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'grafia invalida: {0}; use {1}', ['Class', 'CLASS']),
-    ('CLASS P ::\n PUBLIC File $VR_A;\n::ECLASS', 2, 'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}', ['File']),
+    ('CLASS P ::\n PUBLIC File $VR_A;\n::ECLASS', 2, 'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}', ['File']),
     ('CLASS P :: PUBLIC Int $VR_A;\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS repetido: {0}', ['$VR_A']),
     ('CLASS P ::\n PUBLIC Int $VR_A[2];\n::ECLASS', 2, 'atributo de CLASS nao aceita array', []),
     ('CLASS P ::\n PUBLIC Int $VR_A = 1;\n::ECLASS', 2, 'atributo de CLASS nao aceita valor inicial', []),
