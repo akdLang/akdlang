@@ -586,7 +586,7 @@ struct Compiler: Libraries {
    if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
    if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
    if(is(record.name)&&is("(",1))err({"construtor de CLASS ainda nao e aceito: {0}",{record.name}});
-   if(!isType())rejectObjectWords();
+   if(!isType()&&!liveNames.count(t[p].s))rejectObjectWords();
    if(function)errAt(p+1,{"metodo de CLASS ainda nao e aceito: {0}",{t[p+1].s}});
    if(!visible)err("atributo de CLASS exige PUBLIC");
    fieldDeclaration(record,false,texts);
