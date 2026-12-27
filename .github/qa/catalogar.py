@@ -34,7 +34,11 @@ SCENARIOS = {
     454: ('Objetos', 'criação com NEW'), 455: ('Objetos', 'leitura e escrita de atributos, com marcas de underflow'), 456: ('Objetos', 'isolamento entre instâncias'),
     457: ('Objetos', 'identidade e referências compartilhadas'), 458: ('Objetos', 'referências nulas'), 459: ('Objetos', 'tipos incompatíveis e usos recusados'),
     460: ('Objetos', 'coletor de memória'), 461: ('Objetos', 'classes de arquivos importados'), 462: ('Editor', 'objetos em diagnósticos, sugestões, realce, snippet e depurador'),
-    463: ('Objetos', 'tamanho, marcas, ciclos e limite no runtime'), 464: ('Idiomas', 'mensagens de objetos nos sete idiomas'), 465: ('Objetos', 'contadores do coletor, ciclos abandonados e limites de memória')}
+    463: ('Objetos', 'tamanho, marcas, ciclos e limite no runtime'), 464: ('Idiomas', 'mensagens de objetos nos sete idiomas'), 465: ('Objetos', 'contadores do coletor, ciclos abandonados e limites de memória'),
+    466: ('Métodos', 'parâmetros, retornos, recursão e chamadas'), 467: ('Métodos', 'this e isolamento entre objetos'), 468: ('Métodos', 'construtor'), 469: ('Métodos', 'nomes iguais em classes, funções e bibliotecas'),
+    470: ('Métodos', 'chamada em objeto NULL'), 471: ('Métodos', 'ordem de avaliação'), 472: ('Métodos', 'usos recusados'), 473: ('Métodos', 'coletor de memória'),
+    474: ('Métodos', 'marcas de underflow em callbacks'), 475: ('Métodos', 'classes de arquivos importados'), 476: ('Editor', 'métodos em diagnósticos, sugestões, realce, snippet e depurador'),
+    477: ('Idiomas', 'mensagens de métodos nos sete idiomas'), 478: ('Métodos', 'contadores do coletor, com this e construtor'), 479: ('Métodos', 'chamada em objeto NULL no runtime')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
@@ -124,9 +128,9 @@ def memory_card(record):
 def memory_line(name):
     """The line of a scenario, or of its row in the list of abandoned objects."""
     lines = Path('qa/test-memory.py').read_text().splitlines()
-    prefix = 'objeto_abandono_'
-    begin = next(i for i, x in enumerate(lines) if x.startswith('# Objects of a CLASS'))
-    key = f"('{name.removeprefix(prefix)}'"
+    start = '# Methods and constructors' if name.startswith('metodo_') else '# Objects of a CLASS'
+    begin = next(i for i, x in enumerate(lines) if x.startswith(start))
+    key = "('" + re.sub('^(objeto|metodo)_abandono_', '', name) + "'"
     return f'qa/test-memory.py#L{next(i for i, x in enumerate(lines) if i > begin and key in x)+1}'
 
 
@@ -161,7 +165,7 @@ def editor_class(name):
         lines = Path(file).read_text().splitlines()
         row = next((i for i, x in enumerate(lines) if x.startswith(f" ['{name}',")), None)
         if row is not None:
-            shared = '\n'.join(x for x in lines if x.startswith(('const pessoa=', 'const ana=')))
+            shared = '\n'.join(x for x in lines if x.startswith(('const pessoa=', 'const ana=', 'const conta=', 'const nova=')))
             return f'{file}#L{row+1}', shared+'\n'+lines[row]
         if any(f"pass('{name}')" in x for x in lines):
             return block(Path(file), f"pass('{name}')", start)
@@ -192,17 +196,19 @@ for log in RUN:
         if log == 'ampliada':
             number = int(re.match(r'PASS: (?:LIB|CLASS)(\d+)/', label)[1])
         elif log == 'memoria':
-            number = 465
+            number = 478 if label.startswith('PASS metodo_') else 465
         elif 'FALHAS textos de terceiros' in label:
             number = 446
         elif label.startswith('PASS FALHAS '):
-            number = 463 if 'objetos de CLASS' in label else failure(label)[0]
+            number = 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
-            number = 453 if 'CLASS' in label else 464 if 'objetos' in label else 446
+            number = 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 446
         elif log == 'editor' and re.search(r'\bE?CLASS |akdLang class$', label):
             number = 452
         elif log == 'editor' and re.search(r'\bOBJECT |akdLang object$', label):
             number = 462
+        elif log == 'editor' and re.search(r'\bMETHOD |akdLang class with methods$', label):
+            number = 476
         elif label.startswith('PASS CLASS463 '):
             number = 463
         else:
@@ -239,7 +245,7 @@ for number in sorted(groups):
             code = memory_line(record['name'])
             given, wanted, got, margin = memory_card(record)
         else:
-            if number in (452, 462):
+            if number in (452, 462, 476):
                 code, source = editor_class(short)
                 given = 'Trecho do teste:\n\n'+fence(source, 'js')
             elif log == 'editor':

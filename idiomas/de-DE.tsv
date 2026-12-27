@@ -741,7 +741,6 @@ R500	Systemkomponente fehlt: %.*s; installieren Sie das Paket %s
 R501	inkompatible Version von %.*s: %s fehlt
 C240	Tests und Qualitätsberichte
 C243	{0} ist in dieser Version noch nicht erlaubt
-C244	PUBLIC nur am Anfang eines CLASS-Attributs
 C245	ungültige Schreibweise: {0}; verwenden Sie {1}
 C246	CLASS-Attribut erfordert Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT oder CLASS, erhalten {0}
 C247	wiederholtes CLASS-Attribut: {0}
@@ -750,10 +749,7 @@ C249	ein CLASS-Attribut darf keinen Anfangswert haben
 C250	Grenze von 8192 Attributen je CLASS überschritten
 C251	doppelte CLASS: {0}
 C252	CLASS nicht geschlossen: {0}; ::ECLASS erwartet
-C253	ein CLASS-Konstruktor ist noch nicht erlaubt: {0}
-C254	eine CLASS-Methode ist noch nicht erlaubt: {0}
 C255	ein CLASS-Attribut erfordert PUBLIC
-C256	eine CLASS braucht mindestens ein Attribut
 C257	eine Deklaration innerhalb einer CLASS ist nicht erlaubt: {0}
 C258	ein CLASS-Name ist kein Wert: {0}; erstellen Sie das Objekt mit NEW
 C259	die CLASS muss vor dieser Verwendung deklariert werden: {0}
@@ -761,11 +757,24 @@ C260	Attribut existiert nicht in {0}: {1}
 C261	der Zugriff auf ein Attribut erfordert eine Variable
 C262	NEW erfordert eine CLASS, erhalten {0}
 C263	NEW erfordert Klammern: NEW {0}()
-C264	NEW akzeptiert noch keine Argumente: {0}
 C265	Psh gibt kein Objekt einer CLASS aus: {0}
 C266	das mit NEW erstellte Objekt muss gespeichert werden: {0}
+C267	this nur in einer Methode oder einem Konstruktor einer CLASS
+C268	PUBLIC nur am Anfang eines CLASS-Members
+C269	ein CLASS-Konstruktor hat keinen Rückgabewert: {0}
+C270	eine CLASS-Methode erfordert PUBLIC: {0}
+C271	Fcc_MAIN kann keine CLASS-Methode sein
+C272	eine CLASS erlaubt nur einen Konstruktor: {0}
+C273	doppelte CLASS-Methode: {0}
+C274	eine CLASS braucht mindestens ein Attribut, eine Methode oder einen Konstruktor
+C275	this kann nicht geändert werden
+C276	eine Methode kann nicht als FBACK übergeben werden: {0}
+C277	ein Methodenaufruf erfordert ein Objekt einer CLASS, erhalten {0}
+C278	{0} hat keine Methode {1}
+C279	ein Methodenaufruf erfordert eine Variable oder this
 R502	ungültiger oder zu langer Text
 R503	Testfallgrenze überschritten
 R504	doppelter Testfallname
 R505	Speichergrenze für Objekte überschritten
 R506	Zugriff auf ein Attribut eines Objekts, das NULL ist: %.255s
+R507	Methodenaufruf auf einem NULL-Objekt: %.255s

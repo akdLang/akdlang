@@ -257,6 +257,28 @@
     ],
     "description": "Classe com atributos públicos, antes das funções"
   },
+  "akdLang class with methods": {
+    "prefix": [
+      "method",
+      "constructor",
+      "this"
+    ],
+    "body": [
+      "CLASS ${1:Conta} ::",
+      "    PUBLIC ${2:Double} \\$VR_${3:SALDO};",
+      "",
+      "    PUBLIC ${1}(${2} \\$VR_INICIAL) ::",
+      "        this.\\$VR_${3} = \\$VR_INICIAL;",
+      "    ::EFcc",
+      "",
+      "    PUBLIC ${2} Fcc_${4:VALOR}() ::",
+      "        ret this.\\$VR_${3};",
+      "    ::EFcc",
+      "::ECLASS",
+      "$0"
+    ],
+    "description": "Classe com construtor e método, antes das funções"
+  },
   "akdLang object": {
     "prefix": [
       "new",

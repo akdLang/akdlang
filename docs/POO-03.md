@@ -1,6 +1,6 @@
 # akdLang · POO-03: métodos, `this` e construtores
 
-**Situação: proposta, aguardando aprovação do responsável.** Nada aqui está implementado. Parte da [POO-02](POO-02.md), que cria objetos só com atributos. Esta parte dá comportamento a eles e é a base da herança.
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-02](POO-02.md), que cria objetos só com atributos. Esta parte dá comportamento a eles e é a base da herança. Exemplo completo: [metodos.akdl](../examples/poo/metodos.akdl). Testes: [evidências](testes/poo-03.md).
 
 ```akdl
 CLASS Conta ::
@@ -31,9 +31,9 @@ Int Fcc_MAIN() ::
 
 Saída esperada: `Ana 300`.
 
-## Decisões a aprovar
+## Decisões aprovadas
 
-| Nº | Questão | Proposta | Alternativa |
+| Nº | Questão | Decisão | Alternativa descartada |
 |---|---|---|---|
 | D1 | Escrita do método | Como uma função: prefixo `Fcc_` e fim em `::EFcc` | Prefixo e fechamento próprios |
 | D2 | Escrita do construtor | O nome da classe, sem tipo de retorno: `PUBLIC Conta(...)` | Palavra `CONSTRUCTOR(...)` |
@@ -113,21 +113,23 @@ O objeto de uma chamada em andamento é preservado pelo coletor, mesmo que nenhu
 | Quantidade ou tipo de argumentos | As mensagens das funções |
 | Chamada sobre `NEW` ou sobre outro retorno | `chamada de metodo requer variavel ou this` |
 | Método como argumento `FBACK` | `metodo nao pode ser passado como FBACK: Fcc_X` |
+| Método sobre valor que não é objeto: `$VR_N.Fcc_X()` com `Int` | `chamada de metodo requer objeto de CLASS, recebido Int` |
+| `this.Conta(...)` ou `Conta(...)` | `nome de CLASS nao e um valor: Conta; use NEW para criar o objeto` |
 | Classe vazia | `CLASS exige ao menos um atributo, metodo ou construtor` |
 | `This` ou `THIS` | `grafia invalida: THIS; use this` |
 | Execução: método de `NULL` | `chamada de metodo em objeto NULL: Fcc_X` |
 
-As mensagens informam arquivo e linha e existem nos sete idiomas, a partir de C267 e R507. As que recusavam método, construtor e argumentos de `NEW` (C253, C254 e C264) saem, e os números não são reutilizados.
+As mensagens informam arquivo e linha e existem nos sete idiomas, de C267 a C279 e R507. As de quantidade e tipo de argumentos continuam a mostrar só a linha no arquivo principal, como nas funções. Saíram as que recusavam método, construtor e argumentos de `NEW` (C253, C254 e C264) e as de `PUBLIC` fora de lugar e de classe vazia (C244 e C256), que só citavam atributos. Os números não são reutilizados.
 
 `THIS` só é apontado como grafia inválida onde o programa já estaria errado. Um programa com `DEFINITION THIS = Int;` continua válido.
 
-## Implementação prevista
+## Implementação
 
 - **Chamada:** `this` é o primeiro argumento, em uma palavra, com a convenção das funções. O endereço é fixo na compilação, sem tabela.
 - **Layout e descritor:** sem mudança. A tabela de métodos entra com `VIRT`.
 - **Callbacks numéricos:** um método chamado dentro de um callback mantém as marcas de underflow, como uma função.
 - **Editor e depurador:** sugestões e navegação de métodos, assinatura na chamada, realce de `this` e snippets. O depurador mostra `Conta.Fcc_DEPOSITAR`.
-- **Binários:** um programa sem método nem construtor deve gerar o mesmo código de antes.
+- **Binários:** um programa sem método nem construtor gera o mesmo código de antes.
 
 ## Critérios de aceite
 
@@ -151,3 +153,14 @@ Os casos da POO-01 e da POO-02 que esperam a recusa de método, construtor, `thi
 
 - **Herança, na entrega seguinte:** `EXTENDS`, `SUPER`, `VIRT`, `OVRD`, `FINAL`, abstratos e tabela de métodos. As palavras serão `VIRT` e `OVRD`, no lugar de `VIRTUAL` e `OVERRIDE`, que as mensagens atuais ainda citam.
 - `PRIVATE`, `PROTECTED`, `STATIC`, sobrecarga, valor padrão de parâmetro, destrutor, chamadas encadeadas e método como `FBACK`.
+
+## Reproduzir
+
+```bash
+./build.sh
+python3 qa/suite.py --seed 20261215   # grupos CLASS466 a CLASS475
+python3 qa/test-memory.py             # metodo_*
+./testar-memoria-sanitizada.sh
+./testar-ferramentas.sh               # editor
+python3 qa/test-idiomas.py ./akdlangc
+```

@@ -54,8 +54,8 @@ def register(case):
         ('atributo-repetido', attribute.format(' PUBLIC Int $VR_A;\n PUBLIC Str $VR_A;\n'), 3, 'atributo de CLASS repetido: $VR_A'),
         ('sem-public', 'CLASS P ::\n PUBLIC Int $VR_A;\n Int $VR_B;\n::ECLASS', 3, public),
         ('sem-public-e-sem-tipo', attribute.format(' $VR_A;'), 2, public),
-        ('public-repetido', attribute.format(' PUBLIC PUBLIC Int $VR_A;'), 2, 'PUBLIC apenas no inicio de um atributo de CLASS'),
-        ('vazia', 'CLASS P :: ::ECLASS', 1, 'CLASS exige ao menos um atributo'),
+        ('public-repetido', attribute.format(' PUBLIC PUBLIC Int $VR_A;'), 2, 'PUBLIC apenas no inicio de um membro de CLASS'),
+        ('vazia', 'CLASS P :: ::ECLASS', 1, 'CLASS exige ao menos um atributo, metodo ou construtor'),
         ('array', attribute.format(' PUBLIC Int $VR_A[2];'), 2, 'atributo de CLASS nao aceita array'),
         ('valor-inicial', attribute.format(' PUBLIC Int $VR_A=1;'), 2, 'atributo de CLASS nao aceita valor inicial'),
         ('declaracao-multipla', attribute.format(' PUBLIC Int $VR_A, $VR_B;'), 2, "esperado ';'"),
@@ -68,7 +68,7 @@ def register(case):
         ('acima-de-8192', f'CLASS P :: {many}\nPUBLIC Int $VR_Z; ::ECLASS', 2, 'limite de 8192 atributos por CLASS excedido'),
         *[('declaracao-interna-'+key, 'CLASS A ::\n PUBLIC Int $VR_A;\n '+text+'\n::ECLASS', 3, 'declaracao dentro de CLASS nao e aceita: '+word) for key, word, text in [
             ('struct', 'STRUCT', 'STRUCT B :: Int $VR_X; ::ESTRUCT'), ('class', 'CLASS', 'CLASS B :: PUBLIC Int $VR_X; ::ECLASS'), ('public-struct', 'STRUCT', 'PUBLIC STRUCT B :: Int $VR_X; ::ESTRUCT')]],
-        ('sem-abertura', 'CLASS Pessoa\n PUBLIC Str $VR_NOME; ::ECLASS', 2, 'PUBLIC apenas no inicio de um atributo de CLASS'),
+        ('sem-abertura', 'CLASS Pessoa\n PUBLIC Str $VR_NOME; ::ECLASS', 2, 'PUBLIC apenas no inicio de um membro de CLASS'),
         ('sem-abertura-e-sem-atributo', 'CLASS Pessoa\n;', 2, "esperado '::'"),
         # Without ::ECLASS, the error is where the CLASS starts.
         ('sem-fechamento-antes-de-funcao', '\n'+pessoa.replace('::ECLASS', ''), 2, open_),
@@ -80,7 +80,7 @@ def register(case):
         *[('grafia-'+word, pessoa.replace('CLASS Pessoa', word+' Pessoa'), 1, f'grafia invalida: {word}; use CLASS') for word in ['Class', 'class']],
         *[('grafia-'+word, pessoa.replace('ECLASS', word), 4, f'grafia invalida: {word}; use ECLASS') for word in ['EClass', 'eclass']],
         *[('grafia-'+word, pessoa.replace('PUBLIC Int', word+' Int'), 3, f'grafia invalida: {word}; use PUBLIC') for word in ['Public', 'public']],
-        ('public-fora-de-classe', 'PUBLIC Int $VR_X;', 1, 'PUBLIC apenas no inicio de um atributo de CLASS'),
+        ('public-fora-de-classe', 'PUBLIC Int $VR_X;', 1, 'PUBLIC apenas no inicio de um membro de CLASS'),
         ('depois-de-funcao', 'Int Fcc_F() :: ret 0; ::EFcc\n'+pessoa, 2, 'CLASS antes das funcoes')]:
         check(449, key, header, at(line, message))
     check(449, 'dentro-de-funcao', '', at(3, 'CLASS antes das funcoes'), body=pessoa)
@@ -116,9 +116,10 @@ def register(case):
         check(449, 'nome-ja-usado-por-class-em-'+key, pessoa+'\n'+text, f'linha 5: nome de {kind} invalido ou reservado: Pessoa')
 
     # Out of POO-01: each use still refused says so, with the file and the line.
-    # A message of None is a use that POO-02 accepts.
+    # A message of None is a use that POO-02 or POO-03 accepts.
     value = 'nome de CLASS nao e um valor: Pessoa; use NEW para criar o objeto'
     later = ' ainda nao e aceito nesta versao'
+    outside = 'this apenas em metodo ou construtor de CLASS'
     for key, header, body, line, message in [
         ('variavel', pessoa, 'Pessoa $VR_P;', 6, None),
         ('variavel-com-new', pessoa, 'Pessoa $VR_P = NEW Pessoa();', 6, None),
@@ -127,14 +128,14 @@ def register(case):
         ('new-sem-classe', '', 'Psh >> NEW Nada();', 3, 'NEW requer uma CLASS, recebido Nada'),
         ('nome-em-expressao', pessoa, 'Psh >> Pessoa;', 6, value),
         ('nome-em-instrucao', pessoa.replace('Pessoa', 'Outra')+'\n', 'Outra.$VR_NOME="a";', 7, 'erro: linha 7: identificador esperado: $VR_ (encontrado: .)'),
-        ('this-em-instrucao', pessoa, 'this.$VR_NOME="a";', 6, 'this'+later),
-        ('this-em-scn', pessoa, 'Scn << this.$VR_NOME;', 6, 'this'+later),
-        ('this-em-ref', pessoa+'\nVOID Fcc_F(REF Int $VR_A) :: ::EFcc', 'Fcc_F(REF this.$VR_IDADE);', 7, 'this'+later),
+        ('this-em-instrucao', pessoa, 'this.$VR_NOME="a";', 6, outside),
+        ('this-em-scn', pessoa, 'Scn << this.$VR_NOME;', 6, outside),
+        ('this-em-ref', pessoa+'\nVOID Fcc_F(REF Int $VR_A) :: ::EFcc', 'Fcc_F(REF this.$VR_IDADE);', 7, outside),
         ('nome-em-case', pessoa, 'SWITCH 1 :: CASE Pessoa :: ::ECASE ::ESWITCH', 6, value),
         ('nome-em-case-char', pessoa, "SWITCH 'a' :: CASE Pessoa :: ::ECASE ::ESWITCH", 6, value),
         ('nome-em-case-enum', cor+pessoa, 'SWITCH AZUL :: CASE Pessoa :: ::ECASE ::ESWITCH', 7, value),
         ('definition-antes-da-classe', 'DEFINITION Gente = Pessoa;\n'+pessoa, '', 1, 'CLASS precisa ser declarada antes deste uso: Pessoa'),
-        ('this-em-expressao', pessoa, 'Psh >> this.$VR_NOME;', 6, 'this'+later),
+        ('this-em-expressao', pessoa, 'Psh >> this.$VR_NOME;', 6, outside),
         ('parametro', pessoa+'\nVOID Fcc_F(Pessoa $VR_P) :: ::EFcc', '', 5, None),
         ('parametro-ref', pessoa+'\nVOID Fcc_F(REF Pessoa $VR_P) :: ::EFcc', '', 5, None),
         ('retorno', pessoa+'\nPessoa Fcc_F() :: ::EFcc', '', 5, 'erro: linha 5: retorno Pessoa obrigatorio em todos os caminhos'),
@@ -144,10 +145,10 @@ def register(case):
         ('atributo', pessoa+'\nCLASS X :: PUBLIC Pessoa $VR_P; ::ECLASS', '', 5, None),
         ('atributo-do-proprio-tipo', 'CLASS Pessoa ::\n PUBLIC Pessoa $VR_P; ::ECLASS', '', 2, None),
         ('atributo-de-classe-posterior', 'CLASS X ::\n PUBLIC Pessoa $VR_P; ::ECLASS\n'+pessoa, '', 2, None),
-        ('metodo', 'CLASS X ::\n PUBLIC VOID Fcc_EXIBIR() :: ::EFcc\n::ECLASS', '', 2, 'metodo de CLASS ainda nao e aceito: Fcc_EXIBIR'),
-        ('metodo-com-tipo', 'CLASS X ::\n PUBLIC Int $VR_A;\n PUBLIC Int Fcc_SOMAR() :: ret 1; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS ainda nao e aceito: Fcc_SOMAR'),
-        ('metodo-sem-modificador', 'CLASS X ::\n PUBLIC Int $VR_A;\n VOID Fcc_EXIBIR() :: Psh >> "ECLASS"; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS ainda nao e aceito: Fcc_EXIBIR'),
-        ('construtor', 'CLASS X ::\n PUBLIC X(Int $VR_A) :: ::EFcc\n::ECLASS', '', 2, 'construtor de CLASS ainda nao e aceito: X'),
+        ('metodo', 'CLASS X ::\n PUBLIC VOID Fcc_EXIBIR() :: ::EFcc\n::ECLASS', '', 2, None),
+        ('metodo-com-tipo', 'CLASS X ::\n PUBLIC Int $VR_A;\n PUBLIC Int Fcc_SOMAR() :: ret 1; ::EFcc\n::ECLASS', '', 3, None),
+        ('metodo-sem-modificador', 'CLASS X ::\n PUBLIC Int $VR_A;\n VOID Fcc_EXIBIR() :: Psh >> "ECLASS"; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS exige PUBLIC: Fcc_EXIBIR'),
+        ('construtor', 'CLASS X ::\n PUBLIC X(Int $VR_A) :: ::EFcc\n::ECLASS', '', 2, None),
         ('constructor', 'CLASS X ::\n PUBLIC CONSTRUCTOR() :: ::EFcc\n::ECLASS', '', 2, 'CONSTRUCTOR'+later),
         ('private', 'CLASS X ::\n PRIVATE Int $VR_A;\n::ECLASS', '', 2, 'PRIVATE'+later),
         ('metodo-privado', 'CLASS X ::\n PRIVATE VOID Fcc_VALIDAR() :: ::EFcc\n::ECLASS', '', 2, 'PRIVATE'+later),

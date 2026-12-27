@@ -741,7 +741,6 @@ R500	componente del sistema ausente: %.*s; instale el paquete %s
 R501	versión incompatible de %.*s: falta %s
 C240	pruebas e informes de calidad
 C243	{0} aún no se admite en esta versión
-C244	PUBLIC solo al inicio de un atributo de CLASS
 C245	grafía no válida: {0}; use {1}
 C246	el atributo de CLASS requiere Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT o CLASS; recibido {0}
 C247	atributo de CLASS repetido: {0}
@@ -750,10 +749,7 @@ C249	un atributo de CLASS no admite valor inicial
 C250	límite de 8192 atributos por CLASS superado
 C251	CLASS duplicada: {0}
 C252	CLASS sin cierre: {0}; se esperaba ::ECLASS
-C253	el constructor de CLASS aún no se admite: {0}
-C254	el método de CLASS aún no se admite: {0}
 C255	un atributo de CLASS exige PUBLIC
-C256	CLASS exige al menos un atributo
 C257	no se admite una declaración dentro de CLASS: {0}
 C258	el nombre de una CLASS no es un valor: {0}; use NEW para crear el objeto
 C259	la CLASS debe declararse antes de este uso: {0}
@@ -761,11 +757,24 @@ C260	atributo inexistente en {0}: {1}
 C261	el acceso a un atributo requiere una variable
 C262	NEW requiere una CLASS; recibido {0}
 C263	NEW requiere paréntesis: NEW {0}()
-C264	NEW todavía no acepta argumentos: {0}
 C265	Psh no imprime un objeto de CLASS: {0}
 C266	el objeto creado por NEW debe guardarse: {0}
+C267	this solo en un método o constructor de CLASS
+C268	PUBLIC solo al inicio de un miembro de CLASS
+C269	el constructor de CLASS no tiene retorno: {0}
+C270	un método de CLASS exige PUBLIC: {0}
+C271	Fcc_MAIN no puede ser un método de CLASS
+C272	CLASS acepta un solo constructor: {0}
+C273	método de CLASS repetido: {0}
+C274	CLASS exige al menos un atributo, método o constructor
+C275	this no se puede modificar
+C276	un método no se puede pasar como FBACK: {0}
+C277	la llamada a un método requiere un objeto de CLASS; recibido {0}
+C278	método inexistente en {0}: {1}
+C279	la llamada a un método requiere una variable o this
 R502	texto inválido o demasiado largo
 R503	límite de casos superado
 R504	nombre de caso duplicado
 R505	límite de memoria de objetos superado
 R506	acceso a un atributo de un objeto NULL: %.255s
+R507	llamada a un método de un objeto NULL: %.255s

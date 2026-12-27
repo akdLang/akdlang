@@ -741,7 +741,6 @@ R500	componente do sistema ausente: %.*s; instale o pacote %s
 R501	versao incompativel de %.*s: falta %s
 C240	testes e relatorios de qualidade
 C243	{0} ainda nao e aceito nesta versao
-C244	PUBLIC apenas no inicio de um atributo de CLASS
 C245	grafia invalida: {0}; use {1}
 C246	atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}
 C247	atributo de CLASS repetido: {0}
@@ -750,10 +749,7 @@ C249	atributo de CLASS nao aceita valor inicial
 C250	limite de 8192 atributos por CLASS excedido
 C251	CLASS duplicada: {0}
 C252	CLASS sem fechamento: {0}; esperado ::ECLASS
-C253	construtor de CLASS ainda nao e aceito: {0}
-C254	metodo de CLASS ainda nao e aceito: {0}
 C255	atributo de CLASS exige PUBLIC
-C256	CLASS exige ao menos um atributo
 C257	declaracao dentro de CLASS nao e aceita: {0}
 C258	nome de CLASS nao e um valor: {0}; use NEW para criar o objeto
 C259	CLASS precisa ser declarada antes deste uso: {0}
@@ -761,11 +757,24 @@ C260	atributo inexistente em {0}: {1}
 C261	acesso a atributo requer variavel
 C262	NEW requer uma CLASS, recebido {0}
 C263	NEW requer parenteses: NEW {0}()
-C264	argumentos de NEW ainda nao sao aceitos: {0}
 C265	Psh nao imprime objeto de CLASS: {0}
 C266	objeto criado por NEW precisa ser guardado: {0}
+C267	this apenas em metodo ou construtor de CLASS
+C268	PUBLIC apenas no inicio de um membro de CLASS
+C269	construtor de CLASS nao tem retorno: {0}
+C270	metodo de CLASS exige PUBLIC: {0}
+C271	Fcc_MAIN nao pode ser metodo de CLASS
+C272	CLASS aceita um so construtor: {0}
+C273	metodo de CLASS repetido: {0}
+C274	CLASS exige ao menos um atributo, metodo ou construtor
+C275	this nao pode ser alterado
+C276	metodo nao pode ser passado como FBACK: {0}
+C277	chamada de metodo requer objeto de CLASS, recebido {0}
+C278	metodo inexistente em {0}: {1}
+C279	chamada de metodo requer variavel ou this
 R502	texto invalido ou muito longo
 R503	limite de casos excedido
 R504	nome de caso duplicado
 R505	limite de memoria de objetos excedido
 R506	acesso a atributo de objeto NULL: %.255s
+R507	chamada de metodo em objeto NULL: %.255s

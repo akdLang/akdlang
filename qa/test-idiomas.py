@@ -297,7 +297,7 @@ group('exec e codigos de saida')
 CLASSES = [
     ('\nDEFINITION X = P;\nCLASS P :: PUBLIC Int $VR_A; ::ECLASS', 2, 'CLASS precisa ser declarada antes deste uso: {0}', ['P']),
     ('CLASS P ::\n PRIVATE Int $VR_A;\n::ECLASS', 2, '{0} ainda nao e aceito nesta versao', ['PRIVATE']),
-    ('\nPUBLIC Int $VR_A;', 2, 'PUBLIC apenas no inicio de um atributo de CLASS', []),
+    ('\nPUBLIC Int $VR_A;', 2, 'PUBLIC apenas no inicio de um membro de CLASS', []),
     ('\nClass P ::\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'grafia invalida: {0}; use {1}', ['Class', 'CLASS']),
     ('CLASS P ::\n PUBLIC File $VR_A;\n::ECLASS', 2, 'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}', ['File']),
     ('CLASS P :: PUBLIC Int $VR_A;\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS repetido: {0}', ['$VR_A']),
@@ -306,13 +306,13 @@ CLASSES = [
     ('CLASS P ::'+''.join(f' PUBLIC Int $VR_A{i};' for i in range(8192))+'\n PUBLIC Int $VR_Z;\n::ECLASS', 2, 'limite de 8192 atributos por CLASS excedido', []),
     ('CLASS P :: PUBLIC Int $VR_A; ::ECLASS\nCLASS P :: PUBLIC Int $VR_A; ::ECLASS', 2, 'CLASS duplicada: {0}', ['P']),
     ('\nCLASS P ::\n PUBLIC Int $VR_A;', 2, 'CLASS sem fechamento: {0}; esperado ::ECLASS', ['P']),
-    ('CLASS P ::\n PUBLIC P() :: ::EFcc\n::ECLASS', 2, 'construtor de CLASS ainda nao e aceito: {0}', ['P']),
-    ('CLASS P ::\n PUBLIC VOID Fcc_A() :: ::EFcc\n::ECLASS', 2, 'metodo de CLASS ainda nao e aceito: {0}', ['Fcc_A']),
+    ('CLASS P :: PUBLIC P() :: ::EFcc\n PUBLIC P() :: ::EFcc\n::ECLASS', 2, 'CLASS aceita um so construtor: {0}', ['P']),
+    ('CLASS P ::\n VOID Fcc_A() :: ::EFcc\n::ECLASS', 2, 'metodo de CLASS exige PUBLIC: {0}', ['Fcc_A']),
     ('CLASS P ::\n Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS exige PUBLIC', []),
     ('CLASS P ::\n STRUCT Q :: Int $VR_A; ::ESTRUCT\n::ECLASS', 2, 'declaracao dentro de CLASS nao e aceita: {0}', ['STRUCT']),
-    ('\nCLASS P ::\n::ECLASS', 2, 'CLASS exige ao menos um atributo', []),
+    ('\nCLASS P ::\n::ECLASS', 2, 'CLASS exige ao menos um atributo, metodo ou construtor', []),
 ]
-check('todas as mensagens de CLASS', {IDS['C', m] for _, _, m, _ in CLASSES}, {f'C{n}' for n in [*range(243, 258), 259]})
+check('todas as mensagens de CLASS', {IDS['C', m] for _, _, m, _ in CLASSES}, {f'C{n}' for n in [243, *range(245, 253), 255, 257, 259, 268, 270, 272, 274]})
 for i, (header, line, message, arguments) in enumerate(CLASSES):
     p = write(f'classes/{i}.akdl', header+'\n'+main(''))
     for code in LANGUAGES:
@@ -333,11 +333,11 @@ OBJECTS = [
     ('Psh >> NEW P().$VR_A;', 'acesso a atributo requer variavel', []),
     ('P $VR_P = NEW Int();', 'NEW requer uma CLASS, recebido {0}', ['Int']),
     ('P $VR_P = NEW P;', 'NEW requer parenteses: NEW {0}()', ['P']),
-    ('P $VR_P = NEW P(1);', 'argumentos de NEW ainda nao sao aceitos: {0}', ['P']),
+    ('Int $VR_I; $VR_I.Fcc_X();', 'chamada de metodo requer objeto de CLASS, recebido {0}', ['Int']),
     ('Psh >> NEW P();', 'Psh nao imprime objeto de CLASS: {0}', ['P']),
     ('NEW P();', 'objeto criado por NEW precisa ser guardado: {0}', ['P']),
 ]
-check('todas as mensagens de objetos', {IDS['C', m] for _, m, _ in OBJECTS}, {f'C{n}' for n in [258, *range(260, 267)]})
+check('todas as mensagens de objetos', {IDS['C', m] for _, m, _ in OBJECTS}, {f'C{n}' for n in [258, *range(260, 264), 265, 266, 277]})
 many = ' '.join(f'PUBLIC Int $VR_F{i};' for i in range(8191))
 for i, (body, message, arguments) in enumerate(OBJECTS):
     p = write(f'objetos/{i}.akdl', 'CLASS P :: PUBLIC Int $VR_A; ::ECLASS\n'+main(body))
@@ -359,5 +359,36 @@ for name, source, message, argument in [
 check('exemplo de objetos nos 7 idiomas', same(ROOT/'examples/poo/objetos.akdl')[1], (1, 1))
 check('exemplo de objetos', compiler('exec', ROOT/'examples/poo/objetos.akdl')[:2], (0, '30 0 1 0\nBia e Ana\n1\n'))
 group('erros de objetos')
+
+# Methods: the messages of methods, this and constructors
+METHODS = [
+    ('CLASS P ::\n PUBLIC VOID P() :: ::EFcc\n::ECLASS', '', 2, 'construtor de CLASS nao tem retorno: {0}', ['P']),
+    ('CLASS P ::\n PUBLIC Int Fcc_MAIN() :: ret 0; ::EFcc\n::ECLASS', '', 2, 'Fcc_MAIN nao pode ser metodo de CLASS', []),
+    ('CLASS P :: PUBLIC Int Fcc_A() :: ret 0; ::EFcc\n PUBLIC Int Fcc_A() :: ret 0; ::EFcc\n::ECLASS', '', 2, 'metodo de CLASS repetido: {0}', ['Fcc_A']),
+    ('CLASS P ::\n PUBLIC VOID Fcc_A() :: this = NULL; ::EFcc\n::ECLASS', '', 2, 'this nao pode ser alterado', []),
+    ('', 'Psh >> this;', None, 'this apenas em metodo ou construtor de CLASS', []),
+    ('', 'Fcc_F($VR_P.Fcc_A);', None, 'metodo nao pode ser passado como FBACK: {0}', ['Fcc_A']),
+    ('', '$VR_P.Fcc_X();', None, 'metodo inexistente em {0}: {1}', ['P', 'Fcc_X']),
+    ('', 'NEW P().Fcc_A();', None, 'chamada de metodo requer variavel ou this', []),
+]
+check('todas as mensagens de metodos', {IDS['C', m] for _, _, _, m, _ in METHODS}, {f'C{n}' for n in [267, 269, 271, 273, 275, 276, 278, 279]})
+for i, (header, body, line, message, arguments) in enumerate(METHODS):
+    header = header or 'FBACK Int Acao();\nCLASS P :: PUBLIC Int Fcc_A() :: ret 0; ::EFcc ::ECLASS\nVOID Fcc_F(Acao $VR_F) :: ::EFcc'
+    p = write(f'metodos/{i}.akdl', header+'\n'+main('P $VR_P = NEW P();\n'+body))
+    line = line or 1+next(n for n, x in enumerate(p.read_text().splitlines()) if body in x)
+    for code in LANGUAGES:
+        text = TEXTS[code][IDS['C', message]]
+        for n, x in enumerate(arguments):
+            text = text.replace(f'{{{n}}}', x)
+        where = f'{p}: ' + TEXTS[code]['C001'].replace('{0}', str(line)).replace('{1}', text)
+        rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
+        check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
+p = write('metodos/nulo.akdl', 'CLASS P :: PUBLIC VOID Fcc_A() :: ::EFcc ::ECLASS\n'+main('P $VR_P; $VR_P.Fcc_A();'))
+for code in LANGUAGES:
+    rc, out, err = compiler('exec', p, env={'AKDLANG_LANG': code})
+    check(f'{code}: metodo de NULL', (rc, out, TEXTS[code][IDS['R', 'chamada de metodo em objeto NULL: %.255s']].replace('%.255s', 'Fcc_A') in err), (2, '', True))
+check('exemplo de metodos nos 7 idiomas', same(ROOT/'examples/poo/metodos.akdl')[1], (1, 1))
+check('exemplo de metodos', compiler('exec', ROOT/'examples/poo/metodos.akdl')[:2], (0, '1 0\nAna: 70\nBia: 50\n'))
+group('erros de metodos')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)
