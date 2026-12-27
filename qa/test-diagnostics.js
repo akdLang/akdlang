@@ -88,7 +88,7 @@ cases.push(
  ['CLASS valid',pessoa+program('Psh >> 1;'),null],
  ['CLASS attribute without PUBLIC',pessoa.replace('PUBLIC Int','Int')+program(''),'AKD318','Int'],
  ['CLASS repeated attribute',pessoa.replace('$VR_IDADE','$VR_NOME')+program(''),'AKD318','$VR_NOME'],
- ['CLASS PRIVATE',pessoa.replace('PUBLIC Int','PRIVATE Int')+program(''),'AKD318','PRIVATE'],
+ ['CLASS PRIVATE',pessoa.replace('PUBLIC Int','PRIVATE Int')+program('Pessoa $VR_P=NEW Pessoa(); Psh >> $VR_P.$VR_IDADE;'),'AKD318','$VR_IDADE'],
  ['CLASS spelling',pessoa.replace('CLASS','Class')+program(''),'AKD318','Class'],
  ['CLASS not closed',pessoa.replace('::ECLASS\n','')+program(''),'AKD318','Pessoa'],
  ['CLASS variable',pessoa+program('Pessoa $VR_P;'),null],
