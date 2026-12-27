@@ -5,7 +5,7 @@ const {say,describe}=require('./textos');
 const types=['Int','Float','Double','Str','String','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
 // Types that only a library creates, such as Json.
 for(const {ret} of catalog)if(/^[A-Z][a-z]\w*$/.test(ret)&&!types.includes(ret))types.push(ret);
-const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','CLASS','EXTENDS','PUBLIC','::ECLASS','NEW','SUPER','this','VOID','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
+const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','CLASS','EXTENDS','ABSTRACT','FINAL','PUBLIC','VIRT','OVRD','::ECLASS','NEW','SUPER','this','VOID','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
 // Preserve positions, ignoring quoted text and comments.
 function mask(text){return text.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g,s=>s.replace(/[^\r\n]/g,' '));}
 // The files named by IMPORT and IMPORT_LIB. A path is relative to its file.
@@ -57,10 +57,10 @@ function moreDeclarators(region,start){
 // blanked, so that only the attributes are left.
 function classMembers(name,body,from){
  const methods=[];
- const attributes=body.replace(/\b(?:([A-Z]\w*)\s+)?(Fcc_\w+|[A-Z]\w*)\s*\(([^)]*)\)\s*::[\s\S]*?(?:::\s*EFcc\b|$)/g,(all,type,id,args,at)=>{
+ const attributes=body.replace(/\b(?:([A-Z]\w*)\s+)?(Fcc_\w+|[A-Z]\w*)\s*\(([^)]*)\)\s*(?:;|::[\s\S]*?(?:::\s*EFcc\b|$))/g,(all,type,id,args,at)=>{
   const constructor=id===name;
   if(constructor||(type&&id.startsWith('Fcc_')))
-   methods.push({name:id,type:constructor?'':type,args,owner:name,offset:from+at+all.lastIndexOf(id,all.indexOf('(')-1)});
+   methods.push({name:id,type:constructor?'':type,args,owner:name,abstract:/\bABSTRACT\s+$/.test(body.slice(0,at)),offset:from+at+all.lastIndexOf(id,all.indexOf('(')-1)});
   return all.replace(/[^\n]/g,' ');
  });
  return {methods,attributes};
@@ -75,7 +75,7 @@ function symbols(text,offset,file,open=new Set()){const clean=mask(text);
   outer.push(m);
   for(const x of m.aliases){bases.set(x.name,m.baseOf(x.name));const from=y=>({file:m.file,text:m.text,...y});if(m.fieldsOf(x.name).length)structs.set(m.baseOf(x.name),m.fieldsOf(x.name).map(from));if(m.methodsOf(x.name).length)methods.set(m.baseOf(x.name),m.methodsOf(x.name).map(from));}
  }
- const header=/\s*(?:CALL_LIB\s+\w+\s*;|IMPORT(?:_LIB)?\s*;|LIB\s+\w+\s*::|DEFINITION\s+([A-Z]\w*)\s*=\s*([A-Z]\w*)\s*;|ENUM\s+([A-Z]\w*)\s*::([\w\s,]*)::\s*EENUM\b|(LIVE\s+)?STRUCT\s+([A-Z]\w*)\s*::([\w\s$;]*)::\s*ESTRUCT\b|CLASS\s+([A-Z]\w*)(?:\s+EXTENDS\s+([A-Z]\w*))?\s*::((?:(?!\bCLASS\b)[\s\S])*?)::\s*ECLASS\b|FBACK\s+[A-Z]\w*\s+([A-Z]\w*)\s*\([^()]*\)\s*;)/y;
+ const header=/\s*(?:CALL_LIB\s+\w+\s*;|IMPORT(?:_LIB)?\s*;|LIB\s+\w+\s*::|DEFINITION\s+([A-Z]\w*)\s*=\s*([A-Z]\w*)\s*;|ENUM\s+([A-Z]\w*)\s*::([\w\s,]*)::\s*EENUM\b|(LIVE\s+)?STRUCT\s+([A-Z]\w*)\s*::([\w\s$;]*)::\s*ESTRUCT\b|(?:(?:ABSTRACT|FINAL)\s+)?CLASS\s+([A-Z]\w*)(?:\s+EXTENDS\s+([A-Z]\w*))?\s*::((?:(?!\bCLASS\b)[\s\S])*?)::\s*ECLASS\b|FBACK\s+[A-Z]\w*\s+([A-Z]\w*)\s*\([^()]*\)\s*;)/y;
  // Fields may use a LIVE STRUCT or CLASS that is declared later.
  const live=new Set([...clean.matchAll(/\b(?:LIVE\s+STRUCT|CLASS)\s+([A-Z]\w*)/g)].map(x=>x[1]));
  let match;
@@ -94,8 +94,8 @@ function symbols(text,offset,file,open=new Set()){const clean=mask(text);
    if(object){
     const members=classMembers(object,attributes,from);
     body=members.attributes;
-    // Those of the base come after its own.
-    methods.set(object,[...members.methods,...(methods.get(above)||[])]);
+    // Those of the base come after its own, without the replaced ones.
+    methods.set(object,[...members.methods,...(methods.get(above)||[]).filter(x=>!x.type||!members.methods.some(y=>y.name===x.name))]);
     if(above)parents.set(object,above);
     classes.push({name:object,start:from,end:from+attributes.length});
    }
@@ -144,6 +144,8 @@ function importEntries(file,written,library){
 // Fields and methods reachable through the path that ends at the text before the cursor,
 // or null when that text is not a field access.
 function pathFields(s,before){
+ // SUPER. reaches the methods of the base that have a body.
+ if(/\bSUPER\s*\.\s*$/.test(before))return s.methodsOf(s.parentOf(s.variables.find(v=>v.name==='this')?.type)).filter(x=>x.type&&!x.abstract);
  const path=before.match(/((?:\$VR_\w+|\bthis)\s*\.\s*(?:\$VR_\w+\s*\.\s*)*)$/)?.[1].match(/\$VR_\w+|this/g);
  if(!path)return null;
  let type=[...s.variables].reverse().find(v=>v.name===path[0])?.type;

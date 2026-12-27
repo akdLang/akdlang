@@ -11,6 +11,7 @@ Run these commands from the repository root using a freshly built compiler (`./b
 | Objects: `NEW`, shared references and `NULL` | [poo/objetos.akdl](poo/objetos.akdl) |
 | Methods, `this` and constructors | [poo/metodos.akdl](poo/metodos.akdl) |
 | Inheritance: `EXTENDS` and `SUPER` | [poo/heranca.akdl](poo/heranca.akdl) |
+| Polymorphism: `VIRT`, `OVRD`, `ABSTRACT` and `FINAL` | [poo/polimorfismo.akdl](poo/polimorfismo.akdl) |
 | References and callbacks | [ref.akdl](ref.akdl), [fback.akdl](fback.akdl) |
 | Numerical methods | [matrizes.akdl](matrizes.akdl), [gauss-seidel.akdl](gauss-seidel.akdl), [lagrange.akdl](lagrange.akdl) |
 | Standard library samples | [bibliotecas/](bibliotecas/) |

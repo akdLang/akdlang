@@ -298,6 +298,30 @@
     ],
     "description": "Classe derivada, com EXTENDS e SUPER"
   },
+  "akdLang abstract class": {
+    "prefix": [
+      "abstract",
+      "virt",
+      "ovrd"
+    ],
+    "body": [
+      "ABSTRACT CLASS ${1:Forma} ::",
+      "    PUBLIC ABSTRACT ${2:Int} Fcc_${3:AREA}();",
+      "",
+      "    PUBLIC VIRT Str Fcc_${4:NOME}() ::",
+      "        ret \"${5:forma}\";",
+      "    ::EFcc",
+      "::ECLASS",
+      "",
+      "CLASS ${6:Quadrado} EXTENDS ${1} ::",
+      "    PUBLIC OVRD ${2} Fcc_${3}() ::",
+      "        ret ${7:0};",
+      "    ::EFcc",
+      "::ECLASS",
+      "$0"
+    ],
+    "description": "Classe abstrata e derivada, com VIRT e OVRD"
+  },
   "akdLang object": {
     "prefix": [
       "new",

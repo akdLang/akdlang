@@ -781,6 +781,22 @@ C285	SUPER apenas em construtor de CLASS com EXTENDS
 C286	SUPER precisa ser a primeira instrução do construtor
 C287	construtor da base {0} exige argumentos: use SUPER(...) no construtor de {1}
 C288	EXTENDS apenas depois do nome de uma CLASS
+C289	método {0} já existe na base {1}: {2}; use OVRD
+C290	OVRD sem método VIRT ou ABSTRACT na base: {0}
+C291	assinatura de OVRD diferente da base {0}: {1}
+C292	método FINAL na classe {0}: {1}
+C293	CLASS FINAL não aceita EXTENDS: {0}
+C294	CLASS ABSTRACT não aceita NEW: {0}
+C295	CLASS {0} precisa de OVRD para o método ABSTRACT de {1}: {2}
+C296	método ABSTRACT exige ABSTRACT CLASS: {0}
+C297	método ABSTRACT não tem corpo: {0}
+C298	{0} apenas em método de CLASS
+C299	{0} apenas em CLASS ou método de CLASS
+C300	FINAL em método exige OVRD: {0}
+C301	combinação inválida de modificadores: {0}
+C302	método ABSTRACT não pode ser chamado com SUPER: {0}
+C303	SUPER.Fcc_ apenas em CLASS com EXTENDS
+C304	SUPER não dá acesso a atributo; use this
 R502	texto inválido ou muito longo
 R503	limite de casos excedido
 R504	nome de caso duplicado

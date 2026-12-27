@@ -256,6 +256,8 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  await req('disconnect');
  adapter.dispose();
  pass('METHOD and this in native debug preview');
+ for(const word of ['VIRT','OVRD','ABSTRACT','FINAL'])assert.equal(scope(word),'storage.modifier.akdlang');
+ pass('VIRTUAL words syntax highlighting');
  assert.equal(scope('EXTENDS'),'storage.modifier.akdlang');
  assert.equal(scope('SUPER'),'storage.modifier.akdlang');
  pass('INHERIT words syntax highlighting');
@@ -298,6 +300,38 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  await req('disconnect');
  adapter.dispose();
  pass('INHERIT methods of the base in native debug preview');
+ const virtualText='ABSTRACT CLASS Forma ::\n PUBLIC ABSTRACT Int Fcc_AREA(Int $VR_X);\n PUBLIC Str $VR_S;\n PUBLIC VIRT Str Fcc_NOME() ::\n  ret "forma";\n ::EFcc\n PUBLIC Int Fcc_DOBRO() ::\n  ret this.Fcc_AREA(1)*2;\n ::EFcc\n::ECLASS\nFINAL CLASS Quadrado EXTENDS Forma ::\n PUBLIC OVRD FINAL Int Fcc_AREA(Int $VR_LADO) ::\n  ret $VR_LADO*4;\n ::EFcc\n PUBLIC OVRD Str Fcc_NOME() ::\n  ret "quadrado, "+SUPER.Fcc_NOME();\n ::EFcc\n::ECLASS\nInt Fcc_MAIN() ::\n Forma $VR_F = NEW Quadrado();\n Quadrado $VR_Q = NEW Quadrado();\n Psh >> $VR_F.Fcc_NOME();\n Psh >> $VR_Q.Fcc_NOME();\n Psh >> $VR_F.Fcc_AREA(3);\n Psh >> $VR_Q.Fcc_AREA(3);\n ret 0;\n::EFcc\n';
+ const virtualDoc=document(virtualText),virtualAt=text=>virtualDoc.positionAt(virtualText.indexOf(text)+text.length);
+ const ofForma=[['$VR_S','Str'],['Fcc_AREA','Int (Int $VR_X)'],['Fcc_NOME','Str ()'],['Fcc_DOBRO','Int ()']];
+ assert.deepEqual(listed(virtualDoc,virtualAt('Psh >> $VR_F.')),ofForma);
+ assert.deepEqual(listed(virtualDoc,virtualAt('Psh >> $VR_Q.')),[['$VR_S','Str'],['Fcc_AREA','Int (Int $VR_LADO)'],['Fcc_NOME','Str ()'],['Fcc_DOBRO','Int ()']]);
+ assert.deepEqual(listed(virtualDoc,virtualAt('ret this.')),ofForma);
+ assert.deepEqual(listed(virtualDoc,virtualAt('+SUPER.')),[['Fcc_NOME','Str ()'],['Fcc_DOBRO','Int ()']]);
+ assert.deepEqual(listed(virtualDoc,virtualAt('PUBLIC ')).map(x=>x[0]).filter(x=>['VIRT','OVRD','ABSTRACT','FINAL'].includes(x)).sort(),['ABSTRACT','FINAL','OVRD','VIRT']);
+ pass('VIRTUAL completion, with one entry for each replaced method');
+ const virtualLine=text=>providers.definition.provideDefinition(virtualDoc,virtualDoc.positionAt(virtualText.indexOf(text)+text.length-1)).position.line;
+ assert.deepEqual([virtualLine('$VR_F.Fcc_NOME'),virtualLine('$VR_Q.Fcc_NOME'),virtualLine('SUPER.Fcc_NOME'),virtualLine('$VR_F.Fcc_AREA'),virtualLine('$VR_Q.Fcc_AREA'),virtualLine('EXTENDS Forma'),virtualLine('NEW Quadrado')],[3,14,3,1,11,0,10]);
+ pass('VIRTUAL definition by the class of the variable');
+ const virtualSign=text=>providers.signature.provideSignatureHelp(virtualDoc,virtualAt(text))?.signatures[0].label;
+ assert.deepEqual([virtualSign('$VR_F.Fcc_AREA('),virtualSign('$VR_Q.Fcc_AREA('),virtualSign('SUPER.Fcc_NOME(')],['Int Fcc_AREA(Int $VR_X)','Int Fcc_AREA(Int $VR_LADO)','Str Fcc_NOME()']);
+ pass('VIRTUAL signature of abstract and replaced methods');
+ const virtualPath=path.join(tmp,'polimorfismo.akdl');
+ await fs.writeFile(virtualPath,virtualText);
+ init();
+ await req('launch',{program:virtualPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:virtualPath},breakpoints:[{line:5},{line:16},{line:13}]});
+ i=messages.length;
+ await req('configurationDone');
+ for(const frame of [['Quadrado.Fcc_NOME',16],['Forma.Fcc_NOME',5],['Quadrado.Fcc_NOME',16],['Forma.Fcc_NOME',5],['Quadrado.Fcc_AREA',13]]){
+  await stoppedAfter(i);
+  assert.deepEqual((await req('stackTrace')).stackFrames.map(f=>[f.name,f.line]),[frame]);
+  i=messages.length;
+  await req('continue');
+ }
+ await stoppedAfter(i);
+ await req('disconnect');
+ adapter.dispose();
+ pass('VIRTUAL version of the object in native debug preview');
  const failed=path.join(tmp,'assert.akdl');
  await fs.writeFile(failed,'Int Fcc_MAIN () ::\n ASSERT 1, "a";\n ASSERT 1 == 2, "ação";\n ret 0;\n::EFcc\n');
  execFileSync(compiler,[failed,'-o',bin]);

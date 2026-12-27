@@ -781,6 +781,22 @@ C285	SUPER 只能用于带 EXTENDS 的 CLASS 的构造函数
 C286	SUPER 必须是构造函数的第一条语句
 C287	基类 {0} 的构造函数需要参数：请在 {1} 的构造函数中使用 SUPER(...)
 C288	EXTENDS 只能放在 CLASS 名称之后
+C289	{0} 方法已存在于基类 {1} 中：{2}；请使用 OVRD
+C290	OVRD 在基类中没有对应的 VIRT 或 ABSTRACT 方法：{0}
+C291	OVRD 的签名与基类 {0} 不同：{1}
+C292	该方法在类 {0} 中为 FINAL：{1}
+C293	FINAL CLASS 不能使用 EXTENDS：{0}
+C294	ABSTRACT CLASS 不能使用 NEW：{0}
+C295	CLASS {0} 需要用 OVRD 实现 {1} 的 ABSTRACT 方法：{2}
+C296	ABSTRACT 方法需要 ABSTRACT CLASS：{0}
+C297	ABSTRACT 方法不能有方法体：{0}
+C298	{0} 只能用于 CLASS 的方法
+C299	{0} 只能用于 CLASS 或 CLASS 的方法
+C300	方法上的 FINAL 需要 OVRD：{0}
+C301	修饰符组合无效：{0}
+C302	不能用 SUPER 调用 ABSTRACT 方法：{0}
+C303	SUPER.Fcc_ 只能用于带 EXTENDS 的 CLASS
+C304	SUPER 不能访问属性；请使用 this
 R502	文本无效或过长
 R503	测试用例数量超过限制
 R504	测试用例名称重复

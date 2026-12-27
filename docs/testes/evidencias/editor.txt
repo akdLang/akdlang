@@ -247,3 +247,27 @@ PASS: INHERIT signature of SUPER and of inherited methods
 PASS: INHERIT members of a base in another file
 PASS: INHERIT methods of the base in native debug preview
 PASS akdLang derived class
+PASS: VIRTUAL valid
+PASS: VIRTUAL without OVRD
+PASS: VIRTUAL repeated common method
+PASS: VIRTUAL OVRD without a base method
+PASS: VIRTUAL signature
+PASS: VIRTUAL FINAL method
+PASS: VIRTUAL FINAL class
+PASS: VIRTUAL NEW of an ABSTRACT CLASS
+PASS: VIRTUAL missing abstract method
+PASS: VIRTUAL abstract method in a common CLASS
+PASS: VIRTUAL abstract method with a body
+PASS: VIRTUAL attribute
+PASS: VIRTUAL FINAL without OVRD
+PASS: VIRTUAL combination
+PASS: VIRTUAL SUPER of an abstract method
+PASS: VIRTUAL SUPER in a function
+PASS: VIRTUAL SUPER attribute
+PASS: VIRTUAL spelling
+PASS: VIRTUAL words syntax highlighting
+PASS: VIRTUAL completion, with one entry for each replaced method
+PASS: VIRTUAL definition by the class of the variable
+PASS: VIRTUAL signature of abstract and replaced methods
+PASS: VIRTUAL version of the object in native debug preview
+PASS akdLang abstract class

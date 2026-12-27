@@ -8,7 +8,7 @@ The published version is an alpha pre-release. The project is in beta testing; d
 
 **Language**
 
-- Every attribute and method is public. There is [no `PRIVATE`, method overriding or method overloading yet](language.md#classes), and no arrays of objects.
+- Every attribute and method is public. There is [no `PRIVATE`, interface or method overloading yet](language.md#classes), and no arrays of objects.
 
 **Platform**
 

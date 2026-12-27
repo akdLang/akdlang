@@ -36,7 +36,7 @@ The extension groups the compilation errors under these codes.
 | AKD315 | Semantics | Write REF in the parameter and in the call: VOID Fcc_F(REF Int $VR_X) and Fcc_F(REF $VR_A). The argument is a variable, a field or an array element, not an expression. A whole array is already shared, without REF. |
 | AKD316 | Semantics | Declare FBACK Type Name(parameters); before the functions and use Name only in a parameter. Pass the name of a function with the same signature, without quotes or parentheses. The parameter can only be called or passed on. |
 | AKD317 | Modules | The path is relative to the folder of this file. Use IMPORT for ordinary source and IMPORT_LIB for a file with LIB. Each file imports directly what it uses, without cycles or repeated names. |
-| AKD318 | Semantics | Declare CLASS before the functions and close with ::ECLASS. Each attribute, method or constructor starts with PUBLIC: PUBLIC Type $VR_NAME; or PUBLIC Type Fcc_NAME() :: ... ::EFcc. Create the object with Name $VR_A = NEW Name(); and use $VR_A.$VR_NAME and $VR_A.Fcc_NAME(). In a method, use this. To inherit, use CLASS Name EXTENDS Base and start the constructor with SUPER(...). PRIVATE, VIRT and interfaces come later. |
+| AKD318 | Semantics | Declare CLASS before the functions and close with ::ECLASS. Each attribute, method or constructor starts with PUBLIC: PUBLIC Type $VR_NAME; or PUBLIC Type Fcc_NAME() :: ... ::EFcc. Create the object with Name $VR_A = NEW Name(); and use $VR_A.$VR_NAME and $VR_A.Fcc_NAME(). In a method, use this. To inherit, use CLASS Name EXTENDS Base and start the constructor with SUPER(...). To replace a VIRT or ABSTRACT method of the base, use PUBLIC OVRD. PRIVATE and interfaces come later. |
 | AKD900 | Editor | The compiler could not be run. |
 
 ## Compiler
@@ -327,6 +327,22 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C286 | SUPER must be the first statement of the constructor |
 | C287 | the constructor of the base {0} requires arguments: use SUPER(...) in the constructor of {1} |
 | C288 | EXTENDS goes only after the name of a CLASS |
+| C289 | the base {1} already has this {0} method: {2}; use OVRD |
+| C290 | OVRD without a VIRT or ABSTRACT method in the base: {0} |
+| C291 | the OVRD signature differs from that of the base {0}: {1} |
+| C292 | the method is FINAL in the class {0}: {1} |
+| C293 | a FINAL CLASS does not accept EXTENDS: {0} |
+| C294 | an ABSTRACT CLASS does not accept NEW: {0} |
+| C295 | CLASS {0} needs OVRD for the ABSTRACT method of {1}: {2} |
+| C296 | an ABSTRACT method requires an ABSTRACT CLASS: {0} |
+| C297 | an ABSTRACT method has no body: {0} |
+| C298 | {0} is only for a CLASS method |
+| C299 | {0} is only for a CLASS or a CLASS method |
+| C300 | FINAL on a method requires OVRD: {0} |
+| C301 | invalid combination of modifiers: {0} |
+| C302 | an ABSTRACT method cannot be called with SUPER: {0} |
+| C303 | SUPER.Fcc_ is only for a CLASS with EXTENDS |
+| C304 | SUPER does not give access to attributes; use this |
 
 ## Running program and libraries
 
