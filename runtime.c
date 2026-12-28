@@ -196,7 +196,8 @@ void ak_method_null(const char* method){
  char text[320];
  snprintf(text,sizeof text,tr("chamada de metodo em objeto NULL: %.255s"),method);
  fail(text);}
-uint64_t ak_index(uint64_t x,uint64_t n){if((int64_t)x<0||x>=n)fail("indice de array fora dos limites");return x;}
+// The generated code compares the index and calls this only with a bad one.
+void ak_index(void){fail("indice de array fora dos limites");}
 // Numeric array in the heap. The descriptor lives in the frame of its owner and
 // is copied to each function that receives the array: elements, rows, columns
 // (1 for one dimension) and, inside a numerical callback, one underflow mark
