@@ -227,7 +227,7 @@ user.unlink()
 group('erros dos programas')
 
 # The same results in every language
-EXAMPLES = [p for p in sorted((ROOT/'examples').glob('*.akdl')) + sorted((ROOT/'examples/bibliotecas').glob('*.akdl')) if not re.search(r'Fcc_(ENV|NOW|CLOCK|RAND|UNIFORM|NORMAL|PID|MONOTONIC|HTTP|NET|DBOPEN)\w*|\bLIB\b|native/', p.read_text(encoding='utf-8'))]
+EXAMPLES = [p for p in sorted((ROOT/'examples').glob('*.akdl')) + sorted((ROOT/'examples/libraries').glob('*.akdl')) if not re.search(r'Fcc_(ENV|NOW|CLOCK|RAND|UNIFORM|NORMAL|PID|MONOTONIC|HTTP|NET|DBOPEN)\w*|\bLIB\b|native/', p.read_text(encoding='utf-8'))]
 
 
 def same(p):
