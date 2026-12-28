@@ -10,5 +10,4 @@ uma referência temporária e verifica NULL antes da próxima chamada.
 Acesso direto a campos de temporários continua exigindo uma variável.
 
 Métodos STATIC com assinatura compatível podem ser argumentos FBACK
-pela forma `Fcc_APLICAR(A.Fcc_DUPLO)`. Métodos ligados a uma instância
-ainda não são suportados como FBACK.
+pela forma `Fcc_APLICAR(A.Fcc_DUPLO)`. A [POO-15](POO-15-18.md) também aceita métodos de instância.

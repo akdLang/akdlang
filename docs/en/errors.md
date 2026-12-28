@@ -314,7 +314,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C273 | repeated CLASS method: {0} |
 | C274 | a CLASS needs at least one attribute, method or constructor |
 | C275 | this cannot be changed |
-| C276 | a method cannot be passed as FBACK: {0} |
+| C276 | FBACK requires a method without parentheses: {0} |
 | C277 | a method call requires an object of a CLASS, got {0} |
 | C278 | {0} has no method {1} |
 | C279 | to call a method, store the object in a variable first |
