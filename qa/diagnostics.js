@@ -71,10 +71,38 @@ function explain(d) {
     else if(m.includes('fora do intervalo')||m.includes('decimal invalido')){code='AKD308';category='Numerico';hint='Confira o intervalo representavel pelo tipo numerico.';}
     return {code,category:say(category),hint:say(hint)};
 }
+// Older and current compilers report this signature error at the opening
+// parenthesis. Only normalize the exact diagnostic, never guess on other errors.
+function declarationDiagnostic(text,d) {
+    if(d.file||d.message!=='funcao duplicada ou reservada'||d.token!=='(')return d;
+    const span=sourceOffsets(text,d);
+    if(!span)return d;
+    const match=text.slice(0,span[0]).match(/\b(Fcc_[A-Za-z0-9_]+)\s*$/);
+    if(!match)return d;
+    return {...d,token:match[1],offset:Buffer.byteLength(text.slice(0,match.index),'utf8'),length:Buffer.byteLength(match[1],'utf8')};
+}
 function suggestedFix(text,d) {
+    d=declarationDiagnostic(text,d);
     if(d.file)return null; // the correction belongs to the other file
     const span=sourceOffsets(text,d); if(!span)return null;
     const [start,end]=span, actual=text.slice(start,end);
+    if(d.message==='funcao duplicada ou reservada'&&/^Fcc_[A-Za-z0-9_]+$/.test(actual)){
+        // Do not guess which call sites belong to a duplicate. The explicit
+        // action edits only this declaration and is not a preferred fix.
+        const names=new Set(text.match(/\bFcc_[A-Za-z0-9_]+\b/g)||[]);
+        let n=2, replacement=actual+'_'+n;
+        while(names.has(replacement))replacement=actual+'_'+(++n);
+        const fix={start,end,replacement,title:say('Renomear apenas esta declaracao para {0}',replacement),preferred:false};
+        // A separate, explicit choice for an apparent misspelling of MAIN.
+        // Never offer this inside a namespace, class or library.
+        if(actual.startsWith('Fcc_MAIN')&&!names.has('Fcc_MAIN')&&
+            !/\b(?:NAMESPACE|CLASS|LIB|IMPORT|IMPORT_LIB)\b/.test(text)&&
+            /(?:^|\n)[ \t]*Int[ \t]+$/.test(text.slice(0,start))&&/^\s*\(\s*\)\s*::/.test(text.slice(end)))
+            fix.alternatives=[{start,end,replacement:'Fcc_MAIN',title:say('Usar Fcc_MAIN como ponto de entrada'),preferred:false}];
+        return fix;
+    }
+    if(d.message==='parametro REF exige REF tambem na chamada'&&/^\$VR_[A-Za-z0-9_]+$/.test(actual))
+        return {start,end:start,replacement:'REF ',title:say('Inserir REF no argumento'),preferred:false};
     if(d.message==="esperado ';'"&&start===end)return {start,end,replacement:';',title:say('Inserir ponto e virgula')};
     if(d.message.startsWith('caractere nao reconhecido')&&actual===':'&&/^E(?:Fcc|IF|FOR|WHILE|DO|CASE|SWITCH|ENUM|STRUCT|CLASS)\b/.test(text.slice(end)))return {start,end,replacement:'::',title:say('Corrigir delimitador para ::')};
     if(d.message==="esperado '>>'"&&actual==='>')return {start,end,replacement:'>>',title:say('Corrigir operador Psh >>')};
@@ -134,7 +162,8 @@ function register(vscode, context, locateCompiler) {
                 if(!current()) return;
                 const ds=result.diagnostics||[];
                 if(ds.length && result.error && result.error.code===1) {
-                    const items=[];state.items=[];for(const d of ds){
+                    const items=[];state.items=[];for(const raw of ds){
+                    const d=declarationDiagnostic(text,raw);
                     const span=sourceOffsets(text,d); let range;
                     if(span)range=new vscode.Range(doc.positionAt(span[0]),doc.positionAt(span[1]));
                     else {const line=Math.max(0,Math.min(d.line,doc.lineCount-1));const [start,end]=tokenSpan(doc.lineAt(line).text,d.token);range=new vscode.Range(line,start,line,end);}
@@ -158,7 +187,7 @@ function register(vscode, context, locateCompiler) {
             }
         },550);
     }
-    const provider={provideCodeActions(doc,range,ctx){const state=states.get(doc.uri.toString());if(!state||state.version!==doc.version||!eligible(doc))return [];return ctx.diagnostics.flatMap(d=>{if(d.source!=='akdLang')return [];const match=(state.items||[]).find(x=>x.code===d.code&&d.range.isEqual(x.range));if(!match)return [];const stored=fixes.get(d);const f=stored?.version===doc.version?stored:match.fix;if(!f)return [];const action=new vscode.CodeAction(f.title,vscode.CodeActionKind.QuickFix);action.diagnostics=[d];action.isPreferred=true;action.edit=new vscode.WorkspaceEdit();action.edit.replace(doc.uri,new vscode.Range(doc.positionAt(f.start),doc.positionAt(f.end)),f.replacement);return [action];});}};
+    const provider={provideCodeActions(doc,range,ctx){const state=states.get(doc.uri.toString());if(!state||state.version!==doc.version||!eligible(doc))return [];return ctx.diagnostics.flatMap(d=>{if(d.source!=='akdLang')return [];const match=(state.items||[]).find(x=>x.code===d.code&&d.range.isEqual(x.range));if(!match)return [];const stored=fixes.get(d);const f=stored?.version===doc.version?stored:match.fix;if(!f)return [];return [f,...(f.alternatives||[])].map(fix=>{const action=new vscode.CodeAction(fix.title,vscode.CodeActionKind.QuickFix);action.diagnostics=[d];action.isPreferred=fix.preferred!==false;action.edit=new vscode.WorkspaceEdit();action.edit.replace(doc.uri,new vscode.Range(doc.positionAt(fix.start),doc.positionAt(fix.end)),fix.replacement);return action;});});}};
     const refresh=()=>vscode.workspace.textDocuments.forEach(schedule);
     context.subscriptions.push(collection,output,vscode.languages.registerCodeActionsProvider({language:'akdlang',scheme:'file'},provider,{providedCodeActionKinds:[vscode.CodeActionKind.QuickFix]}),
         vscode.workspace.onDidOpenTextDocument(schedule),
@@ -171,5 +200,6 @@ function register(vscode, context, locateCompiler) {
         {dispose(){disposed=true; for(const state of states.values()) clearTimeout(state.timer); states.clear();}}
     );
     refresh();
+    return refresh;
 }
-module.exports={register,validate,parseError,parseAll,tokenSpan,sourceOffsets,explain,suggestedFix};
+module.exports={register,validate,parseError,parseAll,tokenSpan,sourceOffsets,explain,suggestedFix,declarationDiagnostic};
