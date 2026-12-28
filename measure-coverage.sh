@@ -233,7 +233,7 @@ if [(d["line"],d["message"]) for d in items]!=expected:
     raise SystemExit("Diagnósticos léxicos divergentes: "+repr(items))
 CHECK
 # Stops inside imported files, and an error in one of them seen from the editor.
-mkdir -p "$tmp/modulos"
+mkdir -p "$tmp/modules"
 printf 'Int Fcc_BASE() ::\n ret 2;\n::EFcc\n' > "$tmp/modules/base.akdl"
 printf 'IMPORT "base.akdl";\nInt Fcc_DOBRO(Int $VR_N) ::\n ret Fcc_BASE()*$VR_N;\n::EFcc\n' > "$tmp/modules/util.akdl"
 printf 'IMPORT "util.akdl";\nInt Fcc_MAIN() ::\n Psh >> Fcc_DOBRO(4);\n ret 0;\n::EFcc\n' > "$tmp/modules/main.akdl"
