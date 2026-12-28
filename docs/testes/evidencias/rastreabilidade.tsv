@@ -10251,3 +10251,13 @@ CEN-521	CT-10249	cenarios/CEN-521.md#ct-10249	qa/metadata.py#L11	ampliada.txt#L9
 CEN-521	CT-10250	cenarios/CEN-521.md#ct-10250	qa/metadata.py#L12	ampliada.txt#L9770	poo-13.jsonl#L4
 CEN-521	CT-10251	cenarios/CEN-521.md#ct-10251	qa/metadata.py#L12	ampliada.txt#L9771	poo-13.jsonl#L5
 CEN-522	CT-10252	cenarios/CEN-522.md#ct-10252	qa/poo_application.py#L5	ampliada.txt#L9772	poo-14.jsonl#L1
+CEN-523	CT-10253	cenarios/CEN-523.md#ct-10253	qa/bound.py#L9	ampliada.txt#L9773	poo-15.jsonl#L1
+CEN-523	CT-10254	cenarios/CEN-523.md#ct-10254	qa/bound.py#L25	ampliada.txt#L9774	poo-15.jsonl#L2
+CEN-523	CT-10255	cenarios/CEN-523.md#ct-10255	qa/bound.py#L26	ampliada.txt#L9775	poo-15.jsonl#L3
+CEN-523	CT-10256	cenarios/CEN-523.md#ct-10256	qa/bound.py#L27	ampliada.txt#L9776	poo-15.jsonl#L4
+CEN-523	CT-10257	cenarios/CEN-523.md#ct-10257	qa/bound.py#L28	ampliada.txt#L9777	poo-15.jsonl#L5
+CEN-523	CT-10258	cenarios/CEN-523.md#ct-10258	qa/bound.py#L29	ampliada.txt#L9778	poo-15.jsonl#L6
+CEN-523	CT-10259	cenarios/CEN-523.md#ct-10259	qa/bound.py#L30	ampliada.txt#L9779	poo-15.jsonl#L7
+CEN-523	CT-10260	cenarios/CEN-523.md#ct-10260	qa/bound.py#L31	ampliada.txt#L9780	poo-15.jsonl#L8
+CEN-523	CT-10261	cenarios/CEN-523.md#ct-10261	qa/bound.py#L32	ampliada.txt#L9781	poo-15.jsonl#L9
+CEN-523	CT-10262	cenarios/CEN-523.md#ct-10262	qa/bound.py#L34	ampliada.txt#L9782	poo-15.jsonl#L10
