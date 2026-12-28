@@ -23,4 +23,14 @@ if __name__=='__main__':
         test.write_text('%<SCALE(.5)>\n'+example.read_text())
         scale=json.loads(subprocess.check_output([sys.argv[1],'--metadata',str(test)]))[0]
         assert scale['args']==[dict(key='',type='number',value='.5')]
+        # Invalid programs must not emit a partial JSON document.
+        for original, replacement, diagnostic in [
+            ('PRIVATE Int $VR_ID;', 'PRIVATE Int $VR_ID; PUBLIC STATIC Int $VR_ID;', 'C247'),
+            ('PRIVATE Int $VR_ID;', 'PUBLIC CONST Aluno $VR_ID = 1;', 'C099'),
+            ('NEW Aluno("Ana");', 'NEW Aluno("Ana";', 'C018'),
+        ]:
+            test.write_text(example.read_text().replace(original, replacement))
+            result = subprocess.run([sys.argv[1], '--metadata', str(test)], capture_output=True, text=True)
+            assert result.returncode == 1 and not result.stdout, result
+            assert f'"id":"{diagnostic}"' in result.stderr, result
     print('Metadados conferidos')
