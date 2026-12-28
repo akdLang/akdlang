@@ -36,6 +36,7 @@ The extension groups the compilation errors under these codes.
 | AKD315 | Semantics | Write REF in the parameter and in the call: VOID Fcc_F(REF Int $VR_X) and Fcc_F(REF $VR_A). The argument is a variable, a field or an array element, not an expression. A whole array is already shared, without REF. |
 | AKD316 | Semantics | Declare FBACK Type Name(parameters); before the functions and use Name only in a parameter. Pass the name of a function with the same signature, without quotes or parentheses. The parameter can only be called or passed on. |
 | AKD317 | Modules | The path is relative to the folder of this file. Use IMPORT for ordinary source and IMPORT_LIB for a file with LIB. Each file imports directly what it uses, without cycles or repeated names. |
+| AKD318 | Semantics | Declare CLASS members with PUBLIC, PRIVATE or PROTECTED. Constructors require PUBLIC. Check the declaring class and use a public method for external access. |
 | AKD900 | Editor | The compiler could not be run. |
 
 ## Compiler
@@ -285,8 +286,73 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C239 | statistics |
 | C241 | source file must use the .akdl extension: {0} |
 | C240 | tests and quality reports |
+| C243 | {0} is not accepted yet in this version |
+| C245 | invalid spelling: {0}; use {1} |
+| C246 | CLASS attribute requires Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT or CLASS, got {0} |
+| C247 | repeated CLASS attribute: {0} |
+| C248 | a CLASS attribute cannot be an array |
+| C249 | a CLASS attribute cannot have an initial value |
+| C250 | limit of 8192 attributes per CLASS exceeded |
+| C251 | duplicate CLASS: {0} |
+| C252 | CLASS not closed: {0}; expected ::ECLASS |
+| C255 | a CLASS attribute requires PUBLIC / PRIVATE / PROTECTED |
+| C257 | declaration inside a CLASS is not accepted: {0} |
+| C258 | a CLASS name is not a value: {0}; use NEW to create the object |
+| C259 | the CLASS must be declared before this use: {0} |
+| C260 | {0} has no attribute {1} |
+| C261 | to access an attribute, store the object in a variable first |
+| C262 | NEW requires a CLASS, got {0} |
+| C263 | NEW requires parentheses: NEW {0}() |
+| C265 | Psh does not print an object of a CLASS: {0} |
+| C266 | the object created by NEW must be stored: {0} |
+| C267 | this only in a method or constructor of a CLASS |
+| C268 | {0} only at the start of a CLASS member |
+| C269 | a CLASS constructor has no return value: {0} |
+| C270 | a CLASS method requires PUBLIC / PRIVATE / PROTECTED: {0} |
+| C271 | Fcc_MAIN cannot be a CLASS method |
+| C272 | a CLASS accepts only one constructor: {0} |
+| C273 | repeated CLASS method: {0} |
+| C274 | a CLASS needs at least one attribute, method or constructor |
+| C275 | this cannot be changed |
+| C276 | FBACK requires a method without parentheses: {0} |
+| C277 | a method call requires an object of a CLASS, got {0} |
+| C278 | {0} has no method {1} |
+| C279 | to call a method, store the object in a variable first |
+| C280 | EXTENDS requires a CLASS, got {0} |
+| C281 | declare the base CLASS first: {0} |
+| C282 | a CLASS has only one base: {0} |
+| C283 | the base {0} already has this attribute: {1} |
+| C284 | the base {0} already has this method: {1} |
+| C285 | SUPER is only for the constructor of a CLASS with EXTENDS |
+| C286 | SUPER must be the first statement of the constructor |
+| C287 | the constructor of the base {0} requires arguments: use SUPER(...) in the constructor of {1} |
+| C288 | EXTENDS goes only after the name of a CLASS |
+| C289 | the base {1} already has this {0} method: {2}; use OVRD |
+| C290 | OVRD without a VIRT or ABSTRACT method in the base: {0} |
+| C291 | the OVRD signature differs from that of the base {0}: {1} |
+| C292 | the method is FINAL in the class {0}: {1} |
+| C293 | a FINAL CLASS does not accept EXTENDS: {0} |
+| C294 | an ABSTRACT CLASS does not accept NEW: {0} |
+| C295 | CLASS {0} needs OVRD for the ABSTRACT method of {1}: {2} |
+| C296 | an ABSTRACT method requires an ABSTRACT CLASS: {0} |
+| C297 | an ABSTRACT method has no body: {0} |
+| C298 | {0} is only for a CLASS method |
+| C299 | {0} is only for a CLASS or a CLASS method |
+| C300 | FINAL on a method requires OVRD: {0} |
+| C301 | invalid combination of modifiers: {0} |
+| C302 | an ABSTRACT method cannot be called with SUPER: {0} |
+| C303 | SUPER.Fcc_ is only for a CLASS with EXTENDS |
+| C304 | SUPER does not give access to attributes; use this |
 | C305 | Fcc_MAIN cannot be declared inside a NAMESPACE |
 | C306 | native functions inside a NAMESPACE are not supported yet |
+| C313 | CLASS constructor requires PUBLIC |
+| C314 | OVRD cannot reduce visibility: {0} |
+| C307 | access denied to {0} member: {1}.{2} |
+| C308 | IMPL requires a previously declared, non-repeated INTF: {0} |
+| C309 | INTF requires a public method signature |
+| C310 | NEW cannot instantiate INTF: {0} |
+| C311 | {0} requires a public method for {1} |
+| C312 | signature incompatible with {0} |
 
 ## Running program and libraries
 
@@ -798,3 +864,6 @@ Exit code 2 when the message stops the program. The others are returned by funct
 | R502 | invalid or excessively long text |
 | R503 | test case limit exceeded |
 | R504 | duplicate test case name |
+| R505 | object memory limit exceeded |
+| R506 | access to an attribute of a NULL object: %.255s |
+| R507 | method call on a NULL object: %.255s |

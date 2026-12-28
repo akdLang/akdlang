@@ -2,7 +2,7 @@
 
 A linguagem se chamava Akade, e o compilador, `akadec`. As fichas e os logs de cada campanha mantêm o nome usado no commit que registram. Em commits atuais, use `./akdlangc`. Consulte a [renomeação](../RENOMEACAO.md).
 
-**447 cenários e 8.978 verificações.** [String e Str](cenarios/CEN-447.md) acrescenta um caso à base de 8.977. [Sprint 10](#sprint-10) acrescenta 26 casos à base de 8.951. [Falhas simuladas](#falhas-simuladas) acrescenta 45 casos à base de 8.906. [Sinais, imagens e protótipo C](#sinais-imagens-e-protótipo-c) acrescenta 209 casos à base de 8.697. [Ciência, otimização e equações diferenciais](#ciência-otimização-e-equações-diferenciais) acrescenta 146 casos à base de 8.551. [Dados, bancos, rede, criptografia e sistema](#dados-bancos-rede-criptografia-e-sistema) acrescenta 185 casos à base de 8.366. [Textos, conversões, datas e arquivos](#textos-conversões-datas-e-arquivos) acrescenta 102 casos à base de 8.264. [IMPORT no editor](#import-no-editor) acrescenta 8 casos à base de 8.256. [Bibliotecas compiladas](#bibliotecas-compiladas) acrescentam 93 casos à base de 8.163. [LIB e IMPORT_LIB](#lib-e-import_lib) acrescentam 81 casos à base de 8.082. [IMPORT](#import) acrescenta 135 casos à base de 7.947. [Nomes de função](#nomes-de-função) acrescentam 21 casos à base de 7.926. [FBACK](#fback) acrescenta 106 casos à base de 7.820. [REF](#ref) acrescenta 130 casos à base de 7.690. [Arrays](#arrays) acrescentam 179 casos à base de 7.511. [ASSERT](#assert) acrescenta 77 casos à base de 7.434. [LIVE STRUCT](#live-struct) acrescenta 141 casos à base de 7.293. [STRUCT](#struct) acrescenta 133 casos à base de 7.160. [Conversões](#sprint-02--conversões) acrescentam 167 casos à base de 6.993. [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**523 cenários e 10.262 verificações.** [POO-06](#poo-06) acrescenta 292 casos à base de 9.897. [POO-05](#poo-05) acrescenta 292 casos à base de 9.605. [POO-03](#poo-03) acrescenta 239 casos à base de 9.366. [POO-02](#poo-02) acrescenta 208 casos à base de 9.158. [POO-01](#poo-01) acrescenta 180 casos à base de 8.978. [String e Str](cenarios/CEN-447.md) acrescenta um caso à base de 8.977. [Sprint 10](#sprint-10) acrescenta 26 casos à base de 8.951. [Falhas simuladas](#falhas-simuladas) acrescenta 45 casos à base de 8.906. [Sinais, imagens e protótipo C](#sinais-imagens-e-protótipo-c) acrescenta 209 casos à base de 8.697. [Ciência, otimização e equações diferenciais](#ciência-otimização-e-equações-diferenciais) acrescenta 146 casos à base de 8.551. [Dados, bancos, rede, criptografia e sistema](#dados-bancos-rede-criptografia-e-sistema) acrescenta 185 casos à base de 8.366. [Textos, conversões, datas e arquivos](#textos-conversões-datas-e-arquivos) acrescenta 102 casos à base de 8.264. [IMPORT no editor](#import-no-editor) acrescenta 8 casos à base de 8.256. [Bibliotecas compiladas](#bibliotecas-compiladas) acrescentam 93 casos à base de 8.163. [LIB e IMPORT_LIB](#lib-e-import_lib) acrescentam 81 casos à base de 8.082. [IMPORT](#import) acrescenta 135 casos à base de 7.947. [Nomes de função](#nomes-de-função) acrescentam 21 casos à base de 7.926. [FBACK](#fback) acrescenta 106 casos à base de 7.820. [REF](#ref) acrescenta 130 casos à base de 7.690. [Arrays](#arrays) acrescentam 179 casos à base de 7.511. [ASSERT](#assert) acrescenta 77 casos à base de 7.434. [LIVE STRUCT](#live-struct) acrescenta 141 casos à base de 7.293. [STRUCT](#struct) acrescenta 133 casos à base de 7.160. [Conversões](#sprint-02--conversões) acrescentam 167 casos à base de 6.993. [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -742,3 +742,137 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 ## Bibliotecas em validação
 
 - [AKQUALY — cenários adicionais e evidências](AKQUALY.md)
+
+## POO-01
+
+[Relatório](poo-01.md) · [Capturas](evidencias/poo-01.jsonl)
+
+- [CEN-448 · CLASS · declarações aceitas](cenarios/CEN-448.md) · 17
+- [CEN-449 · CLASS · declarações recusadas, com arquivo e linha](cenarios/CEN-449.md) · 84
+- [CEN-450 · CLASS · recursos de orientação a objetos fora da POO-01](cenarios/CEN-450.md) · 41
+- [CEN-451 · CLASS · nomes entre arquivos importados](cenarios/CEN-451.md) · 23
+- [CEN-452 · Editor · CLASS em diagnósticos, sugestões, realce e snippet](cenarios/CEN-452.md) · 14
+- [CEN-453 · Idiomas · mensagens de CLASS nos sete idiomas](cenarios/CEN-453.md) · 1
+
+## POO-02
+
+[Relatório](poo-02.md) · [Capturas](evidencias/poo-02.jsonl)
+
+- [CEN-454 · Objetos · criação com NEW](cenarios/CEN-454.md) · 15
+- [CEN-455 · Objetos · leitura e escrita de atributos, com marcas de underflow](cenarios/CEN-455.md) · 25
+- [CEN-456 · Objetos · isolamento entre instâncias](cenarios/CEN-456.md) · 6
+- [CEN-457 · Objetos · identidade e referências compartilhadas](cenarios/CEN-457.md) · 13
+- [CEN-458 · Objetos · referências nulas](cenarios/CEN-458.md) · 19
+- [CEN-459 · Objetos · tipos incompatíveis e usos recusados](cenarios/CEN-459.md) · 73
+- [CEN-460 · Objetos · coletor de memória](cenarios/CEN-460.md) · 11
+- [CEN-461 · Objetos · classes de arquivos importados](cenarios/CEN-461.md) · 8
+- [CEN-462 · Editor · objetos em diagnósticos, sugestões, realce, snippet e depurador](cenarios/CEN-462.md) · 17
+- [CEN-463 · Objetos · tamanho, marcas, ciclos e limite no runtime](cenarios/CEN-463.md) · 2
+- [CEN-464 · Idiomas · mensagens de objetos nos sete idiomas](cenarios/CEN-464.md) · 1
+- [CEN-465 · Objetos · contadores do coletor, ciclos abandonados e limites de memória](cenarios/CEN-465.md) · 18
+
+## POO-03
+
+[Relatório](poo-03.md) · [Capturas](evidencias/poo-03.jsonl)
+
+- [CEN-466 · Métodos · parâmetros, retornos, recursão e chamadas](cenarios/CEN-466.md) · 40
+- [CEN-467 · Métodos · this e isolamento entre objetos](cenarios/CEN-467.md) · 14
+- [CEN-468 · Métodos · construtor](cenarios/CEN-468.md) · 16
+- [CEN-469 · Métodos · nomes iguais em classes, funções e bibliotecas](cenarios/CEN-469.md) · 8
+- [CEN-470 · Métodos · chamada em objeto NULL](cenarios/CEN-470.md) · 9
+- [CEN-471 · Métodos · ordem de avaliação](cenarios/CEN-471.md) · 5
+- [CEN-472 · Métodos · usos recusados](cenarios/CEN-472.md) · 84
+- [CEN-473 · Métodos · coletor de memória](cenarios/CEN-473.md) · 7
+- [CEN-474 · Métodos · marcas de underflow em callbacks](cenarios/CEN-474.md) · 13
+- [CEN-475 · Métodos · classes de arquivos importados](cenarios/CEN-475.md) · 10
+- [CEN-476 · Editor · métodos em diagnósticos, sugestões, realce, snippet e depurador](cenarios/CEN-476.md) · 20
+- [CEN-477 · Idiomas · mensagens de métodos nos sete idiomas](cenarios/CEN-477.md) · 1
+- [CEN-478 · Métodos · contadores do coletor, com this e construtor](cenarios/CEN-478.md) · 11
+- [CEN-479 · Métodos · chamada em objeto NULL no runtime](cenarios/CEN-479.md) · 1
+
+## POO-05
+
+[Relatório](poo-05.md) · [Capturas](evidencias/poo-05.jsonl)
+
+- [CEN-480 · Herança · atributos herdados](cenarios/CEN-480.md) · 36
+- [CEN-481 · Herança · métodos herdados](cenarios/CEN-481.md) · 18
+- [CEN-482 · Herança · compatibilidade entre ancestral e derivada, e identidade](cenarios/CEN-482.md) · 16
+- [CEN-483 · Herança · construção com SUPER](cenarios/CEN-483.md) · 20
+- [CEN-484 · Herança · nomes iguais em classes irmãs, funções e bibliotecas](cenarios/CEN-484.md) · 5
+- [CEN-485 · Herança · isolamento entre objetos](cenarios/CEN-485.md) · 3
+- [CEN-486 · Herança · coletor de memória](cenarios/CEN-486.md) · 6
+- [CEN-487 · Herança · marcas de underflow nos blocos da base e da derivada](cenarios/CEN-487.md) · 27
+- [CEN-488 · Herança · classes de arquivos importados](cenarios/CEN-488.md) · 11
+- [CEN-489 · Herança · usos recusados](cenarios/CEN-489.md) · 99
+- [CEN-490 · Herança · palavras novas como nomes do programa](cenarios/CEN-490.md) · 19
+- [CEN-491 · Editor · herança em diagnósticos, sugestões, realce, snippet e depurador](cenarios/CEN-491.md) · 20
+- [CEN-492 · Idiomas · mensagens de herança nos sete idiomas](cenarios/CEN-492.md) · 1
+- [CEN-493 · Herança · contadores do coletor e limite de memória](cenarios/CEN-493.md) · 10
+- [CEN-494 · Herança · falta ou atraso de SUPER junto de outros erros](cenarios/CEN-494.md) · 1
+
+## POO-06
+
+[Relatório](poo-06.md) · [Capturas](evidencias/poo-06.jsonl)
+
+- [CEN-495 · Polimorfismo · versão escolhida pelo objeto](cenarios/CEN-495.md) · 19
+- [CEN-496 · Polimorfismo · tipos de parâmetros e retornos](cenarios/CEN-496.md) · 18
+- [CEN-497 · Polimorfismo · posições na tabela de métodos e hierarquias aleatórias](cenarios/CEN-497.md) · 40
+- [CEN-498 · Polimorfismo · chamada da base com SUPER](cenarios/CEN-498.md) · 7
+- [CEN-499 · Polimorfismo · métodos virtuais nos construtores](cenarios/CEN-499.md) · 6
+- [CEN-500 · Polimorfismo · classes e métodos abstratos e finais](cenarios/CEN-500.md) · 9
+- [CEN-501 · Polimorfismo · ordem de avaliação e objeto NULL](cenarios/CEN-501.md) · 5
+- [CEN-502 · Polimorfismo · coletor de memória](cenarios/CEN-502.md) · 4
+- [CEN-503 · Polimorfismo · marcas de underflow na versão executada](cenarios/CEN-503.md) · 19
+- [CEN-504 · Polimorfismo · classes de arquivos importados](cenarios/CEN-504.md) · 9
+- [CEN-505 · Polimorfismo · usos recusados](cenarios/CEN-505.md) · 99
+- [CEN-506 · Polimorfismo · palavras novas como nomes do programa](cenarios/CEN-506.md) · 20
+- [CEN-507 · Editor · polimorfismo em diagnósticos, sugestões, realce, snippet e depurador](cenarios/CEN-507.md) · 24
+- [CEN-508 · Idiomas · mensagens de polimorfismo nos sete idiomas](cenarios/CEN-508.md) · 1
+- [CEN-509 · Polimorfismo · contadores do coletor](cenarios/CEN-509.md) · 9
+- [CEN-510 · Polimorfismo · métodos recusados junto de outros erros](cenarios/CEN-510.md) · 1
+- [CEN-511 · Polimorfismo · erro na instrução que cria o objeto](cenarios/CEN-511.md) · 1
+- [CEN-512 · Herança · SUPER atrasado no limite de erros e com classe de mesmo nome](cenarios/CEN-512.md) · 1
+
+## POO-04
+
+[Encapsulamento](cenarios/CEN-513.md) · [Capturas](evidencias/poo-04.jsonl)
+
+## POO-07
+
+[Interfaces](cenarios/CEN-514.md) · [Capturas](evidencias/poo-07.jsonl)
+
+## POO-08
+
+[Coleções](cenarios/CEN-515.md) · [Capturas](evidencias/poo-08.jsonl)
+
+## POO-09
+
+[Ciência](cenarios/CEN-516.md) · [Capturas](evidencias/poo-09.jsonl)
+
+## POO-10
+
+[Estáticos](cenarios/CEN-517.md) · [Capturas](evidencias/poo-10.jsonl)
+
+## POO-11
+
+[Tipos](cenarios/CEN-518.md) · [Capturas](evidencias/poo-11.jsonl)
+
+## POO-12
+
+[Métodos](cenarios/CEN-519.md) · [Capturas](evidencias/poo-12.jsonl)
+
+## POO-REGRESSOES
+
+[Regressões](cenarios/CEN-520.md) · [Capturas](evidencias/poo-regressoes.jsonl)
+
+## POO-13
+
+[Metadados](cenarios/CEN-521.md) · [Capturas](evidencias/poo-13.jsonl)
+
+## POO-14
+
+[Cadastro](cenarios/CEN-522.md) · [Capturas](evidencias/poo-14.jsonl)
+
+## POO-15
+
+[Callbacks de instância](cenarios/CEN-523.md) · [Capturas](evidencias/poo-15.jsonl)

@@ -117,10 +117,11 @@ struct Message {
 };
 struct SourceError: runtime_error {
  Token token; Message message; string detail; // detail is the reference text
- SourceError(Token t,const Message& m,bool found=true):runtime_error(place(t,m,found)),token(t),message(m),detail(m.source){}
- static string place(const Token& t,const Message& m,bool found){
+ // named also shows the path when the error is in the main file.
+ SourceError(Token t,const Message& m,bool found=true,bool named=false):runtime_error(place(t,m,found,named)),token(t),message(m),detail(m.source){}
+ static string place(const Token& t,const Message& m,bool found,bool named){
   const string text=Message("linha {0}: {1}",{to_string(t.line),m.text}).text;
-  return (t.imported()?t.module->path+": ":"")+text+(found?Message(" (encontrado: {0})",{t.s}).text:"");
+  return (t.imported()||named?t.module->path+": ":"")+text+(found?Message(" (encontrado: {0})",{t.s}).text:"");
  }
 };
 static bool compoundToken(const string& s){
@@ -216,13 +217,14 @@ struct Asm {
  void write(const string& s){if(s.empty())return;int l=label();data.push_back({l,s});emit({0xb8,1,0,0,0,0xbf,1,0,0,0,0x48,0x8d,0x35});rel(l);emit({0xba});u32(s.size());emit({0x0f,0x05});}
  void finish(){for(auto& d:data){mark(d.first);b.insert(b.end(),d.second.begin(),d.second.end());}for(auto f:fix){if(labels[f.id]<0)throw runtime_error("rotulo nao resolvido");patch(f.at,labels[f.id]-f.at-4);}}
 };
+string jsonstr(const string&);
 struct Compiler: Libraries {
- // Each ENUM of the program is the type ENUM+k, each STRUCT is STRUCT+k and
- // each LIVE STRUCT is LIVE+k, in declaration order. ARRAY+k is only the type
- // of a parameter: the element type, plus 3 for two dimensions. REF+k is only
+ // Each ENUM of the program is the type ENUM+k, each STRUCT is STRUCT+k, each
+ // LIVE STRUCT is LIVE+k and each CLASS is CLASS+k, in declaration order.
+ // ARRAY+k is only the type of a parameter: the element type, plus 3 for two dimensions. REF+k is only
  // the type of a parameter that receives the address of a k. FBACK+k is the
  // type of a parameter that receives a function with that signature.
- enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,OPAQUE=(1<<24)-64,STRUCT=1<<24,LIVE=1<<25,ARRAY=1<<26,REF=1<<27,FBACK=1<<28};
+ enum Ty:int{I,F,D,S,H,N,M,V,C,B,Q,BOOL,BYTE,CHAR,VOID_RETURN,ENUM,OPAQUE=(1<<24)-64,STRUCT=1<<24,LIVE=1<<25,CLASS=3<<24,ARRAY=1<<26,REF=1<<27,FBACK=1<<28};
  static bool isEnum(Ty ty){return ty>=ENUM&&ty<OPAQUE;}
  // A type of a library: one word, the address of a collected object, or 0.
  // Its name exists only in a file that imports one of the libraries.
@@ -237,11 +239,19 @@ struct Compiler: Libraries {
   return types;
  }
  static bool isStruct(Ty ty){return ty>=STRUCT&&ty<LIVE;}
- static bool isLive(Ty ty){return ty>=LIVE&&ty<ARRAY;}
+ static bool isLive(Ty ty){return ty>=LIVE&&ty<CLASS;}
+ static bool isClass(Ty ty){return ty>=CLASS&&ty<ARRAY;}
+ // One word, the address of a collected instance with fields, or 0.
+ static bool isInstance(Ty ty){return isLive(ty)||isClass(ty);}
  static bool isArray(Ty ty){return ty>=ARRAY&&ty<REF;}
  static bool isRef(Ty ty){return ty>=REF&&ty<FBACK;}
  static bool isFback(Ty ty){return ty>=FBACK;}
- static Ty arrayOf(Ty element,int dims){return Ty(ARRAY+3*(dims-1)+element);}
+ static Ty arrayOf(Ty element,int dims){
+  if(isClass(element))return Ty(ARRAY+8+2*(element-CLASS)+dims-1);
+  return Ty(ARRAY+3*(dims-1)+element);
+ }
+ static Ty arrayElement(Ty ty){return ty>=ARRAY+8?Ty(CLASS+(ty-ARRAY-8)/2):Ty((ty-ARRAY)%3);}
+ static int arrayDimensions(Ty ty){return 1+(ty>=ARRAY+8?(ty-ARRAY-8)%2:(ty-ARRAY)/3);}
  struct Var{int off;Ty ty;int count=0;size_t typeAt=string::npos;size_t literalAt=string::npos;bool constant()const{return literalAt!=string::npos;}
   // For a field of an instance, off counts from the instance in RAX, and marks
   // is the distance from the field to its underflow mark. Zero for a local.
@@ -254,7 +264,11 @@ struct Compiler: Libraries {
   // ref is the offset of two words, the address of the argument and the address
   // of its underflow mark, and off counts from that address. Zero otherwise.
   int ref=0;
-  bool array()const{return count||dims;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;};
+  bool array()const{return count||dims;}};struct Func{int label;Ty ty;vector<Ty> args;size_t returnAt;vector<size_t> argAt;bool defined=false;
+  // For a method, args[0] is the object, which the call takes from the left of the dot.
+  bool method=false;
+  // The position of a virtual method in the table of its CLASS, or -1.
+  int slot=-1;bool abstract=false;};
  vector<Token> t;size_t p=0;Asm a;map<string,Var> vars;map<string,Func> funcs;int slots=0,frame=0;Ty retTy=I;
  bool recover=false,debug=false; int currentLine=1; string sourceName,functionName; vector<SourceError> errors; set<int> debugLines; set<pair<string,int>> moduleLines;
  bool editor=false; // the text of an open file, which may be a module or a LIB
@@ -288,13 +302,13 @@ struct Compiler: Libraries {
     {Var next{v.off+8*field.offset,field.ty};next.ref=v.ref;describe(desc,name+"."+field.name,next);}
    return;
   }
-  desc+=name+" "+to_string(v.ref?v.ref:v.off)+" "+to_string(isOpaque(v.ty)?ENUM+3:isFback(v.ty)?ENUM+2:isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+" "+to_string(v.ref?v.off:-1)+"\n";
+  desc+=name+" "+to_string(v.ref?v.ref:v.off)+" "+to_string(isClass(v.ty)?ENUM+4:isOpaque(v.ty)?ENUM+3:isFback(v.ty)?ENUM+2:isLive(v.ty)?ENUM+1:min(v.ty,ENUM))+" "+to_string(v.dims?-v.dims:v.count)+" "+to_string(v.ref?v.off:-1)+"\n";
  }
 
  bool is(string_view s,int off=0){return p+off<t.size()&&!t[p+off].literal&&t[p+off].s==s;}bool take(string_view s){if(is(s)){p++;return true;}return false;}
  [[noreturn]] void errAt(size_t pos,const Message& s){throw SourceError(t.at(min(pos,t.size()-1)),s);}
  [[noreturn]] void err(const Message& s){errAt(p,s);}
- void need(string s){if(!take(s)){if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size())err({"identificador esperado: {0}",{prefix}});string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
+ void need(string s){if(!take(s)){misplacedExtends();if(s==";"&&p>0){Token at=t.at(p),prev=t.at(p-1);at.offset=prev.offset+prev.length;at.length=0;at.line=prev.line;throw SourceError(at,"esperado ';'");}err({"esperado '{0}'",{s}});}}string ident(string prefix){misplacedExtends();if(t[p].literal||t[p].s.rfind(prefix,0)!=0||t[p].s.size()==prefix.size()){err({"identificador esperado: {0}",{prefix}});}string s=t[p++].s;for(char c:s.substr(prefix.size()))if(!isalnum((unsigned char)c)&&c!='_')errAt(p-1,"identificador invalido");return s;}
  struct Alias { Ty base; size_t declaration; };
  map<string,Alias> aliases;
  vector<string> enums;
@@ -302,8 +316,17 @@ struct Compiler: Libraries {
  map<string,EnumValue> enumValues;
  map<string,Ty> enumTypes;
  // A STRUCT value is a run of consecutive words, with nested ones in line.
- struct Field { string name; Ty ty; int offset; size_t typeAt; };
- struct StructType { string name; vector<Field> fields; int words=0; };
+ enum class Access { Private, Protected, Public };
+ struct ClassSlot {Ty ty; Access access; size_t literal; int index; bool constant;};
+ map<string,ClassSlot> classSlots;
+ Ty lexicalClass=I;
+ struct Field { string name; Ty ty; int offset; size_t typeAt; Access access=Access::Public; };
+ // In a CLASS, fields and words are only its own. The block of the base comes
+ // before start, which counts 8 bytes at a time from the end of the descriptor
+ // address. above is the number of words of every base.
+ // table has, for each virtual method, the index in methods of the version that
+ // an object of the CLASS runs. Those of the base come first, in the same order.
+ struct StructType { string name; vector<Field> fields; int words=0; Ty base=I; int start=0,above=0; bool abstract=false,final=false; vector<size_t> table{}; bool contract=false; set<Ty> contracts{}; };
  static constexpr int maxStructWords=8192;
  vector<StructType> structs;
  map<string,Ty> structTypes;
@@ -312,7 +335,15 @@ struct Compiler: Libraries {
  vector<StructType> lives;
  map<string,Ty> liveNames;
  map<int,int> descriptors;
- const StructType& record(Ty ty){return isLive(ty)?lives[ty-LIVE]:structs[ty-STRUCT];}
+ // The descriptor of a CLASS with virtual methods comes after its table, which
+ // is only known when every tracked entry is.
+ struct Table { int label; Ty ty; string text; };
+ vector<Table> tables;
+ // An object is an instance too, but only NEW creates it. classTypes has the
+ // declarations already read, and classNames also has those further ahead.
+ vector<StructType> classes;
+ map<string,Ty> classTypes,classNames;
+ const StructType& record(Ty ty){return isClass(ty)?classes[ty-CLASS]:isLive(ty)?lives[ty-LIVE]:structs[ty-STRUCT];}
  // The names of the parameters only document the signature. A parameter of an
  // FBACK type is one word, the address of the function: the normal entry in
  // normal code, the tracked entry in tracked code. It never crosses from one to
@@ -320,9 +351,12 @@ struct Compiler: Libraries {
  struct FbackType { string name; Func sign; };
  vector<FbackType> fbacks;
  map<string,Ty> fbackTypes;
- void scanLive(){
+ void scanInstances(){
   for(size_t i=p;i+2<t.size()&&t[i+2].module==module;i++)
-   if(!t[i].literal&&t[i].s=="LIVE"&&!t[i+1].literal&&t[i+1].s=="STRUCT"&&!t[i+2].literal){
+   if(!t[i].literal&&(t[i].s=="CLASS"||t[i].s=="INTF")&&!t[i+1].literal){
+    // classBody() checks the name, and tells the file in its errors.
+    if(classNames.emplace(t[i+1].s,Ty(CLASS+classes.size())).second)classes.push_back({t[i+1].s,{}});
+   }else if(!t[i].literal&&t[i].s=="LIVE"&&!t[i+1].literal&&t[i+1].s=="STRUCT"&&!t[i+2].literal){
     unique(i+2);
     if(liveNames.emplace(t[i+2].s,Ty(LIVE+lives.size())).second)lives.push_back({t[i+2].s,{}});
    }
@@ -380,8 +414,8 @@ struct Compiler: Libraries {
  void typeElsewhere(){
   if(t[p].literal)return;
   for(size_t i=2;i<t.size();i++)
-   if(!t[i].literal&&t[i].s==t[p].s&&!sees(t[i].module)&&
-      (t[i-1].s=="DEFINITION"||t[i-1].s=="ENUM"||t[i-1].s=="STRUCT"||t[i-2].s=="FBACK"))unseen(*t[i].module,p);
+   if(!t[i].literal&&!t[i-1].literal&&t[i].s==t[p].s&&!sees(t[i].module)&&
+      (t[i-1].s=="DEFINITION"||t[i-1].s=="ENUM"||t[i-1].s=="STRUCT"||t[i-1].s=="CLASS"||t[i-2].s=="FBACK"))unseen(*t[i].module,p);
  }
  // A qualified function uses the existing block token :: between each segment.
  // Only a path ending in Fcc_... is a function reference. Do not consume
@@ -457,16 +491,140 @@ struct Compiler: Libraries {
   if(own!=enumTypes.end())return &own->second;
   auto record=structTypes.find(name);
   if(record!=structTypes.end())return &record->second;
+  auto declared=classTypes.find(name);
+  if(declared!=classTypes.end())return &declared->second;
   auto fback=fbackTypes.find(name);
   return fback==fbackTypes.end()?nullptr:&fback->second;
  }
  bool isType(){return resolveType()!=nullptr;}
  void rejectRef(){if(is("REF"))err("REF apenas em parametro e no argumento correspondente");}
+ // Every error of CLASS tells the file and the line.
+ [[noreturn]] void classErrAt(size_t pos,const Message& s){throw SourceError(t.at(pos),s,true,true);}
+ [[noreturn]] void classErr(const Message& s){classErrAt(p,s);}
+ // Whether the program declares the name at hand after one of these words, even
+ // further ahead. The name of an FBACK comes after its result.
+ bool declares(const set<string>& kinds,bool fback){
+  for(size_t i=1;i<t.size();i++)
+   if(!t[i].literal&&t[i].s==t[p].s&&((!t[i-1].literal&&kinds.count(t[i-1].s))||(fback&&i>1&&!t[i-2].literal&&t[i-2].s=="FBACK")))return true;
+  return false;
+ }
+ bool hasBase(Ty ty){return isClass(record(ty).base);}
+ // Whether a CLASS is the other or derives from it.
+ bool derives(Ty from,Ty to){
+  if(!isClass(from)||!isClass(to))return false;
+  if(record(to).contract)return from==to||record(from).contracts.count(to);
+  while(from!=to&&hasBase(from))from=record(from).base;
+  return from==to;
+ }
+ // The attribute, method or constructor of a CLASS or of its nearest base.
+ const Field* findField(Ty& ty,const string& name){
+  for(;;ty=record(ty).base){
+   for(auto& f:record(ty).fields)if(f.name==name)return &f;
+   if(!isClass(ty)||!hasBase(ty))return nullptr;
+  }
+ }
+ // Check the lexical caller against the declaring class before generating code.
+ void checkAccess(Ty owner,Access access,const string& name,size_t at){
+  if(access==Access::Public)return;
+  if(lexicalClass==owner||(access==Access::Protected&&derives(lexicalClass,owner)))return;
+  classErrAt(at,{"acesso negado a membro {0}: {1}.{2}",
+    {access==Access::Private?"PRIVATE":"PROTECTED",record(owner).name,name}});
+ }
+ // Count top-level arguments only. Normal parsing still checks every type.
+ size_t arity(size_t open){
+  if(open>=t.size()||t[open].s!="("||open+1>=t.size())return 0;
+  int depth=0;size_t count=0;
+  for(size_t i=open+1;i<t.size();i++){
+   if(!t[i].literal){
+    auto& x=t[i].s;
+    if(x==")"&&!depth)return count;
+    if(x==";"||x=="<EOF>")break;
+    if(x=="("||x=="[")++depth;
+    if(x==")"||x=="]")--depth;
+    if(x==","&&!depth)++count;
+   }
+   if(!count)count=1;
+  }
+  return count;
+ }
+ string overload(const string& key,size_t count){
+  auto choice=key+"#"+to_string(count);
+  return methodNames.count(choice)?choice:key;
+ }
+ const Func* findMethod(Ty ty,const string& name,size_t at,size_t count=SIZE_MAX){
+  if(count==SIZE_MAX)count=arity(at+1);
+  for(;;ty=record(ty).base){
+   auto found=funcs.find(overload(record(ty).name+"."+name,count));
+   if(found!=funcs.end()){
+    if(!found->second.method)return nullptr;
+    checkAccess(ty,methods.at(methodNames.at(found->first)).access,name,at);
+    return &found->second;
+   }
+   if(!hasBase(ty))return nullptr;
+  }
+ }
+ const Func* findConstructor(Ty& ty,size_t count=0){
+  for(;;ty=record(ty).base){
+   auto found=funcs.find(overload(record(ty).name+"."+record(ty).name,count));
+   if(found!=funcs.end())return &found->second;
+   if(!hasBase(ty))return nullptr;
+  }
+ }
+ // Object orientation arrives in parts. The words of the next ones are not
+ // reserved yet, so this runs only where the program is already wrong, and
+ // never refuses a word that the program declared as a type or ENUM value.
+ inline static const set<string> laterWords={"STATIC","CONSTRUCTOR","IMPLEMENTS","INTERFACE"};
+ inline static const set<string> classWords={"PRIVATE","PROTECTED","CLASS","ECLASS","PUBLIC","NEW","EXTENDS","SUPER","VIRT","OVRD","ABSTRACT","FINAL"},modifiers={"VIRT","OVRD","ABSTRACT","FINAL"},topWords={"CLASS","STRUCT","LIVE","ENUM","DEFINITION","FBACK"};
+ static constexpr const char* thisOutside="this apenas em metodo ou construtor de CLASS";
+ static constexpr const char* superOutside="SUPER apenas em construtor de CLASS com EXTENDS";
+ static constexpr const char* superLate="SUPER precisa ser a primeira instrucao do construtor";
+ void thisSpelling(){
+  if((is("This")||is("THIS"))&&!enumValues.count(t[p].s)&&!declares({"DEFINITION","ENUM","STRUCT","CLASS"},true))
+   classErr({"grafia invalida: {0}; use {1}",{t[p].s,"this"}});
+ }
+ void misplacedExtends(){
+  if(is("EXTENDS")&&!enumValues.count(t[p].s)&&!declares({"DEFINITION","ENUM","STRUCT","CLASS"},true))classErr("EXTENDS apenas depois do nome de uma CLASS");
+ }
+ static string capitals(string s){for(char& c:s)c=toupper((unsigned char)c);return s;}
+ // ABSTRACT, FINAL and CLASS, where any of them is not in capital letters.
+ void misspelledClass(){
+  size_t at=p;
+  while(!t[at].literal&&modifiers.count(capitals(t[at].s)))++at;
+  if(at==p||t[at].literal||capitals(t[at].s)!="CLASS")return;
+  for(size_t i=p;i<=at;i++)if(t[i].s!=capitals(t[i].s))classErrAt(i,{"grafia invalida: {0}; use {1}",{t[i].s,capitals(t[i].s)}});
+ }
+ void rejectObjectWords(){
+  if(is("SUPER")&&is("(",1)&&derivedConstructor())classErr(superLate); // even if a type has this name
+  if(enumValues.count(t[p].s)||declares({"DEFINITION","ENUM","STRUCT"},true))return;
+  if(!t[p].literal&&classTypes.count(t[p].s))classErr({"nome de CLASS nao e um valor: {0}; use NEW para criar o objeto",{t[p].s}});
+  if(!t[p].literal&&declares({"CLASS"},false))classErr({"CLASS precisa ser declarada antes deste uso: {0}",{t[p].s}});
+  if(word(laterWords))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
+  if(is("PUBLIC")||is("PRIVATE")||is("PROTECTED"))classErr({"{0} apenas no inicio de um membro de CLASS",{t[p].s}});
+  if(t[p].literal)return;
+  if(is("this")&&!vars.count("this"))classErr(thisOutside);
+  misplacedExtends();
+  if(is("SUPER")){
+   if(is(".",1)){const size_t at=p++;superMethod();p=at;return;}
+   if(!derivedConstructor()){
+    const auto self=vars.find("this");
+    if(is("(",1)||self==vars.end()||!hasBase(self->second.ty))classErr(superOutside);
+    ++p;need(".");
+   }
+   ++p;need("(");
+  }
+  thisSpelling();
+  misspelledClass();
+  string upper=capitals(t[p].s);
+  if(modifiers.count(t[p].s))classErr({upper=="VIRT"||upper=="OVRD"?"{0} apenas em metodo de CLASS":"{0} apenas em CLASS ou metodo de CLASS",{upper}});
+  if(upper=="VIRTUAL")upper="VIRT";
+  if(upper=="OVERRIDE")upper="OVRD";
+  if(upper!=t[p].s&&classWords.count(upper))classErr({"grafia invalida: {0}; use {1}",{t[p].s,upper}});
+ }
  Ty type(bool fback=false){
   if(is("VOID"))err("VOID apenas como retorno de funcao");
   rejectRef();
   const Ty* ty=resolveType();
-  if(!ty){typeElsewhere();err("tipo esperado");}
+  if(!ty){typeElsewhere();rejectObjectWords();err("tipo esperado");}
   require(p);
   if(isFback(*ty)&&!fback)err("FBACK apenas como tipo de parametro");
   ++p;
@@ -477,12 +635,12 @@ struct Compiler: Libraries {
  }
  // The spelling shared by types, ENUM values and libraries.
  bool validName(){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION","NAMESPACE","ENSPACE"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","CLASS","ECLASS","PUBLIC","NEW","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION","NAMESPACE","ENSPACE"};
   const string& name=t[p].s;
   return !t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos && !isType() && !reserved.count(name) && name.rfind("Fcc_",0)!=0;
  }
- // Shared by DEFINITION, ENUM, STRUCT and the ENUM values: one namespace, one spelling.
+ // Shared by DEFINITION, ENUM, STRUCT, CLASS and the ENUM values: one namespace, one spelling.
  string newName(const string& kind){
   const string& name=t[p].s;
   if(!validName() || enumValues.count(name) || libraryName(name))
@@ -496,7 +654,7 @@ struct Compiler: Libraries {
   if(aliases.count(t[p].s))err({"alias duplicado: {0}",{t[p].s}});
   string name=newName("DEFINITION");
   need("=");
-  if(!isType()){typeElsewhere();err("base de DEFINITION deve ser tipo declaravel ou alias anterior");}
+  if(!isType()){typeElsewhere();rejectObjectWords();err("base de DEFINITION deve ser tipo declaravel ou alias anterior");}
   Ty base=type();
   need(";");
   aliases.emplace(name,Alias{base,at});
@@ -518,29 +676,50 @@ struct Compiler: Libraries {
   }while(take(","));
   need("::");need("EENUM");
  }
+ // One field, from its type to the semicolon, for STRUCT and CLASS.
+ struct FieldTexts{const char *type,*repeated,*array,*initial,*limit;};
+ // A LIVE STRUCT or CLASS of this file, declared before or after this point.
+ const Ty* instanceName(){
+  if(t[p].literal)return nullptr;
+  for(auto* names:{&liveNames,&classNames}){
+   auto found=names->find(t[p].s);
+   if(found!=names->end())return &found->second;
+  }
+  return nullptr;
+ }
+ bool scientific(Ty ty){return aggregate(ty)||ty==C||ty==B||ty==Q;}
+ void fieldDeclaration(StructType& record,bool live,bool object,const FieldTexts& texts){
+  size_t at=p;
+  const Ty* later=isType()?nullptr:instanceName();
+  Ty ty;
+  if(later){ty=*later;++p;}
+  else ty=type();
+  if(!isLive(ty)&&!(object&&(isClass(ty)||scientific(ty)||isOpaque(ty)))&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
+   errAt(at,{texts.type,{displayType(ty,at)}});
+  string name=typedIdent(ty);
+  for(auto& field:record.fields)if(field.name==name)errAt(p-1,{texts.repeated,{name}});
+  if(object&&isClass(record.base)){
+   Ty base=record.base;
+   if(findField(base,name))errAt(p-1,{"atributo ja existe na base {0}: {1}",{this->record(base).name,name}});
+  }
+  if(is("["))err(texts.array);
+  if(is("="))err(texts.initial);
+  need(";");
+  record.fields.push_back({name,ty,record.words,at});
+  record.words+=words(ty);
+  if(record.above+record.words>maxStructWords)errAt(at,texts.limit);
+ }
  void structure(bool live){
   unique(p);
   if(structTypes.count(t[p].s))err({"STRUCT duplicada: {0}",{t[p].s}});
   StructType record;
   record.name=newName("STRUCT");
   need("::");
+  const FieldTexts texts={live?"campo de LIVE STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT, Matrix ou Vector, recebido {0}":"campo de STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM ou STRUCT, recebido {0}",
+   "campo de STRUCT repetido: {0}","campo de STRUCT nao aceita array","campo de STRUCT nao aceita valor inicial","limite de 8192 campos por STRUCT excedido"};
   while(!is("::")){
    if(!live&&is(record.name))err({"campo de STRUCT requer tipo ja declarado: {0}",{record.name}});
-   size_t at=p;
-   auto later=t[p].literal?liveNames.end():liveNames.find(t[p].s);
-   Ty ty;
-   if(!isType()&&later!=liveNames.end()){ty=later->second;++p;}
-   else ty=type();
-   if(!isLive(ty)&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
-    errAt(at,{live?"campo de LIVE STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT, Matrix ou Vector, recebido {0}":"campo de STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM ou STRUCT, recebido {0}",{displayType(ty,at)}});
-   string name=typedIdent(ty);
-   for(auto& field:record.fields)if(field.name==name)errAt(p-1,{"campo de STRUCT repetido: {0}",{name}});
-   if(is("["))err("campo de STRUCT nao aceita array");
-   if(is("="))err("campo de STRUCT nao aceita valor inicial");
-   need(";");
-   record.fields.push_back({name,ty,record.words,at});
-   record.words+=words(ty);
-   if(record.words>maxStructWords)errAt(at,"limite de 8192 campos por STRUCT excedido");
+   fieldDeclaration(record,live,false,texts);
   }
   if(record.fields.empty())err("STRUCT exige ao menos um campo");
   need("::");need("ESTRUCT");
@@ -552,6 +731,224 @@ struct Compiler: Libraries {
    structTypes.emplace(record.name,Ty(STRUCT+structs.size()));
    structs.push_back(record);
   }
+ }
+ // A method or constructor, in the order of the program. It is a function whose
+ // name in funcs is Classe.Fcc_NOME, or Classe.Classe for the constructor. Its
+ // types are read after every declaration, so they can come later in the file.
+ // modifier is VIRT, OVRD, ABSTRACT or empty.
+ struct Method { size_t start,at; string name,type; bool constructor; string modifier; bool final; int slot; Access access; bool shared=false; }; // start is that of the CLASS
+ vector<Method> methods;
+ map<size_t,size_t> methodAt; // by its first token
+ map<string,size_t> methodNames;
+ // The method with this name in the CLASS or in its nearest base.
+ const Method* declaredMethod(Ty ty,const string& name){
+  for(;isClass(ty);ty=record(ty).base){
+   auto found=methodNames.find(record(ty).name+"."+name);
+   if(found!=methodNames.end())return &methods[found->second];
+  }
+  return nullptr;
+ }
+ // VIRT, OVRD, ABSTRACT and FINAL, before a method or CLASS. They are not
+ // reserved: before a name, one of them can still be a type of the program.
+ vector<size_t> modifierWords(const string& owner){
+  vector<size_t> found;
+  while(word(modifiers)&&!(is(owner)&&is("(",1))&&!((isType()||instanceName())&&!t[p+1].literal&&(functionToken(p+1)||t[p+1].s[0]=='$')))found.push_back(p++);
+  return found;
+ }
+ string spelled(const vector<size_t>& at){string s;for(size_t i:at)s+=(s.empty()?"":" ")+t[i].s;return s;}
+ // Checks the name and skips the rest, up to ::EFcc.
+ void methodDeclaration(StructType& record,size_t start,bool visible,Access access,bool constructor,bool result,const vector<size_t>& words){
+  const size_t at=p;
+  const string& owner=record.name;
+  const Ty base=record.base;
+  if(result)errAt(p+1,{"construtor de CLASS nao tem retorno: {0}",{owner}});
+  if(!constructor)++p;
+  if(!visible)err({"metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: {0}",{t[p].s}});
+  string name=owner+"."+(constructor?t[p++].s:newFunctionName());
+  if(name==owner+".Fcc_MAIN")errAt(p-1,"Fcc_MAIN nao pode ser metodo de CLASS");
+  if(methodNames.count(name)){
+   const auto& first=methods[methodNames.at(name)];
+   if(words.empty()&&first.slot<0&&!record.contract&&arity(first.at+(constructor?1:2))!=arity(p))
+    name+="#"+to_string(arity(p));
+  }
+  if(methodNames.count(name))
+   errAt(p-1,constructor?Message("CLASS aceita um so construtor: {0}",{owner}):Message("metodo de CLASS repetido: {0}",{t[p-1].s}));
+  const string own=t[p-1].s,modifier=record.contract?"ABSTRACT":words.empty()?"":t[words[0]].s;
+  const Method* above=constructor?nullptr:declaredMethod(base,own);
+  if(modifier=="FINAL"&&words.size()==1)errAt(words[0],{"FINAL em metodo exige OVRD: {0}",{own}});
+  if(words.size()>1&&spelled(words)!="OVRD FINAL")errAt(words[1],{"combinacao invalida de modificadores: {0}",{spelled(words)}});
+  if(constructor && access!=Access::Public)
+   errAt(at,"construtor de CLASS exige PUBLIC");
+  if(access==Access::Private && !modifier.empty())
+   errAt(words[0],{"combinacao invalida de modificadores: {0}",{"PRIVATE "+spelled(words)}});
+  if(above && modifier=="OVRD" && access<above->access)
+   errAt(at,{"OVRD nao pode reduzir visibilidade: {0}",{own}});
+  if(above&&above->slot<0)errAt(p-1,{"metodo ja existe na base {0}: {1}",{above->type,own}});
+  if(above&&above->final)errAt(p-1,{"metodo FINAL na classe {0}: {1}",{above->type,own}});
+  if(above&&modifier!="OVRD")errAt(p-1,{"metodo {0} ja existe na base {1}: {2}; use OVRD",{above->modifier,above->type,own}});
+  if(!above&&modifier=="OVRD")errAt(p-1,{"OVRD sem metodo VIRT ou ABSTRACT na base: {0}",{own}});
+  if(modifier=="ABSTRACT"&&!record.abstract)errAt(p-1,{"metodo ABSTRACT exige ABSTRACT CLASS: {0}",{own}});
+  int slot=-1;
+  if(above){slot=above->slot;record.table[slot]=methods.size();}
+  else if(!modifier.empty()){slot=record.table.size();record.table.push_back(methods.size());}
+  need("(");
+  if(modifier=="ABSTRACT"){
+   while(!is("<EOF>")&&!is(")")&&!is(";")&&!is("::"))++p;
+   need(")");
+   if(is("::")&&!is("ECLASS",1))err({"metodo ABSTRACT nao tem corpo: {0}",{own}});
+   need(";");
+  }else{
+  while(!is("<EOF>")&&!(is("::")&&(is("EFcc",1)||is("ECLASS",1))))++p;
+  need("::");need("EFcc");
+  }
+  methodAt.emplace(at,methods.size());
+  methodNames.emplace(name,methods.size());
+  methods.push_back({start,at,name,owner,constructor,modifier,words.size()>1,slot,access});
+ }
+ // CLASS Nome :: with PUBLIC attributes, methods and a constructor, closed by
+ // ::ECLASS. The rest of object orientation is refused by name.
+ void classDeclaration(const vector<size_t>& words={},bool contract=false){
+  try{classBody(words,contract);}catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
+ }
+ // Whether there is an ::ECLASS ahead besides those of other CLASSes. If not, the
+ // declaration at hand is of the file, and the CLASS was left open.
+ bool closedAhead(){
+  int others=0;
+  for(size_t i=p;t[i].s!="<EOF>";i++)if(!t[i].literal){
+   if(t[i].s=="ECLASS"&&!others--)return true;
+   if(t[i].s=="CLASS")++others;
+  }
+  return false;
+ }
+ [[noreturn]] void classOpen(size_t start){errAt(start,{"CLASS sem fechamento: {0}; esperado ::ECLASS",{t[start].s}});}
+ // The base of a CLASS, after EXTENDS. It is already declared, so there are no
+ // cycles, and the position of each attribute is known at once.
+ void baseClass(StructType& derived){
+  const Ty* base=resolveType();
+  if(!base){
+   const Ty* later=instanceName();
+   if(later&&isClass(*later))err({"CLASS base precisa ser declarada antes: {0}",{t[p].s}});
+   typeElsewhere();
+  }
+  if(!base||!isClass(*base)||record(*base).contract)err({"EXTENDS requer uma CLASS, recebido {0}",{base?displayType(*base,p):t[p].s}});
+  require(p++);
+  if(is(","))err({"CLASS aceita uma so base: {0}",{derived.name}});
+  const StructType& from=record(*base);
+  if(from.final)errAt(p-1,{"CLASS FINAL nao aceita EXTENDS: {0}",{from.name}});
+  derived.base=*base;
+  derived.table=from.table;
+  derived.contracts=from.contracts;
+  derived.start=from.start+from.words+(from.words+7)/8;
+  derived.above=from.above+from.words;
+ }
+ // The words before CLASS: none, ABSTRACT or FINAL.
+ void classWordsAhead(StructType& record,const vector<size_t>& words){
+  for(size_t at:words)if(t[at].s=="VIRT"||t[at].s=="OVRD")errAt(at,{"{0} apenas em metodo de CLASS",{t[at].s}});
+  if(words.size()>1)errAt(words[1],{"combinacao invalida de modificadores: {0}",{spelled(words)}});
+  if(!words.empty())(t[words[0]].s=="FINAL"?record.final:record.abstract)=true;
+ }
+ void classBody(const vector<size_t>& words,bool contract){
+  const FieldTexts texts={"atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}",
+   "atributo de CLASS repetido: {0}","atributo de CLASS nao aceita array","atributo de CLASS nao aceita valor inicial","limite de 8192 atributos por CLASS excedido"};
+  unique(p);
+  if(classTypes.count(t[p].s))err({"CLASS duplicada: {0}",{t[p].s}});
+  if(word(modifiers)&&!t[p+1].literal&&isupper((unsigned char)t[p+1].s[0])&&!is("EXTENDS",1)&&(is("::",2)||is("EXTENDS",2)))err({"combinacao invalida de modificadores: {0}",{"CLASS "+t[p].s}});
+  const size_t start=p;
+  StructType record;
+  classWordsAhead(record,words);
+  record.contract=contract;
+  record.name=newName(contract?"INTF":"CLASS");
+  if(contract)record.abstract=true;
+  if(!contract&&take("EXTENDS"))baseClass(record);
+  if(!contract&&take("IMPL"))do{
+   const Ty* ty=resolveType();
+   if(!ty||!isClass(*ty)||!this->record(*ty).contract||!record.contracts.insert(*ty).second)
+    err({"IMPL exige INTF anterior e nao repetida: {0}",{t[p].s}});
+   require(p++);
+  }while(take(","));
+  if(!is("::"))rejectObjectWords();
+  need("::");
+  while(!is("::")){
+   size_t first=annotationsAt();
+   if(first!=annotations.size()){
+    size_t i=p;
+    while(i<t.size()&&!t[i].literal&&(modifiers.count(t[i].s)||t[i].s=="PUBLIC"||t[i].s=="PRIVATE"||
+          t[i].s=="PROTECTED"||t[i].s=="STATIC"||t[i].s=="CONST"))++i;
+    if(i+1>=t.size())err("tipo esperado");
+    if(t[i+1].s!="(")++i;
+    annotate(first,record.name+"."+t[i].s);
+   }
+   if(contract){
+    take("PUBLIC");
+    if(is("<EOF>")||!functionToken(p+1))err("INTF exige assinatura de metodo publico");
+    methodDeclaration(record,start,true,Access::Public,false,false,{});
+    continue;
+   }
+   const bool visible=is("PUBLIC")||is("PRIVATE")||is("PROTECTED");
+   Access access=Access::Public;
+   if(visible){
+    if(is("PRIVATE"))access=Access::Private;
+    if(is("PROTECTED"))access=Access::Protected;
+    ++p;
+   }
+   const bool shared=visible&&is("STATIC")&&!functionToken(p+1)&&t[p+1].s.rfind("$",0)!=0&&take("STATIC");
+   const bool constant=visible&&!functionToken(p+2)&&take("CONST");
+   if(constant||(shared&&!functionToken(p+1))){
+    size_t at=p;
+    const Ty* later=isType()?nullptr:instanceName();
+    Ty ty=later?*later:type();
+    if(later)++p;
+    if(isStruct(ty)||isFback(ty)||ty==H)errAt(at,{"CONST requer Int, Float, Double, Bool, Char, Str ou ENUM, recebido {0}",{tyName(ty)}});
+    string name=typedIdent(ty);
+    string key=record.name+"."+name;
+    if(classSlots.count(key)||any_of(record.fields.begin(),record.fields.end(),[&](const Field& f){return f.name==name;}))
+     errAt(p-1,{texts.repeated,{name}});
+    if(classSlots.size()>=8192)err(texts.limit);
+    size_t literal=string::npos;
+    if(constant||is("=")){
+     need("=");
+     literal=p;
+     if(!numeric(ty)&&ty!=BOOL&&ty!=CHAR&&ty!=S&&!isEnum(ty))
+      errAt(at,{"CONST requer Int, Float, Double, Bool, Char, Str ou ENUM, recebido {0}",{tyName(ty)}});
+     if(is("+")||is("-"))++p;
+     if(is("<EOF>"))err("tipo esperado");
+     ++p;
+    }
+    need(";");
+    classSlots.emplace(key,ClassSlot{ty,access,literal,int(classSlots.size()),constant});
+    continue;
+   }
+   const vector<size_t> before=modifierWords(record.name);
+   if(is("<EOF>"))classOpen(start);
+   if(!before.empty()&&is("PUBLIC"))err({"combinacao invalida de modificadores: {0}",{spelled(before)+" PUBLIC"}});
+   const bool result=!t[p+1].literal&&t[p+1].s==record.name&&is("(",2); // a type before the constructor
+   const bool constructor=result||(is(record.name)&&is("(",1)),function=constructor||functionToken(p+1);
+   if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
+   if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
+   if((isType()||instanceName()||is("VOID"))&&!t[p+1].literal&&modifiers.count(t[p+1].s)&&functionToken(p+2))
+    errAt(p+1,{"combinacao invalida de modificadores: {0}",{spelled(before)+(before.empty()?"":" ")+t[p].s+" "+t[p+1].s}});
+   if(!isType()&&!instanceName())rejectObjectWords();
+   if(!before.empty()&&(constructor||(!function&&!functionToken(p))))errAt(before[0],{"{0} apenas em metodo de CLASS",{t[before[0]].s}});
+   if(function){
+    if(shared&&!before.empty())err({"combinacao invalida de modificadores: {0}",{"STATIC "+spelled(before)}});
+    methodDeclaration(record,start,visible,access,constructor,result,before);
+    methods.back().shared=shared;
+    continue;
+   }
+   if(!visible)err("atributo de CLASS exige PUBLIC, PRIVATE ou PROTECTED");
+   fieldDeclaration(record,false,true,texts);
+   if(classSlots.count(record.name+"."+record.fields.back().name))errAt(p-2,{texts.repeated,{record.fields.back().name}});
+   record.fields.back().access=access;
+  }
+  need("::");
+  if(contract)need("EINTF");
+  else if(!take("ECLASS")){rejectObjectWords();classOpen(start);}
+  if(record.fields.empty()&&none_of(classSlots.begin(),classSlots.end(),[&](auto& x){return x.first.rfind(record.name+".",0)==0;})&&!isClass(record.base)&&(methods.empty()||methods.back().start!=start))errAt(start,"CLASS exige ao menos um atributo, metodo ou construtor");
+  if(!record.abstract)for(size_t i:record.table)if(methods[i].modifier=="ABSTRACT")
+   errAt(start,{"CLASS {0} precisa de OVRD para o metodo ABSTRACT de {1}: {2}",{record.name,methods[i].type,methods[i].name.substr(methods[i].type.size()+1)}});
+  const Ty ty=classNames.at(record.name);
+  classTypes.emplace(record.name,ty);
+  classes[ty-CLASS]=record;
  }
  // FBACK Tipo Nome(parametros); with the parameters written as in a function.
  void fbackDeclaration(){
@@ -572,12 +969,80 @@ struct Compiler: Libraries {
   fbackTypes.emplace(fback.name,Ty(FBACK+fbacks.size()));
   fbacks.push_back(fback);
  }
+ // Whether CLASS follows one or more of the words of modifierWords().
+ bool classAhead(){
+  size_t at=p;
+  while(!t[at].literal&&modifiers.count(t[at].s))++at;
+  return at>p&&!t[at].literal&&t[at].s=="CLASS";
+ }
+ struct Annotation { string target,name; int line; vector<string> args; };
+ vector<Annotation> annotations;
+ size_t annotationsAt(){
+  const size_t first=annotations.size();
+  while(is("%")&&is("<",1)){
+   p+=2;
+   auto identifier=[&](){
+    if(t[p].literal||t[p].s.empty()||!isupper((unsigned char)t[p].s[0])||
+       t[p].s.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789")!=string::npos)
+     err({"nome de {0} invalido ou reservado: {1}",{"%",t[p].s}});
+    return t[p++].s;
+   };
+   int line=t[p].line;
+   string name=identifier();
+   Annotation item{"",name,line,{}};
+   set<string> keys;
+   if(take("(")){
+    if(!is(")"))do{
+     string key;
+     if(is("=",1)){
+      key=identifier();need("=");
+      if(!keys.insert(key).second)errAt(p-2,{"nome de {0} invalido ou reservado: {1}",{"%",key}});
+     }
+     const auto& value=t[p];
+     bool numericLiteral=!value.literal&&!value.s.empty()&&
+       (isdigit((unsigned char)value.s[0])||(value.s[0]=='.'&&value.s.size()>1));
+     if(!value.literal&&!numericLiteral&&!is("TRUE")&&!is("FALSE"))
+      err({"CONST exige valor literal {0}",{name}});
+     string kind=value.literal?(value.scalar>=0?"char":"str"):numericLiteral?"number":"bool";
+     item.args.push_back("{\"key\":"+jsonstr(key)+",\"type\":"+jsonstr(kind)+",\"value\":"+jsonstr(value.s)+"}");
+     ++p;
+    }while(take(","));
+    need(")");
+   }
+   need(">");
+   annotations.push_back(item);
+  }
+  return first;
+ }
+ void annotate(size_t first,const string& target){
+  for(size_t i=first;i<annotations.size();++i)annotations[i].target=target;
+ }
+ void metadata()const{
+  cout<<"[";
+  bool comma=false;
+  for(const auto& row:annotations){
+   cout<<(comma?",":"")<<"{\"target\":"<<jsonstr(row.target)<<",\"name\":"<<jsonstr(row.name)<<",\"line\":"<<row.line<<",\"args\":[";
+   for(size_t i=0;i<row.args.size();++i)cout<<(i?",":"")<<row.args[i];
+   cout<<"]}";comma=true;
+  }
+  cout<<"]\n";
+ }
  void definitions(){
   for(;;){
+   size_t first=annotationsAt();
+   if(first!=annotations.size()){
+    size_t i=p;
+    while(i<t.size()&&!t[i].literal&&modifiers.count(t[i].s))++i;
+    if(i+1>=t.size()||t[i].literal||(t[i].s!="CLASS"&&t[i].s!="INTF"))need("CLASS");
+    annotate(first,t[i+1].s);
+   }
    if(take("DEFINITION"))definition();
    else if(take("ENUM"))enumeration();
    else if(take("STRUCT"))structure(false);
    else if(take("LIVE")){need("STRUCT");structure(true);}
+   else if(take("INTF"))classDeclaration({},true);
+   else if(take("CLASS"))classDeclaration();
+   else if(classAhead()){const vector<size_t> words=modifierWords("");++p;classDeclaration(words);}
    else if(take("FBACK"))fbackDeclaration();
    else break;
   }
@@ -595,36 +1060,65 @@ struct Compiler: Libraries {
   return tyName(ty);
  }
 
- Var variable(string s){auto i=vars.find(s);if(i==vars.end())errAt(p?p-1:0,{"variavel nao declarada: {0}",{s}});return i->second;}
- Var writable(string s){Var v=variable(s);if(v.constant())errAt(p-1,{"CONST nao pode ser alterada: {0}",{s}});if(isFback(v.ty))errAt(p-1,{"parametro FBACK so pode ser chamado ou repassado: {0}",{s}});return v;}
+ Var variable(string s){auto i=vars.find(s);if(i==vars.end()&&s=="this")classErrAt(p-1,thisOutside);if(i==vars.end())errAt(p?p-1:0,{"variavel nao declarada: {0}",{s}});return i->second;}
+ Var writable(string s){Var v=variable(s);if(s=="this"&&!is("."))classErrAt(p-1,"this nao pode ser alterado");if(v.constant())errAt(p-1,{"CONST nao pode ser alterada: {0}",{s}});if(isFback(v.ty))errAt(p-1,{"parametro FBACK so pode ser chamado ou repassado: {0}",{s}});return v;}
  int reserve(int size){if(slots+size>16384)err("limite de memoria local excedido");slots+=size;return -8*slots;}
  Var declare(string s,Ty ty,int count=0,size_t at=string::npos){if(vars.count(s))err({"variavel duplicada: {0}",{s}});int off=reserve(count?count:words(ty));return vars[s]={off,ty,count,at};}
  // The type of an array becomes its element type and dims in the variable.
  Var declareParameter(string s,Ty ty,size_t at){
   Var v=declare(s,ty,0,at);
-  if(isArray(ty)){v.ty=Ty((ty-ARRAY)%3);v.dims=1+(ty-ARRAY)/3;vars[s]=v;}
+  if(isArray(ty)){v.ty=arrayElement(ty);v.dims=arrayDimensions(ty);vars[s]=v;}
   if(isRef(ty)){v.ty=Ty(ty-REF);v.ref=v.off;v.off=0;vars[s]=v;}
   return v;
  }
  // Follow .campo from a variable. The offset is known at compile time, except
- // that each LIVE STRUCT on the way is loaded and checked, and stays in RAX.
+ // that each instance on the way is loaded and checked, and stays in RAX.
+ // Skip complete indices only for lookahead. address() still parses and
+ // bounds-checks each index once before the object is dereferenced.
+ size_t afterIndices(size_t at){
+  while(at<t.size()&&!t[at].literal&&t[at].s=="["){
+   int depth=1;
+   while(depth&&++at<t.size())if(!t[at].literal){
+    if(t[at].s=="[")++depth;
+    if(t[at].s=="]")--depth;
+   }
+   if(depth)return t.size()-1;
+   ++at;
+  }
+  return min(at,t.size()-1);
+ }
  Var field(Var v){
-  while(is(".")){
-   if(!isStruct(v.ty)&&!isLive(v.ty))err({"acesso a campo requer STRUCT, recebido {0}",{(v.array()?"array":tyName(v.ty))}});
+  if(isClass(v.ty)&&v.array()){
+   if(is("."))need("[");
+   if(is("[")&&t[afterIndices(p)].s=="."){
+    address(v);
+    deref();
+    int off=reserve(1);
+    a.store(off);
+    v=Var{off,v.ty,0,v.typeAt};
+   }
+  }
+  while(is(".")&&!functionToken(p+1)){
+   if(!isStruct(v.ty)&&!isInstance(v.ty))err({"acesso a campo requer STRUCT, recebido {0}",{(v.array()?"array":tyName(v.ty))}});
    ++p;
+   if(isClass(v.ty)&&!t[p].literal&&classTypes.count(t[p].s))rejectObjectWords();
    string name=varToken()?varIdent():ident("$VR_");
-   const StructType& type=record(v.ty);
-   auto found=find_if(type.fields.begin(),type.fields.end(),[&](const Field& f){return f.name==name;});
-   if(found==type.fields.end())errAt(p-1,{"campo inexistente em {0}: {1}",{type.name,name}});
+   Ty owner=v.ty;
+   const Field* found=findField(owner,name);
+   if(!found&&isClass(v.ty))classErrAt(p-1,{"atributo inexistente em {0}: {1}",{tyName(v.ty),name}});
+   if(!found)errAt(p-1,{"campo inexistente em {0}: {1}",{tyName(v.ty),name}});
+   checkAccess(owner,found->access,name,p-1);
+   const StructType& type=record(owner);
    Var next{v.off+8*found->offset,found->ty,0,found->typeAt};
-   if(isLive(v.ty)){
+   if(isInstance(v.ty)){
     loadSlot(v);
     int ok=a.label();
     a.test();a.jnz(ok);
-    strlit(name);rdi();rt(AK_LIVE_NULL);
+    strlit(name);rdi();rt(isClass(v.ty)?AK_OBJECT_NULL:AK_LIVE_NULL);
     a.mark(ok);
-    // Descriptor, words, then one mark byte per word.
-    next.off=8+8*found->offset;
+    // Descriptor, words, then one mark byte per word. In an object, the marks
+    // are completed up to a multiple of 8, and the block of a derived CLASS follows.
+    next.off=8+8*(type.start+found->offset);
     next.marks=8*type.words-7*found->offset;
    }else{
     if(v.marks)next.marks=v.marks-7*found->offset;
@@ -638,23 +1132,41 @@ struct Compiler: Libraries {
  void slotAddress(const Var& v){if(v.ref)a.load(v.ref);a.emit({0x48,0x8d,v.marks||v.ref?0x80:0x85});a.u32(v.off);}
  // Create an instance, zeroed, which is the default of every field. The
  // descriptor lists the size and the words that hold references.
- void newLive(Ty ty){
+ int descriptorLabel(Ty ty){
   auto known=descriptors.find(ty);
   if(known==descriptors.end()){
    vector<uint64_t> refs;
    references(ty,0,refs);
-   refs.insert(refs.begin(),{uint64_t(record(ty).words),refs.size()});
+   refs.insert(refs.begin(),{uint64_t(sizeWords(ty)),refs.size()});
    int l=a.label();
-   a.data.push_back({l,string((const char*)refs.data(),8*refs.size())});
+   const string text((const char*)refs.data(),8*refs.size());
+   if(record(ty).table.empty())a.data.push_back({l,text});
+   else tables.push_back({l,ty,text});
    known=descriptors.emplace(ty,l).first;
   }
-  a.emit({0x48,0x8d,0x3d});a.rel(known->second); // rdi=descriptor
-  rt(AK_LIVE_NEW);
+  return known->second;
+ }
+ void newInstance(Ty ty){
+  int descriptor=descriptorLabel(ty);
+  a.emit({0x48,0x8d,0x3d});a.rel(descriptor); // rdi=descriptor
+  rt(isClass(ty)?AK_OBJECT_NEW:AK_LIVE_NEW);
+ }
+ // The runtime adds the marks to the number of words, for a single block. The
+ // blocks of an object with bases can need up to 8 bytes less than the result.
+ int sizeWords(Ty ty){
+  const StructType& type=record(ty);
+  if(!isClass(type.base))return type.words;
+  const int size=type.start+type.words+(type.words+7)/8;
+  int n=size*8/9;
+  while(n+(n+7)/8<size)++n;
+  return n;
  }
  void references(Ty ty,int at,vector<uint64_t>& refs){
+  if(isClass(record(ty).base))references(record(ty).base,at,refs);
+  at+=record(ty).start;
   for(auto& f:record(ty).fields){
    if(isStruct(f.ty))references(f.ty,at+f.offset,refs);
-   else if(f.ty==S||aggregate(f.ty)||isLive(f.ty)||isOpaque(f.ty))refs.push_back(at+f.offset);
+   else if(f.ty==S||scientific(f.ty)||isInstance(f.ty)||isOpaque(f.ty))refs.push_back(at+f.offset);
   }
  }
  // Emit a second entry only for functions reachable from a numerical
@@ -819,8 +1331,9 @@ struct Compiler: Libraries {
  static Ty promoted(Ty t){return (t==BOOL||t==BYTE)?I:t;}
  bool numeric(Ty t){return t<=D;}
  bool aggregate(Ty ty){return ty==M||ty==V;}
- bool varToken(){return !t[p].literal&&(t[p].s.rfind("$VR_",0)==0||t[p].s.rfind("$VT_",0)==0);}
- string varIdent(){return ident(t[p].s.rfind("$VT_",0)==0?"$VT_":"$VR_");}
+ // this is a variable of the methods, declared by function().
+ bool varToken(){return !t[p].literal&&(t[p].s=="this"||t[p].s.rfind("$VR_",0)==0||t[p].s.rfind("$VT_",0)==0);}
+ string varIdent(){if(take("this"))return "this";return ident(t[p].s.rfind("$VT_",0)==0?"$VT_":"$VR_");}
  string typedIdent(Ty ty){if(!aggregate(ty))return ident("$VR_");string s=ident("$VT_");for(char c:s.substr(4))if(c>='a'&&c<='z')errAt(p-1,"identificador $VT_ deve usar maiusculas");return s;}
  Ty address(Var v){if(aggregate(v.ty)&&is("[")){loadSlot(v);a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");if(v.ty==M){a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");a.emit({0x48,0x89,0xc2,0x5e,0x5f});}else{rsi();a.emit({0x5f});arg(2,0);}rt(AK_MATADDR);return D;}if(v.dims)elementAddress(v);else if(v.count){need("[");Ty t=expr();if(promoted(t)!=I)err("indice deve ser Int");guard();need("]");rdi();arg(6,v.count);rt(AK_INDEX);a.emit({0x48,0x8d,0x84,0xc5});a.u32(v.off);}else{if(is("["))err("variavel nao e array");slotAddress(v);}if(v.array()&&is("["))err({"indice a mais para array {0}",{tyName(arrayOf(v.ty,v.dims?v.dims:1))}});return v.ty;}
  void descriptorAddress(int off){a.emit({0x48,0x8d,0x95});a.u32(off);} // rdx=rbp+off
@@ -841,8 +1354,8 @@ struct Compiler: Libraries {
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
   location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.address(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
- string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(Ty((ty-ARRAY)%3))+(ty-ARRAY>=3?"[][]":"[]");if(isStruct(ty)||isLive(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
- void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to|| (from==N&&(to==H||isLive(to)||isOpaque(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
+ string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(arrayElement(ty))+(arrayDimensions(ty)==2?"[][]":"[]");if(isStruct(ty)||isInstance(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
+ void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to||derives(from,to)|| (from==N&&(to==H||isInstance(to)||isOpaque(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
    if(start<p && !t[start].literal){
     auto v=vars.find(t[start].s);
@@ -989,7 +1502,7 @@ struct Compiler: Libraries {
   if(!take("REF"))err("parametro REF exige REF tambem na chamada");
   const char* accepted="REF requer variavel, campo ou elemento de array, sem expressao";
   size_t start=p;
-  if(!varToken())err(accepted);
+  if(!varToken()){rejectObjectWords();err(accepted);}
   Var v=field(writable(varIdent()));
   if(aggregate(v.ty)&&is("["))err("REF nao aceita elemento de Matrix ou Vector");
   if(v.array()&&!is("["))errAt(start,"REF requer elemento do array. O array inteiro ja e compartilhado");
@@ -1021,13 +1534,51 @@ struct Compiler: Libraries {
    return a==b||(isFback(a)&&isFback(b)&&sameSignature(fbacks[a-FBACK].sign,fbacks[b-FBACK].sign));});
  }
  // The name of a function of the program, or a parameter passed on.
- void pushFunction(Ty expected){pushFunction(fbacks[expected-FBACK].sign,"FBACK "+tyName(expected));}
- void pushFunction(const Func& want,const string& kind){
+ void pushFunction(Ty expected,vector<int>& roots){pushFunction(roots,fbacks[expected-FBACK].sign,"FBACK "+tyName(expected));}
+ void pushFunction(vector<int>& roots,const Func& want,const string& kind){
   const char* accepted="FBACK requer nome de funcao do programa ou parametro FBACK, sem parenteses";
   size_t start=p;
   const Func* f=nullptr;
   Var v{0,I};
-  if(varToken()){
+  if(classAccess()){
+   Ty owner=type();need(".");
+   size_t at=p;string name=ident("Fcc_");
+   string key=overload(record(owner).name+"."+name,want.args.size());
+   auto it=methodNames.find(key);
+   if(it==methodNames.end()||!methods[it->second].shared)errAt(start,accepted);
+   checkAccess(owner,methods[it->second].access,name,at);
+   f=&funcs.at(key);
+  }else if(varToken()){
+   if(const size_t at=methodAhead()){
+    Var receiver=field(variable(varIdent()));
+    string name=t[at].s;
+    if(!isClass(receiver.ty)||p+1!=at||t[at+1].s=="(")
+     classErrAt(at,{"FBACK requer metodo sem parenteses: {0}",{name}});
+    auto target=findMethod(receiver.ty,name,at,want.args.size());
+    if(!target)classErrAt(at,{"metodo inexistente em {0}: {1}",{record(receiver.ty).name,name}});
+    Func sign=*target;
+    sign.args.erase(sign.args.begin());
+    sign.method=false;
+    if(!sameSignature(sign,want))errAt(at,{"assinatura incompativel com {0}: esperado {1}, recebido {2}",{kind,signature(want),signature(sign)}});
+    p=at+1;
+    loadSlot(receiver);
+    int ok=a.label();
+    a.test();a.jnz(ok);strlit(name);rdi();rt(AK_METHOD_NULL);a.mark(ok);
+    // FBACK cannot escape. Keep [entry, receiver] in the caller's GC-scanned
+    // frame. Complement its address to distinguish it from user code pointers.
+    int pair=reserve(2);
+    a.store(pair+8);
+    roots.push_back(pair+8);
+    if(target->slot>=0){
+     a.emit({0x48,0x89,0xc1});virtualEntry(*target);
+     a.emit({0x4c,0x89,0xd8});
+    }else{a.emit({0x48,0x8d,0x05});a.rel(tracked?variant(target->label):target->label);}
+    a.store(pair);
+    a.emit({0x48,0x8d,0x85});a.u32(pair);
+    a.emit({0x48,0xf7,0xd0,0x50});
+    clean();if(tracked)++depth;
+    return;
+   }
    v=variable(varIdent());
    if(isFback(v.ty))f=&fbacks[v.ty-FBACK].sign;
   }else if(!t[p].literal&&t[p].s!="Fcc_MAIN"){
@@ -1040,6 +1591,11 @@ struct Compiler: Libraries {
   if(isFback(v.ty)){a.emit({0xff,0xb5});a.u32(v.off);} // push [rbp+off]
   else{a.emit({0x48,0x8d,0x05});a.rel(tracked?variant(f->label):f->label);a.emit({0x50});} // lea rax,[function]
   if(tracked)++depth;
+ }
+ // Drop only receivers created by this call. Forwarded callbacks belong
+ // to an outer frame and can be invoked repeatedly until its call returns.
+ void releaseReceivers(const vector<int>& roots){
+  for(int off:roots){a.emit({0x48,0xc7,0x85});a.u32(off);a.u32(0);}
  }
  static Ty libraryType(char letter){
   static const string letters="I-DSHNMVCBQbycv";
@@ -1070,11 +1626,11 @@ struct Compiler: Libraries {
   const int first=depth;
   int size=0;
   bool opaque=isOpaque(libraryType(*f.ret));
-  vector<int> scalars;
+  vector<int> scalars,roots;
   for(const char* arg=f.args;*arg;arg++){
    if(arg!=f.args)need(",");
    if(is("REF"))err("REF na chamada exige parametro REF");
-   if(const Func* want=libraryCallback(*arg)){pushFunction(*want,f.name);++size;continue;}
+   if(const Func* want=libraryCallback(*arg)){pushFunction(roots,*want,f.name);++size;continue;}
    if(*arg=='i'||*arg=='d'){pushArray(arrayOf(*arg=='i'?I:D,1));size+=descriptor;continue;}
    const Ty want=libraryType(*arg);
    size_t start=p;
@@ -1096,6 +1652,7 @@ struct Compiler: Libraries {
   if(f.native){usesNative=true;numericRt(AK_NATIVE_LIB,AK_NATIVE_LIB_TAGGED);}
   else numericRt(AK_LIB,AK_LIB_TAGGED);
   if(size){a.emit({0x48,0x81,0xc4});a.u32(8*size);}
+  releaseReceivers(roots);
   return libraryType(*f.ret);
  }
  // The caller consumes the name of the parameter.
@@ -1107,23 +1664,77 @@ struct Compiler: Libraries {
  }
  // slot is the offset of the FBACK parameter to call, or zero for f itself.
  void callFunction(const Func& f,int slot){
-  if(slot){a.emit({0xff,0x95});a.u32(slot);} // call [rbp+slot]
+  if(slot){
+   int plain=a.label(),done=a.label();
+   a.load(slot);a.test();a.emit({0x0f,0x89});a.rel(plain); // jns
+   a.emit({0x48,0xf7,0xd0,0xff,0x10,0x48,0x83,0xc4,8}); // call [~slot], discard extra word
+   a.jmp(done);a.mark(plain);
+   if(tracked)a.emit({0x49,0xff,0xc2}); // skip receiver mark
+   a.emit({0xff,0xd0});a.mark(done);
+  }
   else a.call(tracked?variant(f.label):f.label);
  }
- void userCall(const Func& f,int slot=0){
+ // Two words of 4 bytes for each method, going back from the descriptor: the
+ // distance from the end of the word to the normal entry, and to the tracked
+ // one. The object is the first argument, size words above the top.
+ void virtualEntry(const Func& f){
+  const int at=-8*(f.slot+1)+4*tracked;
+  if(tracked)for(size_t i=0;i<classes.size();i++)if(!classes[i].contract&&derives(Ty(CLASS+i),f.args[0])){
+   const Func& version=funcs.at(methods[classes[i].table[f.slot]].name);
+   if(!version.abstract)variant(version.label);
+  }
+
+  a.emit({0x48,0x8b,0x09});                      // rcx=descriptor
+  a.emit({0x4c,0x63,0x99});a.u32(at);            // r11=distance
+  a.emit({0x4d,0x8d,0x9c,0x0b});a.u32(at+4);     // r11=entry
+ }
+ void callVirtual(const Func& f,int size){
+  a.emit({0x48,0x8b,0x8c,0x24});a.u32(8*(size-1)); // rcx=object
+  virtualEntry(f);
+  a.emit({0x41,0xff,0xd3});
+ }
+ void emitTables(){
+  for(auto& table:tables){
+   const vector<size_t>& versions=record(table.ty).table;
+   for(size_t i=versions.size();i--;){
+    if(versions[i]==SIZE_MAX){a.u32(0);a.u32(0);continue;}
+    const int label=funcs.at(methods[versions[i]].name).label;
+    a.rel(label);
+    if(variants.count(label))a.rel(variants.at(label));else a.u32(0);
+   }
+   a.mark(table.label);
+   a.b.insert(a.b.end(),table.text.begin(),table.text.end());
+  }
+ }
+ bool constructing=false; // the function being compiled is a constructor
+ // The object of a method is in RAX, already checked.
+ // Without arguments in the source, there are no parentheses to read.
+ void userCall(const Func& f,int slot=0,bool written=true,bool direct=false){
+  const auto call=[&](int size){if(f.slot<0||direct)callFunction(f,slot);else callVirtual(f,size);};
+  vector<int> roots;
   int size=0,result=0,hidden=0;
+  const size_t first=f.method;
   for(Ty ty:f.args)size+=words(ty);
   if(isStruct(f.ty)){
+   if(f.method)a.emit({0x48,0x89,0xc1}); // rcx=rax
    // One result area per call in the source, so nested calls never share it.
    result=reserve(words(f.ty));
    if(tracked){localTags(true,result);a.emit({0x57});++hidden;}
    a.emit({0x48,0x8d,0x85});a.u32(result);a.emit({0x50});++hidden;
+   if(f.method)a.emit({0x48,0x89,0xc8}); // rax=rcx
   }
-  for(size_t i=0;i<f.args.size();i++){
-   if(i)need(",");
+  if(slot){
+   int plain=a.label();
+   a.load(slot);a.test();a.emit({0x0f,0x89});a.rel(plain);
+   a.emit({0x48,0xf7,0xd0,0xff,0x70,8}); // push receiver before explicit arguments
+   a.mark(plain);clean();if(tracked)++depth;
+  }
+  if(f.method){clean();a.emit({0x50});if(tracked)++depth;}
+  for(size_t i=first;i<f.args.size();i++){
+   if(i>first)need(",");
    if(isRef(f.args[i])){pushReference(Ty(f.args[i]-REF),f.argAt[i]);continue;}
    if(is("REF"))err("REF na chamada exige parametro REF");
-   if(isFback(f.args[i])){pushFunction(f.args[i]);continue;}
+   if(isFback(f.args[i])){pushFunction(f.args[i],roots);continue;}
    if(isArray(f.args[i])){pushArray(f.args[i]);continue;}
    size_t pos=p;
    Ty x=expr();
@@ -1132,22 +1743,147 @@ struct Compiler: Libraries {
    a.emit({0x50});
    if(tracked)++depth;
   }
-  need(")");
+  if(written)need(")");
   if(tracked){
-   depth-=size;
-   if(!f.args.empty()||f.ty!=VOID_RETURN){
+   depth-=size+(slot!=0);
+   if(slot||!f.args.empty()||f.ty!=VOID_RETURN){
     a.emit({0x4c,0x8d,0x95});tagOffset(depth);
    }
-   callFunction(f,slot);
+   call(size);
    if(isStruct(f.ty))clean(); // the marks are in the result area
    else if(f.ty!=VOID_RETURN)putTag();
-  }else callFunction(f,slot);
+  }else call(size);
+  releaseReceivers(roots);
   if(size+hidden){
    a.emit({0x48,0x81,0xc4});
    a.u32(8*(size+hidden));
   }
   if(isStruct(f.ty)){a.emit({0x48,0x8d,0x85});a.u32(result);}
+  if(!is(".")||!functionToken(p+1))objectAccess(f.ty);
   if((isStruct(f.ty)||isLive(f.ty))&&is("."))err("acesso a campo do retorno requer variavel STRUCT");
+ }
+ // The position of Fcc_NOME in $VR_A.$VR_B.Fcc_NOME, from the variable at
+ // hand, or zero.
+ size_t methodAhead(){
+  if(!varToken())return 0;
+  size_t at=afterIndices(p+1);
+  while(t[at].s=="."&&!t[at].literal&&!functionToken(at+1)&&t[at+1].s!="<EOF>")at+=2;
+  return t[at].s=="."&&!t[at].literal&&functionToken(at+1)?at+1:0;
+ }
+ // After the path to the object, at the dot. The object is checked before the
+ // arguments are evaluated, and stays on the stack during the call.
+ Ty chain(Ty ty){
+  if(isClass(ty)&&is(".")&&functionToken(p+1)){
+   int off=reserve(1);
+   a.store(off);
+   return methodCall(Var{off,ty});
+  }
+  return ty;
+ }
+ Ty methodCall(const Var& v){
+  const bool self=t[p-1].s=="this";
+  ++p;
+  const string name=t[p].s;
+  if(!isClass(v.ty))classErr({"chamada de metodo requer objeto de CLASS, recebido {0}",{v.array()?"array":tyName(v.ty)}});
+  const Func* found=findMethod(v.ty,name,p);
+  if(!found)classErr({"metodo inexistente em {0}: {1}",{record(v.ty).name,name}});
+  ++p;need("(");
+  loadSlot(v);
+  if(!self){
+   int ok=a.label();
+   a.test();a.jnz(ok);
+   strlit(name);rdi();rt(AK_METHOD_NULL);
+   a.mark(ok);
+  }
+  userCall(*found);
+  return chain(found->ty);
+ }
+ // SUPER.Fcc_NOME(...), after SUPER. Always the version above this CLASS.
+ Ty superMethod(){
+  const auto self=vars.find("this");
+  if(self==vars.end()||!hasBase(self->second.ty))classErrAt(p-1,"SUPER.Fcc_ apenas em CLASS com EXTENDS");
+  need(".");
+  if(varToken())classErr("SUPER nao da acesso a atributo; use this");
+  const Ty base=record(self->second.ty).base;
+  const string name=ident("Fcc_");
+  const Func* found=findMethod(base,name,p-1);
+  if(!found)classErrAt(p-1,{"metodo inexistente em {0}: {1}",{record(base).name,name}});
+  if(found->abstract)classErrAt(p-1,{"metodo ABSTRACT nao pode ser chamado com SUPER: {0}",{name}});
+  need("(");
+  loadSlot(self->second);
+  userCall(*found,0,true,true);
+  return chain(found->ty);
+ }
+ bool superAhead(){return is("SUPER")&&is(".",1);}
+ // The constructor of the base, on the object of the one being compiled. The
+ // nearest base that has one starts those before it.
+ size_t superAt=0; // where SUPER(...) is accepted, or zero
+ const Func* baseConstructor(size_t count=0){
+  Ty base=record(vars.at("this").ty).base;
+  return isClass(base)?findConstructor(base,count):nullptr;
+ }
+ bool derivedConstructor(){return constructing&&hasBase(vars.at("this").ty);}
+ void startBase(){
+  superAt=0;
+  if(!derivedConstructor())return;
+  superAt=p;
+  if(is("SUPER")&&is("(",1))return;
+  const Func* f=baseConstructor();
+  if(!f)return;
+  if(f->args.size()>1){
+   // One in the wrong place or with the wrong spelling explains more.
+   const size_t start=p;
+   for(;!is("EFcc")&&!is("<EOF>");++p)
+    if(is("(",1)&&(t[p-1].literal||t[p-1].s!="NEW")){
+     if(is("SUPER"))classErr(superLate);
+     if(is("Super")||is("super"))rejectObjectWords();
+    }
+   p=start;
+   missingSuper(vars.at("this").typeAt,vars.at("this").ty);
+  }
+  loadSlot(vars.at("this"));
+  userCall(*f,0,false);
+ }
+ [[noreturn]] void missingSuper(size_t at,Ty derived){
+  Ty base=record(derived).base;
+  findConstructor(base);
+  classErrAt(at,{"construtor da base {0} exige argumentos: use SUPER(...) no construtor de {1}",{tyName(base),tyName(derived)}});
+ }
+ void superCall(){
+  if(!derivedConstructor())classErr(superOutside);
+  if(p!=superAt)classErr(superLate);
+  p+=2;
+  const Func* f=baseConstructor(arity(p-1));
+  if(!f){need(")");return;}
+  loadSlot(vars.at("this"));
+  userCall(*f);
+ }
+ // An attribute is reached only from a variable, as the field of a STRUCT.
+ void objectAccess(Ty ty){if(isClass(ty)&&is(".")&&functionToken(p+1))classErr("chamada de metodo requer variavel ou this");if(isClass(ty)&&is("."))classErr("acesso a atributo requer variavel");}
+ // NEW Nome(), after NEW. The object is in RAX, with the default of each
+ // attribute. While it waits as an operand, the machine stack is its root.
+ Ty creation(bool* chained=nullptr){
+  const size_t at=p;
+  const Ty* known=resolveType();
+  if(!known)typeElsewhere();
+  if(!known||!isClass(*known))classErr({"NEW requer uma CLASS, recebido {0}",{known?displayType(*known,p):t[p].s}});
+  if(record(*known).contract)classErr({"NEW nao aceita INTF: {0}",{record(*known).name}});
+  if(record(*known).abstract)classErr({"CLASS ABSTRACT nao aceita NEW: {0}",{record(*known).name}});
+  require(p++);
+  if(!take("("))classErrAt(at,{"NEW requer parenteses: NEW {0}()",{t[at].s}});
+  newInstance(*known);
+  Ty owner=*known;
+  const Func* constructor=findConstructor(owner,arity(p-1));
+  if(!constructor)need(")");
+  else{
+   a.emit({0x50}); // the result, and a root during the call
+   userCall(*constructor);
+   a.emit({0x58});
+  }
+  clean();
+  if(is(".")&&functionToken(p+1)){if(chained)*chained=true;return chain(*known);}
+  objectAccess(*known);
+  return *known;
  }
  // Explicit Tipo(valor). The operand is already in RAX and was evaluated once.
  void construct(Ty dest,Ty source,size_t start){
@@ -1189,8 +1925,69 @@ struct Compiler: Libraries {
   rdi();a.emit({0x48,0x8d,0x35});a.rel(l); // rsi=table
   rt(AK_ENUM_STR);
  }
+ bool classAccess(){return !t[p].literal&&classTypes.count(t[p].s)&&is(".",1);}
+ void staticAddress(int i){a.emit({0x48,0xb8});a.address(AK_CLASS_STATICS);a.emit({0x48,0x05});a.u32(8*i);}
+ Ty staticMember(bool instruction){
+  const Ty owner=type();
+  need(".");
+  const size_t at=p;
+  const string name=t[p].s,key=record(owner).name+"."+name;
+  if(functionToken(p)){
+   const string choice=overload(key,arity(p+1));
+   const auto m=methodNames.find(choice);
+   if(m==methodNames.end()||!methods[m->second].shared)classErr({"metodo inexistente em {0}: {1}",{record(owner).name,name}});
+   checkAccess(owner,methods[m->second].access,name,at);
+   const Func& f=funcs.at(choice);
+   if(!instruction&&f.ty==VOID_RETURN)err("chamada VOID sem valor: use como instrucao");
+   ++p;need("(");userCall(f);return chain(f.ty);
+  }
+  auto it=classSlots.find(key);
+  if(it==classSlots.end()||t[p].literal)classErr({"atributo inexistente em {0}: {1}",{record(owner).name,name}});
+  const ClassSlot& slot=it->second;
+  checkAccess(owner,slot.access,name,p++);
+  if(instruction){
+   if(slot.constant)errAt(at,{"CONST nao pode ser alterada: {0}",{name}});
+   need("=");size_t start=p;Ty from=expr();convert(from,slot.ty,start);
+   a.emit({0x50});staticAddress(slot.index);a.emit({0x59,0x48,0x89,0x08});
+   // A store from an ordinary function also clears a previous numerical tag.
+   a.emit({0x48,0xb9});a.address(AK_STATIC_TAGS);
+   if(tracked){getTag();a.emit({0x88,0x91});a.u32(slot.index);}
+   else{a.emit({0xc6,0x81});a.u32(slot.index);a.emit({0});}
+  }else{
+   staticAddress(slot.index);deref();
+   if(tracked){
+    a.emit({0x48,0xb9});a.address(AK_STATIC_TAGS);
+    a.emit({0x0f,0xb6,0x91});a.u32(slot.index);putTag();
+   }
+  }
+  return slot.ty;
+ }
+ void initializeStatics(){
+  if(classSlots.empty())return;
+  a.emit({0x48,0xb8});a.address(AK_STATIC_COUNT);a.emit({0x48,0xc7,0x00});a.u32(classSlots.size());
+  for(auto& pair:classSlots){
+   const auto& slot=pair.second;
+   if(slot.literal==string::npos)continue;
+   size_t saved=p;p=slot.literal;
+   constantValue(Var{0,slot.ty});
+   p=saved;
+   a.emit({0x50});staticAddress(slot.index);a.emit({0x59,0x48,0x89,0x08});
+  }
+ }
  bool statement=false; // the call being compiled is a whole statement
  Ty primary(){const bool statement=this->statement;this->statement=false;clean();rejectRef();
+  if(classAccess()){
+   size_t start=p;Ty result=staticMember(false);
+   if(result==VOID_RETURN)errAt(start,"chamada VOID sem valor: use como instrucao");
+   return result;
+  }
+  if(take("NEW")){Ty result=creation();if(result==VOID_RETURN)err("chamada VOID sem valor: use como instrucao");return result;}
+  if(superAhead()){
+   const size_t at=++p+1;
+   const Ty ty=superMethod();
+   if(ty==VOID_RETURN)errAt(at,"chamada VOID sem valor: use como instrucao");
+   return ty;
+  }
   if(!t[p].literal && aliases.count(t[p].s))err({"alias nao e construtor: {0}",{displayType(aliases.at(t[p].s).base,p)}});
   if(t[p].radixValue>=0){a.imm(t[p++].radixValue);return I;}
   if(t[p].scalar>=0){a.imm(t[p++].scalar);return CHAR;}
@@ -1208,7 +2005,7 @@ struct Compiler: Libraries {
    if(expr()!=I)errAt(start,"Byte requer Int");
    need(")");rdi();rt(AK_BYTE);return BYTE;
   }
-  if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");if((isStruct(x)||isLive(x))&&is("."))err("acesso a campo requer variavel STRUCT");return x;}if(take("TRUE")){a.imm(1);return BOOL;}if(take("FALSE")){a.imm(0);return BOOL;}
+  if(t[p].literal){strlit(t[p++].s);return S;}if(take("NULL")){a.imm(0);return N;}if(take("(")){Ty x=expr();need(")");objectAccess(x);if((isStruct(x)||isLive(x))&&is("."))err("acesso a campo requer variavel STRUCT");return x;}if(take("TRUE")){a.imm(1);return BOOL;}if(take("FALSE")){a.imm(0);return BOOL;}
   if(math&&(is("PI")||is("E"))){bool pi=take("PI");if(!pi)need("E");a.imm(bits(pi?3.14159265358979323846:2.71828182845904523536));return D;}
   if(!t[p].literal&&!t[p].s.empty()&&(isdigit((unsigned char)t[p].s[0])||t[p].s[0]=='.')){string s=t[p++].s;size_t n=0;if(s.find_first_of(".eE")!=string::npos){double x;try{x=stod(s,&n);}catch(const logic_error&){err("decimal fora do intervalo");}if(n!=s.size()||!isfinite(x))err("decimal invalido");a.imm(bits(x));return D;}long long x;try{x=stoll(s,&n);}catch(const logic_error&){err("inteiro fora do intervalo");}if(n!=s.size())err("inteiro invalido");a.imm(x);return I;}
   if(const EnumValue* value=findEnumValue()){
@@ -1222,6 +2019,12 @@ struct Compiler: Libraries {
     return fbacks[base.ty-FBACK].sign.ty;
    }
    auto v=field(base);
+   if(is(".")){
+    at=p+1;
+    const Ty ty=methodCall(v);
+    if(ty==VOID_RETURN)errAt(at,"chamada VOID sem valor: use como instrucao");
+    return ty;
+   }
    if(v.constant()){
     if(is("["))err("variavel nao e array");
     size_t next=p;p=v.literalAt;constantValue(v);p=next;
@@ -1235,12 +2038,18 @@ struct Compiler: Libraries {
    if(!f)errAt(at,{"funcao inexistente: {0}",{name}});
    p=end;ident("Fcc_");need("(");
    if(f->ty==VOID_RETURN&&!statement)errAt(at,"chamada VOID sem valor: use como instrucao");
-   userCall(*f);return f->ty;
+   userCall(*f);
+   Ty result=chain(f->ty);
+   if(result==VOID_RETURN&&!statement)errAt(at,"chamada VOID sem valor: use como instrucao");
+   return result;
   }
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");
    if(const Func* local=scopedFunction(s,fnpos)){
     if(local->ty==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
-    userCall(*local);return local->ty;
+    userCall(*local);
+   Ty result=chain(local->ty);
+   if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+   return result;
    }
    // Needs no library. With any other argument, or a function of the program
    // with this name, the call follows the usual path.
@@ -1255,7 +2064,7 @@ struct Compiler: Libraries {
     if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
     return result;
    }
-   if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");auto v=field(writable(ident("$VR_")));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
+   if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");thisSpelling();auto v=field(writable(is("this")?varIdent():ident("$VR_")));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
    if(flux&&(s=="Fcc_INTERPLIN"||s=="Fcc_LAGRANGE"))return interpolationCall(s=="Fcc_LAGRANGE");
    if(flux&&fluxOps.count(s))return numericalCall(fluxOps.at(s),false);
    if(solver&&s=="Fcc_NEWTONSYSTEM")return systemCall();
@@ -1270,10 +2079,33 @@ struct Compiler: Libraries {
    const Func* f=findFunction(fnpos);if(!f){string lib;if(solverOps.count(s))lib="AKSOLVER";else if(fluxOps.count(s))lib="AKFLUX";else if(built.count(s))lib="AKMATH";else if(fb.count(s)||s=="Fcc_READLINE")lib="AKFILE";else if(mb.count(s))lib=mb.at(s).op>=16?"AKSOLVER":"AKTRIX";else if(ab.count(s))lib=ab.at(s).op<32?"AKCOMPLEX":"AKMAG";else if(sb.count(s))lib=sb.at(s).op<32?"AKSTAT":sb.at(s).op<64?"AKRAND":"AKPROB";else if(tableFunction(s))lib=tableFunction(s)->lib;errAt(fnpos,{lib.empty()?"funcao inexistente: {0}":"funcao inexistente: {0}; importe CALL_LIB {1};",{s,lib}});}
    if(f->ty==VOID_RETURN)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
    userCall(*f);
-   return f->ty;
+   Ty result=chain(f->ty);
+   if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+   return result;
   }
+  rejectObjectWords();
   err("expressao numerica esperada");}
- Ty power(){Ty x=primary();if(take("^")){a.emit({0x50});if(tracked)++depth;Ty y=unary();merge();return binary("^",x,y);}return x;}
+ // Objects have a unique immutable descriptor. Test it without dereferencing NULL.
+ Ty checkedType(Ty source){
+  bool cast=take("as");
+  if(!cast)need("is");
+  Ty target=type();
+  if((source!=N&&!isClass(source))||!isClass(target))err("operador incompativel com tipos");
+  int miss=a.label(),match=a.label(),end=a.label();
+  a.test();a.jz(miss);
+  for(size_t i=0;i<classes.size();i++){
+   Ty concrete=Ty(CLASS+i);
+   if(classes[i].abstract||!derives(concrete,target))continue;
+   int label=descriptorLabel(concrete);
+   a.emit({0x48,0x8d,0x0d});a.rel(label);
+   a.emit({0x48,0x39,0x08});a.jz(match);
+  }
+  a.mark(miss);a.imm(0);a.jmp(end);
+  a.mark(match);if(!cast)a.imm(1);
+  a.mark(end);clean();
+  return cast?target:BOOL;
+ }
+ Ty power(){Ty x=primary();while(is("is")||is("as"))x=checkedType(x);if(take("^")){a.emit({0x50});if(tracked)++depth;Ty y=unary();merge();return binary("^",x,y);}return x;}
  void negate(Ty x){if(x==I){rdi();rt(AK_INEG);}else{a.emit({0x48,0xb9});a.u64(1ULL<<63);a.emit({0x48,0x31,0xc8});}}
  // One literal of the declared type, with an optional sign for numbers. An Int
  // literal also initializes Float and Double. Leaves the value in RAX.
@@ -1320,8 +2152,8 @@ struct Compiler: Libraries {
  Ty binary(const string& op,Ty l,Ty r){l=promoted(l);r=promoted(r);bool cmp=op=="=="||op=="!="||op=="<"||op=="<="||op==">"||op==">=";
   if(cmp&&l==CHAR&&r==CHAR)l=r=I; // ordinal comparisons only
   if((op=="=="||op=="!=")&&isEnum(l)&&l==r)l=r=I; // identity within one ENUM
-  auto reference=[&](Ty ty){return isLive(ty)||isOpaque(ty);};
-  if((op=="=="||op=="!=")&&((reference(l)&&(r==l||r==N))||(l==N&&reference(r)))){
+  auto reference=[&](Ty ty){return isInstance(ty)||isOpaque(ty);};
+  if((op=="=="||op=="!=")&&((reference(l)&&(r==l||r==N||derives(l,r)||derives(r,l)))||(l==N&&reference(r)))){
    a.emit({0x48,0x89,0xc1,0x58,0x48,0x39,0xc8});a.boolean(op=="=="?0x94:0x95);return BOOL;}
   Ty ty=max(l,r);
   if(!numeric(l)||!numeric(r)){
@@ -1393,7 +2225,7 @@ struct Compiler: Libraries {
   // Release the array of the previous pass of a loop before the allocation.
   a.imm(0);a.store(v.off);
   a.emit({0x5e,0x5f,0x48,0x89,0xe2,0x48,0x8d,0x8d});a.u32(v.off); // rsi, rdi, rdx=rsp, rcx=descriptor
-  a.emit({0x41,0xb8});a.u32(tracked);rt(AK_ARRAY_NEW);
+  a.emit({0x41,0xb8});a.u32(tracked|(isClass(ty)?2:0));rt(AK_ARRAY_NEW);
   if(!take("="))return;
   auto element=[&](int i,int j){
    arg(7,i);arg(6,j);descriptorAddress(v.off);rt(AK_ARRAY_INIT);a.emit({0x50});
@@ -1411,9 +2243,12 @@ struct Compiler: Libraries {
  // Comma-separated declarations are limited to local scalar values, not
  // arrays, matrices, records, file/connection handles or FOR clauses.
  bool scalarDeclarator(Ty ty){return ty<=S||(ty>=C&&ty<=CHAR)||isEnum(ty);}
- void assignment(bool forInit=false,bool allowMultiple=false){size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
+ void assignment(bool forInit=false,bool allowMultiple=false){
+  if(!isType())thisSpelling(); // the program may have a type with that name
+  if(is("(",1)&&!t[p].literal&&(classTypes.count(t[p].s)||is("SUPER")))rejectObjectWords();
+  size_t declAt=p;bool decl=isType();Ty ty=decl?type():I;string s=decl?typedIdent(ty):varIdent();
   if(decl&&aggregate(ty)&&take("[")){int r=dimension(),c=1;if(ty==M){need("[");c=dimension();}if(r*c>8192)err("limite de 8192 elementos Matrix/Vector");Var v=declare(s,ty,0,declAt);matinit(v,r,c);return;}
-  if(decl&&take("[")){if(!numeric(ty))err("array deve ter tipo numerico");int64_t size=literalSize();if(size<1||size>8192||is("[",2)){arrayDeclaration(s,ty,declAt);return;}int count=size;p++;need("]");Var v=declare(s,ty,count,declAt);
+  if(decl&&take("[")){if(!numeric(ty)&&!isClass(ty))err("array deve ter tipo numerico");int64_t size=literalSize();if(size<1||size>8192||is("[",2)){arrayDeclaration(s,ty,declAt);return;}int count=size;p++;need("]");Var v=declare(s,ty,count,declAt);
    a.emit({0x48,0x8d,0xbd});a.u32(v.off);a.emit({0x31,0xc0,0xb9});a.u32(count);a.emit({0xf3,0x48,0xab});
    if(tracked){
     // A declaration can run again inside a loop. Clear all shadow bytes,
@@ -1425,7 +2260,7 @@ struct Compiler: Libraries {
   for(;;){
    Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
    if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
-   if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newLive(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
+   if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newInstance(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
    // Finish this initializer before declaring the next name. Reuse the
    // original type token so aliases and their diagnostics stay identical.
    if(!allowMultiple||!decl||!is(",")||!scalarDeclarator(ty))return;
@@ -1491,12 +2326,12 @@ struct Compiler: Libraries {
   }
   if(ty>=ENUM){
    const EnumValue* value=findEnumValue();
-   if(!value||value->ty!=ty)err({"CASE requer valor de ENUM {0}",{tyName(ty)}});
+   if(!value||value->ty!=ty){if(!value)rejectObjectWords();err({"CASE requer valor de ENUM {0}",{tyName(ty)}});}
    ++p;
    return value->ordinal;
   }
   if(ty==CHAR){
-   if(t[p].scalar<0)err("CASE requer constante Char");
+   if(t[p].scalar<0){rejectObjectWords();err("CASE requer constante Char");}
    return t[p++].scalar;
   }
   bool negative=take("-");
@@ -1504,7 +2339,7 @@ struct Compiler: Libraries {
   const Token& token=t[p];
   int64_t value=token.radixValue;
   if(value<0){
-   if(token.literal||token.s.find_first_not_of("0123456789")!=string::npos)errAt(at,"CASE requer constante Int");
+   if(token.literal||token.s.find_first_not_of("0123456789")!=string::npos){rejectObjectWords();errAt(at,"CASE requer constante Int");}
    const char* last=token.s.data()+token.s.size();
    if(from_chars(token.s.data(),last,value).ec!=errc())err("inteiro fora do intervalo");
   }
@@ -1572,14 +2407,17 @@ struct Compiler: Libraries {
   else{need("::");no=block("EIF");}
   return yes&&no;
  }
+ // startBase() looks ahead, so the statement can find the same error again.
+ bool reported(const SourceError& e){return any_of(errors.begin(),errors.end(),[&](const SourceError& x){return x.token.module==e.token.module&&x.token.offset==e.token.offset&&x.detail==e.detail;});}
  bool stmt(){if(!recover||compound())return stmtImpl();
   size_t start=p;auto saved=a;auto oldvars=vars;int oldslots=slots;
-  try{return stmtImpl();}catch(const SourceError& e){if(errors.size()>=19)throw;errors.push_back(e);a=std::move(saved);vars=std::move(oldvars);slots=oldslots;
+  try{return stmtImpl();}catch(const SourceError& e){if(!reported(e)){if(errors.size()>=19)throw;errors.push_back(e);}a=std::move(saved);vars=std::move(oldvars);slots=oldslots;
    if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";")){size_t end=functionRefEnd(p);p=end+1;}if(is(";"))p++;if(p==start)throw;return false;
   }}
  void rejectDeclaration(){
   static const set<string> words={"IMPORT","IMPORT_LIB","LIB","DEFINITION","ENUM","STRUCT","LIVE","FBACK","NAMESPACE"};
+  if(is("CLASS")||classAhead())classErr({"{0} antes das funcoes",{"CLASS"}});
   if(word(words))err({"{0} antes das funcoes",{is("LIVE")?"LIVE STRUCT":t[p].s}});
  }
  bool stmtImpl(){rejectDeclaration();if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
@@ -1589,14 +2427,15 @@ struct Compiler: Libraries {
   if(take("SWITCH"))return switchBody();
   if(is("BREAK")||is("CONTINUE")){loopJump();return false;}
   if(take("ASSERT")){assertion();return false;}
-  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
-  if(take("Scn")){need("<<");do{auto v=field(writable(varIdent()));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
+  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(isClass(x))classErr({"Psh nao imprime objeto de CLASS: {0}",{tyName(x)}});if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
+  if(take("Scn")){need("<<");do{thisSpelling();auto v=field(writable(varIdent()));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
    a.emit({0x50});
    if(v.ty==CHAR)rt(AK_CHAR_INPUT);
    else{arg(7,v.ty);rt(AK_INPUT);}
    clean();writeValue(cell,v);}while(take("<<"));need(";");return false;}
   if(take("ret")){
    if(retTy==VOID_RETURN){
+    if(constructing&&!is(";"))classErr({"construtor de CLASS nao tem retorno: {0}",{tyName(vars.at("this").ty)}});
     if(!take(";"))err("ret em VOID exige apenas ';'");
    }else{
     if(is(";"))err("ret sem valor requer funcao VOID");
@@ -1612,6 +2451,10 @@ struct Compiler: Libraries {
    auto it=vars.find(t[p].s);
    if(it!=vars.end()&&isFback(it->second.ty)){++p;fbackCall(it->second);need(";");return false;}
   }
+  if(is("SUPER")&&is("(",1)&&(derivedConstructor()||!isType())){superCall();need(";");return false;}
+  if(superAhead()){++p;superMethod();need(";");return false;}
+  if(classAccess()){staticMember(true);need(";");return false;}
+  if(methodAhead()){methodCall(field(variable(varIdent())));need(";");return false;}
   if(isType()||varToken()){assignment(false,true);need(";");return false;}
   if(functionToken(p)||functionRefEnd(p)>p){
    const Func* f=findFunction(p);
@@ -1622,6 +2465,14 @@ struct Compiler: Libraries {
    return false;
   }
   rejectRef();
+  if(is("NEW")){
+   const size_t at=p++;
+   bool chained=false;
+   Ty result=creation(&chained);
+   if(chained){need(";");return false;}
+   classErrAt(at,{"objeto criado por NEW precisa ser guardado: {0}",{tyName(result)}});
+  }
+  rejectObjectWords();
   err("instrucao nao suportada");
  }
  Ty returnType(){rejectDeclaration();if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
@@ -1634,7 +2485,7 @@ struct Compiler: Libraries {
   int dims=0;
   if(ref&&is("["))err("REF nao se aplica a array, que ja e compartilhado");
   while(take("[")){
-   if(!numeric(ty))err("array deve ter tipo numerico");
+   if(!numeric(ty)&&!isClass(ty))err("array deve ter tipo numerico");
    if(!take("]"))err("parametro array usa [] sem tamanho");
    if(++dims>2)err("array aceita no maximo duas dimensoes");
   }
@@ -1655,16 +2506,88 @@ struct Compiler: Libraries {
  }
  // A library ends in ::ELIB, any other file in <EOF>.
  bool atEnd(){return is("<EOF>")||(!module->library.empty()&&is("::")&&is("ELIB",1));}
+ // The names of an abstract method have no body where they are declared.
+ void parameters(vector<Ty>& args,vector<size_t>& argAt,bool abstract=false){
+  set<string> names;
+  need("(");
+  if(!is(")"))do{
+   argAt.push_back(p+is("REF"));
+   const auto [name,ty]=parameter();
+   if(abstract&&!names.insert(name).second)err({"variavel duplicada: {0}",{name}});
+   args.push_back(ty);
+  }while(take(","));
+  need(")");
+ }
+ // Bind each contract after all modules have signatures. A common slot for
+ // its implementers keeps calls identical to ordinary virtual calls.
+ void bindContracts(){
+  for(size_t i=0;i<classes.size();++i){
+   auto& contract=classes[i];
+   if(!contract.contract)continue;
+   vector<size_t> implementers;
+   size_t slot=0;
+   for(size_t j=0;j<classes.size();++j)if(classes[j].contracts.count(Ty(CLASS+i))){
+    implementers.push_back(j);
+    slot=max(slot,classes[j].table.size());
+   }
+   for(size_t index:contract.table){
+    auto& method=methods[index];
+    auto& signature=funcs.at(method.name);
+    signature.slot=slot;
+    string name=method.name.substr(contract.name.size()+1);
+    for(size_t j:implementers){
+     auto& target=classes[j];
+     const Method* impl=declaredMethod(Ty(CLASS+j),name);
+     if(!impl||impl->shared||impl->access!=Access::Public)
+      classErrAt(origin.at(target.name),{"{0} exige metodo publico para {1}",{target.name,method.name}});
+     const Func& f=funcs.at(impl->name);
+     if(f.ty!=signature.ty||!equal(f.args.begin()+1,f.args.end(),signature.args.begin()+1,signature.args.end()))
+      classErrAt(impl->at,{"assinatura incompativel com {0}",{method.name}});
+     target.table.resize(slot,SIZE_MAX);
+     target.table.push_back(methodNames.at(impl->name));
+    }
+    ++slot;
+   }
+  }
+ }
+ void methodSignatures(){
+  for(auto& m:methods)if(t[m.at].module==module){
+   p=m.at;
+   try{
+    const Ty ty=m.constructor||take("VOID")?VOID_RETURN:type();
+    ++p;
+    Func f{a.label(),ty,{classTypes.at(m.type)},m.at,{m.at}};
+    if(m.shared){f.args.clear();f.argAt.clear();}
+    f.method=!m.shared;f.slot=m.slot;f.abstract=m.modifier=="ABSTRACT";
+    parameters(f.args,f.argAt,f.abstract);need(f.abstract?";":"::");
+    if(m.modifier=="OVRD"){
+     const string name=m.name.substr(m.type.size()+1);
+     const Method& above=*declaredMethod(record(f.args[0]).base,name);
+     const Func& other=funcs.at(above.name);
+     if(f.ty!=other.ty||!equal(f.args.begin()+1,f.args.end(),other.args.begin()+1,other.args.end()))
+      errAt(m.at+1,{"assinatura de OVRD diferente da base {0}: {1}",{above.type,name}});
+    }
+    funcs.emplace(m.name,f);
+   }catch(const SourceError& e){throw SourceError(e.token,e.message,true,true);}
+  }
+  // A CLASS without a constructor cannot give arguments to that of its base.
+  for(size_t i=0;i<classes.size();i++){
+   const Ty own=Ty(CLASS+i);
+   Ty owner=own;
+   if(!hasBase(own)||t[origin.at(classes[i].name)].module!=module)continue;
+   const Func* f=findConstructor(owner);
+   if(f&&owner!=own&&f->args.size()>1)missingSuper(origin.at(classes[i].name),own);
+  }
+ }
  void signatures(Module& owner){
   const size_t start=p;
   vector<string> scopes;
   string scope;
   while(!atEnd()){
    if(take("NAMESPACE")){
-    // Reserve future class keywords only for namespace names; no class syntax is enabled.
-    static const set<string> classWords={"CLASS","ECLASS","PUBLIC","NEW","EXTENDS","SUPER","VIRT","OVRD","ABSTRACT","FINAL"};
+    static const set<string> nsReserved={"STATIC","IMPL","INTF","EINTF"};
     const string& candidate=t[p].s;
-    if(!validName()||classWords.count(candidate)||libraryName(candidate)||tableLibrary(candidate)||candidate=="MATH"||candidate=="FILE")
+    if(!validName()||classWords.count(candidate)||nsReserved.count(candidate)||libraryName(candidate)||tableLibrary(candidate)||candidate=="MATH"||candidate=="FILE")
      err({"nome de {0} invalido ou reservado: {1}",{"NAMESPACE",candidate}});
     const string name=t[p].s;
     if(scopes.empty())namespaceRoots.emplace(name,p);
@@ -1689,7 +2612,7 @@ struct Compiler: Libraries {
    unique(nameAt,name);
    if(funcs.count(name)||(scope.empty()&&libraryFunction(name)))err("funcao duplicada ou reservada");
    origin.emplace(name,nameAt);
-   vector<Ty> args;vector<size_t> argAt;need("(");if(!is(")")){do{argAt.push_back(p+is("REF"));args.push_back(parameter().second);}while(take(","));}need(")");
+   vector<Ty> args;vector<size_t> argAt;parameters(args,argAt);
    owner.functionStarts.push_back(result);
    functionScopes.emplace(result,scope);
    if(take("=")){
@@ -1832,7 +2755,14 @@ struct Compiler: Libraries {
   if(tracked)a.emit({0x0f,0xb6,0x55,0xf8});
   a.emit({0xc9,0xc3});
  }
- void function(){size_t start=p;enter(*t[p].module);temps=depth=0;offsets.clear();locals.clear();currentNamespace=functionScopes.at(start);retTy=returnType();string s=ident("Fcc_");functionName=currentNamespace.empty()?s:currentNamespace+"::"+s;auto& f=funcs.at(functionName);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");if(is("=")){nativeFunction(f,start);return;}need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
+ void function(){size_t start=p;enter(*t[p].module);temps=depth=0;offsets.clear();locals.clear();
+  const auto method=methodAt.find(p);const Method* m=method==methodAt.end()?nullptr:&methods[method->second];
+  currentNamespace=m?"":functionScopes.at(start);
+  constructing=m&&m->constructor;
+  retTy=constructing?VOID_RETURN:returnType();const string s=t[p++].s;functionName=m?m->name:(currentNamespace.empty()?s:currentNamespace+"::"+s);auto& f=funcs.at(functionName);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");
+  lexicalClass=m?classTypes.at(m->type):I;
+  if(m&&!m->shared)params.push_back(declareParameter("this",f.args[0],m->at));
+  if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");if(is("=")){nativeFunction(f,start);return;}need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);
   int at=0; // word of the argument, counted from the first one
   for(size_t i=0;i<params.size();at+=words(f.args[i++])){
    int n=words(f.args[i]),from=16+8*(argWords-at-n);
@@ -1846,6 +2776,8 @@ struct Compiler: Libraries {
     a.emit({0x41,0x8a,0x92});a.u32(at); // dl = R10[at]
     a.emit({0x48,0x8d,0x8d});a.u32(params[i].off);localTag(true);
    }}
+  const size_t body=p;
+  try{startBase();}catch(const SourceError& e){if(!recover||errors.size()>=19)throw;errors.push_back(e);p=body;}
   bool returns=block("EFcc");
   if((retTy==BOOL||retTy==BYTE||retTy==CHAR||retTy>=ENUM)&&!returns)errAt(start,{"retorno {0} obrigatorio em todos os caminhos",{displayType(retTy,start)}});
   if(retTy!=VOID_RETURN){a.imm(0);if(tracked)a.emit({0x31,0xd2});}
@@ -1982,11 +2914,13 @@ struct Compiler: Libraries {
   for(Module* m:order){
    enter(*m);p=m->body;
    libraryConflicts();
-   scanLive();definitions();
+   scanInstances();definitions();
    if(m->library.empty()&&!m->natives.empty())errAt(m->nativeAt,"IMPORT_LIB de biblioteca compilada so vale em arquivo com LIB");
    m->functions=p;
+   methodSignatures();p=m->functions;
    signatures(*m);
   }
+  bindContracts();
   for(const auto& root:namespaceRoots)if(origin.count(root.first))errAt(root.second,{"nome de {0} invalido ou reservado: {1}",{"NAMESPACE",root.first}});
   // A library given on the command line is checked in full, then rejected.
   const Module& main=modules.front();
@@ -1996,12 +2930,14 @@ struct Compiler: Libraries {
    m.source=a.label();
    a.data.push_back({m.source,(m.imported?m.path:sourceName)+'\0'});
   }
-  if(program&&funcs.count("Fcc_MAIN")){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();a.jmp(funcs.at("Fcc_MAIN").label);}
-  for(Module* m:order){enter(*m);for(size_t at:m->functionStarts){p=at;function();}}
+  if(program&&funcs.count("Fcc_MAIN")){strlit(sourceName);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x49,0x89,0x02});a.emit({0x49,0xba});a.address(AK_STACK_TOP);a.emit({0x49,0x89,0x22});loadNatives();initializeStatics();a.jmp(funcs.at("Fcc_MAIN").label);}
+  for(Module* m:order){enter(*m);for(auto& own:methods)if(t[own.at].module==m&&own.modifier!="ABSTRACT"){p=own.at;function();}for(size_t at:m->functionStarts){p=at;function();}}
   if(!program&&!editor)errAt(main.libraryAt,"LIB nao e um programa: use IMPORT_LIB em um arquivo com Fcc_MAIN");
+  // A statement with an error took back the labels of its descriptors.
+  if(!errors.empty())return {};
   tracked=true;
   for(size_t i=0;i<pending.size();i++){p=starts.at(pending[i]);function();}
-  a.finish();if(dynamic())a.nativeRuntime();return a.b;}
+  emitTables();a.finish();if(dynamic())a.nativeRuntime();return a.b;}
 };
 void elf(const string& out,const vector<uint8_t>& code,bool native){vector<uint8_t> b(runtime_blob,runtime_blob+sizeof(runtime_blob));if(native)b.assign(runtime_native_blob,runtime_native_blob+sizeof(runtime_native_blob));Elf64_Ehdr h;memcpy(&h,b.data(),sizeof h);size_t off=(b.size()+4095)&~size_t(4095);bool found=false;for(int i=0;i<h.e_phnum;i++){size_t pos=h.e_phoff+i*h.e_phentsize;Elf64_Phdr ph;memcpy(&ph,b.data()+pos,sizeof ph);if(ph.p_type==PT_NOTE){ph={};ph.p_type=PT_LOAD;ph.p_flags=PF_R|PF_X;ph.p_offset=off;ph.p_vaddr=ph.p_paddr=0x10000000;ph.p_filesz=ph.p_memsz=code.size();ph.p_align=4096;memcpy(b.data()+pos,&ph,sizeof ph);found=true;break;}}if(!found)throw runtime_error("runtime ELF sem segmento disponivel");b.resize(off);b.insert(b.end(),code.begin(),code.end());ofstream f(out,ios::binary|ios::trunc);if(!f)throw runtime_error("nao foi possivel criar executavel");f.write((const char*)b.data(),b.size());f.close();if(!f||chmod(out.c_str(),0755))throw runtime_error("falha ao gravar ou tornar executavel");}
 string jsonstr(const string& s){string o="\"";const char* hex="0123456789abcdef";for(unsigned char c:s){if(c=='"'||c=='\\'){o+='\\';o+=c;}else if(c<32){o+="\\u00";o+=hex[c>>4];o+=hex[c&15];}else o+=c;}return o+'"';}
@@ -2099,12 +3035,12 @@ static int configure(const vector<string>& words){
  if(!file||ec){filesystem::remove(fresh,ec);return failed(say("falha ao gravar configuracao: {0}",{target}));}
  return 0;
 }
-enum class Mode { build, check, checkAll, editor, debug };
+enum class Mode { metadata, build, check, checkAll, editor, debug };
 // Compiles src. Without out, only verifies.
 static bool sourceName(const string& name,const char* extension=".akdl"){return filesystem::path(name).extension()==extension;}
 static int badSourceName(const string& name){return failed(say("arquivo fonte deve usar a extensao .akdl: {0}",{name}),2);}
 static int compile(const string& src,const string& out,Mode mode){
- const bool editor=mode==Mode::editor,all=editor||mode==Mode::checkAll,debug=mode==Mode::debug,check=all||mode==Mode::check;
+ const bool editor=mode==Mode::editor,all=editor||mode==Mode::checkAll,debug=mode==Mode::debug,check=all||mode==Mode::check||mode==Mode::metadata;
  string s;
  if(editor)s.assign(istreambuf_iterator<char>(cin),{}); // the text on screen, which may not be saved
  else{ifstream f(src,ios::binary);if(!f)throw runtime_error("nao foi possivel abrir arquivo fonte");s.assign(istreambuf_iterator<char>(f),{});}
@@ -2112,6 +3048,7 @@ static int compile(const string& src,const string& out,Mode mode){
  Compiler c(s,all,debug,filesystem::absolute(src).lexically_normal().string());vector<uint8_t> code;c.editor=editor;const Compiler* where=editor?&c:nullptr;
  try{code=c.compile();}catch(const SourceError& e){for(auto& d:c.errors)printDiag(d,check,where);if(c.errors.empty()||c.errors.back().token.offset!=e.token.offset||c.errors.back().detail!=e.detail)printDiag(e,check,where);return 1;}
  if(!c.errors.empty()){for(auto& d:c.errors)printDiag(d,check,where);return 1;}
+ if(mode==Mode::metadata)c.metadata();
  if(check)return 0;
  error_code ec;const string target=filesystem::weakly_canonical(out,ec).string();
  for(auto& m:c.modules)if(m.imported&&m.path==target)throw runtime_error("saida igual a arquivo importado");
@@ -2193,6 +3130,7 @@ static int command(int argc,char** argv){
  if(n==1&&first=="--libs")return listLibraries();
  if(n>1&&first=="config")return configure(words);
  if(n>1&&first=="exec"){if(!sourceName(words[1]))return badSourceName(words[1]);return execute(argv+2,argc-2);}
+ if(n==2&&first=="--metadata")return guarded(words[1],"",Mode::metadata);
  if(n==2&&first=="--check")return guarded(words[1],"",Mode::check);
  if(n==2&&first=="--check-all")return guarded(words[1],"",Mode::checkAll);
  if(n==2&&first=="--check-editor")return guarded(words[1],"",Mode::editor);

@@ -97,9 +97,24 @@ def register(case):
         'expressao numerica esperada',stock)
     bad('invalid-namespace-symbol','Psh >> STOCK_::Fcc_VALIDATE();',
         'funcao inexistente: STOCK_::Fcc_VALIDATE',stock)
-    case('NS01','no-class-grammar',source='CLASS Item :: Int $VR_ID; ::ECLASS\n'+main(),
-         compile_error=True,rc=1,err='tipo esperado')
+    case('NS01','field-requires-visibility',source='CLASS Item :: Int $VR_ID; ::ECLASS\n'+main(),
+         compile_error=True,rc=1,err='atributo de CLASS exige PUBLIC, PRIVATE ou PROTECTED')
     bad('malformed-namespace-reference','Psh >> STOCK$::Fcc_VALIDATE();',
         'expressao numerica esperada',stock)
     bad('malformed-namespace-declaration','', 'nome de NAMESPACE invalido ou reservado',
         ns('STOCK$',fn('GET',1)))
+
+    # A class may call a qualified function, and its methods remain distinct
+    # from homonyms inside a namespace.
+    obj = '''FBACK Int Op(Int $VR_N);
+CLASS Caixa ::
+ PUBLIC Int Fcc_V(Int $VR_N) :: ret Ops::Fcc_INC($VR_N); ::EFcc
+::ECLASS
+'''
+    ops = ns('Ops',fn('INC','$VR_N+1','Int $VR_N')+
+             fn('APPLY','$VR_F(6)','Op $VR_F')+
+             'Caixa Fcc_NEW() :: ret NEW Caixa(); ::EFcc\n'+
+             fn('LOCAL','Fcc_NEW().Fcc_V(9)'))
+    ok('bound-method','Caixa $VR_C=NEW Caixa(); Psh >> Ops::Fcc_APPLY($VR_C.Fcc_V);','7',ops,obj)
+    ok('factory','Psh >> Ops::Fcc_NEW().Fcc_V(2) >> Ops::Fcc_LOCAL();','310',ops,obj)
+    bad('class-collision','', 'nome de NAMESPACE invalido ou reservado',ns('Caixa',fn('GET',1)),obj)

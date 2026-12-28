@@ -4,7 +4,7 @@ akdLang is procedural, compiled and statically typed. It is case-sensitive. Sour
 
 ## Structure of a file
 
-In this order: `CALL_LIB`, `IMPORT` and `IMPORT_LIB`; then `DEFINITION`, `ENUM`, `STRUCT` and `FBACK`; then the functions. `Int Fcc_MAIN()` takes no parameters and is where the program starts.
+In this order: `CALL_LIB`, `IMPORT` and `IMPORT_LIB`; then `DEFINITION`, `ENUM`, `STRUCT`, `CLASS` and `FBACK`; then the functions. `Int Fcc_MAIN()` takes no parameters and is where the program starts.
 
 Comments are `// to the end of the line` and `/* in a block */`. Blocks of comments do not nest.
 
@@ -232,6 +232,166 @@ Int Fcc_MAIN() ::
 ```output
 19 1
 ```
+
+## Classes
+
+Object orientation arrives in parts. This version has classes with public attributes, methods and one constructor, single inheritance, methods that a derived class can replace, and objects created with `NEW`. `PRIVATE` and interfaces are refused with the file and the line.
+
+```akdlang
+CLASS Person ::
+    PUBLIC Str $VR_NAME;
+    PUBLIC Int $VR_AGE;
+    PUBLIC Person $VR_FRIEND;
+::ECLASS
+
+Int Fcc_MAIN() ::
+    Person $VR_A = NEW Person();
+    Person $VR_B = $VR_A;
+    $VR_B.$VR_AGE = 30;
+    $VR_A.$VR_FRIEND = NEW Person();
+    $VR_A.$VR_FRIEND.$VR_NAME = "Bia";
+
+    Person $VR_NONE;
+    Psh >> $VR_A.$VR_AGE >> " " >> ($VR_A == $VR_B) >> " " >> ($VR_NONE == NULL) \L;
+    Psh >> $VR_B.$VR_FRIEND.$VR_NAME \L;
+    ret 0;
+::EFcc
+```
+```output
+30 1 1
+Bia
+```
+
+- **Creation.** Only `NEW Person()` creates an object. `Person $VR_P;` starts as `NULL`, unlike a `LIVE STRUCT`. The attributes start with the default value of their type, and those that hold references start as `NULL`.
+- **References.** An assignment, an argument and `ret` share the object. `==` and `!=` compare identity, not the attributes.
+- **`NULL`.** Reading or writing an attribute of `NULL` stops the program with exit code 2 and the line.
+- **Memory.** An object that the program can no longer reach is collected, cycles included. Objects and `LIVE STRUCT` instances share a limit of 64 MiB.
+
+A class can also have methods, which are functions written inside it, and one constructor, which has the name of the class and no return type:
+
+```akdl
+CLASS Account ::
+    PUBLIC Str $VR_OWNER;
+    PUBLIC Double $VR_BALANCE;
+
+    PUBLIC Account(Str $VR_NAME, Double $VR_START) ::
+        this.$VR_OWNER = $VR_NAME;
+        this.$VR_BALANCE = $VR_START;
+    ::EFcc
+
+    PUBLIC VOID Fcc_DEPOSIT(Double $VR_VALUE) ::
+        this.$VR_BALANCE += $VR_VALUE;
+    ::EFcc
+::ECLASS
+
+Int Fcc_MAIN() ::
+    Account $VR_A = NEW Account("Ana", 100);
+    $VR_A.Fcc_DEPOSIT(50);
+    Psh >> $VR_A.$VR_OWNER >> " " >> $VR_A.$VR_BALANCE \L;
+    ret 0;
+::EFcc
+```
+```output
+Ana 150
+```
+
+- **`this`** is the object of the call, only inside a method or constructor. An attribute is always written `this.$VR_X`, and another method `this.Fcc_X()`. `this` cannot be assigned.
+- **Calls** start from a variable or from `this`. `NEW Account("Ana", 0).Fcc_X()` and `$VR_A.Fcc_X().Fcc_Y()` are rejected. Calling a method of `NULL` stops the program with exit code 2 and the line.
+- **Constructor.** `NEW` creates the object with the default values and then runs it. A class without a constructor takes no arguments.
+
+`EXTENDS` names the base of a class. The derived class has the attributes and methods of the base, and adds its own:
+
+```akdlang
+CLASS Person ::
+    PUBLIC Str $VR_NAME;
+
+    PUBLIC Person(Str $VR_N) ::
+        this.$VR_NAME = $VR_N;
+    ::EFcc
+
+    PUBLIC VOID Fcc_GREET() ::
+        Psh >> "Hi, " >> this.$VR_NAME \L;
+    ::EFcc
+::ECLASS
+
+CLASS Student EXTENDS Person ::
+    PUBLIC Str $VR_COURSE;
+
+    PUBLIC Student(Str $VR_N, Str $VR_C) ::
+        SUPER($VR_N);
+        this.$VR_COURSE = $VR_C;
+    ::EFcc
+::ECLASS
+
+VOID Fcc_WELCOME(Person $VR_P) ::
+    $VR_P.Fcc_GREET();
+::EFcc
+
+Int Fcc_MAIN() ::
+    Student $VR_A = NEW Student("Ana", "Physics");
+    Fcc_WELCOME($VR_A);
+    Psh >> $VR_A.$VR_NAME >> " " >> $VR_A.$VR_COURSE \L;
+    ret 0;
+::EFcc
+```
+```output
+Hi, Ana
+Ana Physics
+```
+
+- **Base.** A class has one base, declared before it, in the same file or in one that it imports. The base can have its own base.
+- **Names.** A derived class cannot repeat the name of an inherited attribute, nor of a method without `VIRT` or `ABSTRACT`.
+- **Compatibility.** An object of the derived class is accepted where one of an ancestor is expected, without a copy. The opposite is rejected, and `REF` requires the same class.
+- **`SUPER(...)`** runs the constructor of the base, as the first statement of the constructor. It can be left out when the base needs no arguments.
+
+`VIRT` marks a method that a derived class can replace with `OVRD`. The object decides the version that runs, not the type of the variable:
+
+```akdlang
+ABSTRACT CLASS Shape ::
+    PUBLIC ABSTRACT Int Fcc_AREA();
+
+    PUBLIC VIRT Str Fcc_NAME() ::
+        ret "shape";
+    ::EFcc
+
+    PUBLIC VOID Fcc_SHOW() ::
+        Psh >> this.Fcc_NAME() >> ": " >> this.Fcc_AREA() \L;
+    ::EFcc
+::ECLASS
+
+FINAL CLASS Square EXTENDS Shape ::
+    PUBLIC Int $VR_SIDE;
+
+    PUBLIC Square(Int $VR_S) ::
+        this.$VR_SIDE = $VR_S;
+    ::EFcc
+
+    PUBLIC OVRD Int Fcc_AREA() ::
+        ret this.$VR_SIDE * this.$VR_SIDE;
+    ::EFcc
+
+    PUBLIC OVRD Str Fcc_NAME() ::
+        ret "square, a " + SUPER.Fcc_NAME();
+    ::EFcc
+::ECLASS
+
+Int Fcc_MAIN() ::
+    Shape $VR_X = NEW Square(4);
+    $VR_X.Fcc_SHOW();
+    ret 0;
+::EFcc
+```
+```output
+square, a shape: 16
+```
+
+- **`OVRD`** is required, with the same parameters and return type. The method can be replaced again below, unless it is `OVRD FINAL`.
+- **`ABSTRACT`.** An abstract method has no body and exists only in an `ABSTRACT CLASS`, which `NEW` refuses. A class that is not abstract needs a version of each abstract method.
+- **`FINAL CLASS`** cannot be a base.
+- **`SUPER.Fcc_NAME()`** calls the version of the base, in any method or constructor of the derived class.
+- **Constructors.** A virtual method called in the constructor of the base already runs the version of the object. The attributes of the derived class still have their default values there.
+
+Write `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` and `::ECLASS` in capital letters. Every attribute, method and constructor needs `PUBLIC`, and the type of an attribute is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) and [POO-06](../POO-06.md).
 
 ## Checks
 

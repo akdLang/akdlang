@@ -740,8 +740,76 @@ R499	résultat %s non fini
 R500	composant du système absent : %.*s ; installez le paquet %s
 R501	version incompatible de %.*s : il manque %s
 C240	tests et rapports de qualité
+C243	{0} n'est pas encore accepté dans cette version
+C245	graphie non valide : {0} ; utilisez {1}
+C246	un attribut de CLASS exige Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS ; reçu {0}
+C247	attribut de CLASS répété : {0}
+C248	un attribut de CLASS n'accepte pas de tableau
+C249	un attribut de CLASS n'accepte pas de valeur initiale
+C250	limite de 8192 attributs par CLASS dépassée
+C251	CLASS en double : {0}
+C252	CLASS non fermée : {0} ; ::ECLASS attendu
+C255	un attribut de CLASS exige PUBLIC, PRIVATE ou PROTECTED
+C257	une déclaration à l'intérieur de CLASS n'est pas acceptée : {0}
+C258	le nom d'une CLASS n'est pas une valeur : {0} ; utilisez NEW pour créer l'objet
+C259	la CLASS doit être déclarée avant cet usage : {0}
+C260	attribut inexistant dans {0} : {1}
+C261	l'accès à un attribut exige une variable
+C262	NEW exige une CLASS ; reçu {0}
+C263	NEW exige des parenthèses : NEW {0}()
+C265	Psh n'affiche pas un objet de CLASS : {0}
+C266	l'objet créé par NEW doit être conservé : {0}
+C267	this seulement dans une méthode ou un constructeur de CLASS
+C268	{0} seulement au début d'un membre de CLASS
+C269	un constructeur de CLASS n'a pas de retour : {0}
+C270	une méthode de CLASS exige PUBLIC, PRIVATE ou PROTECTED : {0}
+C271	Fcc_MAIN ne peut pas être une méthode de CLASS
+C272	une CLASS n'accepte qu'un constructeur : {0}
+C273	méthode de CLASS répétée : {0}
+C274	une CLASS exige au moins un attribut, une méthode ou un constructeur
+C275	this ne peut pas être modifié
+C276	FBACK exige une méthode sans parenthèses: {0}
+C277	l'appel d'une méthode exige un objet de CLASS, reçu {0}
+C278	méthode inexistante dans {0} : {1}
+C279	l'appel d'une méthode exige une variable ou this
+C280	EXTENDS exige une CLASS, reçu {0}
+C281	la CLASS de base doit être déclarée avant : {0}
+C282	une CLASS n'accepte qu'une seule base : {0}
+C283	l'attribut existe déjà dans la base {0} : {1}
+C284	la méthode existe déjà dans la base {0} : {1}
+C285	SUPER uniquement dans le constructeur d'une CLASS avec EXTENDS
+C286	SUPER doit être la première instruction du constructeur
+C287	le constructeur de la base {0} exige des arguments : utilisez SUPER(...) dans le constructeur de {1}
+C288	EXTENDS uniquement après le nom d'une CLASS
+C289	la méthode {0} existe déjà dans la base {1} : {2} ; utilisez OVRD
+C290	OVRD sans méthode VIRT ou ABSTRACT dans la base : {0}
+C291	la signature d'OVRD diffère de celle de la base {0} : {1}
+C292	méthode FINAL dans la classe {0} : {1}
+C293	une CLASS FINAL n'accepte pas EXTENDS : {0}
+C294	une CLASS ABSTRACT n'accepte pas NEW : {0}
+C295	CLASS {0} doit définir avec OVRD la méthode ABSTRACT de {1} : {2}
+C296	une méthode ABSTRACT exige une ABSTRACT CLASS : {0}
+C297	une méthode ABSTRACT n'a pas de corps : {0}
+C298	{0} uniquement dans une méthode de CLASS
+C299	{0} uniquement dans une CLASS ou une méthode de CLASS
+C300	FINAL sur une méthode exige OVRD : {0}
+C301	combinaison de modificateurs non valide : {0}
+C302	une méthode ABSTRACT ne peut pas être appelée avec SUPER : {0}
+C303	SUPER.Fcc_ uniquement dans une CLASS avec EXTENDS
+C304	SUPER ne donne pas accès aux attributs ; utilisez this
 R502	texte invalide ou trop long
 R503	limite de cas dépassée
 R504	nom de cas dupliqué
 C305	Fcc_MAIN ne peut pas être déclarée dans NAMESPACE
 C306	les fonctions natives dans NAMESPACE ne sont pas encore prises en charge
+R505	limite de mémoire des objets dépassée
+R506	accès à un attribut d'un objet NULL : %.255s
+R507	appel d'une méthode sur un objet NULL : %.255s
+C313	le constructeur de CLASS exige PUBLIC
+C314	OVRD ne peut pas réduire la visibilité : {0}
+C307	accès refusé au membre {0} : {1}.{2}
+C308	IMPL exige une INTF déjà déclarée et non répétée : {0}
+C309	INTF exige une signature de méthode publique
+C310	NEW refuse INTF : {0}
+C311	{0} exige une méthode publique pour {1}
+C312	signature incompatible avec {0}

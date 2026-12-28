@@ -83,6 +83,91 @@ cases.push(
  ['ASSERT message',program('Str $VR_S="ação 😀"; ASSERT 1, $VR_S;'),'AKD314','$VR_S'],
  ['ASSERT semicolon',program('ASSERT 1, "ação 😀"'),'AKD201','',';'],
 );
+const pessoa='CLASS Pessoa ::\n PUBLIC Str $VR_NOME; /* ação 😀 */ PUBLIC Int $VR_IDADE;\n::ECLASS\n';
+cases.push(
+ ['CLASS valid',pessoa+program('Psh >> 1;'),null],
+ ['CLASS attribute without PUBLIC',pessoa.replace('PUBLIC Int','Int')+program(''),'AKD318','Int'],
+ ['CLASS repeated attribute',pessoa.replace('$VR_IDADE','$VR_NOME')+program(''),'AKD318','$VR_NOME'],
+ ['CLASS PRIVATE',pessoa.replace('PUBLIC Int','PRIVATE Int')+program('Pessoa $VR_P=NEW Pessoa(); Psh >> $VR_P.$VR_IDADE;'),'AKD318','$VR_IDADE'],
+ ['CLASS spelling',pessoa.replace('CLASS','Class')+program(''),'AKD318','Class'],
+ ['CLASS not closed',pessoa.replace('::ECLASS\n','')+program(''),'AKD318','Pessoa'],
+ ['CLASS variable',pessoa+program('Pessoa $VR_P;'),null],
+ ['CLASS in a text',program('Psh >> "CLASS"; Int $VR_A = ;'),'AKD203',';'],
+ ['CLASS as a DEFINITION name','DEFINITION CLASS = Int;\n'+program(''),'AKD199','CLASS'],
+ ['CLASS semicolon',pessoa.replace('IDADE;','IDADE')+program(''),'AKD201','',';'],
+ ['ECLASS delimiter',pessoa.replace('::ECLASS',':ECLASS')+program(''),'AKD101',':','::'],
+);
+const ana='Pessoa $VR_P = NEW Pessoa(); ';
+cases.push(
+ ['OBJECT valid',pessoa+program(ana+'$VR_P.$VR_IDADE=2; Pessoa $VR_Q=$VR_P; Psh >> ($VR_P==$VR_Q);'),null],
+ ['OBJECT unknown attribute',pessoa+program(ana+'Psh >> "ação" >> $VR_P.$VR_X;'),'AKD318','$VR_X'],
+ ['OBJECT printed',pessoa+program(ana+'Psh >> $VR_P;'),'AKD318',';'],
+ ['OBJECT of a type that is not a class',pessoa+program('Pessoa $VR_P = NEW Int();'),'AKD318','Int'],
+ ['OBJECT without parentheses',pessoa+program('Pessoa $VR_P = NEW Pessoa;'),'AKD318','Pessoa'],
+ ['OBJECT with arguments',pessoa+program('Pessoa $VR_P = NEW Pessoa("a");'),'AKD201','"a"'],
+ ['OBJECT not stored',pessoa+program('NEW Pessoa();'),'AKD318','NEW'],
+ ['OBJECT without NEW',pessoa+program('Pessoa $VR_P = Pessoa();'),'AKD318','Pessoa'],
+ ['OBJECT attribute of NEW',pessoa+program('Psh >> NEW Pessoa().$VR_IDADE;'),'AKD318','.'],
+ ['OBJECT spelling',pessoa+program('Pessoa $VR_P = new Pessoa();'),'AKD318','new'],
+ ['OBJECT to Int',pessoa+program(ana+'Int $VR_I=$VR_P;'),'AKD304','$VR_P'],
+ ['OBJECT semicolon',pessoa+program('Pessoa $VR_P = NEW Pessoa()'),'AKD201','',';'],
+ ['OBJECT NEW as a DEFINITION name','DEFINITION NEW = Int;\n'+program(''),'AKD199','NEW'],
+);
+const conta='CLASS Conta ::\n PUBLIC Int $VR_N; /* ação 😀 */ PUBLIC Conta(Int $VR_X) :: this.$VR_N=$VR_X; ::EFcc\n PUBLIC Int Fcc_N() :: ret this.$VR_N; ::EFcc\n::ECLASS\n';
+const nova='Conta $VR_C = NEW Conta(1); ';
+cases.push(
+ ['METHOD valid',conta+program(nova+'Psh >> $VR_C.Fcc_N(); $VR_C.Fcc_N();'),null],
+ ['METHOD unknown',conta+program(nova+'Psh >> "ação" >> $VR_C.Fcc_X();'),'AKD318','Fcc_X'],
+ ['METHOD without PUBLIC',conta.replace('PUBLIC Int Fcc_N','Int Fcc_N')+program(''),'AKD318','Fcc_N'],
+ ['METHOD repeated',conta.replace('PUBLIC Int $VR_N;','PUBLIC Int $VR_N; PUBLIC VOID Fcc_N() :: ::EFcc')+program(''),'AKD318','Fcc_N'],
+ ['METHOD of NEW',conta+program('Psh >> NEW Conta(1).Fcc_N();'),null],
+ ['METHOD of an Int',conta+program('Int $VR_I; $VR_I.Fcc_N();'),'AKD318','Fcc_N'],
+ ['METHOD as FBACK','FBACK Int Acao();\n'+conta+'VOID Fcc_F(Acao $VR_F) :: ::EFcc\n'+program(nova+'Fcc_F($VR_C.Fcc_N());'),'AKD316','Fcc_N'],
+ ['METHOD this in a function',conta+program('Psh >> "ação"; this.$VR_N=1;'),'AKD318','this'],
+ ['METHOD this assigned',conta.replace('this.$VR_N=$VR_X','this=NULL')+program(''),'AKD318','this'],
+ ['METHOD this spelling',conta.replace('ret this','ret THIS')+program(''),'AKD318','THIS'],
+ ['METHOD constructor with a type',conta.replace('PUBLIC Conta(','PUBLIC VOID Conta(')+program(''),'AKD318','Conta'],
+ ['METHOD argument type',conta+program('Conta $VR_C = NEW Conta("ação");'),'AKD304','"ação"'],
+ ['METHOD body semicolon',conta.replace('ret this.$VR_N;','ret this.$VR_N')+program(''),'AKD201','',';'],
+);
+const filha=conta+'CLASS Filha EXTENDS Conta :: PUBLIC Int $VR_M; /* ação 😀 */ PUBLIC Filha() :: SUPER(1); this.$VR_M=2; ::EFcc\n::ECLASS\n';
+cases.push(
+ ['INHERIT valid',filha+program('Conta $VR_C = NEW Filha(); Psh >> $VR_C.Fcc_N();'),null],
+ ['INHERIT base that is not a class','/* ação */ CLASS B EXTENDS Int :: ::ECLASS\n'+program(''),'AKD318','Int'],
+ ['INHERIT base declared later','CLASS B EXTENDS C :: ::ECLASS\nCLASS C :: PUBLIC Int $VR_N; ::ECLASS\n'+program(''),'AKD318','C'],
+ ['INHERIT two bases',filha.replace('EXTENDS Conta','EXTENDS Conta, Conta')+program(''),'AKD318',','],
+ ['INHERIT repeated attribute',filha.replace('PUBLIC Int $VR_M;','PUBLIC Int $VR_M; PUBLIC Str $VR_N;')+program(''),'AKD318','$VR_N'],
+ ['INHERIT repeated method',filha.replace('PUBLIC Int $VR_M;','PUBLIC Int $VR_M; PUBLIC VOID Fcc_N() :: ::EFcc')+program(''),'AKD318','Fcc_N'],
+ ['INHERIT without SUPER',filha.replace('SUPER(1); ','')+program(''),'AKD318','Filha'],
+ ['INHERIT late SUPER',filha.replace('SUPER(1); this.$VR_M=2;','this.$VR_M=2; SUPER(1);')+program(''),'AKD318','SUPER'],
+ ['INHERIT SUPER in a function',conta+program('Psh >> "ação"; SUPER(1);'),'AKD318','SUPER'],
+ ['INHERIT spelling',filha.replace('EXTENDS','extends')+program(''),'AKD318','extends'],
+ ['INHERIT misplaced EXTENDS',conta.replace('PUBLIC Int $VR_N;','EXTENDS Conta;')+program(''),'AKD318','EXTENDS'],
+ ['INHERIT ancestor to derived',filha+program('Conta $VR_C; Filha $VR_F = $VR_C;'),'AKD304','$VR_C'],
+ ['INHERIT SUPER argument type',filha.replace('SUPER(1)','SUPER("ação")')+program(''),'AKD304','"ação"'],
+);
+const forma='ABSTRACT CLASS Forma ::\n PUBLIC ABSTRACT Int Fcc_AREA(); /* ação 😀 */ PUBLIC VIRT Int Fcc_LADOS() :: ret 0; ::EFcc\n PUBLIC VOID Fcc_C() :: ::EFcc\n::ECLASS\n';
+const quadrado=forma+'CLASS Quadrado EXTENDS Forma :: /* ação 😀 */ PUBLIC OVRD Int Fcc_AREA() :: ret 1; ::EFcc PUBLIC OVRD FINAL Int Fcc_LADOS() :: ret SUPER.Fcc_LADOS()+4; ::EFcc\n::ECLASS\n';
+cases.push(
+ ['VIRTUAL valid',quadrado+program('Forma $VR_F = NEW Quadrado(); Psh >> $VR_F.Fcc_LADOS();'),null],
+ ['VIRTUAL without OVRD',quadrado.replace('OVRD Int Fcc_AREA','Int Fcc_AREA')+program(''),'AKD318','Fcc_AREA'],
+ ['VIRTUAL repeated common method',quadrado.replace('OVRD Int Fcc_AREA','VOID Fcc_C')+program(''),'AKD318','Fcc_C'],
+ ['VIRTUAL OVRD without a base method',quadrado.replace('OVRD Int Fcc_AREA','OVRD Int Fcc_ARAE')+program(''),'AKD318','Fcc_ARAE'],
+ ['VIRTUAL signature',quadrado.replace('OVRD Int Fcc_AREA()','OVRD Int Fcc_AREA(Int $VR_X)')+program(''),'AKD318','Fcc_AREA'],
+ ['VIRTUAL FINAL method',quadrado+'CLASS B EXTENDS Quadrado :: /* ação */ PUBLIC OVRD Int Fcc_LADOS() :: ret 1; ::EFcc ::ECLASS\n'+program(''),'AKD318','Fcc_LADOS'],
+ ['VIRTUAL FINAL class',quadrado.replace('CLASS Quadrado','FINAL CLASS Quadrado')+'CLASS B EXTENDS Quadrado :: ::ECLASS\n'+program(''),'AKD318','Quadrado'],
+ ['VIRTUAL NEW of an ABSTRACT CLASS',quadrado+program('Psh >> "ação"; Forma $VR_F = NEW Forma();'),'AKD318','Forma'],
+ ['VIRTUAL missing abstract method',quadrado.replace('OVRD Int Fcc_AREA','Int Fcc_ZERO')+program(''),'AKD318','Quadrado'],
+ ['VIRTUAL abstract method in a common CLASS',forma.replace('ABSTRACT CLASS','CLASS')+program(''),'AKD318','Fcc_AREA'],
+ ['VIRTUAL abstract method with a body',forma.replace('Fcc_AREA();','Fcc_AREA() :: ret 1; ::EFcc')+program(''),'AKD318','::'],
+ ['VIRTUAL attribute',quadrado.replace('OVRD Int Fcc_AREA','VIRT Int $VR_X; PUBLIC OVRD Int Fcc_AREA')+program(''),'AKD318','VIRT'],
+ ['VIRTUAL FINAL without OVRD',quadrado.replace('OVRD Int Fcc_AREA','FINAL Int Fcc_AREA')+program(''),'AKD318','FINAL'],
+ ['VIRTUAL combination',quadrado.replace('OVRD FINAL','VIRT OVRD')+program(''),'AKD318','OVRD'],
+ ['VIRTUAL SUPER of an abstract method',quadrado.replace('SUPER.Fcc_LADOS','SUPER.Fcc_AREA')+program(''),'AKD318','Fcc_AREA'],
+ ['VIRTUAL SUPER in a function',quadrado+program('Psh >> "ação"; SUPER.Fcc_LADOS();'),'AKD318','SUPER'],
+ ['VIRTUAL SUPER attribute',quadrado.replace('SUPER.Fcc_LADOS()','SUPER.$VR_X')+program(''),'AKD318','$VR_X'],
+ ['VIRTUAL spelling',quadrado.replace('OVRD FINAL','OVERRIDE FINAL')+program(''),'AKD318','OVERRIDE'],
+);
 const recebe='VOID Fcc_F(Int $VR_X[]) :: ::EFcc\n';
 cases.push(
  ['ARRAY valid',recebe+program('Int $VR_N=2; Int $VR_A[$VR_N]; Double $VR_M[3][4]; Fcc_F($VR_A); Psh >> "ação" >> Fcc_LEN($VR_M);'),null],

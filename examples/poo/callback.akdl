@@ -1,0 +1,23 @@
+FBACK Int Operacao(Int $VR_X);
+
+CLASS Escala ::
+    PRIVATE Int $VR_FATOR;
+
+    PUBLIC Escala(Int $VR_N) ::
+        this.$VR_FATOR = $VR_N;
+    ::EFcc
+
+    PUBLIC VIRT Int Fcc_APLICAR(Int $VR_X) ::
+        ret this.$VR_FATOR * $VR_X;
+    ::EFcc
+::ECLASS
+
+Int Fcc_EXECUTAR(Operacao $VR_F) ::
+    ret $VR_F(7);
+::EFcc
+
+Int Fcc_MAIN() ::
+    Escala $VR_A = NEW Escala(6);
+    Psh >> Fcc_EXECUTAR($VR_A.Fcc_APLICAR) \L;
+    ret 0;
+::EFcc

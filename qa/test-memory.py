@@ -63,6 +63,63 @@ add('live_lista_200000','No $VR_L=NULL; Int $VR_I=0; WHILE $VR_I<200000 :: No $V
 libs='LIVE STRUCT G :: '+' '.join(f'Int $VR_F{i};' for i in range(8191))+' G $VR_P; ::ESTRUCT\n'
 add('live_limite','G $VR_L=NULL; Int $VR_I=0; WHILE $VR_I<1000 :: G $VR_A; $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria LIVE STRUCT excedido')
 add('live_limite_simultaneo','Int $VR_I=0; WHILE $VR_I<5000 :: G $VR_A; $VR_A.$VR_P=$VR_A; $VR_I++; ::EWHILE Psh >> $VR_I \\L;','5000\n',limit=32,reclaimed=4900)
+# Objects of a CLASS: the same, with NEW.
+libs=('LIVE STRUCT Item :: Str $VR_S; ::ESTRUCT\nSTRUCT Par :: Str $VR_S; Item $VR_L; ::ESTRUCT\n'
+      'CLASS Obj :: PUBLIC Int $VR_V; PUBLIC Obj $VR_P; PUBLIC Str $VR_S; PUBLIC Par $VR_D; ::ECLASS\n')
+for name,body,objects in [
+    ('simples','Obj $VR_A=NEW Obj(); $VR_A.$VR_S="a"+"b";',2),
+    ('atributos','Obj $VR_A=NEW Obj(); Item $VR_L; $VR_L.$VR_S="a"+"b"; $VR_A.$VR_D.$VR_S="c"+"d"; $VR_A.$VR_D.$VR_L=$VR_L;',4),
+    ('proprio','Obj $VR_A=NEW Obj(); $VR_A.$VR_P=$VR_A;',1),
+    ('par','Obj $VR_A=NEW Obj(); Obj $VR_B=NEW Obj(); $VR_A.$VR_P=$VR_B; $VR_B.$VR_P=$VR_A;',2),
+    ('anel','Obj $VR_A=NEW Obj(); Obj $VR_U=$VR_A; Int $VR_I; FOR $VR_I=1; $VR_I<300; $VR_I++ :: Obj $VR_B=NEW Obj(); $VR_U.$VR_P=$VR_B; $VR_U=$VR_B; ::EFOR $VR_U.$VR_P=$VR_A;',300),
+    ('substituido','Obj $VR_A=NEW Obj(); $VR_A=NEW Obj(); $VR_A=NULL;',2)]:
+    add('objeto_abandono_'+name,'Fcc_F(); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F() :: '+body+' ::EFcc',objects=objects+1,alive=1)
+add('objeto_declaracao_sem_alocacao','Obj $VR_A; Obj $VR_B=$VR_A; Psh >> ($VR_B==NULL) \\L;','1\n',noalloc=True)
+add('objeto_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F($VR_I); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
+    'VOID Fcc_F(Int $VR_N) :: Obj $VR_A=NEW Obj(); Obj $VR_B=NEW Obj(); $VR_A.$VR_P=$VR_B; $VR_B.$VR_P=$VR_A; $VR_A.$VR_S=Str($VR_N); ::EFcc',limit=32,reclaimed=299000)
+add('objeto_lista_200000','Obj $VR_L; Int $VR_I=0; WHILE $VR_I<200000 :: Obj $VR_A=NEW Obj(); $VR_A.$VR_V=$VR_I; $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE '
+    'Int $VR_T; WHILE $VR_L!=NULL :: $VR_T+=$VR_L.$VR_V; $VR_L=$VR_L.$VR_P; ::EWHILE Psh >> $VR_T \\L;','19999900000\n',limit=128,stack=256)
+libs='CLASS G :: '+' '.join(f'PUBLIC Int $VR_F{i};' for i in range(8191))+' PUBLIC G $VR_P; ::ECLASS\n'
+add('objeto_limite','G $VR_L; Int $VR_I=0; WHILE $VR_I<1000 :: G $VR_A=NEW G(); $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria de objetos excedido')
+add('objeto_limite_simultaneo','Int $VR_I=0; WHILE $VR_I<5000 :: G $VR_A=NEW G(); $VR_A.$VR_P=$VR_A; $VR_I++; ::EWHILE Psh >> $VR_I \\L;','5000\n',limit=32,reclaimed=4900)
+# Methods and constructors: this keeps the object only during the call.
+libs=('CLASS Obj :: PUBLIC Int $VR_V; PUBLIC Obj $VR_P; PUBLIC Str $VR_S; PUBLIC Obj(Str $VR_X) :: this.$VR_S=$VR_X; ::EFcc '
+      'PUBLIC VOID Fcc_MAIS() :: this.$VR_V++; ::EFcc PUBLIC VOID Fcc_LIGA(Obj $VR_O) :: this.$VR_P=$VR_O; $VR_O.$VR_P=this; ::EFcc '
+      'PUBLIC Obj Fcc_FILHO() :: Obj $VR_X=NEW Obj("c"); $VR_X.Fcc_LIGA(this); ret $VR_X; ::EFcc ::ECLASS\n')
+for name,body,objects in [
+    ('construtor','Obj $VR_A=NEW Obj("a"+"b");',2),
+    ('this','Obj $VR_A=NEW Obj("a"); $VR_A.Fcc_MAIS();',1),
+    ('ciclo','Obj $VR_A=NEW Obj("a"); Obj $VR_B=NEW Obj("b"); $VR_A.Fcc_LIGA($VR_B);',2),
+    ('retorno','Obj $VR_A=NEW Obj("a"); $VR_A=$VR_A.Fcc_FILHO();',2)]:
+    add('metodo_abandono_'+name,'Fcc_F(); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F() :: '+body+' ::EFcc',objects=objects+1,alive=1)
+add('metodo_chamada_sem_alocacao','Obj $VR_A=NEW Obj("a"); Int $VR_I; FOR $VR_I=0; $VR_I<1000; $VR_I++ :: $VR_A.Fcc_MAIS(); ::EFOR Psh >> $VR_A.$VR_V \\L;','1000\n',objects=1,alive=1)
+add('metodo_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F($VR_I); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
+    'VOID Fcc_F(Int $VR_N) :: Obj $VR_A=NEW Obj(Str($VR_N)); $VR_A=$VR_A.Fcc_FILHO(); ::EFcc',limit=32,reclaimed=299000)
+# Inheritance: references in the block of the base and in that of the derived CLASS.
+libs=('CLASS Base :: PUBLIC Str $VR_S; PUBLIC Base $VR_P; PUBLIC Base(Str $VR_X) :: this.$VR_S=$VR_X; ::EFcc ::ECLASS\n'
+      'CLASS Filha EXTENDS Base :: '+' '.join(f'PUBLIC Int $VR_K{i};' for i in range(8))+' PUBLIC Str $VR_T; PUBLIC Base $VR_Q; PUBLIC Filha(Str $VR_X) :: SUPER($VR_X); this.$VR_T=$VR_X+"t"; ::EFcc ::ECLASS\n')
+for name,body,objects in [
+    ('construtores','Filha $VR_A=NEW Filha("a");',2),
+    ('como_ancestral','Base $VR_A=NEW Filha("a"); $VR_A=NEW Base("b");',3),
+    ('ciclo','Filha $VR_A=NEW Filha("a"); Base $VR_B=NEW Base("b"); $VR_A.$VR_Q=$VR_B; $VR_B.$VR_P=$VR_A;',3)]:
+    add('heranca_abandono_'+name,'Fcc_F(); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F() :: '+body+' ::EFcc',objects=objects+1,alive=1)
+add('heranca_vivos','Base $VR_A=NEW Filha("a"); $VR_A.$VR_P=NEW Filha("b"); Str $VR_Z="y"+"z"; Psh >> $VR_A.$VR_S >> $VR_A.$VR_P.$VR_S \\L;','ab\n',objects=5,alive=5)
+add('heranca_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F(Str($VR_I)); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
+    'VOID Fcc_F(Str $VR_N) :: Filha $VR_A=NEW Filha($VR_N); Filha $VR_B=NEW Filha($VR_N); $VR_A.$VR_Q=$VR_B; $VR_B.$VR_P=$VR_A; ::EFcc',limit=32,reclaimed=499000)
+# Polymorphism: the version of the object allocates, in a constructor of the base and with SUPER.Fcc_.
+libs=('ABSTRACT CLASS Forma :: PUBLIC Str $VR_S; PUBLIC Forma $VR_P; PUBLIC Forma() :: this.Fcc_INICIA(); ::EFcc PUBLIC ABSTRACT VOID Fcc_INICIA(); PUBLIC VIRT Forma Fcc_COPIA() :: ret this; ::EFcc ::ECLASS\n'
+      'CLASS Uma EXTENDS Forma :: PUBLIC OVRD VOID Fcc_INICIA() :: this.$VR_S="u"+"m"; ::EFcc ::ECLASS\n'
+      'CLASS Outra EXTENDS Forma :: '+' '.join(f'PUBLIC Int $VR_K{i};' for i in range(8))+' PUBLIC Forma $VR_Q; PUBLIC OVRD VOID Fcc_INICIA() :: this.$VR_Q=NEW Uma(); ::EFcc PUBLIC OVRD Forma Fcc_COPIA() :: Forma $VR_X=NEW Outra(); $VR_X.$VR_P=SUPER.Fcc_COPIA(); ret $VR_X; ::EFcc ::ECLASS\n')
+for name,body,objects in [
+    ('construtor','Forma $VR_A=NEW Outra();',3),
+    ('retorno','Forma $VR_A=NEW Outra(); $VR_A=$VR_A.Fcc_COPIA();',6),
+    ('ciclo','Forma $VR_A=NEW Outra(); $VR_A.$VR_P=$VR_A.Fcc_COPIA();',6)]:
+    add('polimorfismo_abandono_'+name,'Fcc_F(); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F() :: '+body+' ::EFcc',objects=objects+1,alive=1)
+add('polimorfismo_chamada_sem_alocacao','Forma $VR_A=NEW Uma(); Int $VR_I; FOR $VR_I=0; $VR_I<1000; $VR_I++ :: $VR_A.Fcc_COPIA(); ::EFOR Psh >> $VR_A.$VR_S \\L;','um\n',objects=2,alive=2)
+add('polimorfismo_ciclos_200000','Int $VR_I=0; WHILE $VR_I<100000 :: Fcc_F(); $VR_I++; ::EWHILE Psh >> $VR_I \\L;','100000\n',
+    'VOID Fcc_F() :: Forma $VR_A=NEW Outra(); $VR_A.$VR_P=$VR_A.Fcc_COPIA(); ::EFcc',limit=32,reclaimed=599000)
+libs=('CLASS G :: '+' '.join(f'PUBLIC Int $VR_F{i};' for i in range(4000))+' PUBLIC G $VR_P; ::ECLASS\nCLASS H EXTENDS G :: '+' '.join(f'PUBLIC Int $VR_H{i};' for i in range(4191))+' ::ECLASS\n')
+add('heranca_limite','H $VR_L; Int $VR_I=0; WHILE $VR_I<1000 :: H $VR_A=NEW H(); $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; $VR_I++; ::EWHILE',None,error='limite de memoria de objetos excedido')
 libs=''
 add('array_laco_10000','Int $VR_N=8192; Int $VR_I=0; WHILE $VR_I<10000 :: Double $VR_A[$VR_N]; $VR_A[8191]=9; $VR_I++; ::EWHILE Psh >> $VR_A[8191] \\L;','9\n',limit=32,reclaimed=9900)
 add('array_abandono','Fcc_F(3); Str $VR_Z="y"+"z"; Psh >> $VR_Z \\L;','yz\n','VOID Fcc_F(Int $VR_N) :: Int $VR_A[$VR_N]; Double $VR_B[$VR_N][2]; $VR_A[2]=1; $VR_B[2][1]=1; ::EFcc',objects=3,alive=1)

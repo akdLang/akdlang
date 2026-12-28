@@ -4,6 +4,8 @@
 
 ## Start programming
 
+[Classes and instance callbacks](objects.md)
+
 - [Installation](install.md): tested candidate package, source build and clean-machine verification
 - [Alpha.2 candidate release notes](../RELEASE-1.0.0-alpha.2.md)
 - [First steps](first-steps.md): your first program, functions, vectors and matrices

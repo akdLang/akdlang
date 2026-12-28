@@ -919,6 +919,16 @@
    "de-DE": "Sprache der akdLang-Meldungen. Die Wörter der Sprache ändern sich nicht.",
    "ja-JP": "akdLang のメッセージの言語。言語の予約語は変わりません。",
    "zh-CN": "akdLang 消息的语言。语言本身的关键字不变。"
+  },
+  "Declare CLASS com PUBLIC, PRIVATE ou PROTECTED. O construtor exige PUBLIC. Confira a classe que declarou o membro e use um metodo publico para acesso externo.": {
+   "id": "E093",
+   "en-US": "Declare CLASS members with PUBLIC, PRIVATE or PROTECTED. Constructors require PUBLIC. Check the declaring class and use a public method for external access.",
+   "pt-BR": "Declare os membros da CLASS com PUBLIC, PRIVATE ou PROTECTED. O construtor exige PUBLIC. Confira a classe que declarou o membro e use um método público para acesso externo.",
+   "es-ES": "Declare los miembros de CLASS con PUBLIC, PRIVATE o PROTECTED. El constructor requiere PUBLIC. Use un método público para el acceso externo.",
+   "fr-FR": "Déclarez les membres de CLASS avec PUBLIC, PRIVATE ou PROTECTED. Le constructeur exige PUBLIC. Pour un accès externe, utilisez une méthode publique.",
+   "de-DE": "Deklarieren Sie CLASS-Mitglieder mit PUBLIC, PRIVATE oder PROTECTED. Konstruktoren erfordern PUBLIC. Verwenden Sie für externe Zugriffe eine öffentliche Methode.",
+   "ja-JP": "CLASS のメンバーには PUBLIC、PRIVATE、PROTECTED を指定します。コンストラクタには PUBLIC が必要です。外部からは公開メソッドを使用します。",
+   "zh-CN": "CLASS 成员使用 PUBLIC、PRIVATE 或 PROTECTED。构造函数需要 PUBLIC。外部访问请使用公共方法。"
   }
  },
  "functions": {

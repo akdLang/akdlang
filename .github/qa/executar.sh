@@ -49,6 +49,8 @@ run akqualy python3 qa/test-akqualy.py ./akdlangc
 run akqualy-stress env AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc
 run ampliada python3 .github/qa/capturar.py qa/suite.py "$out" --seed 20261215 --report "$out/ampliada"
 run memoria python3 .github/qa/capturar.py qa/test-memory.py "$out"
+run poo-lifetime python3 qa/bound_lifetime.py
+run poo-benchmark python3 qa/poo_benchmark.py
 run editor ./testar-ferramentas.sh
 run sanitizers ./testar-memoria-sanitizada.sh
 run estresse env AKDLANG_GC_STRESS=1 python3 qa/suite.py --seed 20261215 --report "$out/estresse"

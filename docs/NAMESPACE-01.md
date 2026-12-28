@@ -74,3 +74,15 @@ coverage comparison, memory checks, sanitizers, and namespace-specific tests
 without removing or relaxing historical checks. Review NS-02 (namespaced
 types and POO) and NS-03 (compiled libraries and full integration) separately.
 No automatic merge or release is implied by passing the focused suite.
+
+## Integration with classes
+
+Functions inside a namespace may receive or return class instances and
+accept bound methods as FBACK arguments. Classes stay at file scope.
+A namespace root cannot reuse the name of a class. The integration tests
+in qa/namespaces.py cover both a factory call chain and an instance method
+that calls a qualified function.
+
+The merged catalog keeps main's C305 and C306 for namespaces. The former
+development-only constructor visibility and override diagnostics move
+to C313 and C314. The historical POO-04 evidence keeps its original IDs.

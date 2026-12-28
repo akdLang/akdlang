@@ -384,4 +384,37 @@ check('caminho com quebra', compiler('--debug', d / 'case.akdl', '-o', d / 'case
 check('mapa sem o caminho', (d / 'case.modules').read_text(), '')
 (d / 'case').unlink()
 group('dados para o depurador')
+
+# ---- inheritance ----
+# A missing or late SUPER does not hide the other errors, and appears once.
+PARENT = 'CLASS A :: PUBLIC A(Int $VR_X) :: ::EFcc ::ECLASS\n'
+several(main('$VR_Z=1;', before=PARENT+'CLASS B EXTENDS A :: PUBLIC B() ::\n $VR_W=1;\n::EFcc ::ECLASS\n'),
+        (2, 'construtor da base A exige argumentos: use SUPER(...) no construtor de B'), (3, 'variavel nao declarada: $VR_W'), (6, 'variavel nao declarada: $VR_Z'))
+several(main('$VR_Z=1;', before=PARENT+'CLASS B EXTENDS A :: PUBLIC B() :: Int $VR_W=1;\n SUPER(1);\n::EFcc ::ECLASS\n'),
+        (3, 'SUPER precisa ser a primeira instrucao do construtor'), (6, 'variavel nao declarada: $VR_Z'))
+group('heranca com varios erros')
+
+# ---- polymorphism ----
+# A wrong method does not hide the errors in the bodies of the others.
+VIRTUAL = 'ABSTRACT CLASS A :: PUBLIC ABSTRACT Int Fcc_Z(); PUBLIC VIRT Int Fcc_V() :: ret 1; ::EFcc ::ECLASS\n'
+several(main('$VR_Z=1;\nA $VR_A=NEW A();', before=VIRTUAL+'CLASS B EXTENDS A ::\n PUBLIC OVRD Int Fcc_Z() :: ret SUPER.Fcc_Z(); ::EFcc\n PUBLIC OVRD Int Fcc_V() :: ret SUPER.$VR_X; ::EFcc\n::ECLASS\n'),
+        (3, 'metodo ABSTRACT nao pode ser chamado com SUPER: Fcc_Z'), (4, 'SUPER nao da acesso a atributo; use this'), (7, 'variavel nao declarada: $VR_Z'), (8, 'CLASS ABSTRACT nao aceita NEW: A'))
+group('polimorfismo com varios erros')
+# The statement with an error is the first to create the object, so the labels
+# of the descriptor and of its table go away with it.
+VIRTUAL = 'CLASS A :: PUBLIC VIRT Int Fcc_V() :: ret 1; ::EFcc ::ECLASS\n'
+CONSUMER = '\nVOID Fcc_U(Str $VR_S, A $VR_A) :: ::EFcc'
+for mode in ('--check-all', '--check-editor'):
+    several(main('Int $VR_X=NEW A();\nPsh >> "a";', before=VIRTUAL), (3, 'tipos incompativeis: esperado Int, recebido A'), mode=mode)
+several(main('Psh >> "a";\nInt $VR_X=NEW A();', before=VIRTUAL), (4, 'tipos incompativeis: esperado Int, recebido A'))
+several(main('Int $VR_X=NEW A();\nA $VR_A=NEW A(); Psh >> "a" >> $VR_A.Fcc_V();\n$VR_Z=1;', before=VIRTUAL),
+        (3, 'tipos incompativeis: esperado Int, recebido A'), (5, 'variavel nao declarada: $VR_Z'))
+several(main('Fcc_U("a"+"b"+"c"+"d"+"e",NEW A(),1);', before=VIRTUAL)+CONSUMER, (3, "esperado ')'"))
+several(main('Int $VR_X=NEW A();\nA $VR_A=NEW A();', before=VIRTUAL.replace('VIRT ', '')), (3, 'tipos incompativeis: esperado Int, recebido A'))
+group('objeto criado em instrucao com erro')
+several(main('\n'.join(f'$VR_Z{i}=1;' for i in range(19)), before=PARENT+'CLASS B EXTENDS A :: PUBLIC B() :: Int $VR_W=1;\n SUPER(1);\n::EFcc ::ECLASS\n'),
+        (3, 'SUPER precisa ser a primeira instrucao do construtor'), *[(6+i, f'variavel nao declarada: $VR_Z{i}') for i in range(19)])
+several(main('$VR_Z=1;', before='CLASS SUPER :: PUBLIC Int $VR_N; ::ECLASS\n'+PARENT+'CLASS B EXTENDS A :: PUBLIC B() :: SUPER(1);\n Int $VR_W=SUPER(1);\n::EFcc ::ECLASS\n'),
+        (4, 'SUPER precisa ser a primeira instrucao do construtor'), (7, 'variavel nao declarada: $VR_Z'))
+group('SUPER atrasado no limite de erros e com classe de mesmo nome')
 sys.exit(failures != 0)

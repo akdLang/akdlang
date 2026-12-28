@@ -6,6 +6,10 @@ The published version is an alpha pre-release. The project is in beta testing; d
 
 - `.akdl` is the only supported source extension. Legacy `.akd` files must be renamed and imports updated.
 
+**Language**
+
+- Every attribute and method is public. There is [no `PRIVATE`, interface or method overloading yet](language.md#classes), and no arrays of objects.
+
 **Platform**
 
 - Linux x86-64 only. The package was tested on Ubuntu 24.04.

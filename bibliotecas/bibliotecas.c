@@ -152,6 +152,8 @@ __asm__(
  ".text\n.globl lib_enter\nlib_enter:\n"
  " push %rbp\n mov %rsp,%rbp\n push %rbx\n push %r12\n push %r13\n push %r14\n push %r15\n push %rcx\n"
  " push $0\n mov %rsp,%r10\n"
+ // Complemented stack address denotes an instance callback [entry, this].
+ " test %rdi,%rdi\n jns 1f\n not %rdi\n push 8(%rdi)\n mov (%rdi),%rdi\n"
  "1: test %rdx,%rdx\n jz 2f\n push (%rsi)\n add $8,%rsi\n dec %rdx\n jmp 1b\n"
  "2: xor %edx,%edx\n call *%rdi\n"
  " mov -48(%rbp),%rcx\n movzbl %dl,%edx\n mov %rdx,(%rcx)\n"

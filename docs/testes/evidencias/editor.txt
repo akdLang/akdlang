@@ -176,3 +176,98 @@ PASS: LIBRARIES hover and signature
 PASS: LIBRARIES diagnostics
 PASS: LIBRARIES glibc 2.35 is enough
 PASS: LIBRARIES objects in the debugger
+PASS: CLASS valid
+PASS: CLASS attribute without PUBLIC
+PASS: CLASS repeated attribute
+PASS: CLASS PRIVATE
+PASS: CLASS spelling
+PASS: CLASS not closed
+PASS: CLASS variable
+PASS: CLASS in a text
+PASS: CLASS as a DEFINITION name
+PASS: CLASS semicolon
+PASS: ECLASS delimiter
+PASS: CLASS symbols completion and hover
+PASS: CLASS syntax highlighting
+PASS akdLang class
+PASS: OBJECT valid
+PASS: OBJECT unknown attribute
+PASS: OBJECT printed
+PASS: OBJECT of a type that is not a class
+PASS: OBJECT without parentheses
+PASS: OBJECT with arguments
+PASS: OBJECT not stored
+PASS: OBJECT without NEW
+PASS: OBJECT attribute of NEW
+PASS: OBJECT spelling
+PASS: OBJECT to Int
+PASS: OBJECT semicolon
+PASS: OBJECT NEW as a DEFINITION name
+PASS: OBJECT NEW syntax highlighting
+PASS: OBJECT attribute completion and navigation
+PASS: OBJECT reference in native debug preview
+PASS akdLang object
+PASS: METHOD valid
+PASS: METHOD unknown
+PASS: METHOD without PUBLIC
+PASS: METHOD repeated
+PASS: METHOD of NEW
+PASS: METHOD of an Int
+PASS: METHOD as FBACK
+PASS: METHOD this in a function
+PASS: METHOD this assigned
+PASS: METHOD this spelling
+PASS: METHOD constructor with a type
+PASS: METHOD argument type
+PASS: METHOD body semicolon
+PASS: METHOD this syntax highlighting
+PASS: METHOD completion after an object and after this
+PASS: METHOD scope of this parameters and locals
+PASS: METHOD definition and hover
+PASS: METHOD and constructor signature help
+PASS: METHOD and this in native debug preview
+PASS akdLang class with methods
+PASS: INHERIT valid
+PASS: INHERIT base that is not a class
+PASS: INHERIT base declared later
+PASS: INHERIT two bases
+PASS: INHERIT repeated attribute
+PASS: INHERIT repeated method
+PASS: INHERIT without SUPER
+PASS: INHERIT late SUPER
+PASS: INHERIT SUPER in a function
+PASS: INHERIT spelling
+PASS: INHERIT misplaced EXTENDS
+PASS: INHERIT ancestor to derived
+PASS: INHERIT SUPER argument type
+PASS: INHERIT words syntax highlighting
+PASS: INHERIT completion with the members of the bases
+PASS: INHERIT definition in the base
+PASS: INHERIT signature of SUPER and of inherited methods
+PASS: INHERIT members of a base in another file
+PASS: INHERIT methods of the base in native debug preview
+PASS akdLang derived class
+PASS: VIRTUAL valid
+PASS: VIRTUAL without OVRD
+PASS: VIRTUAL repeated common method
+PASS: VIRTUAL OVRD without a base method
+PASS: VIRTUAL signature
+PASS: VIRTUAL FINAL method
+PASS: VIRTUAL FINAL class
+PASS: VIRTUAL NEW of an ABSTRACT CLASS
+PASS: VIRTUAL missing abstract method
+PASS: VIRTUAL abstract method in a common CLASS
+PASS: VIRTUAL abstract method with a body
+PASS: VIRTUAL attribute
+PASS: VIRTUAL FINAL without OVRD
+PASS: VIRTUAL combination
+PASS: VIRTUAL SUPER of an abstract method
+PASS: VIRTUAL SUPER in a function
+PASS: VIRTUAL SUPER attribute
+PASS: VIRTUAL spelling
+PASS: VIRTUAL words syntax highlighting
+PASS: VIRTUAL completion, with one entry for each replaced method
+PASS: VIRTUAL definition by the class of the variable
+PASS: VIRTUAL signature of abstract and replaced methods
+PASS: VIRTUAL version of the object in native debug preview
+PASS akdLang abstract class

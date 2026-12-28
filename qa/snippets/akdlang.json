@@ -243,6 +243,96 @@
     ],
     "description": "Estrutura compartilhada por referência, antes das funções"
   },
+  "akdLang class": {
+    "prefix": [
+      "class",
+      "CLASS"
+    ],
+    "body": [
+      "CLASS ${1:Pessoa} ::",
+      "    PUBLIC ${2:Str} \\$VR_${3:NOME};",
+      "    PUBLIC ${4:Int} \\$VR_${5:IDADE};",
+      "::ECLASS",
+      "$0"
+    ],
+    "description": "Classe com atributos públicos, antes das funções"
+  },
+  "akdLang class with methods": {
+    "prefix": [
+      "method",
+      "constructor",
+      "this"
+    ],
+    "body": [
+      "CLASS ${1:Conta} ::",
+      "    PUBLIC ${2:Double} \\$VR_${3:SALDO};",
+      "",
+      "    PUBLIC ${1}(${2} \\$VR_INICIAL) ::",
+      "        this.\\$VR_${3} = \\$VR_INICIAL;",
+      "    ::EFcc",
+      "",
+      "    PUBLIC ${2} Fcc_${4:VALOR}() ::",
+      "        ret this.\\$VR_${3};",
+      "    ::EFcc",
+      "::ECLASS",
+      "$0"
+    ],
+    "description": "Classe com construtor e método, antes das funções"
+  },
+  "akdLang derived class": {
+    "prefix": [
+      "extends",
+      "super",
+      "inherit"
+    ],
+    "body": [
+      "CLASS ${1:Aluno} EXTENDS ${2:Pessoa} ::",
+      "    PUBLIC ${3:Str} \\$VR_${4:CURSO};",
+      "",
+      "    PUBLIC ${1}(${3} \\$VR_VALOR) ::",
+      "        SUPER();",
+      "        this.\\$VR_${4} = \\$VR_VALOR;",
+      "    ::EFcc",
+      "::ECLASS",
+      "$0"
+    ],
+    "description": "Classe derivada, com EXTENDS e SUPER"
+  },
+  "akdLang abstract class": {
+    "prefix": [
+      "abstract",
+      "virt",
+      "ovrd"
+    ],
+    "body": [
+      "ABSTRACT CLASS ${1:Forma} ::",
+      "    PUBLIC ABSTRACT ${2:Int} Fcc_${3:AREA}();",
+      "",
+      "    PUBLIC VIRT Str Fcc_${4:NOME}() ::",
+      "        ret \"${5:forma}\";",
+      "    ::EFcc",
+      "::ECLASS",
+      "",
+      "CLASS ${6:Quadrado} EXTENDS ${1} ::",
+      "    PUBLIC OVRD ${2} Fcc_${3}() ::",
+      "        ret ${7:0};",
+      "    ::EFcc",
+      "::ECLASS",
+      "$0"
+    ],
+    "description": "Classe abstrata e derivada, com VIRT e OVRD"
+  },
+  "akdLang object": {
+    "prefix": [
+      "new",
+      "NEW"
+    ],
+    "body": [
+      "${1:Pessoa} \\$VR_${2:P} = NEW ${1}();",
+      "$0"
+    ],
+    "description": "Objeto de uma classe já declarada"
+  },
   "akdLang assert": {
     "prefix": [
       "assert",

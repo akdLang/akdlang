@@ -740,8 +740,76 @@ R499	resultado %s nao finito
 R500	componente do sistema ausente: %.*s; instale o pacote %s
 R501	versao incompativel de %.*s: falta %s
 C240	testes e relatorios de qualidade
+C243	{0} ainda nao e aceito nesta versao
+C245	grafia invalida: {0}; use {1}
+C246	atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}
+C247	atributo de CLASS repetido: {0}
+C248	atributo de CLASS nao aceita array
+C249	atributo de CLASS nao aceita valor inicial
+C250	limite de 8192 atributos por CLASS excedido
+C251	CLASS duplicada: {0}
+C252	CLASS sem fechamento: {0}; esperado ::ECLASS
+C255	atributo de CLASS exige PUBLIC, PRIVATE ou PROTECTED
+C257	declaracao dentro de CLASS nao e aceita: {0}
+C258	nome de CLASS nao e um valor: {0}; use NEW para criar o objeto
+C259	CLASS precisa ser declarada antes deste uso: {0}
+C260	atributo inexistente em {0}: {1}
+C261	acesso a atributo requer variavel
+C262	NEW requer uma CLASS, recebido {0}
+C263	NEW requer parenteses: NEW {0}()
+C265	Psh nao imprime objeto de CLASS: {0}
+C266	objeto criado por NEW precisa ser guardado: {0}
+C267	this apenas em metodo ou construtor de CLASS
+C268	{0} apenas no inicio de um membro de CLASS
+C269	construtor de CLASS nao tem retorno: {0}
+C270	metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: {0}
+C271	Fcc_MAIN nao pode ser metodo de CLASS
+C272	CLASS aceita um so construtor: {0}
+C273	metodo de CLASS repetido: {0}
+C274	CLASS exige ao menos um atributo, metodo ou construtor
+C275	this nao pode ser alterado
+C276	FBACK requer metodo sem parenteses: {0}
+C277	chamada de metodo requer objeto de CLASS, recebido {0}
+C278	metodo inexistente em {0}: {1}
+C279	chamada de metodo requer variavel ou this
+C280	EXTENDS requer uma CLASS, recebido {0}
+C281	CLASS base precisa ser declarada antes: {0}
+C282	CLASS aceita uma so base: {0}
+C283	atributo ja existe na base {0}: {1}
+C284	metodo ja existe na base {0}: {1}
+C285	SUPER apenas em construtor de CLASS com EXTENDS
+C286	SUPER precisa ser a primeira instrucao do construtor
+C287	construtor da base {0} exige argumentos: use SUPER(...) no construtor de {1}
+C288	EXTENDS apenas depois do nome de uma CLASS
+C289	metodo {0} ja existe na base {1}: {2}; use OVRD
+C290	OVRD sem metodo VIRT ou ABSTRACT na base: {0}
+C291	assinatura de OVRD diferente da base {0}: {1}
+C292	metodo FINAL na classe {0}: {1}
+C293	CLASS FINAL nao aceita EXTENDS: {0}
+C294	CLASS ABSTRACT nao aceita NEW: {0}
+C295	CLASS {0} precisa de OVRD para o metodo ABSTRACT de {1}: {2}
+C296	metodo ABSTRACT exige ABSTRACT CLASS: {0}
+C297	metodo ABSTRACT nao tem corpo: {0}
+C298	{0} apenas em metodo de CLASS
+C299	{0} apenas em CLASS ou metodo de CLASS
+C300	FINAL em metodo exige OVRD: {0}
+C301	combinacao invalida de modificadores: {0}
+C302	metodo ABSTRACT nao pode ser chamado com SUPER: {0}
+C303	SUPER.Fcc_ apenas em CLASS com EXTENDS
+C304	SUPER nao da acesso a atributo; use this
 R502	texto invalido ou muito longo
 R503	limite de casos excedido
 R504	nome de caso duplicado
 C305	Fcc_MAIN nao pode estar em NAMESPACE
 C306	funcao nativa em NAMESPACE ainda nao suportada
+R505	limite de memoria de objetos excedido
+R506	acesso a atributo de objeto NULL: %.255s
+R507	chamada de metodo em objeto NULL: %.255s
+C313	construtor de CLASS exige PUBLIC
+C314	OVRD nao pode reduzir visibilidade: {0}
+C307	acesso negado a membro {0}: {1}.{2}
+C308	IMPL exige INTF anterior e nao repetida: {0}
+C309	INTF exige assinatura de metodo publico
+C310	NEW nao aceita INTF: {0}
+C311	{0} exige metodo publico para {1}
+C312	assinatura incompativel com {0}

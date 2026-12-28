@@ -1,0 +1,24 @@
+%<ENTITY>
+%<TABLE("ALUNO")>
+CLASS Aluno ::
+    %<ID>
+    PRIVATE Int $VR_ID;
+
+    %<COLUMN(NAME="NOME", SIZE=150, NULLABLE=FALSE)>
+    PRIVATE Str $VR_NOME;
+
+    PUBLIC Aluno(Str $VR_N) ::
+        this.$VR_NOME = $VR_N;
+    ::EFcc
+
+    %<LABEL("Nome do aluno")>
+    PUBLIC Str Fcc_NOME() ::
+        ret this.$VR_NOME;
+    ::EFcc
+::ECLASS
+
+Int Fcc_MAIN() ::
+    Aluno $VR_A = NEW Aluno("Ana");
+    Psh >> $VR_A.Fcc_NOME() \L;
+    ret 0;
+::EFcc

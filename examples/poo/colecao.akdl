@@ -1,0 +1,27 @@
+CLASS Amostra ::
+    PUBLIC Int $VR_X;
+    PUBLIC Amostra(Int $VR_N) ::
+        this.$VR_X = $VR_N;
+    ::EFcc
+    PUBLIC Int Fcc_VALOR() ::
+        ret this.$VR_X;
+    ::EFcc
+::ECLASS
+
+Int Fcc_SOMA(Amostra $VR_DADOS[], Int $VR_N) ::
+    Int $VR_SOMA = 0;
+    FOR Int $VR_I = 0; $VR_I < $VR_N; $VR_I += 1 ::
+        $VR_SOMA += $VR_DADOS[$VR_I].Fcc_VALOR();
+    ::EFOR
+    ret $VR_SOMA;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_N = 100;
+    Amostra $VR_LISTA[$VR_N];
+    FOR Int $VR_I = 0; $VR_I < $VR_N; $VR_I += 1 ::
+        $VR_LISTA[$VR_I] = NEW Amostra($VR_I);
+    ::EFOR
+    Psh >> Fcc_SOMA($VR_LISTA, $VR_N) \L;
+    ret 0;
+::EFcc

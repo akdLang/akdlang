@@ -1,0 +1,27 @@
+/* POO-01: classes só com atributos públicos. Ainda não há objetos, então o
+   programa declara as classes e usa a STRUCT, que já guarda valores. */
+ENUM Turno :: MANHA, TARDE ::EENUM
+
+STRUCT Endereco ::
+    Str $VR_RUA;
+    Int $VR_NUMERO;
+::ESTRUCT
+
+CLASS Pessoa ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Int $VR_IDADE;
+    PUBLIC Endereco $VR_CASA;
+::ECLASS
+
+CLASS Curso ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Turno $VR_TURNO;
+::ECLASS
+
+Int Fcc_MAIN() ::
+    Endereco $VR_E;
+    $VR_E.$VR_RUA = "Rua das Flores";
+    $VR_E.$VR_NUMERO = 20;
+    Psh >> $VR_E.$VR_RUA >> ", " >> $VR_E.$VR_NUMERO >> ", " >> Str(TARDE) \L;
+    ret 0;
+::EFcc
