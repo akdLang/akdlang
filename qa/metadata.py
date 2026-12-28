@@ -30,7 +30,7 @@ if __name__=='__main__':
             ('NEW Aluno("Ana");', 'NEW Aluno("Ana";', 'C018'),
         ]:
             test.write_text(example.read_text().replace(original, replacement))
-            result = subprocess.run([sys.argv[1], '--metadata', str(test)], capture_output=True, text=True)
+            result = subprocess.run([sys.argv[1], '--lang', 'pt-BR', '--metadata', str(test)], capture_output=True, text=True)
             assert result.returncode == 1 and not result.stdout, result
             assert f'"id":"{diagnostic}"' in result.stderr, result
     print('Metadados conferidos')
