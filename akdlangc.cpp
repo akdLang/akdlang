@@ -1493,8 +1493,8 @@ struct Compiler: Libraries {
    return a==b||(isFback(a)&&isFback(b)&&sameSignature(fbacks[a-FBACK].sign,fbacks[b-FBACK].sign));});
  }
  // The name of a function of the program, or a parameter passed on.
- void pushFunction(Ty expected){pushFunction(fbacks[expected-FBACK].sign,"FBACK "+tyName(expected));}
- void pushFunction(const Func& want,const string& kind){
+ void pushFunction(Ty expected,vector<int>& roots){pushFunction(roots,fbacks[expected-FBACK].sign,"FBACK "+tyName(expected));}
+ void pushFunction(vector<int>& roots,const Func& want,const string& kind){
   const char* accepted="FBACK requer nome de funcao do programa ou parametro FBACK, sem parenteses";
   size_t start=p;
   const Func* f=nullptr;
@@ -1527,6 +1527,7 @@ struct Compiler: Libraries {
     // frame. Complement its address to distinguish it from user code pointers.
     int pair=reserve(2);
     a.store(pair+8);
+    roots.push_back(pair+8);
     if(target->slot>=0){
      a.emit({0x48,0x89,0xc1});virtualEntry(*target);
      a.emit({0x4c,0x89,0xd8});
@@ -1549,6 +1550,11 @@ struct Compiler: Libraries {
   if(isFback(v.ty)){a.emit({0xff,0xb5});a.u32(v.off);} // push [rbp+off]
   else{a.emit({0x48,0x8d,0x05});a.rel(tracked?variant(f->label):f->label);a.emit({0x50});} // lea rax,[function]
   if(tracked)++depth;
+ }
+ // Drop only receivers created by this call. Forwarded callbacks belong
+ // to an outer frame and can be invoked repeatedly until its call returns.
+ void releaseReceivers(const vector<int>& roots){
+  for(int off:roots){a.emit({0x48,0xc7,0x85});a.u32(off);a.u32(0);}
  }
  static Ty libraryType(char letter){
   static const string letters="I-DSHNMVCBQbycv";
@@ -1579,11 +1585,11 @@ struct Compiler: Libraries {
   const int first=depth;
   int size=0;
   bool opaque=isOpaque(libraryType(*f.ret));
-  vector<int> scalars;
+  vector<int> scalars,roots;
   for(const char* arg=f.args;*arg;arg++){
    if(arg!=f.args)need(",");
    if(is("REF"))err("REF na chamada exige parametro REF");
-   if(const Func* want=libraryCallback(*arg)){pushFunction(*want,f.name);++size;continue;}
+   if(const Func* want=libraryCallback(*arg)){pushFunction(roots,*want,f.name);++size;continue;}
    if(*arg=='i'||*arg=='d'){pushArray(arrayOf(*arg=='i'?I:D,1));size+=descriptor;continue;}
    const Ty want=libraryType(*arg);
    size_t start=p;
@@ -1605,6 +1611,7 @@ struct Compiler: Libraries {
   if(f.native){usesNative=true;numericRt(AK_NATIVE_LIB,AK_NATIVE_LIB_TAGGED);}
   else numericRt(AK_LIB,AK_LIB_TAGGED);
   if(size){a.emit({0x48,0x81,0xc4});a.u32(8*size);}
+  releaseReceivers(roots);
   return libraryType(*f.ret);
  }
  // The caller consumes the name of the parameter.
@@ -1663,6 +1670,7 @@ struct Compiler: Libraries {
  // Without arguments in the source, there are no parentheses to read.
  void userCall(const Func& f,int slot=0,bool written=true,bool direct=false){
   const auto call=[&](int size){if(f.slot<0||direct)callFunction(f,slot);else callVirtual(f,size);};
+  vector<int> roots;
   int size=0,result=0,hidden=0;
   const size_t first=f.method;
   for(Ty ty:f.args)size+=words(ty);
@@ -1685,7 +1693,7 @@ struct Compiler: Libraries {
    if(i>first)need(",");
    if(isRef(f.args[i])){pushReference(Ty(f.args[i]-REF),f.argAt[i]);continue;}
    if(is("REF"))err("REF na chamada exige parametro REF");
-   if(isFback(f.args[i])){pushFunction(f.args[i]);continue;}
+   if(isFback(f.args[i])){pushFunction(f.args[i],roots);continue;}
    if(isArray(f.args[i])){pushArray(f.args[i]);continue;}
    size_t pos=p;
    Ty x=expr();
@@ -1704,6 +1712,7 @@ struct Compiler: Libraries {
    if(isStruct(f.ty))clean(); // the marks are in the result area
    else if(f.ty!=VOID_RETURN)putTag();
   }else call(size);
+  releaseReceivers(roots);
   if(size+hidden){
    a.emit({0x48,0x81,0xc4});
    a.u32(8*(size+hidden));

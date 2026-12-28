@@ -394,6 +394,25 @@ int main(void){
   COLLECT();assert(!gc_count && !live_bytes);
  }
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
+ // The sole root is the last STATIC slot. Trace the last array cell,
+ // including a cycle and both layouts of numerical underflow marks.
+ for(unsigned flags=2;flags<=3;flags++){
+  uint64_t shape[]={1,1,0},arr[4];
+  live_roots[0]=live_roots[1]=0;
+  ak_array_new(3,5,(uintptr_t)live_roots,arr,flags);
+  Live*x=(Live*)(uintptr_t)ak_object_new((unsigned char*)shape);
+  Live*y=(Live*)(uintptr_t)ak_object_new((unsigned char*)shape);
+  x->v[0]=(uintptr_t)y;y->v[0]=(uintptr_t)x;
+  ((uint64_t*)arr[0])[14]=(uintptr_t)x;
+  if(arr[3])memset((void*)arr[3],1,15);
+  ak_static_count=8192;ak_class_statics[8191]=arr[0];
+  COLLECT();assert(gc_count==3 && y->v[0]==(uintptr_t)x);
+  ((uint64_t*)arr[0])[14]=0;
+  COLLECT();assert(gc_count==1 && !live_bytes);
+  ak_class_statics[8191]=0;ak_static_count=0;
+  COLLECT();assert(!gc_count && !array_bytes && !gc_bytes);
+ }
+ gc_finish();assert(gc_allocated==gc_freed);
  puts("PASS CLASS463 object size marks and cycles");
  // Numeric arrays: shapes, marks and the collection before an allocation that
  // only fits after the previous array is released.
