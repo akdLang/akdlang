@@ -353,6 +353,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C310 | NEW cannot instantiate INTF: {0} |
 | C311 | {0} requires a public method for {1} |
 | C312 | signature incompatible with {0} |
+| C315 | nesting above the limit of {0} levels |
 
 ## Running program and libraries
 

@@ -44,6 +44,7 @@ run declaracoes-editor node qa/test-declarations-editor.js
 run namespaces python3 qa/test-namespaces.py ./akdlangc --report "$out/namespaces"
 run namespaces-stress env AKDLANG_GC_STRESS=1 python3 qa/test-namespaces.py ./akdlangc --report "$out/namespaces-stress"
 run namespaces-editor node qa/test-namespaces-editor.js
+run aninhamento python3 qa/test-nesting.py ./akdlangc
 run regressao ./testar-regressao.sh
 run akqualy python3 qa/test-akqualy.py ./akdlangc
 run akqualy-stress env AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc

@@ -813,3 +813,4 @@ C309	INTF exige une signature de méthode publique
 C310	NEW refuse INTF : {0}
 C311	{0} exige une méthode publique pour {1}
 C312	signature incompatible avec {0}
+C315	imbrication au-delà de la limite de {0} niveaux

@@ -1782,6 +1782,7 @@ struct Compiler: Libraries {
   return ty;
  }
  Ty methodCall(const Var& v){
+  const Level level(*this);
   const bool self=t[p-1].s=="this";
   ++p;
   const string name=t[p].s;
@@ -1976,6 +1977,16 @@ struct Compiler: Libraries {
   }
  }
  bool statement=false; // the call being compiled is a whole statement
+ // The parser is recursive. Without a limit, a source with too many levels of
+ // blocks, parentheses, operators or chained calls would exhaust the stack.
+ static constexpr int NESTING_LIMIT=256;
+ int nesting=0;
+ struct Level{
+  Compiler& c;
+  explicit Level(Compiler& owner):c(owner){if(c.nesting>=NESTING_LIMIT)c.err({"aninhamento acima do limite de {0} niveis",{to_string(NESTING_LIMIT)}});++c.nesting;}
+  ~Level(){--c.nesting;}
+  Level(const Level&)=delete;Level& operator=(const Level&)=delete;
+ };
  Ty primary(){const bool statement=this->statement;this->statement=false;clean();rejectRef();
   if(classAccess()){
    size_t start=p;Ty result=staticMember(false);
@@ -2149,7 +2160,7 @@ struct Compiler: Libraries {
   directTag(v.off);
   a.store(v.off);
  }
- Ty unary(){if(take("-")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");negate(x);return x;}if(take("+")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");return x;}if(take("!")){Ty x=unary();truth(x);a.boolean(0x94);return BOOL;}return power();}
+ Ty unary(){const Level level(*this);if(take("-")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");negate(x);return x;}if(take("+")){Ty x=promoted(unary());if(!numeric(x))err("operador unario requer numero");return x;}if(take("!")){Ty x=unary();truth(x);a.boolean(0x94);return BOOL;}return power();}
  Ty binary(const string& op,Ty l,Ty r){l=promoted(l);r=promoted(r);bool cmp=op=="=="||op=="!="||op=="<"||op=="<="||op==">"||op==">=";
   if(cmp&&l==CHAR&&r==CHAR)l=r=I; // ordinal comparisons only
   if((op=="=="||op=="!=")&&isEnum(l)&&l==r)l=r=I; // identity within one ENUM
@@ -2398,15 +2409,17 @@ struct Compiler: Libraries {
   return returns;
  }
  bool block(string end){bool returns=sequence();need("::");need(end);return returns;}
+ // Each ELSE IF is one more turn, not one more level.
  bool ifbody(int end){
-  currentLine=t[p].line;Ty x=expr();need("::");int next=a.label();guard();truth(x);a.jz(next);
-  bool yes=sequence();
-  if(!take("ELSE")){need("::");need("EIF");a.mark(next);return false;}
-  a.jmp(end);a.mark(next);
-  bool no;
-  if(take("IF"))no=ifbody(end);
-  else{need("::");no=block("EIF");}
-  return yes&&no;
+  for(bool returns=true;;){
+   currentLine=t[p].line;Ty x=expr();need("::");int next=a.label();guard();truth(x);a.jz(next);
+   if(!sequence())returns=false;
+   if(!take("ELSE")){need("::");need("EIF");a.mark(next);return false;}
+   a.jmp(end);a.mark(next);
+   if(take("IF"))continue;
+   need("::");
+   return block("EIF")&&returns;
+  }
  }
  // startBase() looks ahead, so the statement can find the same error again.
  bool reported(const SourceError& e){return any_of(errors.begin(),errors.end(),[&](const SourceError& x){return x.token.module==e.token.module&&x.token.offset==e.token.offset&&x.detail==e.detail;});}
@@ -2421,7 +2434,7 @@ struct Compiler: Libraries {
   if(is("CLASS")||classAhead())classErr({"{0} antes das funcoes",{"CLASS"}});
   if(word(words))err({"{0} antes das funcoes",{is("LIVE")?"LIVE STRUCT":t[p].s}});
  }
- bool stmtImpl(){rejectDeclaration();if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
+ bool stmtImpl(){const Level level(*this);rejectDeclaration();if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
   if(is("WHILE")){int start=a.label(),end=a.label();a.mark(start);point();need("WHILE");Ty x=expr();need("::");guard();truth(x);a.jz(end);loopBody(start,end,"EWHILE");a.jmp(start);a.mark(end);return false;}
   if(take("FOR")){assignment(true);need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);loopBody(inc,end,"EFOR");a.jmp(inc);a.mark(end);return false;}
   if(take("DO")){need("::");return doLoop();}

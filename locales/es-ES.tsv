@@ -813,3 +813,4 @@ C309	INTF requiere la firma de un método público
 C310	NEW no admite INTF: {0}
 C311	{0} requiere un método público para {1}
 C312	firma incompatible con {0}
+C315	anidamiento por encima del límite de {0} niveles
