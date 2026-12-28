@@ -509,9 +509,10 @@ struct Compiler: Libraries {
   auto choice=key+"#"+to_string(count);
   return methodNames.count(choice)?choice:key;
  }
- const Func* findMethod(Ty ty,const string& name,size_t at){
+ const Func* findMethod(Ty ty,const string& name,size_t at,size_t count=SIZE_MAX){
+  if(count==SIZE_MAX)count=arity(at+1);
   for(;;ty=record(ty).base){
-   auto found=funcs.find(overload(record(ty).name+"."+name,arity(at+1)));
+   auto found=funcs.find(overload(record(ty).name+"."+name,count));
    if(found!=funcs.end()){
     if(!found->second.method)return nullptr;
     checkAccess(ty,methods.at(methodNames.at(found->first)).access,name,at);
@@ -1507,7 +1508,35 @@ struct Compiler: Libraries {
    checkAccess(owner,methods[it->second].access,name,at);
    f=&funcs.at(key);
   }else if(varToken()){
-   if(const size_t at=methodAhead())classErrAt(at,{"metodo nao pode ser passado como FBACK: {0}",{t[at].s}});
+   if(const size_t at=methodAhead()){
+    Var receiver=field(variable(varIdent()));
+    string name=t[at].s;
+    if(!isClass(receiver.ty)||p+1!=at||t[at+1].s=="(")
+     classErrAt(at,{"metodo nao pode ser passado como FBACK: {0}",{name}});
+    auto target=findMethod(receiver.ty,name,at,want.args.size());
+    if(!target)classErrAt(at,{"metodo inexistente em {0}: {1}",{record(receiver.ty).name,name}});
+    Func sign=*target;
+    sign.args.erase(sign.args.begin());
+    sign.method=false;
+    if(!sameSignature(sign,want))errAt(at,{"assinatura incompativel com {0}: esperado {1}, recebido {2}",{kind,signature(want),signature(sign)}});
+    p=at+1;
+    loadSlot(receiver);
+    int ok=a.label();
+    a.test();a.jnz(ok);strlit(name);rdi();rt(AK_METHOD_NULL);a.mark(ok);
+    // FBACK cannot escape. Keep [entry, receiver] in the caller's GC-scanned
+    // frame. Complement its address to distinguish it from user code pointers.
+    int pair=reserve(2);
+    a.store(pair+8);
+    if(target->slot>=0){
+     a.emit({0x48,0x89,0xc1});virtualEntry(*target);
+     a.emit({0x4c,0x89,0xd8});
+    }else{a.emit({0x48,0x8d,0x05});a.rel(tracked?variant(target->label):target->label);}
+    a.store(pair);
+    a.emit({0x48,0x8d,0x85});a.u32(pair);
+    a.emit({0x48,0xf7,0xd0,0x50});
+    clean();if(tracked)++depth;
+    return;
+   }
    v=variable(varIdent());
    if(isFback(v.ty))f=&fbacks[v.ty-FBACK].sign;
   }else if(!t[p].literal&&t[p].s!="Fcc_MAIN"){
@@ -1587,22 +1616,33 @@ struct Compiler: Libraries {
  }
  // slot is the offset of the FBACK parameter to call, or zero for f itself.
  void callFunction(const Func& f,int slot){
-  if(slot){a.emit({0xff,0x95});a.u32(slot);} // call [rbp+slot]
+  if(slot){
+   int plain=a.label(),done=a.label();
+   a.load(slot);a.test();a.emit({0x0f,0x89});a.rel(plain); // jns
+   a.emit({0x48,0xf7,0xd0,0xff,0x10,0x48,0x83,0xc4,8}); // call [~slot], discard extra word
+   a.jmp(done);a.mark(plain);
+   if(tracked)a.emit({0x49,0xff,0xc2}); // skip receiver mark
+   a.emit({0xff,0xd0});a.mark(done);
+  }
   else a.call(tracked?variant(f.label):f.label);
  }
  // Two words of 4 bytes for each method, going back from the descriptor: the
  // distance from the end of the word to the normal entry, and to the tracked
  // one. The object is the first argument, size words above the top.
- void callVirtual(const Func& f,int size){
+ void virtualEntry(const Func& f){
   const int at=-8*(f.slot+1)+4*tracked;
   if(tracked)for(size_t i=0;i<classes.size();i++)if(!classes[i].contract&&derives(Ty(CLASS+i),f.args[0])){
    const Func& version=funcs.at(methods[classes[i].table[f.slot]].name);
    if(!version.abstract)variant(version.label);
   }
-  a.emit({0x48,0x8b,0x8c,0x24});a.u32(8*(size-1)); // rcx=object
+
   a.emit({0x48,0x8b,0x09});                      // rcx=descriptor
   a.emit({0x4c,0x63,0x99});a.u32(at);            // r11=distance
   a.emit({0x4d,0x8d,0x9c,0x0b});a.u32(at+4);     // r11=entry
+ }
+ void callVirtual(const Func& f,int size){
+  a.emit({0x48,0x8b,0x8c,0x24});a.u32(8*(size-1)); // rcx=object
+  virtualEntry(f);
   a.emit({0x41,0xff,0xd3});
  }
  void emitTables(){
@@ -1634,6 +1674,12 @@ struct Compiler: Libraries {
    a.emit({0x48,0x8d,0x85});a.u32(result);a.emit({0x50});++hidden;
    if(f.method)a.emit({0x48,0x89,0xc8}); // rax=rcx
   }
+  if(slot){
+   int plain=a.label();
+   a.load(slot);a.test();a.emit({0x0f,0x89});a.rel(plain);
+   a.emit({0x48,0xf7,0xd0,0xff,0x70,8}); // push receiver before explicit arguments
+   a.mark(plain);clean();if(tracked)++depth;
+  }
   if(f.method){clean();a.emit({0x50});if(tracked)++depth;}
   for(size_t i=first;i<f.args.size();i++){
    if(i>first)need(",");
@@ -1650,8 +1696,8 @@ struct Compiler: Libraries {
   }
   if(written)need(")");
   if(tracked){
-   depth-=size;
-   if(!f.args.empty()||f.ty!=VOID_RETURN){
+   depth-=size+(slot!=0);
+   if(slot||!f.args.empty()||f.ty!=VOID_RETURN){
     a.emit({0x4c,0x8d,0x95});tagOffset(depth);
    }
    call(size);
