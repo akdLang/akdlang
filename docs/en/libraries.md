@@ -1,6 +1,6 @@
 # Libraries
 
-31 libraries, 638 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
+31 libraries, 655 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
 
 - [AKMATH](#akmath): Mathematics
 - [AKFILE](#akfile): Files and folders
@@ -59,6 +59,23 @@ Mathematics. [Contract and limits](../libraries/AKMATH.md) (in Portuguese).
 | `Fcc_ACOS(Double Valor)` | Double | Arc cosine in radians, from 0 to PI |
 | `Fcc_ATAN(Double Valor)` | Double | Arc tangent in radians, from -PI/2 to PI/2 |
 | `Fcc_ATAN2(Double Y, Double X)` | Double | Angle of the point (X, Y) in radians, from -PI to PI |
+| `Fcc_CBRT(Double Valor)` | Double | Real cube root, also of negative numbers |
+| `Fcc_NROOT(Double Valor, Int Ordem)` | Double | Real root of order 1 or greater. Negative numbers only with an odd order |
+| `Fcc_LOG2(Double Valor)` | Double | Base-2 logarithm |
+| `Fcc_LOGBASE(Double Valor, Double Base)` | Double | Logarithm in a positive base other than 1 |
+| `Fcc_LOG1P(Double Valor)` | Double | Natural logarithm of 1 + Valor, accurate near zero |
+| `Fcc_EXPM1(Double Valor)` | Double | Natural exponential minus 1, accurate near zero |
+| `Fcc_SIGN(Double Valor)` | Int | Sign of the value: -1, 0 or 1. NaN stops the program |
+| `Fcc_TRUNC(Double Valor)` | Double | Removes the fractional part, towards zero (Double) |
+| `Fcc_FRAC(Double Valor)` | Double | Fractional part, with the sign of the value |
+| `Fcc_HYPOT(Double A, Double B)` | Double | Hypotenuse, without intermediate overflow or underflow |
+| `Fcc_ISINF(Double Valor)` | Bool | Tells whether the value is infinite, positive or negative |
+| `Fcc_SINH(Double Valor)` | Double | Hyperbolic sine |
+| `Fcc_COSH(Double Valor)` | Double | Hyperbolic cosine |
+| `Fcc_TANH(Double Valor)` | Double | Hyperbolic tangent |
+| `Fcc_ASINH(Double Valor)` | Double | Inverse hyperbolic sine |
+| `Fcc_ACOSH(Double Valor)` | Double | Inverse hyperbolic cosine, for values from 1 |
+| `Fcc_ATANH(Double Valor)` | Double | Inverse hyperbolic tangent, from -1 to 1 |
 
 ## AKFILE
 

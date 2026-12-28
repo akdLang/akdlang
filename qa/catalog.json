@@ -5330,6 +5330,162 @@
     "description": "Ângulo do ponto (X, Y) em radianos, de -PI a PI"
   },
   {
+    "name": "Fcc_CBRT",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Raiz cúbica real, também de negativos"
+  },
+  {
+    "name": "Fcc_NROOT",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor",
+      "Int Ordem"
+    ],
+    "description": "Raiz real de ordem 1 ou maior. Negativos só com ordem ímpar"
+  },
+  {
+    "name": "Fcc_LOG2",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Logaritmo base 2"
+  },
+  {
+    "name": "Fcc_LOGBASE",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor",
+      "Double Base"
+    ],
+    "description": "Logaritmo em uma base positiva diferente de 1"
+  },
+  {
+    "name": "Fcc_LOG1P",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Logaritmo natural de 1 + Valor, preciso perto de zero"
+  },
+  {
+    "name": "Fcc_EXPM1",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Exponencial natural menos 1, precisa perto de zero"
+  },
+  {
+    "name": "Fcc_SIGN",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Sinal do valor: -1, 0 ou 1. NaN encerra o programa"
+  },
+  {
+    "name": "Fcc_TRUNC",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Remove a parte fracionária, em direção a zero (Double)"
+  },
+  {
+    "name": "Fcc_FRAC",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Parte fracionária, com o sinal do valor"
+  },
+  {
+    "name": "Fcc_HYPOT",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double A",
+      "Double B"
+    ],
+    "description": "Hipotenusa, sem overflow nem underflow intermediário"
+  },
+  {
+    "name": "Fcc_ISINF",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Informa se o valor é infinito, positivo ou negativo"
+  },
+  {
+    "name": "Fcc_SINH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Seno hiperbólico"
+  },
+  {
+    "name": "Fcc_COSH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Cosseno hiperbólico"
+  },
+  {
+    "name": "Fcc_TANH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Tangente hiperbólica"
+  },
+  {
+    "name": "Fcc_ASINH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Inversa do seno hiperbólico"
+  },
+  {
+    "name": "Fcc_ACOSH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Inversa do cosseno hiperbólico, para valores a partir de 1"
+  },
+  {
+    "name": "Fcc_ATANH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Inversa da tangente hiperbólica, de -1 a 1"
+  },
+  {
     "name": "Fcc_SUITE",
     "lib": "AKQUALY",
     "ret": "Qualy",

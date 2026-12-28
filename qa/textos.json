@@ -1084,6 +1084,142 @@
    "ja-JP": "点 (X, Y) の角度(ラジアン、-PI~PI)",
    "zh-CN": "点 (X, Y) 的角度(弧度,-PI 到 PI)"
   },
+  "Fcc_CBRT": {
+   "en-US": "Real cube root, also of negative numbers",
+   "es-ES": "Raíz cúbica real, también de negativos",
+   "fr-FR": "Racine cubique réelle, aussi des nombres négatifs",
+   "de-DE": "Reelle Kubikwurzel, auch von negativen Zahlen",
+   "ja-JP": "実数の立方根(負の数も可)",
+   "zh-CN": "实数立方根,也适用于负数"
+  },
+  "Fcc_NROOT": {
+   "en-US": "Real root of order 1 or greater. Negative numbers only with an odd order",
+   "es-ES": "Raíz real de orden 1 o mayor. Negativos solo con orden impar",
+   "fr-FR": "Racine réelle d'ordre 1 ou plus. Nombres négatifs seulement avec un ordre impair",
+   "de-DE": "Reelle Wurzel der Ordnung 1 oder höher. Negative Zahlen nur bei ungerader Ordnung",
+   "ja-JP": "1 次以上の実数の累乗根。負の数は奇数次のみ",
+   "zh-CN": "1 次或更高次的实数方根。负数仅限奇数次"
+  },
+  "Fcc_LOG2": {
+   "en-US": "Base-2 logarithm",
+   "es-ES": "Logaritmo en base 2",
+   "fr-FR": "Logarithme en base 2",
+   "de-DE": "Logarithmus zur Basis 2",
+   "ja-JP": "2 を底とする対数",
+   "zh-CN": "以 2 为底的对数"
+  },
+  "Fcc_LOGBASE": {
+   "en-US": "Logarithm in a positive base other than 1",
+   "es-ES": "Logaritmo en una base positiva distinta de 1",
+   "fr-FR": "Logarithme dans une base positive différente de 1",
+   "de-DE": "Logarithmus zu einer positiven Basis ungleich 1",
+   "ja-JP": "1 以外の正の底の対数",
+   "zh-CN": "以不等于 1 的正数为底的对数"
+  },
+  "Fcc_LOG1P": {
+   "en-US": "Natural logarithm of 1 + Valor, accurate near zero",
+   "es-ES": "Logaritmo natural de 1 + Valor, preciso cerca de cero",
+   "fr-FR": "Logarithme naturel de 1 + Valor, précis près de zéro",
+   "de-DE": "Natürlicher Logarithmus von 1 + Valor, genau nahe null",
+   "ja-JP": "1 + Valor の自然対数。ゼロ付近でも正確",
+   "zh-CN": "1 + Valor 的自然对数,在零附近保持精确"
+  },
+  "Fcc_EXPM1": {
+   "en-US": "Natural exponential minus 1, accurate near zero",
+   "es-ES": "Exponencial natural menos 1, precisa cerca de cero",
+   "fr-FR": "Exponentielle naturelle moins 1, précise près de zéro",
+   "de-DE": "Natürliche Exponentialfunktion minus 1, genau nahe null",
+   "ja-JP": "自然指数関数から 1 を引いた値。ゼロ付近でも正確",
+   "zh-CN": "自然指数减 1,在零附近保持精确"
+  },
+  "Fcc_SIGN": {
+   "en-US": "Sign of the value: -1, 0 or 1. NaN stops the program",
+   "es-ES": "Signo del valor: -1, 0 o 1. NaN termina el programa",
+   "fr-FR": "Signe de la valeur : -1, 0 ou 1. NaN arrête le programme",
+   "de-DE": "Vorzeichen des Werts: -1, 0 oder 1. NaN beendet das Programm",
+   "ja-JP": "値の符号: -1、0、1。NaN はプログラムを終了する",
+   "zh-CN": "值的符号:-1、0 或 1。NaN 会终止程序"
+  },
+  "Fcc_TRUNC": {
+   "en-US": "Removes the fractional part, towards zero (Double)",
+   "es-ES": "Quita la parte fraccionaria, hacia cero (Double)",
+   "fr-FR": "Supprime la partie fractionnaire, vers zéro (Double)",
+   "de-DE": "Entfernt den Nachkommaanteil, in Richtung null (Double)",
+   "ja-JP": "小数部分をゼロ方向に切り捨てる (Double)",
+   "zh-CN": "去掉小数部分,向零取整 (Double)"
+  },
+  "Fcc_FRAC": {
+   "en-US": "Fractional part, with the sign of the value",
+   "es-ES": "Parte fraccionaria, con el signo del valor",
+   "fr-FR": "Partie fractionnaire, avec le signe de la valeur",
+   "de-DE": "Nachkommaanteil, mit dem Vorzeichen des Werts",
+   "ja-JP": "小数部分。符号は値と同じ",
+   "zh-CN": "小数部分,符号与原值相同"
+  },
+  "Fcc_HYPOT": {
+   "en-US": "Hypotenuse, without intermediate overflow or underflow",
+   "es-ES": "Hipotenusa, sin overflow ni underflow intermedio",
+   "fr-FR": "Hypoténuse, sans dépassement intermédiaire",
+   "de-DE": "Hypotenuse, ohne Über- oder Unterlauf im Zwischenschritt",
+   "ja-JP": "斜辺の長さ。途中でオーバーフローやアンダーフローを起こさない",
+   "zh-CN": "斜边长度,中间过程不会上溢或下溢"
+  },
+  "Fcc_ISINF": {
+   "en-US": "Tells whether the value is infinite, positive or negative",
+   "es-ES": "Indica si el valor es infinito, positivo o negativo",
+   "fr-FR": "Indique si la valeur est infinie, positive ou négative",
+   "de-DE": "Gibt an, ob der Wert unendlich ist, positiv oder negativ",
+   "ja-JP": "値が正または負の無限大かどうか",
+   "zh-CN": "判断值是否为正或负无穷大"
+  },
+  "Fcc_SINH": {
+   "en-US": "Hyperbolic sine",
+   "es-ES": "Seno hiperbólico",
+   "fr-FR": "Sinus hyperbolique",
+   "de-DE": "Sinus hyperbolicus",
+   "ja-JP": "双曲線正弦",
+   "zh-CN": "双曲正弦"
+  },
+  "Fcc_COSH": {
+   "en-US": "Hyperbolic cosine",
+   "es-ES": "Coseno hiperbólico",
+   "fr-FR": "Cosinus hyperbolique",
+   "de-DE": "Kosinus hyperbolicus",
+   "ja-JP": "双曲線余弦",
+   "zh-CN": "双曲余弦"
+  },
+  "Fcc_TANH": {
+   "en-US": "Hyperbolic tangent",
+   "es-ES": "Tangente hiperbólica",
+   "fr-FR": "Tangente hyperbolique",
+   "de-DE": "Tangens hyperbolicus",
+   "ja-JP": "双曲線正接",
+   "zh-CN": "双曲正切"
+  },
+  "Fcc_ASINH": {
+   "en-US": "Inverse hyperbolic sine",
+   "es-ES": "Inversa del seno hiperbólico",
+   "fr-FR": "Réciproque du sinus hyperbolique",
+   "de-DE": "Umkehrfunktion des Sinus hyperbolicus",
+   "ja-JP": "逆双曲線正弦",
+   "zh-CN": "反双曲正弦"
+  },
+  "Fcc_ACOSH": {
+   "en-US": "Inverse hyperbolic cosine, for values from 1",
+   "es-ES": "Inversa del coseno hiperbólico, para valores desde 1",
+   "fr-FR": "Réciproque du cosinus hyperbolique, pour les valeurs à partir de 1",
+   "de-DE": "Umkehrfunktion des Kosinus hyperbolicus, für Werte ab 1",
+   "ja-JP": "逆双曲線余弦(1 以上の値)",
+   "zh-CN": "反双曲余弦,适用于不小于 1 的值"
+  },
+  "Fcc_ATANH": {
+   "en-US": "Inverse hyperbolic tangent, from -1 to 1",
+   "es-ES": "Inversa de la tangente hiperbólica, de -1 a 1",
+   "fr-FR": "Réciproque de la tangente hyperbolique, de -1 à 1",
+   "de-DE": "Umkehrfunktion des Tangens hyperbolicus, von -1 bis 1",
+   "ja-JP": "逆双曲線正接(-1 から 1)",
+   "zh-CN": "反双曲正切,范围 -1 到 1"
+  },
   "Fcc_OPEN": {
    "en-US": "File; NULL on failure; modes r (read), w (truncate and write), a (append)",
    "es-ES": "File; NULL si falla; modos r (leer), w (truncar y escribir), a (añadir)",

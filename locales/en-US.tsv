@@ -805,6 +805,7 @@ C306	native functions inside a NAMESPACE are not supported yet
 R505	object memory limit exceeded
 R506	access to an attribute of a NULL object: %.255s
 R507	method call on a NULL object: %.255s
+R508	Fcc_SIGN does not accept NaN
 C313	CLASS constructor requires PUBLIC
 C314	OVRD cannot reduce visibility: {0}
 C307	access denied to {0} member: {1}.{2}
