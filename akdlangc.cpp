@@ -1512,7 +1512,7 @@ struct Compiler: Libraries {
     Var receiver=field(variable(varIdent()));
     string name=t[at].s;
     if(!isClass(receiver.ty)||p+1!=at||t[at+1].s=="(")
-     classErrAt(at,{"metodo nao pode ser passado como FBACK: {0}",{name}});
+     classErrAt(at,{"FBACK requer metodo sem parenteses: {0}",{name}});
     auto target=findMethod(receiver.ty,name,at,want.args.size());
     if(!target)classErrAt(at,{"metodo inexistente em {0}: {1}",{record(receiver.ty).name,name}});
     Func sign=*target;

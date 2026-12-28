@@ -768,7 +768,7 @@ C272	eine CLASS erlaubt nur einen Konstruktor: {0}
 C273	doppelte CLASS-Methode: {0}
 C274	eine CLASS braucht mindestens ein Attribut, eine Methode oder einen Konstruktor
 C275	this kann nicht geändert werden
-C276	eine Methode kann nicht als FBACK übergeben werden: {0}
+C276	FBACK erfordert eine Methode ohne Klammern: {0}
 C277	ein Methodenaufruf erfordert ein Objekt einer CLASS, erhalten {0}
 C278	{0} hat keine Methode {1}
 C279	ein Methodenaufruf erfordert eine Variable oder this
