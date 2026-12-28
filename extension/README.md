@@ -24,6 +24,24 @@ build the rest of the program. `Void` uses the same type highlighting
 scope as `Int`, `Float`, `Double` and `Str`; the selected VS Code theme
 controls the actual color.
 
+## Diagnostics and Quick Fix
+
+Click the language flag in the status bar (or run **akdLang: Select Message
+Language**) to change diagnostics, hover documentation and correction titles.
+Choose **Same as the compiler** to follow the stored compiler language; the
+extension refreshes it when VS Code regains focus. English is the fallback.
+This setting does not translate source keywords.
+
+On an underlined diagnostic, press **Ctrl+.** and select an akdLang action.
+For example, the extension can correct a missing semicolon, Psh/Scn operator,
+or missing library import. It can also suggest inserting REF into a call.
+For AKD302 (duplicate or reserved function), the underline covers the function
+name, not the opening parenthesis. The explicit rename action changes only
+that declaration; review call sites yourself. If two MAIN-like functions
+exist but no actual entry point is present, an explicit entry-point action
+may be offered. These semantic actions are not applied automatically.
+The VS Code or Copilot **Fix** action is separate from akdLang Quick Fix.
+
 The compiler only runs in a trusted workspace.
 
 ## Licence

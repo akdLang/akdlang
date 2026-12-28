@@ -181,7 +181,7 @@ cases.push(
 const dobrar='Void Fcc_DOBRAR(REF Int $VR_X) :: $VR_X=$VR_X*2; ::EFcc\n';
 cases.push(
  ['REF valid',dobrar+program('Int $VR_A=5; Fcc_DOBRAR(REF $VR_A); Psh >> "ação" >> $VR_A;'),null],
- ['REF missing in call',dobrar+program('Int $VR_A; Psh >> "ação 😀"; Fcc_DOBRAR($VR_A);'),'AKD315','$VR_A'],
+ ['REF missing in call',dobrar+program('Int $VR_A; Psh >> "ação 😀"; Fcc_DOBRAR($VR_A);'),'AKD315','$VR_A','REF '],
  ['REF literal',dobrar+program('Fcc_DOBRAR(REF 5);'),'AKD315','5'],
  ['REF local variable',program('Int $VR_A; REF Int $VR_B=$VR_A;'),'AKD315','REF'],
  ['REF array parameter','Void Fcc_F(REF Int $VR_X[]) :: ::EFcc\n'+program(''),'AKD315','['],

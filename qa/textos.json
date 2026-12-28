@@ -929,6 +929,36 @@
    "de-DE": "Deklarieren Sie CLASS-Mitglieder mit PUBLIC, PRIVATE oder PROTECTED. Konstruktoren erfordern PUBLIC. Verwenden Sie für externe Zugriffe eine öffentliche Methode.",
    "ja-JP": "CLASS のメンバーには PUBLIC、PRIVATE、PROTECTED を指定します。コンストラクタには PUBLIC が必要です。外部からは公開メソッドを使用します。",
    "zh-CN": "CLASS 成员使用 PUBLIC、PRIVATE 或 PROTECTED。构造函数需要 PUBLIC。外部访问请使用公共方法。"
+  },
+  "Renomear apenas esta declaracao para {0}": {
+   "id": "E094",
+   "en-US": "Rename this declaration only to {0}",
+   "pt-BR": "Renomear apenas esta declaração para {0}",
+   "es-ES": "Renombrar solo esta declaración a {0}",
+   "fr-FR": "Renommer uniquement cette déclaration en {0}",
+   "de-DE": "Nur diese Deklaration in {0} umbenennen",
+   "ja-JP": "この宣言のみ {0} に変更",
+   "zh-CN": "仅将此声明重命名为 {0}"
+  },
+  "Inserir REF no argumento": {
+   "id": "E095",
+   "en-US": "Insert REF at the argument",
+   "pt-BR": "Inserir REF no argumento",
+   "es-ES": "Insertar REF en el argumento",
+   "fr-FR": "Insérer REF devant l’argument",
+   "de-DE": "REF vor das Argument einfügen",
+   "ja-JP": "引数に REF を追加",
+   "zh-CN": "在参数前插入 REF"
+  },
+  "Usar Fcc_MAIN como ponto de entrada": {
+   "id": "E096",
+   "en-US": "Use Fcc_MAIN as the entry point",
+   "pt-BR": "Usar Fcc_MAIN como ponto de entrada",
+   "es-ES": "Usar Fcc_MAIN como punto de entrada",
+   "fr-FR": "Utiliser Fcc_MAIN comme point d’entrée",
+   "de-DE": "Fcc_MAIN als Einstiegspunkt verwenden",
+   "ja-JP": "Fcc_MAIN をエントリーポイントにする",
+   "zh-CN": "使用 Fcc_MAIN 作为入口点"
   }
  },
  "functions": {
