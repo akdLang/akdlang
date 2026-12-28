@@ -2,55 +2,55 @@
 
 # akdLang Standard Edition 0.1-alpha.6.1 — gerenciamento de memória
 
-**akdLang — Academic Knowledge Development Language** · Antes chamada Akade. [O que mudou no nome](RENOMEACAO.md) · [CORE-003 · Byte](CORE-003-BYTE.md). Após reconstruir com `./build.sh`, use `Byte $VR_B = Byte(255);`. A promoção aritmética produz Int e a construção verifica o intervalo 0 a 255. [Exemplo executável](../examples/byte-default.akdl) · [Matriz de compatibilidade](testes/byte-matriz.tsv).
+**akdLang — Academic Knowledge Development Language** · Antes chamada Akade. [O que mudou no nome](RENOMEACAO.md) · [CORE-003 · Byte](CORE-003-BYTE.md). Após reconstruir com `./build.sh`, use `Byte $VR_B = Byte(255);`. A promoção aritmética produz Int e a construção verifica o intervalo 0 a 255. [Exemplo executável](../examples/byte-default.akdl) · [Matriz de compatibilidade](tests/byte-matriz.tsv).
 
-[CORE-003 · Char](CORE-003-CHAR.md) · [Exemplo de leitura UTF-8 nativa](../examples/char-eco.akdl) · [Evidências](testes/char.md)
+[CORE-003 · Char](CORE-003-CHAR.md) · [Exemplo de leitura UTF-8 nativa](../examples/char-eco.akdl) · [Evidências](tests/char.md)
 
-[CORE-003 · VOID](CORE-003-VOID.md) · [Exemplo de procedimento](../examples/void-echo.akdl) · [Validação](testes/void.md)\n
+[CORE-003 · VOID](CORE-003-VOID.md) · [Exemplo de procedimento](../examples/void-echo.akdl) · [Validação](tests/void.md)\n
 
-[Sprint 02 · Comentários de bloco, CONST e ENUM](SPRINT-02.md) · [Exemplo](../examples/const-enum.akdl) · [Validação](testes/constenum.md)
+[Sprint 02 · Comentários de bloco, CONST e ENUM](SPRINT-02.md) · [Exemplo](../examples/const-enum.akdl) · [Validação](tests/constenum.md)
 
-[Sprint 02 · Conversões explícitas](SPRINT-02.md#conversões) · [Exemplo](../examples/conversoes.akdl) · [Validação](testes/conversions.md)
+[Sprint 02 · Conversões explícitas](SPRINT-02.md#conversões) · [Exemplo](../examples/conversoes.akdl) · [Validação](tests/conversions.md)
 
-[STRUCT](STRUCT.md) · [Exemplo](../examples/struct.akdl) · [Validação](testes/struct.md) · [LIVE STRUCT](LIVE-STRUCT.md) · [Exemplo](../examples/live-struct.akdl) · [Validação](testes/live-struct.md)
+[STRUCT](STRUCT.md) · [Exemplo](../examples/struct.akdl) · [Validação](tests/struct.md) · [LIVE STRUCT](LIVE-STRUCT.md) · [Exemplo](../examples/live-struct.akdl) · [Validação](tests/live-struct.md)
 
-[Sprint 03 · DO/WHILE, SWITCH, BREAK e CONTINUE](SPRINT-03.md) · [Exemplo](../examples/controle-fluxo.akdl) · [Validação](testes/controlflow.md)
+[Sprint 03 · DO/WHILE, SWITCH, BREAK e CONTINUE](SPRINT-03.md) · [Exemplo](../examples/controle-fluxo.akdl) · [Validação](tests/controlflow.md)
 
-[Sprint 04 · ASSERT](SPRINT-04.md) · [Exemplo](../examples/assert.akdl) · [Validação](testes/assert.md)
+[Sprint 04 · ASSERT](SPRINT-04.md) · [Exemplo](../examples/assert.akdl) · [Validação](tests/assert.md)
 
-[Sprint 06 · Arrays dinâmicos e de duas dimensões](SPRINT-06.md) · [Exemplo](../examples/arrays-dinamicos.akdl) · [Validação](testes/arrays.md)
+[Sprint 06 · Arrays dinâmicos e de duas dimensões](SPRINT-06.md) · [Exemplo](../examples/arrays-dinamicos.akdl) · [Validação](tests/arrays.md)
 
-[Sprint 07 · REF](SPRINT-07.md) · [Exemplo](../examples/ref.akdl) · [Validação](testes/ref.md) · [FBACK](SPRINT-07.md#fback) · [Exemplo](../examples/fback.akdl) · [Validação](testes/fback.md)
+[Sprint 07 · REF](SPRINT-07.md) · [Exemplo](../examples/ref.akdl) · [Validação](tests/ref.md) · [FBACK](SPRINT-07.md#fback) · [Exemplo](../examples/fback.akdl) · [Validação](tests/fback.md)
 
-[Sprint 08 · IMPORT](SPRINT-08.md) · [Exemplo](../examples/import.akdl) · [Validação](testes/import.md) · [LIB e IMPORT_LIB](SPRINT-08.md#lib-e-import_lib) · [Exemplo](../examples/biblioteca.akdl) · [Validação](testes/lib.md) · [Bibliotecas .so](SPRINT-08.md#bibliotecas-compiladas) · [Exemplo](../examples/nativa.akdl) · [Validação](testes/nativa.md)
+[Sprint 08 · IMPORT](SPRINT-08.md) · [Exemplo](../examples/import.akdl) · [Validação](tests/import.md) · [LIB e IMPORT_LIB](SPRINT-08.md#lib-e-import_lib) · [Exemplo](../examples/biblioteca.akdl) · [Validação](tests/lib.md) · [Bibliotecas .so](SPRINT-08.md#bibliotecas-compiladas) · [Exemplo](../examples/nativa.akdl) · [Validação](tests/nativa.md)
 
-[Sprint 09 · Expansão do ecossistema](SPRINT-09.md) · [30 bibliotecas, com contrato, funções e exemplo](bibliotecas/README.md)
+[Sprint 09 · Expansão do ecossistema](SPRINT-09.md) · [30 bibliotecas, com contrato, funções e exemplo](libraries/README.md)
 
-[CORE-004 · Literais hexadecimais e binários](CORE-004-O4.md) · [Exemplo](../examples/literals.akdl) · [Validação](testes/literals.md)
+[CORE-004 · Literais hexadecimais e binários](CORE-004-O4.md) · [Exemplo](../examples/literals.akdl) · [Validação](tests/literals.md)
 
-[CORE-004 · Atribuições compostas](CORE-004-O3.md) · [Exemplo](../examples/compound.akdl) · [Validação](testes/compound.md)
+[CORE-004 · Atribuições compostas](CORE-004-O3.md) · [Exemplo](../examples/compound.akdl) · [Validação](tests/compound.md)
 
-[CORE-003 · DEFINITION](CORE-003-DEFINITION.md) · [Exemplo de aliases](../examples/definition.akdl) · [Validação](testes/definition.md)
+[CORE-003 · DEFINITION](CORE-003-DEFINITION.md) · [Exemplo de aliases](../examples/definition.akdl) · [Validação](tests/definition.md)
 
-[CORE-003 · NULL](CORE-003-NULL.md) · [Exemplo com File](../examples/null-file.akdl) · [Validação](testes/null.md)
+[CORE-003 · NULL](CORE-003-NULL.md) · [Exemplo com File](../examples/null-file.akdl) · [Validação](tests/null.md)
 
 
 Versão experimental para Linux x86-64. Compilador AOT, código de máquina próprio, runtime estático. Não há dependência de Python, GCC, GDB ou GMP instalado para compilar/executar programas com o binário distribuído. Não use em produção.
 Desenvolvimento da Alpha 7 — [AKFLUX, API e relatório de validação](../AKFLUX.md).
-Use `Fcc_INTERPLIN(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação linear sem extrapolação](../AKFLUX.md#interpolação-linear). [Exemplo](../examples/interplin.akdl) · [Validação](testes/interplin.md).
+Use `Fcc_INTERPLIN(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação linear sem extrapolação](../AKFLUX.md#interpolação-linear). [Exemplo](../examples/interplin.akdl) · [Validação](tests/interplin.md).
 
-Use `Fcc_LAGRANGE(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação polinomial](../AKFLUX.md#interpolação-polinomial-de-lagrange). [Exemplo](../examples/lagrange.akdl) · [Validação](testes/lagrange.md).
+Use `Fcc_LAGRANGE(X,Y,XQ)` com `CALL_LIB AKFLUX;` para [interpolação polinomial](../AKFLUX.md#interpolação-polinomial-de-lagrange). [Exemplo](../examples/lagrange.akdl) · [Validação](tests/lagrange.md).
 Veja também [AKSOLVER — Newton-Raphson, bisseção, secante, Gauss, Gauss-Jordan, decomposição LU, Jacobi e Gauss-Seidel](../AKSOLVER.md).
-Para resolver F(X) = 0, consulte [Fcc_NEWTONSYSTEM e o contrato Vector(Vector)](../AKSOLVER.md#sistemas-não-lineares), o [programa executável](../examples/nonlinear-system.akdl) e o [relatório com medições](testes/newton-system.md).
-Para resolver sistemas iterativamente, veja [Fcc_JACOBI e os critérios de convergência](../AKSOLVER.md#jacobi), o [exemplo](../examples/jacobi.akdl) e o [benchmark](testes/jacobi.md).
-Para usar imediatamente os valores recém-calculados, consulte [Fcc_GAUSSSEIDEL](../AKSOLVER.md#gauss-seidel), o [exemplo sequencial](../examples/gauss-seidel.akdl) e a [comparação dos seis métodos](testes/gauss-seidel.md).
-Com `CALL_LIB AKSOLVER;`, use `Fcc_GAUSSJORDAN(A,b)` para solução única, `Fcc_RREF(A)` para forma reduzida e `Fcc_RANK(A)` para posto numérico. [Exemplo executável](../examples/gauss-jordan.akdl) · [Precisão e desempenho](testes/gauss-jordan.md).
-Para vários vetores com a mesma matriz, use `Fcc_LU` uma vez, reutilize os fatores em `Fcc_LUSOLVE` e consulte `Fcc_LUDET`. [Contrato da LU](../AKSOLVER.md#decomposição-lu) · [Exemplo](../examples/lu.akdl) · [Medições](testes/lu.md).
+Para resolver F(X) = 0, consulte [Fcc_NEWTONSYSTEM e o contrato Vector(Vector)](../AKSOLVER.md#sistemas-não-lineares), o [programa executável](../examples/nonlinear-system.akdl) e o [relatório com medições](tests/newton-system.md).
+Para resolver sistemas iterativamente, veja [Fcc_JACOBI e os critérios de convergência](../AKSOLVER.md#jacobi), o [exemplo](../examples/jacobi.akdl) e o [benchmark](tests/jacobi.md).
+Para usar imediatamente os valores recém-calculados, consulte [Fcc_GAUSSSEIDEL](../AKSOLVER.md#gauss-seidel), o [exemplo sequencial](../examples/gauss-seidel.akdl) e a [comparação dos seis métodos](tests/gauss-seidel.md).
+Com `CALL_LIB AKSOLVER;`, use `Fcc_GAUSSJORDAN(A,b)` para solução única, `Fcc_RREF(A)` para forma reduzida e `Fcc_RANK(A)` para posto numérico. [Exemplo executável](../examples/gauss-jordan.akdl) · [Precisão e desempenho](tests/gauss-jordan.md).
+Para vários vetores com a mesma matriz, use `Fcc_LU` uma vez, reutilize os fatores em `Fcc_LUSOLVE` e consulte `Fcc_LUDET`. [Contrato da LU](../AKSOLVER.md#decomposição-lu) · [Exemplo](../examples/lu.akdl) · [Medições](tests/lu.md).
 Use `Fcc_SECANT("Fcc_F", 0, 2, 1e-12, 100)` com duas estimativas distintas. Veja o [exemplo executável](../examples/secant.akdl).
 
 [Política de contribuição e garantia de qualidade](../CONTRIBUTING.md)
 
-[Catálogo de testes por cenário](testes/README.md) · [Critérios de aceite para novas funcionalidades](testes/aceite.md)
+[Catálogo de testes por cenário](tests/README.md) · [Critérios de aceite para novas funcionalidades](tests/aceite.md)
 
 ## Uso
 
@@ -250,7 +250,7 @@ Int Fcc_MAIN () ::
   retornos fazem conversões implícitas; converter para Int trunca em direção a zero
   e encerra com código 2 se o valor for não finito ou estiver fora do intervalo.
 - Variáveis escalares e arrays numéricos legados `$VR_`; Matrix e Vector `$VT_` (sufixo em maiúsculas); funções `Fcc_`, parâmetros e retornos numéricos; `Int Fcc_MAIN()`
-- O prefixo `Fcc_` é exclusivo da linguagem e não pode ser repetido no início do nome da função. Depois dele e de eventuais `_` extras, a primeira parte, até o próximo `_`, não pode ser `Fcc` nem `EFcc`, em maiúsculas ou minúsculas. `Fcc_Fcc`, `Fcc_FCC_X`, `Fcc_EFcc` e `Fcc__Fcc` são rejeitados. `Fcc_SOMAR` e `Fcc_MeuFcc` são aceitos. [Validação](testes/nomes.md)
+- O prefixo `Fcc_` é exclusivo da linguagem e não pode ser repetido no início do nome da função. Depois dele e de eventuais `_` extras, a primeira parte, até o próximo `_`, não pode ser `Fcc` nem `EFcc`, em maiúsculas ou minúsculas. `Fcc_Fcc`, `Fcc_FCC_X`, `Fcc_EFcc` e `Fcc__Fcc` são rejeitados. `Fcc_SOMAR` e `Fcc_MeuFcc` são aceitos. [Validação](tests/nomes.md)
   obrigatório. Escopo de variáveis por função; slots inicializados com zero.
 - `+ - * / % ^`; `%` apenas Int. Divisão Int trunca para zero; use `4.0 / 3.0`
   para obter resultado fracionário. `^` é potência, associa à direita, tem

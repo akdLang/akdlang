@@ -1,0 +1,147 @@
+// Calculadora financeira. O dinheiro é calculado em centavos exatos, com
+// BigRat, e arredondado só ao fim de cada parcela.
+//   financeira juros VALOR TAXA_POR_CENTO MESES
+//   financeira price VALOR TAXA_POR_CENTO MESES
+//   financeira sac VALOR TAXA_POR_CENTO MESES
+//   financeira tir FLUXO0 FLUXO1 [FLUXO2 ...]
+CALL_LIB AKSYS;
+CALL_LIB AKMAG;
+CALL_LIB AKCONVERT;
+CALL_LIB AKFORMAT;
+CALL_LIB AKSTR;
+
+// Um decimal simples, como 1234.56, aceito por BIGRAT.
+Bool Fcc_VALOR(Str $VR_S) ::
+    ret Fcc_CANDOUBLE($VR_S) && Fcc_STRFIND(Fcc_LOWER($VR_S), "e", 0) < 0;
+::EFcc
+
+// Arredonda para centavos, com meio centavo para cima, como é usual em
+// contratos. BIGDECIMAL levaria o meio para o par. O valor nunca é negativo.
+BigRat Fcc_CENTAVOS(BigRat $VR_X) ::
+    BigRat $VR_C = Fcc_RATADD(Fcc_RATMUL($VR_X, Fcc_BIGRAT("100")), Fcc_BIGRAT("0.5"));
+    ret Fcc_RATFROM(Fcc_BIGQUOT(Fcc_RATNUM($VR_C), Fcc_RATDEN($VR_C)), Fcc_BIGINT("100"));
+::EFcc
+
+Str Fcc_DINHEIRO(BigRat $VR_X) ::
+    Str $VR_S = Fcc_BIGDECIMAL(Fcc_RATMUL(Fcc_CENTAVOS($VR_X), Fcc_BIGRAT("100")), 0);
+    ret Fcc_FMTMONEY(Fcc_PARSEINT($VR_S, 10), "R$ ", ",", ".");
+::EFcc
+
+BigRat Fcc_POTENCIA(BigRat $VR_X, Int $VR_N) ::
+    BigRat $VR_P = Fcc_BIGRAT("1");
+    Int $VR_I;
+    FOR $VR_I = 0; $VR_I < $VR_N; $VR_I++ ::
+        $VR_P = Fcc_RATMUL($VR_P, $VR_X);
+    ::EFOR
+    ret $VR_P;
+::EFcc
+
+Void Fcc_PARCELA(Int $VR_MES, BigRat $VR_PAGO, BigRat $VR_JUROS, BigRat $VR_SALDO) ::
+    Psh >> Fcc_PADLEFT(Str($VR_MES), 3, " ") >> Fcc_PADLEFT(Fcc_DINHEIRO($VR_PAGO), 16, " ") >> Fcc_PADLEFT(Fcc_DINHEIRO($VR_JUROS), 14, " ") >> Fcc_PADLEFT(Fcc_DINHEIRO($VR_SALDO), 16, " ") \L;
+::EFcc
+
+// A última parcela quita o saldo, então os centavos sempre fecham.
+Void Fcc_TABELA(Bool $VR_PRICE, BigRat $VR_VALOR, BigRat $VR_I, Int $VR_N) ::
+    BigRat $VR_UM = Fcc_BIGRAT("1");
+    BigRat $VR_MESES = Fcc_BIGRAT(Str($VR_N));
+    BigRat $VR_SALDO = $VR_VALOR;
+    BigRat $VR_TOTAL = Fcc_BIGRAT("0");
+    BigRat $VR_FIXA = Fcc_CENTAVOS(Fcc_RATDIV($VR_VALOR, $VR_MESES));
+    IF $VR_PRICE && Fcc_RATCMP($VR_I, Fcc_BIGRAT("0")) != 0 ::
+        BigRat $VR_F = Fcc_POTENCIA(Fcc_RATADD($VR_UM, $VR_I), $VR_N);
+        $VR_FIXA = Fcc_CENTAVOS(Fcc_RATDIV(Fcc_RATMUL(Fcc_RATMUL($VR_VALOR, $VR_I), $VR_F), Fcc_RATSUB($VR_F, $VR_UM)));
+    ::EIF
+    Psh >> "mes         parcela         juros           saldo" \L;
+    Int $VR_K;
+    FOR $VR_K = 1; $VR_K <= $VR_N; $VR_K++ ::
+        BigRat $VR_JUROS = Fcc_CENTAVOS(Fcc_RATMUL($VR_SALDO, $VR_I));
+        BigRat $VR_PAGO = $VR_FIXA;
+        IF !$VR_PRICE ::
+            $VR_PAGO = Fcc_RATADD($VR_FIXA, $VR_JUROS);
+        ::EIF
+        IF $VR_K == $VR_N ::
+            $VR_PAGO = Fcc_RATADD($VR_SALDO, $VR_JUROS);
+        ::EIF
+        $VR_SALDO = Fcc_RATSUB(Fcc_RATADD($VR_SALDO, $VR_JUROS), $VR_PAGO);
+        $VR_TOTAL = Fcc_RATADD($VR_TOTAL, $VR_PAGO);
+        Fcc_PARCELA($VR_K, $VR_PAGO, $VR_JUROS, $VR_SALDO);
+    ::EFOR
+    Psh >> "Total pago: " >> Fcc_DINHEIRO($VR_TOTAL) >> ", juros: " >> Fcc_DINHEIRO(Fcc_RATSUB($VR_TOTAL, $VR_VALOR)) \L;
+::EFcc
+
+// Valor presente dos fluxos dados na linha de comando.
+Double Fcc_VPL(Double $VR_I) ::
+    Double $VR_V = 0;
+    Int $VR_K;
+    FOR $VR_K = Fcc_ARGCOUNT() - 1; $VR_K >= 1; $VR_K-- ::
+        $VR_V = $VR_V/(1 + $VR_I) + Double(Fcc_ARG($VR_K));
+    ::EFOR
+    ret $VR_V;
+::EFcc
+
+Int Fcc_TIR() ::
+    Int $VR_K;
+    Bool $VR_ENTRA = FALSE;
+    Bool $VR_SAI = FALSE;
+    FOR $VR_K = 1; $VR_K < Fcc_ARGCOUNT(); $VR_K++ ::
+        IF !Fcc_VALOR(Fcc_ARG($VR_K)) ::
+            Psh >> "Valor invalido: " >> Fcc_ARG($VR_K) \L;
+            ret 1;
+        ::EIF
+        $VR_ENTRA = $VR_ENTRA || Double(Fcc_ARG($VR_K)) > 0;
+        $VR_SAI = $VR_SAI || Double(Fcc_ARG($VR_K)) < 0;
+    ::EFOR
+    IF !$VR_ENTRA || !$VR_SAI ::
+        Psh >> "A TIR precisa de entradas e de saidas" \L;
+        ret 1;
+    ::EIF
+    Double $VR_A = -0.99;
+    Double $VR_B = 10;
+    IF Fcc_VPL($VR_A)*Fcc_VPL($VR_B) > 0 ::
+        Psh >> "Nao ha TIR unica entre -99% e 1000%" \L;
+        ret 1;
+    ::EIF
+    FOR $VR_K = 0; $VR_K < 200; $VR_K++ ::
+        Double $VR_M = ($VR_A + $VR_B)/2;
+        IF Fcc_VPL($VR_A)*Fcc_VPL($VR_M) <= 0 ::
+            $VR_B = $VR_M;
+        ELSE ::
+            $VR_A = $VR_M;
+        ::EIF
+    ::EFOR
+    Psh >> "TIR: " >> Fcc_FMTPERCENT(($VR_A + $VR_B)/2, 4) >> " por periodo" \L;
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Int $VR_N = Fcc_ARGCOUNT();
+    Str $VR_ACAO = "";
+    IF $VR_N > 0 ::
+        $VR_ACAO = Fcc_ARG(0);
+    ::EIF
+    IF $VR_ACAO == "tir" && $VR_N >= 3 ::
+        ret Fcc_TIR();
+    ::EIF
+    IF $VR_N != 4 || ($VR_ACAO != "juros" && $VR_ACAO != "price" && $VR_ACAO != "sac") ::
+        Psh >> "Uso: financeira juros|price|sac VALOR TAXA_POR_CENTO MESES, ou financeira tir FLUXO0 FLUXO1 ..." \L;
+        ret 1;
+    ::EIF
+    IF !Fcc_VALOR(Fcc_ARG(1)) || !Fcc_VALOR(Fcc_ARG(2)) || !Fcc_CANINT(Fcc_ARG(3), 10) ::
+        Psh >> "Valor, taxa e meses devem ser numeros, como 1234.56" \L;
+        ret 1;
+    ::EIF
+    BigRat $VR_VALOR = Fcc_CENTAVOS(Fcc_BIGRAT(Fcc_ARG(1)));
+    BigRat $VR_I = Fcc_RATDIV(Fcc_BIGRAT(Fcc_ARG(2)), Fcc_BIGRAT("100"));
+    Int $VR_MESES = Fcc_PARSEINT(Fcc_ARG(3), 10);
+    IF Fcc_RATCMP($VR_VALOR, Fcc_BIGRAT("0")) <= 0 || Fcc_RATCMP($VR_VALOR, Fcc_BIGRAT("1000000000000")) > 0 || Fcc_RATCMP($VR_I, Fcc_BIGRAT("0")) < 0 || Fcc_RATCMP($VR_I, Fcc_BIGRAT("1")) > 0 || $VR_MESES < 1 || $VR_MESES > 480 ::
+        Psh >> "Use valor positivo, taxa de 0 a 100 e de 1 a 480 meses" \L;
+        ret 1;
+    ::EIF
+    IF $VR_ACAO == "juros" ::
+        BigRat $VR_TOTAL = Fcc_RATMUL($VR_VALOR, Fcc_POTENCIA(Fcc_RATADD(Fcc_BIGRAT("1"), $VR_I), $VR_MESES));
+        Psh >> "Montante: " >> Fcc_DINHEIRO($VR_TOTAL) >> ", juros: " >> Fcc_DINHEIRO(Fcc_RATSUB($VR_TOTAL, $VR_VALOR)) \L;
+        ret 0;
+    ::EIF
+    Fcc_TABELA($VR_ACAO == "price", $VR_VALOR, $VR_I, $VR_MESES);
+    ret 0;
+::EFcc

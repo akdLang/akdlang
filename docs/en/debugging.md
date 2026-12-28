@@ -1,6 +1,6 @@
 # Debugging and the VS Code extension
 
-Install the VSIX matching your compiler; for the alpha.2 candidate, obtain it alongside the Debian package from the [installation guide](install.md). It can also be built with `extensao/empacotar.sh`:
+Install the VSIX matching your compiler; for the alpha.2 candidate, obtain it alongside the Debian package from the [installation guide](install.md). It can also be built with `extension/empacotar.sh`:
 
 ```bash
 code --install-extension akdlang-0.9.102.vsix

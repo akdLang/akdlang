@@ -111,7 +111,7 @@ def register(case):
     check(397, 'execucao-depois-do-modulo', main('Psh >> 1/(Fcc_DIV(6,3)-2);'), div, '', '/case.akdl:3'+zero, 2)
     check(397, 'execucao-antes-do-modulo', main('Psh >> Fcc_DIV(1/0,1);'), div, '', '/case.akdl:3'+zero, 2)
     check(397, 'execucao-entre-modulos', main('Psh >> Fcc_U();', 'IMPORT "b.akdl";\n'), {'b.akdl': 'IMPORT "util.akdl";\nInt Fcc_U() ::\n Int $VR_X=Fcc_DIV(6,3);\n ret 1/($VR_X-2);\n::EFcc\n', **div}, '', '/b.akdl:4'+zero, 2)
-    check(397, 'execucao-assert', main('Fcc_U(0);'), {'util.akdl': 'VOID Fcc_U(Int $VR_X) ::\n ASSERT $VR_X, "positivo";\n::EFcc\n'}, '', '/util.akdl:2: ', 2)
+    check(397, 'execucao-assert', main('Fcc_U(0);'), {'util.akdl': 'Void Fcc_U(Int $VR_X) ::\n ASSERT $VR_X, "positivo";\n::EFcc\n'}, '', '/util.akdl:2: ', 2)
     solver = 'CALL_LIB AKSOLVER;\nCALL_LIB AKFLUX;\nIMPORT "util.akdl";\n'
     root = {'util.akdl': 'Double Fcc_Q(Double $VR_X) :: ret $VR_X*$VR_X-4; ::EFcc\nDouble Fcc_K(Double $VR_X) :: ret 1; ::EFcc\nDouble Fcc_Z(Double $VR_X) ::\n ret 1/(Int($VR_X)-Int($VR_X));\n::EFcc\n'}
     check(397, 'execucao-calculo-depois-do-callback', main('\nPsh >> Fcc_NEWTON(Fcc_K,3,1e-12,50);', solver), root, '', '/case.akdl:6: ', 2)
@@ -127,7 +127,7 @@ def register(case):
     check(398, 'biblioteca-nao-chega-ao-modulo', main(use, lib+'IMPORT "util.akdl";\n'), {'util.akdl': 'Int Fcc_U() :: ret Int(Fcc_SQRT(9)); ::EFcc\n'}, error='util.akdl: linha 1: '+needs, rc=1)
     check(398, 'biblioteca-volta-depois-do-import', main('Psh >> Fcc_SQRT(9) >> Fcc_U();', lib+'IMPORT "util.akdl";\n'), util, '37')
     singular = 'Matrix $VT_A[2][2]={{1,1},{1,1}}; Vector $VT_B[2]={1,2}; Vector $VT_X=Fcc_SOLVE($VT_A,$VT_B);'
-    check(398, 'solve-do-modulo-nao-muda', main('Fcc_U();', 'CALL_LIB AKTRIX;\nIMPORT "util.akdl";\n'), {'util.akdl': f'CALL_LIB AKSOLVER;\nVOID Fcc_U() ::\n {singular}\n::EFcc\n'}, '', '/util.akdl:3: AKSOLVER: matriz singular, sistema incompativel', 2)
+    check(398, 'solve-do-modulo-nao-muda', main('Fcc_U();', 'CALL_LIB AKTRIX;\nIMPORT "util.akdl";\n'), {'util.akdl': f'CALL_LIB AKSOLVER;\nVoid Fcc_U() ::\n {singular}\n::EFcc\n'}, '', '/util.akdl:3: AKSOLVER: matriz singular, sistema incompativel', 2)
     own = 'Double Fcc_SQRT(Double $VR_X) :: ret 42; ::EFcc\n'
     clash = 'nome importado conflita com CALL_LIB deste arquivo: '
     check(398, 'funcao-com-nome-de-biblioteca', main('Psh >> Fcc_SQRT(9);'), {'util.akdl': own}, '42')
@@ -136,8 +136,8 @@ def register(case):
     check(398, 'rejeita-conflito-com-biblioteca-depois', main('', 'IMPORT "util.akdl";\n'+lib), {'util.akdl': own}, error=f'erro: linha 1: {clash}Fcc_SQRT', rc=1)
     check(398, 'sem-conflito-se-nao-importa', main('Psh >> Fcc_U() >> Fcc_SQRT(9);', lib+'IMPORT "util.akdl";\n'), {'util.akdl': 'IMPORT "b.akdl";\nInt Fcc_U() :: ret Int(Fcc_SQRT(9)); ::EFcc\n', 'b.akdl': own}, '423')
     check(398, 'fcc-len-de-modulo-nao-visivel', main('Int $VR_A[3]; Psh >> Fcc_LEN($VR_A) >> Fcc_U();'), {'util.akdl': f('U', 'Fcc_LEN()', 'IMPORT "b.akdl";\n'), 'b.akdl': f('LEN', 9)}, '39')
-    chain = {'util.akdl': 'IMPORT "c.akdl";\nP Fcc_U() :: P $VR_P; $VR_P.$VR_X=4; ret $VR_P; ::EFcc\nCor Fcc_COR() :: ret VERDE; ::EFcc\nVOID Fcc_G(Acao $VR_F) :: $VR_F(); ::EFcc\nInt Fcc_P(P $VR_P) :: ret $VR_P.$VR_X; ::EFcc\nVOID Fcc_R(REF Int $VR_N) :: ::EFcc\n',
-             'c.akdl': 'STRUCT P :: Int $VR_X; ::ESTRUCT\nENUM Cor :: AZUL, VERDE ::EENUM\nFBACK VOID Acao();\nDEFINITION Idade = Int;\nInt Fcc_C() :: ret 5; ::EFcc\nVOID Fcc_V() :: ::EFcc\nDouble Fcc_D(Double $VR_X) :: ret 1; ::EFcc\nVector Fcc_S(Vector $VT_X) :: ret $VT_X; ::EFcc\n'}
+    chain = {'util.akdl': 'IMPORT "c.akdl";\nP Fcc_U() :: P $VR_P; $VR_P.$VR_X=4; ret $VR_P; ::EFcc\nCor Fcc_COR() :: ret VERDE; ::EFcc\nVoid Fcc_G(Acao $VR_F) :: $VR_F(); ::EFcc\nInt Fcc_P(P $VR_P) :: ret $VR_P.$VR_X; ::EFcc\nVoid Fcc_R(REF Int $VR_N) :: ::EFcc\n',
+             'c.akdl': 'STRUCT P :: Int $VR_X; ::ESTRUCT\nENUM Cor :: AZUL, VERDE ::EENUM\nFBACK Void Acao();\nDEFINITION Idade = Int;\nInt Fcc_C() :: ret 5; ::EFcc\nVoid Fcc_V() :: ::EFcc\nDouble Fcc_D(Double $VR_X) :: ret 1; ::EFcc\nVector Fcc_S(Vector $VT_X) :: ret $VT_X; ::EFcc\n'}
     hint = ' esta em c.akdl; importe "c.akdl"'
     for key, body, name in [
         ('funcao', 'Psh >> Fcc_C();', 'Fcc_C'), ('procedimento', 'Fcc_V();', 'Fcc_V'), ('funcao-como-argumento', 'Fcc_G(Fcc_V);', 'Fcc_V'), ('struct', 'P $VR_P;', 'P'), ('definition', 'Idade $VR_I;', 'Idade'),
@@ -156,8 +156,8 @@ def register(case):
 
     # Every declaration at the top of a file crosses.
     for key, decl, body, expected in [
-        ('funcao', f('X', 6), 'Psh >> Fcc_X();', '6'), ('procedimento', 'VOID Fcc_X() :: Psh >> "oi"; ::EFcc\n', 'Fcc_X();', 'oi'),
-        ('ref-e-array', 'VOID Fcc_X(REF Int $VR_A, Int $VR_V[]) :: $VR_A=3; $VR_V[1]=4; ::EFcc\n', 'Int $VR_A; Int $VR_V[2]; Fcc_X(REF $VR_A,$VR_V); Psh >> $VR_A >> $VR_V[1];', '34'),
+        ('funcao', f('X', 6), 'Psh >> Fcc_X();', '6'), ('procedimento', 'Void Fcc_X() :: Psh >> "oi"; ::EFcc\n', 'Fcc_X();', 'oi'),
+        ('ref-e-array', 'Void Fcc_X(REF Int $VR_A, Int $VR_V[]) :: $VR_A=3; $VR_V[1]=4; ::EFcc\n', 'Int $VR_A; Int $VR_V[2]; Fcc_X(REF $VR_A,$VR_V); Psh >> $VR_A >> $VR_V[1];', '34'),
         ('enum', kinds['enum'].replace('N :', 'N, M :'), 'Nome $VR_E=M; CONST Nome $VR_K=N; SWITCH $VR_E :: CASE N :: Psh >> "n"; ::ECASE CASE M :: Psh >> Str($VR_E) >> Str($VR_K); ::ECASE ::ESWITCH', 'MN'),
         ('struct', kinds['struct'], 'Nome $VR_S; $VR_S.$VR_X=8; Psh >> $VR_S.$VR_X;', '8'), ('live-struct', 'LIVE STRUCT Nome :: Int $VR_X; Nome $VR_P; ::ESTRUCT\n', 'Nome $VR_S; Nome $VR_T; $VR_S.$VR_P=$VR_T; $VR_T.$VR_X=8; Psh >> $VR_S.$VR_P.$VR_X;', '8'),
         ('fback', 'FBACK Int Nome(Int $VR_X);\nInt Fcc_AP(Nome $VR_F) :: ret $VR_F(4); ::EFcc\nInt Fcc_DOBRO(Int $VR_X) :: ret 2*$VR_X; ::EFcc\n', 'Psh >> Fcc_AP(Fcc_DOBRO) >> Fcc_AP(Fcc_TRIPLO);', '812'),

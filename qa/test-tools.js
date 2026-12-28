@@ -101,12 +101,12 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('Char symbols completion and native debug preview');
  await req('disconnect');
  adapter.dispose();
- const voidSource='VOID Fcc_LOG(Char $VR_C) :: Psh >> $VR_C; ret; ::EFcc';
+ const voidSource='Void Fcc_LOG(Char $VR_C) :: Psh >> $VR_C; ret; ::EFcc';
  const voidSymbols=symbols(voidSource,voidSource.indexOf('Psh'));
- assert.equal(voidSymbols.functions.find(f=>f.name==='Fcc_LOG').type,'VOID');
+ assert.equal(voidSymbols.functions.find(f=>f.name==='Fcc_LOG').type,'Void');
  assert.equal(voidSymbols.variables.find(v=>v.name==='$VR_C').type,'Char');
  const voidDoc=document(voidSource);
- assert.ok(providers.completion.provideCompletionItems(voidDoc,voidDoc.positionAt(0)).some(x=>x.label==='VOID'));
+ assert.ok(providers.completion.provideCompletionItems(voidDoc,voidDoc.positionAt(0)).some(x=>x.label==='Void'));
  pass('VOID function signature and completion');
  const aliasSource='// DEFINITION Fake = Str;\nDEFINITION Size = Int;\nDEFINITION Count = Size;\nCount Fcc_INC(Size $VR_X) :: Count $VR_Y=$VR_X+1; ret $VR_Y; ::EFcc\nInt Fcc_MAIN() :: Psh >> Fcc_INC(1); ret 0; ::EFcc';
  const where=aliasSource.indexOf('ret $VR_Y');
@@ -186,10 +186,12 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  for(const label of ['CLASS','PUBLIC','::ECLASS','Pessoa','Casa','$VR_C'])assert.ok(providers.completion.provideCompletionItems(classDoc,classEnd).some(x=>x.label===label),label);
  assert.ok(providers.hover.provideHover(classDoc,classDoc.positionAt(classSource.indexOf('Pessoa')+1)).contents.value.includes('CLASS Pessoa'));
  pass('CLASS symbols completion and hover');
- execFileSync('python3',[path.join(__dirname,'../extensao/gerar.py'),path.join(tmp,'extensao')]);
- const grammar=JSON.parse(await fs.readFile(path.join(tmp,'extensao/syntaxes/akdlang.tmLanguage.json'),'utf8')).patterns;
+ execFileSync('python3',[path.join(__dirname,'../extension/gerar.py'),path.join(tmp,'extension')]);
+ const grammar=JSON.parse(await fs.readFile(path.join(tmp,'extension/syntaxes/akdlang.tmLanguage.json'),'utf8')).patterns;
  const scope=text=>grammar.find(x=>x.match&&new RegExp(x.match).test(text)).name;
  assert.deepEqual(['CLASS','PUBLIC','::ECLASS','STRUCT','::ESTRUCT'].map(scope),['storage.modifier.akdlang','storage.modifier.akdlang','keyword.control.block.akdlang','storage.modifier.akdlang','keyword.control.block.akdlang']);
+ assert.equal(scope('Void'),'storage.type.akdlang');
+ assert.ok(!grammar.some(x=>x.match&&new RegExp(x.match).test('VOID')&&x.name==='storage.type.akdlang'));
  pass('CLASS syntax highlighting');
  assert.equal(scope('NEW'),'storage.modifier.akdlang');
  pass('OBJECT NEW syntax highlighting');
@@ -348,7 +350,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  assert.ok(messages.some(m=>m.event==='exited'&&m.body.exitCode===2));
  pass('ASSERT failure linked in run and debug');
  adapter.dispose();
- const arraySource='Int Fcc_MAIN() ::\n Int $VR_N=2; Int $VR_A[$VR_N]={3,4}; Double $VR_M[3][4]={{0.5}};\n Int $VR_B[2]={5,6};\n Fcc_F($VR_A,$VR_M);\n ret 0;\n::EFcc\nVOID Fcc_F(Int $VR_X[], Double $VR_Y[][]) ::\n Int $VR_Z[1+0];\n $VR_X[0]=1;\n::EFcc\n';
+ const arraySource='Int Fcc_MAIN() ::\n Int $VR_N=2; Int $VR_A[$VR_N]={3,4}; Double $VR_M[3][4]={{0.5}};\n Int $VR_B[2]={5,6};\n Fcc_F($VR_A,$VR_M);\n ret 0;\n::EFcc\nVoid Fcc_F(Int $VR_X[], Double $VR_Y[][]) ::\n Int $VR_Z[1+0];\n $VR_X[0]=1;\n::EFcc\n';
  assert.deepEqual(symbols(arraySource,arraySource.indexOf(' $VR_X[0]')).variables.map(v=>[v.name,v.type]),[['$VR_X','Int'],['$VR_Y','Double'],['$VR_Z','Int']]);
  const arrayPath=path.join(tmp,'array.akdl');
  await fs.writeFile(arrayPath,arraySource);
@@ -369,7 +371,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  await req('disconnect');
  adapter.dispose();
  // A REF parameter shows the value of the argument, before and after a change.
- const refSource='STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT\nInt Fcc_MAIN() ::\n P $VR_P; $VR_P.$VR_Y=4; Str $VR_S="a"; Double $VR_V[2]={0.5,1.5};\n Fcc_F(REF $VR_P, REF $VR_S, REF $VR_V[1]);\n ret 0;\n::EFcc\nVOID Fcc_F(REF P $VR_A, REF Str $VR_B, REF Double $VR_C) ::\n $VR_A.$VR_Y=5; $VR_B="b"; $VR_C=2.5;\n ret;\n::EFcc\n';
+ const refSource='STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT\nInt Fcc_MAIN() ::\n P $VR_P; $VR_P.$VR_Y=4; Str $VR_S="a"; Double $VR_V[2]={0.5,1.5};\n Fcc_F(REF $VR_P, REF $VR_S, REF $VR_V[1]);\n ret 0;\n::EFcc\nVoid Fcc_F(REF P $VR_A, REF Str $VR_B, REF Double $VR_C) ::\n $VR_A.$VR_Y=5; $VR_B="b"; $VR_C=2.5;\n ret;\n::EFcc\n';
  assert.deepEqual(symbols(refSource,refSource.indexOf(' $VR_A.')).variables.map(v=>[v.name,v.type]),[['$VR_A','P'],['$VR_B','Str'],['$VR_C','Double']]);
  const refPath=path.join(tmp,'ref.akdl');
  await fs.writeFile(refPath,refSource);
@@ -490,7 +492,7 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
 function checkSolverCatalog() {
- // The functions of bibliotecas/*.def come after the 119 written by hand.
+ // The functions of libraries/*.def come after the 119 written by hand.
  execFileSync('python3',[path.join(__dirname,'catalogo.py'),'--check']);
  checkBaseCatalog(catalog.slice(0,119));
 }

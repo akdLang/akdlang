@@ -6,7 +6,7 @@ def register(case):
         case('CLASS523', name, source=header+'\nInt Fcc_MAIN() :: '+body+' ret 0; ::EFcc\n',
              expected=output, err=error, rc=rc, compile_error=rc==1)
 
-    case('CLASS523','escala',source=(Path(__file__).resolve().parents[1]/'examples/poo/callback.akdl').read_text(),expected='42\n')
+    case('CLASS523','escala',source=(Path(__file__).resolve().parents[1]/'examples/oop/callback.akdl').read_text(),expected='42\n')
     base = '''FBACK Int Leitor();
 INTF Valor :: Int Fcc_V(); ::EINTF
 CLASS A IMPL Valor ::

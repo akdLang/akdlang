@@ -23,7 +23,7 @@
 #include <limits.h>
 #include "char_utf8.h"
 #include "idioma.h"
-#include "idiomas/runtime-mensagens.h"
+#include "locales/runtime-mensagens.h"
 #define ENTRY 0x10000000UL
 static double d(uint64_t x){double v;memcpy(&v,&x,8);return v;}
 static uint64_t bits(double v){uint64_t x;memcpy(&x,&v,8);return x;}
@@ -1863,4 +1863,4 @@ uint64_t ak_lagrange(uint64_t x,uint64_t y,uint64_t q){
  return out.value;
 }
 
-#include "bibliotecas/bibliotecas.c"
+#include "libraries/bibliotecas.c"

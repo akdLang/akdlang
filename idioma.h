@@ -1,7 +1,7 @@
 /* Language of the messages, shared by the compiler and by the runtime that is
    embedded in every program. The text written in the source code is the
    technical reference: AKDLANG_LANG=C shows it, and the tests check it. The
-   translations are in idiomas/, and idiomas/gerar.py writes them in the
+   translations are in locales/, and locales/gerar.py writes them in the
    headers *-mensagens.h. Nothing here changes what a program computes. */
 #ifndef AK_IDIOMA_H
 #define AK_IDIOMA_H

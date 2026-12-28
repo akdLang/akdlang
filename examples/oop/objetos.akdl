@@ -1,0 +1,35 @@
+/* POO-02: NEW cria o objeto, e a variável guarda a referência a ele. */
+CLASS Pessoa ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Int $VR_IDADE;
+    PUBLIC Pessoa $VR_AMIGO;
+::ECLASS
+
+Void Fcc_ANIVERSARIO(Pessoa $VR_P) ::
+    $VR_P.$VR_IDADE++;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Pessoa $VR_ANA = NEW Pessoa();
+    Pessoa $VR_BIA = NEW Pessoa();
+    $VR_ANA.$VR_NOME = "Ana";
+    $VR_ANA.$VR_IDADE = 29;
+    $VR_BIA.$VR_NOME = "Bia";
+
+    // A segunda variável indica o mesmo objeto. Nada é copiado.
+    Pessoa $VR_OUTRA = $VR_ANA;
+    Fcc_ANIVERSARIO($VR_OUTRA);
+    Psh >> $VR_ANA.$VR_IDADE >> " " >> $VR_BIA.$VR_IDADE >> " " >> ($VR_ANA == $VR_OUTRA) >> " " >> ($VR_ANA == $VR_BIA) \L;
+
+    // Um atributo do tipo da classe começa em NULL. O coletor recolhe ciclos.
+    IF $VR_BIA.$VR_AMIGO == NULL ::
+        $VR_BIA.$VR_AMIGO = $VR_ANA;
+        $VR_ANA.$VR_AMIGO = $VR_BIA;
+    ::EIF
+    Psh >> $VR_ANA.$VR_AMIGO.$VR_NOME >> " e " >> $VR_BIA.$VR_AMIGO.$VR_NOME \L;
+
+    // Uma declaração sem valor não cria objeto.
+    Pessoa $VR_NINGUEM;
+    Psh >> ($VR_NINGUEM == NULL) \L;
+    ret 0;
+::EFcc

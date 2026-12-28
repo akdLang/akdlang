@@ -18,7 +18,7 @@ LIVE STRUCT Satelite ::
     Planeta $VR_ORBITA;
 ::ESTRUCT
 
-VOID Fcc_MOVE(Particula $VR_P, Double $VR_DX) ::
+Void Fcc_MOVE(Particula $VR_P, Double $VR_DX) ::
     $VR_P.$VR_X += $VR_DX;
 ::EFcc
 

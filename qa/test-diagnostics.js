@@ -119,14 +119,14 @@ cases.push(
  ['METHOD valid',conta+program(nova+'Psh >> $VR_C.Fcc_N(); $VR_C.Fcc_N();'),null],
  ['METHOD unknown',conta+program(nova+'Psh >> "ação" >> $VR_C.Fcc_X();'),'AKD318','Fcc_X'],
  ['METHOD without PUBLIC',conta.replace('PUBLIC Int Fcc_N','Int Fcc_N')+program(''),'AKD318','Fcc_N'],
- ['METHOD repeated',conta.replace('PUBLIC Int $VR_N;','PUBLIC Int $VR_N; PUBLIC VOID Fcc_N() :: ::EFcc')+program(''),'AKD318','Fcc_N'],
+ ['METHOD repeated',conta.replace('PUBLIC Int $VR_N;','PUBLIC Int $VR_N; PUBLIC Void Fcc_N() :: ::EFcc')+program(''),'AKD318','Fcc_N'],
  ['METHOD of NEW',conta+program('Psh >> NEW Conta(1).Fcc_N();'),null],
  ['METHOD of an Int',conta+program('Int $VR_I; $VR_I.Fcc_N();'),'AKD318','Fcc_N'],
- ['METHOD as FBACK','FBACK Int Acao();\n'+conta+'VOID Fcc_F(Acao $VR_F) :: ::EFcc\n'+program(nova+'Fcc_F($VR_C.Fcc_N());'),'AKD316','Fcc_N'],
+ ['METHOD as FBACK','FBACK Int Acao();\n'+conta+'Void Fcc_F(Acao $VR_F) :: ::EFcc\n'+program(nova+'Fcc_F($VR_C.Fcc_N());'),'AKD316','Fcc_N'],
  ['METHOD this in a function',conta+program('Psh >> "ação"; this.$VR_N=1;'),'AKD318','this'],
  ['METHOD this assigned',conta.replace('this.$VR_N=$VR_X','this=NULL')+program(''),'AKD318','this'],
  ['METHOD this spelling',conta.replace('ret this','ret THIS')+program(''),'AKD318','THIS'],
- ['METHOD constructor with a type',conta.replace('PUBLIC Conta(','PUBLIC VOID Conta(')+program(''),'AKD318','Conta'],
+ ['METHOD constructor with a type',conta.replace('PUBLIC Conta(','PUBLIC Void Conta(')+program(''),'AKD318','Conta'],
  ['METHOD argument type',conta+program('Conta $VR_C = NEW Conta("ação");'),'AKD304','"ação"'],
  ['METHOD body semicolon',conta.replace('ret this.$VR_N;','ret this.$VR_N')+program(''),'AKD201','',';'],
 );
@@ -137,7 +137,7 @@ cases.push(
  ['INHERIT base declared later','CLASS B EXTENDS C :: ::ECLASS\nCLASS C :: PUBLIC Int $VR_N; ::ECLASS\n'+program(''),'AKD318','C'],
  ['INHERIT two bases',filha.replace('EXTENDS Conta','EXTENDS Conta, Conta')+program(''),'AKD318',','],
  ['INHERIT repeated attribute',filha.replace('PUBLIC Int $VR_M;','PUBLIC Int $VR_M; PUBLIC Str $VR_N;')+program(''),'AKD318','$VR_N'],
- ['INHERIT repeated method',filha.replace('PUBLIC Int $VR_M;','PUBLIC Int $VR_M; PUBLIC VOID Fcc_N() :: ::EFcc')+program(''),'AKD318','Fcc_N'],
+ ['INHERIT repeated method',filha.replace('PUBLIC Int $VR_M;','PUBLIC Int $VR_M; PUBLIC Void Fcc_N() :: ::EFcc')+program(''),'AKD318','Fcc_N'],
  ['INHERIT without SUPER',filha.replace('SUPER(1); ','')+program(''),'AKD318','Filha'],
  ['INHERIT late SUPER',filha.replace('SUPER(1); this.$VR_M=2;','this.$VR_M=2; SUPER(1);')+program(''),'AKD318','SUPER'],
  ['INHERIT SUPER in a function',conta+program('Psh >> "ação"; SUPER(1);'),'AKD318','SUPER'],
@@ -146,12 +146,12 @@ cases.push(
  ['INHERIT ancestor to derived',filha+program('Conta $VR_C; Filha $VR_F = $VR_C;'),'AKD304','$VR_C'],
  ['INHERIT SUPER argument type',filha.replace('SUPER(1)','SUPER("ação")')+program(''),'AKD304','"ação"'],
 );
-const forma='ABSTRACT CLASS Forma ::\n PUBLIC ABSTRACT Int Fcc_AREA(); /* ação 😀 */ PUBLIC VIRT Int Fcc_LADOS() :: ret 0; ::EFcc\n PUBLIC VOID Fcc_C() :: ::EFcc\n::ECLASS\n';
+const forma='ABSTRACT CLASS Forma ::\n PUBLIC ABSTRACT Int Fcc_AREA(); /* ação 😀 */ PUBLIC VIRT Int Fcc_LADOS() :: ret 0; ::EFcc\n PUBLIC Void Fcc_C() :: ::EFcc\n::ECLASS\n';
 const quadrado=forma+'CLASS Quadrado EXTENDS Forma :: /* ação 😀 */ PUBLIC OVRD Int Fcc_AREA() :: ret 1; ::EFcc PUBLIC OVRD FINAL Int Fcc_LADOS() :: ret SUPER.Fcc_LADOS()+4; ::EFcc\n::ECLASS\n';
 cases.push(
  ['VIRTUAL valid',quadrado+program('Forma $VR_F = NEW Quadrado(); Psh >> $VR_F.Fcc_LADOS();'),null],
  ['VIRTUAL without OVRD',quadrado.replace('OVRD Int Fcc_AREA','Int Fcc_AREA')+program(''),'AKD318','Fcc_AREA'],
- ['VIRTUAL repeated common method',quadrado.replace('OVRD Int Fcc_AREA','VOID Fcc_C')+program(''),'AKD318','Fcc_C'],
+ ['VIRTUAL repeated common method',quadrado.replace('OVRD Int Fcc_AREA','Void Fcc_C')+program(''),'AKD318','Fcc_C'],
  ['VIRTUAL OVRD without a base method',quadrado.replace('OVRD Int Fcc_AREA','OVRD Int Fcc_ARAE')+program(''),'AKD318','Fcc_ARAE'],
  ['VIRTUAL signature',quadrado.replace('OVRD Int Fcc_AREA()','OVRD Int Fcc_AREA(Int $VR_X)')+program(''),'AKD318','Fcc_AREA'],
  ['VIRTUAL FINAL method',quadrado+'CLASS B EXTENDS Quadrado :: /* ação */ PUBLIC OVRD Int Fcc_LADOS() :: ret 1; ::EFcc ::ECLASS\n'+program(''),'AKD318','Fcc_LADOS'],
@@ -168,23 +168,23 @@ cases.push(
  ['VIRTUAL SUPER attribute',quadrado.replace('SUPER.Fcc_LADOS()','SUPER.$VR_X')+program(''),'AKD318','$VR_X'],
  ['VIRTUAL spelling',quadrado.replace('OVRD FINAL','OVERRIDE FINAL')+program(''),'AKD318','OVERRIDE'],
 );
-const recebe='VOID Fcc_F(Int $VR_X[]) :: ::EFcc\n';
+const recebe='Void Fcc_F(Int $VR_X[]) :: ::EFcc\n';
 cases.push(
  ['ARRAY valid',recebe+program('Int $VR_N=2; Int $VR_A[$VR_N]; Double $VR_M[3][4]; Fcc_F($VR_A); Psh >> "ação" >> Fcc_LEN($VR_M);'),null],
  ['ARRAY size type',program('Psh >> "ação 😀"; Int $VR_A[2.5];'),'AKD305','2.5'],
  ['ARRAY three dimensions',program('Int $VR_A[2][2][2];'),'AKD305','['],
  ['ARRAY extra index',program('Int $VR_A[1+1]; Psh >> $VR_A[0][1];'),'AKD305','['],
- ['ARRAY sized parameter','VOID Fcc_F(Int $VR_X[2]) :: ::EFcc\n'+program(''),'AKD305','2'],
+ ['ARRAY sized parameter','Void Fcc_F(Int $VR_X[2]) :: ::EFcc\n'+program(''),'AKD305','2'],
  ['ARRAY element argument',recebe+program('Fcc_F(1);'),'AKD304','1'],
  ['ARRAY argument type',recebe+program('Double $VR_D[2]; Fcc_F($VR_D);'),'AKD304','$VR_D'],
 );
-const dobrar='VOID Fcc_DOBRAR(REF Int $VR_X) :: $VR_X=$VR_X*2; ::EFcc\n';
+const dobrar='Void Fcc_DOBRAR(REF Int $VR_X) :: $VR_X=$VR_X*2; ::EFcc\n';
 cases.push(
  ['REF valid',dobrar+program('Int $VR_A=5; Fcc_DOBRAR(REF $VR_A); Psh >> "ação" >> $VR_A;'),null],
  ['REF missing in call',dobrar+program('Int $VR_A; Psh >> "ação 😀"; Fcc_DOBRAR($VR_A);'),'AKD315','$VR_A'],
  ['REF literal',dobrar+program('Fcc_DOBRAR(REF 5);'),'AKD315','5'],
  ['REF local variable',program('Int $VR_A; REF Int $VR_B=$VR_A;'),'AKD315','REF'],
- ['REF array parameter','VOID Fcc_F(REF Int $VR_X[]) :: ::EFcc\n'+program(''),'AKD315','['],
+ ['REF array parameter','Void Fcc_F(REF Int $VR_X[]) :: ::EFcc\n'+program(''),'AKD315','['],
  ['REF constant',dobrar+program('CONST Int $VR_K=5; Fcc_DOBRAR(REF $VR_K);'),'AKD311','$VR_K'],
  ['REF argument type',dobrar+program('Double $VR_D; Fcc_DOBRAR(REF $VR_D);'),'AKD304','$VR_D'],
 );

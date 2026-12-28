@@ -1,5 +1,5 @@
 """CLASS with PUBLIC attributes (POO-01). The cases that POO-02 changed keep
-their names, and docs/testes/poo-02.md lists them. Expected values are derived from the
+their names, and docs/tests/poo-02.md lists them. Expected values are derived from the
 approved rules, not from the compiler output.
   classes.py FOLDER   writes the programs of one file, for the simulated failures"""
 from pathlib import Path
@@ -91,13 +91,13 @@ def register(case):
     # The text "CLASS" declares nothing: these errors are those of a program without CLASS.
     check(449, 'texto-class-em-expressao', '', 'erro: linha 4: expressao numerica esperada (encontrado: ;)', body='Psh >> "CLASS";\nInt $VR_A = ;')
     check(449, 'texto-class-em-instrucao', '', 'erro: linha 4: instrucao nao suportada (encontrado: ;)', body='Psh >> "CLASS";\n;')
-    check(449, 'texto-class-em-parametro', 'VOID Fcc_F(;) :: Psh >> "CLASS"; ::EFcc', 'erro: linha 1: tipo esperado (encontrado: ;)')
+    check(449, 'texto-class-em-parametro', 'Void Fcc_F(;) :: Psh >> "CLASS"; ::EFcc', 'erro: linha 1: tipo esperado (encontrado: ;)')
     # Where a name is expected, the error is about the prefix, as in a program without CLASS.
     for word in ['Class', 'Public', 'FINAL', 'Pessoa']:
         check(449, 'sem-prefixo-'+word, pessoa, f'erro: linha 6: identificador esperado: $VR_ (encontrado: {word})', body=f'Int {word} = 1;')
     check(449, 'sem-prefixo-em-funcao', 'Int NEW() :: ret 1; ::EFcc', 'erro: linha 1: identificador esperado: Fcc_ (encontrado: NEW)')
     # A word that is free and that the program declared is not refused.
-    final = 'ENUM Estado :: FINAL, INICIO ::EENUM\nVOID Fcc_F(REF Int $VR_A) :: ::EFcc'
+    final = 'ENUM Estado :: FINAL, INICIO ::EENUM\nVoid Fcc_F(REF Int $VR_A) :: ::EFcc'
     for key, body, message in [
         ('case', 'SWITCH 1 :: CASE FINAL :: ::ECASE ::ESWITCH', 'CASE requer constante Int'),
         ('scn', 'Scn << FINAL;', 'identificador esperado: $VR_'), ('instrucao', 'FINAL;', 'instrucao nao suportada'),
@@ -133,14 +133,14 @@ def register(case):
         ('nome-em-instrucao', pessoa.replace('Pessoa', 'Outra')+'\n', 'Outra.$VR_NOME="a";', 7, 'atributo inexistente em Outra: $VR_NOME'),
         ('this-em-instrucao', pessoa, 'this.$VR_NOME="a";', 6, outside),
         ('this-em-scn', pessoa, 'Scn << this.$VR_NOME;', 6, outside),
-        ('this-em-ref', pessoa+'\nVOID Fcc_F(REF Int $VR_A) :: ::EFcc', 'Fcc_F(REF this.$VR_IDADE);', 7, outside),
+        ('this-em-ref', pessoa+'\nVoid Fcc_F(REF Int $VR_A) :: ::EFcc', 'Fcc_F(REF this.$VR_IDADE);', 7, outside),
         ('nome-em-case', pessoa, 'SWITCH 1 :: CASE Pessoa :: ::ECASE ::ESWITCH', 6, value),
         ('nome-em-case-char', pessoa, "SWITCH 'a' :: CASE Pessoa :: ::ECASE ::ESWITCH", 6, value),
         ('nome-em-case-enum', cor+pessoa, 'SWITCH AZUL :: CASE Pessoa :: ::ECASE ::ESWITCH', 7, value),
         ('definition-antes-da-classe', 'DEFINITION Gente = Pessoa;\n'+pessoa, '', 1, 'CLASS precisa ser declarada antes deste uso: Pessoa'),
         ('this-em-expressao', pessoa, 'Psh >> this.$VR_NOME;', 6, outside),
-        ('parametro', pessoa+'\nVOID Fcc_F(Pessoa $VR_P) :: ::EFcc', '', 5, None),
-        ('parametro-ref', pessoa+'\nVOID Fcc_F(REF Pessoa $VR_P) :: ::EFcc', '', 5, None),
+        ('parametro', pessoa+'\nVoid Fcc_F(Pessoa $VR_P) :: ::EFcc', '', 5, None),
+        ('parametro-ref', pessoa+'\nVoid Fcc_F(REF Pessoa $VR_P) :: ::EFcc', '', 5, None),
         ('retorno', pessoa+'\nPessoa Fcc_F() :: ::EFcc', '', 5, 'erro: linha 5: retorno Pessoa obrigatorio em todos os caminhos'),
         ('fback', pessoa+'\nFBACK Pessoa Acao();', '', 5, None),
         ('definition', pessoa+'\nDEFINITION Gente = Pessoa;', '', 5, None),
@@ -148,15 +148,15 @@ def register(case):
         ('atributo', pessoa+'\nCLASS X :: PUBLIC Pessoa $VR_P; ::ECLASS', '', 5, None),
         ('atributo-do-proprio-tipo', 'CLASS Pessoa ::\n PUBLIC Pessoa $VR_P; ::ECLASS', '', 2, None),
         ('atributo-de-classe-posterior', 'CLASS X ::\n PUBLIC Pessoa $VR_P; ::ECLASS\n'+pessoa, '', 2, None),
-        ('metodo', 'CLASS X ::\n PUBLIC VOID Fcc_EXIBIR() :: ::EFcc\n::ECLASS', '', 2, None),
+        ('metodo', 'CLASS X ::\n PUBLIC Void Fcc_EXIBIR() :: ::EFcc\n::ECLASS', '', 2, None),
         ('metodo-com-tipo', 'CLASS X ::\n PUBLIC Int $VR_A;\n PUBLIC Int Fcc_SOMAR() :: ret 1; ::EFcc\n::ECLASS', '', 3, None),
-        ('metodo-sem-modificador', 'CLASS X ::\n PUBLIC Int $VR_A;\n VOID Fcc_EXIBIR() :: Psh >> "ECLASS"; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: Fcc_EXIBIR'),
+        ('metodo-sem-modificador', 'CLASS X ::\n PUBLIC Int $VR_A;\n Void Fcc_EXIBIR() :: Psh >> "ECLASS"; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: Fcc_EXIBIR'),
         ('construtor', 'CLASS X ::\n PUBLIC X(Int $VR_A) :: ::EFcc\n::ECLASS', '', 2, None),
         ('constructor', 'CLASS X ::\n PUBLIC CONSTRUCTOR() :: ::EFcc\n::ECLASS', '', 2, 'CONSTRUCTOR'+later),
         ('private', 'CLASS X ::\n PRIVATE Int $VR_A;\n::ECLASS', '', 2, None),
-        ('metodo-privado', 'CLASS X ::\n PRIVATE VOID Fcc_VALIDAR() :: ::EFcc\n::ECLASS', '', 2, None),
-        ('protected', 'CLASS X ::\n PROTECTED VOID Fcc_ATUALIZAR() :: ::EFcc\n::ECLASS', '', 2, None),
-        *[('public-'+word.lower(), f'CLASS X ::\n PUBLIC {word} VOID Fcc_EXECUTAR() :: ::EFcc\n::ECLASS', '', 2, message) for word, message in [('STATIC', None), ('VIRTUAL', 'grafia invalida: VIRTUAL; use VIRT'), ('ABSTRACT', 'metodo ABSTRACT exige ABSTRACT CLASS: Fcc_EXECUTAR'), ('OVERRIDE', 'grafia invalida: OVERRIDE; use OVRD'), ('FINAL', 'FINAL em metodo exige OVRD: Fcc_EXECUTAR')]],
+        ('metodo-privado', 'CLASS X ::\n PRIVATE Void Fcc_VALIDAR() :: ::EFcc\n::ECLASS', '', 2, None),
+        ('protected', 'CLASS X ::\n PROTECTED Void Fcc_ATUALIZAR() :: ::EFcc\n::ECLASS', '', 2, None),
+        *[('public-'+word.lower(), f'CLASS X ::\n PUBLIC {word} Void Fcc_EXECUTAR() :: ::EFcc\n::ECLASS', '', 2, message) for word, message in [('STATIC', None), ('VIRTUAL', 'grafia invalida: VIRTUAL; use VIRT'), ('ABSTRACT', 'metodo ABSTRACT exige ABSTRACT CLASS: Fcc_EXECUTAR'), ('OVERRIDE', 'grafia invalida: OVERRIDE; use OVRD'), ('FINAL', 'FINAL em metodo exige OVRD: Fcc_EXECUTAR')]],
         ('heranca', pessoa+'\nCLASS Aluno EXTENDS Pessoa :: PUBLIC Int $VR_N; ::ECLASS', '', 5, None),
         ('implements', 'CLASS Aluno IMPLEMENTS Gente :: PUBLIC Int $VR_N; ::ECLASS', '', 1, 'IMPLEMENTS'+later),
         ('interface', 'INTERFACE Gente :: ::EINTERFACE', '', 1, 'INTERFACE'+later),
@@ -178,7 +178,7 @@ def register(case):
             check(451, 'modulo-anterior-a-'+key, module+text, twice+'util.akdl:1 e case.akdl:2', files={'util.akdl': nome})
     check(451, 'repetida-entre-modulos', 'IMPORT "a.akdl";\nIMPORT "b.akdl";\n', at(1, twice+'a.akdl:1 e b.akdl:1', 'b.akdl'), files={'a.akdl': nome, 'b.akdl': nome})
     check(451, 'nao-importada-diretamente', module, 'linha 4: Nome esta em c.akdl; importe "c.akdl"', body='Nome $VR_N;', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': nome})
-    check(451, 'texto-class-em-modulo-indireto', module+'Int Fcc_G(;) :: ::EFcc', 'erro: linha 2: tipo esperado (encontrado: ;)', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': 'VOID Fcc_C() :: Psh >> "CLASS"; ::EFcc\n'})
+    check(451, 'texto-class-em-modulo-indireto', module+'Int Fcc_G(;) :: ::EFcc', 'erro: linha 2: tipo esperado (encontrado: ;)', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': 'Void Fcc_C() :: Psh >> "CLASS"; ::EFcc\n'})
     check(451, 'variavel-de-classe-importada', module, body='Nome $VR_N;', files={'util.akdl': nome})
     check(451, 'erro-no-modulo', module, at(4, 'acesso negado a membro PRIVATE: Nome.$VR_Y'), body='Nome $VR_N=NEW Nome(); Psh >> $VR_N.$VR_Y;', files={'util.akdl': 'CLASS Nome ::\n PUBLIC Int $VR_X;\n PRIVATE Int $VR_Y;\n::ECLASS\n'})
     # The next file does not close the CLASS of this one.

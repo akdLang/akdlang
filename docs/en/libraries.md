@@ -36,7 +36,7 @@
 
 ## AKMATH
 
-Mathematics. [Contract and limits](../bibliotecas/AKMATH.md) (in Portuguese).
+Mathematics. [Contract and limits](../libraries/AKMATH.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -62,7 +62,7 @@ Mathematics. [Contract and limits](../bibliotecas/AKMATH.md) (in Portuguese).
 
 ## AKFILE
 
-Files and folders. [Contract and limits](../bibliotecas/AKFILE.md) (in Portuguese).
+Files and folders. [Contract and limits](../libraries/AKFILE.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -97,7 +97,7 @@ Files and folders. [Contract and limits](../bibliotecas/AKFILE.md) (in Portugues
 
 ## AKTRIX
 
-Matrices and vectors. [Contract and limits](../bibliotecas/AKTRIX.md) (in Portuguese).
+Matrices and vectors. [Contract and limits](../libraries/AKTRIX.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -119,7 +119,7 @@ Matrices and vectors. [Contract and limits](../bibliotecas/AKTRIX.md) (in Portug
 
 ## AKSOLVER
 
-Linear systems and roots. [Contract and limits](../bibliotecas/AKSOLVER.md) (in Portuguese).
+Linear systems and roots. [Contract and limits](../libraries/AKSOLVER.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -138,7 +138,7 @@ Linear systems and roots. [Contract and limits](../bibliotecas/AKSOLVER.md) (in 
 
 ## AKSTAT
 
-Statistics. [Contract and limits](../bibliotecas/AKSTAT.md) (in Portuguese).
+Statistics. [Contract and limits](../libraries/AKSTAT.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -162,7 +162,7 @@ Statistics. [Contract and limits](../bibliotecas/AKSTAT.md) (in Portuguese).
 
 ## AKRAND
 
-Random numbers. [Contract and limits](../bibliotecas/AKRAND.md) (in Portuguese).
+Random numbers. [Contract and limits](../libraries/AKRAND.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -175,7 +175,7 @@ Random numbers. [Contract and limits](../bibliotecas/AKRAND.md) (in Portuguese).
 
 ## AKPROB
 
-Probability. [Contract and limits](../bibliotecas/AKPROB.md) (in Portuguese).
+Probability. [Contract and limits](../libraries/AKPROB.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -188,7 +188,7 @@ Probability. [Contract and limits](../bibliotecas/AKPROB.md) (in Portuguese).
 
 ## AKCOMPLEX
 
-Complex numbers. [Contract and limits](../bibliotecas/AKCOMPLEX.md) (in Portuguese).
+Complex numbers. [Contract and limits](../libraries/AKCOMPLEX.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -211,7 +211,7 @@ Complex numbers. [Contract and limits](../bibliotecas/AKCOMPLEX.md) (in Portugue
 
 ## AKMAG
 
-Exact numbers of any size. [Contract and limits](../bibliotecas/AKMAG.md) (in Portuguese).
+Exact numbers of any size. [Contract and limits](../libraries/AKMAG.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -238,7 +238,7 @@ Exact numbers of any size. [Contract and limits](../bibliotecas/AKMAG.md) (in Po
 
 ## AKFLUX
 
-Interpolation, derivatives and integrals. [Contract and limits](../bibliotecas/AKFLUX.md) (in Portuguese).
+Interpolation, derivatives and integrals. [Contract and limits](../libraries/AKFLUX.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -250,7 +250,7 @@ Interpolation, derivatives and integrals. [Contract and limits](../bibliotecas/A
 
 ## AKSTR
 
-Texts and lists of texts. [Contract and limits](../bibliotecas/AKSTR.md) (in Portuguese).
+Texts and lists of texts. [Contract and limits](../libraries/AKSTR.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -274,8 +274,8 @@ Texts and lists of texts. [Contract and limits](../bibliotecas/AKSTR.md) (in Por
 | `Fcc_LISTNEW()` | StrList | Empty list of texts |
 | `Fcc_LISTLEN(StrList Lista)` | Int | Number of items |
 | `Fcc_LISTGET(StrList Lista, Int Indice)` | Str | Item of the list, from 0 |
-| `Fcc_LISTSET(StrList Lista, Int Indice, Str Texto)` | VOID | Replaces an item of the list |
-| `Fcc_LISTADD(StrList Lista, Str Texto)` | VOID | Adds an item at the end |
+| `Fcc_LISTSET(StrList Lista, Int Indice, Str Texto)` | Void | Replaces an item of the list |
+| `Fcc_LISTADD(StrList Lista, Str Texto)` | Void | Adds an item at the end |
 | `Fcc_STRCMP(Str A, Str B)` | Int | -1, 0 or 1 by the order of the Unicode codes |
 | `Fcc_STRICMP(Str A, Str B)` | Int | Comparison that ignores case |
 | `Fcc_STARTSWITH(Str Texto, Str Prefixo)` | Bool | Tells whether the text starts with Prefixo |
@@ -285,7 +285,7 @@ Texts and lists of texts. [Contract and limits](../bibliotecas/AKSTR.md) (in Por
 
 ## AKCONVERT
 
-Conversions. [Contract and limits](../bibliotecas/AKCONVERT.md) (in Portuguese).
+Conversions. [Contract and limits](../libraries/AKCONVERT.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -311,7 +311,7 @@ Conversions. [Contract and limits](../bibliotecas/AKCONVERT.md) (in Portuguese).
 
 ## AKFORMAT
 
-Formatting. [Contract and limits](../bibliotecas/AKFORMAT.md) (in Portuguese).
+Formatting. [Contract and limits](../libraries/AKFORMAT.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -328,7 +328,7 @@ Formatting. [Contract and limits](../bibliotecas/AKFORMAT.md) (in Portuguese).
 
 ## AKTIME
 
-Dates and time. [Contract and limits](../bibliotecas/AKTIME.md) (in Portuguese).
+Dates and time. [Contract and limits](../libraries/AKTIME.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -349,11 +349,11 @@ Dates and time. [Contract and limits](../bibliotecas/AKTIME.md) (in Portuguese).
 | `Fcc_ISLEAP(Int Ano)` | Bool | Tells whether the year is a leap year |
 | `Fcc_DAYSINMONTH(Int Ano, Int Mes)` | Int | Number of days in the month |
 | `Fcc_UTCOFFSET(Int Instante)` | Int | Difference from the local zone to UTC, in seconds |
-| `Fcc_SLEEP(Int Milissegundos)` | VOID | Suspends the program |
+| `Fcc_SLEEP(Int Milissegundos)` | Void | Suspends the program |
 
 ## AKJSON
 
-JSON. [Contract and limits](../bibliotecas/AKJSON.md) (in Portuguese).
+JSON. [Contract and limits](../libraries/AKJSON.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -381,18 +381,18 @@ JSON. [Contract and limits](../bibliotecas/AKJSON.md) (in Portuguese).
 | `Fcc_JSONAT(Json Array, Int Indice)` | Json | Copy of the item |
 | `Fcc_JSONKEY(Json Objeto, Int Indice)` | Str | Name of the property at the position |
 | `Fcc_JSONFIND(Json Documento, Str Caminho)` | Json | Copy of the part given by a path /name/0 (RFC 6901), or NULL |
-| `Fcc_JSONSET(Json Objeto, Str Nome, Json Valor)` | VOID | Creates or changes a property |
+| `Fcc_JSONSET(Json Objeto, Str Nome, Json Valor)` | Void | Creates or changes a property |
 | `Fcc_JSONDELETE(Json Objeto, Str Nome)` | Bool | Removes a property |
-| `Fcc_JSONPUSH(Json Array, Json Valor)` | VOID | Adds an item at the end |
-| `Fcc_JSONPUT(Json Array, Int Indice, Json Valor)` | VOID | Replaces an item |
-| `Fcc_JSONREMOVE(Json Array, Int Indice)` | VOID | Removes an item |
+| `Fcc_JSONPUSH(Json Array, Json Valor)` | Void | Adds an item at the end |
+| `Fcc_JSONPUT(Json Array, Int Indice, Json Valor)` | Void | Replaces an item |
+| `Fcc_JSONREMOVE(Json Array, Int Indice)` | Void | Removes an item |
 | `Fcc_JSONEQUAL(Json A, Json B)` | Bool | Compares the values. The order of the properties does not matter |
 | `Fcc_JSONREAD(Str Caminho)` | Json | Reads a document, or NULL on failure |
 | `Fcc_JSONWRITE(Json Documento, Str Caminho)` | Bool | Writes the document with indentation |
 
 ## AKCSV
 
-CSV tables. [Contract and limits](../bibliotecas/AKCSV.md) (in Portuguese).
+CSV tables. [Contract and limits](../libraries/AKCSV.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -404,11 +404,11 @@ CSV tables. [Contract and limits](../bibliotecas/AKCSV.md) (in Portuguese).
 | `Fcc_CSVWRITE(Csv Tabela, Str Caminho, Str Separador)` | Bool | Writes the table |
 | `Fcc_CSVROWS(Csv Tabela)` | Int | Number of rows, without the header |
 | `Fcc_CSVCOLS(Csv Tabela)` | Int | Number of columns |
-| `Fcc_CSVADDROW(Csv Tabela)` | VOID | Adds an empty row |
+| `Fcc_CSVADDROW(Csv Tabela)` | Void | Adds an empty row |
 | `Fcc_CSVCELL(Csv Tabela, Int Linha, Int Coluna)` | Str | Text of the cell |
-| `Fcc_CSVSETCELL(Csv Tabela, Int Linha, Int Coluna, Str Texto)` | VOID | Changes the cell |
+| `Fcc_CSVSETCELL(Csv Tabela, Int Linha, Int Coluna, Str Texto)` | Void | Changes the cell |
 | `Fcc_CSVHEADER(Csv Tabela, Int Coluna)` | Str | Name of the column |
-| `Fcc_CSVSETHEADER(Csv Tabela, Int Coluna, Str Nome)` | VOID | Changes the name of the column |
+| `Fcc_CSVSETHEADER(Csv Tabela, Int Coluna, Str Nome)` | Void | Changes the name of the column |
 | `Fcc_CSVCOLUMN(Csv Tabela, Str Nome)` | Int | Position of the column with the name, or -1 |
 | `Fcc_CSVINT(Csv Tabela, Int Linha, Int Coluna)` | Int | Cell as Int |
 | `Fcc_CSVDOUBLE(Csv Tabela, Int Linha, Int Coluna)` | Double | Cell as Double |
@@ -416,7 +416,7 @@ CSV tables. [Contract and limits](../bibliotecas/AKCSV.md) (in Portuguese).
 
 ## AKSYS
 
-Operating system. [Contract and limits](../bibliotecas/AKSYS.md) (in Portuguese).
+Operating system. [Contract and limits](../libraries/AKSYS.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -447,7 +447,7 @@ Operating system. [Contract and limits](../bibliotecas/AKSYS.md) (in Portuguese)
 
 ## AKGEOMATH
 
-Geometry. [Contract and limits](../bibliotecas/AKGEOMATH.md) (in Portuguese).
+Geometry. [Contract and limits](../libraries/AKGEOMATH.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -512,7 +512,7 @@ Geometry. [Contract and limits](../bibliotecas/AKGEOMATH.md) (in Portuguese).
 
 ## AKUNIT
 
-Units of measurement. [Contract and limits](../bibliotecas/AKUNIT.md) (in Portuguese).
+Units of measurement. [Contract and limits](../libraries/AKUNIT.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -525,7 +525,7 @@ Units of measurement. [Contract and limits](../bibliotecas/AKUNIT.md) (in Portug
 
 ## AKPHYS
 
-Physics. [Contract and limits](../bibliotecas/AKPHYS.md) (in Portuguese).
+Physics. [Contract and limits](../libraries/AKPHYS.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -591,7 +591,7 @@ Physics. [Contract and limits](../bibliotecas/AKPHYS.md) (in Portuguese).
 
 ## AKASTRO
 
-Astronomy. [Contract and limits](../bibliotecas/AKASTRO.md) (in Portuguese).
+Astronomy. [Contract and limits](../libraries/AKASTRO.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -635,7 +635,7 @@ Astronomy. [Contract and limits](../bibliotecas/AKASTRO.md) (in Portuguese).
 
 ## AKOPT
 
-Optimization. [Contract and limits](../bibliotecas/AKOPT.md) (in Portuguese).
+Optimization. [Contract and limits](../libraries/AKOPT.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -654,7 +654,7 @@ Optimization. [Contract and limits](../bibliotecas/AKOPT.md) (in Portuguese).
 
 ## AKODE
 
-Differential equations. [Contract and limits](../bibliotecas/AKODE.md) (in Portuguese).
+Differential equations. [Contract and limits](../libraries/AKODE.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -671,7 +671,7 @@ Differential equations. [Contract and limits](../bibliotecas/AKODE.md) (in Portu
 
 ## AKFFT
 
-Fourier transform. [Contract and limits](../bibliotecas/AKFFT.md) (in Portuguese).
+Fourier transform. [Contract and limits](../libraries/AKFFT.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -686,11 +686,11 @@ Fourier transform. [Contract and limits](../bibliotecas/AKFFT.md) (in Portuguese
 | `Fcc_FFTFREQ(Int Amostras, Double Taxa)` | Vector | Frequency of each row of the spectrum |
 | `Fcc_FFTSHIFT(Matrix Espectro)` | Matrix | Puts the zero frequency in the center |
 | `Fcc_FFTBIN(Matrix Espectro, Int Indice)` | Complex | Complex value of the frequency |
-| `Fcc_FFTSETBIN(Matrix Espectro, Int Indice, Complex Valor)` | VOID | Changes the value of the frequency |
+| `Fcc_FFTSETBIN(Matrix Espectro, Int Indice, Complex Valor)` | Void | Changes the value of the frequency |
 
 ## AKSIGNAL
 
-Signals and filters. [Contract and limits](../bibliotecas/AKSIGNAL.md) (in Portuguese).
+Signals and filters. [Contract and limits](../libraries/AKSIGNAL.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -723,7 +723,7 @@ Signals and filters. [Contract and limits](../bibliotecas/AKSIGNAL.md) (in Portu
 
 ## AKPIXEL
 
-Images. [Contract and limits](../bibliotecas/AKPIXEL.md) (in Portuguese).
+Images. [Contract and limits](../libraries/AKPIXEL.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -735,7 +735,7 @@ Images. [Contract and limits](../bibliotecas/AKPIXEL.md) (in Portuguese).
 | `Fcc_IMGWIDTH(Image Imagem)` | Int | Width |
 | `Fcc_IMGHEIGHT(Image Imagem)` | Int | Height |
 | `Fcc_IMGPIXEL(Image Imagem, Int X, Int Y)` | Int | Color of the pixel |
-| `Fcc_IMGSET(Image Imagem, Int X, Int Y, Int Cor)` | VOID | Changes the pixel |
+| `Fcc_IMGSET(Image Imagem, Int X, Int Y, Int Cor)` | Void | Changes the pixel |
 | `Fcc_IMGGRAY(Image Imagem)` | Image | Shades of gray (BT.601) |
 | `Fcc_IMGINVERT(Image Imagem)` | Image | Negative |
 | `Fcc_IMGBRIGHT(Image Imagem, Double Soma)` | Image | Brightness |
@@ -760,7 +760,7 @@ Images. [Contract and limits](../bibliotecas/AKPIXEL.md) (in Portuguese).
 
 ## AKQUALY
 
-Testing and quality reports. [Contract and limits](../bibliotecas/AKQUALY.md) (in Portuguese).
+Testing and quality reports. [Contract and limits](../libraries/AKQUALY.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -768,7 +768,7 @@ Testing and quality reports. [Contract and limits](../bibliotecas/AKQUALY.md) (i
 | `Fcc_CHECK(Qualy Suite, Str Nome, Bool Condicao, Str Mensagem)` | Bool | Records a case and returns the condition |
 | `Fcc_TEST(Qualy Suite, Str Nome, FBACK Bool() Caso)` | Bool | Runs a Bool callback and records its result |
 | `Fcc_TESTWITH(Qualy Suite, Str Nome, FBACK Bool() Antes, FBACK Bool() Caso, FBACK Bool() Depois)` | Bool | Runs setup, test and teardown |
-| `Fcc_SKIP(Qualy Suite, Str Nome, Str Motivo)` | VOID | Records a skipped case with a reason |
+| `Fcc_SKIP(Qualy Suite, Str Nome, Str Motivo)` | Void | Records a skipped case with a reason |
 | `Fcc_TESTCOUNT(Qualy Suite)` | Int | Number of recorded cases |
 | `Fcc_TESTPASSED(Qualy Suite)` | Int | Number of passed cases |
 | `Fcc_TESTFAILED(Qualy Suite)` | Int | Number of failed cases |
@@ -789,7 +789,7 @@ Testing and quality reports. [Contract and limits](../bibliotecas/AKQUALY.md) (i
 
 ## AKREGEX
 
-Regular expressions. [Contract and limits](../bibliotecas/AKREGEX.md) (in Portuguese).
+Regular expressions. [Contract and limits](../libraries/AKREGEX.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -804,7 +804,7 @@ Regular expressions. [Contract and limits](../bibliotecas/AKREGEX.md) (in Portug
 
 ## AKCRYPTO
 
-Cryptography. [Contract and limits](../bibliotecas/AKCRYPTO.md) (in Portuguese).
+Cryptography. [Contract and limits](../libraries/AKCRYPTO.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -826,12 +826,12 @@ Cryptography. [Contract and limits](../bibliotecas/AKCRYPTO.md) (in Portuguese).
 
 ## AKDB
 
-Databases. [Contract and limits](../bibliotecas/AKDB.md) (in Portuguese).
+Databases. [Contract and limits](../libraries/AKDB.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
 | `Fcc_DBOPEN(Str Banco, Str Conexao, Int Milissegundos)` | Database | Opens sqlite, postgresql, mysql, mariadb, mongodb or redis. NULL on failure |
-| `Fcc_DBCLOSE(Database Banco)` | VOID | Closes the connection and undoes the open transaction |
+| `Fcc_DBCLOSE(Database Banco)` | Void | Closes the connection and undoes the open transaction |
 | `Fcc_DBAVAILABLE(Str Banco)` | Bool | Tells whether the client of the database is installed |
 | `Fcc_DBERR()` | Str | Reason of the last failure |
 | `Fcc_DBEXEC(Database Banco, Str Sql, Json Parametros)` | Int | Runs an SQL command and returns the changed rows, or -1 |
@@ -852,7 +852,7 @@ Databases. [Contract and limits](../bibliotecas/AKDB.md) (in Portuguese).
 
 ## AKNET
 
-Network and HTTP. [Contract and limits](../bibliotecas/AKNET.md) (in Portuguese).
+Network and HTTP. [Contract and limits](../libraries/AKNET.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -866,10 +866,10 @@ Network and HTTP. [Contract and limits](../bibliotecas/AKNET.md) (in Portuguese)
 | `Fcc_NETSENDBYTES(Socket Conexao, Int[] Bytes, Int Quantidade)` | Bool | Sends the first bytes of the Int array |
 | `Fcc_NETRECVBYTES(Socket Conexao, Int[] Bytes)` | Int | Receives bytes into the Int array. Returns the count, 0 at the end or -1 |
 | `Fcc_NETEOF(Socket Conexao)` | Bool | Tells whether the other side finished |
-| `Fcc_NETTIMEOUT(Socket Socket, Int Milissegundos)` | VOID | Changes the time limit |
+| `Fcc_NETTIMEOUT(Socket Socket, Int Milissegundos)` | Void | Changes the time limit |
 | `Fcc_NETPORT(Socket Socket)` | Int | Local port |
 | `Fcc_NETPEER(Socket Socket)` | Str | Address and port of the other side |
-| `Fcc_NETCLOSE(Socket Socket)` | VOID | Closes the socket |
+| `Fcc_NETCLOSE(Socket Socket)` | Void | Closes the socket |
 | `Fcc_UDPOPEN(Str Endereco, Int Porta, Int Milissegundos)` | Socket | Opens a UDP socket. Port 0 picks a free one |
 | `Fcc_UDPSEND(Socket Socket, Str Servidor, Int Porta, Str Texto)` | Bool | Sends a datagram |
 | `Fcc_UDPRECV(Socket Socket)` | Str | Receives a datagram. Fcc_NETERR is empty if there was no failure and Fcc_NETPEER has the sender |
@@ -884,7 +884,7 @@ Network and HTTP. [Contract and limits](../bibliotecas/AKNET.md) (in Portuguese)
 | `Fcc_HTTPJSON(HttpResponse Resposta)` | Json | Body as Json, or NULL if it is invalid |
 | `Fcc_HTTPHEADER(HttpResponse Resposta, Str Nome)` | Str | Header of the response, or empty text |
 | `Fcc_HTTPSAVE(HttpResponse Resposta, Str Caminho)` | Bool | Writes the body, binary included |
-| `Fcc_HTTPLIMIT(Int Bytes)` | VOID | Maximum size of the next responses. It starts at 16 MiB |
-| `Fcc_HTTPREDIRECTS(Int Quantidade)` | VOID | Redirects followed in the next requests. It starts at 0 |
-| `Fcc_HTTPCA(Str Caminho)` | VOID | PEM file with the accepted authorities, or empty for those of the system |
+| `Fcc_HTTPLIMIT(Int Bytes)` | Void | Maximum size of the next responses. It starts at 16 MiB |
+| `Fcc_HTTPREDIRECTS(Int Quantidade)` | Void | Redirects followed in the next requests. It starts at 0 |
+| `Fcc_HTTPCA(Str Caminho)` | Void | PEM file with the accepted authorities, or empty for those of the system |
 | `Fcc_URLENCODE(Str Texto)` | Str | Text encoded for a URL |

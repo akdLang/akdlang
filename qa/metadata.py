@@ -4,7 +4,7 @@ import subprocess
 import sys
 import tempfile
 
-example=Path(__file__).resolve().parents[1]/'examples/poo/metadados.akdl'
+example=Path(__file__).resolve().parents[1]/'examples/oop/metadados.akdl'
 
 def register(case):
     src=example.read_text()

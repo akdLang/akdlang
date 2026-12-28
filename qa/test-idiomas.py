@@ -18,7 +18,7 @@ failures = checks = 0
 
 
 def catalog(name):
-    return dict(line.split('\t', 1) for line in (ROOT/f'idiomas/{name}.tsv').read_text(encoding='utf-8').splitlines())
+    return dict(line.split('\t', 1) for line in (ROOT/f'locales/{name}.tsv').read_text(encoding='utf-8').splitlines())
 
 
 REFERENCE = catalog('mensagens')
@@ -61,7 +61,7 @@ def main(body, before='', after=''):
 
 
 # Catalogs
-rc, out, err = run(sys.executable, ROOT/'idiomas/gerar.py', '--check')
+rc, out, err = run(sys.executable, ROOT/'locales/gerar.py', '--check')
 check('catalogos', (rc, out, err), (0, f'{len(REFERENCE)} mensagens em 7 idiomas\n', ''))
 harness, settings = TMP/'escolha', TMP/'geral/config'
 rc, out, err = run('cc', '-std=gnu11', '-O1', '-Wall', '-Wextra', '-Werror', f'-DAK_GLOBAL_CONFIG="{settings}"', ROOT/'qa/test-idiomas.c', '-o', harness)
@@ -227,7 +227,7 @@ user.unlink()
 group('erros dos programas')
 
 # The same results in every language
-EXAMPLES = [p for p in sorted((ROOT/'examples').glob('*.akdl')) + sorted((ROOT/'examples/bibliotecas').glob('*.akdl')) if not re.search(r'Fcc_(ENV|NOW|CLOCK|RAND|UNIFORM|NORMAL|PID|MONOTONIC|HTTP|NET|DBOPEN)\w*|\bLIB\b|nativa/', p.read_text(encoding='utf-8'))]
+EXAMPLES = [p for p in sorted((ROOT/'examples').glob('*.akdl')) + sorted((ROOT/'examples/libraries').glob('*.akdl')) if not re.search(r'Fcc_(ENV|NOW|CLOCK|RAND|UNIFORM|NORMAL|PID|MONOTONIC|HTTP|NET|DBOPEN)\w*|\bLIB\b|native/', p.read_text(encoding='utf-8'))]
 
 
 def same(p):
@@ -307,7 +307,7 @@ CLASSES = [
     ('CLASS P :: PUBLIC Int $VR_A; ::ECLASS\nCLASS P :: PUBLIC Int $VR_A; ::ECLASS', 2, 'CLASS duplicada: {0}', ['P']),
     ('\nCLASS P ::\n PUBLIC Int $VR_A;', 2, 'CLASS sem fechamento: {0}; esperado ::ECLASS', ['P']),
     ('CLASS P :: PUBLIC P() :: ::EFcc\n PUBLIC P() :: ::EFcc\n::ECLASS', 2, 'CLASS aceita um so construtor: {0}', ['P']),
-    ('CLASS P ::\n VOID Fcc_A() :: ::EFcc\n::ECLASS', 2, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: {0}', ['Fcc_A']),
+    ('CLASS P ::\n Void Fcc_A() :: ::EFcc\n::ECLASS', 2, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: {0}', ['Fcc_A']),
     ('CLASS P ::\n Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS exige PUBLIC, PRIVATE ou PROTECTED', []),
     ('CLASS P ::\n STRUCT Q :: Int $VR_A; ::ESTRUCT\n::ECLASS', 2, 'declaracao dentro de CLASS nao e aceita: {0}', ['STRUCT']),
     ('\nCLASS P ::\n::ECLASS', 2, 'CLASS exige ao menos um atributo, metodo ou construtor', []),
@@ -324,13 +324,13 @@ def check_class_messages(cases):
             rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
             check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
 check_class_messages(CLASSES)
-check('exemplo de CLASS nos 7 idiomas', same(ROOT/'examples/poo/pessoa.akdl')[1], (1, 1))
-check('exemplo de CLASS', compiler('exec', ROOT/'examples/poo/pessoa.akdl')[:2], (0, 'Rua das Flores, 20, TARDE\n'))
+check('exemplo de CLASS nos 7 idiomas', same(ROOT/'examples/oop/pessoa.akdl')[1], (1, 1))
+check('exemplo de CLASS', compiler('exec', ROOT/'examples/oop/pessoa.akdl')[:2], (0, 'Rua das Flores, 20, TARDE\n'))
 group('erros de CLASS')
 check_class_messages([
     ('CLASS P ::\n PRIVATE P() :: ::EFcc ::ECLASS', 2, 'construtor de CLASS exige PUBLIC', []),
-    ('CLASS P :: PUBLIC VIRT VOID Fcc_A() :: ::EFcc ::ECLASS\nCLASS Q EXTENDS P :: PROTECTED OVRD VOID Fcc_A() :: ::EFcc ::ECLASS', 2, 'OVRD nao pode reduzir visibilidade: {0}', ['Fcc_A']),
-    ('CLASS P :: PRIVATE Int $VR_X; ::ECLASS\nVOID Fcc_A(P $VR_P) :: Psh >> $VR_P.$VR_X; ::EFcc', 2, 'acesso negado a membro {0}: {1}.{2}', ['PRIVATE', 'P', '$VR_X']),
+    ('CLASS P :: PUBLIC VIRT Void Fcc_A() :: ::EFcc ::ECLASS\nCLASS Q EXTENDS P :: PROTECTED OVRD Void Fcc_A() :: ::EFcc ::ECLASS', 2, 'OVRD nao pode reduzir visibilidade: {0}', ['Fcc_A']),
+    ('CLASS P :: PRIVATE Int $VR_X; ::ECLASS\nVoid Fcc_A(P $VR_P) :: Psh >> $VR_P.$VR_X; ::EFcc', 2, 'acesso negado a membro {0}: {1}.{2}', ['PRIVATE', 'P', '$VR_X']),
 ])
 group('encapsulamento')
 
@@ -364,16 +364,16 @@ for name, source, message, argument in [
     for code in LANGUAGES:
         rc, out, err = compiler('exec', p, env={'AKDLANG_LANG': code})
         check(f'{code}: {message}', (rc, out, TEXTS[code][IDS['R', message]].replace('%.255s', argument) in err), (2, '', True))
-check('exemplo de objetos nos 7 idiomas', same(ROOT/'examples/poo/objetos.akdl')[1], (1, 1))
-check('exemplo de objetos', compiler('exec', ROOT/'examples/poo/objetos.akdl')[:2], (0, '30 0 1 0\nBia e Ana\n1\n'))
+check('exemplo de objetos nos 7 idiomas', same(ROOT/'examples/oop/objetos.akdl')[1], (1, 1))
+check('exemplo de objetos', compiler('exec', ROOT/'examples/oop/objetos.akdl')[:2], (0, '30 0 1 0\nBia e Ana\n1\n'))
 group('erros de objetos')
 
 # Methods: the messages of methods, this and constructors
 METHODS = [
-    ('CLASS P ::\n PUBLIC VOID P() :: ::EFcc\n::ECLASS', '', 2, 'construtor de CLASS nao tem retorno: {0}', ['P']),
+    ('CLASS P ::\n PUBLIC Void P() :: ::EFcc\n::ECLASS', '', 2, 'construtor de CLASS nao tem retorno: {0}', ['P']),
     ('CLASS P ::\n PUBLIC Int Fcc_MAIN() :: ret 0; ::EFcc\n::ECLASS', '', 2, 'Fcc_MAIN nao pode ser metodo de CLASS', []),
     ('CLASS P :: PUBLIC Int Fcc_A() :: ret 0; ::EFcc\n PUBLIC Int Fcc_A() :: ret 0; ::EFcc\n::ECLASS', '', 2, 'metodo de CLASS repetido: {0}', ['Fcc_A']),
-    ('CLASS P ::\n PUBLIC VOID Fcc_A() :: this = NULL; ::EFcc\n::ECLASS', '', 2, 'this nao pode ser alterado', []),
+    ('CLASS P ::\n PUBLIC Void Fcc_A() :: this = NULL; ::EFcc\n::ECLASS', '', 2, 'this nao pode ser alterado', []),
     ('', 'Psh >> this;', None, 'this apenas em metodo ou construtor de CLASS', []),
     ('', 'Fcc_F($VR_P.Fcc_A());', None, 'FBACK requer metodo sem parenteses: {0}', ['Fcc_A']),
     ('', '$VR_P.Fcc_X();', None, 'metodo inexistente em {0}: {1}', ['P', 'Fcc_X']),
@@ -381,7 +381,7 @@ METHODS = [
 ]
 check('todas as mensagens de metodos', {IDS['C', m] for _, _, _, m, _ in METHODS}, {f'C{n}' for n in [267, 269, 271, 273, 275, 276, 278, 279]})
 for i, (header, body, line, message, arguments) in enumerate(METHODS):
-    header = header or 'FBACK Int Acao();\nCLASS P :: PUBLIC Int Fcc_A() :: ret 0; ::EFcc ::ECLASS\nVOID Fcc_F(Acao $VR_F) :: ::EFcc'
+    header = header or 'FBACK Int Acao();\nCLASS P :: PUBLIC Int Fcc_A() :: ret 0; ::EFcc ::ECLASS\nVoid Fcc_F(Acao $VR_F) :: ::EFcc'
     p = write(f'metodos/{i}.akdl', header+'\n'+main('P $VR_P = NEW P();\n'+body))
     line = line or 1+next(n for n, x in enumerate(p.read_text().splitlines()) if body in x)
     for code in LANGUAGES:
@@ -391,22 +391,22 @@ for i, (header, body, line, message, arguments) in enumerate(METHODS):
         where = f'{p}: ' + TEXTS[code]['C001'].replace('{0}', str(line)).replace('{1}', text)
         rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
         check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
-p = write('metodos/nulo.akdl', 'CLASS P :: PUBLIC VOID Fcc_A() :: ::EFcc ::ECLASS\n'+main('P $VR_P; $VR_P.Fcc_A();'))
+p = write('metodos/nulo.akdl', 'CLASS P :: PUBLIC Void Fcc_A() :: ::EFcc ::ECLASS\n'+main('P $VR_P; $VR_P.Fcc_A();'))
 for code in LANGUAGES:
     rc, out, err = compiler('exec', p, env={'AKDLANG_LANG': code})
     check(f'{code}: metodo de NULL', (rc, out, TEXTS[code][IDS['R', 'chamada de metodo em objeto NULL: %.255s']].replace('%.255s', 'Fcc_A') in err), (2, '', True))
-check('exemplo de metodos nos 7 idiomas', same(ROOT/'examples/poo/metodos.akdl')[1], (1, 1))
-check('exemplo de metodos', compiler('exec', ROOT/'examples/poo/metodos.akdl')[:2], (0, '1 0\nAna: 70\nBia: 50\n'))
+check('exemplo de metodos nos 7 idiomas', same(ROOT/'examples/oop/metodos.akdl')[1], (1, 1))
+check('exemplo de metodos', compiler('exec', ROOT/'examples/oop/metodos.akdl')[:2], (0, '1 0\nAna: 70\nBia: 50\n'))
 group('erros de metodos')
 
 # Inheritance: the messages of EXTENDS and SUPER
-PARENT = 'CLASS P :: PUBLIC Int $VR_N; PUBLIC P(Int $VR_X) :: ::EFcc PUBLIC VOID Fcc_A() :: ::EFcc ::ECLASS\n'
+PARENT = 'CLASS P :: PUBLIC Int $VR_N; PUBLIC P(Int $VR_X) :: ::EFcc PUBLIC Void Fcc_A() :: ::EFcc ::ECLASS\n'
 INHERITANCE = [
     ('\nCLASS Q EXTENDS Int :: ::ECLASS', 2, 'EXTENDS requer uma CLASS, recebido {0}', ['Int']),
     ('\nCLASS Q EXTENDS P :: ::ECLASS\n'+PARENT, 2, 'CLASS base precisa ser declarada antes: {0}', ['P']),
     (PARENT+'CLASS Q EXTENDS P, P :: ::ECLASS', 2, 'CLASS aceita uma so base: {0}', ['Q']),
     (PARENT+'CLASS Q EXTENDS P ::\n PUBLIC Int $VR_N;\n::ECLASS', 3, 'atributo ja existe na base {0}: {1}', ['P', '$VR_N']),
-    (PARENT+'CLASS Q EXTENDS P ::\n PUBLIC VOID Fcc_A() :: ::EFcc\n::ECLASS', 3, 'metodo ja existe na base {0}: {1}', ['P', 'Fcc_A']),
+    (PARENT+'CLASS Q EXTENDS P ::\n PUBLIC Void Fcc_A() :: ::EFcc\n::ECLASS', 3, 'metodo ja existe na base {0}: {1}', ['P', 'Fcc_A']),
     ('CLASS Q ::\n PUBLIC Q() :: SUPER(); ::EFcc\n::ECLASS', 2, 'SUPER apenas em construtor de CLASS com EXTENDS', []),
     (PARENT+'CLASS Q EXTENDS P ::\n PUBLIC Q() :: SUPER(1);\n SUPER(1); ::EFcc\n::ECLASS', 4, 'SUPER precisa ser a primeira instrucao do construtor', []),
     (PARENT+'CLASS Q EXTENDS P :: ::ECLASS', 2, 'construtor da base {0} exige argumentos: use SUPER(...) no construtor de {1}', ['P', 'Q']),
@@ -422,8 +422,8 @@ for i, (header, line, message, arguments) in enumerate(INHERITANCE):
         where = f'{p}: ' + TEXTS[code]['C001'].replace('{0}', str(line)).replace('{1}', text)
         rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
         check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
-check('exemplo de heranca nos 7 idiomas', same(ROOT/'examples/poo/heranca.akdl')[1], (1, 1))
-check('exemplo de heranca', compiler('exec', ROOT/'examples/poo/heranca.akdl')[:2], (0, 'Ana: 150\nBia: 20\n200 1\n'))
+check('exemplo de heranca nos 7 idiomas', same(ROOT/'examples/oop/heranca.akdl')[1], (1, 1))
+check('exemplo de heranca', compiler('exec', ROOT/'examples/oop/heranca.akdl')[:2], (0, 'Ana: 150\nBia: 20\n200 1\n'))
 group('erros de heranca')
 
 # Polymorphism: the messages of VIRT, OVRD, ABSTRACT, FINAL and SUPER.Fcc_
@@ -458,8 +458,8 @@ for i, (header, line, message, arguments) in enumerate(POLYMORPHISM):
         where = f'{p}: ' + TEXTS[code]['C001'].replace('{0}', str(line)).replace('{1}', text)
         rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
         check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
-check('exemplo de polimorfismo nos 7 idiomas', same(ROOT/'examples/poo/polimorfismo.akdl')[1], (1, 1))
-check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/poo/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3.1415926535897931\n7.1415926535897931\n'))
+check('exemplo de polimorfismo nos 7 idiomas', same(ROOT/'examples/oop/polimorfismo.akdl')[1], (1, 1))
+check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/oop/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3.1415926535897931\n7.1415926535897931\n'))
 group('erros de polimorfismo')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)

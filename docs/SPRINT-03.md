@@ -1,6 +1,6 @@
 # akdLang · Sprint 03 · Controle de fluxo
 
-O [exemplo executável](../examples/controle-fluxo.akdl) combina as quatro construções. A [validação](testes/controlflow.md) lista os casos por regra.
+O [exemplo executável](../examples/controle-fluxo.akdl) combina as quatro construções. A [validação](tests/controlflow.md) lista os casos por regra.
 
 ## DO e WHILE
 

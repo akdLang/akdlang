@@ -26,7 +26,7 @@ def register(case):
         ('privado','$VR_A.Fcc_X();','Fcc_X'),
         ('protegido','Psh >> $VR_A.Fcc_Y();','Fcc_Y')]:
         test(name,base,obj+expr,denied(member))
-    test('ref',base+'VOID Fcc_F(REF Int $VR_N) :: ::EFcc\n',obj+'Fcc_F(REF $VR_A.$VR_X);',denied('$VR_X'))
+    test('ref',base+'Void Fcc_F(REF Int $VR_N) :: ::EFcc\n',obj+'Fcc_F(REF $VR_A.$VR_X);',denied('$VR_X'))
     test('cadeia',base+'CLASS B :: PUBLIC A $VR_A; ::ECLASS\n',
          'B $VR_B=NEW B(); $VR_B.$VR_A.$VR_X=2;',denied('$VR_X'))
     child = base+'CLASS B EXTENDS A :: '

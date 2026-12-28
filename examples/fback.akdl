@@ -21,13 +21,13 @@ Bool Fcc_DECRESCENTE(Int $VR_A, Int $VR_B) ::
     ret $VR_A > $VR_B;
 ::EFcc
 
-VOID Fcc_TROCAR(REF Int $VR_A, REF Int $VR_B) ::
+Void Fcc_TROCAR(REF Int $VR_A, REF Int $VR_B) ::
     Int $VR_T = $VR_A;
     $VR_A = $VR_B;
     $VR_B = $VR_T;
 ::EFcc
 
-VOID Fcc_ORDENAR(Int $VR_V[], Antes $VR_F) ::
+Void Fcc_ORDENAR(Int $VR_V[], Antes $VR_F) ::
     Int $VR_I;
     Int $VR_J;
     FOR $VR_I = 0; $VR_I < Fcc_LEN($VR_V); $VR_I++ ::

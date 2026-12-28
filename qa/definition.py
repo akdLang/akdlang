@@ -36,7 +36,7 @@ def plan():
 
     for name, target in [('future','B; DEFINITION B = Int'), ('self','A'),
                          ('cycle','B; DEFINITION B = A'), ('array','Int[3]'),
-                         ('expression','2+3'), ('void','VOID'), ('null','NULL'), ('empty','EMPTY')]:
+                         ('expression','2+3'), ('void','Void'), ('null','NULL'), ('empty','EMPTY')]:
         add(name,'DEFINITION A = '+target+';\n'+main(''),rc=1)
     for name in ('Int','TRUE','DEFINITION','AKFILE','Fcc_X','lower','État','2A','_A'):
         add('name-'+name,'CALL_LIB AKFILE;\nDEFINITION '+name+' = Int;\n'+main('')+
@@ -113,8 +113,8 @@ def register(case):
             check(306, 'scope-provider', row['other_source'])
         check(group,key,row['source'],row['stdout'],err,row['rc'],files)
 
-    for word in ['IF','EFcc','Psh','NULL','VOID','EMPTY','Scn','CALL_LIB','WHILE','EWHILE','Fcc_NEW','A$B']:
-        check(306,'reserved-'+word,'DEFINITION '+word+' = Int;\n'+main(''),error='nome de DEFINITION',rc=1)
+    for word in ['IF','EFcc','Psh','NULL','Void','EMPTY','Scn','CALL_LIB','WHILE','EWHILE','Fcc_NEW','A$B']:
+        check(306,'reserved-'+('VOID' if word=='Void' else word),'DEFINITION '+word+' = Int;\n'+main(''),error='nome de DEFINITION',rc=1)
     for key,source,msg in [
         ('literal-name','DEFINITION "X" = Int;\n'+main(''),'nome de DEFINITION'),
         ('literal-base','DEFINITION A = "Int";\n'+main(''),'base de DEFINITION'),
@@ -124,7 +124,7 @@ def register(case):
         ('constant','CALL_LIB AKMATH; DEFINITION PI = Int;\n'+main(''),'nome de DEFINITION'),
         ('vector-prefix','DEFINITION A = Vector;\n'+main('A $VR_X;'),'$VT_'),
         ('scalar-prefix','DEFINITION A = Int;\n'+main('A $VT_X;'),'$VR_'),
-        ('argument','DEFINITION Flag = Bool;\n'+main('Fcc_CHECK(1);')+'VOID Fcc_CHECK(Flag $VR_B) :: ret; ::EFcc','Flag (Bool)'),
+        ('argument','DEFINITION Flag = Bool;\n'+main('Fcc_CHECK(1);')+'Void Fcc_CHECK(Flag $VR_B) :: ret; ::EFcc','Flag (Bool)'),
         ('return-bad','DEFINITION Text = Str;\n'+main('')+'Text Fcc_BAD() :: ret 1; ::EFcc','Text (Str)'),
         ('later-write','DEFINITION Symbol = Char;\n'+main('Symbol $VR_C; $VR_C=1;'),'Symbol (Char)'),
         ('alias-source','DEFINITION Text = Str;\n'+main('Text $VR_S="a"; Int $VR_I=$VR_S;'),'Text (Str)'),

@@ -109,7 +109,7 @@ Nestes quatro cenários a secante usou de 7 a 10 avaliações por raiz, contra 1
 
 ## Sistemas lineares
 
-`Fcc_SOLVE(Matrix A, Vector b) -> Vector` resolve Ax = b. Use somente `CALL_LIB AKSOLVER;` para aplicar as verificações de posto, intervalo e resíduo descritas abaixo. **Se AKTRIX estiver importada, prevalece a implementação histórica em Double**, inclusive quando as duas bibliotecas aparecem em qualquer ordem. Esse comportamento preserva os programas que já usavam ambas na develop. AKTRIX testa pivôs exatamente nulos, pode retornar soluções imprecisas e não distingue as causas de singularidade. Veja a [comparação e os benchmarks](docs/testes/gauss-compatibilidade.md). O resultado é independente das entradas, que permanecem intactas. Não há tolerância configurável.
+`Fcc_SOLVE(Matrix A, Vector b) -> Vector` resolve Ax = b. Use somente `CALL_LIB AKSOLVER;` para aplicar as verificações de posto, intervalo e resíduo descritas abaixo. **Se AKTRIX estiver importada, prevalece a implementação histórica em Double**, inclusive quando as duas bibliotecas aparecem em qualquer ordem. Esse comportamento preserva os programas que já usavam ambas na develop. AKTRIX testa pivôs exatamente nulos, pode retornar soluções imprecisas e não distingue as causas de singularidade. Veja a [comparação e os benchmarks](docs/tests/gauss-compatibilidade.md). O resultado é independente das entradas, que permanecem intactas. Não há tolerância configurável.
 
 ```akdlang
 CALL_LIB AKSOLVER;
@@ -132,7 +132,7 @@ Execute `./akdlangc examples/gauss.akdl -o /tmp/gauss-demo && /tmp/gauss-demo`. 
 - Um pivô não nulo de módulo até `8 n DBL_EPSILON maxᵢ |Aᵢₖ|` indica singularidade numérica. A escala original de cada coluna evita um corte absoluto que descartaria sistemas pequenos. A classificação é aproximada e pode recusar uma matriz invertível.
 - A solução deve caber em Double sem arredondar um componente não nulo para zero. Após conversão, cada linha precisa satisfazer `|Ax−b|ᵢ ≤ 32 n DBL_EPSILON (|bᵢ| + Σⱼ |Aᵢⱼ xⱼ|)`. Resíduo excessivo gera erro. Mesmo um resíduo pequeno pode acompanhar erro grande na solução de sistemas mal condicionados. Não há estimativa de condicionamento.
 
-O [catálogo](docs/testes/README.md#aksolver--gauss) inclui as referências matemáticas, os diagnósticos e o teste do coletor.
+O [catálogo](docs/tests/README.md#aksolver--gauss) inclui as referências matemáticas, os diagnósticos e o teste do coletor.
 
 ## Gauss-Jordan, forma reduzida e posto
 
@@ -165,7 +165,7 @@ O vetor b acompanha as operações sem participar da seleção de pivôs. As esc
 
 A solução em Double precisa satisfazer o limite de resíduo de Gauss com d no lugar de n. Entradas não finitas, intermediários não finitos e resultados fora do intervalo ou arredondados de não zero para zero são rejeitados. Subnormais representáveis podem perder precisão. A precisão estendida depende da plataforma. O posto estimado pode mudar com a escala e o arredondamento, especialmente em matrizes mal condicionadas. O corte pode descartar pivôs matematicamente não nulos. A RREF numérica pode perder idempotência perto desse limite.
 
-Veja [referências e medições](docs/testes/gauss-jordan.md).
+Veja [referências e medições](docs/tests/gauss-jordan.md).
 
 ## Decomposição LU
 
@@ -215,7 +215,7 @@ A cada coluna k, escolhemos o maior pivô em módulo entre as linhas ativas. **P
 
 O runtime exige entradas finitas e rejeita fatores públicos não representáveis ou que perdem um valor não nulo para zero. Por elemento, a reconstrução dos fatores públicos exige `|PA−LU| ≤ 32 n DBL_EPSILON (|PA| + |L||U|)` com produto matricial dos módulos. A solução usa os fatores privados e passa pelo mesmo teste de resíduo de Gauss sobre a cópia original. Um resíduo pequeno não garante erro pequeno em sistemas mal condicionados. A precisão estendida depende da plataforma.
 
-O determinante acumula mantissa e expoente binário separadamente. Um resultado final além de Double ou arredondado a zero é rejeitado. Subnormais representáveis podem perder precisão. Veja o [relatório de desempenho e segurança](docs/testes/lu.md).
+O determinante acumula mantissa e expoente binário separadamente. Um resultado final além de Double ou arredondado a zero é rejeitado. Subnormais representáveis podem perder precisão. Veja o [relatório de desempenho e segurança](docs/tests/lu.md).
 
 ## Jacobi
 
@@ -250,7 +250,7 @@ Seja yᵏ o vetor xᵏ arredondado para Double. Todas as decisões de aceite usa
 - Para a variação, use a referência Cᵢ = |Bᵢ|/|Aᵢᵢ| quando Bᵢ ≠ 0 e Cᵢ = Hᵢ/|Aᵢᵢ| caso contrário. A variação é δ = maxᵢ |yᵢᵏ − yᵢᵏ⁻¹| / max(|yᵢᵏ|, |yᵢᵏ⁻¹|, Cᵢ).
 - Em ambos os quocientes, 0/0 vale zero. Numerador não nulo com denominador zero não satisfaz o teste.
 
-Apenas blocos homogêneos independentes recebem uma escala fixa. Isso permite que resíduo e variação decaiam geometricamente até zero. O teto unitário limita o efeito de partidas extremas e introduz uma escala absoluta para amplitudes acima de um. Em blocos com algum Bⱼ não nulo, nenhuma linha usa o histórico de X0. Mesmo um acoplamento unilateral mínimo impede a separação. Componentes que tendem a zero nesse bloco podem exigir mais iterações ou esgotar MaxIter. Veja [BUG-AKSOLVER-001](docs/testes/bug001.md).
+Apenas blocos homogêneos independentes recebem uma escala fixa. Isso permite que resíduo e variação decaiam geometricamente até zero. O teto unitário limita o efeito de partidas extremas e introduz uma escala absoluta para amplitudes acima de um. Em blocos com algum Bⱼ não nulo, nenhuma linha usa o histórico de X0. Mesmo um acoplamento unilateral mínimo impede a separação. Componentes que tendem a zero nesse bloco podem exigir mais iterações ou esgotar MaxIter. Veja [BUG-AKSOLVER-001](docs/tests/bug001.md).
 
 1. Depois das validações de entrada, se η ≤ Tol em X0, retorne uma cópia com zero atualizações.
 2. Faça no máximo MaxIter atualizações. Aceite quando η ≤ Tol **e** δ ≤ Tol, ou quando todos os resíduos computados forem zero. A última atualização permitida também é avaliada.
@@ -263,7 +263,7 @@ Jacobi pode divergir mesmo para A invertível. A convergência para qualquer X0 
 
 Somas compensadas reduzem perdas por cancelamento, mas resíduo computado nulo não constitui prova de exatidão. Um resíduo pequeno não garante erro pequeno em sistemas mal condicionados nem demonstra unicidade. Em um sistema singular compatível, uma solução admissível pode ser aceita. Tolerâncias excessivamente permissivas podem aceitar X0 e tolerâncias abaixo da precisão disponível podem resultar em estagnação. Overflow, desaparecimento de componente não nula ao converter para Double, falta de memória e limite de iterações geram diagnósticos. Divergência lenta ou ciclos mais longos podem aparecer apenas como esgotamento de MaxIter.
 
-[Relatório de validação e desempenho](docs/testes/jacobi.md) · [Exemplo](examples/jacobi.akdl)
+[Relatório de validação e desempenho](docs/tests/jacobi.md) · [Exemplo](examples/jacobi.akdl)
 
 ## Gauss-Seidel
 
@@ -298,7 +298,7 @@ Diagonal nula ou |Aᵢᵢ| ≤ 8 n DBL_EPSILON maxⱼ |Aᵢⱼ| impede a divisã
 
 Escrevendo A = D + L + U (diagonal, triangular inferior estrita e superior estrita), a convergência para toda partida equivale em aritmética exata a ρ(−(D+L)⁻¹U) < 1. Dominância diagonal estrita por linhas ou simetria definida positiva são condições suficientes. O runtime não exige essas propriedades nem calcula o espectro. A ordem das equações pode mudar a convergência. Em sistemas mal condicionados, resíduo pequeno pode coexistir com erro grande. Em sistemas singulares compatíveis pode haver aceite sem unicidade.
 
-[Exemplo](examples/gauss-seidel.akdl) · [Validação e benchmark](docs/testes/gauss-seidel.md)
+[Exemplo](examples/gauss-seidel.akdl) · [Validação e benchmark](docs/tests/gauss-seidel.md)
 
 ## Sistemas não lineares
 
@@ -345,13 +345,13 @@ Com k atualizações completas sem interrupção, são 1+k(2n+1) chamadas direta
 - Erros de domínio são propagados sem trocar para diferenças unilaterais. Durante as perturbações, o diagnóstico indica coluna de base zero e sentido. Um zero acompanhado do sinal de underflow na avaliação é recusado conservadoramente. O sinal vale para a chamada inteira e pode vir de outra operação. Subnormais podem perder precisão.
 - Um resíduo pequeno não limita sozinho o erro direto, especialmente perto de raízes múltiplas. O solver não certifica continuidade, unicidade, existência ou inexistência de raízes. Um zero por cancelamento dentro do callback pode ser indistinguível de um zero matemático.
 
-[Relatório técnico e benchmark](docs/testes/newton-system.md) · [Exemplo](examples/nonlinear-system.akdl)
+[Relatório técnico e benchmark](docs/tests/newton-system.md) · [Exemplo](examples/nonlinear-system.akdl)
 
 ### Indicadores de ponto flutuante e aninhamento
 
 Newton escalar e vetorial, bisseção e secante avaliam o callback com FE_UNDERFLOW limpo. Ao terminar a amostra, verificam o indicador próprio e recuperam o estado anterior. Uma chamada numérica interna de AKSOLVER com callback ou de AKFLUX restaura os indicadores do chamador antes de devolver o resultado. Isso preserva um underflow anterior à chamada interna e impede que uma operação interna descartada invalide um zero exato externo.
 
-O diagnóstico é conservador no escopo de **uma mesma avaliação**. Se o programador calcular um valor com underflow e retornar zero em outra componente dessa avaliação, o runtime não consegue provar a origem do zero. A política não recupera informação já perdida por arredondamento, nem certifica expressões arbitrárias. Consulte [BUG-AKSOLVER-002](docs/testes/bug002.md).
+O diagnóstico é conservador no escopo de **uma mesma avaliação**. Se o programador calcular um valor com underflow e retornar zero em outra componente dessa avaliação, o runtime não consegue provar a origem do zero. A política não recupera informação já perdida por arredondamento, nem certifica expressões arbitrárias. Consulte [BUG-AKSOLVER-002](docs/tests/bug002.md).
 
 ### Dependências de underflow da AKFLUX
 
@@ -359,7 +359,7 @@ O compilador AOT emite entradas instrumentadas para os callbacks de Newton escal
 
 O solver recusa com código 2 um resíduo marcado mesmo que ele seja diferente de zero. Também recusa o uso da marca para decidir o fluxo, escolher índices de leitura ou escrita, ou controlar operações nativas que não conseguem preservar a dependência. Descartar o resultado da AKFLUX ou sobrescrevê-lo com uma origem limpa não marca a nova origem. Uma cópia feita antes da sobrescrita conserva sua marca.
 
-A política é conservadora. Por exemplo, uma amostra que descarta exp(−800) e retorna zero exato pode ser marcada pelo indicador local. Cancelamentos não removem a marca. A detecção não cobre perdas sem indicador, dados serializados nem todos os arredondamentos anteriores. Recompile o programa para usar a nova ponte. Consulte [o contrato da ABI C, os casos e os custos](docs/testes/bug003.md).
+A política é conservadora. Por exemplo, uma amostra que descarta exp(−800) e retorna zero exato pode ser marcada pelo indicador local. Cancelamentos não removem a marca. A detecção não cobre perdas sem indicador, dados serializados nem todos os arredondamentos anteriores. Recompile o programa para usar a nova ponte. Consulte [o contrato da ABI C, os casos e os custos](docs/tests/bug003.md).
 
 
-Uma operação com resultado subnormal exato sem FE_UNDERFLOW não recebe marca de origem. Um subnormal inexato sinalizado pode participar do cálculo de um passo de diagnóstico para preservar a identificação de overflow. O solver rejeita o passo antes de aceitar a raiz ou atualizar a aproximação. Uma perda em operação nativa que produz um agregado sem informar qual célula foi afetada pode marcar o agregado inteiro. A ABI C opaca também recusa amostras não nulas com o indicador ativo. Veja [detecção na origem e limites](docs/testes/bug003-origem.md).
+Uma operação com resultado subnormal exato sem FE_UNDERFLOW não recebe marca de origem. Um subnormal inexato sinalizado pode participar do cálculo de um passo de diagnóstico para preservar a identificação de overflow. O solver rejeita o passo antes de aceitar a raiz ou atualizar a aproximação. Uma perda em operação nativa que produz um agregado sem informar qual célula foi afetada pode marcar o agregado inteiro. A ABI C opaca também recusa amostras não nulas com o indicador ativo. Veja [detecção na origem e limites](docs/tests/bug003-origem.md).

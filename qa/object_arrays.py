@@ -4,10 +4,10 @@ def register(case):
 CLASS A IMPL IValor ::
  PUBLIC Int $VR_N;
  PUBLIC Int Fcc_V() :: ret this.$VR_N; ::EFcc
- PUBLIC VOID Fcc_SET(Int $VR_X) :: this.$VR_N=$VR_X; ::EFcc
+ PUBLIC Void Fcc_SET(Int $VR_X) :: this.$VR_N=$VR_X; ::EFcc
 ::ECLASS
 CLASS B EXTENDS A :: PUBLIC Int $VR_Z; ::ECLASS
-VOID Fcc_P(A $VR_X[]) :: $VR_X[0]=NEW B(); ::EFcc
+Void Fcc_P(A $VR_X[]) :: $VR_X[0]=NEW B(); ::EFcc
 """
     def test(name,body,expected='',error=None):
         case('CLASS515',name,source=header+'Int Fcc_MAIN() :: '+body+' ret 0; ::EFcc\n',

@@ -1,6 +1,6 @@
 # akdLang · Sprint 06 · Arrays dinâmicos e de duas dimensões
 
-O [exemplo executável](../examples/arrays-dinamicos.akdl) lê um array de tamanho informado na entrada e preenche uma tabela em outra função. A [validação](testes/arrays.md) lista os casos por regra.
+O [exemplo executável](../examples/arrays-dinamicos.akdl) lê um array de tamanho informado na entrada e preenche uma tabela em outra função. A [validação](tests/arrays.md) lista os casos por regra.
 
 ```akdl
 Int $VR_N;
@@ -28,8 +28,8 @@ A inicialização segue a dos arrays e da Matrix: `= {1, 2}` ou `= {{1, 2}, {3, 
 O parâmetro usa `[]` ou `[][]`, sem tamanho. O argumento é o nome do array, sem índice.
 
 ```akdl
-VOID Fcc_ZERAR(Int $VR_V[]) :: ... ::EFcc
-VOID Fcc_PREENCHER(Double $VR_M[][], Int $VR_LINHAS, Int $VR_COLUNAS) :: ... ::EFcc
+Void Fcc_ZERAR(Int $VR_V[]) :: ... ::EFcc
+Void Fcc_PREENCHER(Double $VR_M[][], Int $VR_LINHAS, Int $VR_COLUNAS) :: ... ::EFcc
 
 Fcc_ZERAR($VR_V);
 Fcc_PREENCHER($VR_M, 3, 4);

@@ -51,7 +51,7 @@ int __real_main(void);
 
 enum {
 #define AK(lib,name,...) L_##name,
-#include "../bibliotecas/libs.def"
+#include "../libraries/libs.def"
 #undef AK
 };
 

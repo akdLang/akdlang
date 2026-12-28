@@ -1,4 +1,4 @@
-> Relatório da alpha.6.1, mantido como registro. Os resultados atuais estão no [catálogo de testes](../../testes/README.md).
+> Relatório da alpha.6.1, mantido como registro. Os resultados atuais estão no [catálogo de testes](../../tests/README.md).
 
 # QA — Akade SE 0.1-alpha.6.1
 
@@ -47,4 +47,4 @@ A meta de 80% de branches efetivos do compilador permanece pendente. A cobertura
 ./testar-memoria.sh --baseline /caminho/alpha6/akadec
 ```
 
-Os logs TESTES-alpha6.1-* correspondem a esta execução. Os anteriores são históricos. Python, Node, GCC, GMP-dev e sanitizers são necessários apenas para os respectivos testes/rebuild, não para compilar/executar Akade com o binário distribuído.
+Os logs TESTES-alpha6.1-* correspondem a esta execução. Os anteriores são históricos. Python, Node, GCC, GMP-dev e sanitizers são necessários apenas para os respectivos tests/rebuild, não para compilar/executar Akade com o binário distribuído.

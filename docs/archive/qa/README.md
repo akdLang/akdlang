@@ -5,7 +5,7 @@ These are preserved Alpha-era evidence, not results of the current release. The 
 - [Alpha 6.1 report](QA.md)
 - [Alpha 6 report](QA-alpha6-anterior.md)
 - [Current quality guide](../../../QA.md)
-- [Current test catalog](../../testes/README.md)
+- [Current test catalog](../../tests/README.md)
 
 ## Original logs
 

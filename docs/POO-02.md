@@ -1,6 +1,6 @@
 # akdLang · POO-02: ciclo de vida dos objetos
 
-**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-01](POO-01.md), que só declara classes. Esta parte cria objetos, lê e escreve atributos e entrega a memória ao coletor. Exemplo completo: [objetos.akdl](../examples/poo/objetos.akdl). Testes: [evidências](testes/poo-02.md).
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-01](POO-01.md), que só declara classes. Esta parte cria objetos, lê e escreve atributos e entrega a memória ao coletor. Exemplo completo: [objetos.akdl](../examples/oop/objetos.akdl). Testes: [evidências](tests/poo-02.md).
 
 > **Atualização:** a [POO-03](POO-03.md) implementou métodos, `this` e construtores, que podem receber os argumentos de `NEW`. O que este documento diz sobre esses pontos vale para a versão da POO-02. A [POO-05](POO-05.md) implementou a herança: um objeto de uma classe derivada serve onde se espera uma ancestral.
 
@@ -126,7 +126,7 @@ As mensagens novas informam arquivo e linha, como na POO-01, existem nos sete id
 | 9 | `IMPORT` | Classe de outro arquivo, com e sem importação direta |
 | 10 | Preservação | `STRUCT`, `LIVE STRUCT` e programas sem `CLASS` sem mudança |
 
-Os casos da POO-01 que esperavam `NEW ainda nao e aceito` ou a recusa da classe como tipo mudaram de resultado, com o ID preservado. A lista e a justificativa de cada um estão nas [evidências](testes/poo-02.md).
+Os casos da POO-01 que esperavam `NEW ainda nao e aceito` ou a recusa da classe como tipo mudaram de resultado, com o ID preservado. A lista e a justificativa de cada um estão nas [evidências](tests/poo-02.md).
 
 ## Fora desta parte
 

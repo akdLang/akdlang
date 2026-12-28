@@ -57,7 +57,7 @@ def register(case):
     # Parameters and results are copies, in any argument position.
     helper = ('Aluno Fcc_NOVO(Str $VR_N, Int $VR_I) :: Aluno $VR_A; $VR_A.$VR_NOME=$VR_N; $VR_A.$VR_IDADE=$VR_I; ret $VR_A; ::EFcc\n'
               'Aluno Fcc_MAIS(Int $VR_K, Aluno $VR_A, Int $VR_J) :: $VR_A.$VR_IDADE=$VR_A.$VR_IDADE*100+$VR_K*10+$VR_J; ret $VR_A; ::EFcc\n'
-              'VOID Fcc_MUDA(Aluno $VR_A) :: $VR_A.$VR_IDADE=99; $VR_A.$VR_NOME="z"; ::EFcc\n'
+              'Void Fcc_MUDA(Aluno $VR_A) :: $VR_A.$VR_IDADE=99; $VR_A.$VR_NOME="z"; ::EFcc\n'
               'Int Fcc_DIF(Aluno $VR_A, Aluno $VR_B) :: ret $VR_A.$VR_IDADE-$VR_B.$VR_IDADE; ::EFcc\n'
               'Aluno Fcc_REC(Aluno $VR_A, Int $VR_N) :: IF $VR_N==0 :: ret $VR_A; ::EIF $VR_A.$VR_IDADE+=$VR_N; $VR_A.$VR_NOME=$VR_A.$VR_NOME+Str($VR_N); ret Fcc_REC($VR_A,$VR_N-1); ::EFcc\n'
               'Aluno Fcc_DONO(Casa $VR_C) :: ret $VR_C.$VR_DONO; ::EFcc\n'
@@ -124,7 +124,7 @@ def register(case):
         ('array', 'STRUCT X :: Int $VR_A[2]; ::ESTRUCT', 'campo de STRUCT nao aceita array'),
         *[('campo-'+ty, f'STRUCT X :: {ty} $VR_A; ::ESTRUCT', 'recebido '+ty) for ty in ['File', 'Complex', 'BigInt', 'BigRat', 'Matrix', 'Vector']],
         ('campo-alias-file', 'DEFINITION Arq = File; STRUCT X :: Arq $VR_A; ::ESTRUCT', 'recebido Arq (File)'),
-        ('campo-void', 'STRUCT X :: VOID $VR_A; ::ESTRUCT', 'VOID apenas como retorno de funcao'),
+        ('campo-void', 'STRUCT X :: Void $VR_A; ::ESTRUCT', 'Void apenas como retorno de funcao'),
         ('proprio-tipo', 'STRUCT X :: X $VR_A; ::ESTRUCT', 'campo de STRUCT requer tipo ja declarado: X'),
         ('tipo-posterior', 'STRUCT X :: Y $VR_A; ::ESTRUCT STRUCT Y :: Int $VR_A; ::ESTRUCT', 'tipo esperado'),
         ('prefixo', 'STRUCT X :: Int A; ::ESTRUCT', 'identificador esperado: $VR_'),

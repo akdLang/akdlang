@@ -104,4 +104,4 @@ The compiler names the line and what it found. If `hello.akdl` prints a variable
 akdLang: error: line 2: undeclared variable: $VR_X (found: $VR_X)
 ```
 
-`akdlang --check hello.akdl` looks for errors without writing an executable. Continue with the [language reference](language.md) or the [nine applications](../../aplicacoes/README.md).
+`akdlang --check hello.akdl` looks for errors without writing an executable. Continue with the [language reference](language.md) or the [nine applications](../../applications/README.md).

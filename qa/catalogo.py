@@ -1,5 +1,5 @@
-"""Writes in qa/catalog.json the functions of bibliotecas/*.def, which the
-compiler also reads, and in docs/bibliotecas the table of each library. The
+"""Writes in qa/catalog.json the functions of libraries/*.def, which the
+compiler also reads, and in docs/libraries the table of each library. The
 other entries stay as they are. With --check, only tells whether the files are
 up to date."""
 import json
@@ -8,15 +8,15 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TYPES = dict(zip('IDSHMVCBQbycvid', 'Int Double Str File Matrix Vector Complex BigInt BigRat Bool Byte Char VOID Int[] Double[]'.split()))
+TYPES = dict(zip('IDSHMVCBQbycvid', 'Int Double Str File Matrix Vector Complex BigInt BigRat Bool Byte Char Void Int[] Double[]'.split()))
 TYPES |= {str(i): x for i, x in enumerate(['FBACK Double(Double)', 'FBACK Double(Double, Double)', 'FBACK Double(Vector)', 'FBACK Vector(Vector)', 'FBACK Vector(Double, Vector)', 'FBACK Bool()'], 1)}
-TYPES |= {letter: name for name, letter in re.findall(r"^OBJETO\((\w+),'(.)'", (ROOT/'bibliotecas/tipos.def').read_text(), re.M)}
+TYPES |= {letter: name for name, letter in re.findall(r"^OBJETO\((\w+),'(.)'", (ROOT/'libraries/tipos.def').read_text(), re.M)}
 
 
 def table():
     """Library, name, C function, result, arguments with names, description."""
     for file in ('libs.def', 'libs_nativas.def'):
-        for lib, name, function, rest in re.findall(r'^AK\((\w+),(\w+),(\w+),(.*)\)$', (ROOT/'bibliotecas'/file).read_text(), re.M):
+        for lib, name, function, rest in re.findall(r'^AK\((\w+),(\w+),(\w+),(.*)\)$', (ROOT/'libraries'/file).read_text(), re.M):
             ret, args, params, description = json.loads(f'[{rest}]')
             names = [x.strip() for x in params.split(',')] if params else []
             assert len(names) == len(args), name
@@ -32,7 +32,7 @@ if __name__ == '__main__':
     wanted = [x for x in current if x['name'] not in names]+rows
     files = {path: json.dumps(wanted, ensure_ascii=False, indent=2)+'\n'}
     for lib in sorted({x['lib'] for x in wanted}):
-        page = ROOT/f'docs/bibliotecas/{lib}.md'
+        page = ROOT/f'docs/libraries/{lib}.md'
         lines = ['| Função | Devolve | Descrição |', '|---|---|---|']
         for x in wanted:
             if x['lib'] == lib:

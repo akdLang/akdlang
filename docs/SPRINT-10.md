@@ -12,12 +12,12 @@ akdLang SV 1.0.0-alpha.1 (denominação histórica da entrega; veja a [mudança 
 | 10.9 Idiomas | Concluída. Traduções aceitas pelo responsável para a Alpha, **sem revisão por falantes nativos**, que fica para a Beta | [Guia](en/languages.md) |
 | 10.3 Linha de comando | Concluída | [Referência](en/cli.md) |
 | 10.6A Pacote Debian | Validado em Ubuntu 24.04 limpo | `empacotar.sh`, `qa/test-pacote.sh` |
-| 10.2 Aplicações reais | Nove, em akdLang | [Aplicações](../aplicacoes/README.md) |
-| 10.4 VS Code | Testada na interface real, com os ícones oficiais da extensão e dos arquivos | [Extensão](../extensao/README.md) |
+| 10.2 Aplicações reais | Nove, em akdLang | [Aplicações](../applications/README.md) |
+| 10.4 VS Code | Testada na interface real, com os ícones oficiais da extensão e dos arquivos | [Extensão](../extension/README.md) |
 | 10.5 Documentação | Em inglês, com exemplos executados | [Manual](en/README.md) |
 | 10.7 Identidade | Versão centralizada. **Falta o logotipo oficial** | `versao.h` |
 | 10.6B PPA e Releases | GitHub Releases publicado em 2026-12-24. **PPA preparado, não publicado** | [Publicação](PUBLICACAO.md) |
-| 10.8 Homologação | Ver os resultados abaixo | [Evidências](testes/sprint-10.md) |
+| 10.8 Homologação | Ver os resultados abaixo | [Evidências](tests/sprint-10.md) |
 
 **Escopo dos idiomas:** por decisão do responsável em 2026-12-24, só erros e mensagens são traduzidos. A documentação fica em inglês. A especificação da sprint pedia os manuais nos sete idiomas.
 

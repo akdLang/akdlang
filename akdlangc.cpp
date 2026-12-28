@@ -8,7 +8,7 @@
 #include "char_utf8.h"
 #include "versao.h"
 #include "idioma.h"
-#include "idiomas/compilador-mensagens.h"
+#include "locales/compilador-mensagens.h"
 #include <cctype>
 #include <cstdint>
 #include <cstring>
@@ -52,7 +52,7 @@ struct Native {
  set<string> exported;
  map<string,int> used; // function and its position in ak_native_functions
 };
-// A function of the libraries in bibliotecas/. args has one letter per
+// A function of the libraries in libraries/. args has one letter per
 // argument and ret one for the result, explained in libs.def.
 struct LibraryFunction { const char *lib,*name,*ret,*args; int index; bool native; };
 static const vector<LibraryFunction>& libraryTable(){
@@ -61,9 +61,9 @@ static const vector<LibraryFunction>& libraryTable(){
   int at=0;
 #define AK(lib,name,function,ret,args,...) all.push_back({#lib,"Fcc_" #name,ret,args,at++,native});
   bool native=false;
-#include "bibliotecas/libs.def"
+#include "libraries/libs.def"
   native=true;at=0;
-#include "bibliotecas/libs_nativas.def"
+#include "libraries/libs_nativas.def"
 #undef AK
   return all;
  }();
@@ -233,7 +233,7 @@ struct Compiler: Libraries {
  static const vector<OpaqueType>& opaqueTypes(){
   static const vector<OpaqueType> types={
 #define OBJETO(name,letter,libs) {#name,libs,letter},
-#include "bibliotecas/tipos.def"
+#include "libraries/tipos.def"
 #undef OBJETO
   };
   return types;
@@ -621,7 +621,8 @@ struct Compiler: Libraries {
   if(upper!=t[p].s&&classWords.count(upper))classErr({"grafia invalida: {0}; use {1}",{t[p].s,upper}});
  }
  Ty type(bool fback=false){
-  if(is("VOID"))err("VOID apenas como retorno de funcao");
+  if(is("VOID"))err({"grafia invalida: {0}; use {1}",{"VOID","Void"}});
+  if(is("Void"))err("Void apenas como retorno de funcao");
   rejectRef();
   const Ty* ty=resolveType();
   if(!ty){typeElsewhere();rejectObjectWords();err("tipo esperado");}
@@ -635,7 +636,7 @@ struct Compiler: Libraries {
  }
  // The spelling shared by types, ENUM values and libraries.
  bool validName(){
-  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","CLASS","ECLASS","PUBLIC","NEW","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION","NAMESPACE","ENSPACE"};
+  static const set<string> reserved={"CONST","ENUM","EENUM","STRUCT","ESTRUCT","LIVE","CLASS","ECLASS","PUBLIC","NEW","Void","VOID","NULL","TRUE","FALSE","EMPTY","IF","ELSE","EIF","FOR","EFOR","WHILE","EWHILE","DO","EDO","SWITCH","ESWITCH","CASE","ECASE","DEFAULT","BREAK","CONTINUE","ASSERT","REF","FBACK","Psh","Scn","CALL_LIB","IMPORT","IMPORT_LIB","LIB","ELIB","EFcc","DEFINITION","NAMESPACE","ENSPACE"};
   const string& name=t[p].s;
   return !t[p].literal && name[0]>='A' && name[0]<='Z' &&
     name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==string::npos && !isType() && !reserved.count(name) && name.rfind("Fcc_",0)!=0;
@@ -925,7 +926,7 @@ struct Compiler: Libraries {
    const bool constructor=result||(is(record.name)&&is("(",1)),function=constructor||functionToken(p+1);
    if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
    if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
-   if((isType()||instanceName()||is("VOID"))&&!t[p+1].literal&&modifiers.count(t[p+1].s)&&functionToken(p+2))
+   if((isType()||instanceName()||is("Void"))&&!t[p+1].literal&&modifiers.count(t[p+1].s)&&functionToken(p+2))
     errAt(p+1,{"combinacao invalida de modificadores: {0}",{spelled(before)+(before.empty()?"":" ")+t[p].s+" "+t[p+1].s}});
    if(!isType()&&!instanceName())rejectObjectWords();
    if(!before.empty()&&(constructor||(!function&&!functionToken(p))))errAt(before[0],{"{0} apenas em metodo de CLASS",{t[before[0]].s}});
@@ -953,7 +954,7 @@ struct Compiler: Libraries {
  // FBACK Tipo Nome(parametros); with the parameters written as in a function.
  void fbackDeclaration(){
   size_t result=p;
-  Ty ty=take("VOID")?VOID_RETURN:type();
+  Ty ty=take("Void")?VOID_RETURN:type();
   unique(p);
   if(fbackTypes.count(t[p].s))err({"FBACK duplicado: {0}",{t[p].s}});
   FbackType fback{newName("FBACK"),Func{-1,ty,{},result,{}}};
@@ -1354,7 +1355,7 @@ struct Compiler: Libraries {
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
   location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.address(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
- string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(arrayElement(ty))+(arrayDimensions(ty)==2?"[][]":"[]");if(isStruct(ty)||isInstance(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","VOID"};return names[ty];}
+ string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(arrayElement(ty))+(arrayDimensions(ty)==2?"[][]":"[]");if(isStruct(ty)||isInstance(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","Void"};return names[ty];}
  void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to||derives(from,to)|| (from==N&&(to==H||isInstance(to)||isOpaque(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
    if(start<p && !t[start].literal){
@@ -1938,7 +1939,7 @@ struct Compiler: Libraries {
    if(m==methodNames.end()||!methods[m->second].shared)classErr({"metodo inexistente em {0}: {1}",{record(owner).name,name}});
    checkAccess(owner,methods[m->second].access,name,at);
    const Func& f=funcs.at(choice);
-   if(!instruction&&f.ty==VOID_RETURN)err("chamada VOID sem valor: use como instrucao");
+   if(!instruction&&f.ty==VOID_RETURN)err("chamada Void sem valor: use como instrucao");
    ++p;need("(");userCall(f);return chain(f.ty);
   }
   auto it=classSlots.find(key);
@@ -1978,14 +1979,14 @@ struct Compiler: Libraries {
  Ty primary(){const bool statement=this->statement;this->statement=false;clean();rejectRef();
   if(classAccess()){
    size_t start=p;Ty result=staticMember(false);
-   if(result==VOID_RETURN)errAt(start,"chamada VOID sem valor: use como instrucao");
+   if(result==VOID_RETURN)errAt(start,"chamada Void sem valor: use como instrucao");
    return result;
   }
-  if(take("NEW")){Ty result=creation();if(result==VOID_RETURN)err("chamada VOID sem valor: use como instrucao");return result;}
+  if(take("NEW")){Ty result=creation();if(result==VOID_RETURN)err("chamada Void sem valor: use como instrucao");return result;}
   if(superAhead()){
    const size_t at=++p+1;
    const Ty ty=superMethod();
-   if(ty==VOID_RETURN)errAt(at,"chamada VOID sem valor: use como instrucao");
+   if(ty==VOID_RETURN)errAt(at,"chamada Void sem valor: use como instrucao");
    return ty;
   }
   if(!t[p].literal && aliases.count(t[p].s))err({"alias nao e construtor: {0}",{displayType(aliases.at(t[p].s).base,p)}});
@@ -2015,14 +2016,14 @@ struct Compiler: Libraries {
   }
   if(varToken()){size_t at=p;Var base=variable(varIdent());
    if(isFback(base.ty)){
-    if(fbackCall(base)==VOID_RETURN)errAt(at,"chamada VOID sem valor: use como instrucao");
+    if(fbackCall(base)==VOID_RETURN)errAt(at,"chamada Void sem valor: use como instrucao");
     return fbacks[base.ty-FBACK].sign.ty;
    }
    auto v=field(base);
    if(is(".")){
     at=p+1;
     const Ty ty=methodCall(v);
-    if(ty==VOID_RETURN)errAt(at,"chamada VOID sem valor: use como instrucao");
+    if(ty==VOID_RETURN)errAt(at,"chamada Void sem valor: use como instrucao");
     return ty;
    }
    if(v.constant()){
@@ -2037,18 +2038,18 @@ struct Compiler: Libraries {
    const Func* f=namedFunction(name,at);
    if(!f)errAt(at,{"funcao inexistente: {0}",{name}});
    p=end;ident("Fcc_");need("(");
-   if(f->ty==VOID_RETURN&&!statement)errAt(at,"chamada VOID sem valor: use como instrucao");
+   if(f->ty==VOID_RETURN&&!statement)errAt(at,"chamada Void sem valor: use como instrucao");
    userCall(*f);
    Ty result=chain(f->ty);
-   if(result==VOID_RETURN&&!statement)errAt(at,"chamada VOID sem valor: use como instrucao");
+   if(result==VOID_RETURN&&!statement)errAt(at,"chamada Void sem valor: use como instrucao");
    return result;
   }
   if(!t[p].literal&&t[p].s.rfind("Fcc_",0)==0){size_t fnpos=p;string s=ident("Fcc_");need("(");
    if(const Func* local=scopedFunction(s,fnpos)){
-    if(local->ty==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+    if(local->ty==VOID_RETURN&&!statement)errAt(fnpos,"chamada Void sem valor: use como instrucao");
     userCall(*local);
    Ty result=chain(local->ty);
-   if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+   if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada Void sem valor: use como instrucao");
    return result;
    }
    // Needs no library. With any other argument, or a function of the program
@@ -2061,7 +2062,7 @@ struct Compiler: Libraries {
    }
    if(tableEnabled(s)&&(tableReserved(s)||!(funcs.count(s)&&sees(s)))){
     Ty result=tableCall(*tableFunction(s));
-    if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+    if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada Void sem valor: use como instrucao");
     return result;
    }
    if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");thisSpelling();auto v=field(writable(is("this")?varIdent():ident("$VR_")));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
@@ -2077,10 +2078,10 @@ struct Compiler: Libraries {
    if(sciEnabled(s)){const auto& f=sb.at(s);for(size_t i=0;i<f.args.size();i++){if(i)need(",");size_t exprpos=p;Ty x=expr();convert(x,f.args[i],exprpos);checked(f.args[i]);a.emit({0x50});}need(")");if(f.args.size()==3)a.emit({0x5a});else arg(2,0);if(f.args.size()>=2)a.emit({0x5e});else arg(6,0);if(f.args.size()>=1)a.emit({0x5f});else arg(7,0);arg(1,f.op);numericRt(AK_SCI,AK_SCI_TAGGED);return f.ret;}
    if(math&&built.count(s)){auto [op,n]=built.at(s);Ty x=expr();if(op==7&&promoted(x)==I){need(")");rdi();rt(AK_IABS);return I;}convert(x,D);if(n==2){a.emit({0x50});if(tracked)++depth;need(",");size_t exprpos=p;Ty y=expr();convert(y,D,exprpos);rsi();a.emit({0x5f});}else{rdi();arg(6,0);}need(")");arg(2,op);numericRt(AK_MATH,AK_MATH_TAGGED);merge(n);return op>=11?I:D;}
    const Func* f=findFunction(fnpos);if(!f){string lib;if(solverOps.count(s))lib="AKSOLVER";else if(fluxOps.count(s))lib="AKFLUX";else if(built.count(s))lib="AKMATH";else if(fb.count(s)||s=="Fcc_READLINE")lib="AKFILE";else if(mb.count(s))lib=mb.at(s).op>=16?"AKSOLVER":"AKTRIX";else if(ab.count(s))lib=ab.at(s).op<32?"AKCOMPLEX":"AKMAG";else if(sb.count(s))lib=sb.at(s).op<32?"AKSTAT":sb.at(s).op<64?"AKRAND":"AKPROB";else if(tableFunction(s))lib=tableFunction(s)->lib;errAt(fnpos,{lib.empty()?"funcao inexistente: {0}":"funcao inexistente: {0}; importe CALL_LIB {1};",{s,lib}});}
-   if(f->ty==VOID_RETURN)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+   if(f->ty==VOID_RETURN)errAt(fnpos,"chamada Void sem valor: use como instrucao");
    userCall(*f);
    Ty result=chain(f->ty);
-   if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada VOID sem valor: use como instrucao");
+   if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada Void sem valor: use como instrucao");
    return result;
   }
   rejectObjectWords();
@@ -2436,16 +2437,16 @@ struct Compiler: Libraries {
   if(take("ret")){
    if(retTy==VOID_RETURN){
     if(constructing&&!is(";"))classErr({"construtor de CLASS nao tem retorno: {0}",{tyName(vars.at("this").ty)}});
-    if(!take(";"))err("ret em VOID exige apenas ';'");
+    if(!take(";"))err("ret em Void exige apenas ';'");
    }else{
-    if(is(";"))err("ret sem valor requer funcao VOID");
+    if(is(";"))err("ret sem valor requer funcao Void");
     size_t pos=p;
     Ty x=expr();convert(x,retTy,pos,funcs.at(functionName).returnAt);need(";");if(isStruct(x))returnStruct(x);else getTag();
    }
    a.emit({0xc9,0xc3});
    return true;
   }
-  if(is("VOID"))err("VOID apenas como retorno de funcao");
+  if(is("Void"))err("Void apenas como retorno de funcao");
   if(take("CONST")){constantDeclaration();need(";");return false;}
   if(varToken()&&is("(",1)){
    auto it=vars.find(t[p].s);
@@ -2475,7 +2476,7 @@ struct Compiler: Libraries {
   rejectObjectWords();
   err("instrucao nao suportada");
  }
- Ty returnType(){rejectDeclaration();if(is("CONST"))err("CONST apenas dentro de funcao");return take("VOID")?VOID_RETURN:type();}
+ Ty returnType(){rejectDeclaration();if(is("CONST"))err("CONST apenas dentro de funcao");return take("Void")?VOID_RETURN:type();}
  // Tipo $VR_NOME, followed by [] or [][] for an array. REF comes before the type.
  pair<string,Ty> parameter(){
   bool ref=take("REF");
@@ -2554,7 +2555,7 @@ struct Compiler: Libraries {
   for(auto& m:methods)if(t[m.at].module==module){
    p=m.at;
    try{
-    const Ty ty=m.constructor||take("VOID")?VOID_RETURN:type();
+    const Ty ty=m.constructor||take("Void")?VOID_RETURN:type();
     ++p;
     Func f{a.label(),ty,{classTypes.at(m.type)},m.at,{m.at}};
     if(m.shared){f.args.clear();f.argAt.clear();}
@@ -2651,7 +2652,7 @@ struct Compiler: Libraries {
    if(word("*"))s+=" *";
    auto known=types.find(s);
    if(known==types.end())err({"tipo C nao aceito no prototipo: {0}",{(s.empty()?text:s)}});
-   if(known->second!=wanted)err({"prototipo C diferente da declaracao: {0} para {1}",{s,(wanted==VOID_RETURN?"VOID":tyName(wanted))}});
+   if(known->second!=wanted)err({"prototipo C diferente da declaracao: {0} para {1}",{s,(wanted==VOID_RETURN?"Void":tyName(wanted))}});
    narrow[i]=s=="int"||s=="int32_t";
   };
   type(ty,args.size());

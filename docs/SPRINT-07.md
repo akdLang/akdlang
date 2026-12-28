@@ -4,10 +4,10 @@
 
 ## REF
 
-O [exemplo executável](../examples/ref.akdl) dobra uma variável, troca dois elementos de um array e altera uma STRUCT. A [validação](testes/ref.md) lista os casos por regra.
+O [exemplo executável](../examples/ref.akdl) dobra uma variável, troca dois elementos de um array e altera uma STRUCT. A [validação](tests/ref.md) lista os casos por regra.
 
 ```akdl
-VOID Fcc_DOBRAR(REF Int $VR_X) ::
+Void Fcc_DOBRAR(REF Int $VR_X) ::
     $VR_X = $VR_X * 2;
 ::EFcc
 
@@ -50,7 +50,7 @@ Todos os tipos declaráveis são aceitos, inclusive STRUCT, LIVE STRUCT, Matrix,
 
 ## FBACK
 
-FBACK vem de *function back*. O [exemplo executável](../examples/fback.akdl) escolhe uma operação e ordena um array com dois critérios. A [validação](testes/fback.md) lista os casos por regra.
+FBACK vem de *function back*. O [exemplo executável](../examples/fback.akdl) escolhe uma operação e ordena um array com dois critérios. A [validação](tests/fback.md) lista os casos por regra.
 
 ```akdl
 FBACK Int Operacao(Int $VR_A, Int $VR_B);
@@ -71,7 +71,7 @@ Int Fcc_MAIN () ::
 
 ### Regras do FBACK
 
-- `FBACK Tipo Nome(parâmetros);` declara a assinatura antes das funções, junto de ENUM e STRUCT. O retorno pode ser VOID. Os parâmetros são escritos como em uma função, inclusive com `REF` e `[]`, e podem usar um FBACK já declarado.
+- `FBACK Tipo Nome(parâmetros);` declara a assinatura antes das funções, junto de ENUM e STRUCT. O retorno pode ser Void. Os parâmetros são escritos como em uma função, inclusive com `REF` e `[]`, e podem usar um FBACK já declarado.
 - O nome só serve como tipo de parâmetro. Variável local, campo, retorno, CONST, DEFINITION, array e `REF` são rejeitados.
 - O argumento é o nome de uma função do programa, sem aspas nem parênteses, ou um parâmetro FBACK repassado. A função pode estar antes ou depois no arquivo.
 - O retorno e os parâmetros da função devem ser iguais aos do FBACK, sem conversão. Os nomes dos parâmetros não contam. Dois FBACK de mesma assinatura são equivalentes.

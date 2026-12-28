@@ -2,7 +2,7 @@
 
 ## TECH-005 · Custo do rastreamento de underflow em callbacks
 
-Pendente. Otimização adiada enquanto a confiabilidade numérica do [PR 15](https://github.com/thiagoalanjs/akade-lang/pull/15) está em revisão. [Relatório técnico](testes/bug003-origem.md).
+Pendente. Otimização adiada enquanto a confiabilidade numérica do [PR 15](https://github.com/thiagoalanjs/akade-lang/pull/15) está em revisão. [Relatório técnico](tests/bug003-origem.md).
 
 Medianas em microssegundos por chamada. Cada comparação usa três aquecimentos, 30 pares por carga, ordem alternada e uma CPU. As colunas de variação comparam o candidato 84bdd59 à base indicada em campanhas separadas. As cargas são sintéticas e Newton aceita o ponto inicial quando o resíduo é limpo. A variação é local e não representa toda aplicação.
 
@@ -16,13 +16,13 @@ Medianas em microssegundos por chamada. Cada comparação usa três aquecimentos
 | Simpson isolado | 0,92842 | 0,93805 | +1,04% | +35,32% |
 | Newton vetorial com derivada | 0,38533 | 0,39448 | +2,38% | +16,24% |
 
-[Comparação com 9a7c98b](testes/evidencias/origem-pares.csv) · [Comparação com 68064c1](testes/evidencias/origem-acumulado.csv). Execute `python3 qa/benchmark-provenance.py CAMINHO_BASE ./akdlangc` para cada revisão. Os CSV incluem tamanho do ELF e pico de payload do GC.
+[Comparação com 9a7c98b](tests/evidence/origem-pares.csv) · [Comparação com 68064c1](tests/evidence/origem-acumulado.csv). Execute `python3 qa/benchmark-provenance.py CAMINHO_BASE ./akdlangc` para cada revisão. Os CSV incluem tamanho do ELF e pico de payload do GC.
 
 Na etapa futura, investigar separadamente custo de consulta a fenv, ponte e manipulação de marcas. Para aceite, demonstrar redução reproduzível com as mesmas cargas, informar dispersão, memória e tamanho dos executáveis, preservar as expectativas históricas, os diagnósticos e a independência entre avaliações. Reexecutar o gate, sanitizers e testes de estresse. Não habilitar modos de compilação que descartem as exceções monitoradas.
 
 ## TECH-006 · IMPORT no editor e no depurador
 
-Resolvido na [Sprint 09](SPRINT-09.md#import-no-editor). A interface real do VS Code tem teste automatizado desde a Sprint 10, em `extensao/teste/interface.js`.
+Resolvido na [Sprint 09](SPRINT-09.md#import-no-editor). A interface real do VS Code tem teste automatizado desde a Sprint 10, em `extension/tests/interface.js`.
 
 ## TECH-007 · Extensões de IMPORT_LIB para bibliotecas compiladas
 
@@ -58,7 +58,7 @@ As duas funções já existem. Não há nada a implementar.
 
 ## TECH-011 · Revisão das traduções por falantes nativos
 
-Pendente, para a Beta. Severidade baixa: não afeta resultados nem o código gerado. As 740 mensagens, os 92 textos do editor, as 616 descrições de funções e as perguntas do instalador foram traduzidos por IA. Os testes conferem que as mensagens, os textos do editor e as descrições existem em todos os idiomas, e que as mensagens têm os mesmos parâmetros, mas não se soam naturais. As perguntas do instalador não têm essa conferência automática. O responsável aceitou as traduções como estão na Alpha. As correções são feitas em `idiomas/`, e as do instalador, em `debian/po/`.
+Pendente, para a Beta. Severidade baixa: não afeta resultados nem o código gerado. As 740 mensagens, os 92 textos do editor, as 616 descrições de funções e as perguntas do instalador foram traduzidos por IA. Os testes conferem que as mensagens, os textos do editor e as descrições existem em todos os idiomas, e que as mensagens têm os mesmos parâmetros, mas não se soam naturais. As perguntas do instalador não têm essa conferência automática. O responsável aceitou as traduções como estão na Alpha. As correções são feitas em `locales/`, e as do instalador, em `debian/po/`.
 
 ## Pendências das bibliotecas para a Beta
 

@@ -50,7 +50,7 @@ def register(case):
     check(403, 'nome-que-so-parece-so', main(use, 'IMPORT_LIB "casos.akdl";\n'), {'casos.akdl': lib(f('U', 7))}, '7')
 
     # What is inside is public. What the library imports is not.
-    body = 'DEFINITION Idade = Int;\nENUM Cor :: AZUL, VERDE ::EENUM\nSTRUCT P :: Int $VR_X; ::ESTRUCT\nLIVE STRUCT No :: Int $VR_V; No $VR_P; ::ESTRUCT\nFBACK Int Acao(Int $VR_X);\nInt Fcc_AP(Acao $VR_F) :: ret $VR_F(4); ::EFcc\nVOID Fcc_MUDA(REF P $VR_P) :: $VR_P.$VR_X=9; ::EFcc\n'
+    body = 'DEFINITION Idade = Int;\nENUM Cor :: AZUL, VERDE ::EENUM\nSTRUCT P :: Int $VR_X; ::ESTRUCT\nLIVE STRUCT No :: Int $VR_V; No $VR_P; ::ESTRUCT\nFBACK Int Acao(Int $VR_X);\nInt Fcc_AP(Acao $VR_F) :: ret $VR_F(4); ::EFcc\nVoid Fcc_MUDA(REF P $VR_P) :: $VR_P.$VR_X=9; ::EFcc\n'
     for key, code, out in [('definition', 'Idade $VR_I=3; Psh >> $VR_I;', '3'), ('enum', 'Cor $VR_C=VERDE; Psh >> Str($VR_C);', 'VERDE'), ('struct-e-ref', 'P $VR_P; Fcc_MUDA(REF $VR_P); Psh >> $VR_P.$VR_X;', '9'),
                            ('live-struct', 'No $VR_A; No $VR_B; $VR_A.$VR_P=$VR_B; $VR_B.$VR_V=5; Psh >> $VR_A.$VR_P.$VR_V;', '5'), ('fback', 'Psh >> Fcc_AP(Fcc_DOBRO);', '8')]:
         check(404, key, main(code)+'Int Fcc_DOBRO(Int $VR_X) :: ret 2*$VR_X; ::EFcc\n', {'util.akdl': lib(body)}, out)

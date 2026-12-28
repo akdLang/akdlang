@@ -85,7 +85,7 @@ echo $?
 Expected diagnostic: `o arquivo fonte deve usar a extensão .akdl` and exit code `2`. To verify SQLite without running a database server:
 
 ```bash
-akdlang exec /usr/share/doc/akdlang/examples/bibliotecas/akdb.akdl
+akdlang exec /usr/share/doc/akdlang/examples/libraries/akdb.akdl
 ```
 
 Expected: two product rows (`café` and `d'água`). To change the messages later:
