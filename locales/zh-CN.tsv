@@ -806,6 +806,13 @@ R505	超过对象内存上限
 R506	访问了值为 NULL 的对象的属性: %.255s
 R507	对 NULL 对象调用方法: %.255s
 R508	Fcc_SIGN 不接受 NaN
+R509	%s 需要大于零的数
+R510	%s: 数组小于 %lu 个结果
+R511	Fcc_PRIMES 每次调用最多接受 %d 个数
+R512	Fcc_ISQRT 需要非负数
+R513	Fcc_MODPOW 需要非负指数和大于零的模
+R514	Fcc_MODINV 需要大于 1 的模
+R515	Fcc_MODINV 需要互素的数
 C313	CLASS 构造函数需要 PUBLIC
 C314	OVRD 不能降低可见性: {0}
 C307	无法访问 {0} 成员: {1}.{2}

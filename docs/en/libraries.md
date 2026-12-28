@@ -1,6 +1,6 @@
 # Libraries
 
-31 libraries, 655 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
+31 libraries, 670 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
 
 - [AKMATH](#akmath): Mathematics
 - [AKFILE](#akfile): Files and folders
@@ -76,6 +76,21 @@ Mathematics. [Contract and limits](../libraries/AKMATH.md) (in Portuguese).
 | `Fcc_ASINH(Double Valor)` | Double | Inverse hyperbolic sine |
 | `Fcc_ACOSH(Double Valor)` | Double | Inverse hyperbolic cosine, for values from 1 |
 | `Fcc_ATANH(Double Valor)` | Double | Inverse hyperbolic tangent, from -1 to 1 |
+| `Fcc_ISPRIME(Int N)` | Bool | Tells whether N is prime, with proof for every Int |
+| `Fcc_PRIMES(Int Inicio, Int Fim, Int[] Primos)` | Int | Fills the array with the primes from Inicio to Fim, in order. Returns the count |
+| `Fcc_NEXTPRIME(Int N)` | Int | Smallest prime greater than N |
+| `Fcc_GCD(Int A, Int B)` | Int | Greatest common divisor |
+| `Fcc_LCM(Int A, Int B)` | Int | Least common multiple. With zero, the result is zero |
+| `Fcc_DIVISORS(Int N, Int[] Divisores)` | Int | Fills the array with the positive divisors, in order. Returns the count |
+| `Fcc_PRIMEFACTORS(Int N, Int[] Fatores)` | Int | Fills the array with the prime factors, in order and with repetition. Returns the count |
+| `Fcc_TOTIENT(Int N)` | Int | Count of integers from 1 to N coprime with N (Euler) |
+| `Fcc_ISEVEN(Int N)` | Bool | Tells whether N is even |
+| `Fcc_ISODD(Int N)` | Bool | Tells whether N is odd |
+| `Fcc_ISPERFECT(Int N)` | Bool | Tells whether N equals the sum of its proper divisors |
+| `Fcc_ISPERFECTSQUARE(Int N)` | Bool | Tells whether N is the square of an integer |
+| `Fcc_MODPOW(Int Base, Int Expoente, Int Modulo)` | Int | Remainder of Base raised to Expoente, without overflow. The result goes from 0 to Modulo-1 |
+| `Fcc_MODINV(Int N, Int Modulo)` | Int | Inverse of N in the modulus, from 1 to Modulo-1. Requires coprime numbers |
+| `Fcc_ISQRT(Int N)` | Int | Integer square root, rounded down |
 
 ## AKFILE
 

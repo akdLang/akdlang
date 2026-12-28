@@ -5486,6 +5486,150 @@
     "description": "Inversa da tangente hiperbólica, de -1 a 1"
   },
   {
+    "name": "Fcc_ISPRIME",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é primo, com prova para todo Int"
+  },
+  {
+    "name": "Fcc_PRIMES",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int Inicio",
+      "Int Fim",
+      "Int[] Primos"
+    ],
+    "description": "Preenche o array com os primos de Inicio a Fim, em ordem. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_NEXTPRIME",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Menor primo maior que N"
+  },
+  {
+    "name": "Fcc_GCD",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int A",
+      "Int B"
+    ],
+    "description": "Máximo divisor comum"
+  },
+  {
+    "name": "Fcc_LCM",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int A",
+      "Int B"
+    ],
+    "description": "Mínimo múltiplo comum. Com zero, dá zero"
+  },
+  {
+    "name": "Fcc_DIVISORS",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N",
+      "Int[] Divisores"
+    ],
+    "description": "Preenche o array com os divisores positivos, em ordem. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_PRIMEFACTORS",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N",
+      "Int[] Fatores"
+    ],
+    "description": "Preenche o array com os fatores primos, em ordem e com repetição. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_TOTIENT",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Quantidade de inteiros de 1 a N primos com N (Euler)"
+  },
+  {
+    "name": "Fcc_ISEVEN",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é par"
+  },
+  {
+    "name": "Fcc_ISODD",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é ímpar"
+  },
+  {
+    "name": "Fcc_ISPERFECT",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é igual à soma dos seus divisores próprios"
+  },
+  {
+    "name": "Fcc_ISPERFECTSQUARE",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é o quadrado de um inteiro"
+  },
+  {
+    "name": "Fcc_MODPOW",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int Base",
+      "Int Expoente",
+      "Int Modulo"
+    ],
+    "description": "Resto de Base elevada a Expoente, sem overflow. O resultado vai de 0 a Modulo-1"
+  },
+  {
+    "name": "Fcc_MODINV",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N",
+      "Int Modulo"
+    ],
+    "description": "Inverso de N no módulo, de 1 a Modulo-1. Exige números primos entre si"
+  },
+  {
+    "name": "Fcc_ISQRT",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Raiz quadrada inteira, arredondada para baixo"
+  },
+  {
     "name": "Fcc_SUITE",
     "lib": "AKQUALY",
     "ret": "Qualy",

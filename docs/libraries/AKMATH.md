@@ -39,6 +39,42 @@ Uma função que devolve Double não encerra o programa por causa do valor: fora
 
 **Precisão:** perto de zero, prefira `Fcc_LOG1P(X)` a `Fcc_LN(1+X)`, `Fcc_EXPM1(X)` a `Fcc_EXP(X)-1` e as funções hiperbólicas às fórmulas com `Fcc_EXP`. As fórmulas perdem dígitos no cancelamento. Os testes conferem as funções com margem relativa de 1e-15 contra valores calculados com 60 dígitos.
 
+## Números inteiros
+
+As funções de teoria dos números trabalham com Int e são exatas. Um Int não tem um valor que signifique "fora do domínio", e por isso um argumento inválido ou um resultado que não cabe encerra o programa com erro. As que devolvem Bool respondem FALSE.
+
+`Fcc_PRIMES`, `Fcc_DIVISORS` e `Fcc_PRIMEFACTORS` preenchem um array Int do programa e devolvem a quantidade. As demais posições não mudam. Se os resultados não cabem, o programa encerra com erro, que informa quantos são. Nunca há uma lista parcial.
+
+```akdl
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_F[62];
+    Int $VR_N = Fcc_PRIMEFACTORS(360, $VR_F);
+    FOR Int $VR_I = 0; $VR_I < $VR_N; $VR_I++ ::
+        Psh >> $VR_F[$VR_I] >> " ";
+    ::EFOR
+    ret 0;
+::EFcc
+```
+
+| Função | Tamanho que sempre basta |
+|---|---|
+| `Fcc_PRIMEFACTORS` | 62 |
+| `Fcc_DIVISORS` | 103680, para qualquer Int; 1344, para números até 1 bilhão |
+| `Fcc_PRIMES` | A quantidade de números do intervalo. De 1 a 1.000.000, há 78.498 primos |
+
+| Função | Limites |
+|---|---|
+| `Fcc_ISPRIME` | Miller-Rabin com bases que provam o resultado em todo o Int. Não é probabilístico |
+| `Fcc_PRIMES` | Até 10.000.000 de números por chamada, com Inicio menor ou igual a Fim. Divida um intervalo maior em partes |
+| `Fcc_PRIMEFACTORS`, `Fcc_DIVISORS`, `Fcc_TOTIENT` | Número maior que zero |
+| `Fcc_GCD`, `Fcc_LCM` | O resultado nunca é negativo. `Fcc_GCD(0, 0)` é 0 |
+| `Fcc_MODPOW` | Expoente a partir de 0 e módulo maior que 0. Aceita base negativa |
+| `Fcc_MODINV` | Módulo maior que 1 e números primos entre si |
+
+**Segurança:** `Fcc_MODPOW` e `Fcc_MODINV` não servem para criptografia. O tempo de execução depende dos valores e pode revelar uma chave, e 63 bits são poucos. Use a [AKCRYPTO](AKCRYPTO.md).
+
 ## Funções
 
 <!-- funcoes -->
@@ -80,4 +116,19 @@ Uma função que devolve Double não encerra o programa por causa do valor: fora
 | `Fcc_ASINH(Double Valor)` | Double | Inversa do seno hiperbólico |
 | `Fcc_ACOSH(Double Valor)` | Double | Inversa do cosseno hiperbólico, para valores a partir de 1 |
 | `Fcc_ATANH(Double Valor)` | Double | Inversa da tangente hiperbólica, de -1 a 1 |
+| `Fcc_ISPRIME(Int N)` | Bool | Informa se N é primo, com prova para todo Int |
+| `Fcc_PRIMES(Int Inicio, Int Fim, Int[] Primos)` | Int | Preenche o array com os primos de Inicio a Fim, em ordem. Devolve a quantidade |
+| `Fcc_NEXTPRIME(Int N)` | Int | Menor primo maior que N |
+| `Fcc_GCD(Int A, Int B)` | Int | Máximo divisor comum |
+| `Fcc_LCM(Int A, Int B)` | Int | Mínimo múltiplo comum. Com zero, dá zero |
+| `Fcc_DIVISORS(Int N, Int[] Divisores)` | Int | Preenche o array com os divisores positivos, em ordem. Devolve a quantidade |
+| `Fcc_PRIMEFACTORS(Int N, Int[] Fatores)` | Int | Preenche o array com os fatores primos, em ordem e com repetição. Devolve a quantidade |
+| `Fcc_TOTIENT(Int N)` | Int | Quantidade de inteiros de 1 a N primos com N (Euler) |
+| `Fcc_ISEVEN(Int N)` | Bool | Informa se N é par |
+| `Fcc_ISODD(Int N)` | Bool | Informa se N é ímpar |
+| `Fcc_ISPERFECT(Int N)` | Bool | Informa se N é igual à soma dos seus divisores próprios |
+| `Fcc_ISPERFECTSQUARE(Int N)` | Bool | Informa se N é o quadrado de um inteiro |
+| `Fcc_MODPOW(Int Base, Int Expoente, Int Modulo)` | Int | Resto de Base elevada a Expoente, sem overflow. O resultado vai de 0 a Modulo-1 |
+| `Fcc_MODINV(Int N, Int Modulo)` | Int | Inverso de N no módulo, de 1 a Modulo-1. Exige números primos entre si |
+| `Fcc_ISQRT(Int N)` | Int | Raiz quadrada inteira, arredondada para baixo |
 <!-- fim -->

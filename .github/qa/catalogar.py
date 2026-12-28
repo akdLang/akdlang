@@ -49,7 +49,8 @@ SCENARIOS = {
     503: ('Polimorfismo', 'marcas de underflow na versão executada'), 504: ('Polimorfismo', 'classes de arquivos importados'), 505: ('Polimorfismo', 'usos recusados'), 506: ('Polimorfismo', 'palavras novas como nomes do programa'),
     507: ('Editor', 'polimorfismo em diagnósticos, sugestões, realce, snippet e depurador'), 508: ('Idiomas', 'mensagens de polimorfismo nos sete idiomas'), 509: ('Polimorfismo', 'contadores do coletor'), 510: ('Polimorfismo', 'métodos recusados junto de outros erros'),
     511: ('Polimorfismo', 'erro na instrução que cria o objeto'), 512: ('Herança', 'SUPER atrasado no limite de erros e com classe de mesmo nome'),
-    524: ('AKMATH', 'raízes, logaritmos, sinal, partes do número, hipotenusa e infinito'), 525: ('AKMATH', 'funções hiperbólicas e inversas')}
+    524: ('AKMATH', 'raízes, logaritmos, sinal, partes do número, hipotenusa e infinito'), 525: ('AKMATH', 'funções hiperbólicas e inversas'),
+    526: ('AKMATH', 'números primos, fatores, divisores e totiente'), 527: ('AKMATH', 'divisor e múltiplo comuns, paridade, raiz inteira e aritmética modular')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
