@@ -245,6 +245,7 @@ rc=0
 "$tmp/akdlangc-cov" --check-editor "$tmp/modulos/main.akdl" < "$tmp/modulos/main.akdl" >qa-results/cobertura/module-invalid.log 2>&1 || rc=$?
 test "$rc" = 1
 grep -q '"token":"$VR_X".*"import":{"line":1,' qa-results/cobertura/module-invalid.log
+python3 qa/metadata.py "$tmp/akdlangc-cov" > qa-results/cobertura/metadata.log
 # Simulated failures: memory, files, network, components and invalid sources.
 ./qa/test-falhas.sh "$tmp" --coverage > qa-results/cobertura/falhas.log 2>&1 || status=1
 (cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cp akdlangc.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")

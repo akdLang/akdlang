@@ -202,6 +202,9 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  for(const label of ['NEW','Pessoa','Endereco','$VR_A','$VR_B'])assert.ok(providers.completion.provideCompletionItems(objectDoc,objectDoc.positionAt(objectSource.indexOf(' ret 0'))).some(x=>x.label===label),label);
  assert.equal(providers.definition.provideDefinition(objectDoc,objectAt('$VR_A.$VR_CASA.$VR')).position.line,4);
  pass('OBJECT attribute completion and navigation');
+ const annotated='%<ENTITY>\nINTF Nome :: Str Fcc_NOME(); ::EINTF\nCLASS Pessoa IMPL Nome :: PRIVATE Str $VR_OCULTO; PROTECTED Int $VR_PROT; PUBLIC Str Fcc_NOME() :: ret this.$VR_OCULTO; ::EFcc ::ECLASS\nInt Fcc_MAIN() :: Pessoa $VR_P; $VR_P.';
+ const annotatedDoc=document(annotated);
+ assert.deepEqual(providers.completion.provideCompletionItems(annotatedDoc,annotatedDoc.positionAt(annotated.length)).map(x=>x.label),['Fcc_NOME']);
  const objectPath=path.join(tmp,'objeto.akdl');
  await fs.writeFile(objectPath,objectSource);
  init();

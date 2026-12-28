@@ -957,7 +957,8 @@ struct Compiler: Libraries {
       if(!keys.insert(key).second)errAt(p-2,{"nome de {0} invalido ou reservado: {1}",{"%",key}});
      }
      const auto& value=t[p];
-     bool numericLiteral=!value.literal&&!value.s.empty()&&isdigit((unsigned char)value.s[0]);
+     bool numericLiteral=!value.literal&&!value.s.empty()&&
+       (isdigit((unsigned char)value.s[0])||(value.s[0]=='.'&&value.s.size()>1));
      if(!value.literal&&!numericLiteral&&!is("TRUE")&&!is("FALSE"))
       err({"CONST exige valor literal {0}",{name}});
      string kind=value.literal?(value.scalar>=0?"char":"str"):numericLiteral?"number":"bool";

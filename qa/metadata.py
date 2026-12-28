@@ -2,6 +2,7 @@ from pathlib import Path
 import json
 import subprocess
 import sys
+import tempfile
 
 example=Path(__file__).resolve().parents[1]/'examples/poo/metadados.akdl'
 
@@ -17,4 +18,9 @@ if __name__=='__main__':
     assert [(x['target'],x['name']) for x in data]==[('Aluno','ENTITY'),('Aluno','TABLE'),('Aluno.$VR_ID','ID'),('Aluno.$VR_NOME','COLUMN'),('Aluno.Fcc_NOME','LABEL')]
     assert data[1]['args']==[dict(key='',type='str',value='ALUNO')]
     assert data[3]['args']==[dict(key='NAME',type='str',value='NOME'),dict(key='SIZE',type='number',value='150'),dict(key='NULLABLE',type='bool',value='FALSE')]
+    with tempfile.TemporaryDirectory() as tmp:
+        test=Path(tmp)/'fraction.akdl'
+        test.write_text('%<SCALE(.5)>\n'+example.read_text())
+        scale=json.loads(subprocess.check_output([sys.argv[1],'--metadata',str(test)]))[0]
+        assert scale['args']==[dict(key='',type='number',value='.5')]
     print('Metadados conferidos')
