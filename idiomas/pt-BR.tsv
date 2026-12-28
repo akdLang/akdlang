@@ -800,11 +800,13 @@ C304	SUPER não dá acesso a atributo; use this
 R502	texto inválido ou muito longo
 R503	limite de casos excedido
 R504	nome de caso duplicado
+C305	Fcc_MAIN não pode ser declarada dentro de NAMESPACE
+C306	funções nativas dentro de NAMESPACE ainda não são suportadas
 R505	limite de memória de objetos excedido
 R506	acesso a atributo de objeto NULL: %.255s
 R507	chamada de método em objeto NULL: %.255s
-C305	construtor de CLASS exige PUBLIC
-C306	OVRD nao pode reduzir visibilidade: {0}
+C313	construtor de CLASS exige PUBLIC
+C314	OVRD nao pode reduzir visibilidade: {0}
 C307	acesso negado a membro {0}: {1}.{2}
 C308	IMPL exige INTF anterior e não repetida: {0}
 C309	INTF exige assinatura de método público

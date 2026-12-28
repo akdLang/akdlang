@@ -800,11 +800,13 @@ C304	SUPER does not give access to attributes; use this
 R502	invalid or excessively long text
 R503	test case limit exceeded
 R504	duplicate test case name
+C305	Fcc_MAIN cannot be declared inside a NAMESPACE
+C306	native functions inside a NAMESPACE are not supported yet
 R505	object memory limit exceeded
 R506	access to an attribute of a NULL object: %.255s
 R507	method call on a NULL object: %.255s
-C305	CLASS constructor requires PUBLIC
-C306	OVRD cannot reduce visibility: {0}
+C313	CLASS constructor requires PUBLIC
+C314	OVRD cannot reduce visibility: {0}
 C307	access denied to {0} member: {1}.{2}
 C308	IMPL requires a previously declared, non-repeated INTF: {0}
 C309	INTF requires a public method signature
