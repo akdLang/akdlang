@@ -64,7 +64,7 @@ def register(case):
         ('nome-literal', attribute.format(' PUBLIC Int "Fcc_A";'), 2, 'identificador esperado: $VR_'),
         ('tipo-desconhecido', attribute.format(' PUBLIC Nada $VR_A;'), 2, 'tipo esperado'),
         ('tipo-literal', attribute.format(' PUBLIC "a" $VR_A;'), 2, 'tipo esperado'),
-        *[('tipo-'+ty, attribute.format(f' PUBLIC {ty} $VR_A;'), 2, f'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {ty}') for ty in ['File', 'Complex', 'BigInt', 'BigRat', 'Matrix', 'Vector']],
+        *[('tipo-'+ty, attribute.format(f' PUBLIC {ty} $VR_A;'), 2, f'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {ty}') for ty in ['File']],
         ('acima-de-8192', f'CLASS P :: {many}\nPUBLIC Int $VR_Z; ::ECLASS', 2, 'limite de 8192 atributos por CLASS excedido'),
         *[('declaracao-interna-'+key, 'CLASS A ::\n PUBLIC Int $VR_A;\n '+text+'\n::ECLASS', 3, 'declaracao dentro de CLASS nao e aceita: '+word) for key, word, text in [
             ('struct', 'STRUCT', 'STRUCT B :: Int $VR_X; ::ESTRUCT'), ('class', 'CLASS', 'CLASS B :: PUBLIC Int $VR_X; ::ECLASS'), ('public-struct', 'STRUCT', 'PUBLIC STRUCT B :: Int $VR_X; ::ESTRUCT')]],
@@ -83,6 +83,9 @@ def register(case):
         ('public-fora-de-classe', 'PUBLIC Int $VR_X;', 1, 'PUBLIC apenas no inicio de um membro de CLASS'),
         ('depois-de-funcao', 'Int Fcc_F() :: ret 0; ::EFcc\n'+pessoa, 2, 'CLASS antes das funcoes')]:
         check(449, key, header, at(line, message))
+    for ty in ['Complex', 'BigInt', 'BigRat', 'Matrix', 'Vector']:
+        prefix = '$VT_' if ty in ('Vector','Matrix') else '$VR_'
+        check(449, 'tipo-'+ty, attribute.format(f' PUBLIC {ty} {prefix}A;'))
     check(449, 'dentro-de-funcao', '', at(3, 'CLASS antes das funcoes'), body=pessoa)
     check(449, 'grafia-em-definition', 'DEFINITION X = Class;', at(1, 'grafia invalida: Class; use CLASS'))
     # The text "CLASS" declares nothing: these errors are those of a program without CLASS.
@@ -127,7 +130,7 @@ def register(case):
         ('new-em-instrucao', pessoa, 'NEW Pessoa();', 6, 'objeto criado por NEW precisa ser guardado: Pessoa'),
         ('new-sem-classe', '', 'Psh >> NEW Nada();', 3, 'NEW requer uma CLASS, recebido Nada'),
         ('nome-em-expressao', pessoa, 'Psh >> Pessoa;', 6, value),
-        ('nome-em-instrucao', pessoa.replace('Pessoa', 'Outra')+'\n', 'Outra.$VR_NOME="a";', 7, 'erro: linha 7: identificador esperado: $VR_ (encontrado: .)'),
+        ('nome-em-instrucao', pessoa.replace('Pessoa', 'Outra')+'\n', 'Outra.$VR_NOME="a";', 7, 'atributo inexistente em Outra: $VR_NOME'),
         ('this-em-instrucao', pessoa, 'this.$VR_NOME="a";', 6, outside),
         ('this-em-scn', pessoa, 'Scn << this.$VR_NOME;', 6, outside),
         ('this-em-ref', pessoa+'\nVOID Fcc_F(REF Int $VR_A) :: ::EFcc', 'Fcc_F(REF this.$VR_IDADE);', 7, outside),
@@ -153,7 +156,7 @@ def register(case):
         ('private', 'CLASS X ::\n PRIVATE Int $VR_A;\n::ECLASS', '', 2, None),
         ('metodo-privado', 'CLASS X ::\n PRIVATE VOID Fcc_VALIDAR() :: ::EFcc\n::ECLASS', '', 2, None),
         ('protected', 'CLASS X ::\n PROTECTED VOID Fcc_ATUALIZAR() :: ::EFcc\n::ECLASS', '', 2, None),
-        *[('public-'+word.lower(), f'CLASS X ::\n PUBLIC {word} VOID Fcc_EXECUTAR() :: ::EFcc\n::ECLASS', '', 2, message) for word, message in [('STATIC', 'STATIC'+later), ('VIRTUAL', 'grafia invalida: VIRTUAL; use VIRT'), ('ABSTRACT', 'metodo ABSTRACT exige ABSTRACT CLASS: Fcc_EXECUTAR'), ('OVERRIDE', 'grafia invalida: OVERRIDE; use OVRD'), ('FINAL', 'FINAL em metodo exige OVRD: Fcc_EXECUTAR')]],
+        *[('public-'+word.lower(), f'CLASS X ::\n PUBLIC {word} VOID Fcc_EXECUTAR() :: ::EFcc\n::ECLASS', '', 2, message) for word, message in [('STATIC', None), ('VIRTUAL', 'grafia invalida: VIRTUAL; use VIRT'), ('ABSTRACT', 'metodo ABSTRACT exige ABSTRACT CLASS: Fcc_EXECUTAR'), ('OVERRIDE', 'grafia invalida: OVERRIDE; use OVRD'), ('FINAL', 'FINAL em metodo exige OVRD: Fcc_EXECUTAR')]],
         ('heranca', pessoa+'\nCLASS Aluno EXTENDS Pessoa :: PUBLIC Int $VR_N; ::ECLASS', '', 5, None),
         ('implements', 'CLASS Aluno IMPLEMENTS Gente :: PUBLIC Int $VR_N; ::ECLASS', '', 1, 'IMPLEMENTS'+later),
         ('interface', 'INTERFACE Gente :: ::EINTERFACE', '', 1, 'INTERFACE'+later),

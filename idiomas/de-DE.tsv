@@ -742,7 +742,7 @@ R501	inkompatible Version von %.*s: %s fehlt
 C240	Tests und Qualitätsberichte
 C243	{0} ist in dieser Version noch nicht erlaubt
 C245	ungültige Schreibweise: {0}; verwenden Sie {1}
-C246	CLASS-Attribut erfordert Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT oder CLASS, erhalten {0}
+C246	CLASS-Attribut erfordert Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT oder CLASS, erhalten {0}
 C247	wiederholtes CLASS-Attribut: {0}
 C248	ein CLASS-Attribut darf kein Array sein
 C249	ein CLASS-Attribut darf keinen Anfangswert haben
@@ -806,3 +806,8 @@ R507	Methodenaufruf auf einem NULL-Objekt: %.255s
 C305	CLASS-Konstruktor erfordert PUBLIC
 C306	OVRD darf Sichtbarkeit nicht einschränken: {0}
 C307	Zugriff auf {0}-Mitglied verweigert: {1}.{2}
+C308	IMPL erfordert eine bereits deklarierte, nicht wiederholte INTF: {0}
+C309	INTF erfordert eine öffentliche Methodensignatur
+C310	NEW akzeptiert keine INTF: {0}
+C311	{0} erfordert eine öffentliche Methode für {1}
+C312	Signatur nicht mit {0} kompatibel

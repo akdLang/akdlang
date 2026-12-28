@@ -1,3 +1,4 @@
+CALL_LIB AKMATH;
 /* POO-06: polimorfismo. A base marca o que pode mudar, e o objeto decide a versão. */
 ABSTRACT CLASS Forma ::
     // Sem corpo: cada classe comum abaixo precisa escrever a sua versão.
@@ -50,7 +51,7 @@ CLASS Circulo EXTENDS Forma ::
     ::EFcc
 
     PUBLIC OVRD Double Fcc_AREA() ::
-        ret 3 * this.$VR_R * this.$VR_R;
+        ret PI * this.$VR_R * this.$VR_R;
     ::EFcc
 ::ECLASS
 

@@ -146,7 +146,7 @@ def register(case):
         ('compara-outra-classe', a+'Psh >> ($VR_A==NEW Outro());', operator), ('compara-live', a+'Item $VR_L; Psh >> ($VR_A==$VR_L);', operator), ('compara-int', a+'Psh >> ($VR_A==0);', operator),
         ('ordem', a+'Psh >> ($VR_A<$VR_A);', operator), ('soma', a+'Psh >> ($VR_A+1);', operator), ('condicao', a+'IF $VR_A :: ::EIF', 'condicao numerica esperada'), ('negacao', a+'Psh >> -$VR_A;', 'operador unario requer numero'),
         ('incremento', a+'$VR_A++;', 'incremento requer numero'), ('scn', a+'Scn << $VR_A;', 'Scn requer variavel numerica ou Char'), ('str', a+'Psh >> Str($VR_A);', 'recebido No'), ('switch', a+'SWITCH $VR_A :: ::ESWITCH', 'SWITCH requer Int ou Char, recebido No'),
-        ('array', 'No $VR_A[2];', 'array deve ter tipo numerico'), ('const', 'CONST No $VR_A=NULL;', 'CONST requer'), ('declaracao-multipla', 'No $VR_A, $VR_B;', "esperado ';'"),
+        ('array', 'No $VR_A[2]; $VR_A[0]=1;', types('No','Int')), ('const', 'CONST No $VR_A=NULL;', 'CONST requer'), ('declaracao-multipla', 'No $VR_A, $VR_B;', "esperado ';'"),
         ('ref-com-new', 'Fcc_R(REF NEW No());', 'REF requer variavel, campo ou elemento de array, sem expressao'), ('prefixo', 'No A=NEW No();', 'identificador esperado: $VR_'), ('nao-declarada', '$VR_A=NEW No();', 'variavel nao declarada: $VR_A'),
         ('new-sozinho', 'No $VR_A=NEW;', at(7, 'NEW requer uma CLASS, recebido ;')), ('new-de-int', 'Int $VR_A=NEW Int();', at(7, 'NEW requer uma CLASS, recebido Int')), ('new-de-struct', 'Par $VR_A=NEW Par();', at(7, 'NEW requer uma CLASS, recebido Par')),
         ('new-de-live', 'Item $VR_A=NEW Item();', at(7, 'NEW requer uma CLASS, recebido Item')), ('new-de-texto', 'No $VR_A=NEW "No"();', at(7, 'NEW requer uma CLASS, recebido No')), ('new-de-nome-desconhecido', 'No $VR_A=NEW Nada();', at(7, 'NEW requer uma CLASS, recebido Nada')),
@@ -161,7 +161,7 @@ def register(case):
         check(459, key, header, body, error=message, rc=1, helper=helper)
     fields = 'campo de {}STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM{}, recebido No'.format
     for key, text, message in [
-        ('parametro-array', no+'\nVOID Fcc_X(No $VR_P[]) :: ::EFcc', 'array deve ter tipo numerico'), ('retorno-de-outra-classe', no+'\nCLASS B :: PUBLIC Int $VR_X; ::ECLASS\nNo Fcc_X() :: ret NEW B(); ::EFcc', types('No', 'B')),
+        ('parametro-array', no+'\nVOID Fcc_X(No $VR_P[2]) :: ::EFcc', 'parametro array usa [] sem tamanho'), ('retorno-de-outra-classe', no+'\nCLASS B :: PUBLIC Int $VR_X; ::ECLASS\nNo Fcc_X() :: ret NEW B(); ::EFcc', types('No', 'B')),
         ('retorno-ausente', no+'\nNo Fcc_X() :: ::EFcc', 'retorno No obrigatorio em todos os caminhos'),
         ('campo-de-struct', no+'\nSTRUCT X :: No $VR_P; ::ESTRUCT', fields('', ' ou STRUCT')), ('campo-de-struct-antes-da-classe', 'STRUCT X :: No $VR_P; ::ESTRUCT\n'+no, fields('', ' ou STRUCT')),
         ('campo-de-live', no+'\nLIVE STRUCT X :: No $VR_P; ::ESTRUCT', fields('LIVE ', ', STRUCT, LIVE STRUCT, Matrix ou Vector')), ('campo-de-live-antes-da-classe', 'LIVE STRUCT X :: No $VR_P; ::ESTRUCT\n'+no, fields('LIVE ', ', STRUCT, LIVE STRUCT, Matrix ou Vector')),

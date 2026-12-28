@@ -1,0 +1,64 @@
+CALL_LIB AKDB;
+CALL_LIB AKJSON;
+
+INTF Contato ::
+    Str Fcc_NOME();
+::EINTF
+
+%<ENTITY>
+%<TABLE("cliente")>
+CLASS Cliente IMPL Contato ::
+    %<COLUMN("nome")>
+    PRIVATE Str $VR_NOME;
+    PUBLIC Cliente(Str $VR_N) ::
+        this.$VR_NOME = $VR_N;
+    ::EFcc
+    PUBLIC Str Fcc_NOME() ::
+        ret this.$VR_NOME;
+    ::EFcc
+::ECLASS
+
+CLASS Cadastro ::
+    PRIVATE Database $VR_BANCO;
+    PUBLIC Cadastro(Database $VR_B) ::
+        this.$VR_BANCO = $VR_B;
+    ::EFcc
+    PUBLIC Bool Fcc_INSERIR(Contato $VR_C) ::
+        Json $VR_J = Fcc_JSONARRAY();
+        Fcc_JSONPUSH($VR_J, Fcc_JSONFROMSTR($VR_C.Fcc_NOME()));
+        ret Fcc_DBEXEC(this.$VR_BANCO, "insert into cliente(nome) values (?)", $VR_J) == 1;
+    ::EFcc
+::ECLASS
+
+Int Fcc_TESTAR(Database $VR_B) ::
+    Json $VR_VAZIO = Fcc_JSONARRAY();
+    IF Fcc_DBEXEC($VR_B, "create table cliente(nome text not null)", $VR_VAZIO) < 0 ::
+        ret 2;
+    ::EIF
+    Cadastro $VR_CAD = NEW Cadastro($VR_B);
+    Contato $VR_CONTATOS[2] = {NEW Cliente("D'Ávila"), NEW Cliente("Ana")};
+    FOR Int $VR_I=0; $VR_I<2; $VR_I+=1 ::
+        IF !$VR_CAD.Fcc_INSERIR($VR_CONTATOS[$VR_I]) ::
+            ret 3;
+        ::EIF
+    ::EFOR
+    DbResult $VR_R = Fcc_DBQUERY($VR_B, "select nome from cliente order by nome", $VR_VAZIO);
+    IF $VR_R == NULL ::
+        ret 4;
+    ::EIF
+    IF Fcc_DBROWS($VR_R) != 2 ::
+        ret 5;
+    ::EIF
+    Psh >> Fcc_DBTEXT($VR_R, 0, 0) >> " / " >> Fcc_DBTEXT($VR_R, 1, 0) \L;
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Database $VR_B = Fcc_DBOPEN("sqlite", ":memory:", 5000);
+    IF $VR_B == NULL ::
+        ret 1;
+    ::EIF
+    Int $VR_RESULTADO = Fcc_TESTAR($VR_B);
+    Fcc_DBCLOSE($VR_B);
+    ret $VR_RESULTADO;
+::EFcc

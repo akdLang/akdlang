@@ -742,7 +742,7 @@ R501	versão incompatível de %.*s: falta %s
 C240	testes e relatórios de qualidade
 C243	{0} ainda não é aceito nesta versão
 C245	grafia inválida: {0}; use {1}
-C246	atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}
+C246	atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}
 C247	atributo de CLASS repetido: {0}
 C248	atributo de CLASS não aceita array
 C249	atributo de CLASS não aceita valor inicial
@@ -806,3 +806,8 @@ R507	chamada de método em objeto NULL: %.255s
 C305	construtor de CLASS exige PUBLIC
 C306	OVRD nao pode reduzir visibilidade: {0}
 C307	acesso negado a membro {0}: {1}.{2}
+C308	IMPL exige INTF anterior e não repetida: {0}
+C309	INTF exige assinatura de método público
+C310	NEW não aceita INTF: {0}
+C311	{0} exige método público para {1}
+C312	assinatura incompatível com {0}

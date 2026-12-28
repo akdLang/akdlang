@@ -1,0 +1,30 @@
+INTF Medida ::
+    Double Fcc_VALOR();
+::EINTF
+
+INTF Identificado ::
+    Str Fcc_NOME();
+::EINTF
+
+CLASS Distancia IMPL Medida, Identificado ::
+    PRIVATE Double $VR_METROS;
+    PUBLIC Distancia(Double $VR_M) ::
+        this.$VR_METROS = $VR_M;
+    ::EFcc
+    PUBLIC Double Fcc_VALOR() ::
+        ret this.$VR_METROS;
+    ::EFcc
+    PUBLIC Str Fcc_NOME() ::
+        ret "metros";
+    ::EFcc
+::ECLASS
+
+VOID Fcc_EXIBIR(Medida $VR_M, Identificado $VR_I) ::
+    Psh >> $VR_M.Fcc_VALOR() >> " " >> $VR_I.Fcc_NOME() \L;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Distancia $VR_D = NEW Distancia(7.5);
+    Fcc_EXIBIR($VR_D, $VR_D);
+    ret 0;
+::EFcc

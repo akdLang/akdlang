@@ -299,7 +299,7 @@ CLASSES = [
     ('CLASS P ::\n STATIC Int $VR_A;\n::ECLASS', 2, '{0} ainda nao e aceito nesta versao', ['STATIC']),
     ('\nPUBLIC Int $VR_A;', 2, '{0} apenas no inicio de um membro de CLASS', ['PUBLIC']),
     ('\nClass P ::\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'grafia invalida: {0}; use {1}', ['Class', 'CLASS']),
-    ('CLASS P ::\n PUBLIC File $VR_A;\n::ECLASS', 2, 'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}', ['File']),
+    ('CLASS P ::\n PUBLIC File $VR_A;\n::ECLASS', 2, 'atributo de CLASS requer Int, Float, Double, Bool, Byte, Char, Str, Matrix, Vector, Complex, BigInt, BigRat, ENUM, STRUCT, LIVE STRUCT ou CLASS, recebido {0}', ['File']),
     ('CLASS P :: PUBLIC Int $VR_A;\n PUBLIC Int $VR_A;\n::ECLASS', 2, 'atributo de CLASS repetido: {0}', ['$VR_A']),
     ('CLASS P ::\n PUBLIC Int $VR_A[2];\n::ECLASS', 2, 'atributo de CLASS nao aceita array', []),
     ('CLASS P ::\n PUBLIC Int $VR_A = 1;\n::ECLASS', 2, 'atributo de CLASS nao aceita valor inicial', []),
@@ -377,7 +377,7 @@ METHODS = [
     ('', 'Psh >> this;', None, 'this apenas em metodo ou construtor de CLASS', []),
     ('', 'Fcc_F($VR_P.Fcc_A);', None, 'metodo nao pode ser passado como FBACK: {0}', ['Fcc_A']),
     ('', '$VR_P.Fcc_X();', None, 'metodo inexistente em {0}: {1}', ['P', 'Fcc_X']),
-    ('', 'NEW P().Fcc_A();', None, 'chamada de metodo requer variavel ou this', []),
+    ('', 'Psh >> ($VR_P).Fcc_A();', None, 'chamada de metodo requer variavel ou this', []),
 ]
 check('todas as mensagens de metodos', {IDS['C', m] for _, _, _, m, _ in METHODS}, {f'C{n}' for n in [267, 269, 271, 273, 275, 276, 278, 279]})
 for i, (header, body, line, message, arguments) in enumerate(METHODS):
@@ -459,7 +459,7 @@ for i, (header, line, message, arguments) in enumerate(POLYMORPHISM):
         rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
         check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
 check('exemplo de polimorfismo nos 7 idiomas', same(ROOT/'examples/poo/polimorfismo.akdl')[1], (1, 1))
-check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/poo/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3\n7\n'))
+check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/poo/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3.1415926535897931\n7.1415926535897931\n'))
 group('erros de polimorfismo')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)
