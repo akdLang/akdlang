@@ -1345,7 +1345,7 @@
   {
     "name": "Fcc_LISTSET",
     "lib": "AKSTR",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "StrList Lista",
       "Int Indice",
@@ -1356,7 +1356,7 @@
   {
     "name": "Fcc_LISTADD",
     "lib": "AKSTR",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "StrList Lista",
       "Str Texto"
@@ -1881,7 +1881,7 @@
   {
     "name": "Fcc_SLEEP",
     "lib": "AKTIME",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Int Milissegundos"
     ],
@@ -2291,7 +2291,7 @@
   {
     "name": "Fcc_JSONSET",
     "lib": "AKJSON",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Json Objeto",
       "Str Nome",
@@ -2312,7 +2312,7 @@
   {
     "name": "Fcc_JSONPUSH",
     "lib": "AKJSON",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Json Array",
       "Json Valor"
@@ -2322,7 +2322,7 @@
   {
     "name": "Fcc_JSONPUT",
     "lib": "AKJSON",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Json Array",
       "Int Indice",
@@ -2333,7 +2333,7 @@
   {
     "name": "Fcc_JSONREMOVE",
     "lib": "AKJSON",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Json Array",
       "Int Indice"
@@ -2449,7 +2449,7 @@
   {
     "name": "Fcc_CSVADDROW",
     "lib": "AKCSV",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Csv Tabela"
     ],
@@ -2469,7 +2469,7 @@
   {
     "name": "Fcc_CSVSETCELL",
     "lib": "AKCSV",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Csv Tabela",
       "Int Linha",
@@ -2491,7 +2491,7 @@
   {
     "name": "Fcc_CSVSETHEADER",
     "lib": "AKCSV",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Csv Tabela",
       "Int Coluna",
@@ -4720,7 +4720,7 @@
   {
     "name": "Fcc_FFTSETBIN",
     "lib": "AKFFT",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Matrix Espectro",
       "Int Indice",
@@ -5087,7 +5087,7 @@
   {
     "name": "Fcc_IMGSET",
     "lib": "AKPIXEL",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Image Imagem",
       "Int X",
@@ -5377,7 +5377,7 @@
   {
     "name": "Fcc_SKIP",
     "lib": "AKQUALY",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Qualy Suite",
       "Str Nome",
@@ -5790,7 +5790,7 @@
   {
     "name": "Fcc_DBCLOSE",
     "lib": "AKDB",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Database Banco"
     ],
@@ -6063,7 +6063,7 @@
   {
     "name": "Fcc_NETTIMEOUT",
     "lib": "AKNET",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Socket Socket",
       "Int Milissegundos"
@@ -6091,7 +6091,7 @@
   {
     "name": "Fcc_NETCLOSE",
     "lib": "AKNET",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Socket Socket"
     ],
@@ -6238,7 +6238,7 @@
   {
     "name": "Fcc_HTTPLIMIT",
     "lib": "AKNET",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Int Bytes"
     ],
@@ -6247,7 +6247,7 @@
   {
     "name": "Fcc_HTTPREDIRECTS",
     "lib": "AKNET",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Int Quantidade"
     ],
@@ -6256,7 +6256,7 @@
   {
     "name": "Fcc_HTTPCA",
     "lib": "AKNET",
-    "ret": "VOID",
+    "ret": "Void",
     "args": [
       "Str Caminho"
     ],

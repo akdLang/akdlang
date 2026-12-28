@@ -22,9 +22,9 @@ def register(case):
     def cls(name, *members):
         return f'CLASS {name} ::'+''.join(f'\n PUBLIC {m}' for m in members)+'\n::ECLASS\n'
 
-    lixo = 'VOID Fcc_LIXO() :: Int $VR_I; Str $VR_S; FOR $VR_I=0; $VR_I<600; $VR_I++ :: $VR_S="a"+"b"; ::EFOR ::EFcc\n'
+    lixo = 'Void Fcc_LIXO() :: Int $VR_I; Str $VR_S; FOR $VR_I=0; $VR_I<600; $VR_I++ :: $VR_S="a"+"b"; ::EFOR ::EFcc\n'
     contrato = ('CLASS Conta ::\n    PUBLIC Str $VR_TITULAR;\n    PUBLIC Double $VR_SALDO;\n\n    PUBLIC Conta(Str $VR_NOME, Double $VR_INICIAL) ::\n        this.$VR_TITULAR = $VR_NOME;\n        this.$VR_SALDO = $VR_INICIAL;\n    ::EFcc\n\n'
-                '    PUBLIC VOID Fcc_DEPOSITAR(Double $VR_VALOR) ::\n        this.$VR_SALDO += $VR_VALOR;\n    ::EFcc\n\n    PUBLIC Double Fcc_DOBRO() ::\n        ret this.$VR_SALDO * 2;\n    ::EFcc\n::ECLASS\n')
+                '    PUBLIC Void Fcc_DEPOSITAR(Double $VR_VALOR) ::\n        this.$VR_SALDO += $VR_VALOR;\n    ::EFcc\n\n    PUBLIC Double Fcc_DOBRO() ::\n        ret this.$VR_SALDO * 2;\n    ::EFcc\n::ECLASS\n')
 
     # Methods: parameters, results and calls follow the rules of functions.
     check(466, 'exemplo-do-contrato', contrato, 'Conta $VR_C = NEW Conta("Ana", 100);\n$VR_C.Fcc_DEPOSITAR(50);\nPsh >> $VR_C.$VR_TITULAR >> " " >> $VR_C.Fcc_DOBRO() \\L;', 'Ana 300\n')
@@ -41,13 +41,13 @@ def register(case):
         'Int Fcc_SOMA(Par $VR_X, Int $VR_Y) :: ret $VR_X.$VR_A*10+$VR_Y+this.$VR_N; ::EFcc',
         'Item Fcc_ITEM(Item $VR_I) :: $VR_I.$VR_V+=this.$VR_N; ret $VR_I; ::EFcc',
         'T Fcc_NOVO(Int $VR_V) :: T $VR_X=NEW T(); $VR_X.$VR_N=$VR_V; $VR_X.$VR_P=this; ret $VR_X; ::EFcc',
-        'VOID Fcc_REFS(REF Int $VR_A, REF Str $VR_B) :: $VR_A+=this.$VR_N; $VR_B=$VR_B+"!"; ::EFcc',
+        'Void Fcc_REFS(REF Int $VR_A, REF Str $VR_B) :: $VR_A+=this.$VR_N; $VR_B=$VR_B+"!"; ::EFcc',
         'Int Fcc_ARRAY(Int $VR_A[], Double $VR_M[][]) :: $VR_A[0]=this.$VR_N; ret Fcc_LEN($VR_A)+Int($VR_M[1][1]); ::EFcc',
         'Int Fcc_APLICA(Acao $VR_F, Int $VR_X) :: ret $VR_F($VR_X)+this.$VR_N; ::EFcc',
         'Int Fcc_FAT(Int $VR_K) :: IF $VR_K<2 :: ret 1; ::EIF ret $VR_K*this.Fcc_FAT($VR_K-1); ::EFcc',
         'Bool Fcc_PARES(Int $VR_K) :: IF $VR_K==0 :: ret TRUE; ::EIF ret this.Fcc_IMPARES($VR_K-1); ::EFcc',
         'Bool Fcc_IMPARES(Int $VR_K) :: IF $VR_K==0 :: ret FALSE; ::EIF ret this.Fcc_PARES($VR_K-1); ::EFcc',
-        'VOID Fcc_SAI(Int $VR_K) :: IF $VR_K==1 :: ret; ::EIF this.$VR_N=$VR_K; ::EFcc',
+        'Void Fcc_SAI(Int $VR_K) :: IF $VR_K==1 :: ret; ::EIF this.$VR_N=$VR_K; ::EFcc',
         'Int Fcc_SEM_RET() :: this.$VR_N++; ::EFcc',
         'Double Fcc_MEIO(Double $VR_X) :: ret $VR_X/2; ::EFcc',
         'Int Fcc_OITO(Int $VR_A,Int $VR_B,Int $VR_C,Int $VR_E,Int $VR_F,Int $VR_G,Int $VR_H,Int $VR_I) :: ret $VR_A*10+$VR_I+this.$VR_N; ::EFcc',
@@ -88,11 +88,11 @@ def register(case):
 
     # this, and the isolation between objects.
     no = cls('No', 'Int $VR_V;', 'No $VR_P;', 'Str $VR_S;', 'No Fcc_EU() :: ret this; ::EFcc', 'Bool Fcc_IGUAL(No $VR_X) :: ret this==$VR_X; ::EFcc', 'Bool Fcc_NULO() :: ret this==NULL || !(this!=NULL); ::EFcc',
-             'VOID Fcc_LIGA(No $VR_X) :: $VR_X.$VR_P=this; this.$VR_P=$VR_X; ::EFcc', 'VOID Fcc_SOMA(Int $VR_N) :: this.$VR_V+=$VR_N; ::EFcc', 'No Fcc_COPIA() :: No $VR_X=this; $VR_X.$VR_V++; ret $VR_X; ::EFcc',
-             'VOID Fcc_REFS() :: Fcc_DOBRA(REF this.$VR_V); Fcc_DOBRA(REF this.$VR_P.$VR_V); ::EFcc', 'VOID Fcc_PASSA() :: Fcc_ZERA(this); ::EFcc', 'VOID Fcc_LE() :: Scn << this.$VR_V; ::EFcc',
-             'Int Fcc_LOCAL(Int $VR_V) :: Int $VR_P=5; ret this.$VR_V*100+$VR_V*10+$VR_P; ::EFcc', 'VOID Fcc_TUDO() :: this.$VR_V=7; this.$VR_V-=1; this.$VR_V--; this.$VR_S="t"; FOR this.$VR_V=0; this.$VR_V<3; this.$VR_V++ :: Psh >> this.$VR_V; ::EFOR Psh >> this.$VR_S; ::EFcc')
+             'Void Fcc_LIGA(No $VR_X) :: $VR_X.$VR_P=this; this.$VR_P=$VR_X; ::EFcc', 'Void Fcc_SOMA(Int $VR_N) :: this.$VR_V+=$VR_N; ::EFcc', 'No Fcc_COPIA() :: No $VR_X=this; $VR_X.$VR_V++; ret $VR_X; ::EFcc',
+             'Void Fcc_REFS() :: Fcc_DOBRA(REF this.$VR_V); Fcc_DOBRA(REF this.$VR_P.$VR_V); ::EFcc', 'Void Fcc_PASSA() :: Fcc_ZERA(this); ::EFcc', 'Void Fcc_LE() :: Scn << this.$VR_V; ::EFcc',
+             'Int Fcc_LOCAL(Int $VR_V) :: Int $VR_P=5; ret this.$VR_V*100+$VR_V*10+$VR_P; ::EFcc', 'Void Fcc_TUDO() :: this.$VR_V=7; this.$VR_V-=1; this.$VR_V--; this.$VR_S="t"; FOR this.$VR_V=0; this.$VR_V<3; this.$VR_V++ :: Psh >> this.$VR_V; ::EFOR Psh >> this.$VR_S; ::EFcc')
     a = 'No $VR_A=NEW No(); No $VR_B=NEW No(); '
-    rows(467, no, 'VOID Fcc_DOBRA(REF Int $VR_X) :: $VR_X*=2; ::EFcc\nVOID Fcc_ZERA(No $VR_X) :: $VR_X.$VR_V=0; ::EFcc\n', [
+    rows(467, no, 'Void Fcc_DOBRA(REF Int $VR_X) :: $VR_X*=2; ::EFcc\nVoid Fcc_ZERA(No $VR_X) :: $VR_X.$VR_V=0; ::EFcc\n', [
         ('retorno', a+'Psh >> ($VR_A.Fcc_EU()==$VR_A) >> ($VR_A.Fcc_EU()==$VR_B);', '10'), ('comparacao', a+'Psh >> $VR_A.Fcc_IGUAL($VR_A) >> $VR_A.Fcc_IGUAL($VR_B) >> $VR_A.Fcc_IGUAL(NULL);', '100'),
         ('nunca-null', a+'Psh >> $VR_A.Fcc_NULO();', '0'), ('guardado', a+'$VR_A.Fcc_LIGA($VR_B); Psh >> ($VR_A.$VR_P==$VR_B) >> ($VR_B.$VR_P==$VR_A);', '11'),
         ('variavel-local', a+'Psh >> ($VR_A.Fcc_COPIA()==$VR_A) >> $VR_A.$VR_V;', '11'), ('ref-de-atributo', a+'$VR_A.$VR_P=$VR_B; $VR_A.$VR_V=2; $VR_B.$VR_V=3; $VR_A.Fcc_REFS(); Psh >> $VR_A.$VR_V >> $VR_B.$VR_V;', '46'),
@@ -101,8 +101,8 @@ def register(case):
         ('isolamento', a+'$VR_A.Fcc_SOMA(1); $VR_B.Fcc_SOMA(5); $VR_A.Fcc_SOMA(1); Psh >> $VR_A.$VR_V >> $VR_B.$VR_V;', '25'),
         ('duas-variaveis', a+'No $VR_C=$VR_A; $VR_C.Fcc_SOMA(4); $VR_A.Fcc_SOMA(1); Psh >> $VR_A.$VR_V >> $VR_C.$VR_V >> $VR_B.$VR_V;', '550'),
         ('pelo-caminho', a+'$VR_A.Fcc_LIGA($VR_B); $VR_A.$VR_P.Fcc_SOMA(3); $VR_A.$VR_P.$VR_P.Fcc_SOMA(4); Psh >> $VR_A.$VR_V >> $VR_B.$VR_V;', '43')])
-    check(467, 'scn', no, a+'$VR_A.Fcc_LE(); Psh >> $VR_A.$VR_V;', '8', stdin='8', helper='VOID Fcc_DOBRA(REF Int $VR_X) :: ::EFcc\nVOID Fcc_ZERA(No $VR_X) :: ::EFcc\n')
-    check(467, 'readline', 'CALL_LIB AKFILE;\n'+cls('L', 'Str $VR_S;', 'VOID Fcc_LE() :: File $VR_F=Fcc_OPEN("a.txt","r"); Fcc_READLINE($VR_F,this.$VR_S); Fcc_CLOSE($VR_F); ::EFcc'), 'L $VR_L=NEW L(); $VR_L.Fcc_LE(); Psh >> $VR_L.$VR_S;', 'oi', files={'a.txt': 'oi\nx\n'})
+    check(467, 'scn', no, a+'$VR_A.Fcc_LE(); Psh >> $VR_A.$VR_V;', '8', stdin='8', helper='Void Fcc_DOBRA(REF Int $VR_X) :: ::EFcc\nVoid Fcc_ZERA(No $VR_X) :: ::EFcc\n')
+    check(467, 'readline', 'CALL_LIB AKFILE;\n'+cls('L', 'Str $VR_S;', 'Void Fcc_LE() :: File $VR_F=Fcc_OPEN("a.txt","r"); Fcc_READLINE($VR_F,this.$VR_S); Fcc_CLOSE($VR_F); ::EFcc'), 'L $VR_L=NEW L(); $VR_L.Fcc_LE(); Psh >> $VR_L.$VR_S;', 'oi', files={'a.txt': 'oi\nx\n'})
 
     # Constructor.
     ponto = cls('Ponto', 'Double $VR_X;', 'Double $VR_Y;', 'Str $VR_S;', 'Ponto(Double $VR_A, Double $VR_B) :: this.$VR_X=$VR_A; this.$VR_Y=$VR_B; ::EFcc')
@@ -117,7 +117,7 @@ def register(case):
     check(468, 'padroes-antes-do-construtor', tipos+cls('A', 'Int $VR_I;', 'Str $VR_S;', 'Cor $VR_C;', 'A $VR_P;', 'Item $VR_L;', 'A() :: Psh >> this.$VR_I >> "[" >> this.$VR_S >> "]" >> Str(this.$VR_C) >> (this.$VR_P==NULL) >> (this.$VR_L==NULL); ::EFcc'), 'A $VR_A=NEW A();', '0[]VERMELHO11')
     check(468, 'ret-antes-do-fim', cls('A', 'Int $VR_N;', 'A(Int $VR_X) :: this.$VR_N=1; IF $VR_X>0 :: ret; ::EIF this.$VR_N=2; ::EFcc'), 'A $VR_A=NEW A(1); A $VR_B=NEW A(0); Psh >> $VR_A.$VR_N >> $VR_B.$VR_N;', '12')
     check(468, 'cria-outros-objetos', cls('A', 'Int $VR_N;', 'A $VR_P;', 'A(Int $VR_X) :: this.$VR_N=$VR_X; IF $VR_X>0 :: this.$VR_P=NEW A($VR_X-1); ::EIF ::EFcc', 'Int Fcc_SOMA() :: IF this.$VR_P==NULL :: ret this.$VR_N; ::EIF ret this.$VR_N+this.$VR_P.Fcc_SOMA(); ::EFcc'), 'A $VR_A=NEW A(4); Psh >> $VR_A.Fcc_SOMA();', '10')
-    check(468, 'chama-metodo', cls('A', 'Int $VR_N;', 'A() :: this.Fcc_MAIS(); this.Fcc_MAIS(); ::EFcc', 'VOID Fcc_MAIS() :: this.$VR_N++; ::EFcc'), 'A $VR_A=NEW A(); Psh >> $VR_A.$VR_N;', '2')
+    check(468, 'chama-metodo', cls('A', 'Int $VR_N;', 'A() :: this.Fcc_MAIS(); this.Fcc_MAIS(); ::EFcc', 'Void Fcc_MAIS() :: this.$VR_N++; ::EFcc'), 'A $VR_A=NEW A(); Psh >> $VR_A.$VR_N;', '2')
     check(468, 'this-sai-antes-do-fim', cls('Caixa', 'A $VR_A;')+cls('A', 'Int $VR_N;', 'A(Caixa $VR_C) :: this.$VR_N=1; $VR_C.$VR_A=this; Psh >> $VR_C.$VR_A.$VR_N; $VR_C.$VR_A.$VR_N=5; Psh >> this.$VR_N; this.$VR_N=6; ::EFcc'), 'Caixa $VR_C=NEW Caixa(); A $VR_A=NEW A($VR_C); Psh >> $VR_C.$VR_A.$VR_N >> ($VR_C.$VR_A==$VR_A);', '1561')
     check(468, 'ref-array-struct-e-fback', tipos+'FBACK Int Acao(Int $VR_A);\n'+cls('A', 'Int $VR_N;', 'A(REF Int $VR_R, Int $VR_V[], Par $VR_P, Acao $VR_F) :: $VR_R=9; this.$VR_N=$VR_F($VR_V[1]+$VR_P.$VR_A); ::EFcc'), 'Int $VR_R; Int $VR_V[2]={1,2}; Par $VR_P; $VR_P.$VR_A=3; A $VR_A=NEW A(REF $VR_R,$VR_V,$VR_P,Fcc_D); Psh >> $VR_R >> $VR_A.$VR_N;', '910', helper='Int Fcc_D(Int $VR_A) :: ret 2*$VR_A; ::EFcc\n')
     check(468, 'classe-so-com-construtor', cls('A', 'A(Int $VR_N) :: Psh >> $VR_N; ::EFcc'), 'A $VR_A=NEW A(3); A $VR_B=NEW A(4); Psh >> ($VR_A==$VR_B);', '340')
@@ -128,7 +128,7 @@ def register(case):
     check(469, 'mesmo-nome-em-duas-classes', cls('A', f(1))+cls('B', f(2)), 'A $VR_A=NEW A(); B $VR_B=NEW B(); Psh >> $VR_A.Fcc_F() >> $VR_B.Fcc_F();', '12')
     check(469, 'mesmo-nome-de-funcao', cls('A', f(1), 'Int Fcc_G() :: ret Fcc_F()*10+this.Fcc_F(); ::EFcc'), 'A $VR_A=NEW A(); Psh >> $VR_A.Fcc_F() >> Fcc_F() >> $VR_A.Fcc_G();', '1331', helper=f(3))
     check(469, 'mesmo-nome-de-biblioteca', 'CALL_LIB AKMATH;\n'+cls('A', 'Double Fcc_SQRT(Double $VR_X) :: ret Fcc_SQRT($VR_X)+100; ::EFcc', 'Int Fcc_LEN(Int $VR_X) :: ret $VR_X; ::EFcc'), 'A $VR_A=NEW A(); Psh >> $VR_A.Fcc_SQRT(9) >> Fcc_SQRT(9) >> $VR_A.Fcc_LEN(5);', '10335')
-    check(469, 'parametro-e-local-como-atributo', cls('A', 'Int $VR_X;', 'VOID Fcc_X(Int $VR_X) :: $VR_X=9; this.$VR_X+=1; ::EFcc'), 'Int $VR_X=5; A $VR_A=NEW A(); $VR_A.Fcc_X($VR_X); Psh >> $VR_X >> $VR_A.$VR_X;', '51')
+    check(469, 'parametro-e-local-como-atributo', cls('A', 'Int $VR_X;', 'Void Fcc_X(Int $VR_X) :: $VR_X=9; this.$VR_X+=1; ::EFcc'), 'Int $VR_X=5; A $VR_A=NEW A(); $VR_A.Fcc_X($VR_X); Psh >> $VR_X >> $VR_A.$VR_X;', '51')
     check(469, 'this-em-maiusculas-declarado', 'DEFINITION THIS = Int;\nENUM E :: This ::EENUM\n'+cls('A', 'THIS Fcc_F(THIS $VR_THIS) :: ret $VR_THIS; ::EFcc'), 'A $VR_A=NEW A(); Psh >> $VR_A.Fcc_F(3) >> Str(This);', '3This')
     # D3 reserves only this, in lower case.
     for word in ('This', 'THIS'):
@@ -136,14 +136,14 @@ def register(case):
     check(469, 'fechamentos-em-texto-e-comentario', cls('A', 'Str Fcc_F() :: /* ::EFcc ::ECLASS */ ret "::EFcc ::ECLASS"; // ::EFcc\n ::EFcc', 'Int $VR_N;'), 'A $VR_A=NEW A(); Psh >> $VR_A.Fcc_F() >> $VR_A.$VR_N;', '::EFcc ::ECLASS0')
 
     # NULL: the object is checked before the arguments, also when this is not used.
-    nulo = cls('No', 'Int $VR_V;', 'No $VR_P;', 'Int Fcc_V(Int $VR_X) :: ret 1; ::EFcc', 'VOID Fcc_N() :: ::EFcc', 'Int Fcc_DENTRO() ::\n ret this.$VR_P.Fcc_V(1); ::EFcc').replace('\n PUBLIC', ' PUBLIC').replace('::\n ret', ':: ret').replace('\n::ECLASS\n', ' ::ECLASS')
+    nulo = cls('No', 'Int $VR_V;', 'No $VR_P;', 'Int Fcc_V(Int $VR_X) :: ret 1; ::EFcc', 'Void Fcc_N() :: ::EFcc', 'Int Fcc_DENTRO() ::\n ret this.$VR_P.Fcc_V(1); ::EFcc').replace('\n PUBLIC', ' PUBLIC').replace('::\n ret', ':: ret').replace('\n::ECLASS\n', ' ::ECLASS')
     for key, body, name, out in [
         ('expressao', 'No $VR_A;\nPsh >> $VR_A.Fcc_V(1);', 'chamada de metodo em objeto NULL: Fcc_V', ''), ('instrucao', 'No $VR_A;\n$VR_A.Fcc_N();', 'chamada de metodo em objeto NULL: Fcc_N', ''),
         ('antes-dos-argumentos', 'No $VR_A;\n$VR_A.Fcc_V(Fcc_I());', 'chamada de metodo em objeto NULL: Fcc_V', ''), ('fim-do-caminho', 'No $VR_A=NEW No();\n$VR_A.$VR_P.Fcc_N();', 'chamada de metodo em objeto NULL: Fcc_N', ''),
         ('meio-do-caminho', 'No $VR_A;\n$VR_A.$VR_P.Fcc_N();', 'acesso a atributo de objeto NULL: $VR_P', ''), ('depois-de-null', 'No $VR_A=NEW No(); $VR_A.Fcc_N(); $VR_A=NULL;\n$VR_A.Fcc_N();', 'chamada de metodo em objeto NULL: Fcc_N', ''),
         ('parametro-ref', 'No $VR_A;\nFcc_R(REF $VR_A);', None, '')]:
         line = 5 if key == 'parametro-ref' else 4
-        helper = 'Int Fcc_I() :: Psh >> "i"; ret 1; ::EFcc\nVOID Fcc_R(REF No $VR_X) :: $VR_X.Fcc_N(); ::EFcc\n'
+        helper = 'Int Fcc_I() :: Psh >> "i"; ret 1; ::EFcc\nVoid Fcc_R(REF No $VR_X) :: $VR_X.Fcc_N(); ::EFcc\n'
         where = 'case.akdl:8: chamada de metodo em objeto NULL: Fcc_N' if name is None else f'case.akdl:{line}: {name}'
         check(470, 'erro-'+key, nulo, body, out, where, 2, helper)
     check(470, 'erro-dentro-do-metodo', nulo, 'No $VR_A=NEW No();\nPsh >> $VR_A.Fcc_DENTRO();', '', 'case.akdl:1: chamada de metodo em objeto NULL: Fcc_V', 2)
@@ -160,14 +160,14 @@ def register(case):
         ('argumentos-do-construtor', 'A $VR_A=NEW A(1); $VR_A=NEW A($VR_A.$VR_N+Fcc_D(4)); Psh >> $VR_A.$VR_N;', '45')])
 
     # Refused. Lines count from the header, of 8 lines.
-    conta = 'CLASS Conta ::\n PUBLIC Int $VR_N; PUBLIC Conta $VR_P;\n PUBLIC Conta(Int $VR_X) :: this.$VR_N=$VR_X; ::EFcc\n PUBLIC VOID Fcc_V(Int $VR_X) :: ::EFcc\n PUBLIC Int Fcc_I() :: ret 1; ::EFcc\n PUBLIC Conta Fcc_C() :: ret this; ::EFcc\n::ECLASS\nCLASS Vazia :: PUBLIC Int $VR_N; ::ECLASS'
+    conta = 'CLASS Conta ::\n PUBLIC Int $VR_N; PUBLIC Conta $VR_P;\n PUBLIC Conta(Int $VR_X) :: this.$VR_N=$VR_X; ::EFcc\n PUBLIC Void Fcc_V(Int $VR_X) :: ::EFcc\n PUBLIC Int Fcc_I() :: ret 1; ::EFcc\n PUBLIC Conta Fcc_C() :: ret this; ::EFcc\n::ECLASS\nCLASS Vazia :: PUBLIC Int $VR_N; ::ECLASS'
     a = 'Conta $VR_A=NEW Conta(1); '
     types, needs = 'tipos incompativeis: esperado {}, recebido {}'.format, 'chamada de metodo requer variavel ou this'
     outside, value = 'this apenas em metodo ou construtor de CLASS', 'nome de CLASS nao e um valor: Conta; use NEW para criar o objeto'
     for key, body, message in [
         ('metodo-inexistente', a+'$VR_A.Fcc_X();', at(10, 'metodo inexistente em Conta: Fcc_X')), ('metodo-inexistente-em-expressao', a+'Psh >> $VR_A.$VR_P.Fcc_X();', at(10, 'metodo inexistente em Conta: Fcc_X')),
         ('metodo-de-outra-classe', 'Vazia $VR_X=NEW Vazia(); $VR_X.Fcc_I();', at(10, 'metodo inexistente em Vazia: Fcc_I')), ('metodo-sem-objeto', 'Fcc_I();', 'funcao inexistente: Fcc_I'),
-        ('void-em-expressao', a+'Psh >> $VR_A.Fcc_V(1);', 'chamada VOID sem valor: use como instrucao'), ('faltam-argumentos', a+'$VR_A.Fcc_V();', 'expressao numerica esperada'), ('sobram-argumentos', a+'$VR_A.Fcc_V(1,2);', "esperado ')'"),
+        ('void-em-expressao', a+'Psh >> $VR_A.Fcc_V(1);', 'chamada Void sem valor: use como instrucao'), ('faltam-argumentos', a+'$VR_A.Fcc_V();', 'expressao numerica esperada'), ('sobram-argumentos', a+'$VR_A.Fcc_V(1,2);', "esperado ')'"),
         ('argumento-de-outro-tipo', a+'$VR_A.Fcc_V("a");', types('Int', 'Str')), ('retorno-de-outro-tipo', a+'Str $VR_S=$VR_A.Fcc_I();', types('Str', 'Int')), ('sem-parenteses', a+'Psh >> $VR_A.Fcc_I;', "esperado '('"),
         ('ref-inesperado', a+'$VR_A.Fcc_V(REF $VR_A.$VR_N);', 'REF na chamada exige parametro REF'), ('atribuir-a-chamada', a+'$VR_A.Fcc_I()=3;', "esperado ';'"), ('scn-de-metodo', a+'Scn << $VR_A.Fcc_I();', 'Scn requer variavel numerica ou Char'),
         ('sobre-new', 'Psh >> NEW Conta(1).Fcc_I();', at(10, needs)), ('sobre-new-em-instrucao', 'NEW Conta(1).Fcc_I();', at(10, needs)), ('encadeada', a+'Psh >> $VR_A.Fcc_C().Fcc_I();', at(10, needs)), ('encadeada-em-instrucao', a+'$VR_A.Fcc_C().Fcc_I();', at(10, needs)),
@@ -184,27 +184,27 @@ def register(case):
             check(472,key,conta,body,expected='1' if 'Psh' in body else '')
             continue
         fback = 'fback' in key
-        check(472, key, conta.replace('\nCLASS Vazia', ' FBACK Int Acao();\nCLASS Vazia') if fback else conta, body, error=message, rc=1, helper='VOID Fcc_F(Acao $VR_F) :: ::EFcc\n' if fback else '')
+        check(472, key, conta.replace('\nCLASS Vazia', ' FBACK Int Acao();\nCLASS Vazia') if fback else conta, body, error=message, rc=1, helper='Void Fcc_F(Acao $VR_F) :: ::EFcc\n' if fback else '')
     for key, member, message in [
-        ('atribuir-this', 'VOID Fcc_X() :: this=NULL; ::EFcc', at(2, 'this nao pode ser alterado')), ('atribuir-this-no-construtor', 'A() :: this=NEW A(); ::EFcc', at(2, 'this nao pode ser alterado')), ('ref-this', 'VOID Fcc_X() :: Fcc_R(REF this); ::EFcc', at(2, 'this nao pode ser alterado')),
-        ('incrementar-this', 'VOID Fcc_X() :: this++; ::EFcc', at(2, 'this nao pode ser alterado')), ('scn-this', 'VOID Fcc_X() :: Scn << this; ::EFcc', at(2, 'this nao pode ser alterado')),
-        ('psh-this', 'VOID Fcc_X() :: Psh >> this; ::EFcc', at(2, 'Psh nao imprime objeto de CLASS: A')), ('declarar-this', 'VOID Fcc_X() :: Int this=1; ::EFcc', 'identificador esperado: $VR_'), ('parametro-this', 'VOID Fcc_X(Int this) :: ::EFcc', at(2, 'identificador esperado: $VR_')),
-        *[('grafia-'+word, f'VOID Fcc_X() :: {word}.$VR_N=1; ::EFcc', at(2, f'grafia invalida: {word}; use this')) for word in ('THIS', 'This')], ('grafia-em-expressao', 'Int Fcc_X() :: ret THIS.$VR_N; ::EFcc', at(2, 'grafia invalida: THIS; use this')),
-        ('grafia-no-for', 'VOID Fcc_X() :: FOR THIS.$VR_N=0; this.$VR_N<2; this.$VR_N++ :: ::EFOR ::EFcc', at(2, 'grafia invalida: THIS; use this')), ('grafia-no-passo', 'VOID Fcc_X() :: FOR this.$VR_N=0; this.$VR_N<2; THIS.$VR_N++ :: ::EFOR ::EFcc', at(2, 'grafia invalida: THIS; use this')), ('grafia-em-scn', 'VOID Fcc_X() :: Scn << THIS.$VR_N; ::EFcc', at(2, 'grafia invalida: THIS; use this')), ('construtor-sem-new-no-metodo', 'VOID Fcc_X() :: A(); ::EFcc', at(2, 'nome de CLASS nao e um valor: A; use NEW para criar o objeto')),
-        ('atributo-sem-this', 'VOID Fcc_X() :: $VR_N=1; ::EFcc', 'variavel nao declarada: $VR_N'), ('metodo-sem-this', 'VOID Fcc_X() :: Fcc_X(); ::EFcc', 'funcao inexistente: Fcc_X'), ('atributo-inexistente', 'VOID Fcc_X() :: this.$VR_Z=1; ::EFcc', at(2, 'atributo inexistente em A: $VR_Z')),
-        ('construtor-pelo-this', 'VOID Fcc_X() :: this.A(); ::EFcc', at(2, 'nome de CLASS nao e um valor: A; use NEW para criar o objeto')),
-        ('ret-com-valor-no-construtor', 'A() :: ret 1; ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')), ('ret-this-no-construtor', 'A() :: ret this; ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')), ('void-antes-do-construtor', 'VOID A() :: ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')),
-        ('tipo-antes-do-construtor', 'Int A(Int $VR_X) :: ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')), ('ret-com-valor-em-void', 'VOID Fcc_X() :: ret 1; ::EFcc', "ret em VOID exige apenas ';'"), ('ret-sem-valor', 'Int Fcc_X() :: ret; ::EFcc', 'ret sem valor requer funcao VOID'),
+        ('atribuir-this', 'Void Fcc_X() :: this=NULL; ::EFcc', at(2, 'this nao pode ser alterado')), ('atribuir-this-no-construtor', 'A() :: this=NEW A(); ::EFcc', at(2, 'this nao pode ser alterado')), ('ref-this', 'Void Fcc_X() :: Fcc_R(REF this); ::EFcc', at(2, 'this nao pode ser alterado')),
+        ('incrementar-this', 'Void Fcc_X() :: this++; ::EFcc', at(2, 'this nao pode ser alterado')), ('scn-this', 'Void Fcc_X() :: Scn << this; ::EFcc', at(2, 'this nao pode ser alterado')),
+        ('psh-this', 'Void Fcc_X() :: Psh >> this; ::EFcc', at(2, 'Psh nao imprime objeto de CLASS: A')), ('declarar-this', 'Void Fcc_X() :: Int this=1; ::EFcc', 'identificador esperado: $VR_'), ('parametro-this', 'Void Fcc_X(Int this) :: ::EFcc', at(2, 'identificador esperado: $VR_')),
+        *[('grafia-'+word, f'Void Fcc_X() :: {word}.$VR_N=1; ::EFcc', at(2, f'grafia invalida: {word}; use this')) for word in ('THIS', 'This')], ('grafia-em-expressao', 'Int Fcc_X() :: ret THIS.$VR_N; ::EFcc', at(2, 'grafia invalida: THIS; use this')),
+        ('grafia-no-for', 'Void Fcc_X() :: FOR THIS.$VR_N=0; this.$VR_N<2; this.$VR_N++ :: ::EFOR ::EFcc', at(2, 'grafia invalida: THIS; use this')), ('grafia-no-passo', 'Void Fcc_X() :: FOR this.$VR_N=0; this.$VR_N<2; THIS.$VR_N++ :: ::EFOR ::EFcc', at(2, 'grafia invalida: THIS; use this')), ('grafia-em-scn', 'Void Fcc_X() :: Scn << THIS.$VR_N; ::EFcc', at(2, 'grafia invalida: THIS; use this')), ('construtor-sem-new-no-metodo', 'Void Fcc_X() :: A(); ::EFcc', at(2, 'nome de CLASS nao e um valor: A; use NEW para criar o objeto')),
+        ('atributo-sem-this', 'Void Fcc_X() :: $VR_N=1; ::EFcc', 'variavel nao declarada: $VR_N'), ('metodo-sem-this', 'Void Fcc_X() :: Fcc_X(); ::EFcc', 'funcao inexistente: Fcc_X'), ('atributo-inexistente', 'Void Fcc_X() :: this.$VR_Z=1; ::EFcc', at(2, 'atributo inexistente em A: $VR_Z')),
+        ('construtor-pelo-this', 'Void Fcc_X() :: this.A(); ::EFcc', at(2, 'nome de CLASS nao e um valor: A; use NEW para criar o objeto')),
+        ('ret-com-valor-no-construtor', 'A() :: ret 1; ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')), ('ret-this-no-construtor', 'A() :: ret this; ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')), ('void-antes-do-construtor', 'Void A() :: ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')),
+        ('tipo-antes-do-construtor', 'Int A(Int $VR_X) :: ::EFcc', at(2, 'construtor de CLASS nao tem retorno: A')), ('ret-com-valor-em-void', 'Void Fcc_X() :: ret 1; ::EFcc', "ret em Void exige apenas ';'"), ('ret-sem-valor', 'Int Fcc_X() :: ret; ::EFcc', 'ret sem valor requer funcao Void'),
         ('sem-ret-em-todos-os-caminhos', 'A Fcc_X() :: IF this.$VR_N==1 :: ret this; ::EIF ::EFcc', 'retorno A obrigatorio em todos os caminhos'), ('main', 'Int Fcc_MAIN() :: ret 0; ::EFcc', at(2, 'Fcc_MAIN nao pode ser metodo de CLASS')),
-        ('prefixo-repetido', 'Int Fcc_Fcc() :: ret 0; ::EFcc', at(2, 'nome de funcao nao pode repetir o prefixo Fcc_: Fcc_Fcc')), ('tipo-desconhecido', 'Nada Fcc_X() :: ::EFcc', at(2, 'tipo esperado')), ('sem-tipo', 'Fcc_X() :: ::EFcc', at(2, 'tipo esperado')), ('parametro-de-tipo-desconhecido', 'VOID Fcc_X(Nada $VR_X) :: ::EFcc', at(2, 'tipo esperado')),
-        ('parametro-repetido', 'VOID Fcc_X(Int $VR_X, Int $VR_X) :: ::EFcc', 'variavel duplicada: $VR_X'), ('sem-abertura', 'VOID Fcc_X() ret; ::EFcc', at(2, "esperado '::'")), ('sem-fechamento', 'VOID Fcc_X() :: Psh >> 1;', at(3, "esperado 'EFcc'")), ('sem-lista-de-parametros', 'VOID Fcc_X :: ::EFcc', at(2, "esperado '('")),
-        ('metodo-const', 'CONST Int Fcc_X() :: ret 1; ::EFcc', at(2, 'tipo esperado')), ('funcao-interna', 'VOID Fcc_X() :: Int Fcc_Y() :: ret 1; ::EFcc', 'identificador esperado: $VR_')]:
-        check(472, key, f'CLASS A :: PUBLIC Int $VR_N;\n PUBLIC {member}\n::ECLASS', error=message, rc=1, helper='VOID Fcc_R(REF A $VR_X) :: ::EFcc\n')
+        ('prefixo-repetido', 'Int Fcc_Fcc() :: ret 0; ::EFcc', at(2, 'nome de funcao nao pode repetir o prefixo Fcc_: Fcc_Fcc')), ('tipo-desconhecido', 'Nada Fcc_X() :: ::EFcc', at(2, 'tipo esperado')), ('sem-tipo', 'Fcc_X() :: ::EFcc', at(2, 'tipo esperado')), ('parametro-de-tipo-desconhecido', 'Void Fcc_X(Nada $VR_X) :: ::EFcc', at(2, 'tipo esperado')),
+        ('parametro-repetido', 'Void Fcc_X(Int $VR_X, Int $VR_X) :: ::EFcc', 'variavel duplicada: $VR_X'), ('sem-abertura', 'Void Fcc_X() ret; ::EFcc', at(2, "esperado '::'")), ('sem-fechamento', 'Void Fcc_X() :: Psh >> 1;', at(3, "esperado 'EFcc'")), ('sem-lista-de-parametros', 'Void Fcc_X :: ::EFcc', at(2, "esperado '('")),
+        ('metodo-const', 'CONST Int Fcc_X() :: ret 1; ::EFcc', at(2, 'tipo esperado')), ('funcao-interna', 'Void Fcc_X() :: Int Fcc_Y() :: ret 1; ::EFcc', 'identificador esperado: $VR_')]:
+        check(472, key, f'CLASS A :: PUBLIC Int $VR_N;\n PUBLIC {member}\n::ECLASS', error=message, rc=1, helper='Void Fcc_R(REF A $VR_X) :: ::EFcc\n')
     for key, text, message in [
-        ('metodo-repetido', 'CLASS A :: PUBLIC Int Fcc_X() :: ret 1; ::EFcc\n PUBLIC VOID Fcc_X() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS repetido: Fcc_X')), ('dois-construtores', 'CLASS A :: PUBLIC A() :: ::EFcc\n PUBLIC A() :: ::EFcc\n::ECLASS', at(2, 'CLASS aceita um so construtor: A')),
-        ('construtor-sem-public', 'CLASS A ::\n A() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: A')), ('metodo-sem-public', 'CLASS A ::\n VOID Fcc_X() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: Fcc_X')),
-        ('construtor-de-outro-nome', 'CLASS B :: PUBLIC Int $VR_N; ::ECLASS\nCLASS A ::\n PUBLIC B() :: ::EFcc\n::ECLASS', at(3, 'identificador esperado: $VR_')), ('classe-sem-fechamento', '\nCLASS A ::\n PUBLIC VOID Fcc_X() :: ::EFcc', at(2, 'CLASS sem fechamento: A; esperado ::ECLASS')),
-        ('grafia-em-readline', 'CALL_LIB AKFILE;\nCLASS L :: PUBLIC Str $VR_S;\n PUBLIC VOID Fcc_X() :: File $VR_F=Fcc_OPEN("a","r"); Fcc_READLINE($VR_F,This.$VR_S); ::EFcc\n::ECLASS', at(3, 'grafia invalida: This; use this')),
+        ('metodo-repetido', 'CLASS A :: PUBLIC Int Fcc_X() :: ret 1; ::EFcc\n PUBLIC Void Fcc_X() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS repetido: Fcc_X')), ('dois-construtores', 'CLASS A :: PUBLIC A() :: ::EFcc\n PUBLIC A() :: ::EFcc\n::ECLASS', at(2, 'CLASS aceita um so construtor: A')),
+        ('construtor-sem-public', 'CLASS A ::\n A() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: A')), ('metodo-sem-public', 'CLASS A ::\n Void Fcc_X() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: Fcc_X')),
+        ('construtor-de-outro-nome', 'CLASS B :: PUBLIC Int $VR_N; ::ECLASS\nCLASS A ::\n PUBLIC B() :: ::EFcc\n::ECLASS', at(3, 'identificador esperado: $VR_')), ('classe-sem-fechamento', '\nCLASS A ::\n PUBLIC Void Fcc_X() :: ::EFcc', at(2, 'CLASS sem fechamento: A; esperado ::ECLASS')),
+        ('grafia-em-readline', 'CALL_LIB AKFILE;\nCLASS L :: PUBLIC Str $VR_S;\n PUBLIC Void Fcc_X() :: File $VR_F=Fcc_OPEN("a","r"); Fcc_READLINE($VR_F,This.$VR_S); ::EFcc\n::ECLASS', at(3, 'grafia invalida: This; use this')),
         ('reservada-this', 'DEFINITION this = Int;', 'nome de DEFINITION invalido ou reservado: this')]:
         check(472, key, text, error=message, rc=1)
 
@@ -221,8 +221,8 @@ def register(case):
     # Underflow marks in a numerical callback.
     libs = 'CALL_LIB AKMATH; CALL_LIB AKSOLVER; CALL_LIB AKFLUX;\nSTRUCT Duplo :: Double $VR_X; Double $VR_Y; ::ESTRUCT\n'
     lose = 'Fcc_DERIV("Fcc_IN",0,0.25)'
-    marks = libs+cls('Obj', 'Double $VR_A;', 'Double $VR_B;', 'Double Fcc_ECO(Double $VR_X, Double $VR_Y) :: ret $VR_X; ::EFcc', 'Double Fcc_LE() :: ret this.$VR_A; ::EFcc', 'VOID Fcc_GRAVA(Double $VR_X) :: this.$VR_A=$VR_X; ::EFcc', 'Double Fcc_PERDE() :: ret '+lose+'; ::EFcc',
-                     'Duplo Fcc_DUPLO(Double $VR_X) :: Duplo $VR_D; $VR_D.$VR_Y=$VR_X; ret $VR_D; ::EFcc', 'VOID Fcc_REF(REF Double $VR_X) :: $VR_X=this.$VR_A; ::EFcc')
+    marks = libs+cls('Obj', 'Double $VR_A;', 'Double $VR_B;', 'Double Fcc_ECO(Double $VR_X, Double $VR_Y) :: ret $VR_X; ::EFcc', 'Double Fcc_LE() :: ret this.$VR_A; ::EFcc', 'Void Fcc_GRAVA(Double $VR_X) :: this.$VR_A=$VR_X; ::EFcc', 'Double Fcc_PERDE() :: ret '+lose+'; ::EFcc',
+                     'Duplo Fcc_DUPLO(Double $VR_X) :: Duplo $VR_D; $VR_D.$VR_Y=$VR_X; ret $VR_D; ::EFcc', 'Void Fcc_REF(REF Double $VR_X) :: $VR_X=this.$VR_A; ::EFcc')
     com = marks.replace('CLASS Obj ::', 'CLASS Obj ::\n PUBLIC Obj(Double $VR_X) :: this.$VR_B=$VR_X; ::EFcc')
     obj = 'Obj $VR_O=NEW Obj(); '
     for key, header, body, bad in [
@@ -246,10 +246,10 @@ def register(case):
     check(475, 'mesmo-metodo-nos-dois-arquivos', module+cls('Eu', 'Int Fcc_V() :: ret 8; ::EFcc'), 'Eu $VR_E=NEW Eu(); No $VR_A=NEW No(2); Psh >> $VR_E.Fcc_V() >> $VR_A.Fcc_V();', '83', files={'util.akdl': util})
     chain = {'util.akdl': 'IMPORT "c.akdl";\nNo Fcc_N() :: ret NEW No(5); ::EFcc\n', 'c.akdl': util}
     check(475, 'new-nao-importado-diretamente', module, 'Psh >> (NEW No(1)==NULL);', error='linha 4: No esta em c.akdl; importe "c.akdl"', rc=1, files=chain)
-    check(475, 'parametro-nao-importado', module+'CLASS D ::\n PUBLIC VOID Fcc_F(No $VR_N) :: ::EFcc\n::ECLASS', error=at(3, 'No esta em c.akdl; importe "c.akdl"'), rc=1, files=chain)
+    check(475, 'parametro-nao-importado', module+'CLASS D ::\n PUBLIC Void Fcc_F(No $VR_N) :: ::EFcc\n::ECLASS', error=at(3, 'No esta em c.akdl; importe "c.akdl"'), rc=1, files=chain)
     check(475, 'funcao-nao-importada-no-metodo', module, use, error='linha 3: Fcc_Z esta em case.akdl, que importa este arquivo', rc=1, helper='Int Fcc_Z() :: ret 1; ::EFcc\n', files={'util.akdl': util.replace('Fcc_U();', 'Fcc_Z();')})
-    check(475, 'erro-no-modulo', module, error=at(2, 'metodo inexistente em A: Fcc_Z', 'util.akdl'), rc=1, files={'util.akdl': 'CLASS A ::\n PUBLIC VOID Fcc_F() :: this.Fcc_Z(); ::EFcc\n::ECLASS\n'})
-    check(475, 'null-no-modulo', module, 'A $VR_A=NEW A(); $VR_A.Fcc_F();', '', 'util.akdl:3: chamada de metodo em objeto NULL: Fcc_F', 2, files={'util.akdl': 'CLASS A :: PUBLIC A $VR_P;\n PUBLIC VOID Fcc_F() ::\n this.$VR_P.Fcc_F(); ::EFcc\n::ECLASS\n'})
+    check(475, 'erro-no-modulo', module, error=at(2, 'metodo inexistente em A: Fcc_Z', 'util.akdl'), rc=1, files={'util.akdl': 'CLASS A ::\n PUBLIC Void Fcc_F() :: this.Fcc_Z(); ::EFcc\n::ECLASS\n'})
+    check(475, 'null-no-modulo', module, 'A $VR_A=NEW A(); $VR_A.Fcc_F();', '', 'util.akdl:3: chamada de metodo em objeto NULL: Fcc_F', 2, files={'util.akdl': 'CLASS A :: PUBLIC A $VR_P;\n PUBLIC Void Fcc_F() ::\n this.$VR_P.Fcc_F(); ::EFcc\n::ECLASS\n'})
     check(475, 'null-depois-de-voltar-do-modulo', module, 'No $VR_A=NEW No(2); $VR_A.Fcc_V(); $VR_A=NULL;\n$VR_A.Fcc_V();', '', 'case.akdl:5: chamada de metodo em objeto NULL: Fcc_V', 2, files={'util.akdl': util})
 
 

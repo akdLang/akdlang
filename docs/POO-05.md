@@ -1,6 +1,6 @@
 # akdLang · POO-05: herança simples
 
-**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-03](POO-03.md), que deu métodos, `this` e construtor às classes. A [POO-04](POO-04.md) define a visibilidade dos membros. Exemplo completo: [heranca.akdl](../examples/poo/heranca.akdl). Testes: [evidências](testes/poo-05.md).
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-03](POO-03.md), que deu métodos, `this` e construtor às classes. A [POO-04](POO-04.md) define a visibilidade dos membros. Exemplo completo: [heranca.akdl](../examples/oop/heranca.akdl). Testes: [evidências](tests/poo-05.md).
 
 > **Atualização:** a [POO-06](POO-06.md) implementou `VIRT`, `OVRD`, `ABSTRACT`, `FINAL` e `SUPER.Fcc_X()`. Um método `VIRT` ou `ABSTRACT` herdado pode ser substituído com `OVRD`. O que este documento diz sobre a recusa dessas palavras vale para a versão da POO-05.
 
@@ -14,7 +14,7 @@ CLASS Pessoa ::
         this.$VR_NOME = $VR_N;
     ::EFcc
 
-    PUBLIC VOID Fcc_SAUDAR() ::
+    PUBLIC Void Fcc_SAUDAR() ::
         Psh >> "Oi, " >> this.$VR_NOME \L;
     ::EFcc
 ::ECLASS
@@ -28,7 +28,7 @@ CLASS Aluno EXTENDS Pessoa ::
     ::EFcc
 ::ECLASS
 
-VOID Fcc_RECEBER(Pessoa $VR_P) ::
+Void Fcc_RECEBER(Pessoa $VR_P) ::
     $VR_P.Fcc_SAUDAR();
 ::EFcc
 

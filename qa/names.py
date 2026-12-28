@@ -20,7 +20,7 @@ def register(case):
     # Extra underscores do not hide the repetition.
     rejects('Fcc__Fcc')
     accepts('Fcc_F')
-    case('NOM391', 'rejeita-em-void', source='Int Fcc_MAIN() ::\nret 0;\n::EFcc\nVOID Fcc_Fcc(Int $VR_X) :: ::EFcc\n', compile_error=True, rc=1, err='linha 4: '+message+'Fcc_Fcc')
+    case('NOM391', 'rejeita-em-void', source='Int Fcc_MAIN() ::\nret 0;\n::EFcc\nVoid Fcc_Fcc(Int $VR_X) :: ::EFcc\n', compile_error=True, rc=1, err='linha 4: '+message+'Fcc_Fcc')
     case('NOM391', 'chamada-sem-declaracao', source='Int Fcc_MAIN() ::\nPsh >> Fcc_Fcc();\nret 0;\n::EFcc\n', compile_error=True, rc=1, err='funcao inexistente: Fcc_Fcc')
     rejects('Fcc___fcc_X', 'Fcc__EFcc')
     accepts('Fcc__SOMAR', 'Fcc__')

@@ -56,6 +56,15 @@ def negative(name, source, message):
                 assert message in p.stderr, (name, p.stderr)
     result(name)
 
+# Only the mixed-case spelling is a return type. Test the four front ends.
+for kind, declaration in [
+    ("function", "VOID Fcc_F() :: ::EFcc"),
+    ("callback", "FBACK VOID Action();"),
+    ("method", "CLASS Item :: PUBLIC VOID Fcc_F() :: ::EFcc ::ECLASS"),
+    ("interface", "INTF Item :: VOID Fcc_F(); ::EINTF"),
+]:
+    negative("uppercase-void-"+kind, declaration+"\n"+main(""), "use Void")
+
 # User's exact program; only the enclosing file name is supplied by the test.
 customer = r"""Int Fcc_MAIN() ::
     Int $VR_A, $VR_B, $VR_AB, $VR_BA, $VR_AABB ;

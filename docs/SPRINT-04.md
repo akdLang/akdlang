@@ -1,6 +1,6 @@
 # akdLang · Sprint 04 · ASSERT
 
-O [exemplo executável](../examples/assert.akdl) confere a entrada e o resultado de uma função. A [validação](testes/assert.md) lista os casos por regra.
+O [exemplo executável](../examples/assert.akdl) confere a entrada e o resultado de uma função. A [validação](tests/assert.md) lista os casos por regra.
 
 ```akdl
 ASSERT $VR_N >= 0;

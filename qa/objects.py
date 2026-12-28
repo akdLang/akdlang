@@ -27,7 +27,7 @@ def register(case):
     tudo = cor+casa+live+('CLASS Tudo :: PUBLIC Int $VR_I; PUBLIC Float $VR_F; PUBLIC Double $VR_D; PUBLIC Bool $VR_B; PUBLIC Byte $VR_Y; PUBLIC Char $VR_C; '
                           'PUBLIC Str $VR_S; PUBLIC String $VR_G; PUBLIC Cor $VR_E; PUBLIC Casa $VR_K; PUBLIC Item $VR_L; PUBLIC Tudo $VR_T; ::ECLASS')
     # Enough garbage to collect in the normal mode too.
-    lixo = 'VOID Fcc_LIXO() :: Int $VR_I; Str $VR_S; FOR $VR_I=0; $VR_I<600; $VR_I++ :: $VR_S="a"+"b"; ::EFOR ::EFcc\n'
+    lixo = 'Void Fcc_LIXO() :: Int $VR_I; Str $VR_S; FOR $VR_I=0; $VR_I<600; $VR_I++ :: $VR_S="a"+"b"; ::EFOR ::EFcc\n'
     lista = ('No Fcc_LISTA(Int $VR_N) :: No $VR_L; Int $VR_I; FOR $VR_I=0; $VR_I<$VR_N; $VR_I++ :: No $VR_A=NEW No(); $VR_A.$VR_V=$VR_I; $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; ::EFOR ret $VR_L; ::EFcc\n'
              'Int Fcc_SOMA(No $VR_L) :: Int $VR_T; WHILE $VR_L!=NULL :: $VR_T+=$VR_L.$VR_V; $VR_L=$VR_L.$VR_P; ::EWHILE ret $VR_T; ::EFcc\n')
 
@@ -35,7 +35,7 @@ def register(case):
     check(454, 'exemplo-do-contrato', pessoa, 'Pessoa $VR_A = NEW Pessoa();\nPessoa $VR_B = $VR_A;\n$VR_B.$VR_IDADE = 30;\nPsh >> $VR_A.$VR_IDADE >> " " >> ($VR_A == $VR_B) \\L;', '30 1\n')
     check(454, 'valores-padrao', tudo, 'Tudo $VR_T=NEW Tudo(); Psh >> $VR_T.$VR_I >> $VR_T.$VR_F >> $VR_T.$VR_D >> $VR_T.$VR_B >> $VR_T.$VR_Y >> Int($VR_T.$VR_C) >> "[" >> $VR_T.$VR_S >> $VR_T.$VR_G >> "]" >> Str($VR_T.$VR_E) '
           '>> "[" >> $VR_T.$VR_K.$VR_RUA >> "]" >> $VR_T.$VR_K.$VR_N >> ($VR_T.$VR_L==NULL) >> ($VR_T.$VR_T==NULL);', '000000[]VERMELHO[]011')
-    rows(454, pessoa+'\nDEFINITION Gente = Pessoa;\nVOID Fcc_V(Pessoa $VR_P) :: Psh >> $VR_P.$VR_IDADE; ::EFcc\nPessoa Fcc_NOVA() :: ret NEW Pessoa(); ::EFcc', '', [
+    rows(454, pessoa+'\nDEFINITION Gente = Pessoa;\nVoid Fcc_V(Pessoa $VR_P) :: Psh >> $VR_P.$VR_IDADE; ::EFcc\nPessoa Fcc_NOVA() :: ret NEW Pessoa(); ::EFcc', '', [
         ('atribuicao-posterior', 'Pessoa $VR_P; $VR_P=NEW Pessoa(); $VR_P.$VR_IDADE=4; Psh >> $VR_P.$VR_IDADE;', '4'),
         ('em-argumento', 'Fcc_V(NEW Pessoa());', '0'), ('em-retorno', 'Pessoa $VR_P=Fcc_NOVA(); Psh >> ($VR_P!=NULL);', '1'),
         ('em-comparacao', 'Psh >> (NEW Pessoa()!=NULL) >> (NEW Pessoa()==NEW Pessoa());', '10'),
@@ -53,7 +53,7 @@ def register(case):
     # Attributes: the operations of a variable of the same type.
     check(455, 'todos-os-tipos', tudo, 'Tudo $VR_T=NEW Tudo(); Item $VR_L; $VR_L.$VR_V=8; $VR_T.$VR_I=-5; $VR_T.$VR_F=0.5; $VR_T.$VR_D=-0.25; $VR_T.$VR_B=TRUE; $VR_T.$VR_Y=Byte(255); $VR_T.$VR_C=\'a\'; $VR_T.$VR_S="ação"; $VR_T.$VR_G="b"; $VR_T.$VR_E=VERDE; $VR_T.$VR_K.$VR_N=7; $VR_T.$VR_L=$VR_L; $VR_T.$VR_T=$VR_T; '
           'Psh >> $VR_T.$VR_I >> "|" >> $VR_T.$VR_F >> "|" >> $VR_T.$VR_D >> "|" >> $VR_T.$VR_B >> "|" >> $VR_T.$VR_Y >> "|" >> $VR_T.$VR_C >> "|" >> $VR_T.$VR_S >> $VR_T.$VR_G >> "|" >> Str($VR_T.$VR_E) >> "|" >> $VR_T.$VR_K.$VR_N >> $VR_T.$VR_L.$VR_V >> ($VR_T.$VR_T==$VR_T);', '-5|0.5|-0.25|1|255|a|açãob|VERDE|781')
-    rows(455, tudo+'\nVOID Fcc_R(REF Int $VR_X, REF Str $VR_Y) :: $VR_X+=2; $VR_Y=$VR_Y+"c"; ::EFcc', '', [
+    rows(455, tudo+'\nVoid Fcc_R(REF Int $VR_X, REF Str $VR_Y) :: $VR_X+=2; $VR_Y=$VR_Y+"c"; ::EFcc', '', [
         ('compostas', 'Tudo $VR_T=NEW Tudo(); $VR_T.$VR_I=7; $VR_T.$VR_I+=3; $VR_T.$VR_I-=1; $VR_T.$VR_I*=4; $VR_T.$VR_I/=5; $VR_T.$VR_I%=4; Psh >> $VR_T.$VR_I;', '3'),
         ('incremento', 'Tudo $VR_T=NEW Tudo(); $VR_T.$VR_I++; $VR_T.$VR_I++; $VR_T.$VR_D--; Psh >> $VR_T.$VR_I >> $VR_T.$VR_D;', '2-1'),
         ('conversao', 'Tudo $VR_T=NEW Tudo(); $VR_T.$VR_D=3; $VR_T.$VR_I=2.9; Psh >> $VR_T.$VR_D >> $VR_T.$VR_I;', '32'),
@@ -91,8 +91,8 @@ def register(case):
         ('por-chamada', 'Psh >> Fcc_R(3);', '31')])
 
     # Identity and shared references.
-    helper = ('VOID Fcc_MUDA(Pessoa $VR_P) :: $VR_P.$VR_IDADE++; ::EFcc\nVOID Fcc_LOCAL(Pessoa $VR_P) :: $VR_P=NEW Pessoa(); $VR_P.$VR_IDADE=99; ::EFcc\n'
-              'VOID Fcc_TROCA(REF Pessoa $VR_P) :: $VR_P=NEW Pessoa(); $VR_P.$VR_IDADE=99; ::EFcc\nPessoa Fcc_ECO(Pessoa $VR_P) :: ret $VR_P; ::EFcc\n'
+    helper = ('Void Fcc_MUDA(Pessoa $VR_P) :: $VR_P.$VR_IDADE++; ::EFcc\nVoid Fcc_LOCAL(Pessoa $VR_P) :: $VR_P=NEW Pessoa(); $VR_P.$VR_IDADE=99; ::EFcc\n'
+              'Void Fcc_TROCA(REF Pessoa $VR_P) :: $VR_P=NEW Pessoa(); $VR_P.$VR_IDADE=99; ::EFcc\nPessoa Fcc_ECO(Pessoa $VR_P) :: ret $VR_P; ::EFcc\n'
               'Int Fcc_IGUAL(Pessoa $VR_P, Pessoa $VR_Q) :: ret $VR_P==$VR_Q; ::EFcc\nPessoa Fcc_USA(Acao $VR_F, Pessoa $VR_P) :: ret $VR_F($VR_P); ::EFcc\n'
               'Int Fcc_ZERA(REF Pessoa $VR_P) :: $VR_P=NEW Pessoa(); ret 7; ::EFcc\n')
     new = 'Pessoa $VR_A=NEW Pessoa(); '
@@ -128,11 +128,11 @@ def register(case):
         ('meio-do-caminho', 'No $VR_A=NEW No();\nPsh >> $VR_A.$VR_P.$VR_V;', '$VR_V', ''), ('primeiro-do-caminho', 'No $VR_A;\nPsh >> $VR_A.$VR_P.$VR_V;', '$VR_P', ''),
         ('depois-de-null', 'No $VR_A=NEW No(); $VR_A=NULL;\nPsh >> $VR_A.$VR_V;', '$VR_V', ''),
         ('antes-do-lado-direito', 'No $VR_A;\n$VR_A.$VR_V=Fcc_I();', '$VR_V', ''), ('so-o-lado-direito', 'No $VR_A; No $VR_B=NEW No();\n$VR_B.$VR_V=Fcc_I()+$VR_A.$VR_V;', '$VR_V', 'i')]:
-        check(458, 'erro-'+key, no, body, out, 'case.akdl:4: acesso a atributo de objeto NULL: '+name, 2, 'Int Fcc_I() :: Psh >> "i"; ret 1; ::EFcc\nVOID Fcc_R(REF Int $VR_X) :: ::EFcc\n', stdin='1')
+        check(458, 'erro-'+key, no, body, out, 'case.akdl:4: acesso a atributo de objeto NULL: '+name, 2, 'Int Fcc_I() :: Psh >> "i"; ret 1; ::EFcc\nVoid Fcc_R(REF Int $VR_X) :: ::EFcc\n', stdin='1')
 
     # Incompatible types and refused uses. Lines count from the header, of 5 lines.
     header = no+'\nCLASS Outro :: PUBLIC Int $VR_V; PUBLIC Outro $VR_P; PUBLIC Str $VR_S; ::ECLASS\nSTRUCT Par :: Int $VR_V; ::ESTRUCT\nLIVE STRUCT Item :: Int $VR_V; ::ESTRUCT\nDEFINITION Alias = No;'
-    helper = 'No Fcc_N() :: ret NULL; ::EFcc\nVOID Fcc_V(No $VR_P) :: ::EFcc\nVOID Fcc_R(REF No $VR_P) :: ::EFcc'
+    helper = 'No Fcc_N() :: ret NULL; ::EFcc\nVoid Fcc_V(No $VR_P) :: ::EFcc\nVoid Fcc_R(REF No $VR_P) :: ::EFcc'
     a = 'No $VR_A=NEW No(); '
     operator, types = 'operador incompativel com tipos', 'tipos incompativeis: esperado {}, recebido {}'.format
     for key, body, message in [
@@ -161,7 +161,7 @@ def register(case):
         check(459, key, header, body, error=message, rc=1, helper=helper)
     fields = 'campo de {}STRUCT requer Int, Float, Double, Bool, Byte, Char, Str, ENUM{}, recebido No'.format
     for key, text, message in [
-        ('parametro-array', no+'\nVOID Fcc_X(No $VR_P[2]) :: ::EFcc', 'parametro array usa [] sem tamanho'), ('retorno-de-outra-classe', no+'\nCLASS B :: PUBLIC Int $VR_X; ::ECLASS\nNo Fcc_X() :: ret NEW B(); ::EFcc', types('No', 'B')),
+        ('parametro-array', no+'\nVoid Fcc_X(No $VR_P[2]) :: ::EFcc', 'parametro array usa [] sem tamanho'), ('retorno-de-outra-classe', no+'\nCLASS B :: PUBLIC Int $VR_X; ::ECLASS\nNo Fcc_X() :: ret NEW B(); ::EFcc', types('No', 'B')),
         ('retorno-ausente', no+'\nNo Fcc_X() :: ::EFcc', 'retorno No obrigatorio em todos os caminhos'),
         ('campo-de-struct', no+'\nSTRUCT X :: No $VR_P; ::ESTRUCT', fields('', ' ou STRUCT')), ('campo-de-struct-antes-da-classe', 'STRUCT X :: No $VR_P; ::ESTRUCT\n'+no, fields('', ' ou STRUCT')),
         ('campo-de-live', no+'\nLIVE STRUCT X :: No $VR_P; ::ESTRUCT', fields('LIVE ', ', STRUCT, LIVE STRUCT, Matrix ou Vector')), ('campo-de-live-antes-da-classe', 'LIVE STRUCT X :: No $VR_P; ::ESTRUCT\n'+no, fields('LIVE ', ', STRUCT, LIVE STRUCT, Matrix ou Vector')),

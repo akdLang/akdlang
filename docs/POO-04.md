@@ -1,6 +1,6 @@
 # POO-04 — Encapsulamento
 
-O [contador](../examples/poo/encapsulamento.akdl) começa em zero e imprime 2.
+O [contador](../examples/oop/encapsulamento.akdl) começa em zero e imprime 2.
 A classe base guarda o total, a derivada define o passo e o programa principal
 só pode avançar o contador e consultar seu valor.
 

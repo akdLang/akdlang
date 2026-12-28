@@ -1,6 +1,6 @@
 # akdLang · STRUCT
 
-O [exemplo executável](../examples/struct.akdl) combina campos, cópia e funções. A [validação](testes/struct.md) lista os casos por regra. O responsável aprovou a sintaxe e as regras em 24/12/2026.
+O [exemplo executável](../examples/struct.akdl) combina campos, cópia e funções. A [validação](tests/struct.md) lista os casos por regra. O responsável aprovou a sintaxe e as regras em 24/12/2026.
 
 ```akdl
 STRUCT Aluno ::

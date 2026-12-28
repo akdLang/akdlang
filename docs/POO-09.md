@@ -1,6 +1,6 @@
 # POO-09 — Atributos científicos
 
-[Exemplo](../examples/poo/ciencia.akdl) com retorno de um objeto que contém
+[Exemplo](../examples/oop/ciencia.akdl) com retorno de um objeto que contém
 Vector, Matrix, Complex, BigInt e BigRat. Vector e Matrix usam o prefixo
 `$VT_`. Os demais usam `$VR_`. Os cinco casos de CLASS449 que antes
 rejeitavam esses tipos agora conferem declarações válidas.

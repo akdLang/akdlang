@@ -1,7 +1,7 @@
 // Um programa em três arquivos. Execute na raiz do repositório:
 //   ./akdlangc examples/import.akdl -o /tmp/import && /tmp/import
-IMPORT "modulos/formas.akdl";
-IMPORT "modulos/unidades.akdl";
+IMPORT "modules/formas.akdl";
+IMPORT "modules/unidades.akdl";
 
 Int Fcc_MAIN () ::
     Retangulo $VR_R;

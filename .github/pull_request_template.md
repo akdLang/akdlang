@@ -8,7 +8,7 @@ Indique CENs, CTs, links das fichas, SHAs da base, do PR e da integração testa
 
 ## Revisão obrigatória para develop e main
 
-Consulte `CONTRIBUTING.md` e `docs/testes/aceite.md`. O autor registra evidências e o revisor confirma os requisitos na última revisão.
+Consulte `CONTRIBUTING.md` e `docs/tests/aceite.md`. O autor registra evidências e o revisor confirma os requisitos na última revisão.
 
 - [ ] A suíte completa executou com 100% de aprovação, zero falhas e zero ignorados.
 - [ ] Não há regressões conhecidas.

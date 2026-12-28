@@ -55,14 +55,16 @@ run editor ./testar-ferramentas.sh
 run sanitizers ./testar-memoria-sanitizada.sh
 run estresse env AKDLANG_GC_STRESS=1 python3 qa/suite.py --seed 20261215 --report "$out/estresse"
 # Deliveries of the Sprint 10. Each one ends with an error if a check fails.
-run idiomas sh -c 'python3 idiomas/gerar.py --check && python3 qa/test-idiomas.py ./akdlangc'
-run aplicacoes python3 aplicacoes/testar.py ./akdlangc
+run idiomas sh -c 'python3 locales/gerar.py --check && python3 qa/test-idiomas.py ./akdlangc'
+run aplicacoes python3 applications/testar.py ./akdlangc
 run documentacao python3 qa/test-docs.py ./akdlangc
 for which in base pr; do
   cd "$tmp/$which"
   run "cobertura-$which" ./medir-cobertura.sh
-  if [[ -d qa-results/cobertura ]]; then
-    cp -R qa-results/cobertura "$out/cobertura-$which"
+  reports=qa-results/coverage
+  if [[ ! -d "$reports" && "$which" == base ]]; then reports=qa-results/cobertura; fi
+  if [[ -d "$reports" ]]; then
+    cp -R "$reports" "$out/coverage-$which"
   fi
 done
 cd "$tmp/pr"

@@ -16,9 +16,9 @@ O comando `akdlangc --check-editor arquivo.akdl` lê o texto da entrada padrão 
 
 ## Bibliotecas
 
-As [30 bibliotecas](bibliotecas/README.md) têm uma página cada, com contrato, limites, exemplo e todas as funções.
+As [30 bibliotecas](libraries/README.md) têm uma página cada, com contrato, limites, exemplo e todas as funções.
 
-A assinatura, a documentação e o editor vêm da mesma tabela, `bibliotecas/libs.def` ou, para as que usam componentes do sistema, `bibliotecas/libs_nativas.def`. `python3 qa/catalogo.py` atualiza `qa/catalog.json` e as páginas a partir dela, e os testes conferem a sincronia.
+A assinatura, a documentação e o editor vêm da mesma tabela, `libraries/libs.def` ou, para as que usam componentes do sistema, `libraries/libs_nativas.def`. `python3 qa/catalogo.py` atualiza `qa/catalog.json` e as páginas a partir dela, e os testes conferem a sincronia.
 
 ### Decisões
 
@@ -42,7 +42,7 @@ Regra adotada: um componente só é carregado, com `dlopen`, na primeira funçã
 | ABI | `qa/abi-nativas.c` compara constantes e estruturas com os cabeçalhos oficiais. Execução manual |
 | Atualizações de segurança | Vêm do sistema, sem recompilar o programa |
 
-A lista por biblioteca, com pacote e licença, está em [Dependências na execução](bibliotecas/README.md#dependências-na-execução).
+A lista por biblioteca, com pacote e licença, está em [Dependências na execução](libraries/README.md#dependências-na-execução).
 
 | Componente | Versão testada |
 |---|---|
@@ -61,7 +61,7 @@ O MySQL usa o mesmo cliente do MariaDB. **Um servidor MySQL da Oracle não foi t
 
 ### Testes de integração
 
-`qa/bibliotecas/servidores.py` inicia servidores reais em portas livres de `127.0.0.1`, com dados temporários e senhas sorteadas a cada execução, e os encerra no fim. Nenhum teste usa serviços públicos, e nenhuma senha vai para as evidências. Um servidor ausente reprova os casos dele, não os ignora.
+`qa/libraries/servidores.py` inicia servidores reais em portas livres de `127.0.0.1`, com dados temporários e senhas sorteadas a cada execução, e os encerra no fim. Nenhum teste usa serviços públicos, e nenhuma senha vai para as evidências. Um servidor ausente reprova os casos dele, não os ignora.
 
 Para reproduzir no Ubuntu 24.04, instale os pacotes do passo "Preparar dependências" do [workflow](../.github/workflows/qualidade.yml). O `mongod` não está no Ubuntu. Indique o caminho dele em `AKD_MONGOD`.
 

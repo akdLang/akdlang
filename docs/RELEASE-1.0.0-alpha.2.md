@@ -26,7 +26,7 @@ Run on a clean Ubuntu 24.04 amd64 installation with a normal user, using the ass
 | Run and compile hello from [installation guide](en/install.md) | Both executions print 42 |
 | Rename a copy of hello to .akd and attempt execution | Exit 2, source extension diagnostic |
 | `akdlang config set language pt-BR` | Subsequent diagnostics are Portuguese |
-| `akdlang exec /usr/share/doc/akdlang/examples/bibliotecas/akdb.akdl` | SQLite works without a separate server |
+| `akdlang exec /usr/share/doc/akdlang/examples/libraries/akdb.akdl` | SQLite works without a separate server |
 | Install the matching VSIX in VS Code | .akdl recognized; AKQUALY and multiple declarations recognized |
 | Remove, reinstall and purge | Package removed; purge removes system configuration, user configuration and projects are preserved |
 

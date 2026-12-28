@@ -1,6 +1,6 @@
 # akdLang · CORE-004 · O4 · Literais inteiros
 
-O [exemplo executável](../examples/literals.akdl) imprime `57005 13 255`. A [validação](testes/literals.md) inclui diagnósticos e testes de fronteira.
+O [exemplo executável](../examples/literals.akdl) imprime `57005 13 255`. A [validação](tests/literals.md) inclui diagnósticos e testes de fronteira.
 
 | Base | Prefixos | Dígitos | Exemplos |
 |---|---|---|---|

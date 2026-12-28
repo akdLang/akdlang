@@ -4,7 +4,7 @@
 
 ## Roadmap de entregas
 
-Bool, Byte e Char estão homologados. O responsável do projeto homologou VOID em `4d1810404007bd69318505d5aff763e702df0995`. O [PR #24](https://github.com/thiagoalanjs/akade-lang/pull/24) foi integrado à develop em [14aeb66](https://github.com/thiagoalanjs/akade-lang/commit/14aeb66ab57964e6be0c0e3b2a4b70dfdd0756f1). O [gate de integração](https://github.com/thiagoalanjs/akade-lang/actions/runs/51151989959) aprovou 6.297 verificações em 300 cenários. A árvore de arquivos é idêntica à homologada. TECH-006 permanece aberta.
+Bool, Byte e Char estão homologados. O responsável do projeto homologou Void em `4d1810404007bd69318505d5aff763e702df0995`. O [PR #24](https://github.com/thiagoalanjs/akade-lang/pull/24) foi integrado à develop em [14aeb66](https://github.com/thiagoalanjs/akade-lang/commit/14aeb66ab57964e6be0c0e3b2a4b70dfdd0756f1). O [gate de integração](https://github.com/thiagoalanjs/akade-lang/actions/runs/51151989959) aprovou 6.297 verificações em 300 cenários. A árvore de arquivos é idêntica à homologada. TECH-006 permanece aberta.
 
 NULL para File (T05) foi homologado em `cd8b36b` e integrado pelo [PR #25](https://github.com/thiagoalanjs/akade-lang/pull/25) em `bf4d3ab`. O [gate de integração](https://github.com/thiagoalanjs/akade-lang/actions/runs/51171754607) aprovou 6.343 verificações em 304 cenários na mesma árvore do merge.
 
@@ -22,7 +22,7 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 |---|---|---|---|
 | T01 | Char · `1 | Um escalar Unicode, literal com aspas simples, comparação ordinal e saída UTF-8 | Preserva Str por bytes. U+0000 pode ser impresso, mas falha ao virar Str |
 | T02 | Byte · `2 | Octeto sem sinal, construção verificada e promoção a Int | Sem redução modular, escrita direta por Scn ou armazenamento compacto |
-| T03 | VOID · `3 | Apenas retorno de função, com `ret;` ou fim do corpo | Chamada apenas como instrução, sem valor implícito |
+| T03 | Void · `3 | Apenas retorno de função, com `ret;` ou fim do corpo | Chamada apenas como instrução, sem valor implícito |
 | T04 | EMPTY · `4 | Adiar até haver domínio e consumidor definidos | Sem sentinela universal ou nova grafia reservada |
 | T05 | NULL · `5 | Consolidar exclusivamente para File | Preserva igualdade, identificadores e ciclo de vida do recurso |
 | T06 | DEFINITION · `6 | Alias transparente de tipo declarável, no arquivo | Mesma identidade, ABI, inicialização e restrições da base |
@@ -47,7 +47,7 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 
 ## 2. Byte · CORE-003-13
 
-[Contrato da entrega](CORE-003-BYTE.md) · [468 combinações exercitadas e respectivos CTs](testes/byte-matriz.tsv)
+[Contrato da entrega](CORE-003-BYTE.md) · [468 combinações exercitadas e respectivos CTs](tests/byte-matriz.tsv)
 
 1. **Sintaxe.** `Byte $VR_B = Byte(255);`. Literais decimais inteiros continuam Int.
 2. **Semântica.** Inteiro sem sinal com domínio de um octeto, sem aritmética modular implícita.
@@ -62,22 +62,22 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 11. **Exemplos.** `Int $VR_N = Byte(255) + Byte(1);` produz 256. `Byte $VR_B = 1;` falha na compilação. `Byte(Byte(255) + 1)` falha em execução.
 12. **Aceite.** Percorrer os 256 valores, comparar impressão e promoção com o inteiro de referência. Rejeitar −1 e 256, testar `-Byte(1)` igual a −1, `Byte(5) % 2` igual a 1, divisor zero, índices dentro e fora do limite, condição zero e retorno sem expressão.
 
-## 3. VOID · CORE-003-14
+## 3. Void · CORE-003-14
 
-[Implementação e exemplo](CORE-003-VOID.md) · [Casos e evidências](testes/void.md)
+[Implementação e exemplo](CORE-003-VOID.md) · [Casos e evidências](tests/void.md)
 
-1. **Sintaxe.** `VOID Fcc_AVISO() :: Psh >> "ok"; ret; ::EFcc`. Parâmetros vazios continuam escritos `()`.
+1. **Sintaxe.** `Void Fcc_AVISO() :: Psh >> "ok"; ret; ::EFcc`. Parâmetros vazios continuam escritos `()`.
 2. **Semântica.** A chamada executa efeitos e devolve o controle ao chamador. Só cabe como instrução.
 3. **Representação.** Categoria de assinatura do compilador. Nenhum slot de resultado ou metadado de valor. O registrador de retorno é irrelevante para o chamador.
 4. **Limites.** Nenhum valor possível. Vedado como variável, elemento, parâmetro, alias, retorno de Fcc_MAIN ou callback científico.
 5. **Inicialização.** Inaplicável. `ret;` e fim do corpo são saídas válidas. Não sintetizar zero.
 6. **Operadores.** Nenhum. Vedados impressão do resultado, comparação, condição e uso em expressões.
 7. **Conversões.** Nenhuma. Descartar o resultado de uma chamada historicamente permitida mantém sua semântica.
-8. **Funções.** Parâmetros normais preservam tipos e ordem. Rejeitar `ret expressão;` em VOID e `ret;` em função com valor.
+8. **Funções.** Parâmetros normais preservam tipos e ordem. Rejeitar `ret expressão;` em Void e `ret;` em função com valor.
 9. **Impacto.** Compilador verifica o contexto antes da emissão. Runtime preserva convenção de pilha, profundidade e orçamento de callbacks. Toda saída desfaz o quadro e libera suas raízes temporárias. Efeitos sobre objetos compartilhados e suas marcas persistem.
-10. **Compatibilidade.** Preservar `Int Fcc_MAIN()` e epílogos históricos. Não reinterpretar ausência de retorno antiga como VOID.
-11. **Exemplos.** `Fcc_AVISO();` imprime `ok` uma vez. `Int $VR_N = Fcc_AVISO();` e `VOID Fcc_X() :: ret 0; ::EFcc` falham na compilação.
-12. **Aceite.** Comparar saída por fim natural e retorno antecipado, comprovar que a instrução após retorno não produz efeito, rejeitar VOID como argumento e testar chamadas repetidas com temporários Str e mutações em Vector sob GC forçado.
+10. **Compatibilidade.** Preservar `Int Fcc_MAIN()` e epílogos históricos. Não reinterpretar ausência de retorno antiga como Void.
+11. **Exemplos.** `Fcc_AVISO();` imprime `ok` uma vez. `Int $VR_N = Fcc_AVISO();` e `Void Fcc_X() :: ret 0; ::EFcc` falham na compilação.
+12. **Aceite.** Comparar saída por fim natural e retorno antecipado, comprovar que a instrução após retorno não produz efeito, rejeitar Void como argumento e testar chamadas repetidas com temporários Str e mutações em Vector sob GC forçado.
 
 ## 4. EMPTY · CORE-003-15
 
@@ -87,7 +87,7 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 4. **Limites.** Nenhum valor EMPTY disponível.
 5. **Inicialização.** Cada tipo mantém o próprio padrão. Não injetar EMPTY em declarações.
 6. **Operadores.** Nenhum teste genérico de vazio. Usar predicado do domínio.
-7. **Conversões.** Nenhuma relação com `""`, `0`, `FALSE`, NULL ou VOID.
+7. **Conversões.** Nenhuma relação com `""`, `0`, `FALSE`, NULL ou Void.
 8. **Funções.** Não usar como parâmetro, retorno ou substituto de erro.
 9. **Impacto.** Compilador mantém a resolução de identificadores. Runtime e GC permanecem sem representação adicional.
 10. **Compatibilidade.** Preservar grafias válidas de identificadores e os contratos atuais de EOF, texto e recursos.
@@ -96,7 +96,7 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 
 ## 5. NULL · CORE-003-16
 
-[Contrato de uso](CORE-003-NULL.md) · [Sondagens e evidências](testes/null.md)
+[Contrato de uso](CORE-003-NULL.md) · [Sondagens e evidências](tests/null.md)
 
 1. **Sintaxe.** `File $VR_F = NULL;`. NULL é uma expressão literal com destino restrito.
 2. **Semântica.** Ausência de identificador de arquivo. Um identificador fechado pode continuar diferente de zero e ser inválido para operações.
@@ -116,14 +116,14 @@ T01 a T09 aprovadas em bloco. EMPTY e STRONG DEFINITION permanecem adiados. As e
 1. **Sintaxe.** `DEFINITION Distancia = Double;` em escopo de arquivo, após diretivas e antes das funções. Nome com inicial ASCII maiúscula seguida de letras ASCII, dígitos ou sublinhados, com distinção de caixa. Proibir colisão com tipo, palavra da linguagem, biblioteca em uso, alias ou nome de função. Preservar prefixos de funções e variáveis.
 2. **Semântica.** Segundo nome transparente para um tipo declarável. Resolver para a base antes da verificação de compatibilidade. Não produz isolamento entre unidades físicas.
 3. **Representação.** Tabela de símbolos do compilador guarda grafia, localização e tipo canônico. Código nativo usa exatamente a base.
-4. **Limites.** Lado direito restrito a tipo declarável ou alias anterior do mesmo arquivo. Sem referência futura, recursão, redefinição, forma de array, expressão, VOID, NULL ou EMPTY. Mantêm-se limites da base.
+4. **Limites.** Lado direito restrito a tipo declarável ou alias anterior do mesmo arquivo. Sem referência futura, recursão, redefinição, forma de array, expressão, Void, NULL ou EMPTY. Mantêm-se limites da base.
 5. **Inicialização.** Mesmas regras da base, inclusive valor padrão, restrições de construção e prefixos `$VR_` ou `$VT_`.
 6. **Operadores.** Exatamente os da base. Resultados seguem as regras canônicas. Não acrescentar sobrecarga.
 7. **Conversões.** Alias e base são idênticos nos dois sentidos. Dois aliases da mesma base também. Não criar construtores pelo nome do alias.
 8. **Funções.** Parâmetros e retornos usam o tipo canônico, inclusive para verificar assinatura exata de callback. Manter a grafia de entrada `Int Fcc_MAIN()`. Alias de Bool, Byte ou Char mantém obrigação de retorno. Alias histórico preserva o epílogo da base.
 9. **Impacto.** Compilador resolve uma vez e mostra nome e base em diagnóstico. Runtime, códigos de tipo, marcas e raízes do GC seguem a base, inclusive handles compartilhados e objetos avançados.
 10. **Compatibilidade.** O CORE-001 fixa DEFINITION como grafia. A transparência é a proposta desta etapa. Manter convenções de bibliotecas, escopo de arquivo e APIs existentes.
-11. **Exemplos.** Após a definição acima, `Distancia $VR_D = 2.5; Double $VR_X = $VR_D;` é válido. `DEFINITION Ciclo = Ciclo;` e `DEFINITION Nada = VOID;` falham na compilação.
+11. **Exemplos.** Após a definição acima, `Distancia $VR_D = 2.5; Double $VR_X = $VR_D;` é válido. `DEFINITION Ciclo = Ciclo;` e `DEFINITION Nada = Void;` falham na compilação.
 12. **Aceite.** Testar cadeia válida, duplicata, colisão, ordem, ciclo e referências entre arquivos sem visibilidade. Comparar diagnósticos e saídas com a base. Validar alias de Vector por mutação compartilhada, File por fechamento, Str sob estresse e Double com marca de underflow. Confirmar que alias de Bool rejeita 1.
 
 ## 7. STRONG DEFINITION · CORE-003-18
@@ -176,7 +176,7 @@ As quatro formas explícitas propostas são `Byte(Int)`, `Char(Int)`, `Int(Char)
 
 A base ocupa 330 posições. Bool adiciona 66 e leva a 396. Byte adiciona 72 e leva a 468. Char adiciona 78 e leva a 546. Esses totais são cumulativos. O conjunto de cada linha no TSV indica a primeira entrega em que a tripla existe.
 
-VOID não produz valor. EMPTY e tipos fortes ficam adiados. DEFINITION resolve para a base. Arrays legados não circulam como valores autônomos. Escritas em células, referências de saída, operadores, limites de valor, chamadas nativas e assinaturas exatas são verificações adicionais. Não multiplicar a matriz por grafias, valores, caminhos de controle ou execuções sob sanitizers.
+Void não produz valor. EMPTY e tipos fortes ficam adiados. DEFINITION resolve para a base. Arrays legados não circulam como valores autônomos. Escritas em células, referências de saída, operadores, limites de valor, chamadas nativas e assinaturas exatas são verificações adicionais. Não multiplicar a matriz por grafias, valores, caminhos de controle ou execuções sob sanitizers.
 
 ## 9. Invariantes e homologação
 
@@ -204,8 +204,8 @@ Após aprovação do conjunto, separar as entregas abaixo. Cada uma começa pelo
 1. **Bool.** Fixar os controles e a matriz histórica, introduzir o contrato aprovado, alcançar 396 combinações e verificar callbacks, índices, lógica e retornos.
 2. **Byte.** Exercitar domínio completo, promoção, erros de escrita e 468 combinações acumuladas.
 3. **Char.** Conferir validação UTF-8, saída binária, construção de Str e 546 combinações acumuladas.
-4. **VOID.** Conferir contextos, efeitos, pilha e GC. Sem nova coluna de valores.
+4. **Void.** Conferir contextos, efeitos, pilha e GC. Sem nova coluna de valores.
 5. **NULL e ausência.** Homologar a restrição a File e os controles negativos de EMPTY sem ampliar APIs.
 6. **DEFINITION.** Conferir equivalência com cada base, nomes e diagnósticos. Manter STRONG DEFINITION indisponível conforme T07.
 
-Preservar integralmente as [5.412 verificações em 262 cenários](QUALITY_GATE.md) e os 20 controles adicionais. Confrontar IDs e fontes com o catálogo antes de somar novos casos. Exigir 100% das verificações obrigatórias, zero falhas, ignorados ou regressões conhecidas. Manter GC sob estresse, ASan, UBSan, LSan, cobertura de linhas e branches, análise de qualquer redução e benchmarks comparáveis de condições, conversões e callbacks. Aplicar [CONTRIBUTING](../CONTRIBUTING.md) e [critérios de aceite](testes/aceite.md), com revisão técnica e autorização humana. Registrar por caso o ID, cenário, objetivo, pré-condições, fonte, entradas, reprodução, esperado independente, obtido, tolerância, diagnóstico, status, código automatizado, commit e evidência verificável. Não alterar expectativas para obter aprovação.
+Preservar integralmente as [5.412 verificações em 262 cenários](QUALITY_GATE.md) e os 20 controles adicionais. Confrontar IDs e fontes com o catálogo antes de somar novos casos. Exigir 100% das verificações obrigatórias, zero falhas, ignorados ou regressões conhecidas. Manter GC sob estresse, ASan, UBSan, LSan, cobertura de linhas e branches, análise de qualquer redução e benchmarks comparáveis de condições, conversões e callbacks. Aplicar [CONTRIBUTING](../CONTRIBUTING.md) e [critérios de aceite](tests/aceite.md), com revisão técnica e autorização humana. Registrar por caso o ID, cenário, objetivo, pré-condições, fonte, entradas, reprodução, esperado independente, obtido, tolerância, diagnóstico, status, código automatizado, commit e evidência verificável. Não alterar expectativas para obter aprovação.

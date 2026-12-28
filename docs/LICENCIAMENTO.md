@@ -11,7 +11,7 @@
 | GMP 6.3 | Dentro do runtime, estático e dinâmico | LGPL 3 ou posterior, ou GPL 2 ou posterior | O mesmo |
 | libstdc++ e libgcc | Dentro do `akdlangc` e, a libgcc, dos programas | GPL 3 com a exceção de biblioteca de runtime do GCC | Nenhuma sobre o programa resultante |
 
-PCRE2, OpenSSL, libcurl, SQLite, libpq, MariaDB Connector/C, libmongoc, hiredis, libpng e libjpeg-turbo **não são distribuídos**. O programa os carrega do sistema quando usa a biblioteca. A lista, com licenças, está em [Dependências na execução](bibliotecas/README.md#dependências-na-execução).
+PCRE2, OpenSSL, libcurl, SQLite, libpq, MariaDB Connector/C, libmongoc, hiredis, libpng e libjpeg-turbo **não são distribuídos**. O programa os carrega do sistema quando usa a biblioteca. A lista, com licenças, está em [Dependências na execução](libraries/README.md#dependências-na-execução).
 
 As ferramentas de build e de teste (GCC, Python, Node.js e servidores de banco) também não são distribuídas.
 

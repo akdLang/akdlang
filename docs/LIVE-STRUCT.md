@@ -1,6 +1,6 @@
 # akdLang · LIVE STRUCT
 
-O [exemplo executável](../examples/live-struct.akdl) combina compartilhamento, `NULL`, Vector e dois tipos que apontam um para o outro. A [validação](testes/live-struct.md) lista os casos por critério. O responsável aprovou as regras e o desenho do coletor em 24/12/2026. A [STRUCT](STRUCT.md) copia por valor.
+O [exemplo executável](../examples/live-struct.akdl) combina compartilhamento, `NULL`, Vector e dois tipos que apontam um para o outro. A [validação](tests/live-struct.md) lista os casos por critério. O responsável aprovou as regras e o desenho do coletor em 24/12/2026. A [STRUCT](STRUCT.md) copia por valor.
 
 ## Finalidade
 
@@ -96,7 +96,7 @@ Os textos da segunda coluna são os da proposta do responsável. A terceira colu
 | 11 | Ausência de vazamentos de memória nos testes essenciais | Contagem de objetos vivos após abandonar cada cenário |
 | 12 | Preservação integral do comportamento de STRUCT | Os 133 casos da STRUCT sem alteração, e as rejeições da STRUCT em um programa com LIVE STRUCT |
 
-A [validação](testes/live-struct.md) traz os casos e o resultado de cada critério. Campanhas extensivas de memória, estresse e desempenho ficam para a Beta.
+A [validação](tests/live-struct.md) traz os casos e o resultado de cada critério. Campanhas extensivas de memória, estresse e desempenho ficam para a Beta.
 
 ### Exemplo de memória da proposta
 

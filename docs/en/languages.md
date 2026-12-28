@@ -25,4 +25,4 @@ Texts from the operating system, databases and other libraries are shown as they
 
 ## State of the translations
 
-They were written with the help of artificial intelligence and checked automatically: all the messages exist in the seven languages, with the same parameters. **They have not been reviewed by native speakers yet**; this review is planned for the beta. Corrections are welcome in `idiomas/`: each language has one file, and `python3 idiomas/gerar.py --check` checks it.
+They were written with the help of artificial intelligence and checked automatically: all the messages exist in the seven languages, with the same parameters. **They have not been reviewed by native speakers yet**; this review is planned for the beta. Corrections are welcome in `locales/`: each language has one file, and `python3 locales/gerar.py --check` checks it.

@@ -140,7 +140,7 @@ for body, message, token in [
         ('Psh >> 1 "a";', "esperado ';'", 'a'), ('SWITCH 1 :: DEFAULT :: ::ECASE CASE 1 :: ::ECASE ::ESWITCH', 'DEFAULT deve ser unico e vir por ultimo', 'CASE'), ('SWITCH 1 :: DEFAULT :: ::ECASE DEFAULT :: ::ECASE ::ESWITCH', 'DEFAULT deve ser unico e vir por ultimo', 'DEFAULT'),
         ('SWITCH 1.5 :: ::ESWITCH', 'SWITCH requer Int ou Char, recebido Double (ENUM tambem e aceito)', '1.5'), ('SWITCH 1 :: foo ::ESWITCH', 'esperado CASE, DEFAULT ou ::ESWITCH', 'foo'),
         ('CONST Int $VR_K="a";', 'CONST exige valor literal Int', 'a'), ('CONST Int $VR_K=1.5;', 'CONST exige valor literal Int', '1.5'), ('CONST Bool $VR_K=1;', 'CONST exige valor literal Bool', '1'), ('CONST Char $VR_K="a";', 'CONST exige valor literal Char', 'a'), ("CONST Str $VR_K='a';", 'CONST exige valor literal Str', "'a'"), ('CONST Str $VR_K=1;', 'CONST exige valor literal Str', '1'), ('CONST Double $VR_K=TRUE;', 'CONST exige valor literal Double', 'TRUE'),
-        ('Psh >> Fcc_F(1);', 'funcao inexistente: Fcc_F', 'Fcc_F'), ('VOID $VR_A;', 'VOID apenas como retorno de funcao', 'VOID'), ('ENUM A :: B ::EENUM', 'ENUM antes das funcoes', 'ENUM'), ('LIVE STRUCT A :: ::ESTRUCT', 'LIVE STRUCT antes das funcoes', 'LIVE'), ('"a";', 'instrucao nao suportada', 'a'),
+        ('Psh >> Fcc_F(1);', 'funcao inexistente: Fcc_F', 'Fcc_F'), ('Void $VR_A;', 'Void apenas como retorno de funcao', 'Void'), ('ENUM A :: B ::EENUM', 'ENUM antes das funcoes', 'ENUM'), ('LIVE STRUCT A :: ::ESTRUCT', 'LIVE STRUCT antes das funcoes', 'LIVE'), ('"a";', 'instrucao nao suportada', 'a'),
         ('CONST Int $VR_K=1+1;', 'CONST exige valor literal, sem expressao', '1'),
         ('$VR_F(1);', 'variavel nao declarada: $VR_F', '$VR_F'),
         ('Int $VR_A=1; $VR_A(1);', 'atribuicao esperada', '('),
@@ -403,7 +403,7 @@ group('polimorfismo com varios erros')
 # The statement with an error is the first to create the object, so the labels
 # of the descriptor and of its table go away with it.
 VIRTUAL = 'CLASS A :: PUBLIC VIRT Int Fcc_V() :: ret 1; ::EFcc ::ECLASS\n'
-CONSUMER = '\nVOID Fcc_U(Str $VR_S, A $VR_A) :: ::EFcc'
+CONSUMER = '\nVoid Fcc_U(Str $VR_S, A $VR_A) :: ::EFcc'
 for mode in ('--check-all', '--check-editor'):
     several(main('Int $VR_X=NEW A();\nPsh >> "a";', before=VIRTUAL), (3, 'tipos incompativeis: esperado Int, recebido A'), mode=mode)
 several(main('Psh >> "a";\nInt $VR_X=NEW A();', before=VIRTUAL), (4, 'tipos incompativeis: esperado Int, recebido A'))

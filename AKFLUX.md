@@ -76,9 +76,9 @@ Os intervalos interquartis dos dois integradores se sobrepõem para um milhão d
 
 ## Aninhamento com AKSOLVER
 
-Cada amostra de derivação ou integração inicia com FE_UNDERFLOW limpo. O runtime preserva os indicadores do chamador ao retornar do método. Uma amostra interna com underflow descartado não invalida o zero matemático devolvido por um callback externo de AKSOLVER. AKFLUX mantém sua política de validação de valores finitos e de faixa do resultado. Veja [testes de isolamento e medições](docs/testes/bug002.md).
+Cada amostra de derivação ou integração inicia com FE_UNDERFLOW limpo. O runtime preserva os indicadores do chamador ao retornar do método. Uma amostra interna com underflow descartado não invalida o zero matemático devolvido por um callback externo de AKSOLVER. AKFLUX mantém sua política de validação de valores finitos e de faixa do resultado. Veja [testes de isolamento e medições](docs/tests/bug002.md).
 
-Dentro de um callback de AKSOLVER, cada operação monitorada pode marcar um resultado com FE_UNDERFLOW. A AKFLUX acumula as marcas recebidas, inclusive em amostras não nulas. Também verifica o arredondamento final para Double e conserva a verificação histórica de zero com FE_UNDERFLOW. O resultado leva uma marca auxiliar até o consumidor. Descartar o resultado no código akdLang elimina essa dependência. Uma perda descartada dentro da própria amostra ainda pode marcar um zero devolvido por ela. Na ABI C antiga, uma chamada aninhada suspeita termina com código 2 por não haver canal para acompanhar o uso do resultado. A chamada isolada mantém o comportamento anterior. Consulte [BUG-AKSOLVER-003](docs/testes/bug003.md) e [perdas intermediárias](docs/testes/bug003-origem.md).
+Dentro de um callback de AKSOLVER, cada operação monitorada pode marcar um resultado com FE_UNDERFLOW. A AKFLUX acumula as marcas recebidas, inclusive em amostras não nulas. Também verifica o arredondamento final para Double e conserva a verificação histórica de zero com FE_UNDERFLOW. O resultado leva uma marca auxiliar até o consumidor. Descartar o resultado no código akdLang elimina essa dependência. Uma perda descartada dentro da própria amostra ainda pode marcar um zero devolvido por ela. Na ABI C antiga, uma chamada aninhada suspeita termina com código 2 por não haver canal para acompanhar o uso do resultado. A chamada isolada mantém o comportamento anterior. Consulte [BUG-AKSOLVER-003](docs/tests/bug003.md) e [perdas intermediárias](docs/tests/bug003-origem.md).
 
 ## Interpolação linear
 
@@ -92,11 +92,11 @@ Um zero exato e um subnormal exato são aceitos. Para |resultado arredondado| �
 
 A busca binária custa O(log n), a validação custa O(n) e o espaço auxiliar é constante. Dentro de callbacks também pode haver busca nos mapas de marcas do GC. O método aproxima uma curva por segmentos. Para uma função duas vezes continuamente diferenciável, o erro de aproximação em um intervalo de largura h é limitado por h² max|f″|/8, além do arredondamento. Não há garantia universal de arredondamento correto.
 
-[Casos, medições e comandos de reprodução](docs/testes/interplin.md)
+[Casos, medições e comandos de reprodução](docs/tests/interplin.md)
 
 ### Ordem em consultas adjacentes
 
-No mesmo segmento, consultas crescentes admitem resultados iguais por arredondamento, mas devem preservar a direção das ordenadas. Se a aproximação em precisão estendida estiver próxima do ponto médio entre dois valores Double, o núcleo compara a reta com esse ponto médio por meio do resíduo exato. Em empate, escolhe o significando par. O teste de perda na fronteira subnormal usa o valor final. Veja a [regressão de monotonicidade](docs/testes/monotonia.md).
+No mesmo segmento, consultas crescentes admitem resultados iguais por arredondamento, mas devem preservar a direção das ordenadas. Se a aproximação em precisão estendida estiver próxima do ponto médio entre dois valores Double, o núcleo compara a reta com esse ponto médio por meio do resíduo exato. Em empate, escolhe o significando par. O teste de perda na fronteira subnormal usa o valor final. Veja a [regressão de monotonicidade](docs/tests/monotonia.md).
 
 ## Interpolação polinomial de Lagrange
 
@@ -107,6 +107,6 @@ No mesmo segmento, consultas crescentes admitem resultados iguais por arredondam
 - Fora dos nós, a segunda fórmula baricêntrica usa `t_i = 1 / ((XQ − X_i) ∏_{j≠i}(X_i − X_j))` e `P = Σ(t_i Y_i) / Σt_i`. O runtime separa expoentes binários, usa escala comum, precisão binária de 113 bits e somas compensadas.
 - Se o denominador for incerto, a faixa de erro permitir arredondamentos distintos, a escala for excessiva ou o resultado se aproximar dos limites numéricos, a avaliação passa à base de Lagrange racional exata sobre os dados Double. O runtime compara o valor com o ponto médio exato entre vizinhos, desempata pelo significando par e restaura o sinal. Magnitude acima de DBL_MAX ou orçamento racional insuficiente gera diagnóstico.
 - Zeros exatos e subnormais exatos são válidos. Na recuperação, um arredondamento inexato com magnitude final até DBL_MIN marca perda numérica. Fora de instrumentação gera erro de underflow. Em callbacks a marca acompanha o resultado. Em um nó apenas a ordenada selecionada contribui, fora dele todas contribuem, inclusive em tabelas constantes. Eixo e consulta participam do controle. Os vetores são somente leitura.
-- Cada consulta custa O(n²) operações e O(n) espaço auxiliar, sem cache. Nós e tabelas constantes exigem O(n) de validação. O custo das operações racionais varia com o número de bits. Consulte [limites e medições](docs/testes/lagrange.md).
+- Cada consulta custa O(n²) operações e O(n) espaço auxiliar, sem cache. Nós e tabelas constantes exigem O(n) de validação. O custo das operações racionais varia com o número de bits. Consulte [limites e medições](docs/tests/lagrange.md).
 
 Um polinômio global pode ultrapassar os valores fornecidos. Nós equidistantes em grau alto podem produzir oscilações enormes nas bordas (fenômeno de Runge). Quando puder escolher a malha, considere nós de Chebyshev–Lobatto. A recuperação de precisão não elimina o mau condicionamento nem recupera informações perdidas nos dados originais.

@@ -10,7 +10,7 @@
 - [Alpha.2 candidate release notes](../RELEASE-1.0.0-alpha.2.md)
 - [First steps](first-steps.md): your first program, functions, vectors and matrices
 - [Language reference](language.md): types, operators, flow control, modules, structures and memory
-- [Examples](../../examples/README.md) and [nine applications](../../aplicacoes/README.md)
+- [Examples](../../examples/README.md) and [nine applications](../../applications/README.md)
 
 ## Reference and tools
 
@@ -18,7 +18,7 @@
 - [Standard library API](libraries.md): 31 libraries, 638 functions
 - [Debugging and VS Code](debugging.md)
 - [Errors and messages](errors.md) and [message languages](languages.md)
-- [Quality and testing](../../QA.md), including [AKQUALY](../bibliotecas/AKQUALY.md)
+- [Quality and testing](../../QA.md), including [AKQUALY](../libraries/AKQUALY.md)
 
 ## Distribution and limitations
 

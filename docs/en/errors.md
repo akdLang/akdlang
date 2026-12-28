@@ -33,7 +33,7 @@ The extension groups the compilation errors under these codes.
 | AKD312 | Semantics | Declare ENUM before the functions, with names that are unique in the file. The values only compare with == and != inside the same ENUM. |
 | AKD313 | Semantics | Declare STRUCT before the functions, with fields Type $VR_NAME; of types already declared. Read, compare and print the fields, not the whole structure. Only LIVE STRUCT accepts ==, NULL, a field of its own type, Matrix and Vector. |
 | AKD314 | Syntax | Use ASSERT condition; or ASSERT condition, "message";. The message is a literal text in double quotes, without variables or expressions. |
-| AKD315 | Semantics | Write REF in the parameter and in the call: VOID Fcc_F(REF Int $VR_X) and Fcc_F(REF $VR_A). The argument is a variable, a field or an array element, not an expression. A whole array is already shared, without REF. |
+| AKD315 | Semantics | Write REF in the parameter and in the call: Void Fcc_F(REF Int $VR_X) and Fcc_F(REF $VR_A). The argument is a variable, a field or an array element, not an expression. A whole array is already shared, without REF. |
 | AKD316 | Semantics | Declare FBACK Type Name(parameters); before the functions and use Name only in a parameter. Pass the name of a function with the same signature, without quotes or parentheses. The parameter can only be called or passed on. |
 | AKD317 | Modules | The path is relative to the folder of this file. Use IMPORT for ordinary source and IMPORT_LIB for a file with LIB. Each file imports directly what it uses, without cycles or repeated names. |
 | AKD318 | Semantics | Declare CLASS members with PUBLIC, PRIVATE or PROTECTED. Constructors require PUBLIC. Check the declaring class and use a public method for external access. |
@@ -70,7 +70,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C023 | {0} is in {1}; import "{2}" |
 | C024 | {0} is in {1}; import it with IMPORT_LIB "{2}" |
 | C025 | REF is only allowed in a parameter and in its argument |
-| C026 | VOID is only allowed as a function result |
+| C026 | Void is only allowed as a function result |
 | C027 | type expected |
 | C028 | FBACK is only allowed as a parameter type |
 | C029 | invalid or reserved {0} name: {1} |
@@ -136,7 +136,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C089 | invalid decimal |
 | C090 | integer out of range |
 | C091 | invalid integer |
-| C092 | a VOID call has no value: use it as a statement |
+| C092 | a Void call has no value: use it as a statement |
 | C093 | READLINE requires a Str variable |
 | C094 | no such function: {0} |
 | C095 | no such function: {0}; import CALL_LIB {1}; |
@@ -181,8 +181,8 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C134 | Psh does not print a STRUCT: {0} |
 | C135 | Psh does not print an ENUM: {0} |
 | C136 | Scn requires a numeric or Char variable |
-| C137 | ret in VOID takes only ';' |
-| C138 | ret without a value requires a VOID function |
+| C137 | ret in Void takes only ';' |
+| C138 | ret without a value requires a Void function |
 | C139 | unsupported statement |
 | C140 | CONST is only allowed inside a function |
 | C141 | REF does not apply to FBACK |

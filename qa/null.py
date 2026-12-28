@@ -38,7 +38,7 @@ Fcc_CLOSE($VR_A); Fcc_CLOSE($VR_C);''', str(int(result)))
  $VR_H=Fcc_OPEN("fixture","r"); Fcc_CLOSE($VR_H);
 ::EFOR''', '111')
     check(302, 'void-parameter', opened+'Fcc_CLEAR(NULL); Fcc_CLEAR($VR_F); Psh >> Fcc_READ($VR_G); Fcc_CLOSE($VR_F);',
-          '1101abc', 'VOID Fcc_CLEAR(File $VR_X) :: Psh >> ($VR_X==NULL); $VR_X=NULL; Psh >> ($VR_X==NULL); ::EFcc')
+          '1101abc', 'Void Fcc_CLEAR(File $VR_X) :: Psh >> ($VR_X==NULL); $VR_X=NULL; Psh >> ($VR_X==NULL); ::EFcc')
 
     # CT-0363 already rejects READ after CLOSE through another alias.
     for fn in ('READ', 'CLOSE', 'EOF', 'WRITE', 'READLINE'):

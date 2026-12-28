@@ -1,6 +1,6 @@
 # Classes and instance callbacks
 
-Use [the example](../../examples/poo/callback.akdl) to call an instance
+Use [the example](../../examples/oop/callback.akdl) to call an instance
 method through a typed function parameter. It prints 42.
 
 Declare a class with `CLASS` and `::ECLASS`, create an instance with
@@ -17,5 +17,5 @@ alive until the enclosing call returns. The parameter cannot escape
 into a field or a return value. Static methods and standalone functions
 remain valid. Overloads differ by argument count.
 
-See the [SQLite application](../../examples/poo/cadastro.akdl) and
+See the [SQLite application](../../examples/oop/cadastro.akdl) and
 [performance and GC measurements](../POO-15-18.md).

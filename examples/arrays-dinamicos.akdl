@@ -1,5 +1,5 @@
 // Leia a quantidade de notas e as notas. Exemplo de entrada: 3 7 8.5 10
-VOID Fcc_LER(Double $VR_NOTAS[]) ::
+Void Fcc_LER(Double $VR_NOTAS[]) ::
     Int $VR_I;
     FOR $VR_I = 0; $VR_I < Fcc_LEN($VR_NOTAS); $VR_I++ ::
         Scn << $VR_NOTAS[$VR_I];
@@ -16,7 +16,7 @@ Double Fcc_MEDIA(Double $VR_NOTAS[]) ::
 ::EFcc
 
 // Fcc_LEN devolve o total, por isso as dimensoes vao como parametros.
-VOID Fcc_TABUADA(Int $VR_T[][], Int $VR_LINHAS, Int $VR_COLUNAS) ::
+Void Fcc_TABUADA(Int $VR_T[][], Int $VR_LINHAS, Int $VR_COLUNAS) ::
     Int $VR_I;
     Int $VR_J;
     FOR $VR_I = 0; $VR_I < $VR_LINHAS; $VR_I++ ::

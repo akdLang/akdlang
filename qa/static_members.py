@@ -18,4 +18,4 @@ def register(case):
     test('imutavel','A.$VR_PASSO=7;',error='CONST nao pode ser alterada')
     test('sem-this','',error='this',header=head.replace('ret A.$VR_X;','ret this.$VR_N;'))
     test('raiz','A.Fcc_INIT(); A $VR_L=NEW A(); A $VR_B=A.$VR_INST; Psh >> $VR_B.$VR_N;','8',
-         header=head.replace('::ECLASS','PUBLIC STATIC VOID Fcc_INIT() :: A $VR_X=NEW A(); $VR_X.$VR_N=8; A.$VR_INST=$VR_X; ::EFcc ::ECLASS'))
+         header=head.replace('::ECLASS','PUBLIC STATIC Void Fcc_INIT() :: A $VR_X=NEW A(); $VR_X.$VR_N=8; A.$VR_INST=$VR_X; ::EFcc ::ECLASS'))

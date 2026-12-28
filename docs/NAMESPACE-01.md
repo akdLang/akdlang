@@ -41,7 +41,7 @@ Expected output: 15 and 50 on separate lines.
   names. `Fcc_MAIN` remains global.
 * Source libraries imported with `IMPORT_LIB` keep existing module visibility:
   a qualified name does not bypass the direct-import requirement. Ordinary
-  functions, recursion, VOID calls, REF parameters, FBACK and native-library
+  functions, recursion, Void calls, REF parameters, FBACK and native-library
   numerical callback arguments use the same resolution rules.
 * Existing programs without namespaces keep their original grammar and lookup.
 * This stage does not declare classes, structures, enums, aliases, constants,
