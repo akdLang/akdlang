@@ -1,5 +1,5 @@
 """Sprint 07: REF parameters.
-Expected values are derived from docs/SPRINT-07.md, not from the output."""
+Expected values are derived from docs/archive/technical/SPRINT-07.md, not from the output."""
 
 
 def register(case):

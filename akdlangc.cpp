@@ -6,9 +6,9 @@
 #include <cstdint>
 #include "runtime_blob.h"
 #include "char_utf8.h"
-#include "versao.h"
-#include "idioma.h"
-#include "idiomas/compilador-mensagens.h"
+#include "version.h"
+#include "language.h"
+#include "localization/compilador-mensagens.h"
 #include <cctype>
 #include <cstdint>
 #include <cstring>
@@ -52,7 +52,7 @@ struct Native {
  set<string> exported;
  map<string,int> used; // function and its position in ak_native_functions
 };
-// A function of the libraries in bibliotecas/. args has one letter per
+// A function of the libraries in libraries/. args has one letter per
 // argument and ret one for the result, explained in libs.def.
 struct LibraryFunction { const char *lib,*name,*ret,*args; int index; bool native; };
 static const vector<LibraryFunction>& libraryTable(){
@@ -61,9 +61,9 @@ static const vector<LibraryFunction>& libraryTable(){
   int at=0;
 #define AK(lib,name,function,ret,args,...) all.push_back({#lib,"Fcc_" #name,ret,args,at++,native});
   bool native=false;
-#include "bibliotecas/libs.def"
+#include "libraries/libs.def"
   native=true;at=0;
-#include "bibliotecas/libs_nativas.def"
+#include "libraries/libs_nativas.def"
 #undef AK
   return all;
  }();
@@ -233,7 +233,7 @@ struct Compiler: Libraries {
  static const vector<OpaqueType>& opaqueTypes(){
   static const vector<OpaqueType> types={
 #define OBJETO(name,letter,libs) {#name,libs,letter},
-#include "bibliotecas/tipos.def"
+#include "libraries/tipos.def"
 #undef OBJETO
   };
   return types;

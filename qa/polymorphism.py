@@ -1,5 +1,5 @@
 """Virtual methods, abstract classes and dynamic dispatch (POO-06).
-Expected values are derived from docs/POO-06.md, not from the compiler output.
+Expected values are derived from docs/archive/technical/POO-06.md, not from the compiler output.
   polymorphism.py FOLDER   writes the programs of one file, for the simulated failures"""
 from pathlib import Path
 import random

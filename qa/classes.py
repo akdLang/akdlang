@@ -1,5 +1,5 @@
 """CLASS with PUBLIC attributes (POO-01). The cases that POO-02 changed keep
-their names, and docs/testes/poo-02.md lists them. Expected values are derived from the
+their names, and docs/testing/poo-02.md lists them. Expected values are derived from the
 approved rules, not from the compiler output.
   classes.py FOLDER   writes the programs of one file, for the simulated failures"""
 from pathlib import Path

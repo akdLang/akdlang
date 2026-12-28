@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coverage of each source file, from the objects of medir-cobertura.sh.
+"""Coverage of each source file, from the objects of measure-coverage.sh.
   cobertura-arquivos.py FOLDER   FOLDER has runtime.o, runtime_native.o and akdlangc.o
 It only reads the counters. The first column of branches is the total of gcov
 and the second leaves out those that gcov marks as throw, which exist only in

@@ -1,4 +1,4 @@
-name: Qualidade da akdLang
+name: akdLang Quality
 on:
   pull_request:
     branches: [develop, main]
@@ -20,17 +20,17 @@ jobs:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      - name: Obter a revisão de integração
+      - name: Check out the integration revision
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
           fetch-depth: 2
-      - name: Preparar dependências
+      - name: Install dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential binutils libgmp-dev python3
           node --version
-      - name: Preparar componentes e servidores de teste
+      - name: Install test components and servers
         # Versões do Ubuntu 24.04. O mongod não está nele e vem da imagem oficial 8.0.40.
         env:
           DEBIAN_FRONTEND: noninteractive
@@ -44,14 +44,14 @@ jobs:
           docker rm "$id"
           "$RUNNER_TEMP/mongod" --version
           echo "AKD_MONGOD=$RUNNER_TEMP/mongod" >> "$GITHUB_ENV"
-      - name: Executar a campanha e comparar com a base
+      - name: Run quality campaign and compare to base
         run: bash .github/qa/executar.sh "$BASE_SHA" "$RUNNER_TEMP/evidencias"
-      - name: Calcular integridade
+      - name: Compute artifact checksums
         if: always()
         run: |
           cd "$RUNNER_TEMP/evidencias"
           find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
-      - name: Preservar evidências mesmo em caso de falha
+      - name: Preserve evidence even on failure
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -68,17 +68,17 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - name: Preparar compilação e empacotamento
+      - name: Install build and packaging tools
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential binutils libgmp-dev python3 debhelper po-debconf fakeroot
-      - name: Construir pacote e validar instalação limpa
+      - name: Build package and validate clean installation
         shell: bash
         run: |
           set -euo pipefail
           evidence="$RUNNER_TEMP/package-evidence"
           mkdir -p "$evidence"
-          ./empacotar.sh 2>&1 | tee "$evidence/package-build.log"
+          ./package.sh 2>&1 | tee "$evidence/package-build.log"
           version="$(dpkg-parsechangelog -S Version)"
           deb="dist/akdlang_${version}_amd64.deb"
           dpkg-deb -x "$deb" "$RUNNER_TEMP/package-extracted"
@@ -86,7 +86,7 @@ jobs:
           "$evidence/akdlangc" --version | tee "$evidence/version.txt"
           sha256sum "$evidence/akdlangc" "$deb" | tee "$evidence/SHA256SUMS"
           AKDLANG_PACKAGE_EVIDENCE="$evidence" sh qa/test-pacote.sh "$deb" 2>&1 | tee "$evidence/package-tests.log"
-      - name: Preservar binário e evidências
+      - name: Preserve binary and evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -94,7 +94,7 @@ jobs:
           path: ${{ runner.temp }}/package-evidence/
           if-no-files-found: error
           retention-days: 90
-      - name: Preparar arquivos da release candidata
+      - name: Prepare release candidate files
         shell: bash
         run: |
           set -euo pipefail
@@ -103,7 +103,7 @@ jobs:
           version="$(dpkg-parsechangelog -S Version)"
           deb="dist/akdlang_${version}_amd64.deb"
           cp "$deb" "$candidate/akdlang_${version/\~/-}_amd64.deb"
-          ./extensao/empacotar.sh
+          ./vscode/package.sh
           vsix=(dist/akdlang-*.vsix)
           test "${#vsix[@]}" -eq 1
           test -f "${vsix[0]}"
@@ -121,7 +121,7 @@ jobs:
           printf '%s\n' "$GITHUB_SHA" > SOURCE_COMMIT
           sha256sum *.deb *.vsix > SHA256SUMS
           sha256sum -c SHA256SUMS
-      - name: Disponibilizar candidata para homologação
+      - name: Upload candidate for acceptance
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: release-candidate-${{ github.sha }}-${{ github.run_attempt }}

@@ -1,6 +1,6 @@
 # Libraries
 
-31 libraries, 638 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
+31 libraries, 638 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. Each detailed library page explains its contract, assumptions and limits.
 
 - [AKMATH](#akmath): Mathematics
 - [AKFILE](#akfile): Files and folders
@@ -36,7 +36,7 @@
 
 ## AKMATH
 
-Mathematics. [Contract and limits](../bibliotecas/AKMATH.md) (in Portuguese).
+Mathematics. [Contract and limits](../libraries/AKMATH.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -62,7 +62,7 @@ Mathematics. [Contract and limits](../bibliotecas/AKMATH.md) (in Portuguese).
 
 ## AKFILE
 
-Files and folders. [Contract and limits](../bibliotecas/AKFILE.md) (in Portuguese).
+Files and folders. [Contract and limits](../libraries/AKFILE.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -97,7 +97,7 @@ Files and folders. [Contract and limits](../bibliotecas/AKFILE.md) (in Portugues
 
 ## AKTRIX
 
-Matrices and vectors. [Contract and limits](../bibliotecas/AKTRIX.md) (in Portuguese).
+Matrices and vectors. [Contract and limits](../libraries/AKTRIX.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -119,7 +119,7 @@ Matrices and vectors. [Contract and limits](../bibliotecas/AKTRIX.md) (in Portug
 
 ## AKSOLVER
 
-Linear systems and roots. [Contract and limits](../bibliotecas/AKSOLVER.md) (in Portuguese).
+Linear systems and roots. [Contract and limits](../libraries/AKSOLVER.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -138,7 +138,7 @@ Linear systems and roots. [Contract and limits](../bibliotecas/AKSOLVER.md) (in 
 
 ## AKSTAT
 
-Statistics. [Contract and limits](../bibliotecas/AKSTAT.md) (in Portuguese).
+Statistics. [Contract and limits](../libraries/AKSTAT.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -162,7 +162,7 @@ Statistics. [Contract and limits](../bibliotecas/AKSTAT.md) (in Portuguese).
 
 ## AKRAND
 
-Random numbers. [Contract and limits](../bibliotecas/AKRAND.md) (in Portuguese).
+Random numbers. [Contract and limits](../libraries/AKRAND.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -175,7 +175,7 @@ Random numbers. [Contract and limits](../bibliotecas/AKRAND.md) (in Portuguese).
 
 ## AKPROB
 
-Probability. [Contract and limits](../bibliotecas/AKPROB.md) (in Portuguese).
+Probability. [Contract and limits](../libraries/AKPROB.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -188,7 +188,7 @@ Probability. [Contract and limits](../bibliotecas/AKPROB.md) (in Portuguese).
 
 ## AKCOMPLEX
 
-Complex numbers. [Contract and limits](../bibliotecas/AKCOMPLEX.md) (in Portuguese).
+Complex numbers. [Contract and limits](../libraries/AKCOMPLEX.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -211,7 +211,7 @@ Complex numbers. [Contract and limits](../bibliotecas/AKCOMPLEX.md) (in Portugue
 
 ## AKMAG
 
-Exact numbers of any size. [Contract and limits](../bibliotecas/AKMAG.md) (in Portuguese).
+Exact numbers of any size. [Contract and limits](../libraries/AKMAG.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -238,7 +238,7 @@ Exact numbers of any size. [Contract and limits](../bibliotecas/AKMAG.md) (in Po
 
 ## AKFLUX
 
-Interpolation, derivatives and integrals. [Contract and limits](../bibliotecas/AKFLUX.md) (in Portuguese).
+Interpolation, derivatives and integrals. [Contract and limits](../libraries/AKFLUX.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -250,7 +250,7 @@ Interpolation, derivatives and integrals. [Contract and limits](../bibliotecas/A
 
 ## AKSTR
 
-Texts and lists of texts. [Contract and limits](../bibliotecas/AKSTR.md) (in Portuguese).
+Texts and lists of texts. [Contract and limits](../libraries/AKSTR.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -285,7 +285,7 @@ Texts and lists of texts. [Contract and limits](../bibliotecas/AKSTR.md) (in Por
 
 ## AKCONVERT
 
-Conversions. [Contract and limits](../bibliotecas/AKCONVERT.md) (in Portuguese).
+Conversions. [Contract and limits](../libraries/AKCONVERT.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -311,7 +311,7 @@ Conversions. [Contract and limits](../bibliotecas/AKCONVERT.md) (in Portuguese).
 
 ## AKFORMAT
 
-Formatting. [Contract and limits](../bibliotecas/AKFORMAT.md) (in Portuguese).
+Formatting. [Contract and limits](../libraries/AKFORMAT.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -328,7 +328,7 @@ Formatting. [Contract and limits](../bibliotecas/AKFORMAT.md) (in Portuguese).
 
 ## AKTIME
 
-Dates and time. [Contract and limits](../bibliotecas/AKTIME.md) (in Portuguese).
+Dates and time. [Contract and limits](../libraries/AKTIME.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -353,7 +353,7 @@ Dates and time. [Contract and limits](../bibliotecas/AKTIME.md) (in Portuguese).
 
 ## AKJSON
 
-JSON. [Contract and limits](../bibliotecas/AKJSON.md) (in Portuguese).
+JSON. [Contract and limits](../libraries/AKJSON.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -392,7 +392,7 @@ JSON. [Contract and limits](../bibliotecas/AKJSON.md) (in Portuguese).
 
 ## AKCSV
 
-CSV tables. [Contract and limits](../bibliotecas/AKCSV.md) (in Portuguese).
+CSV tables. [Contract and limits](../libraries/AKCSV.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -416,7 +416,7 @@ CSV tables. [Contract and limits](../bibliotecas/AKCSV.md) (in Portuguese).
 
 ## AKSYS
 
-Operating system. [Contract and limits](../bibliotecas/AKSYS.md) (in Portuguese).
+Operating system. [Contract and limits](../libraries/AKSYS.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -447,7 +447,7 @@ Operating system. [Contract and limits](../bibliotecas/AKSYS.md) (in Portuguese)
 
 ## AKGEOMATH
 
-Geometry. [Contract and limits](../bibliotecas/AKGEOMATH.md) (in Portuguese).
+Geometry. [Contract and limits](../libraries/AKGEOMATH.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -512,7 +512,7 @@ Geometry. [Contract and limits](../bibliotecas/AKGEOMATH.md) (in Portuguese).
 
 ## AKUNIT
 
-Units of measurement. [Contract and limits](../bibliotecas/AKUNIT.md) (in Portuguese).
+Units of measurement. [Contract and limits](../libraries/AKUNIT.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -525,7 +525,7 @@ Units of measurement. [Contract and limits](../bibliotecas/AKUNIT.md) (in Portug
 
 ## AKPHYS
 
-Physics. [Contract and limits](../bibliotecas/AKPHYS.md) (in Portuguese).
+Physics. [Contract and limits](../libraries/AKPHYS.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -591,7 +591,7 @@ Physics. [Contract and limits](../bibliotecas/AKPHYS.md) (in Portuguese).
 
 ## AKASTRO
 
-Astronomy. [Contract and limits](../bibliotecas/AKASTRO.md) (in Portuguese).
+Astronomy. [Contract and limits](../libraries/AKASTRO.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -635,7 +635,7 @@ Astronomy. [Contract and limits](../bibliotecas/AKASTRO.md) (in Portuguese).
 
 ## AKOPT
 
-Optimization. [Contract and limits](../bibliotecas/AKOPT.md) (in Portuguese).
+Optimization. [Contract and limits](../libraries/AKOPT.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -654,7 +654,7 @@ Optimization. [Contract and limits](../bibliotecas/AKOPT.md) (in Portuguese).
 
 ## AKODE
 
-Differential equations. [Contract and limits](../bibliotecas/AKODE.md) (in Portuguese).
+Differential equations. [Contract and limits](../libraries/AKODE.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -671,7 +671,7 @@ Differential equations. [Contract and limits](../bibliotecas/AKODE.md) (in Portu
 
 ## AKFFT
 
-Fourier transform. [Contract and limits](../bibliotecas/AKFFT.md) (in Portuguese).
+Fourier transform. [Contract and limits](../libraries/AKFFT.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -690,7 +690,7 @@ Fourier transform. [Contract and limits](../bibliotecas/AKFFT.md) (in Portuguese
 
 ## AKSIGNAL
 
-Signals and filters. [Contract and limits](../bibliotecas/AKSIGNAL.md) (in Portuguese).
+Signals and filters. [Contract and limits](../libraries/AKSIGNAL.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -723,7 +723,7 @@ Signals and filters. [Contract and limits](../bibliotecas/AKSIGNAL.md) (in Portu
 
 ## AKPIXEL
 
-Images. [Contract and limits](../bibliotecas/AKPIXEL.md) (in Portuguese).
+Images. [Contract and limits](../libraries/AKPIXEL.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -760,7 +760,7 @@ Images. [Contract and limits](../bibliotecas/AKPIXEL.md) (in Portuguese).
 
 ## AKQUALY
 
-Testing and quality reports. [Contract and limits](../bibliotecas/AKQUALY.md) (in Portuguese).
+Testing and quality reports. [Contract and limits](../libraries/AKQUALY.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -789,7 +789,7 @@ Testing and quality reports. [Contract and limits](../bibliotecas/AKQUALY.md) (i
 
 ## AKREGEX
 
-Regular expressions. [Contract and limits](../bibliotecas/AKREGEX.md) (in Portuguese).
+Regular expressions. [Contract and limits](../libraries/AKREGEX.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -804,7 +804,7 @@ Regular expressions. [Contract and limits](../bibliotecas/AKREGEX.md) (in Portug
 
 ## AKCRYPTO
 
-Cryptography. [Contract and limits](../bibliotecas/AKCRYPTO.md) (in Portuguese).
+Cryptography. [Contract and limits](../libraries/AKCRYPTO.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -826,7 +826,7 @@ Cryptography. [Contract and limits](../bibliotecas/AKCRYPTO.md) (in Portuguese).
 
 ## AKDB
 
-Databases. [Contract and limits](../bibliotecas/AKDB.md) (in Portuguese).
+Databases. [Contract and limits](../libraries/AKDB.md).
 
 | Function | Returns | Description |
 |---|---|---|
@@ -852,7 +852,7 @@ Databases. [Contract and limits](../bibliotecas/AKDB.md) (in Portuguese).
 
 ## AKNET
 
-Network and HTTP. [Contract and limits](../bibliotecas/AKNET.md) (in Portuguese).
+Network and HTTP. [Contract and limits](../libraries/AKNET.md).
 
 | Function | Returns | Description |
 |---|---|---|

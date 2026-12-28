@@ -8,7 +8,9 @@ The published version is an alpha pre-release. The project is in beta testing; d
 
 **Language**
 
-- Every attribute and method is public. There is [no `PRIVATE`, interface or method overloading yet](language.md#classes), and no arrays of objects.
+- [Object-oriented programming](objects.md) supports single inheritance, interfaces, access modifiers and fixed-size arrays of references. No multiple class inheritance, interface inheritance/default bodies, type-based overloading, array fields, resizable collections, escaping bound callbacks or runtime reflection. Constructors are public.
+- [Namespaces](language.md#namespaces) currently group functions only, not types or compiled-library exports.
+- Object and LIVE STRUCT storage shares a 64 MiB limit; resources require explicit closure.
 
 **Platform**
 

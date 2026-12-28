@@ -28,7 +28,7 @@ def matrix():
     helpers = runpy.run_path(str(ROOT/'qa/bool.py'))
     values = dict(helpers['VALUES'],Byte='Byte(65)',Char="'A'")
     var = helpers['var']
-    with (ROOT/'docs/CORE-003-MATRIZ.tsv').open() as f:
+    with (ROOT/'docs/archive/technical/CORE-003-MATRIX.tsv').open() as f:
         rows = [r for r in csv.DictReader(f,delimiter='\t') if r['Conjunto']=='Char']
     assert len(rows)==78
     for row in rows:

@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 out, base = map(Path, sys.argv[1:])
-docs = Path("docs/testes")
+docs = Path("docs/testing")
 proof = docs / "evidencias"
 minimum = {"regressao": 40, "ampliada": 2330, "memoria": 38, "editor": 69, "sanitizers": 9}
 
@@ -55,6 +55,9 @@ def validate_catalog():
         counts[log] += 1
     require(sum(map(len, pages.values())) == len(cases) and len(pages) >= 137, "Catálogo incompleto")
     old = base / table
+    if not old.exists():
+        old = base / "docs/testes/evidencias/rastreabilidade.tsv"
+    require(old.exists(), "Baseline traceability catalog missing")
     if old.exists():
         for row in csv.DictReader(read(old).splitlines(), delimiter="\t"):
             require(row["CT"] in cases and cases[row["CT"]][0] == row["CEN"],
@@ -116,7 +119,7 @@ counts, cases = validate_catalog()
 validate_results(counts, cases)
 changes = read(out / "alteracoes.txt").splitlines()
 if drops:
-    require(any(p.startswith("docs/testes/cobertura/") and p.endswith(".md") and
+    require(any(p.startswith("docs/testing/cobertura/") and p.endswith(".md") and
                 Path(p).is_file() and all(k in read(Path(p)) for k in drops) for p in changes),
             "Queda de cobertura sem investigação registrada: "+str(drops))
     print("Revisão técnica da justificativa obrigatória:", drops)

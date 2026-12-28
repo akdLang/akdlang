@@ -1,5 +1,5 @@
 """Sprint 08: IMPORT_LIB of compiled libraries (.so).
-Expected values are derived from docs/SPRINT-08.md, not from the output."""
+Expected values are derived from docs/archive/technical/SPRINT-08.md, not from the output."""
 
 FINANCE = 'double juros(double capital, double taxa) { return capital * taxa; }\n'
 TYPES = '''#include <stdbool.h>

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-version_header = (root / "versao.h").read_text(encoding="utf-8")
+version_header = (root / "version.h").read_text(encoding="utf-8")
 match = re.search(r'^#define AKDLANG_VERSION "([0-9][0-9A-Za-z.+~-]*)"$',
                   version_header, re.MULTILINE)
 if not match:

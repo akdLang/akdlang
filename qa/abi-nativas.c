@@ -1,4 +1,4 @@
-/* Compares the declarations of bibliotecas/ with the official headers. The
+/* Compares the declarations of libraries/ with the official headers. The
    comparison is made by the compiler, so there is nothing to run:
      cc -fsyntax-only $(pkg-config --cflags libmongoc-1.0) qa/abi-nativas.c
    Needs libpcre2-dev, libcurl4-openssl-dev, libsqlite3-dev, libpq-dev,

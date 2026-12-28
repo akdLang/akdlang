@@ -1,61 +1,47 @@
 # Documentation and repository map
 
-The language is **akdLang Standard Edition (SE)**. The [English user manual](en/README.md) is the reference for programming; technical and historical documents in Portuguese are retained.
+English is the canonical language of the project structure and current documentation. The seven supported message languages apply to compiler/runtime diagnostics and localizable editor resources, not programming syntax or directory names. Historical contracts, test cards, expected output, IDs and recorded evidence retain their original language and identity.
 
-## User documentation
+## Documentation
 
-| Path | Purpose |
-|---|---|
-| [en/](en/README.md) | Installation, syntax, CLI, API, errors, debugger and licensing |
-| [bibliotecas/](bibliotecas/README.md) | Detailed native library contracts, limits and assumptions |
-| [examples/](../examples/README.md) | Small executable programs |
-| [aplicacoes/](../aplicacoes/README.md) | Complete applications |
-| [extensao/](../extensao/README.md) | VS Code extension |
+- [User manual](en/README.md), including installation, syntax, CLI, debugging, [objects](en/objects.md), [namespaces](en/language.md#namespaces) and limitations.
+- [Standard library API](en/libraries.md) and [detailed contracts](libraries/README.md).
+- [Examples](../examples/README.md) and [applied demonstrations](../applications/README.md).
+- [Contribution policy](../CONTRIBUTING.md), [QA guide](../QA.md) and [historical test catalog](testing/README.md).
+- [Namespace contract](NAMESPACE-01.md).
+- [Historical technical archive](archive/technical/README.md) · [Original technical records at the pre-migration revision](https://github.com/thiagoalanjs/akdlang/tree/01937681643f8cd412b281c0820162e25902d906/docs), including POO-01–18, core and sprint decisions.
+- [Historical QA archive](archive/qa/README.md).
 
-## Contributor documentation
-
-| Path | Purpose |
-|---|---|
-| [CONTRIBUTING.md](../CONTRIBUTING.md) | Required quality gate and review policy |
-| [QA.md](../QA.md) | Testing, evidence and historical reports |
-| [testes/](testes/README.md) | Scenarios, traceability, coverage and evidence |
-| [backlog-tecnico.md](backlog-tecnico.md) | Technical backlog |
-| [DECLARACOES-MULTIPLAS.md](DECLARACOES-MULTIPLAS.md) | Local scalar declaration grammar and acceptance tests |
-| [POO-01.md](POO-01.md) | Object orientation, part 1: `CLASS` with public attributes |
-| [POO-02.md](POO-02.md) | Object orientation, part 2: `NEW`, references and the life cycle of objects |
-| [POO-03.md](POO-03.md) | Object orientation, part 3: methods, `this` and constructors |
-| [POO-05.md](POO-05.md) | Object orientation, part 5: inheritance with `EXTENDS` and `SUPER` |
-| [POO-06.md](POO-06.md) | Object orientation, part 6: polymorphism with `VIRT`, `OVRD`, `ABSTRACT` and `FINAL` |
-| [REVIEW-BETA.md](REVIEW-BETA.md) | Proposed syntax and organization review before the official release |
-| [PUBLICACAO.md](PUBLICACAO.md) | Release process |
-| [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md) | Candidate release notes and acceptance checklist |
-| [LICENCIAMENTO.md](LICENCIAMENTO.md) | Licensing decisions |
-| [RENOMEACAO.md](RENOMEACAO.md) | Previous Akade → akdLang migration |
-| [SPRINT-10.md](SPRINT-10.md) | Alpha completion and links to delivery records |
-| [HISTORICO-ALPHA.md](HISTORICO-ALPHA.md) · [archive/qa/](archive/qa/README.md) | Preserved historical documentation and older QA logs |
-
-## Source layout
+## Repository layout
 
 ```text
 akdlang/
-├── akdlangc.cpp       # compiler and command line
-├── runtime.c         # native runtime
-├── runtime_native.c  # dynamic-library support
-├── bibliotecas/      # native library source and API declarations
-├── idiomas/          # message catalogs and generators
-├── extensao/         # VS Code extension generator and tests
-├── examples/         # runnable akdLang samples
-├── aplicacoes/       # complete example applications
-├── qa/               # automated checks and editor tooling
-├── tests/            # regression fixtures
-├── docs/             # current documentation and technical history
-│   ├── en/           # English user manual
-│   ├── bibliotecas/  # detailed library documentation
-│   ├── testes/       # traceable test catalog
-│   ├── archive/qa/   # older alpha reports and logs
-│   └── assets/       # official logo
-├── debian/           # package metadata
-└── .github/          # CI workflow and validation
+├── akdlangc.cpp        # native compiler
+├── runtime.c          # runtime
+├── runtime_native.c   # dynamic library integration
+├── libraries/         # native library implementation and API declarations
+├── localization/      # seven diagnostic catalogs and generators
+├── vscode/            # VS Code extension and tests
+├── applications/      # complete demonstration applications
+├── examples/          # runnable examples
+│   ├── libraries/
+│   ├── modules/
+│   ├── namespaces/
+│   ├── native/
+│   ├── oop/
+│   └── quality/
+├── qa/                # automated quality gates
+├── tests/             # regression fixtures
+├── docs/
+│   ├── en/            # canonical English user manual
+│   ├── libraries/     # English library contracts
+│   ├── testing/       # historical scenario and evidence catalog
+│   ├── archive/       # previous reports
+│   └── assets/        # official identity
+├── debian/            # packaging
+└── .github/           # continuous integration
 ```
 
-The build and test entry points remain at the root. Historical data is not current proof of the quality of a new commit; refer to the checks and artifacts of the relevant PR.
+Run `./build.sh`, `./test-regression.sh`, `./test-all.sh`, `./test-tools.sh`, `./test-memory.sh` and `./test-sanitizers.sh` from the root. Build the Debian package with `./package.sh`.
+
+This migration changes repository paths, not language semantics, CLI spellings or diagnostic translations. Older evidence references the paths and labels used at its original revision.

@@ -11,7 +11,7 @@ def transfers(case):
     values = dict(previous['VALUES'], Byte='Byte(1)')
     var, observe = previous['var'], previous['observe']
     groups = {'atribuicao':'BYTE272', 'argumento':'BYTE273', 'retorno':'BYTE274'}
-    with (ROOT/'docs/CORE-003-MATRIZ.tsv').open() as stream:
+    with (ROOT/'docs/archive/technical/CORE-003-MATRIX.tsv').open() as stream:
         rows = [r for r in csv.DictReader(stream, delimiter='\t') if r['Conjunto'] == 'Byte']
     expected = {(ctx, src, dst) for ctx in groups for src in [*values, 'NULL']
                 for dst in values if 'Byte' in (src, dst)}

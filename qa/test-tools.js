@@ -186,8 +186,8 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  for(const label of ['CLASS','PUBLIC','::ECLASS','Pessoa','Casa','$VR_C'])assert.ok(providers.completion.provideCompletionItems(classDoc,classEnd).some(x=>x.label===label),label);
  assert.ok(providers.hover.provideHover(classDoc,classDoc.positionAt(classSource.indexOf('Pessoa')+1)).contents.value.includes('CLASS Pessoa'));
  pass('CLASS symbols completion and hover');
- execFileSync('python3',[path.join(__dirname,'../extensao/gerar.py'),path.join(tmp,'extensao')]);
- const grammar=JSON.parse(await fs.readFile(path.join(tmp,'extensao/syntaxes/akdlang.tmLanguage.json'),'utf8')).patterns;
+ execFileSync('python3',[path.join(__dirname,'../vscode/generate.py'),path.join(tmp,'vscode')]);
+ const grammar=JSON.parse(await fs.readFile(path.join(tmp,'vscode/syntaxes/akdlang.tmLanguage.json'),'utf8')).patterns;
  const scope=text=>grammar.find(x=>x.match&&new RegExp(x.match).test(text)).name;
  assert.deepEqual(['CLASS','PUBLIC','::ECLASS','STRUCT','::ESTRUCT'].map(scope),['storage.modifier.akdlang','storage.modifier.akdlang','keyword.control.block.akdlang','storage.modifier.akdlang','keyword.control.block.akdlang']);
  pass('CLASS syntax highlighting');
@@ -490,8 +490,8 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  }finally{await fs.rm(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exit(1);});
 
 function checkSolverCatalog() {
- // The functions of bibliotecas/*.def come after the 119 written by hand.
- execFileSync('python3',[path.join(__dirname,'catalogo.py'),'--check']);
+ // The functions of libraries/*.def come after the 119 written by hand.
+ execFileSync('python3',[path.join(__dirname,'catalog.py'),'--check']);
  checkBaseCatalog(catalog.slice(0,119));
 }
 
