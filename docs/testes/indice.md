@@ -10254,3 +10254,4 @@
 | [CT-10249](cenarios/CEN-521.md#ct-10249) | CEN-521 | ampliada | nome |
 | [CT-10250](cenarios/CEN-521.md#ct-10250) | CEN-521 | ampliada | argumento |
 | [CT-10251](cenarios/CEN-521.md#ct-10251) | CEN-521 | ampliada | repetido |
+| [CT-10252](cenarios/CEN-522.md#ct-10252) | CEN-522 | ampliada | cadastro-sqlite |

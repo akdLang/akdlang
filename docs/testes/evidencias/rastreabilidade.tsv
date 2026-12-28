@@ -10250,3 +10250,4 @@ CEN-521	CT-10248	cenarios/CEN-521.md#ct-10248	qa/metadata.py#L11	ampliada.txt#L9
 CEN-521	CT-10249	cenarios/CEN-521.md#ct-10249	qa/metadata.py#L11	ampliada.txt#L9769	poo-13.jsonl#L3
 CEN-521	CT-10250	cenarios/CEN-521.md#ct-10250	qa/metadata.py#L12	ampliada.txt#L9770	poo-13.jsonl#L4
 CEN-521	CT-10251	cenarios/CEN-521.md#ct-10251	qa/metadata.py#L12	ampliada.txt#L9771	poo-13.jsonl#L5
+CEN-522	CT-10252	cenarios/CEN-522.md#ct-10252	qa/poo_application.py#L5	ampliada.txt#L9772	poo-14.jsonl#L1

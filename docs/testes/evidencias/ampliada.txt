@@ -9769,3 +9769,4 @@ PASS: CLASS521/incompleto
 PASS: CLASS521/nome
 PASS: CLASS521/argumento
 PASS: CLASS521/repetido
+PASS: CLASS522/cadastro-sqlite
