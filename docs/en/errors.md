@@ -343,8 +343,10 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C302 | an ABSTRACT method cannot be called with SUPER: {0} |
 | C303 | SUPER.Fcc_ is only for a CLASS with EXTENDS |
 | C304 | SUPER does not give access to attributes; use this |
-| C305 | CLASS constructor requires PUBLIC |
-| C306 | OVRD cannot reduce visibility: {0} |
+| C305 | Fcc_MAIN cannot be declared inside a NAMESPACE |
+| C306 | native functions inside a NAMESPACE are not supported yet |
+| C313 | CLASS constructor requires PUBLIC |
+| C314 | OVRD cannot reduce visibility: {0} |
 | C307 | access denied to {0} member: {1}.{2} |
 | C308 | IMPL requires a previously declared, non-repeated INTF: {0} |
 | C309 | INTF requires a public method signature |
