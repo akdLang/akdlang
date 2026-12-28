@@ -768,7 +768,7 @@ C272	CLASS acepta un solo constructor: {0}
 C273	método de CLASS repetido: {0}
 C274	CLASS exige al menos un atributo, método o constructor
 C275	this no se puede modificar
-C276	un método no se puede pasar como FBACK: {0}
+C276	FBACK requiere un método sin paréntesis: {0}
 C277	la llamada a un método requiere un objeto de CLASS; recibido {0}
 C278	método inexistente en {0}: {1}
 C279	la llamada a un método requiere una variable o this

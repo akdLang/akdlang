@@ -9770,3 +9770,13 @@ PASS: CLASS521/nome
 PASS: CLASS521/argumento
 PASS: CLASS521/repetido
 PASS: CLASS522/cadastro-sqlite
+PASS: CLASS523/escala
+PASS: CLASS523/contrato
+PASS: CLASS523/this
+PASS: CLASS523/array
+PASS: CLASS523/raiz
+PASS: CLASS523/nulo
+PASS: CLASS523/assinatura
+PASS: CLASS523/privado
+PASS: CLASS523/biblioteca
+PASS: CLASS523/numerico

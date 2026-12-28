@@ -31,5 +31,5 @@ O exemplo anterior usava 3 como aproximação.
 
 As verificações automatizadas da extensão não incluem homologação visual.
 A sobrecarga por aridade não distingue métodos de mesma aridade por tipo.
-FBACK recebe métodos estáticos. Coleções são arrays de tamanho fixado
+Desde a [POO-15](POO-15-18.md), FBACK recebe métodos estáticos e de instância. Coleções são arrays de tamanho fixado
 na criação. O custo de is e as cresce com o número de classes compatíveis.

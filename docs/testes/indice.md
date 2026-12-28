@@ -10255,3 +10255,13 @@
 | [CT-10250](cenarios/CEN-521.md#ct-10250) | CEN-521 | ampliada | argumento |
 | [CT-10251](cenarios/CEN-521.md#ct-10251) | CEN-521 | ampliada | repetido |
 | [CT-10252](cenarios/CEN-522.md#ct-10252) | CEN-522 | ampliada | cadastro-sqlite |
+| [CT-10253](cenarios/CEN-523.md#ct-10253) | CEN-523 | ampliada | escala |
+| [CT-10254](cenarios/CEN-523.md#ct-10254) | CEN-523 | ampliada | contrato |
+| [CT-10255](cenarios/CEN-523.md#ct-10255) | CEN-523 | ampliada | this |
+| [CT-10256](cenarios/CEN-523.md#ct-10256) | CEN-523 | ampliada | array |
+| [CT-10257](cenarios/CEN-523.md#ct-10257) | CEN-523 | ampliada | raiz |
+| [CT-10258](cenarios/CEN-523.md#ct-10258) | CEN-523 | ampliada | nulo |
+| [CT-10259](cenarios/CEN-523.md#ct-10259) | CEN-523 | ampliada | assinatura |
+| [CT-10260](cenarios/CEN-523.md#ct-10260) | CEN-523 | ampliada | privado |
+| [CT-10261](cenarios/CEN-523.md#ct-10261) | CEN-523 | ampliada | biblioteca |
+| [CT-10262](cenarios/CEN-523.md#ct-10262) | CEN-523 | ampliada | numerico |

@@ -375,7 +375,7 @@ METHODS = [
     ('CLASS P :: PUBLIC Int Fcc_A() :: ret 0; ::EFcc\n PUBLIC Int Fcc_A() :: ret 0; ::EFcc\n::ECLASS', '', 2, 'metodo de CLASS repetido: {0}', ['Fcc_A']),
     ('CLASS P ::\n PUBLIC VOID Fcc_A() :: this = NULL; ::EFcc\n::ECLASS', '', 2, 'this nao pode ser alterado', []),
     ('', 'Psh >> this;', None, 'this apenas em metodo ou construtor de CLASS', []),
-    ('', 'Fcc_F($VR_P.Fcc_A);', None, 'metodo nao pode ser passado como FBACK: {0}', ['Fcc_A']),
+    ('', 'Fcc_F($VR_P.Fcc_A());', None, 'FBACK requer metodo sem parenteses: {0}', ['Fcc_A']),
     ('', '$VR_P.Fcc_X();', None, 'metodo inexistente em {0}: {1}', ['P', 'Fcc_X']),
     ('', 'Psh >> ($VR_P).Fcc_A();', None, 'chamada de metodo requer variavel ou this', []),
 ]
