@@ -12,7 +12,7 @@ Tagged ak_native_end(uint64_t);
 extern void**ak_native_functions;
 enum {
 #define AK(lib,name,...) N_##name,
-#include "../bibliotecas/libs_nativas.def"
+#include "../libraries/libs_nativas.def"
 #undef AK
 };
 #define NATIVE(name,...) ak_native_lib(lib_args(COUNT(__VA_ARGS__),WORDS(__VA_ARGS__)+1),N_##name)

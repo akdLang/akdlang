@@ -1,5 +1,5 @@
 """LIVE STRUCT with reference semantics. Groups 355 to 366 are the twelve
-acceptance criteria of docs/LIVE-STRUCT.md, in order. Expected values are
+acceptance criteria of docs/archive/technical/LIVE-STRUCT.md, in order. Expected values are
 derived from the approved rules, not from the compiler output."""
 
 

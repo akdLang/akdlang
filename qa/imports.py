@@ -1,5 +1,5 @@
 """Sprint 08: IMPORT and dependencies between files.
-Expected values are derived from docs/SPRINT-08.md, not from the output."""
+Expected values are derived from docs/archive/technical/SPRINT-08.md, not from the output."""
 
 
 def register(case):

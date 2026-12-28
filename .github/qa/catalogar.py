@@ -1,4 +1,4 @@
-"""Adds to docs/testes the checks of a campaign that are not there yet.
+"""Adds to docs/testing the checks of a campaign that are not there yet.
 
 usage: catalogar.py CAMPAIGN THEME TITLE REVISION [NOTES]
 
@@ -14,7 +14,7 @@ import sys
 
 out, theme, title, revision = Path(sys.argv[1]), *sys.argv[2:5]
 notes = Path(sys.argv[5]).read_text() if len(sys.argv) > 5 else ''
-docs = Path('docs/testes')
+docs = Path('docs/testing')
 proof = docs/'evidencias'
 # Number of the scenario: name and what it checks.
 SCENARIOS = {
@@ -53,7 +53,7 @@ SCENARIOS = {
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
 FAILURES = {440: ['qa/test-falhas.c'], 441: ['qa/test-falhas-bibliotecas.c'], 442: ['qa/test-falhas-ciencia.c'], 443: ['qa/test-falhas-nativas.c'], 444: ['qa/test-comando.py', 'qa/test-falhas-compilador.cpp']}
-RUN = {'ampliada': 'python3 qa/suite.py --seed 20261215', 'memoria': 'python3 qa/test-memory.py', 'editor': 'node qa/test-tools.js ./akdlangc', 'sanitizers': './testar-memoria-sanitizada.sh'}
+RUN = {'ampliada': 'python3 qa/suite.py --seed 20261215', 'memoria': 'python3 qa/test-memory.py', 'editor': 'node qa/test-tools.js ./akdlangc', 'sanitizers': './test-sanitizers.sh'}
 
 
 def fence(text, language=''):
@@ -298,7 +298,7 @@ for number in sorted(groups):
 - Descrição · {name} · {short}
 - Funcionalidade · akdLang · {name}
 - Objetivo · Conferir {what}, em `{short}`.
-- Pré-condições · Linux x86-64, GCC, GMP, Python 3, Node.js, componentes de docs/SPRINT-09.md e compilação isolada de `{revision}`.
+- Pré-condições · Linux x86-64, GCC, GMP, Python 3, Node.js, componentes de docs/archive/technical/SPRINT-09.md e compilação isolada de `{revision}`.
 - Reprodução · `./build.sh` e `{RUN[log]}`. Procure `{label}`.
 - Código · [{code}](../../../{path}#{at})
 - Evidências · [{log}.txt#L{line}](../evidencias/{log}.txt#L{line}) e [{capture}](../evidencias/{capture})
@@ -333,7 +333,7 @@ anchor = re.sub(r'[^\w\s-]', '', title.lower()).replace(' ', '-')
 readme = docs/'README.md'
 text, changed = re.subn(r'^\*\*[\d.]+ cenários e [\d.]+ verificações\.\*\*', f'**{dots(scenarios)} cenários e {dots(total)} verificações.** [{title}](#{anchor}) acrescenta {len(captures)} casos à base de {dots(before)}.', readme.read_text(), count=1, flags=re.M)
 if changed != 1:
-    raise SystemExit('total ausente em docs/testes/README.md')
+    raise SystemExit('total ausente em docs/testing/README.md')
 listing = '\n'.join(f'- [CEN-{n} · {SCENARIOS[n][0]} · {SCENARIOS[n][1]}](cenarios/CEN-{n}.md) · {len(groups[n])}' for n in sorted(groups))
 readme.write_text(text.rstrip('\n')+f'\n\n## {title}\n\n[Relatório]({theme}.md) · [Capturas](evidencias/{theme}.jsonl)\n\n{listing}\n')
 
@@ -358,7 +358,7 @@ Compilação isolada de `{revision}`, com {dots(before)} verificações antes de
 {notes}'''.rstrip('\n')+'\n')
 drops = [k for k in names if metrics[k, 'pr'] < metrics[k, 'base']]
 if drops:
-    print('Quedas de cobertura que exigem relatório em docs/testes/cobertura:', drops)
+    print('Quedas de cobertura que exigem relatório em docs/testing/cobertura:', drops)
 
 sums = proof/'SHA256SUMS'
 digests = dict(reversed(x.split('  ', 1)) for x in sums.read_text().splitlines())

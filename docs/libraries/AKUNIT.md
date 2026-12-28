@@ -1,0 +1,18 @@
+# AKUNIT
+
+Dimension-checked unit conversion. Units use symbols with integer powers (kg*m/s^2, km/h, m^-1); each slash divides only the following symbol. SI prefixes y–Y apply to SI units; exact symbols take precedence. degC/degF are affine and standalone; temperature differences use K or degR. Radians and turns are dimensionless, so check intended meaning of rad/s versus Hz. kn means knot. Factors use exact SI, CODATA 2022 and IAU values. Unknown or incompatible units and temperatures below absolute zero are errors; UNITVALID/UNITCOMPATIBLE check first.
+
+[Runnable example](../../examples/libraries/akunit.akdl) · [All libraries](README.md)
+
+## Functions
+
+<!-- funcoes -->
+| Function | Returns | Description |
+|---|---|---|
+| `Fcc_UNITCONVERT(Double Valor, Str De, Str Para)` | Double | Converts between units of the same quantity |
+| `Fcc_UNITCOMPATIBLE(Str A, Str B)` | Bool | Tells whether the units measure the same quantity |
+| `Fcc_UNITVALID(Str Unidade)` | Bool | Tells whether the unit is recognized |
+| `Fcc_UNITFACTOR(Str Unidade)` | Double | Value of the unit in the SI |
+| `Fcc_UNITDIMENSION(Str Unidade)` | Str | SI base units, such as m*kg*s^-2 |
+| `Fcc_UNITERR()` | Str | Reason of the last invalid unit |
+<!-- fim -->

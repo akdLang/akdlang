@@ -2,9 +2,9 @@
    compiler: qa/test-idiomas.py builds it with a global configuration of its own.
    Without arguments: checks the catalogs. With "language": shows the choice. */
 #include <inttypes.h>
-#include "../idioma.h"
-#include "../idiomas/compilador-mensagens.h"
-#include "../idiomas/runtime-mensagens.h"
+#include "../language.h"
+#include "../localization/compilador-mensagens.h"
+#include "../localization/runtime-mensagens.h"
 static int failures;
 static void check(const char*name,int ok){if(!ok){failures++;printf("FAIL %s\n",name);}}
 static size_t catalog(const CatalogMessage*all,size_t count){

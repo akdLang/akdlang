@@ -1,5 +1,5 @@
 """Objects of a CLASS (POO-02): NEW, attributes, identity, NULL and collector.
-Expected values are derived from docs/POO-02.md, not from the compiler output.
+Expected values are derived from docs/archive/technical/POO-02.md, not from the compiler output.
   objects.py FOLDER   writes the programs of one file, for the simulated failures"""
 from pathlib import Path
 import sys

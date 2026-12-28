@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory(prefix='akqualy-') as tmp:
     root = pathlib.Path(tmp)
     # Execute the exact published example, independently of the legacy
     # examples/bibliotecas fixture catalog. Validate both generated reports.
-    example = pathlib.Path(__file__).resolve().parents[1] / 'examples/qualidade/akqualy.akdl'
+    example = pathlib.Path(__file__).resolve().parents[1] / 'examples/quality/akqualy.akdl'
     work = run('example', '', source=example.read_text(encoding='utf-8'), stdout='2/2\n')
     report = json.loads((work/'resultado.json').read_text(encoding='utf-8'))
     check((report['suite'], report['total'], report['passed'], report['failed'], report['skipped']) == ('Financeiro', 2, 2, 0, 0), 'example: JSON counters')

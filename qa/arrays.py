@@ -1,5 +1,5 @@
 """Sprint 06: arrays with a size computed at run time and two dimensions.
-Expected values are derived from docs/SPRINT-06.md, not from the output."""
+Expected values are derived from docs/archive/technical/SPRINT-06.md, not from the output."""
 
 
 def register(case):

@@ -3,7 +3,7 @@ import csv
 import json
 from pathlib import Path
 
-DOC = Path(__file__).resolve().parents[1] / 'docs'
+DOC = Path(__file__).resolve().parents[1] / 'docs' / 'archive' / 'technical'
 VALUES = dict(Int='1', Float='1.0', Double='1.0', Str='"a"', Vector='[1]={1}',
               Matrix='[1][1]={{1}}', File='NULL', BigInt='Fcc_BIGINT("1")',
               BigRat='Fcc_BIGRAT("1/2")', Complex='Fcc_COMPLEX(1,0)', Bool='TRUE')
@@ -27,7 +27,7 @@ def register(case):
 
     contexts = {'atribuicao': 'BOOL264', 'argumento': 'BOOL265', 'retorno': 'BOOL266'}
     seen = set()
-    with (DOC/'CORE-003-MATRIZ.tsv').open() as stream:
+    with (DOC/'CORE-003-MATRIX.tsv').open() as stream:
         for name, stage, ctx, src, dst, rule, decision, _ in list(csv.reader(stream, delimiter='\t'))[1:]:
             if stage not in ('Base', 'Bool'):
                 continue

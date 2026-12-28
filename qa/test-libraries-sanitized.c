@@ -1,4 +1,4 @@
-/* The libraries of bibliotecas/ under ASan, UBSan and LeakSanitizer. Calls the
+/* The libraries of libraries/ under ASan, UBSan and LeakSanitizer. Calls the
    functions as the compiled program does: words on the stack, the first
    argument at the highest address. Data that comes from outside (JSON, CSV,
    regular expressions, image files, connection texts) is also mutated: any
@@ -9,12 +9,12 @@
 #include <assert.h>
 enum {
 #define AK(lib,name,...) L_##name,
-#include "../bibliotecas/libs.def"
+#include "../libraries/libs.def"
 #undef AK
 };
 enum {
 #define AK(lib,name,...) N_##name,
-#include "../bibliotecas/libs_nativas.def"
+#include "../libraries/libs_nativas.def"
 #undef AK
 };
 static uint64_t roots[64];

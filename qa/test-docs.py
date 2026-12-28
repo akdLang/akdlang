@@ -39,6 +39,6 @@ for page in sorted((ROOT/'docs/en').glob('*.md')):
         if not target.exists() or anchor and anchor not in anchors(target):
             bad.append(link)
     check(f'{page.name} links', not bad, ', '.join(bad))
-check('paginas geradas em dia', subprocess.run([sys.executable, ROOT/'qa/referencia.py', '--check']).returncode == 0)
+check('paginas geradas em dia', subprocess.run([sys.executable, ROOT/'qa/reference.py', '--check']).returncode == 0)
 print(f'RESULTADO DOCS {sum(results)}/{len(results)}')
 sys.exit(not all(results))

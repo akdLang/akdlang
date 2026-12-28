@@ -1,5 +1,5 @@
 """Methods, this and constructors of a CLASS (POO-03).
-Expected values are derived from docs/POO-03.md, not from the compiler output.
+Expected values are derived from docs/archive/technical/POO-03.md, not from the compiler output.
   methods.py FOLDER   writes the programs of one file, for the simulated failures"""
 from pathlib import Path
 import sys

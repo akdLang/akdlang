@@ -85,7 +85,7 @@ echo $?
 Expected diagnostic: `o arquivo fonte deve usar a extensão .akdl` and exit code `2`. To verify SQLite without running a database server:
 
 ```bash
-akdlang exec /usr/share/doc/akdlang/examples/bibliotecas/akdb.akdl
+akdlang exec /usr/share/doc/akdlang/examples/libraries/akdb.akdl
 ```
 
 Expected: two product rows (`café` and `d'água`). To change the messages later:
@@ -135,12 +135,12 @@ To build and install the actual Debian package instead:
 
 ```bash
 sudo apt install debhelper po-debconf fakeroot
-./empacotar.sh
+./package.sh
 (cd dist && sha256sum -c SHA256SUMS)
 sudo apt install ./dist/akdlang_1.0.0~alpha.2_amd64.deb
 ```
 
-For automated clean Ubuntu testing with Docker available, run `sh qa/test-pacote.sh dist/akdlang_1.0.0~alpha.2_amd64.deb`. See the [release procedure](../PUBLICACAO.md).
+For automated clean Ubuntu testing with Docker available, run `sh qa/test-pacote.sh dist/akdlang_1.0.0~alpha.2_amd64.deb`. See the [release procedure](../RELEASE-PROCEDURE.md).
 
 ## Update and removal
 

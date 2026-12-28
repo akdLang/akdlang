@@ -1,5 +1,5 @@
 """Single inheritance, with EXTENDS and SUPER (POO-05).
-Expected values are derived from docs/POO-05.md, not from the compiler output.
+Expected values are derived from docs/archive/technical/POO-05.md, not from the compiler output.
   inheritance.py FOLDER   writes the programs of one file, for the simulated failures"""
 from pathlib import Path
 import sys

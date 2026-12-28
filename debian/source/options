@@ -1,7 +1,7 @@
 # The package is always built from the source code. The compiler that is ready
 # in the repository and the evidence of the tests stay out.
 tar-ignore = "akdlangc"
-tar-ignore = "docs/testes"
+tar-ignore = "docs/testing"
 tar-ignore = "TESTES-*.txt"
 tar-ignore = "qa-results"
 tar-ignore = "__pycache__"

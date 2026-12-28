@@ -1,10 +1,10 @@
 # Language reference
 
-akdLang is procedural, compiled and statically typed. It is case-sensitive. Source files are UTF-8, with the extension `.akdl` only. Rename legacy source files and update imports before rebuilding.
+akdLang supports procedural and object-oriented programming, is compiled and statically typed. It is case-sensitive. Source files are UTF-8, with the extension `.akdl` only. Rename legacy source files and update imports before rebuilding.
 
 ## Structure of a file
 
-In this order: `CALL_LIB`, `IMPORT` and `IMPORT_LIB`; then `DEFINITION`, `ENUM`, `STRUCT`, `CLASS` and `FBACK`; then the functions. `Int Fcc_MAIN()` takes no parameters and is where the program starts.
+In this order: `CALL_LIB`, `IMPORT` and `IMPORT_LIB`; then `DEFINITION`, `ENUM`, `STRUCT`, `CLASS` and `FBACK`; then functions and namespace blocks. `Int Fcc_MAIN()` takes no parameters and is where the program starts.
 
 Comments are `// to the end of the line` and `/* in a block */`. Blocks of comments do not nest.
 
@@ -235,7 +235,7 @@ Int Fcc_MAIN() ::
 
 ## Classes
 
-Object orientation arrives in parts. This version has classes with public attributes, methods and one constructor, single inheritance, methods that a derived class can replace, and objects created with `NEW`. `PRIVATE` and interfaces are refused with the file and the line.
+Classes combine state and behavior. This version supports public, protected and private members, constructors, single inheritance, polymorphism, interfaces and objects created with `NEW`. See the [object-oriented reference](objects.md) for the complete feature set.
 
 ```akdlang
 CLASS Person ::
@@ -267,7 +267,7 @@ Bia
 - **`NULL`.** Reading or writing an attribute of `NULL` stops the program with exit code 2 and the line.
 - **Memory.** An object that the program can no longer reach is collected, cycles included. Objects and `LIVE STRUCT` instances share a limit of 64 MiB.
 
-A class can also have methods, which are functions written inside it, and one constructor, which has the name of the class and no return type:
+A class can also have methods, which are functions written inside it, and constructors, which have the name of the class and no return type:
 
 ```akdl
 CLASS Account ::
@@ -296,8 +296,8 @@ Ana 150
 ```
 
 - **`this`** is the object of the call, only inside a method or constructor. An attribute is always written `this.$VR_X`, and another method `this.Fcc_X()`. `this` cannot be assigned.
-- **Calls** start from a variable or from `this`. `NEW Account("Ana", 0).Fcc_X()` and `$VR_A.Fcc_X().Fcc_Y()` are rejected. Calling a method of `NULL` stops the program with exit code 2 and the line.
-- **Constructor.** `NEW` creates the object with the default values and then runs it. A class without a constructor takes no arguments.
+- **Calls** start from variables, `this`, new objects or chained methods returning references. Calling a method of `NULL` stops the program with exit code 2 and the line.
+- **Constructor.** `NEW` creates the object with the default values and then runs it. A class without a constructor takes no arguments. Overloaded constructors are selected by argument count.
 
 `EXTENDS` names the base of a class. The derived class has the attributes and methods of the base, and adds its own:
 
@@ -391,7 +391,7 @@ square, a shape: 16
 - **`SUPER.Fcc_NAME()`** calls the version of the base, in any method or constructor of the derived class.
 - **Constructors.** A virtual method called in the constructor of the base already runs the version of the object. The attributes of the derived class still have their default values there.
 
-Write `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` and `::ECLASS` in capital letters. Every attribute, method and constructor needs `PUBLIC`, and the type of an attribute is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) and [POO-06](../POO-06.md).
+Write `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` and `::ECLASS` in capital letters. Methods and fields require an explicit access modifier; constructors are PUBLIC. Instance fields are not arrays, and scientific fields and interface references are supported. See [object-oriented programming](objects.md).
 
 ## Checks
 
@@ -399,9 +399,39 @@ Write `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` and `::ECLASS` in capital let
 
 ## More than one file
 
-`IMPORT "file.akdl";` brings the functions and types of another file. `IMPORT_LIB "file.akdl";` brings a library, which is a file whose functions are inside `LIB NAME :: … ::ELIB`. The path is relative to the file that imports. Each file imports directly what it uses, without cycles. There is a complete library in [aplicacoes/biblioteca-propria](../../aplicacoes/biblioteca-propria/boletim.akdl).
+`IMPORT "file.akdl";` brings the functions and types of another file. `IMPORT_LIB "file.akdl";` brings a library, which is a file whose functions are inside `LIB NAME :: … ::ELIB`. The path is relative to the file that imports. Each file imports directly what it uses, without cycles. There is a complete library in [applications/custom-library](../../applications/custom-library/boletim.akdl).
 
 `IMPORT_LIB` also declares functions of a compiled `.so` library: see [examples/nativa.akdl](../../examples/nativa.akdl).
+
+## Namespaces
+
+Namespaces isolate function names at module scope without changing calling conventions.
+
+```akdlang
+NAMESPACE STOCK ::
+    Int Fcc_VALIDATE(Int $VR_QTY) ::
+        ret $VR_QTY + 10;
+    ::EFcc
+::ENSPACE
+
+NAMESPACE POS ::
+    Int Fcc_VALIDATE(Int $VR_QTY) ::
+        ret $VR_QTY * 10;
+    ::EFcc
+::ENSPACE
+
+Int Fcc_MAIN() ::
+    Psh >> STOCK::Fcc_VALIDATE(5) \L;
+    Psh >> POS::Fcc_VALIDATE(5) \L;
+    ret 0;
+::EFcc
+```
+```output
+15
+50
+```
+
+Nested and reopened namespaces, direct source imports, recursion, REF and FBACK are supported. A qualified name resolves an absolute namespace path. An unqualified call within a namespace searches its innermost scope, parent scopes, then global and native functions. Global calls cannot implicitly find namespaced functions. Fcc_MAIN stays global. Namespaces are not access or security boundaries. Classes, aliases, structures, enums, constants and compiled-library exports remain outside namespaces. See the [NS-01 contract](../NAMESPACE-01.md).
 
 ## Memory
 

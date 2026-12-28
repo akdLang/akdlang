@@ -1,5 +1,5 @@
 'use strict';
-// Sprint 09: the libraries of bibliotecas/ in the editor and in the debugger.
+// Sprint 09: the libraries of libraries/ in the editor and in the debugger.
 const {execFileSync}=require('child_process');
 const assert=require('node:assert/strict');
 const fs=require('fs').promises;

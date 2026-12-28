@@ -18,7 +18,7 @@ failures = checks = 0
 
 
 def catalog(name):
-    return dict(line.split('\t', 1) for line in (ROOT/f'idiomas/{name}.tsv').read_text(encoding='utf-8').splitlines())
+    return dict(line.split('\t', 1) for line in (ROOT/f'localization/{name}.tsv').read_text(encoding='utf-8').splitlines())
 
 
 REFERENCE = catalog('mensagens')
@@ -61,7 +61,7 @@ def main(body, before='', after=''):
 
 
 # Catalogs
-rc, out, err = run(sys.executable, ROOT/'idiomas/gerar.py', '--check')
+rc, out, err = run(sys.executable, ROOT/'localization/generate.py', '--check')
 check('catalogos', (rc, out, err), (0, f'{len(REFERENCE)} mensagens em 7 idiomas\n', ''))
 harness, settings = TMP/'escolha', TMP/'geral/config'
 rc, out, err = run('cc', '-std=gnu11', '-O1', '-Wall', '-Wextra', '-Werror', f'-DAK_GLOBAL_CONFIG="{settings}"', ROOT/'qa/test-idiomas.c', '-o', harness)
@@ -227,7 +227,7 @@ user.unlink()
 group('erros dos programas')
 
 # The same results in every language
-EXAMPLES = [p for p in sorted((ROOT/'examples').glob('*.akdl')) + sorted((ROOT/'examples/bibliotecas').glob('*.akdl')) if not re.search(r'Fcc_(ENV|NOW|CLOCK|RAND|UNIFORM|NORMAL|PID|MONOTONIC|HTTP|NET|DBOPEN)\w*|\bLIB\b|nativa/', p.read_text(encoding='utf-8'))]
+EXAMPLES = [p for p in sorted((ROOT/'examples').glob('*.akdl')) + sorted((ROOT/'examples/libraries').glob('*.akdl')) if not re.search(r'Fcc_(ENV|NOW|CLOCK|RAND|UNIFORM|NORMAL|PID|MONOTONIC|HTTP|NET|DBOPEN)\w*|\bLIB\b|native/', p.read_text(encoding='utf-8'))]
 
 
 def same(p):
@@ -324,8 +324,8 @@ def check_class_messages(cases):
             rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
             check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
 check_class_messages(CLASSES)
-check('exemplo de CLASS nos 7 idiomas', same(ROOT/'examples/poo/pessoa.akdl')[1], (1, 1))
-check('exemplo de CLASS', compiler('exec', ROOT/'examples/poo/pessoa.akdl')[:2], (0, 'Rua das Flores, 20, TARDE\n'))
+check('exemplo de CLASS nos 7 idiomas', same(ROOT/'examples/oop/pessoa.akdl')[1], (1, 1))
+check('exemplo de CLASS', compiler('exec', ROOT/'examples/oop/pessoa.akdl')[:2], (0, 'Rua das Flores, 20, TARDE\n'))
 group('erros de CLASS')
 check_class_messages([
     ('CLASS P ::\n PRIVATE P() :: ::EFcc ::ECLASS', 2, 'construtor de CLASS exige PUBLIC', []),
@@ -364,8 +364,8 @@ for name, source, message, argument in [
     for code in LANGUAGES:
         rc, out, err = compiler('exec', p, env={'AKDLANG_LANG': code})
         check(f'{code}: {message}', (rc, out, TEXTS[code][IDS['R', message]].replace('%.255s', argument) in err), (2, '', True))
-check('exemplo de objetos nos 7 idiomas', same(ROOT/'examples/poo/objetos.akdl')[1], (1, 1))
-check('exemplo de objetos', compiler('exec', ROOT/'examples/poo/objetos.akdl')[:2], (0, '30 0 1 0\nBia e Ana\n1\n'))
+check('exemplo de objetos nos 7 idiomas', same(ROOT/'examples/oop/objetos.akdl')[1], (1, 1))
+check('exemplo de objetos', compiler('exec', ROOT/'examples/oop/objetos.akdl')[:2], (0, '30 0 1 0\nBia e Ana\n1\n'))
 group('erros de objetos')
 
 # Methods: the messages of methods, this and constructors
@@ -395,8 +395,8 @@ p = write('metodos/nulo.akdl', 'CLASS P :: PUBLIC VOID Fcc_A() :: ::EFcc ::ECLAS
 for code in LANGUAGES:
     rc, out, err = compiler('exec', p, env={'AKDLANG_LANG': code})
     check(f'{code}: metodo de NULL', (rc, out, TEXTS[code][IDS['R', 'chamada de metodo em objeto NULL: %.255s']].replace('%.255s', 'Fcc_A') in err), (2, '', True))
-check('exemplo de metodos nos 7 idiomas', same(ROOT/'examples/poo/metodos.akdl')[1], (1, 1))
-check('exemplo de metodos', compiler('exec', ROOT/'examples/poo/metodos.akdl')[:2], (0, '1 0\nAna: 70\nBia: 50\n'))
+check('exemplo de metodos nos 7 idiomas', same(ROOT/'examples/oop/metodos.akdl')[1], (1, 1))
+check('exemplo de metodos', compiler('exec', ROOT/'examples/oop/metodos.akdl')[:2], (0, '1 0\nAna: 70\nBia: 50\n'))
 group('erros de metodos')
 
 # Inheritance: the messages of EXTENDS and SUPER
@@ -422,8 +422,8 @@ for i, (header, line, message, arguments) in enumerate(INHERITANCE):
         where = f'{p}: ' + TEXTS[code]['C001'].replace('{0}', str(line)).replace('{1}', text)
         rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
         check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
-check('exemplo de heranca nos 7 idiomas', same(ROOT/'examples/poo/heranca.akdl')[1], (1, 1))
-check('exemplo de heranca', compiler('exec', ROOT/'examples/poo/heranca.akdl')[:2], (0, 'Ana: 150\nBia: 20\n200 1\n'))
+check('exemplo de heranca nos 7 idiomas', same(ROOT/'examples/oop/heranca.akdl')[1], (1, 1))
+check('exemplo de heranca', compiler('exec', ROOT/'examples/oop/heranca.akdl')[:2], (0, 'Ana: 150\nBia: 20\n200 1\n'))
 group('erros de heranca')
 
 # Polymorphism: the messages of VIRT, OVRD, ABSTRACT, FINAL and SUPER.Fcc_
@@ -458,8 +458,8 @@ for i, (header, line, message, arguments) in enumerate(POLYMORPHISM):
         where = f'{p}: ' + TEXTS[code]['C001'].replace('{0}', str(line)).replace('{1}', text)
         rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
         check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
-check('exemplo de polimorfismo nos 7 idiomas', same(ROOT/'examples/poo/polimorfismo.akdl')[1], (1, 1))
-check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/poo/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3.1415926535897931\n7.1415926535897931\n'))
+check('exemplo de polimorfismo nos 7 idiomas', same(ROOT/'examples/oop/polimorfismo.akdl')[1], (1, 1))
+check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/oop/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3.1415926535897931\n7.1415926535897931\n'))
 group('erros de polimorfismo')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)

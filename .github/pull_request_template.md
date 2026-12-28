@@ -1,26 +1,26 @@
-## Mudança e riscos
+## Changes and risks
 
-Descreva o comportamento alterado, os riscos e a referência à demanda.
+Describe the behavior, risks and relevant request.
 
-## Casos e evidências
+## Test cases and evidence
 
-Indique CENs, CTs, links das fichas, SHAs da base, do PR e da integração testada, execução do Actions e artefato. Informe o total aprovado, falhas, ignorados e as quatro métricas de cobertura antes e depois.
+Include scenario and case IDs, links, base/head/tested SHAs, Actions run and artifact, pass/fail/skip counts and the four before/after coverage metrics.
 
-## Revisão obrigatória para develop e main
+## Required review for develop and main
 
-Consulte `CONTRIBUTING.md` e `docs/testes/aceite.md`. O autor registra evidências e o revisor confirma os requisitos na última revisão.
+Follow CONTRIBUTING.md and docs/testing/aceite.md. Check each requirement for the latest revision.
 
-- [ ] A suíte completa executou com 100% de aprovação, zero falhas e zero ignorados.
-- [ ] Não há regressões conhecidas.
-- [ ] O catálogo, as combinações parametrizadas, os valores esperados e obtidos e a rastreabilidade estão atualizados.
-- [ ] Casos positivos, negativos, de fronteira e exceção foram tratados conforme aplicabilidade.
-- [ ] Para matemática, foram conferidos oráculos independentes, tolerâncias, estabilidade, convergência e extremos.
-- [ ] Toda alteração em testes ou valores esperados tem justificativa técnica e revisão independente.
-- [ ] A cobertura foi comparada e toda queda foi investigada, documentada e aprovada.
-- [ ] Os logs e demais evidências da revisão testada estão disponíveis e sua integridade foi conferida.
-- [ ] A revisão cruzada por IA está registrada neste PR, com o que encontrou, e as discussões estão resolvidas.
-- [ ] Houve revisão humana independente, ou o responsável registrou a exceção neste PR.
-- [ ] As proteções obrigatórias estão ativas ou, enquanto o GitHub não as oferecer, o responsável registrou a exceção neste PR.
-- [ ] O responsável autorizou o merge.
+- [ ] Full suite passed (100%, zero failures and zero skips).
+- [ ] No known regressions.
+- [ ] Case catalog, parameter combinations, expected/actual results and traceability are current.
+- [ ] Positive, negative, boundary and exception cases addressed as applicable.
+- [ ] Independent mathematical oracles, tolerances, stability, convergence and extremes checked where applicable.
+- [ ] Test or oracle changes technically justified and independently reviewed.
+- [ ] Coverage compared; every decrease investigated, documented and approved.
+- [ ] Tested revision evidence and integrity verified.
+- [ ] AI cross-review recorded, findings and discussions resolved.
+- [ ] Independent human review or documented owner exception.
+- [ ] Required branch protections active or documented owner exception while unavailable.
+- [ ] Owner authorized merge.
 
-Registre abaixo as justificativas técnicas e os itens não aplicáveis. Não marque requisitos pendentes.
+Document justifications and nonapplicable items below. Do not mark pending items complete.

@@ -44,23 +44,25 @@ run declaracoes-editor node qa/test-declarations-editor.js
 run namespaces python3 qa/test-namespaces.py ./akdlangc --report "$out/namespaces"
 run namespaces-stress env AKDLANG_GC_STRESS=1 python3 qa/test-namespaces.py ./akdlangc --report "$out/namespaces-stress"
 run namespaces-editor node qa/test-namespaces-editor.js
-run regressao ./testar-regressao.sh
+run regressao ./test-regression.sh
 run akqualy python3 qa/test-akqualy.py ./akdlangc
 run akqualy-stress env AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc
 run ampliada python3 .github/qa/capturar.py qa/suite.py "$out" --seed 20261215 --report "$out/ampliada"
 run memoria python3 .github/qa/capturar.py qa/test-memory.py "$out"
 run poo-lifetime python3 qa/bound_lifetime.py
 run poo-benchmark python3 qa/poo_benchmark.py
-run editor ./testar-ferramentas.sh
-run sanitizers ./testar-memoria-sanitizada.sh
+run editor ./test-tools.sh
+run sanitizers ./test-sanitizers.sh
 run estresse env AKDLANG_GC_STRESS=1 python3 qa/suite.py --seed 20261215 --report "$out/estresse"
 # Deliveries of the Sprint 10. Each one ends with an error if a check fails.
-run idiomas sh -c 'python3 idiomas/gerar.py --check && python3 qa/test-idiomas.py ./akdlangc'
-run aplicacoes python3 aplicacoes/testar.py ./akdlangc
+run idiomas sh -c 'python3 localization/generate.py --check && python3 qa/test-idiomas.py ./akdlangc'
+run aplicacoes python3 applications/test.py ./akdlangc
 run documentacao python3 qa/test-docs.py ./akdlangc
 for which in base pr; do
   cd "$tmp/$which"
-  run "cobertura-$which" ./medir-cobertura.sh
+  coverage_script=./measure-coverage.sh
+  if [[ ! -f $coverage_script ]]; then coverage_script=./medir-cobertura.sh; fi
+  run "cobertura-$which" "$coverage_script"
   if [[ -d qa-results/cobertura ]]; then
     cp -R qa-results/cobertura "$out/cobertura-$which"
   fi
