@@ -5,7 +5,7 @@ const {say,describe}=require('./textos');
 const types=['Int','Float','Double','Str','String','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
 // Types that only a library creates, such as Json.
 for(const {ret} of catalog)if(/^[A-Z][a-z]\w*$/.test(ret)&&!types.includes(ret))types.push(ret);
-const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','CLASS','EXTENDS','ABSTRACT','FINAL','PUBLIC','PRIVATE','PROTECTED','VIRT','OVRD','::ECLASS','NEW','SUPER','this','VOID','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
+const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','CLASS','EXTENDS','ABSTRACT','FINAL','PUBLIC','PRIVATE','PROTECTED','STATIC','IMPL','INTF','::EINTF','is','as','VIRT','OVRD','::ECLASS','NEW','SUPER','this','VOID','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
 // Preserve positions, ignoring quoted text and comments.
 function mask(text){return text.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g,s=>s.replace(/[^\r\n]/g,' '));}
 // The files named by IMPORT and IMPORT_LIB. A path is relative to its file.

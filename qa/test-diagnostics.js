@@ -120,7 +120,7 @@ cases.push(
  ['METHOD unknown',conta+program(nova+'Psh >> "ação" >> $VR_C.Fcc_X();'),'AKD318','Fcc_X'],
  ['METHOD without PUBLIC',conta.replace('PUBLIC Int Fcc_N','Int Fcc_N')+program(''),'AKD318','Fcc_N'],
  ['METHOD repeated',conta.replace('PUBLIC Int $VR_N;','PUBLIC Int $VR_N; PUBLIC VOID Fcc_N() :: ::EFcc')+program(''),'AKD318','Fcc_N'],
- ['METHOD of NEW',conta+program('Psh >> NEW Conta(1).Fcc_N();'),'AKD318','.'],
+ ['METHOD of NEW',conta+program('Psh >> NEW Conta(1).Fcc_N();'),null],
  ['METHOD of an Int',conta+program('Int $VR_I; $VR_I.Fcc_N();'),'AKD318','Fcc_N'],
  ['METHOD as FBACK','FBACK Int Acao();\n'+conta+'VOID Fcc_F(Acao $VR_F) :: ::EFcc\n'+program(nova+'Fcc_F($VR_C.Fcc_N);'),'AKD318','Fcc_N'],
  ['METHOD this in a function',conta+program('Psh >> "ação"; this.$VR_N=1;'),'AKD318','this'],

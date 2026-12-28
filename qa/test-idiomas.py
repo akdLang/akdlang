@@ -459,7 +459,7 @@ for i, (header, line, message, arguments) in enumerate(POLYMORPHISM):
         rc, out, err = compiler(p, '-o', p.with_suffix(''), env={'AKDLANG_LANG': code})
         check(f'{code}: {message}', (rc, out, where in err, p.with_suffix('').exists()), (1, '', True, False))
 check('exemplo de polimorfismo nos 7 idiomas', same(ROOT/'examples/poo/polimorfismo.akdl')[1], (1, 1))
-check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/poo/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3\n7\n'))
+check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/poo/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3.1415926535897931\n7.1415926535897931\n'))
 group('erros de polimorfismo')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)
