@@ -13,7 +13,7 @@ A atualização do [catálogo de testes](README.md) é obrigatória para aceitar
 
 ## Campos por caso
 
-Use [CT-2288](sscenarios/CEN-092.md#ct-2288) como exemplo de teste numérico e [CT-2349](sscenarios/CEN-093.md#ct-2349) como exemplo de diagnóstico.
+Use [CT-2288](scenarios/CEN-092.md#ct-2288) como exemplo de teste numérico e [CT-2349](scenarios/CEN-093.md#ct-2349) como exemplo de diagnóstico.
 
 | Campo | Registro obrigatório |
 |---|---|
