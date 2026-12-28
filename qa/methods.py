@@ -199,7 +199,7 @@ def register(case):
         check(472, key, f'CLASS A :: PUBLIC Int $VR_N;\n PUBLIC {member}\n::ECLASS', error=message, rc=1, helper='VOID Fcc_R(REF A $VR_X) :: ::EFcc\n')
     for key, text, message in [
         ('metodo-repetido', 'CLASS A :: PUBLIC Int Fcc_X() :: ret 1; ::EFcc\n PUBLIC VOID Fcc_X(Int $VR_A) :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS repetido: Fcc_X')), ('dois-construtores', 'CLASS A :: PUBLIC A() :: ::EFcc\n PUBLIC A(Int $VR_X) :: ::EFcc\n::ECLASS', at(2, 'CLASS aceita um so construtor: A')),
-        ('construtor-sem-public', 'CLASS A ::\n A() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC: A')), ('metodo-sem-public', 'CLASS A ::\n VOID Fcc_X() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC: Fcc_X')),
+        ('construtor-sem-public', 'CLASS A ::\n A() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: A')), ('metodo-sem-public', 'CLASS A ::\n VOID Fcc_X() :: ::EFcc\n::ECLASS', at(2, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: Fcc_X')),
         ('construtor-de-outro-nome', 'CLASS B :: PUBLIC Int $VR_N; ::ECLASS\nCLASS A ::\n PUBLIC B() :: ::EFcc\n::ECLASS', at(3, 'identificador esperado: $VR_')), ('classe-sem-fechamento', '\nCLASS A ::\n PUBLIC VOID Fcc_X() :: ::EFcc', at(2, 'CLASS sem fechamento: A; esperado ::ECLASS')),
         ('grafia-em-readline', 'CALL_LIB AKFILE;\nCLASS L :: PUBLIC Str $VR_S;\n PUBLIC VOID Fcc_X() :: File $VR_F=Fcc_OPEN("a","r"); Fcc_READLINE($VR_F,This.$VR_S); ::EFcc\n::ECLASS', at(3, 'grafia invalida: This; use this')),
         ('reservada-this', 'DEFINITION this = Int;', 'nome de DEFINITION invalido ou reservado: this')]:

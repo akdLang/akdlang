@@ -749,7 +749,7 @@ C249	atributo de CLASS nao aceita valor inicial
 C250	limite de 8192 atributos por CLASS excedido
 C251	CLASS duplicada: {0}
 C252	CLASS sem fechamento: {0}; esperado ::ECLASS
-C255	atributo de CLASS exige PUBLIC
+C255	atributo de CLASS exige PUBLIC, PRIVATE ou PROTECTED
 C257	declaracao dentro de CLASS nao e aceita: {0}
 C258	nome de CLASS nao e um valor: {0}; use NEW para criar o objeto
 C259	CLASS precisa ser declarada antes deste uso: {0}
@@ -760,9 +760,9 @@ C263	NEW requer parenteses: NEW {0}()
 C265	Psh nao imprime objeto de CLASS: {0}
 C266	objeto criado por NEW precisa ser guardado: {0}
 C267	this apenas em metodo ou construtor de CLASS
-C268	PUBLIC apenas no inicio de um membro de CLASS
+C268	{0} apenas no inicio de um membro de CLASS
 C269	construtor de CLASS nao tem retorno: {0}
-C270	metodo de CLASS exige PUBLIC: {0}
+C270	metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: {0}
 C271	Fcc_MAIN nao pode ser metodo de CLASS
 C272	CLASS aceita um so construtor: {0}
 C273	metodo de CLASS repetido: {0}
@@ -803,3 +803,6 @@ R504	nome de caso duplicado
 R505	limite de memoria de objetos excedido
 R506	acesso a atributo de objeto NULL: %.255s
 R507	chamada de metodo em objeto NULL: %.255s
+C305	construtor de CLASS exige PUBLIC
+C306	OVRD nao pode reduzir visibilidade: {0}
+C307	acesso negado a membro {0}: {1}.{2}

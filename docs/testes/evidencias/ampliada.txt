@@ -9708,3 +9708,17 @@ PASS: CLASS506/classe-OVERRIDE
 PASS: CLASS506/enum-OVERRIDE
 PASS: CLASS506/classe-e-base-com-nomes-novos
 PASS: CLASS506/modificador-e-tipo-iguais
+PASS: POO04/ler
+PASS: POO04/escrever
+PASS: POO04/incremento
+PASS: POO04/scn
+PASS: POO04/privado
+PASS: POO04/protegido
+PASS: POO04/ref
+PASS: POO04/cadeia
+PASS: POO04/super-privado
+PASS: POO04/herdado
+PASS: POO04/virtual
+PASS: POO04/reduzir
+PASS: POO04/construtor
+PASS: POO04/private-virt

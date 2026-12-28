@@ -65,7 +65,7 @@ criacao    = "NEW" NomeDeClasse "(" [ argumentos ] ")"
 ```
 
 1. Atributos, métodos e construtor vêm em qualquer ordem. Um método pode usar outro declarado depois, funções do programa e outras classes.
-2. Todo membro exige `PUBLIC`, como na POO-01. O encapsulamento continua na POO-04.
+2. Desde a [POO-04](POO-04.md), atributos e métodos também aceitam `PRIVATE` e `PROTECTED`. Construtores exigem `PUBLIC`.
 3. O nome do método não se repete na mesma classe. Pode ser igual ao de outra classe, de uma função do programa ou de uma função de biblioteca. `Fcc_MAIN` não é aceito como método.
 4. Dentro de um método, `Fcc_X()` chama a função do programa e `this.Fcc_X()` chama o método.
 5. A chamada parte de uma variável ou de `this`. `NEW Conta("Ana", 0).Fcc_DOBRO()` e `$VR_A.Fcc_F().Fcc_G()` são rejeitados, como já ocorre com atributos.

@@ -10192,3 +10192,18 @@
 | [CT-10187](cenarios/CEN-510.md#ct-10187) | CEN-510 | sanitizers | `FALHAS polimorfismo com varios erros (1 verificacoes)` |
 | [CT-10188](cenarios/CEN-511.md#ct-10188) | CEN-511 | sanitizers | `FALHAS objeto criado em instrucao com erro (6 verificacoes)` |
 | [CT-10189](cenarios/CEN-512.md#ct-10189) | CEN-512 | sanitizers | `FALHAS SUPER atrasado no limite de erros e com classe de mesmo nome (2 verificacoes)` |
+| [CT-10190](cenarios/CEN-513.md#ct-10190) | CEN-513 | ampliada | ler |
+| [CT-10191](cenarios/CEN-513.md#ct-10191) | CEN-513 | ampliada | escrever |
+| [CT-10192](cenarios/CEN-513.md#ct-10192) | CEN-513 | ampliada | incremento |
+| [CT-10193](cenarios/CEN-513.md#ct-10193) | CEN-513 | ampliada | scn |
+| [CT-10194](cenarios/CEN-513.md#ct-10194) | CEN-513 | ampliada | privado |
+| [CT-10195](cenarios/CEN-513.md#ct-10195) | CEN-513 | ampliada | protegido |
+| [CT-10196](cenarios/CEN-513.md#ct-10196) | CEN-513 | ampliada | ref |
+| [CT-10197](cenarios/CEN-513.md#ct-10197) | CEN-513 | ampliada | cadeia |
+| [CT-10198](cenarios/CEN-513.md#ct-10198) | CEN-513 | ampliada | super-privado |
+| [CT-10199](cenarios/CEN-513.md#ct-10199) | CEN-513 | ampliada | herdado |
+| [CT-10200](cenarios/CEN-513.md#ct-10200) | CEN-513 | ampliada | virtual |
+| [CT-10201](cenarios/CEN-513.md#ct-10201) | CEN-513 | ampliada | reduzir |
+| [CT-10202](cenarios/CEN-513.md#ct-10202) | CEN-513 | ampliada | construtor |
+| [CT-10203](cenarios/CEN-513.md#ct-10203) | CEN-513 | ampliada | private-virt |
+| [CT-10204](cenarios/CEN-513.md#ct-10204) | CEN-513 | sanitizers | idiomas |

@@ -42,7 +42,7 @@ def register(case):
     check(448, 'live-posterior-de-nome-livre-NEW', 'CLASS P :: PUBLIC NEW $VR_X; ::ECLASS\nLIVE STRUCT NEW :: Int $VR_V; ::ESTRUCT', 'linha 2: nome de STRUCT invalido ou reservado: NEW')
 
     # Rejected declarations.
-    open_, public = 'CLASS sem fechamento: Pessoa; esperado ::ECLASS', 'atributo de CLASS exige PUBLIC'
+    open_, public = 'CLASS sem fechamento: Pessoa; esperado ::ECLASS', 'atributo de CLASS exige PUBLIC, PRIVATE ou PROTECTED'
     attribute = 'CLASS P ::\n{} ::ECLASS'
     for key, header, line, message in [
         ('nome-repetido', pessoa+'\n'+pessoa, 5, 'CLASS duplicada: Pessoa'),
@@ -147,12 +147,12 @@ def register(case):
         ('atributo-de-classe-posterior', 'CLASS X ::\n PUBLIC Pessoa $VR_P; ::ECLASS\n'+pessoa, '', 2, None),
         ('metodo', 'CLASS X ::\n PUBLIC VOID Fcc_EXIBIR() :: ::EFcc\n::ECLASS', '', 2, None),
         ('metodo-com-tipo', 'CLASS X ::\n PUBLIC Int $VR_A;\n PUBLIC Int Fcc_SOMAR() :: ret 1; ::EFcc\n::ECLASS', '', 3, None),
-        ('metodo-sem-modificador', 'CLASS X ::\n PUBLIC Int $VR_A;\n VOID Fcc_EXIBIR() :: Psh >> "ECLASS"; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS exige PUBLIC: Fcc_EXIBIR'),
+        ('metodo-sem-modificador', 'CLASS X ::\n PUBLIC Int $VR_A;\n VOID Fcc_EXIBIR() :: Psh >> "ECLASS"; ::EFcc\n::ECLASS', '', 3, 'metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: Fcc_EXIBIR'),
         ('construtor', 'CLASS X ::\n PUBLIC X(Int $VR_A) :: ::EFcc\n::ECLASS', '', 2, None),
         ('constructor', 'CLASS X ::\n PUBLIC CONSTRUCTOR() :: ::EFcc\n::ECLASS', '', 2, 'CONSTRUCTOR'+later),
-        ('private', 'CLASS X ::\n PRIVATE Int $VR_A;\n::ECLASS', '', 2, 'PRIVATE'+later),
-        ('metodo-privado', 'CLASS X ::\n PRIVATE VOID Fcc_VALIDAR() :: ::EFcc\n::ECLASS', '', 2, 'PRIVATE'+later),
-        ('protected', 'CLASS X ::\n PROTECTED VOID Fcc_ATUALIZAR() :: ::EFcc\n::ECLASS', '', 2, 'PROTECTED'+later),
+        ('private', 'CLASS X ::\n PRIVATE Int $VR_A;\n::ECLASS', '', 2, None),
+        ('metodo-privado', 'CLASS X ::\n PRIVATE VOID Fcc_VALIDAR() :: ::EFcc\n::ECLASS', '', 2, None),
+        ('protected', 'CLASS X ::\n PROTECTED VOID Fcc_ATUALIZAR() :: ::EFcc\n::ECLASS', '', 2, None),
         *[('public-'+word.lower(), f'CLASS X ::\n PUBLIC {word} VOID Fcc_EXECUTAR() :: ::EFcc\n::ECLASS', '', 2, message) for word, message in [('STATIC', 'STATIC'+later), ('VIRTUAL', 'grafia invalida: VIRTUAL; use VIRT'), ('ABSTRACT', 'metodo ABSTRACT exige ABSTRACT CLASS: Fcc_EXECUTAR'), ('OVERRIDE', 'grafia invalida: OVERRIDE; use OVRD'), ('FINAL', 'FINAL em metodo exige OVRD: Fcc_EXECUTAR')]],
         ('heranca', pessoa+'\nCLASS Aluno EXTENDS Pessoa :: PUBLIC Int $VR_N; ::ECLASS', '', 5, None),
         ('implements', 'CLASS Aluno IMPLEMENTS Gente :: PUBLIC Int $VR_N; ::ECLASS', '', 1, 'IMPLEMENTS'+later),
@@ -177,7 +177,7 @@ def register(case):
     check(451, 'nao-importada-diretamente', module, 'linha 4: Nome esta em c.akdl; importe "c.akdl"', body='Nome $VR_N;', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': nome})
     check(451, 'texto-class-em-modulo-indireto', module+'Int Fcc_G(;) :: ::EFcc', 'erro: linha 2: tipo esperado (encontrado: ;)', files={'util.akdl': 'IMPORT "c.akdl";\n', 'c.akdl': 'VOID Fcc_C() :: Psh >> "CLASS"; ::EFcc\n'})
     check(451, 'variavel-de-classe-importada', module, body='Nome $VR_N;', files={'util.akdl': nome})
-    check(451, 'erro-no-modulo', module, at(3, 'PRIVATE'+later, 'util.akdl'), files={'util.akdl': 'CLASS Nome ::\n PUBLIC Int $VR_X;\n PRIVATE Int $VR_Y;\n::ECLASS\n'})
+    check(451, 'erro-no-modulo', module, at(4, 'acesso negado a membro PRIVATE: Nome.$VR_Y'), body='Nome $VR_N=NEW Nome(); Psh >> $VR_N.$VR_Y;', files={'util.akdl': 'CLASS Nome ::\n PUBLIC Int $VR_X;\n PRIVATE Int $VR_Y;\n::ECLASS\n'})
     # The next file does not close the CLASS of this one.
     check(451, 'sem-fechamento-no-modulo', module, at(2, 'CLASS sem fechamento: Nome; esperado ::ECLASS', 'util.akdl'), files={'util.akdl': '\nCLASS Nome ::\n PUBLIC Int $VR_X;\n PUBLIC'})
 
