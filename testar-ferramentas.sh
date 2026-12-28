@@ -6,4 +6,4 @@ command -v node >/dev/null || { echo 'Node.js necessario apenas para os testes d
 node qa/test-diagnostics.js ./akdlangc "$@"
 node qa/test-tools.js ./akdlangc
 node qa/test-snippets.js ./akdlangc
-python3 idiomas/editor.py --check
+python3 locales/editor.py --check

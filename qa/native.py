@@ -73,7 +73,7 @@ def register(case):
     call(409, 'byte', declare('Byte', 'SOMA_BYTE', 'Byte,Byte'), 'Psh >> Fcc_SOMA_BYTE(Byte(200),Byte(55)) >> " " >> Fcc_SOMA_BYTE(Byte(255),Byte(1));', '255 0')
     call(409, 'str-parametro', declare('Int', 'TAMANHO', 'Str'), 'Str $VR_S; Psh >> Fcc_TAMANHO("ação") >> Fcc_TAMANHO("") >> Fcc_TAMANHO($VR_S) >> Fcc_TAMANHO("a"+"b");', '6002')
     call(409, 'str-retorno', declare('Str', 'NOME', 'Int'), 'Str $VR_S=Fcc_NOME(1); Psh >> $VR_S >> "|" >> Fcc_NOME(0) >> "|" >> $VR_S+"!";', 'ação||ação!')
-    call(409, 'void-e-estado', declare('VOID', 'SOMA', 'Int')+declare('Int', 'TOTAL'), 'Fcc_SOMA(4); Fcc_SOMA(5); Psh >> Fcc_TOTAL();', '9')
+    call(409, 'void-e-estado', declare('Void', 'SOMA', 'Int')+declare('Int', 'TOTAL'), 'Fcc_SOMA(4); Fcc_SOMA(5); Psh >> Fcc_TOTAL();', '9')
     call(409, 'nove-inteiros', declare('Int', 'INTEIROS', ','.join(['Int']*9)), 'Psh >> Fcc_INTEIROS(1,2,3,4,5,6,7,8,9);', '987654321')
     call(409, 'dez-reais', declare('Double', 'REAIS', ','.join(['Double']*10)), 'Psh >> Fcc_REAIS(5,1,7,1,9,1,8,1,3,2);', '237864')
     call(409, 'dez-misturados', declare('Double', 'MISTURA', 'Int,Double,Bool,Double,Byte,Str,Int,Int,Int,Double'), 'Psh >> Int(Fcc_MISTURA(1,2,TRUE,3,Byte(4),"f",6,7,8,9));', '9876543121')
@@ -81,7 +81,7 @@ def register(case):
     call(409, 'aninhada-e-recursiva', declare('Int', 'MENOS', 'Int,Int')+'Int Fcc_F(Int $VR_N) :: IF $VR_N==0 :: ret 0; ::EIF ret Fcc_MENOS(Fcc_F($VR_N-1),-$VR_N); ::EFcc\n', 'Psh >> Fcc_MENOS(Fcc_MENOS(10,1),Fcc_MENOS(5,2)) >> " " >> Fcc_F(100);', '6 5050')
     call(409, 'dois-nomes-para-a-mesma', declare('Int', 'A', 'Int,Int', 'menos')+declare('Int', 'B', 'Int,Int', 'menos'), 'Psh >> Fcc_A(3,1) >> Fcc_B(1,3);', '2-2')
     call(409, 'com-definition', 'DEFINITION Reais = Double;\nReais Fcc_METADE(Reais $VR_X) = "metade";\n', 'Reais $VR_R=Fcc_METADE(3.0); Psh >> $VR_R;', '1.5')
-    call(409, 'saida-em-ordem', declare('VOID', 'DIZ'), 'Psh >> "a"; Fcc_DIZ(); Psh >> "c";', 'abc', '#include <stdio.h>\nvoid diz(void){printf("b");}\n')
+    call(409, 'saida-em-ordem', declare('Void', 'DIZ'), 'Psh >> "a"; Fcc_DIZ(); Psh >> "c";', 'abc', '#include <stdio.h>\nvoid diz(void){printf("b");}\n')
     call(409, 'variadica-sem-extras', declare('Int', 'CONTA', 'Int,Double'), 'Psh >> Fcc_CONTA(7,2.5);', '9', '#include <stdarg.h>\n#include <stdint.h>\nint64_t conta(int64_t n,...){va_list v;va_start(v,n);double d=va_arg(v,double);va_end(v);return n+(int64_t)d;}\n')
 
     # Where the declaration is valid.
@@ -108,7 +108,7 @@ def register(case):
     types = 'ENUM Cor :: AZUL ::EENUM\nSTRUCT Ponto :: Int $VR_X; ::ESTRUCT\nLIVE STRUCT No :: Int $VR_V; ::ESTRUCT\nFBACK Int Acao(Int $VR_X);\n'
     for key, param, shown in [('float', 'Float $VR_X', 'Float'), ('char', 'Char $VR_X', 'Char'), ('matrix', 'Matrix $VT_X', 'Matrix'), ('vector', 'Vector $VT_X', 'Vector'), ('ref', 'REF Int $VR_X', 'REF Int'), ('array', 'Int $VR_X[]', 'Int[]'),
                               ('enum', 'Cor $VR_X', 'Cor'), ('struct', 'Ponto $VR_X', 'Ponto'), ('live-struct', 'No $VR_X', 'No'), ('fback', 'Acao $VR_X', 'Acao')]:
-        reject(410, 'rejeita-parametro-'+key, lib(types+f'VOID Fcc_F({param}) = "soma";\n'), 'util.akdl: linha 7: '+accepted+shown)
+        reject(410, 'rejeita-parametro-'+key, lib(types+f'Void Fcc_F({param}) = "soma";\n'), 'util.akdl: linha 7: '+accepted+shown)
     for ty in ['Float', 'Char', 'Matrix', 'Cor', 'Ponto', 'No']:
         reject(410, 'rejeita-retorno-'+ty.lower(), lib(types+f'{ty} Fcc_F() = "total";\n'), 'util.akdl: linha 7: '+accepted+ty)
 
@@ -127,7 +127,7 @@ def register(case):
     check(411, 'duas-na-mesma-lib', main('Psh >> Fcc_UM() >> Fcc_DOIS();'), {'util.akdl': lib(declare('Int', 'DOIS')+declare('Int', 'UM'), two)}, '12', native={'a.so': one, 'b.so': other})
     reject(411, 'rejeita-funcao-em-duas', lib(declare('Int', 'UM'), two), 'util.akdl: linha 4: funcao em mais de uma biblioteca compilada: um em a.so e b.so', native={'a.so': one, 'b.so': one+'\n'})
     reject(411, 'rejeita-mesmo-nome-de-arquivo', lib('', 'IMPORT_LIB "a/x.so";\nIMPORT_LIB "b/x.so";\n'), 'util.akdl: linha 2: bibliotecas compiladas com o mesmo nome: ', native={'a/x.so': one, 'b/x.so': other})
-    pair = {'util.akdl': lib(ok), 'b.akdl': lib(declare('VOID', 'SOMA', 'Int'), name='OUTRA')}
+    pair = {'util.akdl': lib(ok), 'b.akdl': lib(declare('Void', 'SOMA', 'Int'), name='OUTRA')}
     check(411, 'mesma-em-duas-libs', main('Fcc_SOMA(3); Psh >> Fcc_TOTAL();', 'IMPORT_LIB "util.akdl";\nIMPORT_LIB "b.akdl";\n'), pair, '3', native={'libx.so': TYPES})
     check(411, 'mesma-por-link', main('Fcc_SOMA(3); Psh >> Fcc_TOTAL();', 'IMPORT_LIB "util.akdl";\nIMPORT_LIB "b.akdl";\n'), {**pair, 'b.akdl': pair['b.akdl'].replace('libx.so', 'link.so.1')}, '3', native={'libx.so': TYPES}, links={'link.so.1': 'libx.so'})
     check(411, 'mesma-funcao-em-libs-distintas', main('Psh >> Fcc_A() >> Fcc_B();', 'IMPORT_LIB "util.akdl";\nIMPORT_LIB "b.akdl";\n'),
@@ -191,7 +191,7 @@ void conta(int n) { chamadas += n; }
     proto('int-na-pilha', 'Int Fcc_NOVE('+', '.join(f'{"Double" if i == 8 else "Int"} $VR_P{i}' for i in range(10))+') = "int nove(int,int,int,int,int,int,int,int,double,int)";\n', 'Psh >> Fcc_NOVE(1,2,3,4,5,6,-7,-8,2.5,-9);', str(1-2+3-4+5-6-70-800-9000+2))
     proto('todos-os-tipos', 'Int Fcc_LETRA(Str $VR_S, Bool $VR_B, Byte $VR_P) = "int letra(const char *s, bool maior, unsigned char passo)";\n', 'Psh >> Fcc_LETRA("a",TRUE,Byte(3)) >> Fcc_LETRA("a",FALSE,Byte(3));', '-10097')
     proto('sem-parametros', 'Int Fcc_SEM() = "int sem(void)";\n', 'Psh >> Fcc_SEM();', '-7')
-    proto('retorno-void', 'VOID Fcc_CONTA(Int $VR_N) = "void conta(int)";\n', 'Fcc_CONTA(3); Psh >> "ok";', 'ok')
+    proto('retorno-void', 'Void Fcc_CONTA(Int $VR_N) = "void conta(int)";\n', 'Fcc_CONTA(3); Psh >> "ok";', 'ok')
     proto('fback', 'FBACK Int Conta(Int $VR_A, Int $VR_B);\nInt Fcc_AP(Conta $VR_F) :: ret $VR_F(-9,4); ::EFcc\n'+soma, 'Psh >> Fcc_AP(Fcc_SOMA);', '-5')
     for name, value in [('acima', '2147483648'), ('abaixo', '-2147483649'), ('longe', '4294967296')]:
         proto('rejeita-'+name, soma, f'Psh >> "a"; Fcc_SOMA(1,{value});', 'a', 'valor fora do int de 32 bits do C: soma\nAKD_RUNTIME ', 2)

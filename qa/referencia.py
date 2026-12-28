@@ -21,7 +21,7 @@ assert set(libs) == set(ABOUT), set(libs) ^ set(ABOUT)
 page = [f'# Libraries\n\n{len(libs)} libraries, {len(catalog)} functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.\n']
 page += [f'- [{lib}](#{lib.lower()}): {ABOUT[lib]}' for lib in libs]
 for lib in libs:
-    page += [f'\n## {lib}\n\n{ABOUT[lib]}. [Contract and limits](../bibliotecas/{lib}.md) (in Portuguese).\n', '| Function | Returns | Description |', '|---|---|---|']
+    page += [f'\n## {lib}\n\n{ABOUT[lib]}. [Contract and limits](../libraries/{lib}.md) (in Portuguese).\n', '| Function | Returns | Description |', '|---|---|---|']
     page += [f'| `{x["name"]}({", ".join(x["args"])})` | {x["ret"]} | {cell(texts["functions"][x["name"]]["en-US"])} |' for x in catalog if x['lib'] == lib]
 
 script = (ROOT/'qa/diagnostics.js').read_text()
@@ -35,7 +35,7 @@ codes['AKD199'] = ('Compilation', 'Any other compilation error.')
 codes['AKD900'] = ('Editor', 'The compiler could not be run.')
 known = set(re.findall(r'AKD\d{3}', script))
 assert known <= set(codes), known-set(codes)
-table = dict(line.split('\t')[:2] for line in (ROOT/'idiomas/en-US.tsv').read_text().splitlines() if re.match(r'[CR]\d+\t', line))
+table = dict(line.split('\t')[:2] for line in (ROOT/'locales/en-US.tsv').read_text().splitlines() if re.match(r'[CR]\d+\t', line))
 errors = ['# Errors and messages\n\nThis page is generated from the message catalogs.\n\n## Codes of the editor\n\nThe extension groups the compilation errors under these codes.\n', '| Code | Group | What to do |', '|---|---|---|']
 errors += [f'| {c} | {g} | {cell(h)} |' for c, (g, h) in sorted(codes.items())]
 for letter, title, note in [('C', 'Compiler', 'Exit code 1. `{0}` is replaced by a name of your program. The identifier is in the field `id` of `AKD_DIAG`.'),

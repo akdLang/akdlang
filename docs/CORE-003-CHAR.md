@@ -24,4 +24,4 @@ Atribuição, parâmetro e retorno exigem Char. Funções Char exigem retorno ex
 printf '😀' | /tmp/char-eco
 ```
 
-A saída é `😀 128512` seguida de LF. O depurador mostra `U+1F600`. A [validação](testes/char.md) inclui entrada binária, conversões e propagação de underflow.
+A saída é `😀 128512` seguida de LF. O depurador mostra `U+1F600`. A [validação](tests/char.md) inclui entrada binária, conversões e propagação de underflow.

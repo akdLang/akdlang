@@ -361,7 +361,7 @@
       "REF"
     ],
     "body": [
-      "VOID Fcc_${1:NOME}(REF ${2|Int,Float,Double,Str|} \\$VR_${3:X}) ::",
+      "Void Fcc_${1:NOME}(REF ${2|Int,Float,Double,Str|} \\$VR_${3:X}) ::",
       "    $0",
       "::EFcc"
     ],
@@ -373,7 +373,7 @@
       "FBACK"
     ],
     "body": [
-      "FBACK ${1|Int,Double,Bool,Str,VOID|} ${2:Operacao}(Int \\$VR_${3:A}, Int \\$VR_${4:B});",
+      "FBACK ${1|Int,Double,Bool,Str,Void|} ${2:Operacao}(Int \\$VR_${3:A}, Int \\$VR_${4:B});",
       "$0"
     ],
     "description": "Assinatura de uma função recebida como parâmetro. Declare antes das funções e use Operacao $VR_F"

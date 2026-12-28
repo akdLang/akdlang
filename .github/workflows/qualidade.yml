@@ -45,18 +45,18 @@ jobs:
           "$RUNNER_TEMP/mongod" --version
           echo "AKD_MONGOD=$RUNNER_TEMP/mongod" >> "$GITHUB_ENV"
       - name: Executar a campanha e comparar com a base
-        run: bash .github/qa/executar.sh "$BASE_SHA" "$RUNNER_TEMP/evidencias"
+        run: bash .github/qa/executar.sh "$BASE_SHA" "$RUNNER_TEMP/evidence"
       - name: Calcular integridade
         if: always()
         run: |
-          cd "$RUNNER_TEMP/evidencias"
+          cd "$RUNNER_TEMP/evidence"
           find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
       - name: Preservar evidências mesmo em caso de falha
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: akdlang-${{ github.sha }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/evidencias/
+          path: ${{ runner.temp }}/evidence/
           if-no-files-found: error
           retention-days: 90
 
@@ -103,7 +103,7 @@ jobs:
           version="$(dpkg-parsechangelog -S Version)"
           deb="dist/akdlang_${version}_amd64.deb"
           cp "$deb" "$candidate/akdlang_${version/\~/-}_amd64.deb"
-          ./extensao/empacotar.sh
+          ./extension/empacotar.sh
           vsix=(dist/akdlang-*.vsix)
           test "${#vsix[@]}" -eq 1
           test -f "${vsix[0]}"

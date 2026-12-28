@@ -410,15 +410,15 @@
    "ja-JP": "ENUM は関数より前に、ファイル内で一意な名前で宣言します。値は同じ ENUM の中で == と != だけで比較できます。",
    "zh-CN": "请在函数前声明 ENUM,名称在文件中唯一。其值只能在同一 ENUM 内用 == 和 != 比较。"
   },
-  "Escreva REF no parametro e na chamada: VOID Fcc_F(REF Int $VR_X) e Fcc_F(REF $VR_A). O argumento e uma variavel, um campo ou um elemento de array, sem expressao. Array inteiro ja e compartilhado, sem REF.": {
+  "Escreva REF no parametro e na chamada: Void Fcc_F(REF Int $VR_X) e Fcc_F(REF $VR_A). O argumento e uma variavel, um campo ou um elemento de array, sem expressao. Array inteiro ja e compartilhado, sem REF.": {
    "id": "E042",
-   "en-US": "Write REF in the parameter and in the call: VOID Fcc_F(REF Int $VR_X) and Fcc_F(REF $VR_A). The argument is a variable, a field or an array element, not an expression. A whole array is already shared, without REF.",
-   "pt-BR": "Escreva REF no parâmetro e na chamada: VOID Fcc_F(REF Int $VR_X) e Fcc_F(REF $VR_A). O argumento é uma variável, um campo ou um elemento de array, sem expressão. Array inteiro já é compartilhado, sem REF.",
-   "es-ES": "Escriba REF en el parámetro y en la llamada: VOID Fcc_F(REF Int $VR_X) y Fcc_F(REF $VR_A). El argumento es una variable, un campo o un elemento de array, sin expresión. Un array entero ya se comparte, sin REF.",
-   "fr-FR": "Écrivez REF dans le paramètre et dans l'appel : VOID Fcc_F(REF Int $VR_X) et Fcc_F(REF $VR_A). L'argument est une variable, un champ ou un élément de tableau, pas une expression. Un tableau entier est déjà partagé, sans REF.",
-   "de-DE": "Schreiben Sie REF im Parameter und im Aufruf: VOID Fcc_F(REF Int $VR_X) und Fcc_F(REF $VR_A). Das Argument ist eine Variable, ein Feld oder ein Array-Element, kein Ausdruck. Ein ganzes Array wird schon ohne REF geteilt.",
-   "ja-JP": "REF は引数の宣言と呼び出しの両方に書きます:VOID Fcc_F(REF Int $VR_X) と Fcc_F(REF $VR_A)。渡せるのは変数、フィールド、配列要素で、式は使えません。配列全体は REF なしで共有されます。",
-   "zh-CN": "请在参数和调用处都写 REF:VOID Fcc_F(REF Int $VR_X) 和 Fcc_F(REF $VR_A)。实参须为变量、字段或数组元素,不能是表达式。整个数组本就共享,无需 REF。"
+   "en-US": "Write REF in the parameter and in the call: Void Fcc_F(REF Int $VR_X) and Fcc_F(REF $VR_A). The argument is a variable, a field or an array element, not an expression. A whole array is already shared, without REF.",
+   "pt-BR": "Escreva REF no parâmetro e na chamada: Void Fcc_F(REF Int $VR_X) e Fcc_F(REF $VR_A). O argumento é uma variável, um campo ou um elemento de array, sem expressão. Array inteiro já é compartilhado, sem REF.",
+   "es-ES": "Escriba REF en el parámetro y en la llamada: Void Fcc_F(REF Int $VR_X) y Fcc_F(REF $VR_A). El argumento es una variable, un campo o un elemento de array, sin expresión. Un array entero ya se comparte, sin REF.",
+   "fr-FR": "Écrivez REF dans le paramètre et dans l'appel : Void Fcc_F(REF Int $VR_X) et Fcc_F(REF $VR_A). L'argument est une variable, un champ ou un élément de tableau, pas une expression. Un tableau entier est déjà partagé, sans REF.",
+   "de-DE": "Schreiben Sie REF im Parameter und im Aufruf: Void Fcc_F(REF Int $VR_X) und Fcc_F(REF $VR_A). Das Argument ist eine Variable, ein Feld oder ein Array-Element, kein Ausdruck. Ein ganzes Array wird schon ohne REF geteilt.",
+   "ja-JP": "REF は引数の宣言と呼び出しの両方に書きます:Void Fcc_F(REF Int $VR_X) と Fcc_F(REF $VR_A)。渡せるのは変数、フィールド、配列要素で、式は使えません。配列全体は REF なしで共有されます。",
+   "zh-CN": "请在参数和调用处都写 REF:Void Fcc_F(REF Int $VR_X) 和 Fcc_F(REF $VR_A)。实参须为变量、字段或数组元素,不能是表达式。整个数组本就共享,无需 REF。"
   },
   "O prefixo Fcc_ e exclusivo da linguagem. Escolha outro nome depois dele, por exemplo Fcc_SOMAR.": {
    "id": "E043",

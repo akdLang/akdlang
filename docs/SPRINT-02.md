@@ -1,6 +1,6 @@
 # akdLang · Sprint 02 · Comentários de bloco, CONST, ENUM e conversões
 
-O [exemplo executável](../examples/const-enum.akdl) combina as três construções. A [validação](testes/constenum.md) lista os casos por regra. As [conversões](#conversões) têm [exemplo](../examples/conversoes.akdl) e [validação](testes/conversions.md) próprios.
+O [exemplo executável](../examples/const-enum.akdl) combina as três construções. A [validação](tests/constenum.md) lista os casos por regra. As [conversões](#conversões) têm [exemplo](../examples/conversoes.akdl) e [validação](tests/conversions.md) próprios.
 
 As regras marcadas com **(confirmada)** não constavam do contrato inicial. O responsável as confirmou em 23/12/2026, durante a revisão do [PR 32](https://github.com/thiagoalanjs/akade-lang/pull/32).
 

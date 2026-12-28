@@ -14,7 +14,7 @@ Durante a Alpha, priorizar a conclusão do escopo funcional. Novos testes devem 
 - Obtenha revisão técnica independente da última alteração. O revisor deve avaliar o código, os testes, a precisão, as evidências e a cobertura. Resolva as discussões antes do merge.
 - Não integre um PR com verificação ausente, pendente, cancelada, ignorada ou reprovada. Uma execução anterior não aprova commits posteriores.
 
-A referência inicial é o [commit f1d559d](https://github.com/thiagoalanjs/akdlang/commit/f1d559dfd6da08997be9591f62eabd07331f6bee), com [137 cenários e 2.486 verificações](docs/testes/README.md). A suíte deve crescer com a linguagem. As contagens abaixo são pisos, e a referência para cada PR inclui os casos adicionados depois dessa revisão.
+A referência inicial é o [commit f1d559d](https://github.com/thiagoalanjs/akdlang/commit/f1d559dfd6da08997be9591f62eabd07331f6bee), com [137 cenários e 2.486 verificações](docs/tests/README.md). A suíte deve crescer com a linguagem. As contagens abaixo são pisos, e a referência para cada PR inclui os casos adicionados depois dessa revisão.
 
 | Verificações | Piso | Escopo |
 |---|---:|---|
@@ -46,9 +46,9 @@ O projeto tem hoje um responsável e agentes de IA. Cada PR para `develop` ou `m
 
 ## Documentação e evidências
 
-Siga os [critérios por caso](docs/testes/aceite.md). Cada combinação parametrizada precisa de ID de cenário e de caso, nome, objetivo, componente, pré-condições, entrada, fonte, parâmetros matemáticos, passos de reprodução, saída esperada, saída obtida, tolerância, status, referência ao teste, commit executado e evidência. Identifique um vazio intencional com o valor literal e a razão, por exemplo `stdin = ""` quando os dados estão no programa. Indique **não se aplica** com motivo quando necessário. Um campo ausente precisa ser corrigido antes da aprovação.
+Siga os [critérios por caso](docs/tests/aceite.md). Cada combinação parametrizada precisa de ID de cenário e de caso, nome, objetivo, componente, pré-condições, entrada, fonte, parâmetros matemáticos, passos de reprodução, saída esperada, saída obtida, tolerância, status, referência ao teste, commit executado e evidência. Identifique um vazio intencional com o valor literal e a razão, por exemplo `stdin = ""` quando os dados estão no programa. Indique **não se aplica** com motivo quando necessário. Um campo ausente precisa ser corrigido antes da aprovação.
 
-Atualize as fichas, os índices, a [matriz de rastreabilidade](docs/testes/evidencias/rastreabilidade.tsv), os logs e as capturas afetadas. Preserve a revisão original de resultados históricos. Recalcule os hashes dos arquivos de evidência na pasta correspondente e confira com `sha256sum -c SHA256SUMS`. Nunca fabrique uma evidência ou apresente uma saída histórica como execução atual.
+Atualize as fichas, os índices, a [matriz de rastreabilidade](docs/tests/evidence/rastreabilidade.tsv), os logs e as capturas afetadas. Preserve a revisão original de resultados históricos. Recalcule os hashes dos arquivos de evidência na pasta correspondente e confira com `sha256sum -c SHA256SUMS`. Nunca fabrique uma evidência ou apresente uma saída histórica como execução atual.
 
 ## Integração contínua e reprodução
 
@@ -70,7 +70,7 @@ No Actions, baixe o artefato da tentativa correta e confira `sha256sum -c SHA256
 
 ## Cobertura e revisão
 
-Compare as linhas executadas e os branches tomados pelo menos uma vez em `akdlangc.cpp` e `runtime.c`. O job recompila a base e o PR no mesmo ambiente. O campo `quedas` de `comparacao.json` identifica reduções. Para cada redução, inclua um relatório em `docs/testes/cobertura/*.md` com a chave exata da métrica, os valores, a análise das linhas ou decisões afetadas, o risco e a justificativa técnica. Recupere a cobertura quando possível. A presença do relatório é verificada pelo job. A validade da justificativa deve ser aprovada pelo revisor.
+Compare as linhas executadas e os branches tomados pelo menos uma vez em `akdlangc.cpp` e `runtime.c`. O job recompila a base e o PR no mesmo ambiente. O campo `quedas` de `comparacao.json` identifica reduções. Para cada redução, inclua um relatório em `docs/tests/coverage/*.md` com a chave exata da métrica, os valores, a análise das linhas ou decisões afetadas, o risco e a justificativa técnica. Recupere a cobertura quando possível. A presença do relatório é verificada pelo job. A validade da justificativa deve ser aprovada pelo revisor.
 
 A aprovação integral não demonstra cobertura funcional completa. O revisor deve verificar lacunas, regressões conhecidas, mudanças de oráculo, omissões e qualquer alteração no próprio workflow ou nos mecanismos de validação.
 

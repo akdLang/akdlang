@@ -8,7 +8,7 @@ def register(case):
              rc=2 if runtime else 0)
 
     def proc(body='', args=''):
-        return f'VOID Fcc_P({args}) :: {body} ::EFcc'
+        return f'Void Fcc_P({args}) :: {body} ::EFcc'
 
     for name, body, want in [
         ('empty', '', ''),
@@ -23,7 +23,7 @@ def register(case):
     check(295, 'both-paths', 'Fcc_P(TRUE); Fcc_P(FALSE);', '10',
           proc('IF $VR_B :: Psh >> 1; ret; ELSE :: Psh >> 0; ::EIF', 'Bool $VR_B'))
     check(295, 'nested', 'Fcc_P();', 'abc', proc('Psh >> "a"; Fcc_Q(); Psh >> "c";')+
-          '\nVOID Fcc_Q() :: Psh >> "b"; ret; ::EFcc')
+          '\nVoid Fcc_Q() :: Psh >> "b"; ret; ::EFcc')
     check(295, 'recursion', 'Fcc_P(3);', '321123',
           proc('IF $VR_N==0 :: ret; ::EIF Psh >> $VR_N; Fcc_P($VR_N-1); Psh >> $VR_N;', 'Int $VR_N'))
     check(295, 'argument-order', 'Fcc_P(Fcc_A(1),Fcc_A(2));', '1221',
@@ -55,16 +55,16 @@ def register(case):
         ('index','Int $VR_A[2]; Psh >> $VR_A[Fcc_P()];'),('return','ret Fcc_P();'),
         ('vector','Vector $VT_X[1]={Fcc_P()};'),('native','Psh >> Fcc_EXP(Fcc_P());'),
     ]:
-        check(297,name,body,helper=proc()+'\nVOID Fcc_Q(Int $VR_X) :: ret; ::EFcc',
-              error='chamada VOID sem valor', lib='CALL_LIB AKMATH;')
+        check(297,name,body,helper=proc()+'\nVoid Fcc_Q(Int $VR_X) :: ret; ::EFcc',
+              error='chamada Void sem valor', lib='CALL_LIB AKMATH;')
     for name, expr in [('number','0'),('null','NULL'),('nested','Fcc_P()'),('bool','TRUE')]:
-        check(298,'value-'+name,'Fcc_P();',helper=proc('ret '+expr+';'),error='ret em VOID')
+        check(298,'value-'+name,'Fcc_P();',helper=proc('ret '+expr+';'),error='ret em Void')
     for ty in ('Int','Float','Double','Bool','Byte','Char','Str','Vector','Matrix','File','BigInt','BigRat','Complex'):
         check(298,'bare-'+ty,'',helper=ty+' Fcc_X() :: ret; ::EFcc',error='ret sem valor')
-    for name,body in [('local','VOID $VR_X;'),('array','VOID $VR_X[2];')]:
-        check(298,name,body,error='VOID apenas')
-    check(298,'parameter','',helper=proc('', 'VOID $VR_X'),error='VOID apenas')
-    case('VOID298','entry',source='VOID Fcc_MAIN() :: ret; ::EFcc',compile_error=True,err='Int Fcc_MAIN')
+    for name,body in [('local','Void $VR_X;'),('array','Void $VR_X[2];')]:
+        check(298,name,body,error='Void apenas')
+    check(298,'parameter','',helper=proc('', 'Void $VR_X'),error='Void apenas')
+    case('VOID298','entry',source='Void Fcc_MAIN() :: ret; ::EFcc',compile_error=True,err='Int Fcc_MAIN')
     check(298,'duplicate','',helper=proc()+'\n'+proc(),error='duplicada')
     check(298,'wrong-type','Fcc_P(1);',helper=proc('', 'Bool $VR_B'),error='esperado Bool')
     check(298,'extra-argument','Fcc_P(1);',helper=proc(),error="esperado ')'")
@@ -82,10 +82,10 @@ def register(case):
         ('control','Fcc_R($VR_Y);',True),
         ('empty','Fcc_Z();',False)]:
         helper='''Double Fcc_IN(Double $VR_T) :: ret 1e300*Fcc_EXP($VR_T-800.0)+1e-120; ::EFcc
-VOID Fcc_P(Vector $VT_V,Double $VR_T) :: $VT_V[0]=$VR_T; ret; ::EFcc
-VOID Fcc_Q(Double $VR_T) :: ret; ::EFcc
-VOID Fcc_R(Double $VR_T) :: IF $VR_T==0 :: ret; ::EIF ::EFcc
-VOID Fcc_Z() :: ::EFcc
+Void Fcc_P(Vector $VT_V,Double $VR_T) :: $VT_V[0]=$VR_T; ret; ::EFcc
+Void Fcc_Q(Double $VR_T) :: ret; ::EFcc
+Void Fcc_R(Double $VR_T) :: IF $VR_T==0 :: ret; ::EIF ::EFcc
+Void Fcc_Z() :: ::EFcc
 Double Fcc_OUT(Double $VR_X) :: Vector $VT_A[1]={0};
 Double $VR_Y=Fcc_DERIV("Fcc_IN",0,0.25);
 '''+action+' ret $VT_A[0]; ::EFcc'

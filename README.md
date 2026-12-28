@@ -3,7 +3,7 @@
 <h1 align="center">akdLang Standard Edition</h1>
 <p align="center"><strong>Academic Knowledge Development Language</strong><br>SE · Native compiler · Linux x86-64</p>
 
-[Documentation](docs/en/README.md) · [Quick start](#quick-start) · [Libraries](docs/en/libraries.md) · [Applications](aplicacoes/README.md) · [Quality](QA.md)
+[Documentation](docs/en/README.md) · [Quick start](#quick-start) · [Libraries](docs/en/libraries.md) · [Applications](applications/README.md) · [Quality](QA.md)
 
 ## About
 
@@ -11,7 +11,7 @@ akdLang is a statically typed language supporting procedural and object-oriented
 
 - **31 standard libraries, 638 functions:** numerical methods, exact arithmetic, matrices, statistics, physics, signals, images, files, databases, networks and software testing.
 - **Language features:** functions, modules, callbacks, `REF`, `STRUCT`, `LIVE STRUCT` and automatic memory management.
-- **Developer tools:** [VS Code extension and debugger](extensao/README.md), command-line diagnostics and [AKQUALY](docs/bibliotecas/AKQUALY.md) for native tests and JSON/JUnit reports.
+- **Developer tools:** [VS Code extension and debugger](extension/README.md), command-line diagnostics and [AKQUALY](docs/libraries/AKQUALY.md) for native tests and JSON/JUnit reports.
 - **Diagnostics in seven languages:** English, Português, Español, Français, Deutsch, 日本語 and 简体中文. The programming syntax is the same in all seven.
 
 ## Release status
@@ -69,8 +69,8 @@ Expected output: `1.414214`. For installation with a Debian package, see the [in
 | Area | Start here |
 |---|---|
 | Getting started | [First steps](docs/en/first-steps.md) · [Language reference](docs/en/language.md) |
-| Standard libraries | [API reference](docs/en/libraries.md) · [Detailed contracts (PT)](docs/bibliotecas/README.md) |
-| Practical projects | [Examples](examples/README.md) · [Nine complete applications](aplicacoes/README.md) |
+| Standard libraries | [API reference](docs/en/libraries.md) · [Detailed contracts (PT)](docs/libraries/README.md) |
+| Practical projects | [Examples](examples/README.md) · [Nine complete applications](applications/README.md) |
 | Development tools | [CLI](docs/en/cli.md) · [Debugging](docs/en/debugging.md) · [Diagnostics](docs/en/errors.md) |
 | Quality | [Test guide and historical reports](QA.md) · [Contributing](CONTRIBUTING.md) |
 | Project internals | [Repository map and technical records](docs/README.md) |

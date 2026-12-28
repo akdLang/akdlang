@@ -1,6 +1,6 @@
 # akdLang · POO-06: polimorfismo
 
-**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-05](POO-05.md), que deu `EXTENDS`, `SUPER(...)` e a compatibilidade entre ancestral e derivada. Encerra a Sprint 2. A [POO-04](POO-04.md) define a visibilidade dos membros. Exemplo completo: [polimorfismo.akdl](../examples/poo/polimorfismo.akdl). Testes: [evidências](testes/poo-06.md).
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-05](POO-05.md), que deu `EXTENDS`, `SUPER(...)` e a compatibilidade entre ancestral e derivada. Encerra a Sprint 2. A [POO-04](POO-04.md) define a visibilidade dos membros. Exemplo completo: [polimorfismo.akdl](../examples/oop/polimorfismo.akdl). Testes: [evidências](tests/poo-06.md).
 
 Na POO-05 o método é escolhido na compilação, pelo tipo da variável, e uma classe derivada não pode repetir o nome de um método herdado. Com esta parte, a base marca com `VIRT` ou `ABSTRACT` o que pode ser substituído, a derivada substitui com `OVRD`, e o programa escolhe a versão pelo objeto real.
 
@@ -12,7 +12,7 @@ ABSTRACT CLASS Forma ::
         ret "forma";
     ::EFcc
 
-    PUBLIC VOID Fcc_MOSTRAR() ::
+    PUBLIC Void Fcc_MOSTRAR() ::
         Psh >> this.Fcc_NOME() >> ": " >> this.Fcc_AREA() \L;
     ::EFcc
 ::ECLASS
@@ -123,13 +123,13 @@ A quantidade, a ordem e os tipos dos parâmetros, `REF` e o tipo de retorno prec
 ```akdl
 CLASS Base ::
     PUBLIC Base() :: this.Fcc_INICIAR(); ::EFcc
-    PUBLIC VIRT VOID Fcc_INICIAR() :: Psh >> "base" \L; ::EFcc
+    PUBLIC VIRT Void Fcc_INICIAR() :: Psh >> "base" \L; ::EFcc
 ::ECLASS
 
 CLASS Filha EXTENDS Base ::
     PUBLIC Str $VR_S;
     PUBLIC Filha() :: SUPER(); this.$VR_S = "pronto"; ::EFcc
-    PUBLIC OVRD VOID Fcc_INICIAR() :: Psh >> "filha[" >> this.$VR_S >> "]" \L; ::EFcc
+    PUBLIC OVRD Void Fcc_INICIAR() :: Psh >> "filha[" >> this.$VR_S >> "]" \L; ::EFcc
 ::ECLASS
 ```
 

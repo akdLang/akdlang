@@ -1,6 +1,6 @@
 # POO-14 — Homologação
 
-O [cadastro de contatos](../examples/poo/cadastro.akdl) cria um banco SQLite
+O [cadastro de contatos](../examples/oop/cadastro.akdl) cria um banco SQLite
 em memória, grava duas instâncias por uma interface usando parâmetros e
 consulta os nomes em ordem. A saída esperada é `Ana / D'Ávila`.
 O exemplo fecha a conexão ao concluir a operação, inclusive nas saídas
@@ -19,7 +19,7 @@ Para reproduzir na raiz do repositório, execute
 
 ```sh
 ./build.sh
-AKDLANG_GC_STRESS=1 ./akdlangc exec examples/poo/cadastro.akdl
+AKDLANG_GC_STRESS=1 ./akdlangc exec examples/oop/cadastro.akdl
 python3 qa/metadata.py ./akdlangc
 python3 qa/suite.py
 ./testar-ferramentas.sh

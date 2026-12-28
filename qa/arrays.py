@@ -10,7 +10,7 @@ def register(case):
              compile_error=rc == 1, rc=rc, err=error, stdin=stdin)
 
     soma = 'Int Fcc_SOMA(Int $VR_A[]) :: Int $VR_S; Int $VR_I; FOR $VR_I=0; $VR_I<Fcc_LEN($VR_A); $VR_I++ :: $VR_S+=$VR_A[$VR_I]; ::EFOR ret $VR_S; ::EFcc\n'
-    lixo = 'VOID Fcc_LIXO() :: Int $VR_I; Str $VR_S; FOR $VR_I=0; $VR_I<600; $VR_I++ :: $VR_S="a"+"b"; ::EFOR ::EFcc\n'
+    lixo = 'Void Fcc_LIXO() :: Int $VR_I; Str $VR_S; FOR $VR_I=0; $VR_I<600; $VR_I++ :: $VR_S="a"+"b"; ::EFOR ::EFcc\n'
 
     # Sizes. The array has the size of the expression and starts with zeros.
     check(373, 'exemplo-da-proposta', 'Int $VR_N; Scn << $VR_N; Int $VR_V[$VR_N]; Double $VR_M[3][4]; $VR_M[1][2]=5.0; Psh >> Fcc_LEN($VR_V) >> " " >> $VR_M[1][2] \\L;', '7 5\n', stdin='7')
@@ -68,15 +68,15 @@ def register(case):
     check(374, 'limite-scn', 'Int $VR_A[2][2];\nScn << $VR_A[1][2];', '', 'case.akdl:3: indice de array fora dos limites', 2, stdin='1')
 
     # Functions share the elements.
-    dobra = 'VOID Fcc_DOBRA(Int $VR_X[]) :: Int $VR_I; FOR $VR_I=0; $VR_I<Fcc_LEN($VR_X); $VR_I++ :: $VR_X[$VR_I]*=2; ::EFOR ::EFcc\n'
+    dobra = 'Void Fcc_DOBRA(Int $VR_X[]) :: Int $VR_I; FOR $VR_I=0; $VR_I<Fcc_LEN($VR_X); $VR_I++ :: $VR_X[$VR_I]*=2; ::EFOR ::EFcc\n'
     for key, decl in [('dinamico', 'Int $VR_N=3; Int $VR_A[$VR_N]={1,2,3};'), ('fixo', 'Int $VR_A[3]={1,2,3};')]:
         check(375, key+'-compartilha', decl+' Fcc_DOBRA($VR_A); Psh >> $VR_A[0] >> $VR_A[1] >> $VR_A[2];', '246', helper=dobra)
-        check(375, key+'-repassa', decl+' Fcc_G($VR_A); Psh >> $VR_A[2];', '12', helper=dobra+'VOID Fcc_G(Int $VR_Y[]) :: Fcc_DOBRA($VR_Y); Fcc_DOBRA($VR_Y); ::EFcc\n')
+        check(375, key+'-repassa', decl+' Fcc_G($VR_A); Psh >> $VR_A[2];', '12', helper=dobra+'Void Fcc_G(Int $VR_Y[]) :: Fcc_DOBRA($VR_Y); Fcc_DOBRA($VR_Y); ::EFcc\n')
         check(375, key+'-duas-vezes', decl+' Psh >> Fcc_G($VR_A,$VR_A);', '9', helper='Int Fcc_G(Int $VR_X[], Int $VR_Y[]) :: $VR_X[0]=9; ret $VR_Y[0]; ::EFcc\n')
-        check(375, key+'-recursao', decl+' Fcc_R($VR_A,2); Psh >> $VR_A[0] >> $VR_A[1] >> $VR_A[2];', '012', helper='VOID Fcc_R(Int $VR_X[], Int $VR_N) :: Int $VR_L[2]; Int $VR_D[$VR_N+1]; $VR_L[0]=5; $VR_D[$VR_N]=5; IF $VR_N>0 :: Fcc_R($VR_X,$VR_N-1); ::EIF $VR_X[$VR_N]=$VR_N; ::EFcc\n')
-        check(375, key+'-limite', decl+' Fcc_G($VR_A);', '', 'case.akdl:6: indice de array fora dos limites', 2, helper='VOID Fcc_G(Int $VR_X[]) ::\n$VR_X[3]=1; ::EFcc\n')
+        check(375, key+'-recursao', decl+' Fcc_R($VR_A,2); Psh >> $VR_A[0] >> $VR_A[1] >> $VR_A[2];', '012', helper='Void Fcc_R(Int $VR_X[], Int $VR_N) :: Int $VR_L[2]; Int $VR_D[$VR_N+1]; $VR_L[0]=5; $VR_D[$VR_N]=5; IF $VR_N>0 :: Fcc_R($VR_X,$VR_N-1); ::EIF $VR_X[$VR_N]=$VR_N; ::EFcc\n')
+        check(375, key+'-limite', decl+' Fcc_G($VR_A);', '', 'case.akdl:6: indice de array fora dos limites', 2, helper='Void Fcc_G(Int $VR_X[]) ::\n$VR_X[3]=1; ::EFcc\n')
     check(375, 'duas-dimensoes', 'Double $VR_M[2][3]; Fcc_G($VR_M,2,3); Psh >> $VR_M[0][2] >> " " >> $VR_M[1][0] >> " " >> $VR_M[1][2];', '2 10 12',
-          helper='VOID Fcc_G(Double $VR_X[][], Int $VR_R, Int $VR_C) :: Int $VR_I; Int $VR_J; FOR $VR_I=0; $VR_I<$VR_R; $VR_I++ :: FOR $VR_J=0; $VR_J<$VR_C; $VR_J++ :: $VR_X[$VR_I][$VR_J]=$VR_I*10+$VR_J; ::EFOR ::EFOR ::EFcc\n')
+          helper='Void Fcc_G(Double $VR_X[][], Int $VR_R, Int $VR_C) :: Int $VR_I; Int $VR_J; FOR $VR_I=0; $VR_I<$VR_R; $VR_I++ :: FOR $VR_J=0; $VR_J<$VR_C; $VR_J++ :: $VR_X[$VR_I][$VR_J]=$VR_I*10+$VR_J; ::EFOR ::EFOR ::EFcc\n')
     check(375, 'entre-outros-argumentos', 'STRUCTPAR; Int $VR_A[2]={7,8}; Double $VR_M[1+1][1]={{0.5},{1.5}}; Psh >> Fcc_G(1,$VR_A,$VR_P,$VR_M,2.5) >> $VR_P.$VR_X;'.replace('STRUCTPAR', 'Par $VR_P; $VR_P.$VR_X=3; $VR_P.$VR_Y=4'), '1 8 3 4 1.5 2.5 03',
           header='STRUCT Par :: Int $VR_X; Int $VR_Y; ::ESTRUCT\n', helper='Int Fcc_G(Int $VR_K, Int $VR_X[], Par $VR_Q, Double $VR_Y[][], Double $VR_Z) :: Psh >> $VR_K >> " " >> $VR_X[1] >> " " >> $VR_Q.$VR_X >> " " >> $VR_Q.$VR_Y >> " " >> $VR_Y[1][0] >> " " >> $VR_Z >> " "; $VR_Q.$VR_X=9; ret 0; ::EFcc\n')
     check(375, 'alias', 'Int $VR_A[2]={4,5}; Num $VR_B[1+1]={6,7}; Psh >> Fcc_G($VR_A) >> Fcc_G($VR_B);', '57', header='DEFINITION Num = Int;\n', helper='Num Fcc_G(Num $VR_X[]) :: ret $VR_X[1]; ::EFcc\n')
@@ -95,7 +95,7 @@ def register(case):
 
     # Collector and numerical callbacks.
     check(377, 'sobrevive', 'Int $VR_N=300; Int $VR_A[$VR_N]; $VR_A[299]=4; Fcc_LIXO(); Psh >> $VR_A[299];', '4', helper=lixo)
-    check(377, 'sobrevive-em-parametro', 'Int $VR_N=3; Int $VR_A[$VR_N][$VR_N]; Fcc_G($VR_A); Psh >> $VR_A[2][2];', '6', helper=lixo+'VOID Fcc_G(Int $VR_X[][]) :: $VR_X[2][2]=6; Fcc_LIXO(); ::EFcc\n')
+    check(377, 'sobrevive-em-parametro', 'Int $VR_N=3; Int $VR_A[$VR_N][$VR_N]; Fcc_G($VR_A); Psh >> $VR_A[2][2];', '6', helper=lixo+'Void Fcc_G(Int $VR_X[][]) :: $VR_X[2][2]=6; Fcc_LIXO(); ::EFcc\n')
     check(377, 'laco-com-array-grande', 'Int $VR_I; FOR $VR_I=0; $VR_I<20; $VR_I++ :: Double $VR_A[2048][2560]; $VR_A[2047][2559]+=$VR_I; ::EFOR Psh >> $VR_A[2047][2559];', '19')
     check(377, 'funcao-libera', 'Int $VR_I; Int $VR_S; FOR $VR_I=0; $VR_I<20; $VR_I++ :: $VR_S+=Fcc_G(5000000); ::EFOR Psh >> $VR_S;', '20', helper='Int Fcc_G(Int $VR_N) :: Int $VR_X[$VR_N]; $VR_X[$VR_N-1]++; ret $VR_X[$VR_N-1]; ::EFcc\n')
     check(377, 'limite-simultaneo', 'Double $VR_A[5000000];\nDouble $VR_B[5000000];', '', 'case.akdl:3: limite de memoria de arrays excedido', 2)
@@ -119,7 +119,7 @@ def register(case):
         ('laco-limpa', 'Int $VR_I; Double $VR_S; FOR $VR_I=0; $VR_I<2; $VR_I++ :: Double $VR_A[1+1]; $VR_S=$VR_A[1]; $VR_A[1]=LOSS; ::EFOR ret $VR_S;', False)]:
         check(377, 'marca-'+key, 'Psh >> Fcc_NEWTON("Fcc_F",0,1e-8,10);', '' if bad else '0', 'underflow' if bad else None, 2 if bad else 0, header=libs,
               helper='Double Fcc_IN(Double $VR_T) :: ret 1e300*Fcc_EXP($VR_T-800.0)+1e-120; ::EFcc\n'
-                     'VOID Fcc_P(Double $VR_X[], Double $VR_Y) :: $VR_X[1]=$VR_Y; ::EFcc\nDouble Fcc_L(Double $VR_X[]) :: ret $VR_X[1]; ::EFcc\n'
+                     'Void Fcc_P(Double $VR_X[], Double $VR_Y) :: $VR_X[1]=$VR_Y; ::EFcc\nDouble Fcc_L(Double $VR_X[]) :: ret $VR_X[1]; ::EFcc\n'
                      'Double Fcc_F(Double $VR_X) :: '+body.replace('LOSS', 'Fcc_DERIV("Fcc_IN",0,0.25)')+' ::EFcc')
     check(377, 'callback-com-arrays', 'Psh >> (Fcc_ABS(Fcc_SIMPSON("Fcc_F",0,1,1000)-Fcc_NEWTON("Fcc_H",1,1e-12,50)+1)<1e-9);', '1', header=libs,
           helper='Double Fcc_F(Double $VR_X) :: Double $VR_A[1+1]={$VR_X,1}; Double $VR_B[1][1]={{1}}; ret $VR_A[1]*$VR_B[0][0]; ::EFcc\nDouble Fcc_H(Double $VR_X) :: Double $VR_A[1][2]={{$VR_X,2}}; ret $VR_A[0][0]-$VR_A[0][1]; ::EFcc\n')
@@ -155,7 +155,7 @@ def register(case):
         ('array-para-escalar', 'Int $VR_A[2]; Fcc_F($VR_A);', 'Int $VR_X', "esperado '['"),
         ('parametro-com-tamanho', '', 'Int $VR_X[2]', 'parametro array usa [] sem tamanho'), ('parametro-3d', '', 'Int $VR_X[][][]', rank),
         ('parametro-str', '', 'Str $VR_X[]', 'array deve ter tipo numerico'), ('parametro-vector', '', 'Vector $VT_X[]', 'array deve ter tipo numerico')]:
-        check(378, key, body, error=message, rc=1, helper=f'VOID Fcc_F({parameter}) :: ::EFcc\n')
+        check(378, key, body, error=message, rc=1, helper=f'Void Fcc_F({parameter}) :: ::EFcc\n')
     check(378, 'retorno-do-tipo', '', error='identificador esperado: Fcc_', rc=1, helper='Int[] Fcc_F() :: ::EFcc\n')
     check(378, 'retorno-do-valor', '', error="esperado '['", rc=1, helper='Int Fcc_F() :: Int $VR_A[1+1]; ret $VR_A; ::EFcc\n')
     check(378, 'callback', 'Psh >> Fcc_NEWTON("Fcc_F",0,1e-8,10);', error='requer nome literal de funcao Double(Double)', rc=1, header='CALL_LIB AKSOLVER;\n', helper='Double Fcc_F(Double $VR_X[]) :: ret $VR_X[0]; ::EFcc\n')

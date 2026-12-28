@@ -21,7 +21,7 @@ def register(case):
              'LIVE STRUCT Satelite :: Str $VR_NOME; Planeta $VR_DE; ::ESTRUCT\n')
     corpo = 'LIVE STRUCT Corpo :: Str $VR_S; Matrix $VT_M; Vector $VT_V; Corpo $VR_C; Int $VR_I; ::ESTRUCT\n'
     # Enough garbage to collect in the normal mode too.
-    lixo = 'VOID Fcc_LIXO() :: Int $VR_I; Str $VR_S; FOR $VR_I=0; $VR_I<600; $VR_I++ :: $VR_S="a"+"b"; ::EFOR ::EFcc\n'
+    lixo = 'Void Fcc_LIXO() :: Int $VR_I; Str $VR_S; FOR $VR_I=0; $VR_I<600; $VR_I++ :: $VR_S="a"+"b"; ::EFOR ::EFcc\n'
     lista = ('No Fcc_LISTA(Int $VR_N) :: No $VR_L=NULL; Int $VR_I; FOR $VR_I=0; $VR_I<$VR_N; $VR_I++ :: No $VR_A; $VR_A.$VR_V=$VR_I; $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; ::EFOR ret $VR_L; ::EFcc\n'
              'Int Fcc_SOMA(No $VR_L) :: Int $VR_T; WHILE $VR_L!=NULL :: $VR_T+=$VR_L.$VR_V; $VR_L=$VR_L.$VR_P; ::EWHILE ret $VR_T; ::EFcc\n')
 
@@ -63,9 +63,9 @@ def register(case):
     check(357, 'copia-de-struct-compartilha', 'No $VR_N; Par $VR_A; $VR_A.$VR_N=$VR_N; $VR_A.$VR_K=1; Par $VR_B=$VR_A; $VR_B.$VR_K=2; $VR_B.$VR_N.$VR_V=9; Psh >> $VR_A.$VR_K >> $VR_A.$VR_N.$VR_V >> ($VR_A.$VR_N==$VR_B.$VR_N);', '191', header=no+par)
 
     # 4 and 5. Parameters and results.
-    helper = ('VOID Fcc_MOVE(Double $VR_D, Particula $VR_P, Double $VR_E) :: $VR_P.$VR_X+=$VR_D; $VR_P.$VR_Y+=$VR_E; ::EFcc\n'
-              'VOID Fcc_TROCA(Particula $VR_P) :: Particula $VR_N; $VR_N.$VR_X=99; $VR_P=$VR_N; ::EFcc\n'
-              'VOID Fcc_REC(Particula $VR_P, Int $VR_N) :: IF $VR_N>0 :: $VR_P.$VR_X++; Fcc_REC($VR_P,$VR_N-1); ::EIF ::EFcc\n'
+    helper = ('Void Fcc_MOVE(Double $VR_D, Particula $VR_P, Double $VR_E) :: $VR_P.$VR_X+=$VR_D; $VR_P.$VR_Y+=$VR_E; ::EFcc\n'
+              'Void Fcc_TROCA(Particula $VR_P) :: Particula $VR_N; $VR_N.$VR_X=99; $VR_P=$VR_N; ::EFcc\n'
+              'Void Fcc_REC(Particula $VR_P, Int $VR_N) :: IF $VR_N>0 :: $VR_P.$VR_X++; Fcc_REC($VR_P,$VR_N-1); ::EIF ::EFcc\n'
               'Int Fcc_IGUAL(Particula $VR_P, Particula $VR_Q) :: ret $VR_P==$VR_Q; ::EFcc\n'
               'Particula Fcc_NOVA(Double $VR_X) :: Particula $VR_P; $VR_P.$VR_X=$VR_X; ret $VR_P; ::EFcc\n'
               'Particula Fcc_ECO(Particula $VR_P) :: ret $VR_P; ::EFcc\n'
@@ -75,7 +75,7 @@ def register(case):
         ('troca-local-da-referencia', 'Particula $VR_A; $VR_A.$VR_X=1; Fcc_TROCA($VR_A); Psh >> $VR_A.$VR_X;', '1'),
         ('recursao', 'Particula $VR_A; Fcc_REC($VR_A,50); Psh >> $VR_A.$VR_X;', '50'),
         ('mesma-instancia-duas-vezes', 'Particula $VR_A; Particula $VR_B; Psh >> Fcc_IGUAL($VR_A,$VR_A) >> Fcc_IGUAL($VR_A,$VR_B);', '10')])
-    check(358, 'em-struct-por-copia', 'No $VR_N; Par $VR_A; $VR_A.$VR_N=$VR_N; Fcc_F($VR_A); Psh >> $VR_A.$VR_K >> $VR_N.$VR_V;', '08', header=no+par, helper='VOID Fcc_F(Par $VR_P) :: $VR_P.$VR_K=7; $VR_P.$VR_N.$VR_V=8; ::EFcc\n')
+    check(358, 'em-struct-por-copia', 'No $VR_N; Par $VR_A; $VR_A.$VR_N=$VR_N; Fcc_F($VR_A); Psh >> $VR_A.$VR_K >> $VR_N.$VR_V;', '08', header=no+par, helper='Void Fcc_F(Par $VR_P) :: $VR_P.$VR_K=7; $VR_P.$VR_N.$VR_V=8; ::EFcc\n')
     group(359, part, helper, [
         ('retorna-nova', 'Particula $VR_A=Fcc_NOVA(3); Psh >> $VR_A.$VR_X;', '3'),
         ('mesma-identidade', 'Particula $VR_A; Particula $VR_B=Fcc_ECO(Fcc_ECO($VR_A)); $VR_B.$VR_X=4; Psh >> ($VR_A==$VR_B) >> $VR_A.$VR_X;', '14'),

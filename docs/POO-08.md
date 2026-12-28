@@ -1,6 +1,6 @@
 # POO-08 — Arrays de referências
 
-O [exemplo de coleção](../examples/poo/colecao.akdl) soma 100 amostras e imprime 4950.
+O [exemplo de coleção](../examples/oop/colecao.akdl) soma 100 amostras e imprime 4950.
 Classes e interfaces podem ser o tipo dos elementos de arrays locais de uma ou
 duas dimensões e de parâmetros com dimensões abertas. O tamanho pode ser
 definido na execução e fica fixo após a criação. Os elementos começam em NULL.

@@ -1,6 +1,6 @@
 # akdLang · POO-03: métodos, `this` e construtores
 
-**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-02](POO-02.md), que cria objetos só com atributos. Esta parte dá comportamento a eles e é a base da herança. Exemplo completo: [metodos.akdl](../examples/poo/metodos.akdl). Testes: [evidências](testes/poo-03.md).
+**Situação: contrato aprovado pelo responsável e implementado.** Parte da [POO-02](POO-02.md), que cria objetos só com atributos. Esta parte dá comportamento a eles e é a base da herança. Exemplo completo: [metodos.akdl](../examples/oop/metodos.akdl). Testes: [evidências](tests/poo-03.md).
 
 > **Atualização:** a [POO-05](POO-05.md) implementou `EXTENDS` e `SUPER(...)`. A [POO-06](POO-06.md) implementou `VIRT`, `OVRD`, `ABSTRACT` e `FINAL`.
 
@@ -14,7 +14,7 @@ CLASS Conta ::
         this.$VR_SALDO = $VR_INICIAL;
     ::EFcc
 
-    PUBLIC VOID Fcc_DEPOSITAR(Double $VR_VALOR) ::
+    PUBLIC Void Fcc_DEPOSITAR(Double $VR_VALOR) ::
         this.$VR_SALDO += $VR_VALOR;
     ::EFcc
 
@@ -57,7 +57,7 @@ Saída esperada: `Ana 300`.
 
 ```text
 membro     = "PUBLIC" ( atributo | metodo | construtor )
-metodo     = ( tipo | "VOID" ) Fcc_NOME "(" [ parametros ] ")" "::" instrucoes "::EFcc"
+metodo     = ( tipo | "Void" ) Fcc_NOME "(" [ parametros ] ")" "::" instrucoes "::EFcc"
 construtor = NomeDaClasse "(" [ parametros ] ")" "::" instrucoes "::EFcc"
 objeto     = ( variavel | "this" ) { "." atributo }
 chamada    = objeto "." Fcc_NOME "(" [ argumentos ] ")"
@@ -77,7 +77,7 @@ criacao    = "NEW" NomeDeClasse "(" [ argumentos ] ")"
 
 - O método recebe a referência ao objeto. Alterar `this.$VR_X` altera o objeto de quem chamou.
 - Parâmetros, conversões, `REF`, arrays, `FBACK`, retorno e recursão seguem as regras das funções, inclusive a exigência de `ret` em todos os caminhos nos tipos em que ela já existe.
-- Uma chamada vale em expressão ou como instrução. Um método `VOID` só vale como instrução.
+- Uma chamada vale em expressão ou como instrução. Um método `Void` só vale como instrução.
 - O objeto é avaliado e verificado **antes** dos argumentos. Chamar método de `NULL` encerra o programa com código 2 e a linha do fonte, mesmo que o método não use `this`.
 - Se um argumento ou o próprio método trocar a variável, a chamada continua no objeto original.
 
@@ -137,7 +137,7 @@ As mensagens informam arquivo e linha e existem nos sete idiomas, de C267 a C279
 
 | Nº | Critério | Verificação |
 |---:|---|---|
-| 1 | Métodos | Cada tipo de parâmetro e de retorno, `VOID`, recursão e chamada a método declarado depois |
+| 1 | Métodos | Cada tipo de parâmetro e de retorno, `Void`, recursão e chamada a método declarado depois |
 | 2 | `this` | Leitura, escrita, identidade, retorno, argumento e as recusas |
 | 3 | Isolamento | O mesmo método em dois objetos altera só o objeto da chamada |
 | 4 | Construtor | Com e sem parâmetros, ausente, `ret;`, padrões dos atributos e criação de outros objetos dentro dele |

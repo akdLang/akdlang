@@ -1,6 +1,6 @@
 # POO-10 — Membros da classe
 
-[Sequência compartilhada](../examples/poo/estaticos.akdl) imprime 24.
+[Sequência compartilhada](../examples/oop/estaticos.akdl) imprime 24.
 Acesse métodos STATIC, campos STATIC e constantes CONST pelo nome da classe
 declarante. A visibilidade continua obrigatória. Os métodos estáticos
 não recebem this ou SUPER e não participam do despacho virtual.

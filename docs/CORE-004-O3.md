@@ -1,6 +1,6 @@
 # akdLang · CORE-004 · O3 · Atribuições compostas
 
-[Exemplo executável](../examples/compound.akdl) · [Catálogo e evidências](testes/compound.md)
+[Exemplo executável](../examples/compound.akdl) · [Catálogo e evidências](tests/compound.md)
 
 ## Contrato aprovado
 

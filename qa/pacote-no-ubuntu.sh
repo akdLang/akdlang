@@ -64,7 +64,7 @@ END
     check 'programa com SQLite' "$(user 'akdlang exec banco.akdl')" 42
     check 'exemplo' "$(user 'akdlangc exec /usr/share/doc/akdlang/examples/primos.akdl | head -c 1 | wc -c')" 1
     check 'compilar e executar' "$(user 'cp /usr/share/doc/akdlang/examples/fatorial.akdl . && akdlangc fatorial.akdl > /dev/null && ./fatorial > /dev/null; echo $?')" 0
-    for program in /usr/share/doc/akdlang/examples/bibliotecas/*.akdl; do
+    for program in /usr/share/doc/akdlang/examples/libraries/*.akdl; do
         user "akdlangc $program -o exemplo" > /dev/null || check "$program" falhou compila
     done
     has 'manual' "$(dpkg -L akdlang)" /usr/share/man/man1/akdlangc.1.gz

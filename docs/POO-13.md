@@ -1,7 +1,7 @@
 # POO-13 — Metadados
 
-Execute `./akdlangc --metadata examples/poo/metadados.akdl` para validar
-o [programa de exemplo](../examples/poo/metadados.akdl) e escrever um array
+Execute `./akdlangc --metadata examples/oop/metadados.akdl` para validar
+o [programa de exemplo](../examples/oop/metadados.akdl) e escrever um array
 JSON em stdout. A compilação normal não adiciona dados ao objeto.
 
 Antes de CLASS, INTF ou de um membro, use `%<ENTITY>`, `%<TABLE("ALUNO")>`

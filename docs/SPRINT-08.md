@@ -9,7 +9,7 @@
 
 ## IMPORT
 
-`IMPORT` divide um programa em vários arquivos. O [exemplo executável](../examples/import.akdl) usa três. A [validação](testes/import.md) lista os casos por regra.
+`IMPORT` divide um programa em vários arquivos. O [exemplo executável](../examples/import.akdl) usa três. A [validação](tests/import.md) lista os casos por regra.
 
 ```akdl
 // util.akdl
@@ -82,7 +82,7 @@ O compilador recusa gravar o executável sobre um arquivo importado.
 
 ## LIB e IMPORT_LIB
 
-`LIB` cria uma biblioteca reutilizável, e `IMPORT_LIB` a disponibiliza para um arquivo. O [exemplo executável](../examples/biblioteca.akdl) usa uma. A [validação](testes/lib.md) lista os casos por regra.
+`LIB` cria uma biblioteca reutilizável, e `IMPORT_LIB` a disponibiliza para um arquivo. O [exemplo executável](../examples/biblioteca.akdl) usa uma. A [validação](tests/lib.md) lista os casos por regra.
 
 ```akdl
 // financeiro.akdl
@@ -135,7 +135,7 @@ O programa tem um único espaço de nomes, que inclui as partes internas das bib
 
 ## Bibliotecas compiladas
 
-`IMPORT_LIB` também importa uma biblioteca `.so` com funções em convenção C. Uma `LIB` declara as funções dela, e os programas usam essa `LIB` como qualquer outra. O [exemplo executável](../examples/nativa.akdl) tem os três arquivos. A [validação](testes/nativa.md) lista os casos por regra.
+`IMPORT_LIB` também importa uma biblioteca `.so` com funções em convenção C. Uma `LIB` declara as funções dela, e os programas usam essa `LIB` como qualquer outra. O [exemplo executável](../examples/nativa.akdl) tem os três arquivos. A [validação](tests/nativa.md) lista os casos por regra.
 
 ```c
 /* financeiro.c: cc -shared -fPIC financeiro.c -o libfinanceiro.so */
@@ -174,7 +174,7 @@ Int Fcc_MAIN() ::
 | `Bool` | `bool` | Sim | Sim |
 | `Byte` | `uint8_t` | Sim | Sim |
 | `Str` | `const char*` | Sim, só leitura | Sim, copiado |
-| `VOID` | `void` | – | Sim |
+| `Void` | `void` | – | Sim |
 
 Os demais tipos, inclusive `REF`, arrays e FBACK, são erro de compilação.
 
@@ -193,7 +193,7 @@ Int Fcc_SOMA(Int $VR_A, Int $VR_B) = "int soma(int a, int b)";
 | `bool`, `_Bool` | `Bool` |
 | `unsigned char`, `uint8_t` | `Byte` |
 | `const char *` | `Str` |
-| `void` | `VOID`, só no retorno |
+| `void` | `Void`, só no retorno |
 
 - O compilador confere os tipos e a quantidade de parâmetros com a declaração em akdLang.
 - Um valor que não cabe no `int` de 32 bits termina o programa antes da chamada.

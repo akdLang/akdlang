@@ -12,4 +12,4 @@ Atribuições e argumentos copiam o identificador. Atribuir NULL a uma cópia n�
 
 O [programa de leitura](../examples/null-file.akdl) mantém uma cópia válida depois de atribuir NULL ao primeiro identificador. Com `fixture` contendo `abc`, imprime `abc` e termina com código 0. Sem esse arquivo, imprime `indisponivel` e termina com código 1.
 
-Esta entrega consolida T05 com testes e documentação. Preserva o compilador, o runtime, o conjunto de operações de AKFILE e a matriz de 546 combinações. EMPTY permanece adiado. Consulte o [catálogo e as evidências](testes/null.md).
+Esta entrega consolida T05 com testes e documentação. Preserva o compilador, o runtime, o conjunto de operações de AKFILE e a matriz de 546 combinações. EMPTY permanece adiado. Consulte o [catálogo e as evidências](tests/null.md).

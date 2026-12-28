@@ -1,7 +1,7 @@
 // Usa uma biblioteca compilada em C. Execute na raiz do repositório:
-//   cc -shared -fPIC examples/nativa/financeiro.c -o examples/nativa/libfinanceiro.so
+//   cc -shared -fPIC examples/native/financeiro.c -o examples/native/libfinanceiro.so
 //   ./akdlangc examples/nativa.akdl -o /tmp/nativa && /tmp/nativa
-IMPORT_LIB "nativa/financeiro.akdl";
+IMPORT_LIB "native/financeiro.akdl";
 
 Int Fcc_MAIN () ::
     Psh >> "Total: " >> Fcc_TOTAL(1000.0, 0.10) \L;

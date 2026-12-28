@@ -27,8 +27,8 @@ def register(case):
     ok('recursion','Psh >> N::Fcc_FACT(5);','120',ns('N','Int Fcc_FACT(Int $VR_N) :: IF $VR_N<=1 :: ret 1; ::EIF ret $VR_N*Fcc_FACT($VR_N-1); ::EFcc\n'))
     ok('qualified-in-condition','IF STOCK::Fcc_VALIDATE()==1 :: PDV::Fcc_VALIDATE(); Psh >> 1; ::EIF','1',both)
     ok('while-block','Int $VR_I=0; WHILE $VR_I<STOCK::Fcc_VALIDATE() :: $VR_I++; ::EWHILE Psh >> $VR_I;','1',stock)
-    ok('qualified-void','N::Fcc_PRINT();','yes',ns('N','VOID Fcc_PRINT() :: Psh >> "yes"; ::EFcc\n'))
-    ok('ref','Int $VR_N=2; N::Fcc_INC(REF $VR_N); Psh >> $VR_N;','3',ns('N','VOID Fcc_INC(REF Int $VR_N) :: $VR_N++; ::EFcc\n'))
+    ok('qualified-void','N::Fcc_PRINT();','yes',ns('N','Void Fcc_PRINT() :: Psh >> "yes"; ::EFcc\n'))
+    ok('ref','Int $VR_N=2; N::Fcc_INC(REF $VR_N); Psh >> $VR_N;','3',ns('N','Void Fcc_INC(REF Int $VR_N) :: $VR_N++; ::EFcc\n'))
     ok('fback','Psh >> Fcc_USE(STOCK::Fcc_VALIDATE()) >> Fcc_APPLY(PDV::Fcc_VALIDATE);','12',both+fn('USE','$VR_X','Int $VR_X')+fn('APPLY','$VR_F()','Callback $VR_F'),header='FBACK Int Callback();\n')
     ok('scoped-fback','Psh >> N::Fcc_CALL();','9',ns('N',fn('GET',9)+fn('CALL','Fcc_APPLY(Fcc_GET)'))+fn('APPLY','$VR_F()','Callback $VR_F'),header='FBACK Int Callback();\n')
     ok('builtin-shadowing','Psh >> N::Fcc_CALL() >> Fcc_ABS(-2);','72',ns('N',fn('ABS',7,'Int $VR_X')+fn('CALL','Fcc_ABS(1)')),header='CALL_LIB AKMATH;\n')
@@ -52,10 +52,10 @@ def register(case):
     bad('bad-close','', 'tipo esperado','NAMESPACE STOCK ::\n'+fn('GET',1)+'::ENAMESPACE\n')
     bad('main-in-namespace','', 'Fcc_MAIN nao pode estar em NAMESPACE',ns('A',fn('MAIN',0)))
     bad('nested-type-not-supported','', 'STRUCT antes das funcoes',ns('A','STRUCT T :: Int $VR_A; ::ESTRUCT\n'))
-    bad('void-in-expression','Psh >> N::Fcc_PRINT();','chamada VOID sem valor',ns('N','VOID Fcc_PRINT() :: ::EFcc\n'))
+    bad('void-in-expression','Psh >> N::Fcc_PRINT();','chamada Void sem valor',ns('N','Void Fcc_PRINT() :: ::EFcc\n'))
     bad('argument-type','Psh >> N::Fcc_GET("x");','tipos incompativeis',ns('N',fn('GET','$VR_X','Int $VR_X')))
     bad('native-wrapper-not-supported','', 'funcao nativa em NAMESPACE ainda nao suportada',ns('N','Int Fcc_GET() = "get";\n'))
-    bad('missing-ref','Int $VR_N=1; N::Fcc_INC($VR_N);','REF',ns('N','VOID Fcc_INC(REF Int $VR_N) :: $VR_N++; ::EFcc\n'))
+    bad('missing-ref','Int $VR_N=1; N::Fcc_INC($VR_N);','REF',ns('N','Void Fcc_INC(REF Int $VR_N) :: $VR_N++; ::EFcc\n'))
     bad('wrong-callback-signature','Psh >> Fcc_APPLY(N::Fcc_GET);','assinatura incompativel',ns('N',fn('GET',1,'Int $VR_X'))+fn('APPLY','$VR_F()','Callback $VR_F'),header='FBACK Int Callback();\n')
     bad('cross-module-duplicate','', 'nome repetido entre modulos',header='IMPORT_LIB "a.akdl"; IMPORT_LIB "b.akdl";\n',files={'a.akdl':'LIB A ::\n'+stock+'::ELIB\n','b.akdl':'LIB B ::\n'+stock+'::ELIB\n'})
     bad('no-transitive-import','Psh >> STOCK::Fcc_VALIDATE();','importe com IMPORT_LIB',header='IMPORT_LIB "outer.akdl";\n',files={'outer.akdl':'IMPORT_LIB "stock.akdl"; LIB OUTER :: Int Fcc_OUT() :: ret STOCK::Fcc_VALIDATE(); ::EFcc ::ELIB','stock.akdl':files['stock.akdl']})
@@ -87,11 +87,11 @@ def register(case):
         ns('A',fn('GET',8)+ns('B',fn('CALL','Fcc_APPLY(Fcc_GET)')))+fn('APPLY','$VR_F()','Callback $VR_F'),header='FBACK Int Callback();\n')
     for reserved in ('EXTENDS','SUPER','VIRT','OVRD','ABSTRACT','FINAL','MATH','FILE'):
         bad('reserved-'+reserved.lower(),'','nome de NAMESPACE invalido ou reservado',ns(reserved,fn('GET',1)))
-    # Exercise local VOID calls and error behavior without an explicit qualifier.
-    local_void = 'VOID Fcc_NOTIFY() :: Psh >> "notice"; ::EFcc\n'
+    # Exercise local Void calls and error behavior without an explicit qualifier.
+    local_void = 'Void Fcc_NOTIFY() :: Psh >> "notice"; ::EFcc\n'
     ok('local-void-statement', 'Psh >> N::Fcc_CALL();', 'notice7',
        ns('N', local_void+'Int Fcc_CALL() :: Fcc_NOTIFY(); ret 7; ::EFcc\n'))
-    bad('local-void-as-value', '', 'chamada VOID sem valor',
+    bad('local-void-as-value', '', 'chamada Void sem valor',
         ns('N', local_void+fn('CALL','Fcc_NOTIFY()')))
     bad('invalid-qualified-separator','Psh >> STOCK "::" Fcc_VALIDATE();',
         'expressao numerica esperada',stock)

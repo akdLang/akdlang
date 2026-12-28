@@ -3,17 +3,17 @@ STRUCT Ponto ::
     Double $VR_Y;
 ::ESTRUCT
 
-VOID Fcc_DOBRAR(REF Int $VR_X) ::
+Void Fcc_DOBRAR(REF Int $VR_X) ::
     $VR_X = $VR_X * 2;
 ::EFcc
 
-VOID Fcc_TROCAR(REF Int $VR_A, REF Int $VR_B) ::
+Void Fcc_TROCAR(REF Int $VR_A, REF Int $VR_B) ::
     Int $VR_T = $VR_A;
     $VR_A = $VR_B;
     $VR_B = $VR_T;
 ::EFcc
 
-VOID Fcc_MOVER(REF Ponto $VR_P, Double $VR_DX) ::
+Void Fcc_MOVER(REF Ponto $VR_P, Double $VR_DX) ::
     $VR_P.$VR_X += $VR_DX;
 ::EFcc
 

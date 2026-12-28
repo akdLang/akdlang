@@ -144,10 +144,12 @@ warm or green
 
 ## Functions
 
-A function returns a value with `ret`. `VOID` is for a function that returns none. Arguments are copies; `REF`, in the declaration and in the call, lets the function change the variable. A whole array is always shared.
+**Breaking change.** Replace the old return keyword `VOID` with `Void` in functions, methods, interfaces and `FBACK` signatures. Existing string literals and comments need no changes.
+
+A function returns a value with `ret`. `Void` is for a function that returns none. Arguments are copies; `REF`, in the declaration and in the call, lets the function change the variable. A whole array is always shared.
 
 ```akdlang
-VOID Fcc_SWAP(REF Int $VR_A, REF Int $VR_B) ::
+Void Fcc_SWAP(REF Int $VR_A, REF Int $VR_B) ::
     Int $VR_T = $VR_A;
     $VR_A = $VR_B;
     $VR_B = $VR_T;
@@ -279,7 +281,7 @@ CLASS Account ::
         this.$VR_BALANCE = $VR_START;
     ::EFcc
 
-    PUBLIC VOID Fcc_DEPOSIT(Double $VR_VALUE) ::
+    PUBLIC Void Fcc_DEPOSIT(Double $VR_VALUE) ::
         this.$VR_BALANCE += $VR_VALUE;
     ::EFcc
 ::ECLASS
@@ -309,7 +311,7 @@ CLASS Person ::
         this.$VR_NAME = $VR_N;
     ::EFcc
 
-    PUBLIC VOID Fcc_GREET() ::
+    PUBLIC Void Fcc_GREET() ::
         Psh >> "Hi, " >> this.$VR_NAME \L;
     ::EFcc
 ::ECLASS
@@ -323,7 +325,7 @@ CLASS Student EXTENDS Person ::
     ::EFcc
 ::ECLASS
 
-VOID Fcc_WELCOME(Person $VR_P) ::
+Void Fcc_WELCOME(Person $VR_P) ::
     $VR_P.Fcc_GREET();
 ::EFcc
 
@@ -354,7 +356,7 @@ ABSTRACT CLASS Shape ::
         ret "shape";
     ::EFcc
 
-    PUBLIC VOID Fcc_SHOW() ::
+    PUBLIC Void Fcc_SHOW() ::
         Psh >> this.Fcc_NAME() >> ": " >> this.Fcc_AREA() \L;
     ::EFcc
 ::ECLASS
@@ -399,7 +401,7 @@ Write `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` and `::ECLASS` in capital let
 
 ## More than one file
 
-`IMPORT "file.akdl";` brings the functions and types of another file. `IMPORT_LIB "file.akdl";` brings a library, which is a file whose functions are inside `LIB NAME :: … ::ELIB`. The path is relative to the file that imports. Each file imports directly what it uses, without cycles. There is a complete library in [aplicacoes/biblioteca-propria](../../aplicacoes/biblioteca-propria/boletim.akdl).
+`IMPORT "file.akdl";` brings the functions and types of another file. `IMPORT_LIB "file.akdl";` brings a library, which is a file whose functions are inside `LIB NAME :: … ::ELIB`. The path is relative to the file that imports. Each file imports directly what it uses, without cycles. There is a complete library in [applications/biblioteca-propria](../../applications/custom-library/boletim.akdl).
 
 `IMPORT_LIB` also declares functions of a compiled `.so` library: see [examples/nativa.akdl](../../examples/nativa.akdl).
 

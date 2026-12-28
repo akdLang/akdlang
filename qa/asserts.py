@@ -54,7 +54,7 @@ def register(case):
     fails('parece-delimitador', 'ASSERT 0, "; ::EFcc // /*";', 2, '; ::EFcc // /*')
     fails('varias-linhas', '\n\nASSERT\n 1==2\n , "m"\n ;', 4, 'm')
     fails('linha-depois-de-chamada', 'ASSERT Fcc_N(), "m";', 2, 'm', helper='\n\nInt Fcc_N() ::\n Int $VR_X=1;\n ret $VR_X-1;\n::EFcc\n')
-    fails('em-funcao', 'Fcc_P(1);\nFcc_P(0);\nPsh >> "depois";', 7, 'm', '1', helper='VOID Fcc_P(Int $VR_X) :: ASSERT $VR_X, "m"; Psh >> $VR_X; ::EFcc\n')
+    fails('em-funcao', 'Fcc_P(1);\nFcc_P(0);\nPsh >> "depois";', 7, 'm', '1', helper='Void Fcc_P(Int $VR_X) :: ASSERT $VR_X, "m"; Psh >> $VR_X; ::EFcc\n')
     fails('em-laco', 'Int $VR_I=0;\nWHILE 1 ::\nPsh >> $VR_I;\nASSERT $VR_I<2, "limite";\n$VR_I++;\n::EWHILE', 5, 'limite', '012')
     fails('primeira-falha', 'ASSERT 1, "a";\nASSERT 0, "b";\nASSERT 0, "c";', 3, 'b')
     fails('entrada', 'Int $VR_X; Scn << $VR_X;\nASSERT $VR_X>0, "positivo";', 3, 'positivo', stdin='-5\n')
@@ -80,8 +80,8 @@ def register(case):
     for key, header, body, message in [
         ('condicao-enum', cor, 'ASSERT AZUL;', number), ('condicao-live', no, 'No $VR_A; ASSERT $VR_A;', number),
         ('condicao-matrix', '', 'Matrix $VT_M[1][1]; ASSERT $VT_M;', number),
-        ('condicao-void', '', 'ASSERT Fcc_P();', 'chamada VOID sem valor'),
+        ('condicao-void', '', 'ASSERT Fcc_P();', 'chamada Void sem valor'),
         ('fora-de-funcao', 'ASSERT 1;\n', '', 'tipo esperado'), ('alias-reservado', 'DEFINITION ASSERT = Int;\n', '', 'ASSERT')]:
-        check(371, key, body, error=message, rc=1, header=header, helper='VOID Fcc_P() :: ret; ::EFcc\n')
+        check(371, key, body, error=message, rc=1, header=header, helper='Void Fcc_P() :: ret; ::EFcc\n')
     check(371, 'nao-substitui-retorno', '', error='retorno Bool obrigatorio em todos os caminhos', rc=1,
           helper='Bool Fcc_B() :: ASSERT FALSE; ::EFcc\n')

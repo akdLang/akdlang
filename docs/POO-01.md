@@ -9,7 +9,7 @@ CLASS Pessoa ::
 ::ECLASS
 ```
 
-[Exemplo executável](../examples/poo/pessoa.akdl) · [Validação](testes/poo-01.md) · [Testes](../qa/classes.py)
+[Exemplo executável](../examples/oop/pessoa.akdl) · [Validação](tests/poo-01.md) · [Testes](../qa/classes.py)
 
 > **Atualização:** a [POO-02](POO-02.md) implementou `NEW`, que passou a ser reservada, e aceitou a classe como tipo. O que este documento diz sobre esses dois pontos vale para a versão da POO-01. A [POO-03](POO-03.md) implementou métodos, `this` e construtores: os erros que os recusavam saíram, e a classe pode ter só métodos. A [POO-05](POO-05.md) implementou `EXTENDS`, e a [POO-06](POO-06.md), `VIRT`, `OVRD`, `ABSTRACT` e `FINAL`.
 
@@ -73,6 +73,6 @@ As marcas ficam em cada bloco porque, no fim do objeto, como na `LIVE STRUCT`, m
 ./build.sh
 python3 qa/suite.py --seed 20261215   # grupos CLASS448 a CLASS451
 ./testar-ferramentas.sh               # editor
-python3 idiomas/gerar.py --check
+python3 locales/gerar.py --check
 python3 qa/test-idiomas.py ./akdlangc
 ```

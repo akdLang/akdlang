@@ -1,7 +1,7 @@
 # POO-07 — Interfaces
 
-[Exemplo com duas interfaces](../examples/poo/interfaces.akdl). Execute
-`./akdlangc exec examples/poo/interfaces.akdl` para obter `7.5 metros`.
+[Exemplo com duas interfaces](../examples/oop/interfaces.akdl). Execute
+`./akdlangc exec examples/oop/interfaces.akdl` para obter `7.5 metros`.
 
 Declare `INTF Nome :: ... ::EINTF` antes das classes que usam o contrato.
 Cada método termina em ponto e vírgula e é público por definição.

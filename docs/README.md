@@ -7,10 +7,10 @@ The language is **akdLang Standard Edition (SE)**. The [English user manual](en/
 | Path | Purpose |
 |---|---|
 | [en/](en/README.md) | Installation, syntax, CLI, API, errors, debugger and licensing |
-| [bibliotecas/](bibliotecas/README.md) | Detailed native library contracts, limits and assumptions |
+| [libraries/](libraries/README.md) | Detailed native library contracts, limits and assumptions |
 | [examples/](../examples/README.md) | Small executable programs |
-| [aplicacoes/](../aplicacoes/README.md) | Complete applications |
-| [extensao/](../extensao/README.md) | VS Code extension |
+| [applications/](../applications/README.md) | Complete applications |
+| [extension/](../extension/README.md) | VS Code extension |
 
 ## Contributor documentation
 
@@ -18,7 +18,7 @@ The language is **akdLang Standard Edition (SE)**. The [English user manual](en/
 |---|---|
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | Required quality gate and review policy |
 | [QA.md](../QA.md) | Testing, evidence and historical reports |
-| [testes/](testes/README.md) | Scenarios, traceability, coverage and evidence |
+| [tests/](tests/README.md) | Scenarios, traceability, coverage and evidence |
 | [backlog-tecnico.md](backlog-tecnico.md) | Technical backlog |
 | [DECLARACOES-MULTIPLAS.md](DECLARACOES-MULTIPLAS.md) | Local scalar declaration grammar and acceptance tests |
 | [POO-01.md](POO-01.md) | Object orientation, part 1: `CLASS` with public attributes |
@@ -41,17 +41,17 @@ akdlang/
 ├── akdlangc.cpp       # compiler and command line
 ├── runtime.c         # native runtime
 ├── runtime_native.c  # dynamic-library support
-├── bibliotecas/      # native library source and API declarations
-├── idiomas/          # message catalogs and generators
-├── extensao/         # VS Code extension generator and tests
+├── libraries/      # native library source and API declarations
+├── locales/          # message catalogs and generators
+├── extension/         # VS Code extension generator and tests
 ├── examples/         # runnable akdLang samples
-├── aplicacoes/       # complete example applications
+├── applications/       # complete example applications
 ├── qa/               # automated checks and editor tooling
 ├── tests/            # regression fixtures
 ├── docs/             # current documentation and technical history
 │   ├── en/           # English user manual
-│   ├── bibliotecas/  # detailed library documentation
-│   ├── testes/       # traceable test catalog
+│   ├── libraries/  # detailed library documentation
+│   ├── tests/       # traceable test catalog
 │   ├── archive/qa/   # older alpha reports and logs
 │   └── assets/       # official logo
 ├── debian/           # package metadata

@@ -20,14 +20,14 @@ From the root of a source checkout with the development dependencies installed:
 ```bash
 python3 qa/test-akqualy.py ./akdlangc
 AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc
-./akdlang exec examples/qualidade/akqualy.akdl
+./akdlang exec examples/quality/akqualy.akdl
 ```
 
-The Python runner validates the library; the example itself is written in akdLang. [Library contract](docs/bibliotecas/AKQUALY.md) · [Test documentation](docs/testes/AKQUALY.md).
+The Python runner validates the library; the example itself is written in akdLang. [Library contract](docs/libraries/AKQUALY.md) · [Test documentation](docs/tests/AKQUALY.md).
 
 ## Evidence
 
-- [Test catalog](docs/testes/README.md): scenarios and traceability
+- [Test catalog](docs/tests/README.md): scenarios and traceability
 - [CI workflow](.github/workflows/qualidade.yml): builds from source, runs the campaign and compares coverage against the base revision
 - [Historical alpha reports and logs](docs/archive/qa/README.md): preserved records
 - [GitHub Actions](https://github.com/thiagoalanjs/akdlang/actions): results and evidence by revision

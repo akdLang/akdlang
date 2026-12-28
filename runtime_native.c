@@ -63,4 +63,4 @@ static OriginScope native_scope;
 void ak_native_begin(void){origin_begin(&native_scope);}
 TaggedResult ak_native_end(uint64_t value){return origin_end(&native_scope,value);}
 
-#include "bibliotecas/nativas.c"
+#include "libraries/nativas.c"

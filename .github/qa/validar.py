@@ -8,8 +8,8 @@ import subprocess
 import sys
 
 out, base = map(Path, sys.argv[1:])
-docs = Path("docs/testes")
-proof = docs / "evidencias"
+docs = Path("docs/tests")
+proof = docs / "evidence"
 minimum = {"regressao": 40, "ampliada": 2330, "memoria": 38, "editor": 69, "sanitizers": 9}
 
 
@@ -36,9 +36,9 @@ def validate_catalog():
     for row in csv.DictReader(read(table).splitlines(), delimiter="\t"):
         scenario, case = row["CEN"], row["CT"]
         require(case not in cases and case and scenario, f"ID inválido ou repetido: {case}")
-        require(row["Ficha"] == f"cenarios/{scenario}.md#{case.lower()}", case)
+        require(row["Ficha"] == f"scenarios/{scenario}.md#{case.lower()}", case)
         if scenario not in pages:
-            content = read(docs / "cenarios" / (scenario + ".md"))
+            content = read(docs / "scenarios" / (scenario + ".md"))
             parts = re.split(r"^## (CT-\d+)$", content, flags=re.M)
             pages[scenario] = dict(zip(parts[1::2], parts[2::2]))
             require(len(pages[scenario]) == len(parts)//2, f"CT duplicado em {scenario}")
@@ -55,6 +55,8 @@ def validate_catalog():
         counts[log] += 1
     require(sum(map(len, pages.values())) == len(cases) and len(pages) >= 137, "Catálogo incompleto")
     old = base / table
+    if not old.exists():
+        old = base / "docs/testes/evidencias/rastreabilidade.tsv"
     if old.exists():
         for row in csv.DictReader(read(old).splitlines(), delimiter="\t"):
             require(row["CT"] in cases and cases[row["CT"]][0] == row["CEN"],
@@ -97,7 +99,7 @@ def validate_results(counts, cases):
 
 
 def coverage(revision):
-    report = json.loads(read(out / ("cobertura-"+revision) / "resumo.json"))
+    report = json.loads(read(out / ("coverage-"+revision) / "resumo.json"))
     metrics = {}
     for key, source in (("depois", "akdlangc.cpp"), ("runtime", "runtime.c")):
         for kind, prefix in (("linhas", "Lines executed"), ("branches", "Taken at least once")):
@@ -116,7 +118,7 @@ counts, cases = validate_catalog()
 validate_results(counts, cases)
 changes = read(out / "alteracoes.txt").splitlines()
 if drops:
-    require(any(p.startswith("docs/testes/cobertura/") and p.endswith(".md") and
+    require(any(p.startswith("docs/tests/coverage/") and p.endswith(".md") and
                 Path(p).is_file() and all(k in read(Path(p)) for k in drops) for p in changes),
             "Queda de cobertura sem investigação registrada: "+str(drops))
     print("Revisão técnica da justificativa obrigatória:", drops)

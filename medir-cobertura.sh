@@ -7,7 +7,7 @@ root=$(pwd)
 for tool in cc c++ nm gcov python3; do command -v "$tool" >/dev/null || { echo "Ferramenta ausente: $tool" >&2; exit 2; }; done
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
-mkdir -p qa-results/cobertura
+mkdir -p qa-results/coverage
 cc -std=c11 -O0 -g --coverage -fno-pie -c "$root/runtime.c" -o "$tmp/runtime.o"
 cc --coverage -static -fno-pie -no-pie "$tmp/runtime.o" -lgmp -lm -o "$tmp/runtime"
 cc -std=c11 -O0 -g --coverage -fno-pie -c "$root/runtime_native.c" -o "$tmp/runtime_native.o"
@@ -16,14 +16,14 @@ python3 "$root/embutir-runtime.py" "$tmp/runtime" "$tmp/runtime-native" > "$tmp/
 c++ -std=c++17 -O0 -g --coverage -I"$tmp" -c "$root/akdlangc.cpp" -o "$tmp/akdlangc.o"
 c++ --coverage "$tmp/akdlangc.o" -o "$tmp/akdlangc-cov"
 # Both measurements use identical compiler instrumentation and cumulative counters.
-AKDLANG_COMPILER="$tmp/akdlangc-cov" ./testar-regressao.sh > qa-results/cobertura/regressao.log 2>&1
-(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > baseline.log; cp akdlangc.cpp.gcov "$root/qa-results/cobertura/antes.gcov"; cp baseline.log "$root/qa-results/cobertura/antes.log")
+AKDLANG_COMPILER="$tmp/akdlangc-cov" ./testar-regressao.sh > qa-results/coverage/regressao.log 2>&1
+(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > baseline.log; cp akdlangc.cpp.gcov "$root/qa-results/coverage/antes.gcov"; cp baseline.log "$root/qa-results/coverage/antes.log")
 status=0
-python3 qa/suite.py --compiler "$tmp/akdlangc-cov" --report qa-results/cobertura/execucao > qa-results/cobertura/ampliado.log || status=1
-python3 qa/test-memory.py --compiler "$tmp/akdlangc-cov" > qa-results/cobertura/memoria.log || status=1
-python3 qa/test-declarations.py "$tmp/akdlangc-cov" > qa-results/cobertura/declaracoes.log || status=1
-python3 qa/test-akqualy.py "$tmp/akdlangc-cov" > qa-results/cobertura/akqualy.log || status=1
-python3 qa/test-namespaces.py "$tmp/akdlangc-cov" > qa-results/cobertura/namespaces.log || status=1
+python3 qa/suite.py --compiler "$tmp/akdlangc-cov" --report qa-results/coverage/execution > qa-results/coverage/ampliado.log || status=1
+python3 qa/test-memory.py --compiler "$tmp/akdlangc-cov" > qa-results/coverage/memoria.log || status=1
+python3 qa/test-declarations.py "$tmp/akdlangc-cov" > qa-results/coverage/declaracoes.log || status=1
+python3 qa/test-akqualy.py "$tmp/akdlangc-cov" > qa-results/coverage/akqualy.log || status=1
+python3 qa/test-namespaces.py "$tmp/akdlangc-cov" > qa-results/coverage/namespaces.log || status=1
 # Exercise the native debugger through normal process exit so gcov flushes
 # the runtime counters. The editor adapter can terminate a stopped process.
 cat > "$tmp/debug.akdl" <<'EOF'
@@ -35,11 +35,11 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/debug.akdl" -o "$tmp/debug" > qa-results/cobertura/debug.log
-printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/debug" 3<&0 4>qa-results/cobertura/debug.events > "$tmp/stdout"
+"$tmp/akdlangc-cov" --debug "$tmp/debug.akdl" -o "$tmp/debug" > qa-results/coverage/debug.log
+printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/debug" 3<&0 4>qa-results/coverage/debug.events > "$tmp/stdout"
 test "$(cat "$tmp/stdout")" = 1
-grep -Fxq "$(printf 'VAR\t$VR_B\t11\t0')" qa-results/cobertura/debug.events
-grep -Fxq "$(printf 'VAR\t$VR_B\t11\t1')" qa-results/cobertura/debug.events
+grep -Fxq "$(printf 'VAR\t$VR_B\t11\t0')" qa-results/coverage/debug.events
+grep -Fxq "$(printf 'VAR\t$VR_B\t11\t1')" qa-results/coverage/debug.events
 # A separate run keeps the historical Bool probe unchanged. Check the
 # zero-initialized slot, then its unsigned upper bound after a function call.
 cat > "$tmp/byte-debug.akdl" <<'EOF'
@@ -51,12 +51,12 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/byte-debug.akdl" -o "$tmp/byte-debug" > qa-results/cobertura/byte-debug.log
-printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/byte-debug" 3<&0 4>qa-results/cobertura/byte-debug.events > "$tmp/byte-stdout"
+"$tmp/akdlangc-cov" --debug "$tmp/byte-debug.akdl" -o "$tmp/byte-debug" > qa-results/coverage/byte-debug.log
+printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/byte-debug" 3<&0 4>qa-results/coverage/byte-debug.events > "$tmp/byte-stdout"
 test "$(cat "$tmp/byte-stdout")" = 255
-grep -Fxq "$(printf 'VAR\t$VR_B\t12\t0')" qa-results/cobertura/byte-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_N\t12\t255')" qa-results/cobertura/byte-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_B\t12\t255')" qa-results/cobertura/byte-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_B\t12\t0')" qa-results/coverage/byte-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_N\t12\t255')" qa-results/coverage/byte-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_B\t12\t255')" qa-results/coverage/byte-debug.events
 # UTF-8 stdin and scalar previews over separate descriptors.
 cat > "$tmp/char-debug.akdl" <<'EOF'
 Int Fcc_MAIN() ::
@@ -68,14 +68,14 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/char-debug.akdl" -o "$tmp/char-debug" > qa-results/cobertura/char-debug.log
+"$tmp/akdlangc-cov" --debug "$tmp/char-debug.akdl" -o "$tmp/char-debug" > qa-results/coverage/char-debug.log
 printf 'go\ngo\ngo\ngo\ngo\ngo\n' > "$tmp/commands"
-printf '😀' | "$tmp/char-debug" 3<"$tmp/commands" 4>qa-results/cobertura/char-debug.events > "$tmp/char-output"
+printf '😀' | "$tmp/char-debug" 3<"$tmp/commands" 4>qa-results/coverage/char-debug.events > "$tmp/char-output"
 printf '😀' | cmp - "$tmp/char-output"
-grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+0000')" qa-results/cobertura/char-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+1F600')" qa-results/cobertura/char-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_S\t3\t"\\xf0\\x9f\\x98\\x80"')" qa-results/cobertura/char-debug.events
-grep -Fxq "$(printf 'VAR\t$VT_V\t7\t[2 x 1] {128512, 0}')" qa-results/cobertura/char-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+0000')" qa-results/coverage/char-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_C\t13\tU+1F600')" qa-results/coverage/char-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_S\t3\t"\\xf0\\x9f\\x98\\x80"')" qa-results/coverage/char-debug.events
+grep -Fxq "$(printf 'VAR\t$VT_V\t7\t[2 x 1] {128512, 0}')" qa-results/coverage/char-debug.events
 # ENUM shows its ordinal. CONST keeps its value visible to the debugger.
 cat > "$tmp/enum-debug.akdl" <<'EOF'
 ENUM Cor :: VERMELHO, VERDE, AZUL ::EENUM
@@ -86,11 +86,11 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/enum-debug.akdl" -o "$tmp/enum-debug" > qa-results/cobertura/enum-debug.log
-printf 'go\ngo\ngo\ngo\n' | "$tmp/enum-debug" 3<&0 4>qa-results/cobertura/enum-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_K\t0\t-5')" qa-results/cobertura/enum-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_C\t15\t0')" qa-results/cobertura/enum-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_C\t15\t2')" qa-results/cobertura/enum-debug.events
+"$tmp/akdlangc-cov" --debug "$tmp/enum-debug.akdl" -o "$tmp/enum-debug" > qa-results/coverage/enum-debug.log
+printf 'go\ngo\ngo\ngo\n' | "$tmp/enum-debug" 3<&0 4>qa-results/coverage/enum-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_K\t0\t-5')" qa-results/coverage/enum-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_C\t15\t0')" qa-results/coverage/enum-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_C\t15\t2')" qa-results/coverage/enum-debug.events
 # STRUCT appears as its fields. A path above 255 bytes is left out, and the
 # variables after it are still shown.
 long=$(printf 'A%.0s' $(seq 1 250))
@@ -103,12 +103,12 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/struct-debug.akdl" -o "$tmp/struct-debug" > qa-results/cobertura/struct-debug.log
-printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/struct-debug" 3<&0 4>qa-results/cobertura/struct-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_A.$VR_NOME\t3\t"Ana"')" qa-results/cobertura/struct-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_A.$VR_IDADE\t0\t20')" qa-results/cobertura/struct-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_Z\t0\t7')" qa-results/cobertura/struct-debug.events
-if grep -Fq "$long" qa-results/cobertura/struct-debug.events; then exit 1; fi
+"$tmp/akdlangc-cov" --debug "$tmp/struct-debug.akdl" -o "$tmp/struct-debug" > qa-results/coverage/struct-debug.log
+printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/struct-debug" 3<&0 4>qa-results/coverage/struct-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_A.$VR_NOME\t3\t"Ana"')" qa-results/coverage/struct-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_A.$VR_IDADE\t0\t20')" qa-results/coverage/struct-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_Z\t0\t7')" qa-results/coverage/struct-debug.events
+if grep -Fq "$long" qa-results/coverage/struct-debug.events; then exit 1; fi
 # A LIVE STRUCT variable appears as a reference, without its fields.
 cat > "$tmp/live-debug.akdl" <<EOF
 LIVE STRUCT No :: Int \$VR_V; No \$VR_P; ::ESTRUCT
@@ -118,10 +118,10 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/live-debug.akdl" -o "$tmp/live-debug" > qa-results/cobertura/live-debug.log
-printf 'go\ngo\ngo\ngo\n' | "$tmp/live-debug" 3<&0 4>qa-results/cobertura/live-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_A\t16\t<referencia>')" qa-results/cobertura/live-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_B\t16\t<nulo>')" qa-results/cobertura/live-debug.events
+"$tmp/akdlangc-cov" --debug "$tmp/live-debug.akdl" -o "$tmp/live-debug" > qa-results/coverage/live-debug.log
+printf 'go\ngo\ngo\ngo\n' | "$tmp/live-debug" 3<&0 4>qa-results/coverage/live-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_A\t16\t<referencia>')" qa-results/coverage/live-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_B\t16\t<nulo>')" qa-results/coverage/live-debug.events
 # An array in the heap shows its shape. One that was not created is null.
 cat > "$tmp/array-debug.akdl" <<'EOF'
 Int Fcc_MAIN() ::
@@ -132,15 +132,15 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/array-debug.akdl" -o "$tmp/array-debug" > qa-results/cobertura/array-debug.log
-printf 'go\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/array-debug" 3<&0 4>qa-results/cobertura/array-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_X\t0\t<nulo>')" qa-results/cobertura/array-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_A\t0\t[2] {3, 4}')" qa-results/cobertura/array-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_M\t2\t[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}')" qa-results/cobertura/array-debug.events
+"$tmp/akdlangc-cov" --debug "$tmp/array-debug.akdl" -o "$tmp/array-debug" > qa-results/coverage/array-debug.log
+printf 'go\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/array-debug" 3<&0 4>qa-results/coverage/array-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_X\t0\t<nulo>')" qa-results/coverage/array-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_A\t0\t[2] {3, 4}')" qa-results/coverage/array-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_M\t2\t[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}')" qa-results/coverage/array-debug.events
 # A REF parameter shows the value of the argument, and a STRUCT its fields.
 cat > "$tmp/ref-debug.akdl" <<'EOF'
 STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT
-VOID Fcc_F(REF Int $VR_R, REF P $VR_S) ::
+Void Fcc_F(REF Int $VR_R, REF P $VR_S) ::
  $VR_R = 6; $VR_S.$VR_Y = 7;
  ret;
 ::EFcc
@@ -150,21 +150,21 @@ Int Fcc_MAIN() ::
  ret 0;
 ::EFcc
 EOF
-"$tmp/akdlangc-cov" --debug "$tmp/ref-debug.akdl" -o "$tmp/ref-debug" > qa-results/cobertura/ref-debug.log
-printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/ref-debug" 3<&0 4>qa-results/cobertura/ref-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_R\t0\t5')" qa-results/cobertura/ref-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_R\t0\t6')" qa-results/cobertura/ref-debug.events
-grep -Fxq "$(printf 'VAR\t$VR_S.$VR_Y\t0\t7')" qa-results/cobertura/ref-debug.events
-# VOID returns to the same caller frame after both ret; and fallthrough.
-"$tmp/akdlangc-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/cobertura/void-debug.log
-printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/cobertura/void-debug.events > "$tmp/void-output"
+"$tmp/akdlangc-cov" --debug "$tmp/ref-debug.akdl" -o "$tmp/ref-debug" > qa-results/coverage/ref-debug.log
+printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/ref-debug" 3<&0 4>qa-results/coverage/ref-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_R\t0\t5')" qa-results/coverage/ref-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_R\t0\t6')" qa-results/coverage/ref-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_S.$VR_Y\t0\t7')" qa-results/coverage/ref-debug.events
+# Void returns to the same caller frame after both ret; and fallthrough.
+"$tmp/akdlangc-cov" --debug examples/void-echo.akdl -o "$tmp/void-debug" > qa-results/coverage/void-debug.log
+printf 'go\ngo\ngo\ngo\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/void-debug" 3<&0 4>qa-results/coverage/void-debug.events > "$tmp/void-output"
 printf 'AB!' | cmp - "$tmp/void-output"
 awk '$1=="STOP" && $4=="Fcc_MAIN" {if (++n==1) frame=$3; if (frame!=$3) exit 1}
      $1=="STOP" && $4=="Fcc_ECHO" && $2==2 {calls++}
-     END {if (n!=3 || calls!=2) exit 1}' qa-results/cobertura/void-debug.events
+     END {if (n!=3 || calls!=2) exit 1}' qa-results/coverage/void-debug.events
 # Recovery must report all four independent errors in one editor request.
 cat > "$tmp/void-invalid.akdl" <<'EOF'
-VOID Fcc_P() ::
+Void Fcc_P() ::
  ret 0;
 ::EFcc
 Int Fcc_MAIN() ::
@@ -174,17 +174,17 @@ Int Fcc_MAIN() ::
 ::EFcc
 EOF
 rc=0
-"$tmp/akdlangc-cov" --check-all "$tmp/void-invalid.akdl" >qa-results/cobertura/void-invalid.log 2>&1 || rc=$?
+"$tmp/akdlangc-cov" --check-all "$tmp/void-invalid.akdl" >qa-results/coverage/void-invalid.log 2>&1 || rc=$?
 test "$rc" = 1
 python3 - <<'CHECK'
 import json
 from pathlib import Path
-lines=Path('qa-results/cobertura/void-invalid.log').read_text().splitlines()
+lines=Path('qa-results/coverage/void-invalid.log').read_text().splitlines()
 items=[json.loads(line[9:]) for line in lines if line.startswith("AKD_DIAG ")]
-expected=[(2,"ret em VOID exige apenas ';'"), (5,"chamada VOID sem valor: use como instrucao"),
-          (6,"instrucao nao suportada"), (7,"ret sem valor requer funcao VOID")]
+expected=[(2,"ret em Void exige apenas ';'"), (5,"chamada Void sem valor: use como instrucao"),
+          (6,"instrucao nao suportada"), (7,"ret sem valor requer funcao Void")]
 if [(d["line"],d["message"]) for d in items]!=expected:
-    raise SystemExit("Diagnósticos VOID divergentes: "+repr(items))
+    raise SystemExit("Diagnósticos Void divergentes: "+repr(items))
 CHECK
 # A missing semicolon must not hide the statement on the following line.
 cat > "$tmp/control-invalid.akdl" <<'EOF'
@@ -200,12 +200,12 @@ Int Fcc_MAIN() ::
 ::EFcc
 EOF
 rc=0
-"$tmp/akdlangc-cov" --check-all "$tmp/control-invalid.akdl" >qa-results/cobertura/control-invalid.log 2>&1 || rc=$?
+"$tmp/akdlangc-cov" --check-all "$tmp/control-invalid.akdl" >qa-results/coverage/control-invalid.log 2>&1 || rc=$?
 test "$rc" = 1
 python3 - <<'CHECK'
 import json
 from pathlib import Path
-lines=Path('qa-results/cobertura/control-invalid.log').read_text().splitlines()
+lines=Path('qa-results/coverage/control-invalid.log').read_text().splitlines()
 items=[json.loads(line[9:]) for line in lines if line.startswith("AKD_DIAG ")]
 expected=[(2,"esperado ';'"), (3,"BREAK fora de laco"), (4,"esperado ';'"),
           (6,"variavel nao declarada: $VR_Q"), (8,"CONTINUE fora de laco")]
@@ -221,44 +221,44 @@ Int Fcc_MAIN() ::
  Psh >> 3 @ "4;
 EOF
 rc=0
-"$tmp/akdlangc-cov" --check-all "$tmp/lex-invalid.akdl" >qa-results/cobertura/lex-invalid.log 2>&1 || rc=$?
+"$tmp/akdlangc-cov" --check-all "$tmp/lex-invalid.akdl" >qa-results/coverage/lex-invalid.log 2>&1 || rc=$?
 test "$rc" = 1
 python3 - <<'CHECK'
 import json
 from pathlib import Path
-lines=Path('qa-results/cobertura/lex-invalid.log').read_text().splitlines()
+lines=Path('qa-results/coverage/lex-invalid.log').read_text().splitlines()
 items=[json.loads(line[9:]) for line in lines if line.startswith("AKD_DIAG ")]
 expected=[(2,"string sem fechamento"), (3,"caractere nao reconhecido: @"), (4,"comentario sem fechamento")]
 if [(d["line"],d["message"]) for d in items]!=expected:
     raise SystemExit("Diagnósticos léxicos divergentes: "+repr(items))
 CHECK
 # Stops inside imported files, and an error in one of them seen from the editor.
-mkdir -p "$tmp/modulos"
-printf 'Int Fcc_BASE() ::\n ret 2;\n::EFcc\n' > "$tmp/modulos/base.akdl"
-printf 'IMPORT "base.akdl";\nInt Fcc_DOBRO(Int $VR_N) ::\n ret Fcc_BASE()*$VR_N;\n::EFcc\n' > "$tmp/modulos/util.akdl"
-printf 'IMPORT "util.akdl";\nInt Fcc_MAIN() ::\n Psh >> Fcc_DOBRO(4);\n ret 0;\n::EFcc\n' > "$tmp/modulos/main.akdl"
-"$tmp/akdlangc-cov" --debug "$tmp/modulos/main.akdl" -o "$tmp/modulos/main" > qa-results/cobertura/module-debug.log
-printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/modulos/main" 3<&0 4>qa-results/cobertura/module-debug.events > "$tmp/module-stdout"
+mkdir -p "$tmp/modules"
+printf 'Int Fcc_BASE() ::\n ret 2;\n::EFcc\n' > "$tmp/modules/base.akdl"
+printf 'IMPORT "base.akdl";\nInt Fcc_DOBRO(Int $VR_N) ::\n ret Fcc_BASE()*$VR_N;\n::EFcc\n' > "$tmp/modules/util.akdl"
+printf 'IMPORT "util.akdl";\nInt Fcc_MAIN() ::\n Psh >> Fcc_DOBRO(4);\n ret 0;\n::EFcc\n' > "$tmp/modules/main.akdl"
+"$tmp/akdlangc-cov" --debug "$tmp/modules/main.akdl" -o "$tmp/modules/main" > qa-results/coverage/module-debug.log
+printf 'go\ngo\ngo\ngo\ngo\n' | "$tmp/modules/main" 3<&0 4>qa-results/coverage/module-debug.events > "$tmp/module-stdout"
 test "$(cat "$tmp/module-stdout")" = 8
-grep -q "Fcc_BASE.*/modulos/base\.akdl" qa-results/cobertura/module-debug.events
-printf 'Int Fcc_BASE() ::\n ret $VR_X;\n::EFcc\n' > "$tmp/modulos/base.akdl"
+grep -q "Fcc_BASE.*/modules/base\.akdl" qa-results/coverage/module-debug.events
+printf 'Int Fcc_BASE() ::\n ret $VR_X;\n::EFcc\n' > "$tmp/modules/base.akdl"
 rc=0
-"$tmp/akdlangc-cov" --check-editor "$tmp/modulos/main.akdl" < "$tmp/modulos/main.akdl" >qa-results/cobertura/module-invalid.log 2>&1 || rc=$?
+"$tmp/akdlangc-cov" --check-editor "$tmp/modules/main.akdl" < "$tmp/modules/main.akdl" >qa-results/coverage/module-invalid.log 2>&1 || rc=$?
 test "$rc" = 1
-grep -q '"token":"$VR_X".*"import":{"line":1,' qa-results/cobertura/module-invalid.log
-python3 qa/metadata.py "$tmp/akdlangc-cov" > qa-results/cobertura/metadata.log
+grep -q '"token":"$VR_X".*"import":{"line":1,' qa-results/coverage/module-invalid.log
+python3 qa/metadata.py "$tmp/akdlangc-cov" > qa-results/coverage/metadata.log
 # Simulated failures: memory, files, network, components and invalid sources.
-./qa/test-falhas.sh "$tmp" --coverage > qa-results/cobertura/falhas.log 2>&1 || status=1
-(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cp akdlangc.cpp.gcov "$root/qa-results/cobertura/depois.gcov"; cp after.log "$root/qa-results/cobertura/depois.log")
-./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/cobertura/fenv.log
-(cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/cobertura/runtime.gcov"; cp runtime.log "$root/qa-results/cobertura/runtime.log")
+./qa/test-falhas.sh "$tmp" --coverage > qa-results/coverage/falhas.log 2>&1 || status=1
+(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cp akdlangc.cpp.gcov "$root/qa-results/coverage/depois.gcov"; cp after.log "$root/qa-results/coverage/depois.log")
+./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/coverage/fenv.log
+(cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/coverage/runtime.gcov"; cp runtime.log "$root/qa-results/coverage/runtime.log")
 # The same runtime inside programs that use a compiled library, apart from the totals above.
-(cd "$tmp"; gcov -b -c -o "$tmp/runtime_native.o" "$root/runtime_native.c" > runtime_native.log; cp runtime_native.c.gcov "$root/qa-results/cobertura/runtime_native.gcov"; cp runtime_native.log "$root/qa-results/cobertura/runtime_native.log")
-sed -n "/runtime_native.c'/,/^$/p" qa-results/cobertura/runtime_native.log
+(cd "$tmp"; gcov -b -c -o "$tmp/runtime_native.o" "$root/runtime_native.c" > runtime_native.log; cp runtime_native.c.gcov "$root/qa-results/coverage/runtime_native.gcov"; cp runtime_native.log "$root/qa-results/coverage/runtime_native.log")
+sed -n "/runtime_native.c'/,/^$/p" qa-results/coverage/runtime_native.log
 python3 - <<'PY'
 from pathlib import Path
 import re,json
-p=Path('qa-results/cobertura'); result={}
+p=Path('qa-results/coverage'); result={}
 for tag in ['antes','depois']:
     s=(p/(tag+'.log')).read_text()
     block=re.search(r"File '[^']*akdlangc\.cpp'\n(.*?)(?:\n\n|\Z)",s,re.S)
@@ -273,5 +273,5 @@ result['runtime']=block.group(1)
 (p/'resumo.json').write_text(json.dumps(result,indent=2))
 PY
 # Every source file, libraries included. The totals above do not change.
-python3 qa/cobertura-arquivos.py "$tmp" | tee qa-results/cobertura/arquivos.txt
+python3 qa/cobertura-arquivos.py "$tmp" | tee qa-results/coverage/arquivos.txt
 exit "$status"

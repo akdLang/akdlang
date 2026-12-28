@@ -11,7 +11,7 @@ import tempfile
 compiler = os.path.abspath(sys.argv[1])
 os.environ['AKD_MYSQL_IMAGEM'] = image = sys.argv[2] if len(sys.argv) > 2 else 'mysql:8.4'
 os.environ['AKDLANG_LANG'] = 'C'
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent/'bibliotecas'))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent/'libraries'))
 import rede  # noqa: E402
 import servidores  # noqa: E402
 

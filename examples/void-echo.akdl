@@ -1,4 +1,4 @@
-VOID Fcc_ECHO(Char $VR_C) ::
+Void Fcc_ECHO(Char $VR_C) ::
  Psh >> $VR_C;
  IF $VR_C=='A' :: ret; ::EIF
  Psh >> "!";

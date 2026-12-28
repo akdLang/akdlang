@@ -1,4 +1,4 @@
-"""Adds to docs/testes the checks of a campaign that are not there yet.
+"""Adds to docs/tests the checks of a campaign that are not there yet.
 
 usage: catalogar.py CAMPAIGN THEME TITLE REVISION [NOTES]
 
@@ -14,8 +14,8 @@ import sys
 
 out, theme, title, revision = Path(sys.argv[1]), *sys.argv[2:5]
 notes = Path(sys.argv[5]).read_text() if len(sys.argv) > 5 else ''
-docs = Path('docs/testes')
-proof = docs/'evidencias'
+docs = Path('docs/tests')
+proof = docs/'evidence'
 # Number of the scenario: name and what it checks.
 SCENARIOS = {
     415: ('AKSTR', 'texto Unicode, busca, troca e listas'), 416: ('AKCONVERT', 'conversões, bases e limites'), 417: ('AKFORMAT', 'formatação de números e textos'),
@@ -239,7 +239,7 @@ index, captures = [], []
 for number in sorted(groups):
     scenario = f'CEN-{number}'
     name, what = SCENARIOS[number]
-    page = docs/'cenarios'/(scenario+'.md')
+    page = docs/'scenarios'/(scenario+'.md')
     if page.exists():
         raise SystemExit(f'{scenario} já existe')
     cards = [f'# {scenario} · {name} · {what}\n']
@@ -301,7 +301,7 @@ for number in sorted(groups):
 - Pré-condições · Linux x86-64, GCC, GMP, Python 3, Node.js, componentes de docs/SPRINT-09.md e compilação isolada de `{revision}`.
 - Reprodução · `./build.sh` e `{RUN[log]}`. Procure `{label}`.
 - Código · [{code}](../../../{path}#{at})
-- Evidências · [{log}.txt#L{line}](../evidencias/{log}.txt#L{line}) e [{capture}](../evidencias/{capture})
+- Evidências · [{log}.txt#L{line}](../evidence/{log}.txt#L{line}) e [{capture}](../evidence/{capture})
 - Tolerância · {margin}
 
 ### Entrada
@@ -316,8 +316,8 @@ for number in sorted(groups):
 
 {got}
 ''')
-        rows.append('\t'.join([scenario, case, f'cenarios/{scenario}.md#{case.lower()}', code, f'{log}.txt#L{line}', capture]))
-        index.append(f'| [{case}](cenarios/{scenario}.md#{case.lower()}) | {scenario} | {log} | `{short}` |')
+        rows.append('\t'.join([scenario, case, f'scenarios/{scenario}.md#{case.lower()}', code, f'{log}.txt#L{line}', capture]))
+        index.append(f'| [{case}](scenarios/{scenario}.md#{case.lower()}) | {scenario} | {log} | `{short}` |')
     page.write_text('\n'.join(cards))
 if not captures:
     raise SystemExit('nenhuma verificação nova')
@@ -333,23 +333,23 @@ anchor = re.sub(r'[^\w\s-]', '', title.lower()).replace(' ', '-')
 readme = docs/'README.md'
 text, changed = re.subn(r'^\*\*[\d.]+ cenários e [\d.]+ verificações\.\*\*', f'**{dots(scenarios)} cenários e {dots(total)} verificações.** [{title}](#{anchor}) acrescenta {len(captures)} casos à base de {dots(before)}.', readme.read_text(), count=1, flags=re.M)
 if changed != 1:
-    raise SystemExit('total ausente em docs/testes/README.md')
-listing = '\n'.join(f'- [CEN-{n} · {SCENARIOS[n][0]} · {SCENARIOS[n][1]}](cenarios/CEN-{n}.md) · {len(groups[n])}' for n in sorted(groups))
-readme.write_text(text.rstrip('\n')+f'\n\n## {title}\n\n[Relatório]({theme}.md) · [Capturas](evidencias/{theme}.jsonl)\n\n{listing}\n')
+    raise SystemExit('total ausente em docs/tests/README.md')
+listing = '\n'.join(f'- [CEN-{n} · {SCENARIOS[n][0]} · {SCENARIOS[n][1]}](scenarios/CEN-{n}.md) · {len(groups[n])}' for n in sorted(groups))
+readme.write_text(text.rstrip('\n')+f'\n\n## {title}\n\n[Relatório]({theme}.md) · [Capturas](evidence/{theme}.jsonl)\n\n{listing}\n')
 
 metrics = {}
 for which in ('base', 'pr'):
-    report = json.loads((out/f'cobertura-{which}'/'resumo.json').read_text())
+    report = json.loads((out/f'coverage-{which}'/'resumo.json').read_text())
     for key, source in (('depois', 'akdlangc.cpp'), ('runtime', 'runtime.c')):
         for kind, prefix in (('linhas', 'Lines executed'), ('branches', 'Taken at least once')):
             metrics[f'{source} {kind}', which] = float(re.search(rf'^{prefix}:([0-9.]+)%', report[key], re.M)[1])
 names = [k for k, which in metrics if which == 'base']
 percent = lambda v: f'{v:.2f}%'.replace('.', ',')
 coverage = '| Cobertura | Base | Esta entrega |\n|---|---:|---:|\n'+'\n'.join(f'| {k} | {percent(metrics[k, "base"])} | {percent(metrics[k, "pr"])} |' for k in names)
-cases = '| Cenário | Casos | O que confere |\n|---|---:|---|\n'+'\n'.join(f'| [CEN-{n}](cenarios/CEN-{n}.md) · {SCENARIOS[n][0]} | {len(groups[n])} | {SCENARIOS[n][1][0].upper()+SCENARIOS[n][1][1:]} |' for n in sorted(groups))
+cases = '| Cenário | Casos | O que confere |\n|---|---:|---|\n'+'\n'.join(f'| [CEN-{n}](scenarios/CEN-{n}.md) · {SCENARIOS[n][0]} | {len(groups[n])} | {SCENARIOS[n][1][0].upper()+SCENARIOS[n][1][1:]} |' for n in sorted(groups))
 (docs/(theme+'.md')).write_text(f'''# {title} · Evidências
 
-Compilação isolada de `{revision}`, com {dots(before)} verificações antes desta entrega. As [capturas](evidencias/{theme}.jsonl) vão de CT-{first} a CT-{last}. O [catálogo](README.md#{anchor}) passa a {dots(total)} verificações em {dots(scenarios)} cenários. Consulte a [rastreabilidade](evidencias/rastreabilidade.tsv).
+Compilação isolada de `{revision}`, com {dots(before)} verificações antes desta entrega. As [capturas](evidence/{theme}.jsonl) vão de CT-{first} a CT-{last}. O [catálogo](README.md#{anchor}) passa a {dots(total)} verificações em {dots(scenarios)} cenários. Consulte a [rastreabilidade](evidence/rastreabilidade.tsv).
 
 {cases}
 
@@ -358,7 +358,7 @@ Compilação isolada de `{revision}`, com {dots(before)} verificações antes de
 {notes}'''.rstrip('\n')+'\n')
 drops = [k for k in names if metrics[k, 'pr'] < metrics[k, 'base']]
 if drops:
-    print('Quedas de cobertura que exigem relatório em docs/testes/cobertura:', drops)
+    print('Quedas de cobertura que exigem relatório em docs/tests/coverage:', drops)
 
 sums = proof/'SHA256SUMS'
 digests = dict(reversed(x.split('  ', 1)) for x in sums.read_text().splitlines())

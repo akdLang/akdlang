@@ -18,7 +18,7 @@ Não há atalho para os nomes antigos. Uma variável `AKADE_*` é ignorada **sem
 
 ## Extensão do VS Code
 
-Desde a Sprint 10, a extensão completa é montada aqui, por [`extensao/empacotar.sh`](../extensao/empacotar.sh). Os módulos em `qa/` já usavam o nome novo:
+Desde a Sprint 10, a extensão completa é montada aqui, por [`extension/empacotar.sh`](../extension/empacotar.sh). Os módulos em `qa/` já usavam o nome novo:
 
 | Identificador | Antes | Agora |
 |---|---|---|
