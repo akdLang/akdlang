@@ -534,9 +534,11 @@ struct Compiler : Libraries, CompilerTypes {
   static Ty libraryType(char letter);
   static const Func *libraryCallback(char letter);
   bool usesNative = false; // some library needs the dynamic runtime
-  // The new functions of AKFILE and AKMATH do not reserve their names: a
+  // The new functions of AKFILE, AKMATH and AKMAG do not reserve their names: a
   // program written before them may have its own.
-  static bool grown(const LibraryFunction &f) { return !strcmp(f.lib, "AKFILE") || !strcmp(f.lib, "AKMATH"); }
+  static bool grown(const LibraryFunction &f) {
+    return !strcmp(f.lib, "AKFILE") || !strcmp(f.lib, "AKMATH") || !strcmp(f.lib, "AKMAG");
+  }
   bool tableEnabled(const string &s);
   bool tableReserved(const string &s) { return tableEnabled(s) && !grown(*tableFunction(s)); }
   Ty tableCall(const LibraryFunction &f);

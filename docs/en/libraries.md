@@ -1,6 +1,6 @@
 # Libraries
 
-31 libraries, 690 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
+31 libraries, 700 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
 
 - [AKMATH](#akmath): Mathematics
 - [AKFILE](#akfile): Files and folders
@@ -287,6 +287,16 @@ Exact numbers of any size. [Contract and limits](../libraries/AKMAG.md) (in Port
 | `Fcc_BIGDECIMAL(BigRat, Int)` | Str | Decimal with explicit places, rounding half to even |
 | `Fcc_RATNUM(BigRat)` | BigInt | Reduced numerator |
 | `Fcc_RATDEN(BigRat)` | BigInt | Reduced positive denominator |
+| `Fcc_BIGFIBONACCI(Int N)` | BigInt | Exact term N of the Fibonacci sequence, with N from 0 to 23601 |
+| `Fcc_BIGLCM(BigInt A, BigInt B)` | BigInt | Least common multiple, never negative. With zero, the result is zero |
+| `Fcc_BIGISPRIME(BigInt N)` | Int | 0 if N is composite or less than 2, 1 if probably prime, 2 if proven prime |
+| `Fcc_BIGNEXTPRIME(BigInt N)` | BigInt | Next probable prime, greater than N |
+| `Fcc_BIGMODPOW(BigInt Base, BigInt Expoente, BigInt Modulo)` | BigInt | Remainder of Base raised to Expoente, from 0 to Modulo-1. Do not use with secret keys |
+| `Fcc_BIGMODINV(BigInt N, BigInt Modulo)` | BigInt | Inverse of N in the modulus, from 1 to Modulo-1. Requires coprime numbers |
+| `Fcc_BIGSQRT(BigInt N)` | BigInt | Integer square root, rounded down |
+| `Fcc_BIGCOMBINATION(Int N, Int K)` | BigInt | Exact combinations of N elements taken K at a time, with 0&lt;=K&lt;=N |
+| `Fcc_BIGPERMUTATION(Int N, Int K)` | BigInt | Exact permutations of N elements taken K at a time, with 0&lt;=K&lt;=N |
+| `Fcc_BIGCATALAN(Int N)` | BigInt | Exact Catalan number of order N, with N from 0 to 8202 |
 
 ## AKFLUX
 
