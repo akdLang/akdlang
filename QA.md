@@ -90,7 +90,10 @@ alert requires both a median increase above 20% and at least 9 pairs above
 the same threshold. Use --limit to change the percentage and --fail to exit
 with code 1 on alerts. A command failure invalidates the run. A same-build
 comparison checks noise. A wrapper adding a delay checks alert detection.
-This synthetic measurement is independent of the mandatory QA job.
+The QA job rebuilds BASE and saves benchmark.json and benchmark.log in
+the evidence bundle. Timing alerts generate a workflow warning for review.
+Build or measurement errors fail the job. The optional --fail mode is for
+controlled runs on idle hosts.
 
 ### VFS and sanitizer checks
 
@@ -109,3 +112,8 @@ with code 2 and diagnostics listing Ubuntu packages. With all components
 installed the full suite runs. The HTTP failure fixture supplies a fixed
 message for curl code 7 to check exact fallback propagation independently
 of libcurl wording. An explicit error buffer must still take precedence.
+
+In tmpfs mode set AKD_QA_MONGOD_CACHE to a previously extracted mongod
+when disk space is limited. The runner checks both the workflow image pin
+and the binary SHA-256 before starting Docker. Omit this variable to extract
+the binary directly from the workflow image.

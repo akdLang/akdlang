@@ -17,7 +17,18 @@ trap cleanup EXIT
 opts=(-w /src -v "$PWD:/src:ro" -e LC_ALL=C -e PYTHONUTF8=1 -e AKD_MONGOD=/usr/local/bin/mongod)
 if [[ ${AKD_QA_TMPFS:-0} == 1 ]]; then
   # VFS copies each image layer in full. Install into a single writable layer.
-  docker build --target binary --build-arg MONGO="$mongo" -o "$tmp" .github/qa
+  if [[ -n ${AKD_QA_MONGOD_CACHE:-} ]]; then
+    cp -- "$AKD_QA_MONGOD_CACHE" "$tmp/mongod"
+    # This pair is from the image pinned in qualidade.yml. Reject stale caches.
+    test "$mongo" = mongo@sha256:409c6c0c62512e19f2b24460e17d5114ed147d555ef4b782d72c902cb816c81c || {
+      echo 'MongoDB pin changed. Unset AKD_QA_MONGOD_CACHE.' >&2
+      exit 2
+    }
+    echo "26fe3ee9bffc852d0f4dbd3b5f9b882c3dce13b73290625d7ea3ccfd43aa2036  $tmp/mongod" | sha256sum -c -
+    chmod 755 "$tmp/mongod"
+  else
+    docker build --target binary --build-arg MONGO="$mongo" -o "$tmp" .github/qa
+  fi
   id=$(docker run -d "${opts[@]}" -v "$tmp/mongod:/usr/local/bin/mongod:ro" \
     --tmpfs /tmp:exec,size=4g --tmpfs /var/lib/mysql:size=300m \
     --tmpfs /var/lib/apt/lists:size=256m --tmpfs /var/cache/apt:size=400m \
