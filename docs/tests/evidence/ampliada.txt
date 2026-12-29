@@ -10063,6 +10063,7 @@ PASS: LIB532/nome-livre
 PASS: LIB532/rejeita-sem-importar
 PASS: LIB532/rejeita-tipo
 PASS: LIB532/em-metodo
+PASS: LIB532/underflow-real-em-metodo
 PASS: LIB533/referencia-besselj
 PASS: LIB533/referencia-bessely
 PASS: LIB533/referencia-zeta
@@ -10081,3 +10082,4 @@ PASS: LIB533/nome-livre
 PASS: LIB533/rejeita-sem-importar
 PASS: LIB533/rejeita-tipo
 PASS: LIB533/em-metodo
+PASS: LIB533/underflow-real-em-metodo
