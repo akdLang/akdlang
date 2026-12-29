@@ -813,3 +813,4 @@ C309	INTF erfordert eine öffentliche Methodensignatur
 C310	NEW akzeptiert keine INTF: {0}
 C311	{0} erfordert eine öffentliche Methode für {1}
 C312	Signatur nicht mit {0} kompatibel
+C315	Verschachtelung über der Grenze von {0} Ebenen

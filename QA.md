@@ -44,3 +44,11 @@ node qa/test-namespaces-editor.js
 
 The focused namespace gate is additive to the historical suite and coverage
 measurement. It does not replace any existing scenario.
+
+## Nesting limit of the compiler
+
+```bash
+python3 qa/test-nesting.py ./akdlangc
+```
+
+Additive, like the namespace gate. [Contract and cases](docs/tests/aninhamento.md).

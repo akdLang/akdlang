@@ -813,3 +813,4 @@ C309	INTF requires a public method signature
 C310	NEW cannot instantiate INTF: {0}
 C311	{0} requires a public method for {1}
 C312	signature incompatible with {0}
+C315	nesting above the limit of {0} levels
