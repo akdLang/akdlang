@@ -2,12 +2,23 @@
 // Release, sanitizer and coverage builds share this compilation unit.
 // The incremental build compiles each implementation separately.
 #ifndef AKD_SEPARATE
+#include "compiler/backend/calls.cpp"
+#include "compiler/backend/conversion.cpp"
 #include "compiler/backend/elf.cpp"
+#include "compiler/backend/functions.cpp"
+#include "compiler/backend/libraries.cpp"
+#include "compiler/backend/native.cpp"
+#include "compiler/backend/objects.cpp"
+#include "compiler/backend/storage.cpp"
+#include "compiler/diagnostics/debug.cpp"
 #include "compiler/diagnostics/message.cpp"
+#include "compiler/frontend/expressions.cpp"
 #include "compiler/frontend/lexer.cpp"
+#include "compiler/frontend/statements.cpp"
 #include "compiler/modules/imports.cpp"
 #include "compiler/modules/libraries.cpp"
 #include "compiler/modules/visibility.cpp"
+#include "compiler/pipeline.cpp"
 #include "compiler/semantic/declarations.cpp"
 #include "compiler/semantic/instances.cpp"
 #include "compiler/semantic/metadata.cpp"

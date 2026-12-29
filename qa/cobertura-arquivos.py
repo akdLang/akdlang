@@ -13,7 +13,7 @@ for unit in ['runtime', 'runtime_native', 'akdlangc']:
     text = subprocess.run(['gcov', '-b', '--json-format', '--stdout', '-o', folder / f'{unit}.o', f'{unit}.o'], cwd=folder, capture_output=True, check=True, text=True).stdout
     for file in json.loads(text)['files']:
         path = pathlib.Path(os.path.normpath(folder / file['file']))
-        if root not in path.parents or str(path.relative_to(root)) in files or unit == 'akdlangc' and path.suffix != '.cpp':
+        if root not in path.parents or str(path.relative_to(root)) in files or unit == 'akdlangc' and path.suffix not in ('.cpp', '.hpp'):
             continue
         lines, branches = collections.Counter(), []
         for line in file['lines']:

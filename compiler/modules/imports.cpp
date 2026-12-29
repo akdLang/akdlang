@@ -1,4 +1,5 @@
 #include "../compiler.hpp"
+#include <elf.h>
 
 // LIB Nome :: declarations and functions ::ELIB. The names of libraries are
  // apart from those of types, but unique in the program.
