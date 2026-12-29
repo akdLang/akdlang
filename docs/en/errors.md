@@ -868,3 +868,4 @@ Exit code 2 when the message stops the program. The others are returned by funct
 | R505 | object memory limit exceeded |
 | R506 | access to an attribute of a NULL object: %.255s |
 | R507 | method call on a NULL object: %.255s |
+| R508 | Fcc_SIGN does not accept NaN |

@@ -68,4 +68,4 @@ Pendente, para a Beta. Severidade baixa: não afeta resultados nem o código ger
 - **AKODE:** método implícito para problemas rígidos.
 - **AKPIXEL:** orientação EXIF e PNG de 16 bits sem redução.
 - **Testes extensivos** de todas as bibliotecas, inclusive desempenho, conforme a [estratégia Alpha/Beta](../CONTRIBUTING.md).
-- **AKMATH:** seno, cosseno e tangente hiperbólicos. Hoje saem de `Fcc_EXP`, com perda de precisão perto de zero. Severidade baixa.
+- **AKMATH:** seno, cosseno e tangente hiperbólicos. Resolvido com `Fcc_SINH`, `Fcc_COSH`, `Fcc_TANH` e as inversas.

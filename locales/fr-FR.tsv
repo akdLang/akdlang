@@ -805,6 +805,7 @@ C306	les fonctions natives dans NAMESPACE ne sont pas encore prises en charge
 R505	limite de mémoire des objets dépassée
 R506	accès à un attribut d'un objet NULL : %.255s
 R507	appel d'une méthode sur un objet NULL : %.255s
+R508	Fcc_SIGN n'accepte pas NaN
 C313	le constructeur de CLASS exige PUBLIC
 C314	OVRD ne peut pas réduire la visibilité : {0}
 C307	accès refusé au membre {0} : {1}.{2}
