@@ -40,6 +40,7 @@ FORMS = [
     ('metodos-encadeados', lambda n: main(' No $VR_N=NEW No(); Psh >> $VR_N'+'.Fcc_EU()'*n+'.Fcc_V();', SELF), lambda n: '7', LIMIT-3),
     ('if', lambda n: main(' IF 1 ::'*n+' Psh >> 5; '+'::EIF '*n), lambda n: '5', LIMIT-2),
     ('while', lambda n: main(' WHILE 1 ::'*n+' Psh >> 5; ret 0; '+'::EWHILE '*n), lambda n: '5', LIMIT-2),
+    ('namespace', lambda n: 'NAMESPACE A ::\n'*n+'Int Fcc_F() :: ret 5; ::EFcc\n'+'::ENSPACE\n'*n+show('A::'*n+'Fcc_F()'), lambda n: '5', LIMIT),
     ('switch', lambda n: main(' SWITCH 1 :: CASE 1 ::'*n+' Psh >> 5; '+'::ECASE ::ESWITCH '*n), lambda n: '5', LIMIT-2),
 ]
 
@@ -90,6 +91,7 @@ with tempfile.TemporaryDirectory(prefix='akd-nesting-') as folder:
     runs('niveis-devolvidos', main(f' Psh >> {"("*200}1{")"*200};'*50+(' IF 1 ::'*200+' Psh >> 2; '+'::EIF '*200)*3), '1'*50+'2'*3)
 
     # These are long, not deep.
+    runs('namespaces-em-sequencia', ''.join(f'NAMESPACE A{i} :: Int Fcc_F() :: ret {i}; ::EFcc ::ENSPACE\n' for i in range(2000))+show('A1999::Fcc_F()'), '1999')
     runs('soma-longa', show('1'+'+1'*20000), '20001')
     chain = main(' Int $VR_X=4999;\n IF $VR_X==0 :: Psh >> 0;'+''.join(f'\n ELSE IF $VR_X=={i} :: Psh >> {i};' for i in range(1, 5000))+'\n ELSE :: Psh >> "outro"; ::EIF')
     runs('else-if-longo', chain, '4999')

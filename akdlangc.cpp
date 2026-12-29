@@ -2043,9 +2043,10 @@ struct Compiler: Libraries {
  // blocks, parentheses, operators or chained calls would exhaust the stack.
  static constexpr int NESTING_LIMIT=256;
  int nesting=0;
+ [[noreturn]] void tooDeep(){err({"aninhamento acima do limite de {0} niveis",{to_string(NESTING_LIMIT)}});}
  struct Level{
   Compiler& c;
-  explicit Level(Compiler& owner):c(owner){if(c.nesting>=NESTING_LIMIT)c.err({"aninhamento acima do limite de {0} niveis",{to_string(NESTING_LIMIT)}});++c.nesting;}
+  explicit Level(Compiler& owner):c(owner){if(c.nesting>=NESTING_LIMIT)c.tooDeep();++c.nesting;}
   ~Level(){--c.nesting;}
   Level(const Level&)=delete;Level& operator=(const Level&)=delete;
  };
@@ -2678,6 +2679,7 @@ struct Compiler: Libraries {
     const string& candidate=t[p].s;
     if(!validName()||classWords.count(candidate)||nsReserved.count(candidate)||libraryName(candidate)||tableLibrary(candidate)||candidate=="MATH"||candidate=="FILE")
      err({"nome de {0} invalido ou reservado: {1}",{"NAMESPACE",candidate}});
+    if(scopes.size()>=NESTING_LIMIT)tooDeep();
     const string name=t[p].s;
     if(scopes.empty())namespaceRoots.emplace(name,p);
     scopes.push_back(scope);

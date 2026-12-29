@@ -9,7 +9,7 @@ The published version is an alpha pre-release. The project is in beta testing; d
 **Language**
 
 - Every attribute and method is public. There is [no `PRIVATE`, interface or method overloading yet](language.md#classes), and no arrays of objects.
-- Blocks, parentheses, signs, calls and chained methods can be nested up to 256 levels in total. A long `ELSE IF` chain or a long sum is not nesting.
+- Blocks, parentheses, signs, calls and chained methods can be nested up to 256 levels in total. A long `ELSE IF` chain or a long sum is not nesting. `NAMESPACE` blocks are counted apart, also up to 256 levels.
 
 **Platform**
 

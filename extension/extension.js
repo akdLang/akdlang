@@ -32,7 +32,7 @@ function activate(context,vscode=require('vscode')){
  }
  // The choice of the editor, then the one stored by "akdlangc config", then
  // English. The language of the system is never used.
- let generation=0, refreshDiagnostics=()=>{};
+ let generation=0, refreshDiagnostics=()=>{}, source;
  async function chooseLanguage(){
   const request=++generation;
   let code=settings().get('language','auto');
@@ -41,8 +41,10 @@ function activate(context,vscode=require('vscode')){
    // A relative path of the compiler is a file of the folder. Nothing of a
    // folder runs before the user trusts it, not even to ask the language.
    if(vscode.workspace.isTrusted)try{
-    const uri=vscode.window.activeTextEditor?.document.uri;
-    const program=await compiler(uri);
+    // Without an akdLang file in front, the last one still locates the compiler.
+    const doc=vscode.window.activeTextEditor?.document;
+    if(doc?.languageId==='akdlang'&&doc.uri.scheme==='file')source=doc.uri;
+    const program=await compiler(source);
     const env={...process.env};delete env.AKDLANG_LANG;
     const answer=await new Promise((yes,no)=>execFile(program,['config','get','language'],{timeout:3000,env},(e,out)=>e?no(e):yes(out.trim())));
     if(textos.languages.some(l=>l[0]===answer))code=answer;
@@ -63,6 +65,7 @@ function activate(context,vscode=require('vscode')){
   await ready;
   const doc=vscode.window.activeTextEditor?.document;
   if(!doc||doc.languageId!=='akdlang'||doc.uri.scheme!=='file')return vscode.window.showErrorMessage(say('Abra um arquivo .akdl salvo.'));
+  if(!vscode.workspace.isTrusted)return vscode.window.showErrorMessage(say('Executar e compilar requer workspace confiável.'));
   if(doc.isDirty&&!(await doc.save()))return vscode.window.showErrorMessage(say('Não foi possível salvar o fonte.'));
   try{
    const program=await compiler(doc.uri),file=doc.uri.fsPath;
