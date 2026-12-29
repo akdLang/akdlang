@@ -7,7 +7,9 @@ auto Compiler::append(Module& m,const string& text) -> void {
   auto own=[&](const SourceError& e){Token at=e.token;at.module=m.imported?&m:nullptr;return SourceError(at,e.message,false);};
   try{tokens=lex(text,recover?&found:nullptr);}catch(const SourceError& e){throw own(e);}
   for(auto& e:found)errors.push_back(own(e));
-  for(auto& token:tokens){token.module=&m;t.push_back(std::move(token));}
+  for(auto& token:tokens)token.module=&m;
+  if(t.empty())t=std::move(tokens); // the main file, often the only one
+  else t.insert(t.end(),make_move_iterator(tokens.begin()),make_move_iterator(tokens.end()));
  }
 
 auto Compiler::relative(const Module& m,const Module& from) -> string {

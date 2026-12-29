@@ -5,13 +5,25 @@ from pathlib import Path
 from statistics import median
 import subprocess
 import tempfile
+from threading import Timer
 import time
 
 
 def measure(binary, args):
+    # A wait with a timeout polls with growing pauses, which would round the
+    # samples to about 4, 8, 16 and 32 ms. A timer keeps the limit instead.
     start = time.perf_counter_ns()
-    subprocess.run([binary, *args], check=True, timeout=60, stdout=subprocess.DEVNULL)
-    return (time.perf_counter_ns() - start) / 1e6
+    process = subprocess.Popen([binary, *args], stdout=subprocess.DEVNULL)
+    limit = Timer(60, process.kill)
+    limit.start()
+    try:
+        status = process.wait()
+        elapsed = time.perf_counter_ns() - start
+    finally:
+        limit.cancel()
+    if status:
+        raise subprocess.CalledProcessError(status, process.args)
+    return elapsed / 1e6
 
 
 def compare(binaries, args, limit):
@@ -45,7 +57,8 @@ with tempfile.TemporaryDirectory() as folder:
     for size in (100, 1000, 5000, 10000):
         source.write_text('Int Fcc_MAIN() ::\n Int $VR_A = 0;\n' +
                           ' $VR_A = $VR_A + 1;\n'*size + ' ret 0;\n::EFcc\n')
-        for mode, command in [('check', ['--check', source]), ('build', [source, '-o', output])]:
+        for mode, command in [('check', ['--check', source]), ('check-all', ['--check-all', source]),
+                              ('build', [source, '-o', output])]:
             results.append(dict(mode=mode, size=size, **compare(builds, command, options.limit)))
 print(json.dumps(dict(limit_pct=options.limit, results=results), indent=2))
 if options.fail and any(row['alert'] for row in results):

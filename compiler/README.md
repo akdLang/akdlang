@@ -14,6 +14,12 @@ de implementação usam esse estado compartilhado.
 | backend | Emissão x86-64, armazenamento, conversões, chamadas e arquivo ELF |
 | diagnostics | Mensagens localizadas, saída estruturada e depuração |
 
+Nos modos --check-all e --check-editor, uma instrução simples com erro é
+desfeita e a análise continua. `Asm::checkpoint` guarda apenas os tamanhos do
+emissor e `declared` os nomes das variáveis, sem copiar o programa. Isso exige
+que uma instrução simples só acrescente ao emissor, só marque rótulos criados
+por ela e só declare variáveis por `declare()`.
+
 A análise e a emissão continuam intercaladas. A ordem de avaliação, o layout
 dos tipos, a ABI e a representação em memória permanecem os mesmos.
 
@@ -43,4 +49,6 @@ runtime, execute `python3 qa/compare-compilers.py CAMINHO_BASE CAMINHO_NOVO`.
 O teste usa todos os arquivos .akdl em examples e uma entrada inválida. Para
 cada arquivo compara código de retorno, stdout, stderr, presença e SHA-256
 dos artefatos nos modos padrão, --debug e --check-all. Não executa os binários
-gerados. A suíte de regressão e a campanha de QA verificam a execução.
+gerados. Depois compara os diagnósticos do modo do editor em 3.000 programas
+com erros gerados por mutação de examples e tests, com semente fixa. Um terceiro
+argumento muda essa quantidade. A suíte de regressão e a campanha de QA verificam a execução.

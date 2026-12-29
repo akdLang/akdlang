@@ -4,7 +4,7 @@ auto Compiler::function() -> void {size_t start=p;enter(*t[p].module);temps=dept
   const auto method=methodAt.find(p);const Method* m=method==methodAt.end()?nullptr:&methods[method->second];
   currentNamespace=m?"":functionScopes.at(start);
   constructing=m&&m->constructor;
-  retTy=constructing?VOID_RETURN:returnType();const string s=t[p++].s;functionName=m?m->name:(currentNamespace.empty()?s:currentNamespace+"::"+s);auto& f=funcs.at(functionName);f.defined=true;vars.clear();slots=argWords=0;vector<Var> params;need("(");
+  retTy=constructing?VOID_RETURN:returnType();const string s=t[p++].s;functionName=m?m->name:(currentNamespace.empty()?s:currentNamespace+"::"+s);auto& f=funcs.at(functionName);f.defined=true;vars.clear();declared.clear();slots=argWords=0;vector<Var> params;need("(");
   lexicalClass=m?classTypes.at(m->type):I;
   if(m&&!m->shared)params.push_back(declareParameter("this",f.args[0],m->at));
   if(!is(")")){do{auto [name,ty]=parameter();params.push_back(declareParameter(name,ty,f.argAt[params.size()]));}while(take(","));}need(")");if(is("=")){nativeFunction(f,start);return;}need("::");if(!tracked)starts[f.label]=start;a.mark(tracked?variants.at(f.label):f.label);a.emit({0x55,0x48,0x89,0xe5,0x48,0x81,0xec});frame=a.b.size();a.u32(0);a.emit({0x48,0x89,0xe7,0x31,0xc0,0xb9});int zeroCount=a.b.size();a.u32(0);a.emit({0xf3,0x48,0xab});for(Ty ty:f.args)argWords+=words(ty);

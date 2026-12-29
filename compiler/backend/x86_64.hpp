@@ -12,7 +12,7 @@ struct Asm {
   vector<Fix> fix;
   vector<pair<int, string>> data;
   void emit(initializer_list<int> x) {
-    for (int v : x) b.push_back(v);
+    b.insert(b.end(), x.begin(), x.end());
   }
   vector<int> runtimeAt; // addresses of the static runtime
   // Rare paths of the function being compiled. They follow its last instruction,
@@ -24,6 +24,22 @@ struct Asm {
     int operand;
   };
   vector<Cold> cold;
+  // A simple statement only appends here, and only marks labels of its own. So
+  // the sizes are enough to take it back, without a copy of the whole program.
+  struct Checkpoint {
+    size_t code, labels, fixes, data, runtime, cold;
+  };
+  Checkpoint checkpoint() const {
+    return {b.size(), labels.size(), fix.size(), data.size(), runtimeAt.size(), cold.size()};
+  }
+  void rollback(const Checkpoint &to) {
+    b.resize(to.code);
+    labels.resize(to.labels);
+    fix.erase(fix.begin() + to.fixes, fix.end());
+    data.erase(data.begin() + to.data, data.end());
+    runtimeAt.resize(to.runtime);
+    cold.erase(cold.begin() + to.cold, cold.end());
+  }
   void address(uint64_t x) {
     runtimeAt.push_back(b.size());
     u64(x);
@@ -41,14 +57,18 @@ struct Asm {
     }
   }
   void u32(uint32_t x) {
-    for (int i = 0; i < 4; i++) b.push_back(x >> (8 * i));
+    uint8_t bytes[4];
+    for (int i = 0; i < 4; i++) bytes[i] = x >> (8 * i);
+    b.insert(b.end(), bytes, bytes + 4);
   }
   void jcc(int cc, int l) {
     emit({0x0f, cc});
     rel(l);
   }
   void u64(uint64_t x) {
-    for (int i = 0; i < 8; i++) b.push_back(x >> (8 * i));
+    uint8_t bytes[8];
+    for (int i = 0; i < 8; i++) bytes[i] = x >> (8 * i);
+    b.insert(b.end(), bytes, bytes + 8);
   }
   int label() {
     labels.push_back(-1);
