@@ -5,13 +5,25 @@ from pathlib import Path
 from statistics import median
 import subprocess
 import tempfile
+from threading import Timer
 import time
 
 
 def measure(binary, args):
+    # A wait with a timeout polls with growing pauses, which would round the
+    # samples to about 4, 8, 16 and 32 ms. A timer keeps the limit instead.
     start = time.perf_counter_ns()
-    subprocess.run([binary, *args], check=True, timeout=60, stdout=subprocess.DEVNULL)
-    return (time.perf_counter_ns() - start) / 1e6
+    process = subprocess.Popen([binary, *args], stdout=subprocess.DEVNULL)
+    limit = Timer(60, process.kill)
+    limit.start()
+    try:
+        status = process.wait()
+        elapsed = time.perf_counter_ns() - start
+    finally:
+        limit.cancel()
+    if status:
+        raise subprocess.CalledProcessError(status, process.args)
+    return elapsed / 1e6
 
 
 def compare(binaries, args, limit):
