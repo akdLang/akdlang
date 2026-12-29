@@ -30,8 +30,13 @@ run() {
   shift
   echo "Executando $log"
   if ! "$@" > "$out/$log.log" 2>&1; then
+    # The totals at the end do not say which cases failed, or why.
+    grep -aE '^(FAIL|servidor)' "$out/$log.log" | cut -c1-2000 | head -n 60 || true
     tail -n 25 "$out/$log.log"
     status=1
+  else
+    # A server that needed another attempt is not a failure, but must be seen.
+    grep -aE '^servidor' "$out/$log.log" | cut -c1-2000 || true
   fi
 }
 # Never fall back to the checked-in compiler if the build fails.
@@ -45,6 +50,7 @@ run namespaces python3 qa/test-namespaces.py ./akdlangc --report "$out/namespace
 run namespaces-stress env AKDLANG_GC_STRESS=1 python3 qa/test-namespaces.py ./akdlangc --report "$out/namespaces-stress"
 run namespaces-editor node qa/test-namespaces-editor.js
 run aninhamento python3 qa/test-nesting.py ./akdlangc
+run servidores python3 qa/test-servidores.py
 run regressao ./testar-regressao.sh
 run akqualy python3 qa/test-akqualy.py ./akdlangc
 run akqualy-stress env AKDLANG_GC_STRESS=1 python3 qa/test-akqualy.py ./akdlangc
