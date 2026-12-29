@@ -25,7 +25,7 @@ class Range {
  isEqual(r){return this.start.line===r.start.line&&this.start.character===r.start.character&&this.end.line===r.end.line&&this.end.character===r.end.character;}
 }
 const duplicate='Int Fcc_MAINss() ::\n ret 0;\n::EFcc\nInt Fcc_MAINss() ::\n ret 0;\n::EFcc\n';
-let source=duplicate,items=[],provider,choice='en-US';
+let program=compiler,source=duplicate,items=[],provider,choice='en-US';
 const uri={scheme:'file',fsPath:path.join(root,'test.akdl'),toString(){return this.fsPath;}};
 const doc={uri,languageId:'akdlang',version:1,getText:()=>source,get lineCount(){return source.split('\n').length;},
  positionAt(o){const lines=source.slice(0,o).split('\n');return {line:lines.length-1,character:lines.at(-1).length};},
@@ -42,7 +42,7 @@ const mock={
  window:{activeTextEditor:{document:doc},createOutputChannel:()=>({...noop(),appendLine(){}}),createStatusBarItem:()=>({...noop(),show(){},hide(){}}),
   onDidChangeActiveTextEditor:active.on,onDidChangeWindowState:focus.on,showQuickPick:async list=>list.find(x=>x.code===selected)},
  workspace:{isTrusted:true,textDocuments:[doc],getWorkspaceFolder:()=>({uri:{fsPath:root}}),
-  getConfiguration:()=>({get:(key,fallback)=>key==='compilerPath'?compiler:key==='language'?choice:fallback,update:async(key,value)=>{assert.equal(key,'language');choice=value;config.fire({affectsConfiguration:k=>k==='akdlang'||k==='akdlang.language'});}}),
+  getConfiguration:()=>({get:(key,fallback)=>key==='compilerPath'?program:key==='language'?choice:fallback,update:async(key,value)=>{assert.equal(key,'language');choice=value;config.fire({affectsConfiguration:k=>k==='akdlang'||k==='akdlang.language'});}}),
   onDidOpenTextDocument:noop,onDidChangeTextDocument:change.on,onDidCloseTextDocument:noop,onDidChangeConfiguration:config.on,onDidGrantWorkspaceTrust:noop},
  languages:{createDiagnosticCollection:()=>({...noop(),set:(uri,values)=>{items=values;},delete:()=>{items=[];}}),
   registerCodeActionsProvider:(_,p)=>{provider=p;return noop();},registerCompletionItemProvider:noop,registerHoverProvider:noop,registerDefinitionProvider:noop,registerSignatureHelpProvider:noop},
@@ -51,7 +51,7 @@ const mock={
 const context={subscriptions:[]};
 const wait=async predicate=>{for(let n=0;n<200;n++){if(predicate())return;await new Promise(r=>setTimeout(r,20));}throw Error('Timed out: '+JSON.stringify(items));};
 const setSource=s=>{source=s;doc.version++;change.fire({document:doc});};
-const actionList=()=>provider.provideCodeActions(doc,items[0].range,{diagnostics:[{...items[0]}]});
+const actionList=async()=>provider.provideCodeActions(doc,items[0].range,{diagnostics:[{...items[0]}]});
 const apply=action=>source.slice(0,doc.offsetAt(action.edit.range.start))+action.edit.replacement+source.slice(doc.offsetAt(action.edit.range.end));
 (async()=>{
  const api=activate(context,mock);
@@ -65,7 +65,7 @@ const apply=action=>source.slice(0,doc.offsetAt(action.edit.range.start))+action
   assert.ok(items[0].message.includes(raw.text));
   assert.equal(items[0].code,'AKD302');
   assert.equal(source.slice(doc.offsetAt(items[0].range.start),doc.offsetAt(items[0].range.end)),'Fcc_MAINss');
-  const actions=actionList();
+  const actions=(await actionList());
   assert.equal(actions.length,2);
   assert.equal(actions[0].title,table['Renomear apenas esta declaracao para {0}'][lang].replace('{0}','Fcc_MAINss_2'));
   assert.equal(actions[1].title,table['Usar Fcc_MAIN como ponto de entrada'][lang]);
@@ -81,19 +81,19 @@ const apply=action=>source.slice(0,doc.offsetAt(action.edit.range.start))+action
  assert.equal(await api.language(),'en-US');console.log('PASS: auto refresh follows compiler preference on focus');
  setSource('Int Fcc_MAIN() ::\n Psh > 1;\n ret 0;\n::EFcc\n');
  await wait(()=>items[0]?.code==='AKD201');
- const operator=actionList()[0];assert.ok(operator.isPreferred);
+ const operator=(await actionList())[0];assert.ok(operator.isPreferred);
  assert.equal((await validate(compiler,apply(operator),uri.fsPath)).error,null);
  const oldItem=items[0];setSource('Int Fcc_MAIN() ::\n ret 0;\n::EFcc\n');
  assert.deepEqual(provider.provideCodeActions(doc,oldItem.range,{diagnostics:[oldItem]}),[]);
  console.log('PASS: preferred operator repair and stale diagnostics rejected');
  setSource('Void Fcc_F(REF Int $VR_A) :: ::EFcc\nInt Fcc_MAIN() :: Int $VR_X; Fcc_F($VR_X); ret 0; ::EFcc\n');
  await wait(()=>items[0]?.code==='AKD315');
- const ref=actionList()[0];assert.ok(ref&&!ref.isPreferred);
+ const ref=(await actionList())[0];assert.ok(ref&&!ref.isPreferred);
  assert.equal((await validate(compiler,apply(ref),uri.fsPath)).error,null);
  console.log('PASS: REF Quick Fix compiles');
  setSource('Int Fcc_MAIN() :: ret 0; ::EFcc\nInt Fcc_F() :: ret 1; ::EFcc\nInt Fcc_F() :: ret 2; ::EFcc\nInt Fcc_F_2() :: ret 3; ::EFcc\n');
  await wait(()=>items[0]?.code==='AKD302');
- const rename=actionList();assert.equal(rename.length,1);assert.equal(rename[0].edit.replacement,'Fcc_F_3');
+ const rename=(await actionList());assert.equal(rename.length,1);assert.equal(rename[0].edit.replacement,'Fcc_F_3');
  assert.equal((await validate(compiler,apply(rename[0]),uri.fsPath)).error,null);
  console.log('PASS: duplicate rename avoids existing identities');
  // The name is the one of the declaration, not one inside a comment.
@@ -102,7 +102,7 @@ const apply=action=>source.slice(0,doc.offsetAt(action.edit.range.start))+action
   await wait(()=>items[0]?.code==='AKD302');
   assert.equal(doc.offsetAt(items[0].range.start),source.lastIndexOf(name+between));
   assert.equal(doc.offsetAt(items[0].range.end)-doc.offsetAt(items[0].range.start),name.length);
-  const [fix]=actionList();assert.equal(fix.edit.replacement,'Fcc_F_2');
+  const [fix]=(await actionList());assert.equal(fix.edit.replacement,'Fcc_F_2');
   assert.equal((await validate(compiler,apply(fix),uri.fsPath)).error,null);
  }
  console.log('PASS: duplicate name followed by a comment');
@@ -113,25 +113,41 @@ const apply=action=>source.slice(0,doc.offsetAt(action.edit.range.start))+action
  fs.writeFileSync(path.join(root,'lib/fim.akdl'),'Int Fcc_F_3() :: ret 3; ::EFcc\n');
  setSource('IMPORT "mod.akdl";\nInt Fcc_F() :: ret 1; ::EFcc\nInt Fcc_F() :: ret 2; ::EFcc\nInt Fcc_MAIN() :: ret 0; ::EFcc\n');
  await wait(()=>items[0]?.code==='AKD302');
- const free=actionList()[0];assert.equal(free.edit.replacement,'Fcc_F_4');
+ const free=(await actionList())[0];assert.equal(free.edit.replacement,'Fcc_F_4');
  assert.equal((await validate(compiler,apply(free),uri.fsPath)).error,null);
  fs.writeFileSync(path.join(root,'lib/fim.akdl'),'IMPORT "../mod.akdl";\nIMPORT "ausente.akdl";\nIMPORT "..";\n');
  assert.deepEqual([...programFunctions(source,uri.fsPath)].sort(),['Fcc_F','Fcc_F_2','Fcc_MAIN']);
  console.log('PASS: duplicate rename avoids the names of imported modules');
  // REF is offered only where the argument is then valid.
- const call=(argument,rest='')=>'STRUCT PAR ::\n Int $VR_N;\n::ESTRUCT\nVoid Fcc_F(REF Int $VR_A) :: ::EFcc\nVoid Fcc_G(REF Int $VR_A, REF Int $VR_B) :: ::EFcc\nInt Fcc_MAIN() ::\n Int $VR_X; Double $VR_D; CONST Int $VR_C=1; Int $VR_V[3]; PAR $VR_P;\n '+(argument.startsWith('Fcc_G')?argument:'Fcc_F('+argument+')')+';\n'+rest+' ret 0;\n::EFcc\n';
+ const call=(argument,rest='')=>'STRUCT PAR ::\n Int $VR_N;\n::ESTRUCT\nVoid Fcc_F(REF Int $VR_A) :: ::EFcc\nVoid Fcc_G(REF Int $VR_A, REF Int $VR_B) :: ::EFcc\nInt Fcc_MAIN() ::\n Int $VR_X; Double $VR_D; CONST Int $VR_C=1; Int $VR_V[3]; Int $VR_M[2][2]; PAR $VR_P;\n '+(argument.startsWith('Fcc_')?argument:'Fcc_F('+argument+')')+';\n'+rest+' ret 0;\n::EFcc\n';
  for(const [argument,offered] of [['$VR_X',1],['$VR_V[$VR_X+1]',1],['$VR_P.$VR_N',1],['$VR_X /* , + */ ',1],['Fcc_G($VR_X, $VR_X)',1],
+  ['Fcc_F($VR_X, 1)',1],['Fcc_G($VR_X)',1],['Fcc_F($VR_X',0],['$VR_M[1]',0],
   ['$VR_X+1',0],['$VR_C',0],['$VR_D',0],['$VR_NADA',0],['$VR_V',0]]){
   setSource(call(argument));
   await wait(()=>items[0]?.code==='AKD315');
-  assert.equal(actionList().length,offered,argument);
+  assert.equal((await actionList()).length,offered,argument);
  }
  setSource(call('$VR_X',' Psh >> $VR_NADA;\n')); // another error stays
- await wait(()=>items.length===2);assert.equal(actionList().length,1);
+ await wait(()=>items.length===2);assert.equal((await actionList()).length,1);
  setSource(call('Fcc_G($VR_X, $VR_X)'));await wait(()=>items[0]?.code==='AKD315');
- setSource(apply(actionList()[0]));await wait(()=>items[0]?.code==='AKD315');
- assert.equal((await validate(compiler,apply(actionList()[0]),uri.fsPath)).error,null);
+ setSource(apply((await actionList())[0]));await wait(()=>items[0]?.code==='AKD315');
+ assert.equal((await validate(compiler,apply((await actionList())[0]),uri.fsPath)).error,null);
  console.log('PASS: REF Quick Fix only where it is enough');
+ // The diagnostics do not wait for the check of the corrections, which happens
+ // once, when the user asks for them, and is dropped if the text changes.
+ const log=path.join(root,'calls'),counted=path.join(root,'counted');
+ fs.writeFileSync(counted,`#!/bin/sh\necho x >> '${log}'\nexec '${compiler}' "$@"\n`,{mode:0o755});
+ const calls=()=>fs.existsSync(log)?fs.readFileSync(log,'utf8').length/2:0;
+ program=counted;
+ setSource('Void Fcc_F(REF Int $VR_A) :: ::EFcc\nInt Fcc_MAIN() ::\n Int $VR_X;\n'+' Fcc_F($VR_X);\n'.repeat(15)+' ret 0;\n::EFcc\n');
+ await wait(()=>items.length===15);
+ assert.equal(calls(),1);
+ assert.equal((await actionList()).length,1);assert.equal((await actionList()).length,1);
+ assert.equal(calls(),2);
+ const late=provider.provideCodeActions(doc,items[1].range,{diagnostics:[items[1]]});
+ setSource(source+' ');assert.deepEqual(await late,[]);
+ program=compiler;
+ console.log('PASS: corrections are checked only on request');
  // A folder with its own program at the relative path of the settings.
  const tool=path.join(root,'tools/akdlangc'),ran=path.join(root,'ran');
  fs.mkdirSync(path.dirname(tool));

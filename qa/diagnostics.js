@@ -127,7 +127,12 @@ async function resolves(compiler,text,file,fix){
         else if(c===';'||c===','&&!depth)break;
     }
     const {error,diagnostics}=await validate(compiler,fixed,file);
-    return (!error||diagnostics.length>0)&&!diagnostics.some(d=>{const span=!d.file&&sourceOffsets(fixed,d);return span&&span[0]>=fix.start&&span[0]<end;});
+    return (!error||diagnostics.length>0)&&!diagnostics.some(d=>{
+        const span=!d.file&&sourceOffsets(fixed,d);
+        if(!span||span[0]<fix.start||span[0]>end)return false;
+        // At the delimiter, only a wrong number of arguments is another matter.
+        return span[0]<end||!/^esperado '[,)]'/.test(d.message);
+    });
 }
 function invoke(compiler,args,dir,input){return new Promise(resolve=>{const child=execFile(compiler,args,{cwd:dir,env:language()==='C'?process.env:environment(),timeout:5000,maxBuffer:256*1024},(error,stdout,stderr)=>resolve({error,stdout,stderr,diagnostic:parseError(stderr),diagnostics:parseAll(stderr)}));child.stdin.on('error',()=>{});child.stdin.end(input||'');});}
 const old=result=>result.error&&result.error.code===2&&/Uso: (?:akdlangc|akadec)/.test(result.stderr);
@@ -188,12 +193,9 @@ function register(vscode, context, locateCompiler) {
                     const item=new vscode.Diagnostic(range,`${info.category}: ${message}\n${location}${place}${found}\n${say('Como corrigir: {0}',info.hint)}`,vscode.DiagnosticSeverity.Error);
                     item.source='akdLang';item.code=info.code;
                     if(d.file&&vscode.DiagnosticRelatedInformation)item.relatedInformation=[new vscode.DiagnosticRelatedInformation(new vscode.Location(vscode.Uri.file(d.file),new vscode.Position(d.line,0)),message)];
-                    let fix=suggestedFix(text,d,doc.uri.fsPath);
-                    if(fix?.argument&&!await resolves(compiler,text,doc.uri.fsPath,fix))fix=null;
-                    if(!current())return;
-                    if(fix)fixes.set(item,{...fix,version:doc.version});
+                    const fix=suggestedFix(text,d,doc.uri.fsPath);if(fix)fixes.set(item,{...fix,version:doc.version});
                     // Store current fix by diagnostic code/range too: VS Code can clone diagnostic objects.
-                    state.items.push({fix,code:info.code,range});items.push(item);
+                    state.items.push({fix,code:info.code,range,confirm:()=>resolves(compiler,text,doc.uri.fsPath,fix)});items.push(item);
                     output.appendLine(`${doc.uri.fsPath}:${range.start.line+1}:${range.start.character+1} [${info.code}] ${message}`);
                     }collection.set(doc.uri,items);
                 } else if(result.error) {
@@ -205,7 +207,9 @@ function register(vscode, context, locateCompiler) {
             }
         },550);
     }
-    const provider={provideCodeActions(doc,range,ctx){const state=states.get(doc.uri.toString());if(!state||state.version!==doc.version||!eligible(doc))return [];return ctx.diagnostics.flatMap(d=>{if(d.source!=='akdLang')return [];const match=(state.items||[]).find(x=>x.code===d.code&&d.range.isEqual(x.range));if(!match)return [];const stored=fixes.get(d);const f=stored?.version===doc.version?stored:match.fix;if(!f)return [];return [f,...(f.alternatives||[])].map(fix=>{const action=new vscode.CodeAction(fix.title,vscode.CodeActionKind.QuickFix);action.diagnostics=[d];action.isPreferred=fix.preferred!==false;action.edit=new vscode.WorkspaceEdit();action.edit.replace(doc.uri,new vscode.Range(doc.positionAt(fix.start),doc.positionAt(fix.end)),fix.replacement);return action;});});}};
+    // Only the correction of REF needs the compiler again, so it waits for the
+    // request of the user and never delays the diagnostics.
+    const provider={provideCodeActions(doc,range,ctx){const state=states.get(doc.uri.toString());const stale=()=>state!==states.get(doc.uri.toString())||state.version!==doc.version||!eligible(doc);if(!state||stale())return [];const found=ctx.diagnostics.map(d=>{if(d.source!=='akdLang')return [];const match=(state.items||[]).find(x=>x.code===d.code&&d.range.isEqual(x.range));if(!match)return [];const stored=fixes.get(d);const f=stored?.version===doc.version?stored:match.fix;if(!f)return [];const actions=[f,...(f.alternatives||[])].map(fix=>{const action=new vscode.CodeAction(fix.title,vscode.CodeActionKind.QuickFix);action.diagnostics=[d];action.isPreferred=fix.preferred!==false;action.edit=new vscode.WorkspaceEdit();action.edit.replace(doc.uri,new vscode.Range(doc.positionAt(fix.start),doc.positionAt(fix.end)),fix.replacement);return action;});if(!f.argument)return actions;match.confirmed??=match.confirm();return match.confirmed.then(ok=>ok&&!stale()?actions:[]);});return found.some(x=>x instanceof Promise)?Promise.all(found).then(x=>x.flat()):found.flat();}};
     const refresh=()=>vscode.workspace.textDocuments.forEach(schedule);
     context.subscriptions.push(collection,output,vscode.languages.registerCodeActionsProvider({language:'akdlang',scheme:'file'},provider,{providedCodeActionKinds:[vscode.CodeActionKind.QuickFix]}),
         vscode.workspace.onDidOpenTextDocument(schedule),
