@@ -51,7 +51,8 @@ SCENARIOS = {
     511: ('Polimorfismo', 'erro na instrução que cria o objeto'), 512: ('Herança', 'SUPER atrasado no limite de erros e com classe de mesmo nome'),
     524: ('AKMATH', 'raízes, logaritmos, sinal, partes do número, hipotenusa e infinito'), 525: ('AKMATH', 'funções hiperbólicas e inversas'),
     526: ('AKMATH', 'números primos, fatores, divisores e totiente'), 527: ('AKMATH', 'divisor e múltiplo comuns, paridade, raiz inteira e aritmética modular'),
-    528: ('Código gerado', 'aritmética Int, índices, coletor e linha do erro'), 529: ('Código gerado', 'aritmética e comparações Double e Float')}
+    528: ('Código gerado', 'aritmética Int, índices, coletor e linha do erro'), 529: ('Código gerado', 'aritmética e comparações Double e Float'),
+    530: ('AKMATH', 'sequências de Fibonacci, por índice e por valor'), 531: ('AKMATH', 'sequências de Lucas, Tribonacci, Pell, Catalan e Bell, números triangulares e harmônicos')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.

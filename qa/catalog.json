@@ -5630,6 +5630,109 @@
     "description": "Raiz quadrada inteira, arredondada para baixo"
   },
   {
+    "name": "Fcc_FIBONACCI",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Termo N da sequência de Fibonacci, com N de 0 a 92"
+  },
+  {
+    "name": "Fcc_FIBONACCI_RANGE",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int Inicio",
+      "Int Fim",
+      "Int[] Termos"
+    ],
+    "description": "Preenche o array com os termos de Fibonacci de valor entre Inicio e Fim. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_FIBONACCI_TERMS",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int Primeiro",
+      "Int Ultimo",
+      "Int[] Termos"
+    ],
+    "description": "Preenche o array com os termos de Fibonacci do índice Primeiro ao Ultimo. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_ISFIBONACCI",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N pertence à sequência de Fibonacci"
+  },
+  {
+    "name": "Fcc_LUCAS",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Termo N da sequência de Lucas (2, 1, 3, 4...), com N de 0 a 90"
+  },
+  {
+    "name": "Fcc_TRIBONACCI",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Termo N da sequência de Tribonacci (0, 0, 1, 1, 2...), com N de 0 a 74"
+  },
+  {
+    "name": "Fcc_CATALAN",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Número de Catalan de ordem N, de 0 a 35"
+  },
+  {
+    "name": "Fcc_BELL",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Número de partições de um conjunto de N elementos, com N de 0 a 25"
+  },
+  {
+    "name": "Fcc_PELL",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Termo N da sequência de Pell (0, 1, 2, 5...), com N de 0 a 50"
+  },
+  {
+    "name": "Fcc_TRIANGULAR",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Soma dos inteiros de 1 a N, com N de 0 a 4294967295"
+  },
+  {
+    "name": "Fcc_HARMONIC",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Int N"
+    ],
+    "description": "Soma de 1/K para K de 1 a N. Zero dá 0 e negativo dá NaN"
+  },
+  {
     "name": "Fcc_SUITE",
     "lib": "AKQUALY",
     "ret": "Qualy",

@@ -1380,6 +1380,94 @@
    "ja-JP": "整数の平方根(切り捨て)",
    "zh-CN": "整数平方根,向下取整"
   },
+  "Fcc_FIBONACCI": {
+   "en-US": "Term N of the Fibonacci sequence, with N from 0 to 92",
+   "es-ES": "Término N de la sucesión de Fibonacci, con N de 0 a 92",
+   "fr-FR": "Terme N de la suite de Fibonacci, avec N de 0 à 92",
+   "de-DE": "Glied N der Fibonacci-Folge, mit N von 0 bis 92",
+   "ja-JP": "フィボナッチ数列の第 N 項(N は 0 から 92)",
+   "zh-CN": "斐波那契数列的第 N 项,N 为 0 到 92"
+  },
+  "Fcc_FIBONACCI_RANGE": {
+   "en-US": "Fills the array with the Fibonacci terms whose value is from Inicio to Fim. Returns the count",
+   "es-ES": "Llena el array con los términos de Fibonacci de valor entre Inicio y Fim. Devuelve la cantidad",
+   "fr-FR": "Remplit le tableau avec les termes de Fibonacci de valeur entre Inicio et Fim. Renvoie la quantité",
+   "de-DE": "Füllt das Array mit den Fibonacci-Gliedern, deren Wert zwischen Inicio und Fim liegt. Gibt die Anzahl zurück",
+   "ja-JP": "値が Inicio から Fim までのフィボナッチ数列の項を配列へ入れ、個数を返す",
+   "zh-CN": "用值在 Inicio 到 Fim 之间的斐波那契项填充数组,返回数量"
+  },
+  "Fcc_FIBONACCI_TERMS": {
+   "en-US": "Fills the array with the Fibonacci terms from index Primeiro to Ultimo. Returns the count",
+   "es-ES": "Llena el array con los términos de Fibonacci del índice Primeiro al Ultimo. Devuelve la cantidad",
+   "fr-FR": "Remplit le tableau avec les termes de Fibonacci de l'indice Primeiro à Ultimo. Renvoie la quantité",
+   "de-DE": "Füllt das Array mit den Fibonacci-Gliedern vom Index Primeiro bis Ultimo. Gibt die Anzahl zurück",
+   "ja-JP": "添字 Primeiro から Ultimo までのフィボナッチ数列の項を配列へ入れ、個数を返す",
+   "zh-CN": "用下标 Primeiro 到 Ultimo 的斐波那契项填充数组,返回数量"
+  },
+  "Fcc_ISFIBONACCI": {
+   "en-US": "Tells whether N belongs to the Fibonacci sequence",
+   "es-ES": "Indica si N pertenece a la sucesión de Fibonacci",
+   "fr-FR": "Indique si N appartient à la suite de Fibonacci",
+   "de-DE": "Gibt an, ob N zur Fibonacci-Folge gehört",
+   "ja-JP": "N がフィボナッチ数列に含まれるかどうか",
+   "zh-CN": "判断 N 是否属于斐波那契数列"
+  },
+  "Fcc_LUCAS": {
+   "en-US": "Term N of the Lucas sequence (2, 1, 3, 4...), with N from 0 to 90",
+   "es-ES": "Término N de la sucesión de Lucas (2, 1, 3, 4...), con N de 0 a 90",
+   "fr-FR": "Terme N de la suite de Lucas (2, 1, 3, 4...), avec N de 0 à 90",
+   "de-DE": "Glied N der Lucas-Folge (2, 1, 3, 4...), mit N von 0 bis 90",
+   "ja-JP": "リュカ数列(2, 1, 3, 4...)の第 N 項(N は 0 から 90)",
+   "zh-CN": "卢卡斯数列(2, 1, 3, 4...)的第 N 项,N 为 0 到 90"
+  },
+  "Fcc_TRIBONACCI": {
+   "en-US": "Term N of the Tribonacci sequence (0, 0, 1, 1, 2...), with N from 0 to 74",
+   "es-ES": "Término N de la sucesión de Tribonacci (0, 0, 1, 1, 2...), con N de 0 a 74",
+   "fr-FR": "Terme N de la suite de Tribonacci (0, 0, 1, 1, 2...), avec N de 0 à 74",
+   "de-DE": "Glied N der Tribonacci-Folge (0, 0, 1, 1, 2...), mit N von 0 bis 74",
+   "ja-JP": "トリボナッチ数列(0, 0, 1, 1, 2...)の第 N 項(N は 0 から 74)",
+   "zh-CN": "泰波那契数列(0, 0, 1, 1, 2...)的第 N 项,N 为 0 到 74"
+  },
+  "Fcc_CATALAN": {
+   "en-US": "Catalan number of order N, from 0 to 35",
+   "es-ES": "Número de Catalan de orden N, de 0 a 35",
+   "fr-FR": "Nombre de Catalan d'ordre N, de 0 à 35",
+   "de-DE": "Catalan-Zahl der Ordnung N, von 0 bis 35",
+   "ja-JP": "N 番目のカタラン数(N は 0 から 35)",
+   "zh-CN": "第 N 个卡特兰数,N 为 0 到 35"
+  },
+  "Fcc_BELL": {
+   "en-US": "Number of partitions of a set of N elements, with N from 0 to 25",
+   "es-ES": "Número de particiones de un conjunto de N elementos, con N de 0 a 25",
+   "fr-FR": "Nombre de partitions d'un ensemble de N éléments, avec N de 0 à 25",
+   "de-DE": "Anzahl der Partitionen einer Menge mit N Elementen, mit N von 0 bis 25",
+   "ja-JP": "N 個の要素をもつ集合の分割の総数(N は 0 から 25)",
+   "zh-CN": "N 个元素的集合的划分数,N 为 0 到 25"
+  },
+  "Fcc_PELL": {
+   "en-US": "Term N of the Pell sequence (0, 1, 2, 5...), with N from 0 to 50",
+   "es-ES": "Término N de la sucesión de Pell (0, 1, 2, 5...), con N de 0 a 50",
+   "fr-FR": "Terme N de la suite de Pell (0, 1, 2, 5...), avec N de 0 à 50",
+   "de-DE": "Glied N der Pell-Folge (0, 1, 2, 5...), mit N von 0 bis 50",
+   "ja-JP": "ペル数列(0, 1, 2, 5...)の第 N 項(N は 0 から 50)",
+   "zh-CN": "佩尔数列(0, 1, 2, 5...)的第 N 项,N 为 0 到 50"
+  },
+  "Fcc_TRIANGULAR": {
+   "en-US": "Sum of the integers from 1 to N, with N from 0 to 4294967295",
+   "es-ES": "Suma de los enteros de 1 a N, con N de 0 a 4294967295",
+   "fr-FR": "Somme des entiers de 1 à N, avec N de 0 à 4294967295",
+   "de-DE": "Summe der ganzen Zahlen von 1 bis N, mit N von 0 bis 4294967295",
+   "ja-JP": "1 から N までの整数の和(N は 0 から 4294967295)",
+   "zh-CN": "1 到 N 的整数之和,N 为 0 到 4294967295"
+  },
+  "Fcc_HARMONIC": {
+   "en-US": "Sum of 1/K for K from 1 to N. Zero gives 0 and a negative gives NaN",
+   "es-ES": "Suma de 1/K para K de 1 a N. Cero da 0 y un negativo da NaN",
+   "fr-FR": "Somme de 1/K pour K de 1 à N. Zéro donne 0 et un négatif donne NaN",
+   "de-DE": "Summe von 1/K für K von 1 bis N. Null ergibt 0, eine negative Zahl NaN",
+   "ja-JP": "K が 1 から N までの 1/K の和。0 は 0、負数は NaN",
+   "zh-CN": "K 从 1 到 N 的 1/K 之和。零得 0,负数得 NaN"
+  },
   "Fcc_OPEN": {
    "en-US": "File; NULL on failure; modes r (read), w (truncate and write), a (append)",
    "es-ES": "File; NULL si falla; modos r (leer), w (truncar y escribir), a (añadir)",
