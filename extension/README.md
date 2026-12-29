@@ -42,7 +42,8 @@ exist but no actual entry point is present, an explicit entry-point action
 may be offered. These semantic actions are not applied automatically.
 The VS Code or Copilot **Fix** action is separate from akdLang Quick Fix.
 
-The compiler only runs in a trusted workspace.
+The compiler only runs in a trusted workspace. Until you trust it, the
+automatic language is English.
 
 ## Licence
 

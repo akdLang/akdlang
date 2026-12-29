@@ -95,6 +95,27 @@ const apply=action=>source.slice(0,doc.offsetAt(action.edit.range.start))+action
  const rename=actionList();assert.equal(rename.length,1);assert.equal(rename[0].edit.replacement,'Fcc_F_3');
  assert.equal((await validate(compiler,apply(rename[0]),uri.fsPath)).error,null);
  console.log('PASS: duplicate rename avoids existing identities');
+ // A folder with its own program at the relative path of the settings.
+ const tool=path.join(root,'tools/akdlangc'),ran=path.join(root,'ran');
+ fs.mkdirSync(path.dirname(tool));
+ fs.writeFileSync(tool,`#!/bin/sh\necho "$@" >> '${ran}'\necho ja-JP\n`,{mode:0o755});
+ const focused=event(),switched=event(),changed=event(),granted=event();
+ const workspace={...mock.workspace,isTrusted:false,onDidChangeConfiguration:changed.on,onDidGrantWorkspaceTrust:granted.on,
+  getConfiguration:()=>({get:(key,fallback)=>key==='compilerPath'?'tools/akdlangc':key==='language'?'auto':fallback})};
+ const second={subscriptions:[]};
+ const folder=activate(second,{...mock,workspace,window:{...mock.window,onDidChangeActiveTextEditor:switched.on,onDidChangeWindowState:focused.on}});
+ try{
+  assert.equal(await folder.language(),'en-US');
+  for(const again of [()=>focused.fire({focused:true}),()=>switched.fire(mock.window.activeTextEditor),()=>changed.fire({affectsConfiguration:()=>true})]){
+   again();assert.equal(await folder.language(),'en-US');
+  }
+  await new Promise(r=>setTimeout(r,1200)); // longer than the delay of the diagnostics
+  assert.ok(!fs.existsSync(ran),'ran a program of an untrusted folder');
+  workspace.isTrusted=true;granted.fire();
+  assert.equal(await folder.language(),'ja-JP');
+  assert.match(fs.readFileSync(ran,'utf8'),/^config get language$/m);
+ }finally{for(const sub of second.subscriptions)sub?.dispose?.();}
+ console.log('PASS: untrusted folder runs nothing until trust is granted');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{
  for(const sub of context.subscriptions)sub?.dispose?.();
  if(oldHome===undefined)delete process.env.XDG_CONFIG_HOME;else process.env.XDG_CONFIG_HOME=oldHome;

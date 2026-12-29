@@ -38,7 +38,9 @@ function activate(context,vscode=require('vscode')){
   let code=settings().get('language','auto');
   if(!textos.languages.some(l=>l[0]===code)){
    code='en-US';
-   try{
+   // A relative path of the compiler is a file of the folder. Nothing of a
+   // folder runs before the user trusts it, not even to ask the language.
+   if(vscode.workspace.isTrusted)try{
     const uri=vscode.window.activeTextEditor?.document.uri;
     const program=await compiler(uri);
     const env={...process.env};delete env.AKDLANG_LANG;
@@ -76,6 +78,7 @@ function activate(context,vscode=require('vscode')){
   vscode.window.onDidChangeActiveTextEditor(()=>{show();if(settings().get('language','auto')==='auto')ready=chooseLanguage();}),
   ...(vscode.window.onDidChangeWindowState?[vscode.window.onDidChangeWindowState(state=>{if(state.focused&&settings().get('language','auto')==='auto')ready=chooseLanguage();})]:[]),
   vscode.workspace.onDidChangeConfiguration(e=>{if(e.affectsConfiguration('akdlang.language')||e.affectsConfiguration('akdlang.compilerPath'))ready=chooseLanguage();}),
+  vscode.workspace.onDidGrantWorkspaceTrust(()=>{ready=chooseLanguage();}),
   ...(status?[status]:[]));
  let ready=chooseLanguage();
  const located=async(...a)=>{await ready;return locateCompiler(...a);};
