@@ -28,11 +28,14 @@ fixed, native = symbols(sys.argv[1]), symbols(sys.argv[2])
 if fixed.keys()-native.keys():
     raise SystemExit('Runtime dinamico incompleto')
 ids = {**{name: i for i, name in enumerate(sorted(native.keys()-fixed.keys()), 1)}, **fixed}
+print('#ifndef AKD_RUNTIME_SYMBOLS\n#define AKD_RUNTIME_SYMBOLS')
 for name, value in ids.items():
     print(f'constexpr uint64_t {name.upper()} = 0x{value:x}ULL;')
-print('static const uint64_t runtime_native_map[][2] = {')
+print('inline constexpr uint64_t runtime_native_map[][2] = {')
 for name, value in ids.items():
     print(f'{{0x{value:x}ULL,0x{native[name]:x}ULL}},')
 print('};')
+print('#endif\n#ifdef AKD_EMBED_IMAGES')
 blob('runtime_blob', sys.argv[1])
 blob('runtime_native_blob', sys.argv[2])
+print('#endif')
