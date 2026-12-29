@@ -10515,12 +10515,13 @@ CEN-531	CT-10513	scenarios/CEN-531.md#ct-10513	qa/libraries/matematica.py#L229	a
 CEN-531	CT-10514	scenarios/CEN-531.md#ct-10514	qa/libraries/matematica.py#L248	ampliada.txt#L10034	akmath-sequencias.jsonl#L66
 CEN-531	CT-10515	scenarios/CEN-531.md#ct-10515	qa/libraries/matematica.py#L229	ampliada.txt#L10035	akmath-sequencias.jsonl#L67
 CEN-531	CT-10516	scenarios/CEN-531.md#ct-10516	qa/libraries/matematica.py#L229	ampliada.txt#L10036	akmath-sequencias.jsonl#L68
-CEN-531	CT-10517	scenarios/CEN-531.md#ct-10517	qa/libraries/matematica.py#L251	ampliada.txt#L10037	akmath-sequencias.jsonl#L69
+CEN-531	CT-10517	scenarios/CEN-531.md#ct-10517	qa/libraries/matematica.py#L229	ampliada.txt#L10037	akmath-sequencias.jsonl#L69
 CEN-531	CT-10518	scenarios/CEN-531.md#ct-10518	qa/libraries/matematica.py#L229	ampliada.txt#L10038	akmath-sequencias.jsonl#L70
-CEN-531	CT-10519	scenarios/CEN-531.md#ct-10519	qa/libraries/matematica.py#L254	ampliada.txt#L10039	akmath-sequencias.jsonl#L71
-CEN-531	CT-10520	scenarios/CEN-531.md#ct-10520	qa/libraries/matematica.py#L256	ampliada.txt#L10040	akmath-sequencias.jsonl#L72
+CEN-531	CT-10519	scenarios/CEN-531.md#ct-10519	qa/libraries/matematica.py#L229	ampliada.txt#L10039	akmath-sequencias.jsonl#L71
+CEN-531	CT-10520	scenarios/CEN-531.md#ct-10520	qa/libraries/matematica.py#L255	ampliada.txt#L10040	akmath-sequencias.jsonl#L72
 CEN-531	CT-10521	scenarios/CEN-531.md#ct-10521	qa/libraries/matematica.py#L257	ampliada.txt#L10041	akmath-sequencias.jsonl#L73
-CEN-531	CT-10522	scenarios/CEN-531.md#ct-10522	qa/libraries/matematica.py#L259	ampliada.txt#L10042	akmath-sequencias.jsonl#L74
+CEN-531	CT-10522	scenarios/CEN-531.md#ct-10522	qa/libraries/matematica.py#L258	ampliada.txt#L10042	akmath-sequencias.jsonl#L74
 CEN-531	CT-10523	scenarios/CEN-531.md#ct-10523	qa/libraries/matematica.py#L260	ampliada.txt#L10043	akmath-sequencias.jsonl#L75
 CEN-531	CT-10524	scenarios/CEN-531.md#ct-10524	qa/libraries/matematica.py#L261	ampliada.txt#L10044	akmath-sequencias.jsonl#L76
 CEN-531	CT-10525	scenarios/CEN-531.md#ct-10525	qa/libraries/matematica.py#L262	ampliada.txt#L10045	akmath-sequencias.jsonl#L77
+CEN-531	CT-10526	scenarios/CEN-531.md#ct-10526	qa/libraries/matematica.py#L263	ampliada.txt#L10046	akmath-sequencias.jsonl#L78

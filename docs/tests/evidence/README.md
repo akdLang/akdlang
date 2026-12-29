@@ -109,4 +109,4 @@ CT-10397 a CT-10448. [Capturas individuais](codigo-gerado.jsonl), uma linha JSON
 
 ## AKMATH · Sequências
 
-CT-10449 a CT-10525. [Capturas individuais](akmath-sequencias.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-sequencias.md).
+CT-10449 a CT-10526. [Capturas individuais](akmath-sequencias.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-sequencias.md).

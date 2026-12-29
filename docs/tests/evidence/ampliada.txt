@@ -10035,6 +10035,7 @@ PASS: LIB531/triangular
 PASS: LIB531/triangular-overflow
 PASS: LIB531/triangular-maximo
 PASS: LIB531/triangular-negativo
+PASS: LIB531/triangular-minimo
 PASS: LIB531/referencia-harmonic
 PASS: LIB531/harmonico-limites
 PASS: LIB531/harmonico-fracoes

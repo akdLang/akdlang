@@ -1,11 +1,11 @@
 # AKMATH · Sequências · Evidências
 
-Compilação isolada de `9ecaf2b`, com 10.448 verificações antes desta entrega. As [capturas](evidence/akmath-sequencias.jsonl) vão de CT-10449 a CT-10525. O [catálogo](README.md#akmath--sequências) passa a 10.525 verificações em 531 cenários. Consulte a [rastreabilidade](evidence/rastreabilidade.tsv).
+Compilação isolada de `7f7ca34`, com 10.448 verificações antes desta entrega. As [capturas](evidence/akmath-sequencias.jsonl) vão de CT-10449 a CT-10526. O [catálogo](README.md#akmath--sequências) passa a 10.526 verificações em 531 cenários. Consulte a [rastreabilidade](evidence/rastreabilidade.tsv).
 
 | Cenário | Casos | O que confere |
 |---|---:|---|
 | [CEN-530](scenarios/CEN-530.md) · AKMATH | 35 | Sequências de Fibonacci, por índice e por valor |
-| [CEN-531](scenarios/CEN-531.md) · AKMATH | 42 | Sequências de Lucas, Tribonacci, Pell, Catalan e Bell, números triangulares e harmônicos |
+| [CEN-531](scenarios/CEN-531.md) · AKMATH | 43 | Sequências de Lucas, Tribonacci, Pell, Catalan e Bell, números triangulares e harmônicos |
 
 | Cobertura | Base | Esta entrega |
 |---|---:|---:|
