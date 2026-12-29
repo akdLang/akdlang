@@ -50,7 +50,8 @@ SCENARIOS = {
     507: ('Editor', 'polimorfismo em diagnósticos, sugestões, realce, snippet e depurador'), 508: ('Idiomas', 'mensagens de polimorfismo nos sete idiomas'), 509: ('Polimorfismo', 'contadores do coletor'), 510: ('Polimorfismo', 'métodos recusados junto de outros erros'),
     511: ('Polimorfismo', 'erro na instrução que cria o objeto'), 512: ('Herança', 'SUPER atrasado no limite de erros e com classe de mesmo nome'),
     524: ('AKMATH', 'raízes, logaritmos, sinal, partes do número, hipotenusa e infinito'), 525: ('AKMATH', 'funções hiperbólicas e inversas'),
-    526: ('AKMATH', 'números primos, fatores, divisores e totiente'), 527: ('AKMATH', 'divisor e múltiplo comuns, paridade, raiz inteira e aritmética modular')}
+    526: ('AKMATH', 'números primos, fatores, divisores e totiente'), 527: ('AKMATH', 'divisor e múltiplo comuns, paridade, raiz inteira e aritmética modular'),
+    528: ('Código gerado', 'aritmética Int, índices, coletor e linha do erro'), 529: ('Código gerado', 'aritmética e comparações Double e Float')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
@@ -150,7 +151,7 @@ def suite_line(group, name):
     """Where the test is: its name in the module of the group, or the group."""
     for file in sorted(Path('qa').rglob('*.py')):
         lines = file.read_text().splitlines()
-        starts = [i for i, x in enumerate(lines) if re.search(rf"\(case, {group},|'(?:LIB|CLASS){group}'|(?:check|rows)\({group},", x)]
+        starts = [i for i, x in enumerate(lines) if re.search(rf"\(case, {group},|'(?:LIB|CLASS|GEN){group}'|(?:check|rows)\({group},", x)]
         if starts:
             found = [i for i, x in enumerate(lines) if i >= starts[0] and f"'{name}'" in x]
             return f'{file}#L{(found or starts)[0]+1}'
@@ -206,7 +207,7 @@ for log in RUN:
             known[label] -= 1
             continue
         if log == 'ampliada':
-            number = int(re.match(r'PASS: (?:LIB|CLASS)(\d+)/', label)[1])
+            number = int(re.match(r'PASS: (?:LIB|CLASS|GEN)(\d+)/', label)[1])
         elif log == 'memoria':
             number = 509 if label.startswith('PASS polimorfismo_') else 493 if label.startswith('PASS heranca_') else 478 if label.startswith('PASS metodo_') else 465
         elif 'FALHAS textos de terceiros' in label:
@@ -248,7 +249,7 @@ for number in sorted(groups):
     for log, label in groups[number]:
         last += 1
         case = f'CT-{last}'
-        short = re.sub(r'^PASS:? ?((?:LIB|CLASS)\d+/)?', '', label)
+        short = re.sub(r'^PASS:? ?((?:LIB|CLASS|GEN)\d+/)?', '', label)
         with (proof/(log+'.txt')).open('a') as stream:
             stream.write(label+'\n')
         line = len((proof/(log+'.txt')).read_text().splitlines())

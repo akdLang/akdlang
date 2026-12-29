@@ -102,3 +102,7 @@ CT-10263 a CT-10309. [Capturas individuais](akmath-elementar.jsonl), uma linha J
 ## AKMATH · Teoria dos números
 
 CT-10310 a CT-10396. [Capturas individuais](akmath-numeros.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-numeros.md).
+
+## Aritmética no código gerado
+
+CT-10397 a CT-10448. [Capturas individuais](codigo-gerado.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../codigo-gerado.md).

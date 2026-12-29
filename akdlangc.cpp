@@ -200,6 +200,11 @@ struct Asm {
  vector<uint8_t> b; vector<int> labels; struct Fix{int at,id;};vector<Fix> fix;vector<pair<int,string>> data;
  void emit(initializer_list<int> x){for(int v:x)b.push_back(v);}
  vector<int> runtimeAt; // addresses of the static runtime
+ // Rare paths of the function being compiled. They follow its last instruction,
+ // so that the common path has no jump. Here, and not in Compiler, to go back
+ // with the code when a statement has an error.
+ struct Cold{int from,back,line;uint64_t runtime;int operand;};
+ vector<Cold> cold;
  void address(uint64_t x){runtimeAt.push_back(b.size());u64(x);}
  // A program with a compiled library runs on the dynamic runtime.
  void nativeRuntime(){
@@ -208,7 +213,9 @@ struct Asm {
    for(auto& pair:runtime_native_map)if(pair[0]==x){memcpy(&b[at],&pair[1],8);break;}
   }
  }
- void u32(uint32_t x){for(int i=0;i<4;i++)b.push_back(x>>(8*i));} void u64(uint64_t x){for(int i=0;i<8;i++)b.push_back(x>>(8*i));}
+ void u32(uint32_t x){for(int i=0;i<4;i++)b.push_back(x>>(8*i));}
+ void jcc(int cc,int l){emit({0x0f,cc});rel(l);}
+ void u64(uint64_t x){for(int i=0;i<8;i++)b.push_back(x>>(8*i));}
  int label(){labels.push_back(-1);return labels.size()-1;} void mark(int l){if(labels[l]!=-1)throw runtime_error("rotulo duplicado");labels[l]=b.size();}
  void patch(int p,int32_t x){for(int i=0;i<4;i++)b[p+i]=uint32_t(x)>>(i*8);}
  void rel(int l){fix.push_back({(int)b.size(),l});u32(0);} void jmp(int l){emit({0xe9});rel(l);}void jz(int l){emit({0x0f,0x84});rel(l);}void jnz(int l){emit({0x0f,0x85});rel(l);}void call(int l){emit({0xe8});rel(l);}
@@ -280,11 +287,12 @@ struct Compiler: Libraries {
   append(main,s);
  }
  // With imports, the runtime also needs the file. R10 and R11 are free here.
- void location(){if(modules.size()>1){a.emit({0x4c,0x8d,0x1d});a.rel(module->source);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x4d,0x89,0x1a});}a.emit({0x49,0xba});a.address(AK_LINE);a.emit({0x49,0xc7,0x02});a.u32(currentLine);}
+ void sourceFile(){if(modules.size()>1){a.emit({0x4c,0x8d,0x1d});a.rel(module->source);a.emit({0x49,0xba});a.address(AK_SOURCE);a.emit({0x4d,0x89,0x1a});}}
+ void location(){sourceFile();a.emit({0x49,0xba});a.address(AK_LINE);a.emit({0x49,0xc7,0x02});a.u32(currentLine);}
  void point(){currentLine=t[p].line;
   // All live generated operands are in stack slots at statement boundaries.
   // Avoid the runtime call entirely unless the allocation threshold was met.
-  int skip=a.label();a.emit({0x49,0xba});a.address(AK_GC_PENDING);a.emit({0x49,0x83,0x3a,0x00});a.jz(skip);a.emit({0x48,0x89,0xe7});rt(AK_GC_POINT);a.mark(skip);
+  a.emit({0x49,0xba});a.address(AK_GC_PENDING);a.emit({0x49,0x83,0x3a,0x00});rarely(0x85,AK_GC_POINT);
   // A stop in an imported file carries its path after the function name.
   if(!debug)return;
   string desc=functionName;
@@ -1336,7 +1344,7 @@ struct Compiler: Libraries {
  bool varToken(){return !t[p].literal&&(t[p].s=="this"||t[p].s.rfind("$VR_",0)==0||t[p].s.rfind("$VT_",0)==0);}
  string varIdent(){if(take("this"))return "this";return ident(t[p].s.rfind("$VT_",0)==0?"$VT_":"$VR_");}
  string typedIdent(Ty ty){if(!aggregate(ty))return ident("$VR_");string s=ident("$VT_");for(char c:s.substr(4))if(c>='a'&&c<='z')errAt(p-1,"identificador $VT_ deve usar maiusculas");return s;}
- Ty address(Var v){if(aggregate(v.ty)&&is("[")){loadSlot(v);a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");if(v.ty==M){a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");a.emit({0x48,0x89,0xc2,0x5e,0x5f});}else{rsi();a.emit({0x5f});arg(2,0);}rt(AK_MATADDR);return D;}if(v.dims)elementAddress(v);else if(v.count){need("[");Ty t=expr();if(promoted(t)!=I)err("indice deve ser Int");guard();need("]");rdi();arg(6,v.count);rt(AK_INDEX);a.emit({0x48,0x8d,0x84,0xc5});a.u32(v.off);}else{if(is("["))err("variavel nao e array");slotAddress(v);}if(v.array()&&is("["))err({"indice a mais para array {0}",{tyName(arrayOf(v.ty,v.dims?v.dims:1))}});return v.ty;}
+ Ty address(Var v){if(aggregate(v.ty)&&is("[")){loadSlot(v);a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");if(v.ty==M){a.emit({0x50});need("[");if(promoted(expr())!=I)err("indice deve ser Int");guard();need("]");a.emit({0x48,0x89,0xc2,0x5e,0x5f});}else{rsi();a.emit({0x5f});arg(2,0);}rt(AK_MATADDR);return D;}if(v.dims)elementAddress(v);else if(v.count){need("[");Ty t=expr();if(promoted(t)!=I)err("indice deve ser Int");guard();need("]");a.emit({0x48,0x3d});a.u32(v.count);rarely(0x83,AK_INDEX);a.emit({0x48,0x8d,0x84,0xc5});a.u32(v.off);}else{if(is("["))err("variavel nao e array");slotAddress(v);}if(v.array()&&is("["))err({"indice a mais para array {0}",{tyName(arrayOf(v.ty,v.dims?v.dims:1))}});return v.ty;}
  void descriptorAddress(int off){a.emit({0x48,0x8d,0x95});a.u32(off);} // rdx=rbp+off
  void elementAddress(const Var& v){
   for(int i=0;i<v.dims;i++){
@@ -1353,8 +1361,62 @@ struct Compiler: Libraries {
  static uint64_t bits(double x){uint64_t b;memcpy(&b,&x,8);return b;}
  void arg(int reg,uint64_t v){a.emit({0x48,0xb8+reg});a.u64(v);} // rdi=7, rsi=6, rdx=2, rcx=1
  void rdi(){a.emit({0x48,0x89,0xc7});}void rsi(){a.emit({0x48,0x89,0xc6});}
+ void alignStack(){a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24});}
  void rt(uint64_t addr){ // align stack for SysV, restore exact previous stack
-  location();a.emit({0x49,0x89,0xe2,0x48,0x83,0xe4,0xf0,0x48,0x83,0xec,0x10,0x4c,0x89,0x14,0x24,0x49,0xbb});a.address(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
+  location();alignStack();a.emit({0x49,0xbb});a.address(addr);a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24});}
+ // Calls the runtime only when the condition holds, with the same effect of an
+ // rt() in place of what is common.
+ template<class Common> void rarely(int cc,uint64_t addr,int operand,Common common){
+  int from=a.label(),back=a.label();
+  a.jcc(cc,from);common();a.mark(back);
+  a.cold.push_back({from,back,currentLine,addr,operand});
+ }
+ void rarely(int cc,uint64_t addr,int operand=0){rarely(cc,addr,operand,[]{});}
+ // The rare paths share one call sequence: RAX has the line, R11 the function.
+ void rarePaths(){
+  if(a.cold.empty())return;
+  const int call=a.label();
+  const auto paths=std::move(a.cold);a.cold.clear();
+  for(auto& c:paths){
+   a.mark(c.from);
+   if(c.runtime==AK_GC_POINT)a.emit({0x48,0x89,0xe7}); // rdi=rsp
+   else if(c.runtime==AK_INTOP)arg(2,c.operand); // RDI and RSI are ready
+   a.emit({0xb8});a.u32(c.line);a.emit({0x49,0xbb});a.address(c.runtime);a.call(call);a.jmp(c.back);
+  }
+  a.mark(call);
+  a.emit({0x41,0x53});sourceFile();a.emit({0x41,0x5b}); // R11 stays
+  a.emit({0x49,0xba});a.address(AK_LINE);a.emit({0x49,0x89,0x02});
+  alignStack();a.emit({0x41,0xff,0xd3,0x48,0x8b,0x24,0x24,0xc3});
+ }
+ // Without marks of underflow, the arithmetic is the one of ak_binary: the same
+ // instructions, in the same order of operands. The left operand is on the
+ // stack and the right one in RAX.
+ Ty realBinary(const string& op,Ty l,Ty r,Ty ty){
+  convert(r,ty);a.emit({0x66,0x48,0x0f,0x6e,0xc8,0x58});convert(l,ty);a.emit({0x66,0x48,0x0f,0x6e,0xc0}); // xmm1=rax; pop rax; xmm0=rax
+  if(int code=op=="+"?0x58:op=="-"?0x5c:op=="*"?0x59:op=="/"?0x5e:0){
+   a.emit({0xf2,0x0f,code,0xc1});
+   if(ty==F)roundFloat();
+   a.emit({0x66,0x48,0x0f,0x7e,0xc0});
+   return ty;
+  }
+  if(op=="=="||op=="!="){ // PF: some operand is NaN
+   const bool equal=op=="==";
+   a.emit({0x66,0x0f,0x2e,0xc1,0x0f,equal?0x9b:0x9a,0xc1});a.boolean(equal?0x94:0x95);
+   a.emit({equal?0x20:0x08,0xc8});
+   return BOOL;
+  }
+  // "Above" is false with NaN, so < and <= exchange the operands.
+  a.emit({0x66,0x0f,0x2f,op[0]=='<'?0xc8:0xc1});a.boolean(op.size()==1?0x97:0x93);
+  return BOOL;
+ }
+ void roundFloat(){a.emit({0xf2,0x0f,0x5a,0xc0,0xf3,0x0f,0x5a,0xc0});} // xmm0=(double)(float)xmm0
+ void toReal(Ty from,Ty to){
+  if(from==F)return; // already a Double inside
+  if(from==I)a.emit({0x66,0x0f,0xef,0xc0,0xf2,0x48,0x0f,0x2a,0xc0});
+  else a.emit({0x66,0x48,0x0f,0x6e,0xc0});
+  if(to==F)roundFloat();
+  a.emit({0x66,0x48,0x0f,0x7e,0xc0});
+ }
  string tyName(Ty ty){if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isArray(ty))return tyName(arrayElement(ty))+(arrayDimensions(ty)==2?"[][]":"[]");if(isStruct(ty)||isInstance(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","Void"};return names[ty];}
  void convert(Ty from,Ty to,size_t start=size_t(-1),size_t expectedAt=string::npos){if(from==to||derives(from,to)|| (from==N&&(to==H||isInstance(to)||isOpaque(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;
@@ -1376,7 +1438,7 @@ struct Compiler: Libraries {
     }
    }
    const Message msg("tipos incompativeis: esperado {0}, recebido {1}",{displayType(to,expectedAt),displayType(from,actualAt)});
-   if(start<p){Token at=t.at(start);Token last=t.at(p-1);at.length=last.offset+last.length-at.offset;throw SourceError(at,msg);}err(msg);}rdi();arg(6,from);arg(2,to);numericRt(AK_CONVERT,AK_CONVERT_TAGGED);}
+   if(start<p){Token at=t.at(start);Token last=t.at(p-1);at.length=last.offset+last.length-at.offset;throw SourceError(at,msg);}err(msg);}if(!tracked&&to!=I){toReal(from,to);return;}rdi();arg(6,from);arg(2,to);numericRt(AK_CONVERT,AK_CONVERT_TAGGED);}
  void truth(Ty ty){ty=promoted(ty);if(!numeric(ty))err("condicao numerica esperada");if(ty!=I){rdi();arg(6,ty);rt(AK_TRUTH);}a.test();}
  void textout(const string&s){if(s.empty())return;int l=a.label();a.data.push_back({l,s});a.emit({0x48,0x8d,0x3d});a.rel(l);arg(6,s.size());rt(AK_TEXT);}
  const map<string,pair<int,int>> built={{"Fcc_SQRT",{0,1}},{"Fcc_SIN",{1,1}},{"Fcc_COS",{2,1}},{"Fcc_TAN",{3,1}},{"Fcc_LN",{4,1}},{"Fcc_LOG",{5,1}},{"Fcc_LOG10",{5,1}},{"Fcc_EXP",{6,1}},{"Fcc_ABS",{7,1}},{"Fcc_POW",{8,2}},{"Fcc_FLOOR",{9,1}},{"Fcc_CEIL",{10,1}},{"Fcc_ISFINITE",{11,1}},{"Fcc_ISNAN",{12,1}}};
@@ -2172,9 +2234,22 @@ struct Compiler: Libraries {
    if(l==S&&r==S&&(op=="+"||op=="=="||op=="!=")){rsi();a.emit({0x5f});arg(2,op=="+"?0:op=="=="?1:2);rt(AK_STRING);return op=="+"?S:BOOL;}
    if((l==H||l==N)&&(r==H||r==N)&&(op=="=="||op=="!=")){a.emit({0x48,0x89,0xc1,0x58,0x48,0x39,0xc8});a.boolean(op=="=="?0x94:0x95);return BOOL;}
    err("operador incompativel com tipos");}
-  if(ty!=I){if(op=="%")err("operador % requer Int");convert(r,ty);a.emit({0x50,0x48,0x8b,0x44,0x24,8});convert(l,ty);rdi();a.emit({0x5e,0x48,0x83,0xc4,8});int n=op=="+"?0:op=="-"?1:op=="*"?2:op=="/"?3:op=="^"?4:op=="=="?5:op=="!="?6:op=="<"?7:op=="<="?8:op==">"?9:10;arg(2,n);arg(1,ty);numericRt(AK_BINARY,AK_BINARY_TAGGED);return cmp?BOOL:ty;}
+  if(ty!=I){if(op=="%")err("operador % requer Int");if(!tracked&&op!="^")return realBinary(op,l,r,ty);convert(r,ty);a.emit({0x50,0x48,0x8b,0x44,0x24,8});convert(l,ty);rdi();a.emit({0x5e,0x48,0x83,0xc4,8});int n=op=="+"?0:op=="-"?1:op=="*"?2:op=="/"?3:op=="^"?4:op=="=="?5:op=="!="?6:op=="<"?7:op=="<="?8:op==">"?9:10;arg(2,n);arg(1,ty);numericRt(AK_BINARY,AK_BINARY_TAGGED);return cmp?BOOL:ty;}
   if(op=="^"){rsi();a.emit({0x5f});rt(AK_IPOW);return I;}
-  if(!cmp){rsi();a.emit({0x5f});arg(2,op=="+"?0:op=="-"?1:op=="*"?2:op=="/"?3:4);rt(AK_INTOP);return I;}
+  if(!cmp){
+   // The processor calculates. AK_INTOP keeps what is rare: the errors, and
+   // the division by -1, which the instruction may refuse.
+   const int code=op=="+"?0:op=="-"?1:op=="*"?2:op=="/"?3:4;
+   rsi();a.emit({0x5f,0x48,0x89,0xf8}); // rax=rdi
+   int rare=0x80; // overflow
+   if(code<3)a.emit(code==0?initializer_list<int>{0x48,0x01,0xf0}:code==1?initializer_list<int>{0x48,0x29,0xf0}:initializer_list<int>{0x48,0x0f,0xaf,0xc6});
+   else{a.emit({0x48,0x8d,0x56,0x01,0x48,0x83,0xfa,0x01});rare=0x86;} // rsi+1 <= 1, unsigned
+   rarely(rare,AK_INTOP,code,[&]{
+    if(code>=3)a.emit({0x48,0x99,0x48,0xf7,0xfe}); // cqo; idiv rsi
+    if(code==4)a.emit({0x48,0x89,0xd0});
+   });
+   return I;
+  }
   a.emit({0x48,0x89,0xc1,0x58});{a.emit({0x48,0x39,0xc8});int cc=op=="=="?0x94:op=="!="?0x95:op=="<"?0x9c:op=="<="?0x9e:op==">"?0x9f:0x9d;a.boolean(cc);}return BOOL;}
  Ty mul(){Ty x=unary();while(is("*")||is("/")||is("%")){string op=t[p++].s;a.emit({0x50});if(tracked)++depth;Ty y=unary();merge();x=binary(op,x,y);}return x;}
  Ty add(){Ty x=mul();while(is("+")||is("-")){string op=t[p++].s;a.emit({0x50});if(tracked)++depth;Ty y=mul();merge();x=binary(op,x,y);}return x;}
@@ -2795,7 +2870,7 @@ struct Compiler: Libraries {
   bool returns=block("EFcc");
   if((retTy==BOOL||retTy==BYTE||retTy==CHAR||retTy>=ENUM)&&!returns)errAt(start,{"retorno {0} obrigatorio em todos os caminhos",{displayType(retTy,start)}});
   if(retTy!=VOID_RETURN){a.imm(0);if(tracked)a.emit({0x31,0xd2});}
-  a.emit({0xc9,0xc3});int bytes=(slots*8+15)&~15;finishFrame(bytes);a.patch(frame,bytes);a.patch(zeroCount,bytes/8);}
+  a.emit({0xc9,0xc3});int bytes=(slots*8+15)&~15;finishFrame(bytes);a.patch(frame,bytes);a.patch(zeroCount,bytes/8);rarePaths();}
  // LIB Nome :: declarations and functions ::ELIB. The names of libraries are
  // apart from those of types, but unique in the program.
  void library(Module& m){
