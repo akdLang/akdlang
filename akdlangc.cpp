@@ -5,7 +5,15 @@
 #include "compiler/backend/elf.cpp"
 #include "compiler/diagnostics/message.cpp"
 #include "compiler/frontend/lexer.cpp"
+#include "compiler/modules/imports.cpp"
 #include "compiler/modules/libraries.cpp"
+#include "compiler/modules/visibility.cpp"
+#include "compiler/semantic/declarations.cpp"
+#include "compiler/semantic/instances.cpp"
+#include "compiler/semantic/metadata.cpp"
+#include "compiler/semantic/resolution.cpp"
+#include "compiler/semantic/signatures.cpp"
+#include "compiler/semantic/variables.cpp"
 #endif
 
 #include "compiler/compiler.hpp"
