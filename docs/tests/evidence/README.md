@@ -98,3 +98,7 @@ CT-8698 a CT-8906. [Capturas individuais](sinais.jsonl), uma linha JSON por caso
 ## AKMATH · Funções elementares e hiperbólicas
 
 CT-10263 a CT-10309. [Capturas individuais](akmath-elementar.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-elementar.md).
+
+## AKMATH · Teoria dos números
+
+CT-10310 a CT-10396. [Capturas individuais](akmath-numeros.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-numeros.md).

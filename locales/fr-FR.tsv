@@ -806,6 +806,13 @@ R505	limite de mémoire des objets dépassée
 R506	accès à un attribut d'un objet NULL : %.255s
 R507	appel d'une méthode sur un objet NULL : %.255s
 R508	Fcc_SIGN n'accepte pas NaN
+R509	%s exige un nombre supérieur à zéro
+R510	%s : tableau plus petit que les %lu résultats
+R511	Fcc_PRIMES accepte jusqu'à %d nombres par appel
+R512	Fcc_ISQRT exige un nombre non négatif
+R513	Fcc_MODPOW exige un exposant non négatif et un module supérieur à zéro
+R514	Fcc_MODINV exige un module supérieur à 1
+R515	Fcc_MODINV exige des nombres premiers entre eux
 C313	le constructeur de CLASS exige PUBLIC
 C314	OVRD ne peut pas réduire la visibilité : {0}
 C307	accès refusé au membre {0} : {1}.{2}
