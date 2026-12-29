@@ -17,7 +17,7 @@ c++ -std=c++17 -O0 -g --coverage -I"$tmp" -c "$root/akdlangc.cpp" -o "$tmp/akdla
 c++ --coverage "$tmp/akdlangc.o" -o "$tmp/akdlangc-cov"
 # Both measurements use identical compiler instrumentation and cumulative counters.
 AKDLANG_COMPILER="$tmp/akdlangc-cov" ./testar-regressao.sh > qa-results/coverage/regressao.log 2>&1
-(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > baseline.log; cp akdlangc.cpp.gcov "$root/qa-results/coverage/antes.gcov"; cp baseline.log "$root/qa-results/coverage/antes.log")
+(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > baseline.log; cat *.cpp.gcov *.hpp.gcov > "$root/qa-results/coverage/antes.gcov"; cp baseline.log "$root/qa-results/coverage/antes.log")
 status=0
 python3 qa/suite.py --compiler "$tmp/akdlangc-cov" --report qa-results/coverage/execution > qa-results/coverage/ampliado.log || status=1
 python3 qa/test-memory.py --compiler "$tmp/akdlangc-cov" > qa-results/coverage/memoria.log || status=1
@@ -249,7 +249,7 @@ grep -q '"token":"$VR_X".*"import":{"line":1,' qa-results/coverage/module-invali
 python3 qa/metadata.py "$tmp/akdlangc-cov" > qa-results/coverage/metadata.log
 # Simulated failures: memory, files, network, components and invalid sources.
 ./qa/test-falhas.sh "$tmp" --coverage > qa-results/coverage/falhas.log 2>&1 || status=1
-(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cp akdlangc.cpp.gcov "$root/qa-results/coverage/depois.gcov"; cp after.log "$root/qa-results/coverage/depois.log")
+(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cat *.cpp.gcov *.hpp.gcov > "$root/qa-results/coverage/depois.gcov"; cp after.log "$root/qa-results/coverage/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/coverage/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/coverage/runtime.gcov"; cp runtime.log "$root/qa-results/coverage/runtime.log")
 # The same runtime inside programs that use a compiled library, apart from the totals above.
@@ -268,11 +268,8 @@ if not revision:
 result={"revision":revision, "gcov":subprocess.check_output(["gcov","--version"],text=True).splitlines()[0],
         "status": "partial" if int(os.environ["AKD_COVERAGE_STATUS"]) else "passed"}
 for tag in ['antes','depois']:
-    s=(p/(tag+'.log')).read_text()
-    block=re.search(r"File '[^']*akdlangc\.cpp'\n(.*?)(?:\n\n|\Z)",s,re.S)
-    if not block: raise SystemExit('Relatorio do compilador nao localizado')
-    print(tag.upper()+' — akdlangc.cpp\n'+block.group(1))
-    result[tag]=block.group(1)
+    result[tag]=subprocess.check_output(['python3','qa/compiler-coverage.py',p/(tag+'.log')],text=True).strip()
+    print(tag.upper()+' — compiler\n'+result[tag])
 s=(p/'runtime.log').read_text()
 block=re.search(r"File '[^']*runtime\.c'\n(.*?)(?:\n\n|\Z)",s,re.S)
 if not block: raise SystemExit('Relatorio runtime nao localizado')
