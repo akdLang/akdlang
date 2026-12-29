@@ -5817,6 +5817,102 @@
     "description": "Ramo principal da função W de Lambert: W com W*exp(W) = X, para X a partir de -1/e"
   },
   {
+    "name": "Fcc_BIGFIBONACCI",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "Int N"
+    ],
+    "description": "Termo N da sequência de Fibonacci, exato, com N de 0 a 23601"
+  },
+  {
+    "name": "Fcc_BIGLCM",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt A",
+      "BigInt B"
+    ],
+    "description": "Mínimo múltiplo comum, nunca negativo. Com zero, dá zero"
+  },
+  {
+    "name": "Fcc_BIGISPRIME",
+    "lib": "AKMAG",
+    "ret": "Int",
+    "args": [
+      "BigInt N"
+    ],
+    "description": "0 se N é composto ou menor que 2, 1 se é provavelmente primo, 2 se é comprovadamente primo"
+  },
+  {
+    "name": "Fcc_BIGNEXTPRIME",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt N"
+    ],
+    "description": "Próximo provável primo, maior que N"
+  },
+  {
+    "name": "Fcc_BIGMODPOW",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt Base",
+      "BigInt Expoente",
+      "BigInt Modulo"
+    ],
+    "description": "Resto de Base elevada a Expoente, de 0 a Modulo-1. Não use com chaves secretas"
+  },
+  {
+    "name": "Fcc_BIGMODINV",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt N",
+      "BigInt Modulo"
+    ],
+    "description": "Inverso de N no módulo, de 1 a Modulo-1. Exige números primos entre si"
+  },
+  {
+    "name": "Fcc_BIGSQRT",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "BigInt N"
+    ],
+    "description": "Raiz quadrada inteira, arredondada para baixo"
+  },
+  {
+    "name": "Fcc_BIGCOMBINATION",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "Int N",
+      "Int K"
+    ],
+    "description": "Combinações exatas de N elementos, K a K, com 0<=K<=N"
+  },
+  {
+    "name": "Fcc_BIGPERMUTATION",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "Int N",
+      "Int K"
+    ],
+    "description": "Arranjos exatos de N elementos, K a K, com 0<=K<=N"
+  },
+  {
+    "name": "Fcc_BIGCATALAN",
+    "lib": "AKMAG",
+    "ret": "BigInt",
+    "args": [
+      "Int N"
+    ],
+    "description": "Número de Catalan de ordem N, exato, com N de 0 a 8202"
+  },
+  {
     "name": "Fcc_SUITE",
     "lib": "AKQUALY",
     "ret": "Qualy",

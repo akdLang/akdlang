@@ -19,7 +19,7 @@ English is the complete reference manual. Other languages are being introduced i
 ## Reference and tools
 
 - [Command line](cli.md)
-- [Standard library API](libraries.md): 31 libraries, 690 functions
+- [Standard library API](libraries.md): 31 libraries, 700 functions
 - [AKMATH: logarithms (worked examples)](akmath-logarithms.md)
 - [Documentation standard](../DOCUMENTATION-STANDARD.md) and [ecosystem roadmap](../ECOSYSTEM.md)
 - [Debugging and VS Code](debugging.md)

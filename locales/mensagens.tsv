@@ -814,6 +814,9 @@ R513	Fcc_MODPOW requer expoente nao negativo e modulo maior que zero
 R514	Fcc_MODINV requer modulo maior que 1
 R515	Fcc_MODINV requer numeros primos entre si
 R516	%s requer numero nao negativo
+R517	Fcc_BIGMODPOW requer expoente nao negativo e modulo maior que zero
+R518	Fcc_BIGMODINV requer modulo maior que 1
+R519	Fcc_BIGMODINV requer numeros primos entre si
 C313	construtor de CLASS exige PUBLIC
 C314	OVRD nao pode reduzir visibilidade: {0}
 C307	acesso negado a membro {0}: {1}.{2}
