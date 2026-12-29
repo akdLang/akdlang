@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compiles and runs the programs of docs/en and checks its links.
+"""Compiles and runs localized documentation programs and checks links.
 Usage: test-docs.py COMPILER"""
 import os
 from pathlib import Path
@@ -23,13 +23,21 @@ def anchors(path):
     return {re.sub(r'[^\w\- ]', '', t.lower()).replace(' ', '-') for t in titles}
 
 
-for page in sorted((ROOT/'docs/en').glob('*.md')):
+LOCALES = ('en', 'pt-BR', 'es-ES', 'fr-FR', 'de-DE', 'ja-JP', 'zh-CN')
+PILOT = 'akmath-logarithms.md'
+example_pattern = r'```akdlang\n(.*?)```\n(?:```output\n(.*?)```)?'
+canonical_examples = re.findall(example_pattern, (ROOT/'docs/en'/PILOT).read_text(), re.S)
+for locale in LOCALES:
+    page = ROOT/'docs'/locale/PILOT
+    check(f'{locale} {PILOT} example parity', bool(canonical_examples) and page.is_file() and re.findall(example_pattern, page.read_text(), re.S) == canonical_examples)
+
+for page in sorted(p for locale in LOCALES for p in (ROOT/'docs'/locale).glob('*.md')):
     text = page.read_text()
     for i, (source, expected) in enumerate(re.findall(r'```akdlang\n(.*?)```\n(?:```output\n(.*?)```)?', text, re.S), 1):
         with tempfile.TemporaryDirectory() as d:
             (Path(d)/'p.akdl').write_text(source)
             p = subprocess.run([compiler, 'exec', 'p.akdl'], cwd=d, capture_output=True, text=True)
-            check(f'{page.name} programa {i}', (p.returncode, p.stdout) == (0, expected), f'{p.returncode} {p.stdout!r} {p.stderr}\n esperado {expected!r}')
+            check(f'{page.parent.name}/{page.name} program {i}', (p.returncode, p.stdout) == (0, expected), f'{p.returncode} {p.stdout!r} {p.stderr}\n esperado {expected!r}')
     bad = []
     for link in re.findall(r'\]\(([^)#\s]*(?:#[^)]*)?)\)', re.sub(r'(?s)```.*?```|`[^`\n]*`', '', text)):
         file, _, anchor = link.partition('#')
@@ -38,7 +46,7 @@ for page in sorted((ROOT/'docs/en').glob('*.md')):
         target = (page.parent/file).resolve() if file else page
         if not target.exists() or anchor and anchor not in anchors(target):
             bad.append(link)
-    check(f'{page.name} links', not bad, ', '.join(bad))
+    check(f'{page.parent.name}/{page.name} links', not bad, ', '.join(bad))
 check('paginas geradas em dia', subprocess.run([sys.executable, ROOT/'qa/referencia.py', '--check']).returncode == 0)
 print(f'RESULTADO DOCS {sum(results)}/{len(results)}')
 sys.exit(not all(results))

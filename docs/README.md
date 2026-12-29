@@ -2,6 +2,8 @@
 
 The language is **akdLang Standard Edition (SE)**. The [English user manual](en/README.md) is the reference for programming; technical and historical documents in Portuguese are retained.
 
+[Ecosystem roadmap](ECOSYSTEM.md) · [Documentation standard](DOCUMENTATION-STANDARD.md)
+
 ## User documentation
 
 | Path | Purpose |
