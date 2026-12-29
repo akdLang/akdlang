@@ -248,7 +248,8 @@ def sequences(case):
     show('triangular', *[(f'Fcc_TRIANGULAR({n})', sum(range(n+1))) for n in (0, 1, 2, 3, 10, 100, 1000)], *[(f'Fcc_TRIANGULAR({n})', n*(n+1)//2) for n in (3037000499, 4294967294, 4294967295)])
     for name, n in [('overflow', '4294967296'), ('maximo', str(MOST))]:
         stops('triangular-'+name, f'Psh >> Fcc_TRIANGULAR({n});', 'overflow Int')
-    stops('triangular-negativo', 'Psh >> Fcc_TRIANGULAR(-1);', 'Fcc_TRIANGULAR requer numero nao negativo')
+    for name, n in [('negativo', '-1'), ('minimo', LEAST)]:
+        stops('triangular-'+name, f'Psh >> Fcc_TRIANGULAR({n});', 'Fcc_TRIANGULAR requer numero nao negativo')
 
     references(near, 'HARMONIC')
     show('harmonico-limites', ('Fcc_HARMONIC(0)', 0), ('Fcc_HARMONIC(1)', 1), ('Fcc_HARMONIC(2)', 1.5), ('Fcc_ISNAN(Fcc_HARMONIC(-1))', 1), (f'Fcc_ISNAN(Fcc_HARMONIC({LEAST}))', 1))

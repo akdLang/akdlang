@@ -90,7 +90,7 @@ As sequências começam no índice 0. As que devolvem Int são exatas. Um índic
 | `Fcc_BELL` | 1, 1, 2, 5, 15, 52 | 25 |
 | `Fcc_TRIANGULAR` | 0, 1, 3, 6, 10, 15 | 4294967295 |
 
-`Fcc_FIBONACCI_RANGE` escolhe os termos pelo **valor** e `Fcc_FIBONACCI_TERMS`, pelo **índice**. As duas incluem os extremos, preenchem um array Int do programa e devolvem a quantidade, como `Fcc_PRIMES`. Um array de 93 posições sempre basta. Se for menor que o necessário, o programa encerra com erro, que informa quantos termos são.
+`Fcc_FIBONACCI_RANGE` escolhe os termos pelo **valor** e `Fcc_FIBONACCI_TERMS`, pelo **índice**. As duas incluem os extremos, preenchem um array Int do programa e devolvem a quantidade, como `Fcc_PRIMES`. Um array de 93 posições sempre basta. Se for menor que o necessário, o programa encerra com erro, que informa quantos termos são. O primeiro limite precisa ser menor ou igual ao segundo: um intervalo invertido também encerra com erro.
 
 ```akdl
 CALL_LIB AKMATH;
