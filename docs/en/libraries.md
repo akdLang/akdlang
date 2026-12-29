@@ -1,6 +1,6 @@
 # Libraries
 
-31 libraries, 670 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
+31 libraries, 681 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
 
 - [AKMATH](#akmath): Mathematics
 - [AKFILE](#akfile): Files and folders
@@ -91,6 +91,17 @@ Mathematics. [Contract and limits](../libraries/AKMATH.md) (in Portuguese).
 | `Fcc_MODPOW(Int Base, Int Expoente, Int Modulo)` | Int | Remainder of Base raised to Expoente, without overflow. The result goes from 0 to Modulo-1 |
 | `Fcc_MODINV(Int N, Int Modulo)` | Int | Inverse of N in the modulus, from 1 to Modulo-1. Requires coprime numbers |
 | `Fcc_ISQRT(Int N)` | Int | Integer square root, rounded down |
+| `Fcc_FIBONACCI(Int N)` | Int | Term N of the Fibonacci sequence, with N from 0 to 92 |
+| `Fcc_FIBONACCI_RANGE(Int Inicio, Int Fim, Int[] Termos)` | Int | Fills the array with the Fibonacci terms whose value is from Inicio to Fim. Returns the count |
+| `Fcc_FIBONACCI_TERMS(Int Primeiro, Int Ultimo, Int[] Termos)` | Int | Fills the array with the Fibonacci terms from index Primeiro to Ultimo. Returns the count |
+| `Fcc_ISFIBONACCI(Int N)` | Bool | Tells whether N belongs to the Fibonacci sequence |
+| `Fcc_LUCAS(Int N)` | Int | Term N of the Lucas sequence (2, 1, 3, 4...), with N from 0 to 90 |
+| `Fcc_TRIBONACCI(Int N)` | Int | Term N of the Tribonacci sequence (0, 0, 1, 1, 2...), with N from 0 to 74 |
+| `Fcc_CATALAN(Int N)` | Int | Catalan number of order N, from 0 to 35 |
+| `Fcc_BELL(Int N)` | Int | Number of partitions of a set of N elements, with N from 0 to 25 |
+| `Fcc_PELL(Int N)` | Int | Term N of the Pell sequence (0, 1, 2, 5...), with N from 0 to 50 |
+| `Fcc_TRIANGULAR(Int N)` | Int | Sum of the integers from 1 to N, with N from 0 to 4294967295 |
+| `Fcc_HARMONIC(Int N)` | Double | Sum of 1/K for K from 1 to N. Zero gives 0 and a negative gives NaN |
 
 ## AKFILE
 

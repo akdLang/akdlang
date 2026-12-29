@@ -9,7 +9,7 @@
 
 akdLang is a statically typed language supporting procedural and object-oriented programming designed for scientific computing, engineering and education. Its compiler generates native x86-64 executables directly, without passing the user's program through C, an assembler or a linker. The compiler itself is written in C++, and the runtime and native library implementations are written in C.
 
-- **31 standard libraries, 670 functions:** numerical methods, exact arithmetic, matrices, statistics, physics, signals, images, files, databases, networks and software testing.
+- **31 standard libraries, 681 functions:** numerical methods, exact arithmetic, matrices, statistics, physics, signals, images, files, databases, networks and software testing.
 - **Language features:** functions, modules, callbacks, `REF`, `STRUCT`, `LIVE STRUCT` and automatic memory management.
 - **Developer tools:** [VS Code extension and debugger](extension/README.md), command-line diagnostics and [AKQUALY](docs/libraries/AKQUALY.md) for native tests and JSON/JUnit reports.
 - **Diagnostics in seven languages:** English, Português, Español, Français, Deutsch, 日本語 and 简体中文. The programming syntax is the same in all seven.

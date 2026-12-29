@@ -813,6 +813,7 @@ R512	Fcc_ISQRT 需要非负数
 R513	Fcc_MODPOW 需要非负指数和大于零的模
 R514	Fcc_MODINV 需要大于 1 的模
 R515	Fcc_MODINV 需要互素的数
+R516	%s 需要非负数
 C313	CLASS 构造函数需要 PUBLIC
 C314	OVRD 不能降低可见性: {0}
 C307	无法访问 {0} 成员: {1}.{2}

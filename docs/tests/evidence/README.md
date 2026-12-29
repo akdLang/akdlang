@@ -106,3 +106,7 @@ CT-10310 a CT-10396. [Capturas individuais](akmath-numeros.jsonl), uma linha JSO
 ## Aritmética no código gerado
 
 CT-10397 a CT-10448. [Capturas individuais](codigo-gerado.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../codigo-gerado.md).
+
+## AKMATH · Sequências
+
+CT-10449 a CT-10526. [Capturas individuais](akmath-sequencias.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-sequencias.md).

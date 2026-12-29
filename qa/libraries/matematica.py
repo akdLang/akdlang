@@ -1,6 +1,7 @@
 """AKMATH: rounding to decimal places (TECH-009) and inverse trigonometry.
 Expected values come from Python, whose rounding also uses the exact binary
 value, and from exact identities."""
+from fractions import Fraction
 import math
 from pathlib import Path
 from base import forms
@@ -34,6 +35,8 @@ def register(case):
     hyperbolic(case)
     primes(case)
     integers(case)
+    fibonacci(case)
+    sequences(case)
 
 
 # The smallest positive Double. A literal cannot be so small.
@@ -177,3 +180,84 @@ def integers(case):
     rejects('rejeita-sem-importar', 'Psh >> Fcc_GCD(4,6);', 'funcao inexistente: Fcc_GCD; importe CALL_LIB AKMATH;', header='')
     rejects('rejeita-tipo', 'Psh >> Fcc_ISPRIME("7");', 'tipos incompativeis: esperado Int, recebido Str')
     case('LIB527', 'em-metodo', 'Psh >> (Fcc_ABS(Fcc_BISECTION("Fcc_F",0.0,20.0,1e-12,200)-6.0)<1e-10);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: Int $VR_V[4]; ret $VR_X-Fcc_GCD(48,18)*Fcc_ISQRT(3)+Fcc_PRIMEFACTORS(8,$VR_V)-3; ::EFcc\n', expected='1')
+
+
+def recurrence(start, factors, count):
+    """The first terms, each from the previous ones, without a limit of size."""
+    terms = list(start)
+    while len(terms) < count:
+        terms.append(sum(f*x for f, x in zip(factors, reversed(terms))))
+    return terms
+
+
+def fibonacci(case):
+    body, show, close, near, stops, rejects = forms(case, 530, 'AKMATH')
+    terms = recurrence([0, 1], [1, 1], 94)
+    assert terms[92] <= MOST < terms[93]
+
+    def listed(name, call, values, size):
+        body(name, f'Int $VR_V[{size}]; Int $VR_N={call}; Psh >> $VR_N >> ": "; {LISTING}', f'{len(values)}: '+''.join(f'{v} ' for v in values))
+
+    show('todos-os-termos', *[(f'Fcc_FIBONACCI({n})', terms[n]) for n in range(93)])
+    # Published values (OEIS A000045).
+    show('termos-publicados', ('Fcc_FIBONACCI(10)', 55), ('Fcc_FIBONACCI(50)', 12586269025), ('Fcc_FIBONACCI(92)', 7540113804746346429))
+    for name, n in [('primeiro', '93'), ('maximo', str(MOST))]:
+        stops('termo-overflow-'+name, f'Psh >> Fcc_FIBONACCI({n});', 'overflow Int')
+    for name, n in [('menos-um', '-1'), ('minimo', LEAST)]:
+        stops('termo-negativo-'+name, f'Psh >> Fcc_FIBONACCI({n});', 'Fcc_FIBONACCI requer numero nao negativo')
+
+    for name, first, last in [('ate-mil', 0, 1000), ('extremos-inclusos', 5, 89), ('duplicado', 1, 1), ('so-zero', 0, 0), ('desde-negativo', -10, 2), ('nenhum', 4, 4), ('nenhum-negativo', -9, -1), ('ultimo', terms[92], terms[92]), ('depois-do-ultimo', terms[92]+1, MOST), ('fim-do-int', terms[90], MOST)]:
+        listed('valores-'+name, f'Fcc_FIBONACCI_RANGE({first},{last},$VR_V)', [x for x in terms[:93] if first <= x <= last], 20)
+    listed('valores-todo-o-int', f'Fcc_FIBONACCI_RANGE({LEAST},{MOST},$VR_V)', terms[:93], 93)
+    stops('valores-invertidos', 'Int $VR_V[9]; Fcc_FIBONACCI_RANGE(10,0,$VR_V);', 'intervalo invalido')
+    stops('valores-array-pequeno', 'Int $VR_V[16]; Fcc_FIBONACCI_RANGE(0,1000,$VR_V);', 'Fcc_FIBONACCI_RANGE: array menor que os 17 resultados')
+
+    for name, first, last in [('inicio', 0, 5), ('um', 7, 7), ('zero', 0, 0), ('meio', 10, 20), ('ultimos', 90, 92)]:
+        listed('indices-'+name, f'Fcc_FIBONACCI_TERMS({first},{last},$VR_V)', terms[first:last+1], 20)
+    listed('indices-todos', 'Fcc_FIBONACCI_TERMS(0,92,$VR_V)', terms[:93], 93)
+    for name, args, err in [('negativo', '-1,5', 'Fcc_FIBONACCI_TERMS requer numero nao negativo'), ('invertidos', '5,4', 'intervalo invalido'), ('fim-negativo', '0,-1', 'intervalo invalido'), ('overflow', '0,93', 'overflow Int'), ('maximo', f'{MOST},{MOST}', 'overflow Int')]:
+        stops('indices-'+name, f'Int $VR_V[93]; Fcc_FIBONACCI_TERMS({args},$VR_V);', err)
+    stops('indices-array-pequeno', 'Int $VR_V[5]; Fcc_FIBONACCI_TERMS(0,5,$VR_V);', 'Fcc_FIBONACCI_TERMS: array menor que os 6 resultados')
+    body('array-de-parametro', 'Int $VR_V[4]; $VR_V[3]=7; Psh >> Fcc_USA($VR_V) >> $VR_V[0] >> $VR_V[2] >> $VR_V[3];', '3387', extra='Int Fcc_USA(Int $VR_A[]) :: ret Fcc_FIBONACCI_TERMS(4,6,$VR_A)+Fcc_FIBONACCI(0); ::EFcc')
+    rejects('rejeita-array-de-outro-tipo', 'Double $VR_V[9]; Fcc_FIBONACCI_TERMS(0,5,$VR_V);', 'tipos incompativeis: esperado Int[], recebido Double[]')
+
+    body('pertence-ate-dez-mil', 'FOR Int $VR_I=-5; $VR_I<=10000; $VR_I++ :: IF Fcc_ISFIBONACCI($VR_I) :: Psh >> $VR_I >> " "; ::EIF ::EFOR', ''.join(f'{x} ' for x in sorted(set(x for x in terms if x <= 10000))))
+    show('pertence-extremos', *[(f'Fcc_ISFIBONACCI({n})', int(n in terms)) for n in (terms[91], terms[92]-1, terms[92], terms[92]+1, MOST)], (f'Fcc_ISFIBONACCI({LEAST})', 0))
+
+
+def sequences(case):
+    body, show, close, near, stops, rejects = forms(case, 531, 'AKMATH')
+    stirling = [[1]]
+    for n in range(1, 27):
+        row = stirling[-1]
+        stirling.append([0]+[row[k-1]+(k*row[k] if k < n else 0) for k in range(1, n+1)])
+    # Bell as sums of Stirling numbers and Catalan by the binomial, not by the rules of the runtime.
+    known = {
+        'LUCAS': recurrence([2, 1], [1, 1], 92), 'TRIBONACCI': recurrence([0, 0, 1], [1, 1, 1], 76), 'PELL': recurrence([0, 1], [2, 1], 52),
+        'CATALAN': [math.comb(2*n, n)//(n+1) for n in range(37)], 'BELL': [sum(row) for row in stirling]}
+    published = {'LUCAS': (10, 123), 'TRIBONACCI': (10, 81), 'PELL': (10, 2378), 'CATALAN': (10, 16796), 'BELL': (10, 115975)}
+    for name, terms in known.items():
+        last, key = len(terms)-2, name.lower()
+        assert terms[last] <= MOST < terms[last+1]
+        show(key+'-todos', *[(f'Fcc_{name}({n})', terms[n]) for n in range(last+1)])
+        show(key+'-publicado', (f'Fcc_{name}({published[name][0]})', published[name][1]))
+        stops(key+'-overflow', f'Psh >> Fcc_{name}({last+1});', 'overflow Int')
+        stops(key+'-maximo', f'Psh >> Fcc_{name}({MOST});', 'overflow Int')
+        stops(key+'-negativo', f'Psh >> Fcc_{name}(-1);', f'Fcc_{name} requer numero nao negativo')
+        stops(key+'-minimo', f'Psh >> Fcc_{name}({LEAST});', f'Fcc_{name} requer numero nao negativo')
+    show('triangular', *[(f'Fcc_TRIANGULAR({n})', sum(range(n+1))) for n in (0, 1, 2, 3, 10, 100, 1000)], *[(f'Fcc_TRIANGULAR({n})', n*(n+1)//2) for n in (3037000499, 4294967294, 4294967295)])
+    for name, n in [('overflow', '4294967296'), ('maximo', str(MOST))]:
+        stops('triangular-'+name, f'Psh >> Fcc_TRIANGULAR({n});', 'overflow Int')
+    for name, n in [('negativo', '-1'), ('minimo', LEAST)]:
+        stops('triangular-'+name, f'Psh >> Fcc_TRIANGULAR({n});', 'Fcc_TRIANGULAR requer numero nao negativo')
+
+    references(near, 'HARMONIC')
+    show('harmonico-limites', ('Fcc_HARMONIC(0)', 0), ('Fcc_HARMONIC(1)', 1), ('Fcc_HARMONIC(2)', 1.5), ('Fcc_ISNAN(Fcc_HARMONIC(-1))', 1), (f'Fcc_ISNAN(Fcc_HARMONIC({LEAST}))', 1))
+    exact = [sum(Fraction(1, k) for k in range(1, n+1)) for n in range(1, 131)]
+    near('harmonico-fracoes', *[(f'Fcc_HARMONIC({n})', float(x), float(x)*1e-15) for n, x in enumerate(exact, 1)])
+    body('harmonico-crescente', 'FOR Int $VR_I=1; $VR_I<=5000; $VR_I++ :: ASSERT Fcc_HARMONIC($VR_I)>Fcc_HARMONIC($VR_I-1), "ordem"; ::EFOR Psh >> "ok";', 'ok')
+
+    body('nome-livre', 'Psh >> Fcc_BELL(4) >> Fcc_HARMONIC();', '83', extra='Int Fcc_BELL(Int $VR_X) :: ret 2*$VR_X; ::EFcc\nInt Fcc_HARMONIC() :: ret 3; ::EFcc')
+    rejects('rejeita-sem-importar', 'Psh >> Fcc_LUCAS(4);', 'funcao inexistente: Fcc_LUCAS; importe CALL_LIB AKMATH;', header='')
+    rejects('rejeita-tipo', 'Psh >> Fcc_CATALAN("7");', 'tipos incompativeis: esperado Int, recebido Str')
+    case('LIB531', 'em-metodo', 'Psh >> (Fcc_ABS(Fcc_BISECTION("Fcc_F",0.0,20.0,1e-12,200)-6.5)<1e-10);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret $VR_X-Fcc_FIBONACCI(5)-Fcc_HARMONIC(2)+Fcc_HARMONIC(9223372036854775807)*0; ::EFcc\n', expected='1')

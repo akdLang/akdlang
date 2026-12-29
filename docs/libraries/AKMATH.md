@@ -36,6 +36,7 @@ Uma função que devolve Double não encerra o programa por causa do valor: fora
 | `Fcc_SINH`, `Fcc_COSH`, `Fcc_EXPM1` | Nunca, exceto se receber NaN | Infinito quando o resultado não cabe em Double |
 | `Fcc_ACOSH` | Valor menor que 1 | 1 dá 0 |
 | `Fcc_ATANH` | Valor fora de -1 a 1 | -1 e 1 dão -infinito e +infinito |
+| `Fcc_HARMONIC` | N negativo | 0 dá 0 |
 
 **Precisão:** perto de zero, prefira `Fcc_LOG1P(X)` a `Fcc_LN(1+X)`, `Fcc_EXPM1(X)` a `Fcc_EXP(X)-1` e as funções hiperbólicas às fórmulas com `Fcc_EXP`. As fórmulas perdem dígitos no cancelamento. Os testes conferem as funções com margem relativa de 1e-15 contra valores calculados com 60 dígitos.
 
@@ -74,6 +75,39 @@ Int Fcc_MAIN() ::
 | `Fcc_MODINV` | Módulo maior que 1 e números primos entre si |
 
 **Segurança:** `Fcc_MODPOW` e `Fcc_MODINV` não servem para criptografia. O tempo de execução depende dos valores e pode revelar uma chave, e 63 bits são poucos. Use a [AKCRYPTO](AKCRYPTO.md).
+
+## Sequências
+
+As sequências começam no índice 0. As que devolvem Int são exatas. Um índice negativo ou um termo que não cabe em Int encerra o programa com erro.
+
+| Função | Primeiros termos | Maior índice |
+|---|---|---:|
+| `Fcc_FIBONACCI` | 0, 1, 1, 2, 3, 5 | 92 |
+| `Fcc_LUCAS` | 2, 1, 3, 4, 7, 11 | 90 |
+| `Fcc_TRIBONACCI` | 0, 0, 1, 1, 2, 4 | 74 |
+| `Fcc_PELL` | 0, 1, 2, 5, 12, 29 | 50 |
+| `Fcc_CATALAN` | 1, 1, 2, 5, 14, 42 | 35 |
+| `Fcc_BELL` | 1, 1, 2, 5, 15, 52 | 25 |
+| `Fcc_TRIANGULAR` | 0, 1, 3, 6, 10, 15 | 4294967295 |
+
+`Fcc_FIBONACCI_RANGE` escolhe os termos pelo **valor** e `Fcc_FIBONACCI_TERMS`, pelo **índice**. As duas incluem os extremos, preenchem um array Int do programa e devolvem a quantidade, como `Fcc_PRIMES`. Um array de 93 posições sempre basta. Se for menor que o necessário, o programa encerra com erro, que informa quantos termos são. O primeiro limite precisa ser menor ou igual ao segundo: um intervalo invertido também encerra com erro.
+
+```akdl
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_F[93];
+    Int $VR_N = Fcc_FIBONACCI_RANGE(0, 1000, $VR_F);
+    FOR Int $VR_I = 0; $VR_I < $VR_N; $VR_I++ ::
+        Psh >> $VR_F[$VR_I] >> " ";
+    ::EFOR
+    ret 0;
+::EFcc
+```
+
+O termo 1 aparece duas vezes, nos índices 1 e 2, e `Fcc_FIBONACCI_RANGE` mantém os dois. O intervalo de valores pode começar em um negativo e pode não conter termo algum: nesse caso, a quantidade é 0. `Fcc_ISFIBONACCI` responde FALSE para negativos.
+
+`Fcc_HARMONIC` devolve Double e aceita qualquer N a partir de 0, em tempo constante. Até 64, soma os termos. Acima, usa a série de Euler-Maclaurin.
 
 ## Funções
 
@@ -131,4 +165,15 @@ Int Fcc_MAIN() ::
 | `Fcc_MODPOW(Int Base, Int Expoente, Int Modulo)` | Int | Resto de Base elevada a Expoente, sem overflow. O resultado vai de 0 a Modulo-1 |
 | `Fcc_MODINV(Int N, Int Modulo)` | Int | Inverso de N no módulo, de 1 a Modulo-1. Exige números primos entre si |
 | `Fcc_ISQRT(Int N)` | Int | Raiz quadrada inteira, arredondada para baixo |
+| `Fcc_FIBONACCI(Int N)` | Int | Termo N da sequência de Fibonacci, com N de 0 a 92 |
+| `Fcc_FIBONACCI_RANGE(Int Inicio, Int Fim, Int[] Termos)` | Int | Preenche o array com os termos de Fibonacci de valor entre Inicio e Fim. Devolve a quantidade |
+| `Fcc_FIBONACCI_TERMS(Int Primeiro, Int Ultimo, Int[] Termos)` | Int | Preenche o array com os termos de Fibonacci do índice Primeiro ao Ultimo. Devolve a quantidade |
+| `Fcc_ISFIBONACCI(Int N)` | Bool | Informa se N pertence à sequência de Fibonacci |
+| `Fcc_LUCAS(Int N)` | Int | Termo N da sequência de Lucas (2, 1, 3, 4...), com N de 0 a 90 |
+| `Fcc_TRIBONACCI(Int N)` | Int | Termo N da sequência de Tribonacci (0, 0, 1, 1, 2...), com N de 0 a 74 |
+| `Fcc_CATALAN(Int N)` | Int | Número de Catalan de ordem N, de 0 a 35 |
+| `Fcc_BELL(Int N)` | Int | Número de partições de um conjunto de N elementos, com N de 0 a 25 |
+| `Fcc_PELL(Int N)` | Int | Termo N da sequência de Pell (0, 1, 2, 5...), com N de 0 a 50 |
+| `Fcc_TRIANGULAR(Int N)` | Int | Soma dos inteiros de 1 a N, com N de 0 a 4294967295 |
+| `Fcc_HARMONIC(Int N)` | Double | Soma de 1/K para K de 1 a N. Zero dá 0 e negativo dá NaN |
 <!-- fim -->

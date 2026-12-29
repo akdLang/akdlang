@@ -813,6 +813,7 @@ R512	Fcc_ISQRT requer número não negativo
 R513	Fcc_MODPOW requer expoente não negativo e módulo maior que zero
 R514	Fcc_MODINV requer módulo maior que 1
 R515	Fcc_MODINV requer números primos entre si
+R516	%s requer número não negativo
 C313	construtor de CLASS exige PUBLIC
 C314	OVRD nao pode reduzir visibilidade: {0}
 C307	acesso negado a membro {0}: {1}.{2}
