@@ -1,0 +1,67 @@
+{
+  "akdLang Hello World": {
+    "prefix": [
+      "hello",
+      "program"
+    ],
+    "body": [
+      "Int Fcc_MAIN() ::",
+      "    Psh >> \"${1:Hello, world!}\" \\\\L;",
+      "    $0",
+      "    ret 0;",
+      "::EFcc"
+    ],
+    "description": "Complete executable Hello World program"
+  },
+  "akdLang Void function": {
+    "prefix": [
+      "void",
+      "Void",
+      "procedure"
+    ],
+    "body": [
+      "Void Fcc_${1:PRINT}() ::",
+      "    $0",
+      "::EFcc"
+    ],
+    "description": "Function without a return value"
+  },
+  "akdLang namespace": {
+    "prefix": [
+      "namespace",
+      "NAMESPACE"
+    ],
+    "body": [
+      "NAMESPACE ${1:STOCK} ::",
+      "    Int Fcc_${2:COUNT}() ::",
+      "        ret ${3:0};",
+      "    ::EFcc",
+      "::ENSPACE",
+      "$0"
+    ],
+    "description": "Namespace with a function"
+  },
+  "akdLang scalar variable": {
+    "prefix": [
+      "var",
+      "variable"
+    ],
+    "body": [
+      "${1|Int,Float,Double,Str,Bool|} \\$VR_${2:VALUE};",
+      "$0"
+    ],
+    "description": "Scalar variable declaration"
+  },
+  "akdLang read integer": {
+    "prefix": [
+      "readint",
+      "input"
+    ],
+    "body": [
+      "Int \\$VR_${1:VALUE};",
+      "Scn << \\$VR_${1};",
+      "$0"
+    ],
+    "description": "Declare and read an integer"
+  }
+}

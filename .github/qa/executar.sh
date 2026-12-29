@@ -53,6 +53,8 @@ run memoria python3 .github/qa/capturar.py qa/test-memory.py "$out"
 run poo-lifetime python3 qa/bound_lifetime.py
 run poo-benchmark python3 qa/poo_benchmark.py
 run editor ./testar-ferramentas.sh
+run editor-startup node qa/test-editor-startup.js ./akdlangc
+run editor-diagnostics node qa/test-editor-diagnostics.js ./akdlangc
 run sanitizers ./testar-memoria-sanitizada.sh
 run estresse env AKDLANG_GC_STRESS=1 python3 qa/suite.py --seed 20261215 --report "$out/estresse"
 # Deliveries of the Sprint 10. Each one ends with an error if a check fails.
@@ -72,3 +74,4 @@ cd "$tmp/pr"
 run validacao python3 .github/qa/validar.py "$out" "$tmp/base"
 cat "$out/validacao.log"
 exit "$status"
+

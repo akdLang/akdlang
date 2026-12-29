@@ -57,6 +57,8 @@ const BAD='Int Fcc_MAIN() ::\n    Psh >> $VR_FALTA;\n    ret 0;\n::EFcc\n';
  fs.mkdirSync(at('user/User'),{recursive:true});fs.mkdirSync(at('projeto com espaço'));
  const project=at('projeto com espaço');
  fs.writeFileSync(path.join(project,'bom.akdl'),GOOD);
+ fs.writeFileSync(path.join(project,'starter.akdl'),'');
+ fs.writeFileSync(path.join(project,'type-colors.akdl'),'Void Fcc_NOOP() ::\n::EFcc\nInt Fcc_MAIN() ::\n    Int $VR_I;\n    Float $VR_F;\n    Double $VR_D;\n    Str $VR_S;\n    Fcc_NOOP();\n    ret 0;\n::EFcc\n');
  fs.writeFileSync(path.join(project,'erro.akdl'),BAD);
  fs.writeFileSync(path.join(project,'util.akdl'),'Int Fcc_DOBRO(Int $VR_N) ::\n    Int $VR_D = 2*$VR_N;\n    ret $VR_D;\n::EFcc\n');
  fs.writeFileSync(path.join(project,'conserto.akdl'),'Int Fcc_MAIN() ::\n    Psh >> 1\n    ret 0;\n::EFcc\n');
@@ -83,6 +85,21 @@ const BAD='Int Fcc_MAIN() ::\n    Psh >> $VR_FALTA;\n    ret 0;\n::EFcc\n';
    const color=async t=>page.locator('.view-line span span',{hasText:t}).first().evaluate(e=>getComputedStyle(e).color);
    await until('cores',async()=>new Set([await color('CALL_LIB'),await color('Fcc_SQRT'),await color('// raiz'),await color('$VR_A')]).size===4);
    await shot('destaque');
+  });
+  await check('consistent type colors',async()=>{
+   await open('type-colors.akdl');
+   const color=async t=>page.locator('.view-line span span').filter({hasText:new RegExp('^'+t+'$')}).first().evaluate(e=>getComputedStyle(e).color);
+   await until('same type colors',async()=>new Set(await Promise.all(['Void','Int','Float','Double','Str'].map(color))).size===1);
+   await shot('type-colors');
+  });
+  await check('empty source starter completion',async()=>{
+   await open('starter.akdl');await page.keyboard.press('Control+Space');
+   const row=page.locator('.suggest-widget.visible .monaco-list-row',{hasText:'main: executable program'}).first();
+   await row.waitFor({state:'visible'});await shot('starter-completion');
+   await row.click();if(await page.locator('.suggest-widget.visible').count())await page.keyboard.press('Enter');
+   await until('main inserted',async()=>/Int Fcc_MAIN\s*\(\)[\s\S]*ret 0;[\s\S]*::EFcc/.test(await text('.view-lines')));
+   await until('starter has no errors',async()=>!(await page.locator('.squiggly-error').count()));
+   await shot('starter-program');await command('File: Revert File');
   });
   await check('destaque de CLASS',async()=>{
    await open('classe.akdl');
@@ -186,3 +203,4 @@ const BAD='Int Fcc_MAIN() ::\n    Psh >> $VR_FALTA;\n    ret 0;\n::EFcc\n';
  }
  console.log(`RESULTADO VSCODE ${good}/${total}`);process.exit(good===total&&total?0:1);
 })();
+
