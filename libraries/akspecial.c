@@ -68,7 +68,7 @@ LIB(math_lambertw){
  if(x==0||isinf(x))return bits(x);
  if(x<-0.25){
   // e*x+1 with e in two parts, without loss in the subtraction
-  const long double e=2.718281828459045235360287471352662498L,e_rest=-6.788063664127784116990047e-20L;
+  const long double e=2.718281828459045235360287471352662498L,e_rest=-6.788063664127784117170386e-20L;
   long double p=sqrtl(2*(fmal(e,x,1)+e_rest*x));
   long double w=-1+p*(1+p*(-1.L/3+p*(11.L/72+p*(-43.L/540+p*(769.L/17280+p*(-221.L/8505+p*(680863.L/43545600)))))));
   if(p<0.01L)return bits((double)w);

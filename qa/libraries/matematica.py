@@ -291,6 +291,8 @@ def gamma(case):
     rejects('rejeita-tipo', 'Psh >> Fcc_GAMMA("5");', 'tipos incompativeis: esperado Double, recebido Str')
     # The root of each function in a method: it must not see an underflow that did not happen.
     case('LIB532', 'em-metodo', 'Psh >> (Fcc_ABS(Fcc_BISECTION("Fcc_F",0.0,2.0,1e-12,200)-0.5)<1e-10);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret Fcc_ERF($VR_X)-Fcc_ERF(0.5)+(Fcc_GAMMA(1e-300)-Fcc_GAMMA(1e-300))+Fcc_LGAMMA(1.0)+Fcc_ERF(1e-300)+(Fcc_ERFC(26.0)-Fcc_ERFC(26.0))+(Fcc_BETA(500.0,500.0)-Fcc_BETA(500.0,500.0)); ::EFcc\n', expected='1')
+    # erfc(30) is about 2.6e-393: the zero comes from a real underflow, which the method refuses.
+    case('LIB532', 'underflow-real-em-metodo', 'Psh >> Fcc_BISECTION("Fcc_F",0.0,2.0,1e-12,200);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret Fcc_ERFC(30.0+$VR_X); ::EFcc\n', expected='', err='AKSOLVER: underflow na amostra', rc=2)
 
 
 def bessel(case):
@@ -317,3 +319,5 @@ def bessel(case):
     rejects('rejeita-sem-importar', 'Psh >> Fcc_BESSELJ(0,1.0);', 'funcao inexistente: Fcc_BESSELJ; importe CALL_LIB AKMATH;', header='')
     rejects('rejeita-tipo', 'Psh >> Fcc_ZETA("2");', 'tipos incompativeis: esperado Double, recebido Str')
     case('LIB533', 'em-metodo', 'Psh >> (Fcc_ABS(Fcc_BISECTION("Fcc_F",2.0,3.0,1e-13,200)-2.404825557695773)<1e-11);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret Fcc_BESSELJ(0,$VR_X)+(Fcc_BESSELY(50,1.0)-Fcc_BESSELY(50,1.0))+(Fcc_ZETA(50.0)-Fcc_ZETA(50.0))+Fcc_LAMBERTW(1e-300)+(Fcc_LAMBERTW(1e300)-Fcc_LAMBERTW(1e300)); ::EFcc\n', expected='1')
+    # J(300,x) is about (x/2)^300/300!, far below the smallest Double.
+    case('LIB533', 'underflow-real-em-metodo', 'Psh >> Fcc_BISECTION("Fcc_F",0.5,2.0,1e-12,200);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret Fcc_BESSELJ(300,$VR_X); ::EFcc\n', expected='', err='AKSOLVER: underflow na amostra', rc=2)
