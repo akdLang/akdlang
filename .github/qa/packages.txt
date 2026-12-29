@@ -1,0 +1,4 @@
+build-essential binutils libgmp-dev python3 git nodejs ca-certificates
+libpcre2-8-0 libssl3t64 libcurl4t64 libsqlite3-0 libpq5 libmariadb3
+libmongoc-1.0-0t64 libhiredis1.1.0 libpng16-16t64 libturbojpeg
+openssl postgresql mariadb-server redis-server

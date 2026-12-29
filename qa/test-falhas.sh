@@ -35,9 +35,9 @@ for pid in $a $b $c $d; do wait "$pid" || status=1; done
 # The compiler: first as a command, then with each of those sources and the
 # examples while the memory ends at every place that allocates.
 (
-  c++ $flags "$objects/akdlangc.o" -o "$dir/akdlangc"
-  c++ -std=c++17 -O1 -g -Wall -Wextra -Werror -c qa/test-falhas-compilador.cpp -o "$dir/compilador.o"
-  c++ $flags "$dir/compilador.o" "$objects/akdlangc.o" -Wl,--wrap=main -o "$dir/compilador"
+  c++ $flags "$objects/akdlangc.o" -o "$dir/akdlangc" || exit 1
+  c++ -std=c++17 -O1 -g -Wall -Wextra -Werror -c qa/test-falhas-compilador.cpp -o "$dir/compilador.o" || exit 1
+  c++ $flags "$dir/compilador.o" "$objects/akdlangc.o" -Wl,--wrap=main -o "$dir/compilador" || exit 1
   code=0
   python3 qa/test-comando.py "$dir/akdlangc" "$dir/fontes" || code=1
   python3 qa/test-idiomas.py "$dir/akdlangc" || code=1
