@@ -2500,6 +2500,86 @@
    "ja-JP": "約分後の正の分母",
    "zh-CN": "约分后的正分母"
   },
+  "Fcc_BIGFIBONACCI": {
+   "en-US": "Exact term N of the Fibonacci sequence, with N from 0 to 23601",
+   "es-ES": "Término N exacto de la sucesión de Fibonacci, con N de 0 a 23601",
+   "fr-FR": "Terme N exact de la suite de Fibonacci, avec N de 0 à 23601",
+   "de-DE": "Exaktes Glied N der Fibonacci-Folge, mit N von 0 bis 23601",
+   "ja-JP": "フィボナッチ数列の正確な第 N 項(N は 0 から 23601)",
+   "zh-CN": "斐波那契数列的精确第 N 项,N 为 0 到 23601"
+  },
+  "Fcc_BIGLCM": {
+   "en-US": "Least common multiple, never negative. With zero, the result is zero",
+   "es-ES": "Mínimo común múltiplo, nunca negativo. Con cero, da cero",
+   "fr-FR": "Plus petit commun multiple, jamais négatif. Avec zéro, donne zéro",
+   "de-DE": "Kleinstes gemeinsames Vielfaches, nie negativ. Mit null ist das Ergebnis null",
+   "ja-JP": "最小公倍数(負にならない)。ゼロを含む場合はゼロ",
+   "zh-CN": "最小公倍数,不为负。含零时结果为零"
+  },
+  "Fcc_BIGISPRIME": {
+   "en-US": "0 if N is composite or less than 2, 1 if probably prime, 2 if proven prime",
+   "es-ES": "0 si N es compuesto o menor que 2, 1 si es probablemente primo, 2 si está demostrado que es primo",
+   "fr-FR": "0 si N est composé ou inférieur à 2, 1 s'il est probablement premier, 2 s'il est premier avec preuve",
+   "de-DE": "0, wenn N zusammengesetzt oder kleiner als 2 ist, 1, wenn wahrscheinlich prim, 2, wenn bewiesen prim",
+   "ja-JP": "N が合成数または 2 未満なら 0、おそらく素数なら 1、証明済みの素数なら 2",
+   "zh-CN": "N 为合数或小于 2 时为 0,可能为素数时为 1,已证明为素数时为 2"
+  },
+  "Fcc_BIGNEXTPRIME": {
+   "en-US": "Next probable prime, greater than N",
+   "es-ES": "Siguiente primo probable, mayor que N",
+   "fr-FR": "Prochain nombre premier probable, supérieur à N",
+   "de-DE": "Nächste wahrscheinliche Primzahl, größer als N",
+   "ja-JP": "N より大きい次の確率的素数",
+   "zh-CN": "大于 N 的下一个可能素数"
+  },
+  "Fcc_BIGMODPOW": {
+   "en-US": "Remainder of Base raised to Expoente, from 0 to Modulo-1. Do not use with secret keys",
+   "es-ES": "Resto de Base elevada a Expoente, de 0 a Modulo-1. No la use con claves secretas",
+   "fr-FR": "Reste de Base puissance Expoente, de 0 à Modulo-1. Ne pas utiliser avec des clés secrètes",
+   "de-DE": "Rest von Base hoch Expoente, von 0 bis Modulo-1. Nicht mit geheimen Schlüsseln verwenden",
+   "ja-JP": "Base の Expoente 乗の剰余(0 から Modulo-1)。秘密鍵には使わないこと",
+   "zh-CN": "Base 的 Expoente 次幂的余数,0 到 Modulo-1。请勿用于密钥"
+  },
+  "Fcc_BIGMODINV": {
+   "en-US": "Inverse of N in the modulus, from 1 to Modulo-1. Requires coprime numbers",
+   "es-ES": "Inverso de N en el módulo, de 1 a Modulo-1. Exige números coprimos",
+   "fr-FR": "Inverse de N dans le module, de 1 à Modulo-1. Exige des nombres premiers entre eux",
+   "de-DE": "Inverses von N im Modul, von 1 bis Modulo-1. Erfordert teilerfremde Zahlen",
+   "ja-JP": "法における N の逆元(1 から Modulo-1)。互いに素であることが必要",
+   "zh-CN": "N 在模下的逆元,1 到 Modulo-1。要求两数互素"
+  },
+  "Fcc_BIGSQRT": {
+   "en-US": "Integer square root, rounded down",
+   "es-ES": "Raíz cuadrada entera, redondeada hacia abajo",
+   "fr-FR": "Racine carrée entière, arrondie vers le bas",
+   "de-DE": "Ganzzahlige Quadratwurzel, abgerundet",
+   "ja-JP": "整数の平方根(切り捨て)",
+   "zh-CN": "整数平方根,向下取整"
+  },
+  "Fcc_BIGCOMBINATION": {
+   "en-US": "Exact combinations of N elements taken K at a time, with 0<=K<=N",
+   "es-ES": "Combinaciones exactas de N elementos tomados de K en K, con 0<=K<=N",
+   "fr-FR": "Combinaisons exactes de N éléments pris K à K, avec 0<=K<=N",
+   "de-DE": "Exakte Kombinationen von N Elementen zu je K, mit 0<=K<=N",
+   "ja-JP": "N 個から K 個を選ぶ組合せの正確な数(0<=K<=N)",
+   "zh-CN": "从 N 个元素中取 K 个的精确组合数,0<=K<=N"
+  },
+  "Fcc_BIGPERMUTATION": {
+   "en-US": "Exact permutations of N elements taken K at a time, with 0<=K<=N",
+   "es-ES": "Permutaciones exactas de N elementos tomados de K en K, con 0<=K<=N",
+   "fr-FR": "Arrangements exacts de N éléments pris K à K, avec 0<=K<=N",
+   "de-DE": "Exakte Variationen von N Elementen zu je K, mit 0<=K<=N",
+   "ja-JP": "N 個から K 個を選んで並べる順列の正確な数(0<=K<=N)",
+   "zh-CN": "从 N 个元素中取 K 个的精确排列数,0<=K<=N"
+  },
+  "Fcc_BIGCATALAN": {
+   "en-US": "Exact Catalan number of order N, with N from 0 to 8202",
+   "es-ES": "Número de Catalan exacto de orden N, con N de 0 a 8202",
+   "fr-FR": "Nombre de Catalan exact d'ordre N, avec N de 0 à 8202",
+   "de-DE": "Exakte Catalan-Zahl der Ordnung N, mit N von 0 bis 8202",
+   "ja-JP": "N 番目の正確なカタラン数(N は 0 から 8202)",
+   "zh-CN": "精确的第 N 个卡特兰数,N 为 0 到 8202"
+  },
   "Fcc_LAGRANGE": {
    "en-US": "Global polynomial interpolation with 2 to 256 nodes, no extrapolation",
    "es-ES": "Interpolación polinómica global con 2 a 256 nodos, sin extrapolación",

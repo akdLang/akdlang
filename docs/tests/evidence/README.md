@@ -114,3 +114,7 @@ CT-10449 a CT-10526. [Capturas individuais](akmath-sequencias.jsonl), uma linha 
 ## AKMATH · Funções especiais
 
 CT-10527 a CT-10565. [Capturas individuais](akmath-especiais.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-especiais.md).
+
+## AKMAG · Teoria dos números e combinatória
+
+CT-10566 a CT-10629. [Capturas individuais](akmag-inteiros.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmag-inteiros.md).

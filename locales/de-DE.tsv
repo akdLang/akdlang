@@ -814,6 +814,9 @@ R513	Fcc_MODPOW erfordert einen nicht negativen Exponenten und einen Modul grö�
 R514	Fcc_MODINV erfordert einen Modul größer als 1
 R515	Fcc_MODINV erfordert teilerfremde Zahlen
 R516	%s erfordert eine nicht negative Zahl
+R517	Fcc_BIGMODPOW erfordert einen nicht negativen Exponenten und einen Modul größer als null
+R518	Fcc_BIGMODINV erfordert einen Modul größer als 1
+R519	Fcc_BIGMODINV erfordert teilerfremde Zahlen
 C313	CLASS-Konstruktor erfordert PUBLIC
 C314	OVRD darf Sichtbarkeit nicht einschränken: {0}
 C307	Zugriff auf {0}-Mitglied verweigert: {1}.{2}

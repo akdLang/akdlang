@@ -877,3 +877,6 @@ Exit code 2 when the message stops the program. The others are returned by funct
 | R514 | Fcc_MODINV requires a modulus greater than 1 |
 | R515 | Fcc_MODINV requires coprime numbers |
 | R516 | %s requires a non-negative number |
+| R517 | Fcc_BIGMODPOW requires a non-negative exponent and a modulus greater than zero |
+| R518 | Fcc_BIGMODINV requires a modulus greater than 1 |
+| R519 | Fcc_BIGMODINV requires coprime numbers |
