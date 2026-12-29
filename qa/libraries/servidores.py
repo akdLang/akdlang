@@ -6,54 +6,113 @@ import http.server
 import json
 import os
 import pathlib
+import random
 import secrets
 import shutil
+import signal
 import socket
 import socketserver
 import ssl
 import subprocess
+import sys
 import tempfile
 import threading
 import time
 
 lock = threading.Lock()
+lock_port = threading.Lock()
 ready = None
 processes = []
 
 
+ATTEMPTS = 3
+WAIT = 40  # seconds for a server to answer
+LIMIT = 90  # no other attempt after these seconds
+used = set()
+
+
+class Missing(AssertionError):
+    """The server is not installed: another attempt would not help."""
+
+
 def free_port():
-    with socket.socket() as s:
-        s.bind(('127.0.0.1', 0))
-        return s.getsockname()[1]
+    """A free port that no other server here received. Those of the temporary range
+    are left out: any connection could take one before the server opens it."""
+    start = int(pathlib.Path('/proc/sys/net/ipv4/ip_local_port_range').read_text().split()[0])
+    with lock_port:
+        for _ in range(500):
+            # Few ports are left when that range starts low. Then the system chooses.
+            port = random.SystemRandom().randrange(10000, start) if start >= 15000 else 0
+            with socket.socket() as s:
+                try:
+                    s.bind(('127.0.0.1', port))
+                except OSError:
+                    continue
+                port = s.getsockname()[1]
+            if port not in used:
+                used.add(port)
+                return port
+    raise AssertionError('nenhuma porta livre')
 
 
 def tool(name, *places):
     found = os.environ.get('AKD_' + name.upper().replace('-', '_')) or shutil.which(name) or next((p for p in places if os.path.exists(p)), None)
     if not found:
-        raise AssertionError(f'servidor de teste ausente: {name}')
+        raise Missing(f'servidor de teste ausente: {name}')
     return found
 
 
-def quiet(command, **kw):
-    p = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60, **kw)
-    if p.returncode:
-        raise AssertionError(f'{command[0]}: {p.stdout.decode(errors="replace")[-600:]}')
+def finish(p):
+    """Ends the server and what it started: each one has its own session."""
+    def send(way):
+        try:
+            os.killpg(p.pid, way)
+        except ProcessLookupError:
+            pass
+    send(signal.SIGTERM)
+    try:
+        p.wait(10)
+    except subprocess.TimeoutExpired:
+        pass
+    send(signal.SIGKILL)  # also what ignored the first signal
+    p.wait()
 
 
-def launch(command, port, log, **kw):
+def quiet(command, wait=60, **kw):
+    # A file, not a pipe: a process left behind would keep the pipe open.
+    with tempfile.TemporaryFile() as out:
+        p = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, start_new_session=True, **kw)
+        try:
+            code = p.wait(wait)
+        except subprocess.TimeoutExpired:
+            code = f'sem resposta em {wait} s'
+        if code:
+            finish(p)
+            out.seek(0)
+            text = out.read().decode(errors='replace')
+            errors = [line for line in text.splitlines() if 'ERROR' in line]
+            raise AssertionError(f'{command[0]}: {code}: ' + '\n'.join([*errors[:5], text[-600:]]))
+
+
+def launch(command, port, log, wait=None, **kw):
+    wait = wait or WAIT
     with open(log, 'wb') as out:
-        p = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=out, stderr=out, **kw)
+        p = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True, **kw)
     processes.append(p)
-    end = time.monotonic() + 40
+    end = time.monotonic() + wait
+    reason = f'sem resposta em {wait} s'
     while time.monotonic() < end:
         if p.poll() is not None:
+            reason = f'encerrou com codigo {p.returncode}'
             break
         try:
             socket.create_connection(('127.0.0.1', port), 1).close()
             return
         except OSError:
             time.sleep(.05)
-    raise AssertionError(f'{command[0]} nao iniciou: {pathlib.Path(log).read_text(errors="replace")[-600:]}')
+    finish(p)
+    processes.remove(p)
+    raise AssertionError(f'{command[0]} nao iniciou, {reason}: {pathlib.Path(log).read_text(errors="replace")[-1500:]}')
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -151,7 +210,7 @@ def serve(server):
     return str(server.server_address[1])
 
 
-def web(d, env):
+def web(d, env, home):
     env['AKD_HTTP'] = 'http://127.0.0.1:' + serve(Quiet(('127.0.0.1', 0), Handler))
     for name, key in [('certo', 'AKD_HTTPS'), ('nome', 'AKD_HTTPS_NOME')]:
         server = Quiet(('127.0.0.1', 0), Handler)
@@ -164,10 +223,9 @@ def web(d, env):
     env['AKD_ECO'] = serve(Threads(('127.0.0.1', 0), Echo))
 
 
-def postgres(d, env):
-    port, password, home = free_port(), secrets.token_hex(16), d/'pg'
+def postgres(d, env, home):
+    port, password = free_port(), secrets.token_hex(16)
     initdb = tool('initdb', *sorted(map(str, pathlib.Path('/usr/lib/postgresql').glob('*/bin/initdb')), reverse=True))
-    home.mkdir()
     (home/'senha').write_text(password)
     user = []
     if os.getuid() == 0:  # the server refuses to run as root
@@ -175,7 +233,7 @@ def postgres(d, env):
         shutil.chown(home/'senha', 'postgres')
         user = ['runuser', '-u', 'postgres', '--']
     quiet([*user, initdb, '-D', str(home/'dados'), '-U', 'akd', '--pwfile', str(home/'senha'), '-A', 'scram-sha-256', '-E', 'UTF8', '--locale', 'C', '-N'], cwd='/')
-    launch([*user, str(pathlib.Path(initdb).with_name('postgres')), '-D', str(home/'dados'), '-p', str(port), '-h', '127.0.0.1', '-k', '', '-F'], port, d/'pg.log', cwd='/')
+    launch([*user, str(pathlib.Path(initdb).with_name('postgres')), '-D', str(home/'dados'), '-p', str(port), '-h', '127.0.0.1', '-k', '', '-F'], port, home/'log', cwd='/')
     env['AKD_PG'] = f'host=127.0.0.1 port={port} user=akd dbname=postgres password={password}'
     env['AKD_PG_ERRADO'] = f'host=127.0.0.1 port={port} user=akd dbname=postgres password=errada-{password}'
 
@@ -189,16 +247,17 @@ def oracle(image, home, port, password, env):
         shutil.copy(home.parent/name, home/name)
         shutil.chown(home/name, 999, 999)  # the user mysql of the image
     launch(['docker', 'run', '--rm', '--network', 'host', '--env-file', str(settings), '-v', f'{home}:/certos:ro', image, f'--port={port}',
-            '--mysqlx=OFF', '--bind-address=127.0.0.1', '--ssl-cert=/certos/certo.pem', '--ssl-key=/certos/certo.key'], port, home.parent/'my.log')
+            '--mysqlx=OFF', '--bind-address=127.0.0.1', '--ssl-cert=/certos/certo.pem', '--ssl-key=/certos/certo.key'], port, home/'log')
     env['AKD_MYSQL'] = f'host=127.0.0.1 port={port} user=akd dbname=akd password={password}'
 
 
-def mysql(d, env):
-    port, password, home = free_port(), secrets.token_hex(16), d/'my'
-    home.mkdir()
+def mysql(d, env, home):
+    port, password = free_port(), secrets.token_hex(16)
     if os.environ.get('AKD_MYSQL_IMAGEM'):
         return oracle(os.environ['AKD_MYSQL_IMAGEM'], home, port, password, env)
     (home/'inicio.sql').write_text("CREATE DATABASE akd CHARACTER SET utf8mb4;\n" + ' '.join(f"CREATE USER 'akd'@'{h}' IDENTIFIED BY '{password}';\nGRANT ALL ON akd.* TO 'akd'@'{h}';\n" for h in ['localhost', '127.0.0.1']))
+    # At the start, the server removes the temporary tables of any other one in the same folder.
+    (home/'tmp').mkdir()
     user = []
     for name in ['certo.pem', 'certo.key']:
         shutil.copy(d/name, home/name)
@@ -206,22 +265,22 @@ def mysql(d, env):
         user = ['--user=mysql']
         for p in [home, *home.iterdir()]:
             shutil.chown(p, 'mysql')
-    quiet([tool('mariadb-install-db', '/usr/bin/mariadb-install-db'), '--no-defaults', f'--datadir={home}/dados', '--auth-root-authentication-method=normal', '--skip-test-db', *user])
-    launch([tool('mariadbd', '/usr/sbin/mariadbd'), '--no-defaults', f'--datadir={home}/dados', f'--socket={home}/s', f'--port={port}', '--bind-address=127.0.0.1', f'--init-file={home}/inicio.sql', f'--ssl-cert={home}/certo.pem', f'--ssl-key={home}/certo.key', *user], port, d/'my.log')
+    quiet([tool('mariadb-install-db', '/usr/bin/mariadb-install-db'), '--no-defaults', f'--datadir={home}/dados', f'--tmpdir={home}/tmp', '--auth-root-authentication-method=normal', '--skip-test-db', *user])
+    launch([tool('mariadbd', '/usr/sbin/mariadbd'), '--no-defaults', f'--datadir={home}/dados', f'--tmpdir={home}/tmp', f'--socket={home}/s', f'--port={port}', '--bind-address=127.0.0.1', f'--init-file={home}/inicio.sql', f'--ssl-cert={home}/certo.pem', f'--ssl-key={home}/certo.key', *user], port, home/'log')
     env['AKD_MYSQL'] = f'host=127.0.0.1 port={port} user=akd dbname=akd password={password}'
 
 
-def redis(d, env):
+def redis(d, env, home):
     port, password = free_port(), secrets.token_hex(16)
-    (d/'redis.conf').write_text(f'port {port}\nbind 127.0.0.1\nrequirepass {password}\nsave ""\ndir {d}\n')
-    launch([tool('redis-server'), str(d/'redis.conf')], port, d/'redis.log')
+    (home/'conf').write_text(f'port {port}\nbind 127.0.0.1\nrequirepass {password}\nsave ""\ndir {home}\n')
+    launch([tool('redis-server'), str(home/'conf')], port, home/'log')
     env['AKD_REDIS'] = f'port={port} password={password}'
 
 
-def mongo(d, env):
+def mongo(d, env, home):
     port = free_port()
-    (d/'mongo').mkdir()
-    launch([tool('mongod'), '--dbpath', str(d/'mongo'), '--port', str(port), '--bind_ip', '127.0.0.1', '--replSet', 'akd'], port, d/'mongo.log')
+    (home/'dados').mkdir()
+    launch([tool('mongod'), '--dbpath', str(home/'dados'), '--port', str(port), '--bind_ip', '127.0.0.1', '--replSet', 'akd'], port, home/'log')
     env['AKD_MONGO'] = f'mongodb://127.0.0.1:{port}/akd?directConnection=true'
     # Transactions need a replica set. The library under test starts it.
     config = json.dumps({'replSetInitiate': {'_id': 'akd', 'members': [{'_id': 0, 'host': f'127.0.0.1:{port}'}]}})
@@ -229,23 +288,41 @@ def mongo(d, env):
               f' Database $VR_D=Fcc_DBOPEN("mongodb","mongodb://127.0.0.1:{port}/admin?directConnection=true",20000); IF !($VR_D!=NULL) :: Psh >> Fcc_DBERR(); ret 9; ::EIF\n'
               f' IF !(Fcc_DBCOMMAND($VR_D,Fcc_JSONPARSE({json.dumps(config)}))!=NULL) :: Psh >> Fcc_DBERR(); ret 9; ::EIF\n'
               ' Int $VR_I; FOR $VR_I=0; $VR_I<400; $VR_I++ :: IF Fcc_JSONBOOL(Fcc_JSONGET(Fcc_DBCOMMAND($VR_D,Fcc_JSONPARSE("{\\"hello\\":1}")),"isWritablePrimary")) :: ret 0; ::EIF Fcc_SLEEP(50); ::EFOR ret 1;\n::EFcc\n')
-    (d/'inicio.akdl').write_text(source)
-    quiet([str(pathlib.Path(__file__).parents[2]/'akdlangc'), str(d/'inicio.akdl'), '-o', str(d/'inicio')])
-    quiet([str(d/'inicio')])
+    (home/'inicio.akdl').write_text(source)
+    quiet([str(pathlib.Path(__file__).parents[2]/'akdlangc'), str(home/'inicio.akdl'), '-o', str(home/'inicio')])
+    quiet([str(home/'inicio')])
 
 
 def stop():
-    for p in processes:
-        if p.poll() is None:
-            p.terminate()
-    for p in processes:
-        try:
-            p.wait(10)
-        except subprocess.TimeoutExpired:
-            p.kill()
-            p.wait()
+    # The number of one that already ended may belong to another program.
+    running = [p for p in processes if p.poll() is None]
+    for p in running:
+        p.terminate()
+    for p in running:
+        finish(p)
+    processes.clear()
     if ready is not None and 'AKD_DIR' in ready:
         shutil.rmtree(ready['AKD_DIR'], ignore_errors=True)
+
+
+def start(function, d, env, failures):
+    """Starts one server. Each attempt has its own folder and port, and says why it failed."""
+    begin = time.monotonic()
+    for attempt in range(1, ATTEMPTS + 1):
+        home = pathlib.Path(tempfile.mkdtemp(prefix=function.__name__ + '-', dir=d))
+        home.chmod(0o755)
+        try:
+            function(d, env, home)
+            failures.pop(function.__name__, None)
+            return
+        except Exception as e:  # reported by the cases that need this server
+            failures[function.__name__] = str(e)
+            print(f'servidor de teste {function.__name__}, tentativa {attempt} de {ATTEMPTS}: {e!r}', flush=True)
+            for p in [p for p in processes if str(home) in ' '.join(map(str, p.args))]:
+                finish(p)
+                processes.remove(p)
+            if isinstance(e, Missing) or time.monotonic() - begin > LIMIT:
+                return
 
 
 def environment(source):
@@ -261,15 +338,13 @@ def environment(source):
             d.chmod(0o755)
             ready = {'AKD_DIR': str(d)}
             atexit.register(stop)
+            # The servers are in other sessions, which the signal does not reach.
+            if threading.current_thread() is threading.main_thread() and signal.getsignal(signal.SIGTERM) == signal.SIG_DFL:
+                signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
             certificates(d)
             failures = {}
 
-            def begin(function):
-                try:
-                    function(d, ready)
-                except Exception as e:  # reported by the cases that need this server
-                    failures[function.__name__] = str(e)
-            threads = [threading.Thread(target=begin, args=(f,)) for f in (web, postgres, mysql, redis, mongo)]
+            threads = [threading.Thread(target=start, args=(f, d, ready, failures)) for f in (web, postgres, mysql, redis, mongo)]
             for t in threads:
                 t.start()
             for t in threads:

@@ -805,6 +805,15 @@ C306	las funciones nativas dentro de NAMESPACE aún no son compatibles
 R505	límite de memoria de objetos superado
 R506	acceso a un atributo de un objeto NULL: %.255s
 R507	llamada a un método de un objeto NULL: %.255s
+R508	Fcc_SIGN no acepta NaN
+R509	%s requiere un número mayor que cero
+R510	%s: array menor que los %lu resultados
+R511	Fcc_PRIMES acepta hasta %d números por llamada
+R512	Fcc_ISQRT requiere un número no negativo
+R513	Fcc_MODPOW requiere un exponente no negativo y un módulo mayor que cero
+R514	Fcc_MODINV requiere un módulo mayor que 1
+R515	Fcc_MODINV requiere números coprimos
+R516	%s requiere un número no negativo
 C313	el constructor de CLASS requiere PUBLIC
 C314	OVRD no puede reducir la visibilidad: {0}
 C307	acceso denegado al miembro {0}: {1}.{2}
@@ -813,3 +822,4 @@ C309	INTF requiere la firma de un método público
 C310	NEW no admite INTF: {0}
 C311	{0} requiere un método público para {1}
 C312	firma incompatible con {0}
+C315	anidamiento por encima del límite de {0} niveles

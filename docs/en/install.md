@@ -4,8 +4,8 @@ akdLang Standard Edition is a native compiler for Linux x86-64. The Debian packa
 
 ## Choose your version
 
-- **SE 1.0.0-alpha.2 candidate:** use the release-candidate artifact from a successful [GitHub Actions](https://github.com/thiagoalanjs/akdlang/actions) run for the corresponding PR, or build the package from source below. This is a pre-release candidate, not an official published release.
-- **Older published version:** [v1.0.0-alpha.1](https://github.com/thiagoalanjs/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Its package and extension have different version numbers. Do not mix the two versions.
+- **SE 1.0.0-alpha.2 candidate:** use the release-candidate artifact from a successful [GitHub Actions](https://github.com/akdLang/akdlang/actions) run for the corresponding PR, or build the package from source below. This is a pre-release candidate, not an official published release.
+- **Older published version:** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Its package and extension have different version numbers. Do not mix the two versions.
 
 The repository is private: you need access to download the files. No PPA has been published.
 
@@ -123,7 +123,7 @@ On Ubuntu 24.04, authenticate with GitHub for access to the private repository i
 ```bash
 sudo apt update
 sudo apt install git build-essential binutils python3 libgmp-dev
-git clone https://github.com/thiagoalanjs/akdlang.git
+git clone https://github.com/akdLang/akdlang.git
 cd akdlang
 ./build.sh
 ./akdlang --version

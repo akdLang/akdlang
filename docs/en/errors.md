@@ -353,6 +353,7 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C310 | NEW cannot instantiate INTF: {0} |
 | C311 | {0} requires a public method for {1} |
 | C312 | signature incompatible with {0} |
+| C315 | nesting above the limit of {0} levels |
 
 ## Running program and libraries
 
@@ -867,3 +868,12 @@ Exit code 2 when the message stops the program. The others are returned by funct
 | R505 | object memory limit exceeded |
 | R506 | access to an attribute of a NULL object: %.255s |
 | R507 | method call on a NULL object: %.255s |
+| R508 | Fcc_SIGN does not accept NaN |
+| R509 | %s requires a number greater than zero |
+| R510 | %s: array smaller than the %lu results |
+| R511 | Fcc_PRIMES accepts up to %d numbers per call |
+| R512 | Fcc_ISQRT requires a non-negative number |
+| R513 | Fcc_MODPOW requires a non-negative exponent and a modulus greater than zero |
+| R514 | Fcc_MODINV requires a modulus greater than 1 |
+| R515 | Fcc_MODINV requires coprime numbers |
+| R516 | %s requires a non-negative number |

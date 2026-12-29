@@ -959,6 +959,16 @@
    "de-DE": "Fcc_MAIN als Einstiegspunkt verwenden",
    "ja-JP": "Fcc_MAIN をエントリーポイントにする",
    "zh-CN": "使用 Fcc_MAIN 作为入口点"
+  },
+  "Executar e compilar requer workspace confiável.": {
+   "id": "E097",
+   "en-US": "Running and building require a trusted workspace.",
+   "pt-BR": "Executar e compilar requerem uma área de trabalho confiável.",
+   "es-ES": "Ejecutar y compilar requieren un área de trabajo de confianza.",
+   "fr-FR": "L'exécution et la compilation exigent un espace de travail approuvé.",
+   "de-DE": "Ausführen und Kompilieren erfordern einen vertrauenswürdigen Arbeitsbereich.",
+   "ja-JP": "実行とビルドには信頼されたワークスペースが必要です。",
+   "zh-CN": "运行和编译需要受信任的工作区。"
   }
  },
  "functions": {
@@ -1113,6 +1123,422 @@
    "de-DE": "Winkel des Punktes (X, Y) im Bogenmaß, von -PI bis PI",
    "ja-JP": "点 (X, Y) の角度(ラジアン、-PI~PI)",
    "zh-CN": "点 (X, Y) 的角度(弧度,-PI 到 PI)"
+  },
+  "Fcc_CBRT": {
+   "en-US": "Real cube root, also of negative numbers",
+   "es-ES": "Raíz cúbica real, también de negativos",
+   "fr-FR": "Racine cubique réelle, aussi des nombres négatifs",
+   "de-DE": "Reelle Kubikwurzel, auch von negativen Zahlen",
+   "ja-JP": "実数の立方根(負の数も可)",
+   "zh-CN": "实数立方根,也适用于负数"
+  },
+  "Fcc_NROOT": {
+   "en-US": "Real root of order 1 or greater. Negative numbers only with an odd order",
+   "es-ES": "Raíz real de orden 1 o mayor. Negativos solo con orden impar",
+   "fr-FR": "Racine réelle d'ordre 1 ou plus. Nombres négatifs seulement avec un ordre impair",
+   "de-DE": "Reelle Wurzel der Ordnung 1 oder höher. Negative Zahlen nur bei ungerader Ordnung",
+   "ja-JP": "1 次以上の実数の累乗根。負の数は奇数次のみ",
+   "zh-CN": "1 次或更高次的实数方根。负数仅限奇数次"
+  },
+  "Fcc_LOG2": {
+   "en-US": "Base-2 logarithm",
+   "es-ES": "Logaritmo en base 2",
+   "fr-FR": "Logarithme en base 2",
+   "de-DE": "Logarithmus zur Basis 2",
+   "ja-JP": "2 を底とする対数",
+   "zh-CN": "以 2 为底的对数"
+  },
+  "Fcc_LOGBASE": {
+   "en-US": "Logarithm in a positive base other than 1",
+   "es-ES": "Logaritmo en una base positiva distinta de 1",
+   "fr-FR": "Logarithme dans une base positive différente de 1",
+   "de-DE": "Logarithmus zu einer positiven Basis ungleich 1",
+   "ja-JP": "1 以外の正の底の対数",
+   "zh-CN": "以不等于 1 的正数为底的对数"
+  },
+  "Fcc_LOG1P": {
+   "en-US": "Natural logarithm of 1 + Valor, accurate near zero",
+   "es-ES": "Logaritmo natural de 1 + Valor, preciso cerca de cero",
+   "fr-FR": "Logarithme naturel de 1 + Valor, précis près de zéro",
+   "de-DE": "Natürlicher Logarithmus von 1 + Valor, genau nahe null",
+   "ja-JP": "1 + Valor の自然対数。ゼロ付近でも正確",
+   "zh-CN": "1 + Valor 的自然对数,在零附近保持精确"
+  },
+  "Fcc_EXPM1": {
+   "en-US": "Natural exponential minus 1, accurate near zero",
+   "es-ES": "Exponencial natural menos 1, precisa cerca de cero",
+   "fr-FR": "Exponentielle naturelle moins 1, précise près de zéro",
+   "de-DE": "Natürliche Exponentialfunktion minus 1, genau nahe null",
+   "ja-JP": "自然指数関数から 1 を引いた値。ゼロ付近でも正確",
+   "zh-CN": "自然指数减 1,在零附近保持精确"
+  },
+  "Fcc_SIGN": {
+   "en-US": "Sign of the value: -1, 0 or 1. NaN stops the program",
+   "es-ES": "Signo del valor: -1, 0 o 1. NaN termina el programa",
+   "fr-FR": "Signe de la valeur : -1, 0 ou 1. NaN arrête le programme",
+   "de-DE": "Vorzeichen des Werts: -1, 0 oder 1. NaN beendet das Programm",
+   "ja-JP": "値の符号: -1、0、1。NaN はプログラムを終了する",
+   "zh-CN": "值的符号:-1、0 或 1。NaN 会终止程序"
+  },
+  "Fcc_TRUNC": {
+   "en-US": "Removes the fractional part, towards zero (Double)",
+   "es-ES": "Quita la parte fraccionaria, hacia cero (Double)",
+   "fr-FR": "Supprime la partie fractionnaire, vers zéro (Double)",
+   "de-DE": "Entfernt den Nachkommaanteil, in Richtung null (Double)",
+   "ja-JP": "小数部分をゼロ方向に切り捨てる (Double)",
+   "zh-CN": "去掉小数部分,向零取整 (Double)"
+  },
+  "Fcc_FRAC": {
+   "en-US": "Fractional part, with the sign of the value",
+   "es-ES": "Parte fraccionaria, con el signo del valor",
+   "fr-FR": "Partie fractionnaire, avec le signe de la valeur",
+   "de-DE": "Nachkommaanteil, mit dem Vorzeichen des Werts",
+   "ja-JP": "小数部分。符号は値と同じ",
+   "zh-CN": "小数部分,符号与原值相同"
+  },
+  "Fcc_HYPOT": {
+   "en-US": "Hypotenuse, without intermediate overflow or underflow",
+   "es-ES": "Hipotenusa, sin overflow ni underflow intermedio",
+   "fr-FR": "Hypoténuse, sans dépassement intermédiaire",
+   "de-DE": "Hypotenuse, ohne Über- oder Unterlauf im Zwischenschritt",
+   "ja-JP": "斜辺の長さ。途中でオーバーフローやアンダーフローを起こさない",
+   "zh-CN": "斜边长度,中间过程不会上溢或下溢"
+  },
+  "Fcc_ISINF": {
+   "en-US": "Tells whether the value is infinite, positive or negative",
+   "es-ES": "Indica si el valor es infinito, positivo o negativo",
+   "fr-FR": "Indique si la valeur est infinie, positive ou négative",
+   "de-DE": "Gibt an, ob der Wert unendlich ist, positiv oder negativ",
+   "ja-JP": "値が正または負の無限大かどうか",
+   "zh-CN": "判断值是否为正或负无穷大"
+  },
+  "Fcc_SINH": {
+   "en-US": "Hyperbolic sine",
+   "es-ES": "Seno hiperbólico",
+   "fr-FR": "Sinus hyperbolique",
+   "de-DE": "Sinus hyperbolicus",
+   "ja-JP": "双曲線正弦",
+   "zh-CN": "双曲正弦"
+  },
+  "Fcc_COSH": {
+   "en-US": "Hyperbolic cosine",
+   "es-ES": "Coseno hiperbólico",
+   "fr-FR": "Cosinus hyperbolique",
+   "de-DE": "Kosinus hyperbolicus",
+   "ja-JP": "双曲線余弦",
+   "zh-CN": "双曲余弦"
+  },
+  "Fcc_TANH": {
+   "en-US": "Hyperbolic tangent",
+   "es-ES": "Tangente hiperbólica",
+   "fr-FR": "Tangente hyperbolique",
+   "de-DE": "Tangens hyperbolicus",
+   "ja-JP": "双曲線正接",
+   "zh-CN": "双曲正切"
+  },
+  "Fcc_ASINH": {
+   "en-US": "Inverse hyperbolic sine",
+   "es-ES": "Inversa del seno hiperbólico",
+   "fr-FR": "Réciproque du sinus hyperbolique",
+   "de-DE": "Umkehrfunktion des Sinus hyperbolicus",
+   "ja-JP": "逆双曲線正弦",
+   "zh-CN": "反双曲正弦"
+  },
+  "Fcc_ACOSH": {
+   "en-US": "Inverse hyperbolic cosine, for values from 1",
+   "es-ES": "Inversa del coseno hiperbólico, para valores desde 1",
+   "fr-FR": "Réciproque du cosinus hyperbolique, pour les valeurs à partir de 1",
+   "de-DE": "Umkehrfunktion des Kosinus hyperbolicus, für Werte ab 1",
+   "ja-JP": "逆双曲線余弦(1 以上の値)",
+   "zh-CN": "反双曲余弦,适用于不小于 1 的值"
+  },
+  "Fcc_ATANH": {
+   "en-US": "Inverse hyperbolic tangent, from -1 to 1",
+   "es-ES": "Inversa de la tangente hiperbólica, de -1 a 1",
+   "fr-FR": "Réciproque de la tangente hyperbolique, de -1 à 1",
+   "de-DE": "Umkehrfunktion des Tangens hyperbolicus, von -1 bis 1",
+   "ja-JP": "逆双曲線正接(-1 から 1)",
+   "zh-CN": "反双曲正切,范围 -1 到 1"
+  },
+  "Fcc_ISPRIME": {
+   "en-US": "Tells whether N is prime, with proof for every Int",
+   "es-ES": "Indica si N es primo, con prueba para todo Int",
+   "fr-FR": "Indique si N est premier, avec preuve pour tout Int",
+   "de-DE": "Gibt an, ob N eine Primzahl ist, bewiesen für jeden Int",
+   "ja-JP": "N が素数かどうか(すべての Int で証明済み)",
+   "zh-CN": "判断 N 是否为素数,对所有 Int 均为确定结果"
+  },
+  "Fcc_PRIMES": {
+   "en-US": "Fills the array with the primes from Inicio to Fim, in order. Returns the count",
+   "es-ES": "Llena el array con los primos de Inicio a Fim, en orden. Devuelve la cantidad",
+   "fr-FR": "Remplit le tableau avec les nombres premiers de Inicio à Fim, dans l'ordre. Renvoie la quantité",
+   "de-DE": "Füllt das Array mit den Primzahlen von Inicio bis Fim, in Reihenfolge. Gibt die Anzahl zurück",
+   "ja-JP": "Inicio から Fim までの素数を順に配列へ入れ、個数を返す",
+   "zh-CN": "按顺序用 Inicio 到 Fim 的素数填充数组,返回数量"
+  },
+  "Fcc_NEXTPRIME": {
+   "en-US": "Smallest prime greater than N",
+   "es-ES": "Menor primo mayor que N",
+   "fr-FR": "Plus petit nombre premier supérieur à N",
+   "de-DE": "Kleinste Primzahl größer als N",
+   "ja-JP": "N より大きい最小の素数",
+   "zh-CN": "大于 N 的最小素数"
+  },
+  "Fcc_GCD": {
+   "en-US": "Greatest common divisor",
+   "es-ES": "Máximo común divisor",
+   "fr-FR": "Plus grand commun diviseur",
+   "de-DE": "Größter gemeinsamer Teiler",
+   "ja-JP": "最大公約数",
+   "zh-CN": "最大公约数"
+  },
+  "Fcc_LCM": {
+   "en-US": "Least common multiple. With zero, the result is zero",
+   "es-ES": "Mínimo común múltiplo. Con cero, da cero",
+   "fr-FR": "Plus petit commun multiple. Avec zéro, donne zéro",
+   "de-DE": "Kleinstes gemeinsames Vielfaches. Mit null ist das Ergebnis null",
+   "ja-JP": "最小公倍数。ゼロを含む場合はゼロ",
+   "zh-CN": "最小公倍数。含零时结果为零"
+  },
+  "Fcc_DIVISORS": {
+   "en-US": "Fills the array with the positive divisors, in order. Returns the count",
+   "es-ES": "Llena el array con los divisores positivos, en orden. Devuelve la cantidad",
+   "fr-FR": "Remplit le tableau avec les diviseurs positifs, dans l'ordre. Renvoie la quantité",
+   "de-DE": "Füllt das Array mit den positiven Teilern, in Reihenfolge. Gibt die Anzahl zurück",
+   "ja-JP": "正の約数を順に配列へ入れ、個数を返す",
+   "zh-CN": "按顺序用正约数填充数组,返回数量"
+  },
+  "Fcc_PRIMEFACTORS": {
+   "en-US": "Fills the array with the prime factors, in order and with repetition. Returns the count",
+   "es-ES": "Llena el array con los factores primos, en orden y con repetición. Devuelve la cantidad",
+   "fr-FR": "Remplit le tableau avec les facteurs premiers, dans l'ordre et avec répétition. Renvoie la quantité",
+   "de-DE": "Füllt das Array mit den Primfaktoren, in Reihenfolge und mit Wiederholung. Gibt die Anzahl zurück",
+   "ja-JP": "素因数を重複も含めて順に配列へ入れ、個数を返す",
+   "zh-CN": "按顺序用素因数(含重复)填充数组,返回数量"
+  },
+  "Fcc_TOTIENT": {
+   "en-US": "Count of integers from 1 to N coprime with N (Euler)",
+   "es-ES": "Cantidad de enteros de 1 a N coprimos con N (Euler)",
+   "fr-FR": "Quantité d'entiers de 1 à N premiers avec N (Euler)",
+   "de-DE": "Anzahl der zu N teilerfremden Zahlen von 1 bis N (Euler)",
+   "ja-JP": "1 から N までで N と互いに素な整数の個数(オイラー)",
+   "zh-CN": "1 到 N 中与 N 互素的整数个数(欧拉函数)"
+  },
+  "Fcc_ISEVEN": {
+   "en-US": "Tells whether N is even",
+   "es-ES": "Indica si N es par",
+   "fr-FR": "Indique si N est pair",
+   "de-DE": "Gibt an, ob N gerade ist",
+   "ja-JP": "N が偶数かどうか",
+   "zh-CN": "判断 N 是否为偶数"
+  },
+  "Fcc_ISODD": {
+   "en-US": "Tells whether N is odd",
+   "es-ES": "Indica si N es impar",
+   "fr-FR": "Indique si N est impair",
+   "de-DE": "Gibt an, ob N ungerade ist",
+   "ja-JP": "N が奇数かどうか",
+   "zh-CN": "判断 N 是否为奇数"
+  },
+  "Fcc_ISPERFECT": {
+   "en-US": "Tells whether N equals the sum of its proper divisors",
+   "es-ES": "Indica si N es igual a la suma de sus divisores propios",
+   "fr-FR": "Indique si N est égal à la somme de ses diviseurs propres",
+   "de-DE": "Gibt an, ob N gleich der Summe seiner echten Teiler ist",
+   "ja-JP": "N が真の約数の和に等しいかどうか",
+   "zh-CN": "判断 N 是否等于其真约数之和"
+  },
+  "Fcc_ISPERFECTSQUARE": {
+   "en-US": "Tells whether N is the square of an integer",
+   "es-ES": "Indica si N es el cuadrado de un entero",
+   "fr-FR": "Indique si N est le carré d'un entier",
+   "de-DE": "Gibt an, ob N das Quadrat einer ganzen Zahl ist",
+   "ja-JP": "N が整数の平方かどうか",
+   "zh-CN": "判断 N 是否为整数的平方"
+  },
+  "Fcc_MODPOW": {
+   "en-US": "Remainder of Base raised to Expoente, without overflow. The result goes from 0 to Modulo-1",
+   "es-ES": "Resto de Base elevada a Expoente, sin overflow. El resultado va de 0 a Modulo-1",
+   "fr-FR": "Reste de Base puissance Expoente, sans dépassement. Le résultat va de 0 à Modulo-1",
+   "de-DE": "Rest von Base hoch Expoente, ohne Überlauf. Das Ergebnis liegt zwischen 0 und Modulo-1",
+   "ja-JP": "Base の Expoente 乗の剰余。オーバーフローしない。結果は 0 から Modulo-1",
+   "zh-CN": "Base 的 Expoente 次幂的余数,不会溢出。结果为 0 到 Modulo-1"
+  },
+  "Fcc_MODINV": {
+   "en-US": "Inverse of N in the modulus, from 1 to Modulo-1. Requires coprime numbers",
+   "es-ES": "Inverso de N en el módulo, de 1 a Modulo-1. Exige números coprimos",
+   "fr-FR": "Inverse de N dans le module, de 1 à Modulo-1. Exige des nombres premiers entre eux",
+   "de-DE": "Inverses von N im Modul, von 1 bis Modulo-1. Erfordert teilerfremde Zahlen",
+   "ja-JP": "法における N の逆元(1 から Modulo-1)。互いに素であることが必要",
+   "zh-CN": "N 在模下的逆元,1 到 Modulo-1。要求两数互素"
+  },
+  "Fcc_ISQRT": {
+   "en-US": "Integer square root, rounded down",
+   "es-ES": "Raíz cuadrada entera, redondeada hacia abajo",
+   "fr-FR": "Racine carrée entière, arrondie vers le bas",
+   "de-DE": "Ganzzahlige Quadratwurzel, abgerundet",
+   "ja-JP": "整数の平方根(切り捨て)",
+   "zh-CN": "整数平方根,向下取整"
+  },
+  "Fcc_FIBONACCI": {
+   "en-US": "Term N of the Fibonacci sequence, with N from 0 to 92",
+   "es-ES": "Término N de la sucesión de Fibonacci, con N de 0 a 92",
+   "fr-FR": "Terme N de la suite de Fibonacci, avec N de 0 à 92",
+   "de-DE": "Glied N der Fibonacci-Folge, mit N von 0 bis 92",
+   "ja-JP": "フィボナッチ数列の第 N 項(N は 0 から 92)",
+   "zh-CN": "斐波那契数列的第 N 项,N 为 0 到 92"
+  },
+  "Fcc_FIBONACCI_RANGE": {
+   "en-US": "Fills the array with the Fibonacci terms whose value is from Inicio to Fim. Returns the count",
+   "es-ES": "Llena el array con los términos de Fibonacci de valor entre Inicio y Fim. Devuelve la cantidad",
+   "fr-FR": "Remplit le tableau avec les termes de Fibonacci de valeur entre Inicio et Fim. Renvoie la quantité",
+   "de-DE": "Füllt das Array mit den Fibonacci-Gliedern, deren Wert zwischen Inicio und Fim liegt. Gibt die Anzahl zurück",
+   "ja-JP": "値が Inicio から Fim までのフィボナッチ数列の項を配列へ入れ、個数を返す",
+   "zh-CN": "用值在 Inicio 到 Fim 之间的斐波那契项填充数组,返回数量"
+  },
+  "Fcc_FIBONACCI_TERMS": {
+   "en-US": "Fills the array with the Fibonacci terms from index Primeiro to Ultimo. Returns the count",
+   "es-ES": "Llena el array con los términos de Fibonacci del índice Primeiro al Ultimo. Devuelve la cantidad",
+   "fr-FR": "Remplit le tableau avec les termes de Fibonacci de l'indice Primeiro à Ultimo. Renvoie la quantité",
+   "de-DE": "Füllt das Array mit den Fibonacci-Gliedern vom Index Primeiro bis Ultimo. Gibt die Anzahl zurück",
+   "ja-JP": "添字 Primeiro から Ultimo までのフィボナッチ数列の項を配列へ入れ、個数を返す",
+   "zh-CN": "用下标 Primeiro 到 Ultimo 的斐波那契项填充数组,返回数量"
+  },
+  "Fcc_ISFIBONACCI": {
+   "en-US": "Tells whether N belongs to the Fibonacci sequence",
+   "es-ES": "Indica si N pertenece a la sucesión de Fibonacci",
+   "fr-FR": "Indique si N appartient à la suite de Fibonacci",
+   "de-DE": "Gibt an, ob N zur Fibonacci-Folge gehört",
+   "ja-JP": "N がフィボナッチ数列に含まれるかどうか",
+   "zh-CN": "判断 N 是否属于斐波那契数列"
+  },
+  "Fcc_LUCAS": {
+   "en-US": "Term N of the Lucas sequence (2, 1, 3, 4...), with N from 0 to 90",
+   "es-ES": "Término N de la sucesión de Lucas (2, 1, 3, 4...), con N de 0 a 90",
+   "fr-FR": "Terme N de la suite de Lucas (2, 1, 3, 4...), avec N de 0 à 90",
+   "de-DE": "Glied N der Lucas-Folge (2, 1, 3, 4...), mit N von 0 bis 90",
+   "ja-JP": "リュカ数列(2, 1, 3, 4...)の第 N 項(N は 0 から 90)",
+   "zh-CN": "卢卡斯数列(2, 1, 3, 4...)的第 N 项,N 为 0 到 90"
+  },
+  "Fcc_TRIBONACCI": {
+   "en-US": "Term N of the Tribonacci sequence (0, 0, 1, 1, 2...), with N from 0 to 74",
+   "es-ES": "Término N de la sucesión de Tribonacci (0, 0, 1, 1, 2...), con N de 0 a 74",
+   "fr-FR": "Terme N de la suite de Tribonacci (0, 0, 1, 1, 2...), avec N de 0 à 74",
+   "de-DE": "Glied N der Tribonacci-Folge (0, 0, 1, 1, 2...), mit N von 0 bis 74",
+   "ja-JP": "トリボナッチ数列(0, 0, 1, 1, 2...)の第 N 項(N は 0 から 74)",
+   "zh-CN": "泰波那契数列(0, 0, 1, 1, 2...)的第 N 项,N 为 0 到 74"
+  },
+  "Fcc_CATALAN": {
+   "en-US": "Catalan number of order N, from 0 to 35",
+   "es-ES": "Número de Catalan de orden N, de 0 a 35",
+   "fr-FR": "Nombre de Catalan d'ordre N, de 0 à 35",
+   "de-DE": "Catalan-Zahl der Ordnung N, von 0 bis 35",
+   "ja-JP": "N 番目のカタラン数(N は 0 から 35)",
+   "zh-CN": "第 N 个卡特兰数,N 为 0 到 35"
+  },
+  "Fcc_BELL": {
+   "en-US": "Number of partitions of a set of N elements, with N from 0 to 25",
+   "es-ES": "Número de particiones de un conjunto de N elementos, con N de 0 a 25",
+   "fr-FR": "Nombre de partitions d'un ensemble de N éléments, avec N de 0 à 25",
+   "de-DE": "Anzahl der Partitionen einer Menge mit N Elementen, mit N von 0 bis 25",
+   "ja-JP": "N 個の要素をもつ集合の分割の総数(N は 0 から 25)",
+   "zh-CN": "N 个元素的集合的划分数,N 为 0 到 25"
+  },
+  "Fcc_PELL": {
+   "en-US": "Term N of the Pell sequence (0, 1, 2, 5...), with N from 0 to 50",
+   "es-ES": "Término N de la sucesión de Pell (0, 1, 2, 5...), con N de 0 a 50",
+   "fr-FR": "Terme N de la suite de Pell (0, 1, 2, 5...), avec N de 0 à 50",
+   "de-DE": "Glied N der Pell-Folge (0, 1, 2, 5...), mit N von 0 bis 50",
+   "ja-JP": "ペル数列(0, 1, 2, 5...)の第 N 項(N は 0 から 50)",
+   "zh-CN": "佩尔数列(0, 1, 2, 5...)的第 N 项,N 为 0 到 50"
+  },
+  "Fcc_TRIANGULAR": {
+   "en-US": "Sum of the integers from 1 to N, with N from 0 to 4294967295",
+   "es-ES": "Suma de los enteros de 1 a N, con N de 0 a 4294967295",
+   "fr-FR": "Somme des entiers de 1 à N, avec N de 0 à 4294967295",
+   "de-DE": "Summe der ganzen Zahlen von 1 bis N, mit N von 0 bis 4294967295",
+   "ja-JP": "1 から N までの整数の和(N は 0 から 4294967295)",
+   "zh-CN": "1 到 N 的整数之和,N 为 0 到 4294967295"
+  },
+  "Fcc_HARMONIC": {
+   "en-US": "Sum of 1/K for K from 1 to N. Zero gives 0 and a negative gives NaN",
+   "es-ES": "Suma de 1/K para K de 1 a N. Cero da 0 y un negativo da NaN",
+   "fr-FR": "Somme de 1/K pour K de 1 à N. Zéro donne 0 et un négatif donne NaN",
+   "de-DE": "Summe von 1/K für K von 1 bis N. Null ergibt 0, eine negative Zahl NaN",
+   "ja-JP": "K が 1 から N までの 1/K の和。0 は 0、負数は NaN",
+   "zh-CN": "K 从 1 到 N 的 1/K 之和。零得 0,负数得 NaN"
+  },
+  "Fcc_GAMMA": {
+   "en-US": "Gamma function. For integers, the factorial of X-1",
+   "es-ES": "Función Gamma. Para enteros, es el factorial de X-1",
+   "fr-FR": "Fonction Gamma. Pour les entiers, la factorielle de X-1",
+   "de-DE": "Gammafunktion. Für ganze Zahlen die Fakultät von X-1",
+   "ja-JP": "ガンマ関数。整数では X-1 の階乗",
+   "zh-CN": "伽马函数。对整数为 X-1 的阶乘"
+  },
+  "Fcc_LGAMMA": {
+   "en-US": "Natural logarithm of the absolute value of the Gamma function",
+   "es-ES": "Logaritmo natural del valor absoluto de la función Gamma",
+   "fr-FR": "Logarithme naturel de la valeur absolue de la fonction Gamma",
+   "de-DE": "Natürlicher Logarithmus des Betrags der Gammafunktion",
+   "ja-JP": "ガンマ関数の絶対値の自然対数",
+   "zh-CN": "伽马函数绝对值的自然对数"
+  },
+  "Fcc_BETA": {
+   "en-US": "Beta function of positive numbers",
+   "es-ES": "Función Beta de números positivos",
+   "fr-FR": "Fonction Bêta de nombres positifs",
+   "de-DE": "Betafunktion positiver Zahlen",
+   "ja-JP": "正の数のベータ関数",
+   "zh-CN": "正数的贝塔函数"
+  },
+  "Fcc_ERF": {
+   "en-US": "Error function",
+   "es-ES": "Función error",
+   "fr-FR": "Fonction d'erreur",
+   "de-DE": "Fehlerfunktion",
+   "ja-JP": "誤差関数",
+   "zh-CN": "误差函数"
+  },
+  "Fcc_ERFC": {
+   "en-US": "Complementary error function, 1 - erf(X), also accurate for large X",
+   "es-ES": "Función error complementaria, 1 - erf(X), precisa también para X grande",
+   "fr-FR": "Fonction d'erreur complémentaire, 1 - erf(X), précise aussi pour X grand",
+   "de-DE": "Komplementäre Fehlerfunktion, 1 - erf(X), auch für große X genau",
+   "ja-JP": "相補誤差関数 1 - erf(X)。大きな X でも正確",
+   "zh-CN": "互补误差函数 1 - erf(X),X 很大时仍然精确"
+  },
+  "Fcc_BESSELJ": {
+   "en-US": "Bessel function of the first kind, of order 0 to 1000000",
+   "es-ES": "Función de Bessel de primera especie, de orden 0 a 1000000",
+   "fr-FR": "Fonction de Bessel de première espèce, d'ordre 0 à 1000000",
+   "de-DE": "Bessel-Funktion erster Art, der Ordnung 0 bis 1000000",
+   "ja-JP": "第 1 種ベッセル関数(次数は 0 から 1000000)",
+   "zh-CN": "第一类贝塞尔函数,阶数为 0 到 1000000"
+  },
+  "Fcc_BESSELY": {
+   "en-US": "Bessel function of the second kind, of order 0 to 1000000, for positive X",
+   "es-ES": "Función de Bessel de segunda especie, de orden 0 a 1000000, para X positivo",
+   "fr-FR": "Fonction de Bessel de deuxième espèce, d'ordre 0 à 1000000, pour X positif",
+   "de-DE": "Bessel-Funktion zweiter Art, der Ordnung 0 bis 1000000, für positive X",
+   "ja-JP": "第 2 種ベッセル関数(次数は 0 から 1000000、X は正)",
+   "zh-CN": "第二类贝塞尔函数,阶数为 0 到 1000000,X 为正数"
+  },
+  "Fcc_ZETA": {
+   "en-US": "Riemann zeta function, for X from 1",
+   "es-ES": "Función zeta de Riemann, para X desde 1",
+   "fr-FR": "Fonction zêta de Riemann, pour X à partir de 1",
+   "de-DE": "Riemannsche Zetafunktion, für X ab 1",
+   "ja-JP": "リーマンのゼータ関数(1 以上の X)",
+   "zh-CN": "黎曼 ζ 函数,X 不小于 1"
+  },
+  "Fcc_LAMBERTW": {
+   "en-US": "Principal branch of the Lambert W function: W with W*exp(W) = X, for X from -1/e",
+   "es-ES": "Rama principal de la función W de Lambert: W con W*exp(W) = X, para X desde -1/e",
+   "fr-FR": "Branche principale de la fonction W de Lambert : W avec W*exp(W) = X, pour X à partir de -1/e",
+   "de-DE": "Hauptzweig der Lambertschen W-Funktion: W mit W*exp(W) = X, für X ab -1/e",
+   "ja-JP": "ランベルトの W 関数の主枝。W*exp(W) = X となる W(X は -1/e 以上)",
+   "zh-CN": "朗伯 W 函数的主支:满足 W*exp(W) = X 的 W,X 不小于 -1/e"
   },
   "Fcc_OPEN": {
    "en-US": "File; NULL on failure; modes r (read), w (truncate and write), a (append)",

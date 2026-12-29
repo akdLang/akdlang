@@ -29,7 +29,7 @@ padrao)
     check 'comando oficial e legado' "$(user 'akdlang --version')" "$(user 'akdlangc --version')"
     expected_version=$(dpkg-deb -f /pacote/akdlang.deb Version | sed 's/~/-/; s/+.*//')
     check versao "$(user 'akdlangc --version')" "$(printf '%s\n' "akdLang SE $expected_version" "Standard Edition" "Academic Knowledge Development Language" "Target: x86_64-linux")"
-    check 'Homepage oficial' "$(dpkg-query -W -f '${Homepage}' akdlang)" https://github.com/thiagoalanjs/akdlang
+    check 'Homepage oficial' "$(dpkg-query -W -f '${Homepage}' akdlang)" https://github.com/akdLang/akdlang
     cat > /home/maria/hello.akdl <<'END'
 Int Fcc_MAIN() ::
     Int $VR_A = 20, $VR_B = 22, $VR_TOTAL = $VR_A + $VR_B;

@@ -94,3 +94,23 @@ CT-8552 a CT-8697. [Capturas individuais](ciencia.jsonl), uma linha JSON por cas
 ## Sprint 09 · Sinais, imagens e protótipo C
 
 CT-8698 a CT-8906. [Capturas individuais](sinais.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../sinais.md).
+
+## AKMATH · Funções elementares e hiperbólicas
+
+CT-10263 a CT-10309. [Capturas individuais](akmath-elementar.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-elementar.md).
+
+## AKMATH · Teoria dos números
+
+CT-10310 a CT-10396. [Capturas individuais](akmath-numeros.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-numeros.md).
+
+## Aritmética no código gerado
+
+CT-10397 a CT-10448. [Capturas individuais](codigo-gerado.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../codigo-gerado.md).
+
+## AKMATH · Sequências
+
+CT-10449 a CT-10526. [Capturas individuais](akmath-sequencias.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-sequencias.md).
+
+## AKMATH · Funções especiais
+
+CT-10527 a CT-10565. [Capturas individuais](akmath-especiais.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-especiais.md).

@@ -805,6 +805,15 @@ C306	native Funktionen in NAMESPACE werden noch nicht unterstützt
 R505	Speichergrenze für Objekte überschritten
 R506	Zugriff auf ein Attribut eines Objekts, das NULL ist: %.255s
 R507	Methodenaufruf auf einem NULL-Objekt: %.255s
+R508	Fcc_SIGN akzeptiert kein NaN
+R509	%s erfordert eine Zahl größer als null
+R510	%s: Array kleiner als die %lu Ergebnisse
+R511	Fcc_PRIMES akzeptiert bis zu %d Zahlen pro Aufruf
+R512	Fcc_ISQRT erfordert eine nicht negative Zahl
+R513	Fcc_MODPOW erfordert einen nicht negativen Exponenten und einen Modul größer als null
+R514	Fcc_MODINV erfordert einen Modul größer als 1
+R515	Fcc_MODINV erfordert teilerfremde Zahlen
+R516	%s erfordert eine nicht negative Zahl
 C313	CLASS-Konstruktor erfordert PUBLIC
 C314	OVRD darf Sichtbarkeit nicht einschränken: {0}
 C307	Zugriff auf {0}-Mitglied verweigert: {1}.{2}
@@ -813,3 +822,4 @@ C309	INTF erfordert eine öffentliche Methodensignatur
 C310	NEW akzeptiert keine INTF: {0}
 C311	{0} erfordert eine öffentliche Methode für {1}
 C312	Signatur nicht mit {0} kompatibel
+C315	Verschachtelung über der Grenze von {0} Ebenen

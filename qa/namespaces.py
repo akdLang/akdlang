@@ -48,6 +48,10 @@ def register(case):
     bad('reserved-name','', 'nome de NAMESPACE invalido ou reservado',ns('CLASS',fn('GET',1)))
     bad('global-type-collision','', 'nome de NAMESPACE invalido ou reservado',ns('A',fn('GET',1)),header='DEFINITION A = Int;\n')
     case('NS01','missing-close',source='NAMESPACE STOCK ::\n'+fn('GET',1),compile_error=True,rc=1,err="esperado '::ENSPACE'")
+    # The levels are limited, or a source could exhaust the memory of the compiler.
+    deep=lambda n:'NAMESPACE A ::\n'*n+fn('GET',7)+'::ENSPACE\n'*n
+    ok('depth-limit','Psh >> '+'A::'*256+'Fcc_GET();','7',deep(256))
+    bad('depth-exceeded','', 'aninhamento acima do limite de 256 niveis',deep(257))
     bad('stray-close','', "esperado 'NAMESPACE'",'::ENSPACE\n')
     bad('bad-close','', 'tipo esperado','NAMESPACE STOCK ::\n'+fn('GET',1)+'::ENAMESPACE\n')
     bad('main-in-namespace','', 'Fcc_MAIN nao pode estar em NAMESPACE',ns('A',fn('MAIN',0)))

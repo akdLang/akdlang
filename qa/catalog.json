@@ -5330,6 +5330,493 @@
     "description": "Ângulo do ponto (X, Y) em radianos, de -PI a PI"
   },
   {
+    "name": "Fcc_CBRT",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Raiz cúbica real, também de negativos"
+  },
+  {
+    "name": "Fcc_NROOT",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor",
+      "Int Ordem"
+    ],
+    "description": "Raiz real de ordem 1 ou maior. Negativos só com ordem ímpar"
+  },
+  {
+    "name": "Fcc_LOG2",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Logaritmo base 2"
+  },
+  {
+    "name": "Fcc_LOGBASE",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor",
+      "Double Base"
+    ],
+    "description": "Logaritmo em uma base positiva diferente de 1"
+  },
+  {
+    "name": "Fcc_LOG1P",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Logaritmo natural de 1 + Valor, preciso perto de zero"
+  },
+  {
+    "name": "Fcc_EXPM1",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Exponencial natural menos 1, precisa perto de zero"
+  },
+  {
+    "name": "Fcc_SIGN",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Sinal do valor: -1, 0 ou 1. NaN encerra o programa"
+  },
+  {
+    "name": "Fcc_TRUNC",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Remove a parte fracionária, em direção a zero (Double)"
+  },
+  {
+    "name": "Fcc_FRAC",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Parte fracionária, com o sinal do valor"
+  },
+  {
+    "name": "Fcc_HYPOT",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double A",
+      "Double B"
+    ],
+    "description": "Hipotenusa, sem overflow nem underflow intermediário"
+  },
+  {
+    "name": "Fcc_ISINF",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Informa se o valor é infinito, positivo ou negativo"
+  },
+  {
+    "name": "Fcc_SINH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Seno hiperbólico"
+  },
+  {
+    "name": "Fcc_COSH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Cosseno hiperbólico"
+  },
+  {
+    "name": "Fcc_TANH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Tangente hiperbólica"
+  },
+  {
+    "name": "Fcc_ASINH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Inversa do seno hiperbólico"
+  },
+  {
+    "name": "Fcc_ACOSH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Inversa do cosseno hiperbólico, para valores a partir de 1"
+  },
+  {
+    "name": "Fcc_ATANH",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double Valor"
+    ],
+    "description": "Inversa da tangente hiperbólica, de -1 a 1"
+  },
+  {
+    "name": "Fcc_ISPRIME",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é primo, com prova para todo Int"
+  },
+  {
+    "name": "Fcc_PRIMES",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int Inicio",
+      "Int Fim",
+      "Int[] Primos"
+    ],
+    "description": "Preenche o array com os primos de Inicio a Fim, em ordem. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_NEXTPRIME",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Menor primo maior que N"
+  },
+  {
+    "name": "Fcc_GCD",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int A",
+      "Int B"
+    ],
+    "description": "Máximo divisor comum"
+  },
+  {
+    "name": "Fcc_LCM",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int A",
+      "Int B"
+    ],
+    "description": "Mínimo múltiplo comum. Com zero, dá zero"
+  },
+  {
+    "name": "Fcc_DIVISORS",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N",
+      "Int[] Divisores"
+    ],
+    "description": "Preenche o array com os divisores positivos, em ordem. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_PRIMEFACTORS",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N",
+      "Int[] Fatores"
+    ],
+    "description": "Preenche o array com os fatores primos, em ordem e com repetição. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_TOTIENT",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Quantidade de inteiros de 1 a N primos com N (Euler)"
+  },
+  {
+    "name": "Fcc_ISEVEN",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é par"
+  },
+  {
+    "name": "Fcc_ISODD",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é ímpar"
+  },
+  {
+    "name": "Fcc_ISPERFECT",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é igual à soma dos seus divisores próprios"
+  },
+  {
+    "name": "Fcc_ISPERFECTSQUARE",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N é o quadrado de um inteiro"
+  },
+  {
+    "name": "Fcc_MODPOW",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int Base",
+      "Int Expoente",
+      "Int Modulo"
+    ],
+    "description": "Resto de Base elevada a Expoente, sem overflow. O resultado vai de 0 a Modulo-1"
+  },
+  {
+    "name": "Fcc_MODINV",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N",
+      "Int Modulo"
+    ],
+    "description": "Inverso de N no módulo, de 1 a Modulo-1. Exige números primos entre si"
+  },
+  {
+    "name": "Fcc_ISQRT",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Raiz quadrada inteira, arredondada para baixo"
+  },
+  {
+    "name": "Fcc_FIBONACCI",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Termo N da sequência de Fibonacci, com N de 0 a 92"
+  },
+  {
+    "name": "Fcc_FIBONACCI_RANGE",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int Inicio",
+      "Int Fim",
+      "Int[] Termos"
+    ],
+    "description": "Preenche o array com os termos de Fibonacci de valor entre Inicio e Fim. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_FIBONACCI_TERMS",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int Primeiro",
+      "Int Ultimo",
+      "Int[] Termos"
+    ],
+    "description": "Preenche o array com os termos de Fibonacci do índice Primeiro ao Ultimo. Devolve a quantidade"
+  },
+  {
+    "name": "Fcc_ISFIBONACCI",
+    "lib": "AKMATH",
+    "ret": "Bool",
+    "args": [
+      "Int N"
+    ],
+    "description": "Informa se N pertence à sequência de Fibonacci"
+  },
+  {
+    "name": "Fcc_LUCAS",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Termo N da sequência de Lucas (2, 1, 3, 4...), com N de 0 a 90"
+  },
+  {
+    "name": "Fcc_TRIBONACCI",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Termo N da sequência de Tribonacci (0, 0, 1, 1, 2...), com N de 0 a 74"
+  },
+  {
+    "name": "Fcc_CATALAN",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Número de Catalan de ordem N, de 0 a 35"
+  },
+  {
+    "name": "Fcc_BELL",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Número de partições de um conjunto de N elementos, com N de 0 a 25"
+  },
+  {
+    "name": "Fcc_PELL",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Termo N da sequência de Pell (0, 1, 2, 5...), com N de 0 a 50"
+  },
+  {
+    "name": "Fcc_TRIANGULAR",
+    "lib": "AKMATH",
+    "ret": "Int",
+    "args": [
+      "Int N"
+    ],
+    "description": "Soma dos inteiros de 1 a N, com N de 0 a 4294967295"
+  },
+  {
+    "name": "Fcc_HARMONIC",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Int N"
+    ],
+    "description": "Soma de 1/K para K de 1 a N. Zero dá 0 e negativo dá NaN"
+  },
+  {
+    "name": "Fcc_GAMMA",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Função Gamma. Para inteiros, é o fatorial de X-1"
+  },
+  {
+    "name": "Fcc_LGAMMA",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Logaritmo natural do módulo da função Gamma"
+  },
+  {
+    "name": "Fcc_BETA",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X",
+      "Double Y"
+    ],
+    "description": "Função Beta de números positivos"
+  },
+  {
+    "name": "Fcc_ERF",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Função erro"
+  },
+  {
+    "name": "Fcc_ERFC",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Função erro complementar, 1 - erf(X), precisa também para X grande"
+  },
+  {
+    "name": "Fcc_BESSELJ",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Int Ordem",
+      "Double X"
+    ],
+    "description": "Função de Bessel de primeira espécie, de ordem 0 a 1000000"
+  },
+  {
+    "name": "Fcc_BESSELY",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Int Ordem",
+      "Double X"
+    ],
+    "description": "Função de Bessel de segunda espécie, de ordem 0 a 1000000, para X positivo"
+  },
+  {
+    "name": "Fcc_ZETA",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Função zeta de Riemann, para X a partir de 1"
+  },
+  {
+    "name": "Fcc_LAMBERTW",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Ramo principal da função W de Lambert: W com W*exp(W) = X, para X a partir de -1/e"
+  },
+  {
     "name": "Fcc_SUITE",
     "lib": "AKQUALY",
     "ret": "Qualy",

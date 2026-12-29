@@ -14,7 +14,7 @@ Durante a Alpha, priorizar a conclusão do escopo funcional. Novos testes devem 
 - Obtenha revisão técnica independente da última alteração. O revisor deve avaliar o código, os testes, a precisão, as evidências e a cobertura. Resolva as discussões antes do merge.
 - Não integre um PR com verificação ausente, pendente, cancelada, ignorada ou reprovada. Uma execução anterior não aprova commits posteriores.
 
-A referência inicial é o [commit f1d559d](https://github.com/thiagoalanjs/akdlang/commit/f1d559dfd6da08997be9591f62eabd07331f6bee), com [137 cenários e 2.486 verificações](docs/tests/README.md). A suíte deve crescer com a linguagem. As contagens abaixo são pisos, e a referência para cada PR inclui os casos adicionados depois dessa revisão.
+A referência inicial é o [commit f1d559d](https://github.com/akdLang/akdlang/commit/f1d559dfd6da08997be9591f62eabd07331f6bee), com [137 cenários e 2.486 verificações](docs/tests/README.md). A suíte deve crescer com a linguagem. As contagens abaixo são pisos, e a referência para cada PR inclui os casos adicionados depois dessa revisão.
 
 | Verificações | Piso | Escopo |
 |---|---:|---|
@@ -40,7 +40,7 @@ O projeto tem hoje um responsável e agentes de IA. Cada PR para `develop` ou `m
 2. **Revisão cruzada por IA:** um agente diferente do que escreveu o código revisa a última alteração. O PR registra qual revisão foi feita e o que ela encontrou.
 3. **Aprovação do responsável:** só ele autoriza o merge, por escrito no PR.
 
-**Revisão por IA não é revisão humana independente** e não pode ser apresentada como tal. A exigência de uma revisão humana independente, descrita acima, continua valendo. Quando ela não acontecer, o responsável precisa registrar a exceção no PR, com a revisão autorizada, como no [PR 60](https://github.com/thiagoalanjs/akdlang/pull/60#issuecomment-8045767455).
+**Revisão por IA não é revisão humana independente** e não pode ser apresentada como tal. A exigência de uma revisão humana independente, descrita acima, continua valendo. Quando ela não acontecer, o responsável precisa registrar a exceção no PR, com a revisão autorizada, como no [PR 60](https://github.com/akdLang/akdlang/pull/60#issuecomment-8045767455).
 
 **Situação:** aprovada pelo responsável em 2026-12-24. Vale a partir do PR 69.
 

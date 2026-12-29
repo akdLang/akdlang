@@ -2,7 +2,7 @@
 
 Syntax highlighting, snippets, completion, signature help, hover documentation, go to definition, live diagnostics with quick fixes, and debugging with breakpoints, stepping and local variables, for `.akdl` files.
 
-Install the VSIX matching the compiler release (alpha.2 uses extension 0.9.102). See the [official repository and installation documentation](https://github.com/thiagoalanjs/akdlang/blob/main/docs/en/install.md).
+Install the VSIX matching the compiler release (alpha.2 uses extension 0.9.102). See the [official repository and installation documentation](https://github.com/akdLang/akdlang/blob/main/docs/en/install.md).
 
 It needs the akdLang compiler, `akdlangc`, on Linux x86-64. Install the package `akdlang`, or give its path in the setting `akdlang.compilerPath`.
 
@@ -34,16 +34,18 @@ This setting does not translate source keywords.
 
 On an underlined diagnostic, press **Ctrl+.** and select an akdLang action.
 For example, the extension can correct a missing semicolon, Psh/Scn operator,
-or missing library import. It can also suggest inserting REF into a call.
+or missing library import. It can also suggest inserting REF into a call,
+when the compiler confirms that the argument is then valid.
 For AKD302 (duplicate or reserved function), the underline covers the function
 name, not the opening parenthesis. The explicit rename action changes only
-that declaration; review call sites yourself. If two MAIN-like functions
+that declaration, to a name free in the file and in the modules it imports;
+review call sites yourself. If two MAIN-like functions
 exist but no actual entry point is present, an explicit entry-point action
 may be offered. These semantic actions are not applied automatically.
 The VS Code or Copilot **Fix** action is separate from akdLang Quick Fix.
 
 The compiler only runs in a trusted workspace. Until you trust it, the
-automatic language is English.
+automatic language is English, and run, build and debug are refused.
 
 ## Licence
 

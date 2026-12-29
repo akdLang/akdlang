@@ -1,6 +1,6 @@
 # Libraries
 
-31 libraries, 638 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
+31 libraries, 690 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
 
 - [AKMATH](#akmath): Mathematics
 - [AKFILE](#akfile): Files and folders
@@ -59,6 +59,58 @@ Mathematics. [Contract and limits](../libraries/AKMATH.md) (in Portuguese).
 | `Fcc_ACOS(Double Valor)` | Double | Arc cosine in radians, from 0 to PI |
 | `Fcc_ATAN(Double Valor)` | Double | Arc tangent in radians, from -PI/2 to PI/2 |
 | `Fcc_ATAN2(Double Y, Double X)` | Double | Angle of the point (X, Y) in radians, from -PI to PI |
+| `Fcc_CBRT(Double Valor)` | Double | Real cube root, also of negative numbers |
+| `Fcc_NROOT(Double Valor, Int Ordem)` | Double | Real root of order 1 or greater. Negative numbers only with an odd order |
+| `Fcc_LOG2(Double Valor)` | Double | Base-2 logarithm |
+| `Fcc_LOGBASE(Double Valor, Double Base)` | Double | Logarithm in a positive base other than 1 |
+| `Fcc_LOG1P(Double Valor)` | Double | Natural logarithm of 1 + Valor, accurate near zero |
+| `Fcc_EXPM1(Double Valor)` | Double | Natural exponential minus 1, accurate near zero |
+| `Fcc_SIGN(Double Valor)` | Int | Sign of the value: -1, 0 or 1. NaN stops the program |
+| `Fcc_TRUNC(Double Valor)` | Double | Removes the fractional part, towards zero (Double) |
+| `Fcc_FRAC(Double Valor)` | Double | Fractional part, with the sign of the value |
+| `Fcc_HYPOT(Double A, Double B)` | Double | Hypotenuse, without intermediate overflow or underflow |
+| `Fcc_ISINF(Double Valor)` | Bool | Tells whether the value is infinite, positive or negative |
+| `Fcc_SINH(Double Valor)` | Double | Hyperbolic sine |
+| `Fcc_COSH(Double Valor)` | Double | Hyperbolic cosine |
+| `Fcc_TANH(Double Valor)` | Double | Hyperbolic tangent |
+| `Fcc_ASINH(Double Valor)` | Double | Inverse hyperbolic sine |
+| `Fcc_ACOSH(Double Valor)` | Double | Inverse hyperbolic cosine, for values from 1 |
+| `Fcc_ATANH(Double Valor)` | Double | Inverse hyperbolic tangent, from -1 to 1 |
+| `Fcc_ISPRIME(Int N)` | Bool | Tells whether N is prime, with proof for every Int |
+| `Fcc_PRIMES(Int Inicio, Int Fim, Int[] Primos)` | Int | Fills the array with the primes from Inicio to Fim, in order. Returns the count |
+| `Fcc_NEXTPRIME(Int N)` | Int | Smallest prime greater than N |
+| `Fcc_GCD(Int A, Int B)` | Int | Greatest common divisor |
+| `Fcc_LCM(Int A, Int B)` | Int | Least common multiple. With zero, the result is zero |
+| `Fcc_DIVISORS(Int N, Int[] Divisores)` | Int | Fills the array with the positive divisors, in order. Returns the count |
+| `Fcc_PRIMEFACTORS(Int N, Int[] Fatores)` | Int | Fills the array with the prime factors, in order and with repetition. Returns the count |
+| `Fcc_TOTIENT(Int N)` | Int | Count of integers from 1 to N coprime with N (Euler) |
+| `Fcc_ISEVEN(Int N)` | Bool | Tells whether N is even |
+| `Fcc_ISODD(Int N)` | Bool | Tells whether N is odd |
+| `Fcc_ISPERFECT(Int N)` | Bool | Tells whether N equals the sum of its proper divisors |
+| `Fcc_ISPERFECTSQUARE(Int N)` | Bool | Tells whether N is the square of an integer |
+| `Fcc_MODPOW(Int Base, Int Expoente, Int Modulo)` | Int | Remainder of Base raised to Expoente, without overflow. The result goes from 0 to Modulo-1 |
+| `Fcc_MODINV(Int N, Int Modulo)` | Int | Inverse of N in the modulus, from 1 to Modulo-1. Requires coprime numbers |
+| `Fcc_ISQRT(Int N)` | Int | Integer square root, rounded down |
+| `Fcc_FIBONACCI(Int N)` | Int | Term N of the Fibonacci sequence, with N from 0 to 92 |
+| `Fcc_FIBONACCI_RANGE(Int Inicio, Int Fim, Int[] Termos)` | Int | Fills the array with the Fibonacci terms whose value is from Inicio to Fim. Returns the count |
+| `Fcc_FIBONACCI_TERMS(Int Primeiro, Int Ultimo, Int[] Termos)` | Int | Fills the array with the Fibonacci terms from index Primeiro to Ultimo. Returns the count |
+| `Fcc_ISFIBONACCI(Int N)` | Bool | Tells whether N belongs to the Fibonacci sequence |
+| `Fcc_LUCAS(Int N)` | Int | Term N of the Lucas sequence (2, 1, 3, 4...), with N from 0 to 90 |
+| `Fcc_TRIBONACCI(Int N)` | Int | Term N of the Tribonacci sequence (0, 0, 1, 1, 2...), with N from 0 to 74 |
+| `Fcc_CATALAN(Int N)` | Int | Catalan number of order N, from 0 to 35 |
+| `Fcc_BELL(Int N)` | Int | Number of partitions of a set of N elements, with N from 0 to 25 |
+| `Fcc_PELL(Int N)` | Int | Term N of the Pell sequence (0, 1, 2, 5...), with N from 0 to 50 |
+| `Fcc_TRIANGULAR(Int N)` | Int | Sum of the integers from 1 to N, with N from 0 to 4294967295 |
+| `Fcc_HARMONIC(Int N)` | Double | Sum of 1/K for K from 1 to N. Zero gives 0 and a negative gives NaN |
+| `Fcc_GAMMA(Double X)` | Double | Gamma function. For integers, the factorial of X-1 |
+| `Fcc_LGAMMA(Double X)` | Double | Natural logarithm of the absolute value of the Gamma function |
+| `Fcc_BETA(Double X, Double Y)` | Double | Beta function of positive numbers |
+| `Fcc_ERF(Double X)` | Double | Error function |
+| `Fcc_ERFC(Double X)` | Double | Complementary error function, 1 - erf(X), also accurate for large X |
+| `Fcc_BESSELJ(Int Ordem, Double X)` | Double | Bessel function of the first kind, of order 0 to 1000000 |
+| `Fcc_BESSELY(Int Ordem, Double X)` | Double | Bessel function of the second kind, of order 0 to 1000000, for positive X |
+| `Fcc_ZETA(Double X)` | Double | Riemann zeta function, for X from 1 |
+| `Fcc_LAMBERTW(Double X)` | Double | Principal branch of the Lambert W function: W with W*exp(W) = X, for X from -1/e |
 
 ## AKFILE
 
