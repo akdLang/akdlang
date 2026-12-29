@@ -15,6 +15,7 @@ const {activate}=require(path.join(installed,'extension.js'));
 const {languages}=require(path.join(installed,'textos.js'));
 const table=require(path.join(installed,'textos.json')).texts;
 const {validate}=require(path.join(installed,'diagnostics.js'));
+const {programFunctions}=require(path.join(installed,'intellisense.js'));
 const oldHome=process.env.XDG_CONFIG_HOME;
 process.env.XDG_CONFIG_HOME=root;
 const noop=()=>({dispose(){}});
@@ -95,6 +96,42 @@ const apply=action=>source.slice(0,doc.offsetAt(action.edit.range.start))+action
  const rename=actionList();assert.equal(rename.length,1);assert.equal(rename[0].edit.replacement,'Fcc_F_3');
  assert.equal((await validate(compiler,apply(rename[0]),uri.fsPath)).error,null);
  console.log('PASS: duplicate rename avoids existing identities');
+ // The name is the one of the declaration, not one inside a comment.
+ for(const [between,name] of [[' // Fcc_G\n ','Fcc_F'],[' /* Fcc_G */ ','Fcc_F'],[' // "Fcc_G\n','Fcc_F']]){
+  setSource('Int Fcc_F() :: ret 1; ::EFcc\nInt Fcc_F'+between+'() :: ret 1; ::EFcc\nInt Fcc_MAIN() :: ret 0; ::EFcc\n');
+  await wait(()=>items[0]?.code==='AKD302');
+  assert.equal(doc.offsetAt(items[0].range.start),source.lastIndexOf(name+between));
+  assert.equal(doc.offsetAt(items[0].range.end)-doc.offsetAt(items[0].range.start),name.length);
+  const [fix]=actionList();assert.equal(fix.edit.replacement,'Fcc_F_2');
+  assert.equal((await validate(compiler,apply(fix),uri.fsPath)).error,null);
+ }
+ console.log('PASS: duplicate name followed by a comment');
+ // The names of all the modules of the program, also through another module
+ // and with a cycle, which the compiler reports by itself.
+ fs.writeFileSync(path.join(root,'mod.akdl'),'IMPORT "lib/fim.akdl";\nInt Fcc_F_2() :: ret 2; ::EFcc\n');
+ fs.mkdirSync(path.join(root,'lib'));
+ fs.writeFileSync(path.join(root,'lib/fim.akdl'),'Int Fcc_F_3() :: ret 3; ::EFcc\n');
+ setSource('IMPORT "mod.akdl";\nInt Fcc_F() :: ret 1; ::EFcc\nInt Fcc_F() :: ret 2; ::EFcc\nInt Fcc_MAIN() :: ret 0; ::EFcc\n');
+ await wait(()=>items[0]?.code==='AKD302');
+ const free=actionList()[0];assert.equal(free.edit.replacement,'Fcc_F_4');
+ assert.equal((await validate(compiler,apply(free),uri.fsPath)).error,null);
+ fs.writeFileSync(path.join(root,'lib/fim.akdl'),'IMPORT "../mod.akdl";\nIMPORT "ausente.akdl";\nIMPORT "..";\n');
+ assert.deepEqual([...programFunctions(source,uri.fsPath)].sort(),['Fcc_F','Fcc_F_2','Fcc_MAIN']);
+ console.log('PASS: duplicate rename avoids the names of imported modules');
+ // REF is offered only where the argument is then valid.
+ const call=(argument,rest='')=>'STRUCT PAR ::\n Int $VR_N;\n::ESTRUCT\nVoid Fcc_F(REF Int $VR_A) :: ::EFcc\nVoid Fcc_G(REF Int $VR_A, REF Int $VR_B) :: ::EFcc\nInt Fcc_MAIN() ::\n Int $VR_X; Double $VR_D; CONST Int $VR_C=1; Int $VR_V[3]; PAR $VR_P;\n '+(argument.startsWith('Fcc_G')?argument:'Fcc_F('+argument+')')+';\n'+rest+' ret 0;\n::EFcc\n';
+ for(const [argument,offered] of [['$VR_X',1],['$VR_V[$VR_X+1]',1],['$VR_P.$VR_N',1],['$VR_X /* , + */ ',1],['Fcc_G($VR_X, $VR_X)',1],
+  ['$VR_X+1',0],['$VR_C',0],['$VR_D',0],['$VR_NADA',0],['$VR_V',0]]){
+  setSource(call(argument));
+  await wait(()=>items[0]?.code==='AKD315');
+  assert.equal(actionList().length,offered,argument);
+ }
+ setSource(call('$VR_X',' Psh >> $VR_NADA;\n')); // another error stays
+ await wait(()=>items.length===2);assert.equal(actionList().length,1);
+ setSource(call('Fcc_G($VR_X, $VR_X)'));await wait(()=>items[0]?.code==='AKD315');
+ setSource(apply(actionList()[0]));await wait(()=>items[0]?.code==='AKD315');
+ assert.equal((await validate(compiler,apply(actionList()[0]),uri.fsPath)).error,null);
+ console.log('PASS: REF Quick Fix only where it is enough');
  // A folder with its own program at the relative path of the settings.
  const tool=path.join(root,'tools/akdlangc'),ran=path.join(root,'ran');
  fs.mkdirSync(path.dirname(tool));
@@ -102,20 +139,33 @@ const apply=action=>source.slice(0,doc.offsetAt(action.edit.range.start))+action
  const focused=event(),switched=event(),changed=event(),granted=event();
  const workspace={...mock.workspace,isTrusted:false,onDidChangeConfiguration:changed.on,onDidGrantWorkspaceTrust:granted.on,
   getConfiguration:()=>({get:(key,fallback)=>key==='compilerPath'?'tools/akdlangc':key==='language'?'auto':fallback})};
- const second={subscriptions:[]};
- const folder=activate(second,{...mock,workspace,window:{...mock.window,onDidChangeActiveTextEditor:switched.on,onDidChangeWindowState:focused.on}});
+ const window={...mock.window,onDidChangeActiveTextEditor:switched.on,onDidChangeWindowState:focused.on,showErrorMessage:text=>{errors.push(text);}};
+ const tasks=[],errors=[],second={subscriptions:[]};
+ const run={TaskScope:{Workspace:1},Task:class{constructor(...a){this.program=a[4].program;}},ProcessExecution:class{constructor(program){this.program=program;}},tasks:{executeTask:async x=>{tasks.push(x);}}};
+ const folder=activate(second,{...mock,...run,workspace,window});
  try{
   assert.equal(await folder.language(),'en-US');
   for(const again of [()=>focused.fire({focused:true}),()=>switched.fire(mock.window.activeTextEditor),()=>changed.fire({affectsConfiguration:()=>true})]){
    again();assert.equal(await folder.language(),'en-US');
   }
+  for(const name of ['akdlang.run','akdlang.build'])await commands.get(name)();
+  assert.equal(tasks.length,0);
+  assert.deepEqual(errors,Array(2).fill(table['Executar e compilar requer workspace confiável.']['en-US']));
   await new Promise(r=>setTimeout(r,1200)); // longer than the delay of the diagnostics
   assert.ok(!fs.existsSync(ran),'ran a program of an untrusted folder');
   workspace.isTrusted=true;granted.fire();
   assert.equal(await folder.language(),'ja-JP');
   assert.match(fs.readFileSync(ran,'utf8'),/^config get language$/m);
+  for(const name of ['akdlang.run','akdlang.build'])await commands.get(name)();
+  assert.deepEqual(tasks.map(x=>x.program),[tool,tool]);
+  assert.equal(errors.length,2);
+  // Another panel in front, or none, keeps the language of the compiler.
+  for(const editor of [undefined,{document:{languageId:'json',uri:{scheme:'untitled',fsPath:'x'}}}]){
+   window.activeTextEditor=editor;switched.fire(editor);assert.equal(await folder.language(),'ja-JP');
+  }
  }finally{for(const sub of second.subscriptions)sub?.dispose?.();}
  console.log('PASS: untrusted folder runs nothing until trust is granted');
+ console.log('PASS: language stays without an akdLang file in front');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{
  for(const sub of context.subscriptions)sub?.dispose?.();
  if(oldHome===undefined)delete process.env.XDG_CONFIG_HOME;else process.env.XDG_CONFIG_HOME=oldHome;

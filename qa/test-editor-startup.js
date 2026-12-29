@@ -72,14 +72,20 @@ try{
  check('blank source offers executable templates first',()=>{
   for(const text of ['', '   ', '\n\t']){
    const items=complete(text);
-   assert.deepEqual(items.map(x=>x.label),['main: executable program','hello: Hello World']);
-   assert.ok(items.every(x=>x.kind===vscode.CompletionItemKind.Snippet&&x.insertText instanceof vscode.SnippetString));
+   const first=[...items].sort((a,b)=>(a.sortText??a.label)<(b.sortText??b.label)?-1:1).slice(0,2);
+   assert.deepEqual(first.map(x=>x.label),['main: executable program','hello: Hello World']);
+   assert.ok(first.every(x=>x.kind===vscode.CompletionItemKind.Snippet&&x.insertText instanceof vscode.SnippetString));
    assert.deepEqual(items[0].range.start,items[0].range.end);
   }
+ });
+ check('blank source keeps the ordinary completions',()=>{
+  for(const text of ['','\n\t'])
+   for(const label of ['CALL_LIB','IMPORT','CLASS','NAMESPACE','Int','Void'])assert.ok(complete(text).some(x=>x.label===label),label);
  });
  check('partial main signature replaces precisely the typed text',()=>{
   const text='  Int Fcc_M';
   const [item]=complete(text);
+  assert.equal(complete(text).length,1);
   assert.equal(item.label,'main: executable program');
   assert.deepEqual(item.range.start,{line:0,character:2});
   assert.deepEqual(item.range.end,{line:0,character:text.length});

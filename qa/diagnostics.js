@@ -4,6 +4,7 @@ const os = require('os');
 const path = require('path');
 const {execFile} = require('child_process');
 const {say,environment,language}=require('./textos');
+const {mask,programFunctions}=require('./intellisense');
 const libraries=[...new Set(require('./catalog.json').map(x=>x.lib))];
 
 function parseError(stderr) {
@@ -77,11 +78,11 @@ function declarationDiagnostic(text,d) {
     if(d.file||d.message!=='funcao duplicada ou reservada'||d.token!=='(')return d;
     const span=sourceOffsets(text,d);
     if(!span)return d;
-    const match=text.slice(0,span[0]).match(/\b(Fcc_[A-Za-z0-9_]+)\s*$/);
+    const match=mask(text.slice(0,span[0])).match(/\b(Fcc_[A-Za-z0-9_]+)\s*$/);
     if(!match)return d;
     return {...d,token:match[1],offset:Buffer.byteLength(text.slice(0,match.index),'utf8'),length:Buffer.byteLength(match[1],'utf8')};
 }
-function suggestedFix(text,d) {
+function suggestedFix(text,d,file) {
     d=declarationDiagnostic(text,d);
     if(d.file)return null; // the correction belongs to the other file
     const span=sourceOffsets(text,d); if(!span)return null;
@@ -89,7 +90,7 @@ function suggestedFix(text,d) {
     if(d.message==='funcao duplicada ou reservada'&&/^Fcc_[A-Za-z0-9_]+$/.test(actual)){
         // Do not guess which call sites belong to a duplicate. The explicit
         // action edits only this declaration and is not a preferred fix.
-        const names=new Set(text.match(/\bFcc_[A-Za-z0-9_]+\b/g)||[]);
+        const names=programFunctions(text,file);
         let n=2, replacement=actual+'_'+n;
         while(names.has(replacement))replacement=actual+'_'+(++n);
         const fix={start,end,replacement,title:say('Renomear apenas esta declaracao para {0}',replacement),preferred:false};
@@ -102,7 +103,7 @@ function suggestedFix(text,d) {
         return fix;
     }
     if(d.message==='parametro REF exige REF tambem na chamada'&&/^\$VR_[A-Za-z0-9_]+$/.test(actual))
-        return {start,end:start,replacement:'REF ',title:say('Inserir REF no argumento'),preferred:false};
+        return {start,end:start,replacement:'REF ',title:say('Inserir REF no argumento'),preferred:false,argument:true};
     if(d.message==="esperado ';'"&&start===end)return {start,end,replacement:';',title:say('Inserir ponto e virgula')};
     if(d.message.startsWith('caractere nao reconhecido')&&actual===':'&&/^E(?:Fcc|IF|FOR|WHILE|DO|CASE|SWITCH|ENUM|STRUCT|CLASS)\b/.test(text.slice(end)))return {start,end,replacement:'::',title:say('Corrigir delimitador para ::')};
     if(d.message==="esperado '>>'"&&actual==='>')return {start,end,replacement:'>>',title:say('Corrigir operador Psh >>')};
@@ -113,6 +114,20 @@ function suggestedFix(text,d) {
     if(module)return {start:top,end:top,replacement:`${module[1]?'IMPORT_LIB':'IMPORT'} "${module[2]}";${eol}`,title:say('Importar {0}',module[2])};
     if(lib&&!new RegExp('^\\s*CALL_LIB\\s+'+lib[1]+'\\s*;','m').test(text))return {start:top,end:top,replacement:'CALL_LIB '+lib[1]+';'+eol,title:say('Importar {0}',lib[1])};
     return null;
+}
+// REF is not enough for an expression, a CONST, another type or an unknown name.
+// The compiler tells: with the correction, the argument must have no error.
+async function resolves(compiler,text,file,fix){
+    const fixed=text.slice(0,fix.start)+fix.replacement+text.slice(fix.end),clean=mask(fixed);
+    let end=fix.start,depth=0;
+    for(;end<clean.length;end++){
+        const c=clean[end];
+        if('([{'.includes(c))depth++;
+        else if(')]}'.includes(c)){if(!depth--)break;}
+        else if(c===';'||c===','&&!depth)break;
+    }
+    const {error,diagnostics}=await validate(compiler,fixed,file);
+    return (!error||diagnostics.length>0)&&!diagnostics.some(d=>{const span=!d.file&&sourceOffsets(fixed,d);return span&&span[0]>=fix.start&&span[0]<end;});
 }
 function invoke(compiler,args,dir,input){return new Promise(resolve=>{const child=execFile(compiler,args,{cwd:dir,env:language()==='C'?process.env:environment(),timeout:5000,maxBuffer:256*1024},(error,stdout,stderr)=>resolve({error,stdout,stderr,diagnostic:parseError(stderr),diagnostics:parseAll(stderr)}));child.stdin.on('error',()=>{});child.stdin.end(input||'');});}
 const old=result=>result.error&&result.error.code===2&&/Uso: (?:akdlangc|akadec)/.test(result.stderr);
@@ -173,7 +188,10 @@ function register(vscode, context, locateCompiler) {
                     const item=new vscode.Diagnostic(range,`${info.category}: ${message}\n${location}${place}${found}\n${say('Como corrigir: {0}',info.hint)}`,vscode.DiagnosticSeverity.Error);
                     item.source='akdLang';item.code=info.code;
                     if(d.file&&vscode.DiagnosticRelatedInformation)item.relatedInformation=[new vscode.DiagnosticRelatedInformation(new vscode.Location(vscode.Uri.file(d.file),new vscode.Position(d.line,0)),message)];
-                    const fix=suggestedFix(text,d);if(fix)fixes.set(item,{...fix,version:doc.version});
+                    let fix=suggestedFix(text,d,doc.uri.fsPath);
+                    if(fix?.argument&&!await resolves(compiler,text,doc.uri.fsPath,fix))fix=null;
+                    if(!current())return;
+                    if(fix)fixes.set(item,{...fix,version:doc.version});
                     // Store current fix by diagnostic code/range too: VS Code can clone diagnostic objects.
                     state.items.push({fix,code:info.code,range});items.push(item);
                     output.appendLine(`${doc.uri.fsPath}:${range.start.line+1}:${range.start.character+1} [${info.code}] ${message}`);

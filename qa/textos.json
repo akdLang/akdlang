@@ -959,6 +959,16 @@
    "de-DE": "Fcc_MAIN als Einstiegspunkt verwenden",
    "ja-JP": "Fcc_MAIN をエントリーポイントにする",
    "zh-CN": "使用 Fcc_MAIN 作为入口点"
+  },
+  "Executar e compilar requer workspace confiável.": {
+   "id": "E097",
+   "en-US": "Running and building require a trusted workspace.",
+   "pt-BR": "Executar e compilar requerem uma área de trabalho confiável.",
+   "es-ES": "Ejecutar y compilar requieren un área de trabajo de confianza.",
+   "fr-FR": "L'exécution et la compilation exigent un espace de travail approuvé.",
+   "de-DE": "Ausführen und Kompilieren erfordern einen vertrauenswürdigen Arbeitsbereich.",
+   "ja-JP": "実行とビルドには信頼されたワークスペースが必要です。",
+   "zh-CN": "运行和编译需要受信任的工作区。"
   }
  },
  "functions": {
