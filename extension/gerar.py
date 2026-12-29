@@ -23,7 +23,7 @@ out.mkdir(parents=True, exist_ok=True)
 for name in ['extension.js', 'language-configuration.json', 'README.md', 'akade-alpha.png', 'akade-file.png']:
     shutil.copy(HERE/name, out/name)
 shutil.copy(ROOT/'LICENSE', out/'LICENSE')
-for name in ['debugger.js', 'diagnostics.js', 'intellisense.js', 'textos.js', 'textos.json', 'catalog.json', 'snippets/akdlang.json']:
+for name in ['debugger.js', 'diagnostics.js', 'intellisense.js', 'textos.js', 'textos.json', 'catalog.json', 'snippets/akdlang.json', 'snippets/startup.json']:
     shutil.copy(QA/name, out/name)
 for i, (code, suffix) in enumerate(CODES.items()):
     (out/f'package.nls{suffix}.json').write_text(json.dumps({k: v[i] for k, v in LABELS.items()}, ensure_ascii=False, indent=2)+'\n')
@@ -42,7 +42,7 @@ package = {
     'contributes': {
         'languages': [{'id': 'akdlang', 'aliases': ['akdLang'], 'extensions': ['.akdl'], 'icon': {'light': './akade-file.png', 'dark': './akade-file.png'}, 'configuration': './language-configuration.json'}],
         'grammars': [{'language': 'akdlang', 'scopeName': 'source.akdlang', 'path': './syntaxes/akdlang.tmLanguage.json'}],
-        'snippets': [{'language': 'akdlang', 'path': './snippets/akdlang.json'}],
+        'snippets': [{'language': 'akdlang', 'path': './snippets/'+name} for name in ['akdlang.json', 'startup.json']],
         'breakpoints': [{'language': 'akdlang'}],
         'commands': [command('run', '$(play)'), command('build'), command('debug', '$(debug-alt)'), command('debugInput'), command('selectLanguage')],
         'menus': {'editor/title/run': [{'command': 'akdlang.'+x, 'when': 'editorLangId == akdlang', 'group': f'navigation@{i}'} for i, x in enumerate(['run', 'debug'], 1)],
@@ -88,10 +88,10 @@ grammar = {'$schema': 'https://raw.githubusercontent.com/martinring/tmlanguage/m
     rule('string.quoted.single', r"'(?:\\.|[^'\\\n])+'"),
     rule('keyword.control.block', rf'::(?:{either(ends)})\b'),
     rule('keyword.control.import', rf'\b(?:{either(modules)})\b'),
+    rule('storage.type', rf'\b(?:{either(types)})\b'),
     rule('keyword.control', rf'\b(?:{either(control)})\b'),
     rule('storage.modifier', rf'\b(?:{either(storage)})\b'),
     rule('support.function.io', r'\b(?:Psh|Scn)\b'),
-    rule('storage.type', rf'\b(?:{either(types)})\b'),
     rule('constant.language', rf'\b(?:{either(constants)})\b'),
     {'match': r'\b([A-Z]\w*)\s+(Fcc_\w+)(?=\s*\([^)]*\)\s*::)', 'captures': {'1': {'name': 'storage.type.akdlang'}, '2': {'name': 'entity.name.function.akdlang'}}},
     rule('support.function', r'\bFcc_\w+'),
@@ -106,3 +106,4 @@ grammar = {'$schema': 'https://raw.githubusercontent.com/martinring/tmlanguage/m
 ]}
 (out/'syntaxes/akdlang.tmLanguage.json').write_text(json.dumps(grammar, ensure_ascii=False, indent=2)+'\n')
 print(f'extensao {number} em {out}: {len(words)} palavras, {len(types)} tipos')
+

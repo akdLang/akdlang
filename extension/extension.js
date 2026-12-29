@@ -23,8 +23,8 @@ function activate(context,vscode=require('vscode')){
  const compiler=uri=>locateCompiler(uri?.fsPath,uri&&vscode.workspace.getWorkspaceFolder(uri)?.uri.fsPath,settings(uri).get('compilerPath',''));
  const status=vscode.window.createStatusBarItem?.(vscode.StatusBarAlignment.Right,90);
  function show(){
-  const [,flag,name]=textos.languages.find(l=>l[0]===textos.language());
   if(!status)return;
+  const [,flag,name]=textos.languages.find(l=>l[0]===textos.language())||textos.languages[0];
   status.text=`${flag} akdLang`;
   status.tooltip=`${say('Idioma da akdLang')}: ${name}`;
   status.command='akdlang.selectLanguage';
@@ -32,18 +32,26 @@ function activate(context,vscode=require('vscode')){
  }
  // The choice of the editor, then the one stored by "akdlangc config", then
  // English. The language of the system is never used.
+ let generation=0, refreshDiagnostics=()=>{};
  async function chooseLanguage(){
+  const request=++generation;
   let code=settings().get('language','auto');
   if(!textos.languages.some(l=>l[0]===code)){
    code='en-US';
-   try{
-    const program=await compiler();
+   // A relative path of the compiler is a file of the folder. Nothing of a
+   // folder runs before the user trusts it, not even to ask the language.
+   if(vscode.workspace.isTrusted)try{
+    const uri=vscode.window.activeTextEditor?.document.uri;
+    const program=await compiler(uri);
     const env={...process.env};delete env.AKDLANG_LANG;
     const answer=await new Promise((yes,no)=>execFile(program,['config','get','language'],{timeout:3000,env},(e,out)=>e?no(e):yes(out.trim())));
     if(textos.languages.some(l=>l[0]===answer))code=answer;
    }catch(_){/* no compiler yet: English */}
   }
+  if(request!==generation)return;
+  const changed=textos.language()!==code;
   textos.setLanguage(code);show();
+  if(changed)refreshDiagnostics();
  }
  async function selectLanguage(){
   const auto={label:say('O mesmo do compilador'),code:'auto'};
@@ -52,6 +60,7 @@ function activate(context,vscode=require('vscode')){
   if(chosen)await settings().update('language',chosen.code,vscode.ConfigurationTarget.Global);
  }
  async function inTerminal(words){
+  await ready;
   const doc=vscode.window.activeTextEditor?.document;
   if(!doc||doc.languageId!=='akdlang'||doc.uri.scheme!=='file')return vscode.window.showErrorMessage(say('Abra um arquivo .akdl salvo.'));
   if(doc.isDirty&&!(await doc.save()))return vscode.window.showErrorMessage(say('Não foi possível salvar o fonte.'));
@@ -66,12 +75,14 @@ function activate(context,vscode=require('vscode')){
   vscode.commands.registerCommand('akdlang.selectLanguage',selectLanguage),
   vscode.commands.registerCommand('akdlang.run',()=>inTerminal(file=>['exec',file])),
   vscode.commands.registerCommand('akdlang.build',()=>inTerminal(file=>[file,'-o',file.replace(/\.akdl$/,'')])),
-  vscode.window.onDidChangeActiveTextEditor(show),
+  vscode.window.onDidChangeActiveTextEditor(()=>{show();if(settings().get('language','auto')==='auto')ready=chooseLanguage();}),
+  ...(vscode.window.onDidChangeWindowState?[vscode.window.onDidChangeWindowState(state=>{if(state.focused&&settings().get('language','auto')==='auto')ready=chooseLanguage();})]:[]),
   vscode.workspace.onDidChangeConfiguration(e=>{if(e.affectsConfiguration('akdlang.language')||e.affectsConfiguration('akdlang.compilerPath'))ready=chooseLanguage();}),
+  vscode.workspace.onDidGrantWorkspaceTrust(()=>{ready=chooseLanguage();}),
   ...(status?[status]:[]));
  let ready=chooseLanguage();
  const located=async(...a)=>{await ready;return locateCompiler(...a);};
- diagnostics.register(vscode,context,located);
+ refreshDiagnostics=diagnostics.register(vscode,context,located);
  intellisense.register(vscode,context);
  debug.register(vscode,context,located);
  return {language:async()=>{await ready;return textos.language();}};
