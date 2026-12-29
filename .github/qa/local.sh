@@ -8,8 +8,8 @@ test ! -e "$out" || { echo "Output already exists: $out" >&2; exit 2; }
 mongo=$(awk '/MONGO: mongo@sha256:/{print $2}' .github/workflows/qualidade.yml)
 test -n "$mongo"
 docker build --build-arg MONGO="$mongo" -t akd-qa .github/qa
-id=$(docker create --network none -v "$PWD:/src:ro" akd-qa \
-  bash .github/qa/executar.sh "$base" /evidence/run)
+id=$(docker create -w /src --network none -v "$PWD:/src:ro" akd-qa \
+  bash -c 'mongod --version && exec bash .github/qa/executar.sh "$1" /evidence/run' local "$base")
 trap 'docker rm -f "$id" >/dev/null' EXIT
 status=0
 docker start -a "$id" || status=$?
