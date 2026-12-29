@@ -114,7 +114,7 @@ jobs:
               assert archive.testzip() is None
               manifest = json.loads(archive.read("extension/package.json"))
               assert pathlib.Path(sys.argv[1]).name == "akdlang-" + manifest["version"] + ".vsix"
-              assert manifest["repository"]["url"] == "https://github.com/thiagoalanjs/akdlang.git"
+              assert manifest["repository"]["url"] == "https://github.com/akdLang/akdlang.git"
               assert manifest["contributes"]["languages"][0]["extensions"] == [".akdl"]
           PY
           cd "$candidate"

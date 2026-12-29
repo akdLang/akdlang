@@ -2,7 +2,7 @@
 
 | Canal | Situação |
 |---|---|
-| GitHub Releases | [v1.0.0-alpha.1](https://github.com/thiagoalanjs/akdlang/releases/tag/v1.0.0-alpha.1), publicada pelo responsável em 2026-12-24 como pré-lançamento. O repositório é privado, e só quem tem acesso a ele consegue baixar |
+| GitHub Releases | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1), publicada pelo responsável em 2026-12-24 como pré-lançamento. O repositório é privado, e só quem tem acesso a ele consegue baixar |
 | Candidata alpha.2 | Em homologação; notas de versão em [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md) e artefato de instalação no CI, ainda sem tag publicada |
 | PPA | **Não publicado.** Os passos estão prontos |
 
@@ -62,7 +62,7 @@ Uma versão enviada não pode ser substituída. Para corrigir, aumente a versão
 
 ## Artefato de homologação (GitHub Actions)
 
-O job de pacote constrói o `.deb`, testa em contêineres Ubuntu 24.04 limpos e empacota a extensão correspondente. Na execução aprovada, baixe o artefato `release-candidate-<sha>-<tentativa>` em [Actions](https://github.com/thiagoalanjs/akdlang/actions). Ele contém o `.deb`, o `.vsix`, `SHA256SUMS` e `SOURCE_COMMIT` (revisão de integração testada). Confira o manifesto antes de instalar em uma máquina limpa. O artefato não é uma publicação oficial nem uma assinatura digital.
+O job de pacote constrói o `.deb`, testa em contêineres Ubuntu 24.04 limpos e empacota a extensão correspondente. Na execução aprovada, baixe o artefato `release-candidate-<sha>-<tentativa>` em [Actions](https://github.com/akdLang/akdlang/actions). Ele contém o `.deb`, o `.vsix`, `SHA256SUMS` e `SOURCE_COMMIT` (revisão de integração testada). Confira o manifesto antes de instalar em uma máquina limpa. O artefato não é uma publicação oficial nem uma assinatura digital.
 
 ## GitHub Releases
 
