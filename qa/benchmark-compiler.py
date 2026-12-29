@@ -45,7 +45,8 @@ with tempfile.TemporaryDirectory() as folder:
     for size in (100, 1000, 5000, 10000):
         source.write_text('Int Fcc_MAIN() ::\n Int $VR_A = 0;\n' +
                           ' $VR_A = $VR_A + 1;\n'*size + ' ret 0;\n::EFcc\n')
-        for mode, command in [('check', ['--check', source]), ('build', [source, '-o', output])]:
+        for mode, command in [('check', ['--check', source]), ('check-all', ['--check-all', source]),
+                              ('build', [source, '-o', output])]:
             results.append(dict(mode=mode, size=size, **compare(builds, command, options.limit)))
 print(json.dumps(dict(limit_pct=options.limit, results=results), indent=2))
 if options.fail and any(row['alert'] for row in results):

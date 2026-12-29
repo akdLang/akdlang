@@ -86,7 +86,7 @@ benchmark() {
   python3 - "$out/benchmark.json" <<'PYBENCH'
 import json, sys
 rows = json.load(open(sys.argv[1]))["results"]
-if len(rows) != 8:
+if len(rows) != 12:
     raise SystemExit("Incomplete benchmark")
 for row in rows:
     print("{mode} {size} {change_pct:+.2f}%".format(**row))

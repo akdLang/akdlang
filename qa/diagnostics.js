@@ -134,34 +134,38 @@ async function resolves(compiler,text,file,fix){
         return span[0]<end||!/^esperado '[,)]'/.test(d.message);
     });
 }
-function invoke(compiler,args,dir,input){return new Promise(resolve=>{const child=execFile(compiler,args,{cwd:dir,env:language()==='C'?process.env:environment(),timeout:5000,maxBuffer:256*1024},(error,stdout,stderr)=>resolve({error,stdout,stderr,diagnostic:parseError(stderr),diagnostics:parseAll(stderr)}));child.stdin.on('error',()=>{});child.stdin.end(input||'');});}
+function invoke(compiler,args,dir,input,signal){return new Promise(resolve=>{const child=execFile(compiler,args,{cwd:dir,env:language()==='C'?process.env:environment(),timeout:5000,maxBuffer:256*1024,signal},(error,stdout,stderr)=>resolve({error,stdout,stderr,diagnostic:parseError(stderr),diagnostics:parseAll(stderr)}));child.stdin.on('error',()=>{});child.stdin.end(input||'');});}
 const old=result=>result.error&&result.error.code===2&&/Uso: (?:akdlangc|akadec)/.test(result.stderr);
 // With the path of the file, the compiler reads the text from stdin and finds
 // its imports beside the real file. An older compiler needs a copy.
-async function validate(compiler, text, file) {
+// signal stops the compiler when the text has changed.
+async function validate(compiler, text, file, signal) {
     if(file){
-        const result=await invoke(compiler,['--check-editor',file],path.dirname(file),text);
+        const result=await invoke(compiler,['--check-editor',file],path.dirname(file),text,signal);
         if(!old(result))return result;
     }
     const dir = await fs.mkdtemp(path.join(os.tmpdir(),'akdlang-check-'));
     try {
         const source = path.join(dir,'check.akdl');
         await fs.writeFile(source,text,'utf8');
-        let result=await invoke(compiler,['--check-all',source],dir);
-        if(old(result)) result=await invoke(compiler,['--check',source],dir);
-        if(old(result)) result=await invoke(compiler,[source,'-o',path.join(dir,'check.bin')],dir);
+        let result=await invoke(compiler,['--check-all',source],dir,'',signal);
+        if(old(result)) result=await invoke(compiler,['--check',source],dir,'',signal);
+        if(old(result)) result=await invoke(compiler,[source,'-o',path.join(dir,'check.bin')],dir,'',signal);
         return result;
     } finally { await fs.rm(dir,{recursive:true,force:true}); }
 }
+// Long enough to skip most keys of a word. The check itself takes a few ms.
+const DELAY=250;
 function register(vscode, context, locateCompiler) {
     const collection = vscode.languages.createDiagnosticCollection('akdlang');
     const output = vscode.window.createOutputChannel('akdLang Diagnostics');
     const states = new Map(); const fixes=new WeakMap();
     let disposed = false;
     const eligible = doc => doc.languageId==='akdlang' && doc.uri.scheme==='file' && vscode.workspace.isTrusted && process.platform==='linux' && process.arch==='x64' && vscode.workspace.getConfiguration('akdlang',doc.uri).get('liveDiagnostics',true);
+    function stop(state){clearTimeout(state.timer);state.running.abort();}
     function clear(doc) {
         const key=doc.uri.toString(); const old=states.get(key);
-        if(old) clearTimeout(old.timer);
+        if(old) stop(old);
         states.delete(key); collection.delete(doc.uri);
     }
     function infrastructure(doc,message){const item=new vscode.Diagnostic(new vscode.Range(0,0,0,0),say('Validacao indisponivel: {0}\nConsulte Output > akdLang Diagnostics.',message),vscode.DiagnosticSeverity.Warning);item.source='akdLang';item.code='AKD900';collection.set(doc.uri,[item]);}
@@ -169,7 +173,7 @@ function register(vscode, context, locateCompiler) {
         clear(doc);
         if(disposed || !eligible(doc) || !doc.getText().trim()) return;
         const key=doc.uri.toString();
-        const state={version:doc.version}; states.set(key,state);
+        const state={version:doc.version,running:new AbortController()}; states.set(key,state);
         const current=()=>!disposed && states.get(key)===state && doc.version===state.version && eligible(doc);
         state.timer=setTimeout(async()=>{
             try {
@@ -178,7 +182,7 @@ function register(vscode, context, locateCompiler) {
                 const config=vscode.workspace.getConfiguration('akdlang',doc.uri).get('compilerPath','');
                 const compiler=await locateCompiler(doc.uri.fsPath,folder && folder.uri.fsPath,config);
                 if(!current()) return;
-                const text=doc.getText(), result=await validate(compiler,text,doc.uri.fsPath);
+                const text=doc.getText(), result=await validate(compiler,text,doc.uri.fsPath,state.running.signal);
                 if(!current()) return;
                 const ds=result.diagnostics||[];
                 if(ds.length && result.error && result.error.code===1) {
@@ -205,7 +209,7 @@ function register(vscode, context, locateCompiler) {
             } catch(error) {
                 if(current()){output.appendLine(doc.uri.fsPath+': '+error.message);infrastructure(doc,error.message);}
             }
-        },550);
+        },DELAY);
     }
     // Only the correction of REF needs the compiler again, so it waits for the
     // request of the user and never delays the diagnostics.
@@ -219,7 +223,7 @@ function register(vscode, context, locateCompiler) {
         ...(vscode.workspace.onDidSaveTextDocument?[vscode.workspace.onDidSaveTextDocument(doc=>{if(doc.languageId==='akdlang')vscode.workspace.textDocuments.filter(other=>other!==doc).forEach(schedule);})]:[]),
         vscode.workspace.onDidChangeConfiguration(event=>{if(event.affectsConfiguration('akdlang')) refresh();}),
         vscode.workspace.onDidGrantWorkspaceTrust(refresh),
-        {dispose(){disposed=true; for(const state of states.values()) clearTimeout(state.timer); states.clear();}}
+        {dispose(){disposed=true; for(const state of states.values()) stop(state); states.clear();}}
     );
     refresh();
     return refresh;

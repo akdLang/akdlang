@@ -148,6 +148,18 @@ const apply=action=>source.slice(0,doc.offsetAt(action.edit.range.start))+action
  setSource(source+' ');assert.deepEqual(await late,[]);
  program=compiler;
  console.log('PASS: corrections are checked only on request');
+ // The text changes while the compiler runs: that run is stopped, and only the
+ // diagnostics of the new text are shown.
+ const slow=path.join(root,'slow'),started=path.join(root,'started');
+ fs.writeFileSync(slow,`#!/bin/sh\necho $$ > '${started}'\nexec sleep 30\n`,{mode:0o755});
+ program=slow;setSource('Int Fcc_MAIN() ::\n ret $VR_NADA;\n::EFcc\n');
+ await wait(()=>fs.existsSync(started)&&fs.readFileSync(started,'utf8').endsWith('\n'));
+ const running=()=>{try{process.kill(Number(fs.readFileSync(started,'utf8')),0);return true;}catch(_){return false;}};
+ assert.ok(running());
+ program=compiler;setSource('Int Fcc_MAIN() ::\n Psh > 1;\n ret 0;\n::EFcc\n');
+ await wait(()=>!running());
+ await wait(()=>items.length===1&&items[0].code==='AKD201');
+ console.log('PASS: a change stops the check of the old text');
  // A folder with its own program at the relative path of the settings.
  const tool=path.join(root,'tools/akdlangc'),ran=path.join(root,'ran');
  fs.mkdirSync(path.dirname(tool));

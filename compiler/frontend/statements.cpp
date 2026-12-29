@@ -248,8 +248,8 @@ auto Compiler::ifbody(int end) -> bool {
 auto Compiler::reported(const SourceError& e) -> bool {return any_of(errors.begin(),errors.end(),[&](const SourceError& x){return x.token.module==e.token.module&&x.token.offset==e.token.offset&&x.detail==e.detail;});}
 
 auto Compiler::stmt() -> bool {if(!recover||compound())return stmtImpl();
-  size_t start=p;auto saved=a;auto oldvars=vars;int oldslots=slots;
-  try{return stmtImpl();}catch(const SourceError& e){if(!reported(e)){if(errors.size()>=19)throw;errors.push_back(e);}a=std::move(saved);vars=std::move(oldvars);slots=oldslots;
+  const size_t start=p,names=declared.size();const auto saved=a.checkpoint();const int oldslots=slots;
+  try{return stmtImpl();}catch(const SourceError& e){if(!reported(e)){if(errors.size()>=19)throw;errors.push_back(e);}a.rollback(saved);for(;declared.size()>names;declared.pop_back())vars.erase(declared.back());slots=oldslots;
    if(e.detail=="esperado ';'"&&p>start&&t[p].line>t[start].line&&(isType()||varToken()||simple()||compound()))return false;
    p=start;while(!is("<EOF>")&&!is("::")&&!is("ELSE")&&!is(";")){size_t end=functionRefEnd(p);p=end+1;}if(is(";"))p++;if(p==start)throw;return false;
   }}

@@ -12,7 +12,7 @@ auto Compiler::variable(string s) -> Var {auto i=vars.find(s);if(i==vars.end()&&
 
 auto Compiler::writable(string s) -> Var {Var v=variable(s);if(s=="this"&&!is("."))classErrAt(p-1,"this nao pode ser alterado");if(v.constant())errAt(p-1,{"CONST nao pode ser alterada: {0}",{s}});if(isFback(v.ty))errAt(p-1,{"parametro FBACK so pode ser chamado ou repassado: {0}",{s}});return v;}
 
-auto Compiler::declare(string s,Ty ty,int count,size_t at) -> Var {if(vars.count(s))err({"variavel duplicada: {0}",{s}});int off=reserve(count?count:words(ty));return vars[s]={off,ty,count,at};}
+auto Compiler::declare(string s,Ty ty,int count,size_t at) -> Var {if(vars.count(s))err({"variavel duplicada: {0}",{s}});int off=reserve(count?count:words(ty));declared.push_back(s);return vars[s]={off,ty,count,at};}
 
 // The type of an array becomes its element type and dims in the variable.
 auto Compiler::declareParameter(string s,Ty ty,size_t at) -> Var {

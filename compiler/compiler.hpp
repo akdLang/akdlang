@@ -10,6 +10,7 @@ struct Compiler : Libraries, CompilerTypes {
   size_t p = 0;
   Asm a;
   map<string, Var> vars;
+  vector<string> declared; // the names in vars, in order, to take back a statement
   map<string, Func> funcs;
   int slots = 0, frame = 0;
   Ty retTy = I;

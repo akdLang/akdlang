@@ -67,6 +67,7 @@ auto Compiler::resolveType() -> const Ty* {
   static const map<string,Ty> types={{"Char",CHAR},{"Byte",BYTE},{"Bool",BOOL},{"Int",I},{"Float",F},{"Double",D},{"Str",S},{"String",S},{"File",H},{"Matrix",M},{"Vector",V},{"Complex",C},{"BigInt",B},{"BigRat",Q}};
   if(t[p].literal)return nullptr;
   const string& name=t[p].s;
+  if(name[0]<'A'||name[0]>'Z')return nullptr; // validName() asks for a capital
   static const map<string,Ty> objects=[]{
    map<string,Ty> all;
    for(auto& o:opaqueTypes())all.emplace(o.name,Ty(OPAQUE+all.size()));

@@ -84,7 +84,7 @@ passed. The overall job can still fail at later stages.
 
 Run `python3 qa/benchmark-compiler.py BASE_BINARY NEW_BINARY > times.json`
 on two optimized builds on an idle host. Use distinct paths. Each mode
-(check and ELF generation) uses 100, 1000, 5000 and 10000 integer additions.
+(check, check-all with error recovery, and ELF generation) uses 100, 1000, 5000 and 10000 integer additions.
 One warm-up pair is discarded. The next 11 pairs alternate order. The default
 alert requires both a median increase above 20% and at least 9 pairs above
 the same threshold. Use --limit to change the percentage and --fail to exit
