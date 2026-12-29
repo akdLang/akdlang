@@ -1468,6 +1468,78 @@
    "ja-JP": "K が 1 から N までの 1/K の和。0 は 0、負数は NaN",
    "zh-CN": "K 从 1 到 N 的 1/K 之和。零得 0,负数得 NaN"
   },
+  "Fcc_GAMMA": {
+   "en-US": "Gamma function. For integers, the factorial of X-1",
+   "es-ES": "Función Gamma. Para enteros, es el factorial de X-1",
+   "fr-FR": "Fonction Gamma. Pour les entiers, la factorielle de X-1",
+   "de-DE": "Gammafunktion. Für ganze Zahlen die Fakultät von X-1",
+   "ja-JP": "ガンマ関数。整数では X-1 の階乗",
+   "zh-CN": "伽马函数。对整数为 X-1 的阶乘"
+  },
+  "Fcc_LGAMMA": {
+   "en-US": "Natural logarithm of the absolute value of the Gamma function",
+   "es-ES": "Logaritmo natural del valor absoluto de la función Gamma",
+   "fr-FR": "Logarithme naturel de la valeur absolue de la fonction Gamma",
+   "de-DE": "Natürlicher Logarithmus des Betrags der Gammafunktion",
+   "ja-JP": "ガンマ関数の絶対値の自然対数",
+   "zh-CN": "伽马函数绝对值的自然对数"
+  },
+  "Fcc_BETA": {
+   "en-US": "Beta function of positive numbers",
+   "es-ES": "Función Beta de números positivos",
+   "fr-FR": "Fonction Bêta de nombres positifs",
+   "de-DE": "Betafunktion positiver Zahlen",
+   "ja-JP": "正の数のベータ関数",
+   "zh-CN": "正数的贝塔函数"
+  },
+  "Fcc_ERF": {
+   "en-US": "Error function",
+   "es-ES": "Función error",
+   "fr-FR": "Fonction d'erreur",
+   "de-DE": "Fehlerfunktion",
+   "ja-JP": "誤差関数",
+   "zh-CN": "误差函数"
+  },
+  "Fcc_ERFC": {
+   "en-US": "Complementary error function, 1 - erf(X), also accurate for large X",
+   "es-ES": "Función error complementaria, 1 - erf(X), precisa también para X grande",
+   "fr-FR": "Fonction d'erreur complémentaire, 1 - erf(X), précise aussi pour X grand",
+   "de-DE": "Komplementäre Fehlerfunktion, 1 - erf(X), auch für große X genau",
+   "ja-JP": "相補誤差関数 1 - erf(X)。大きな X でも正確",
+   "zh-CN": "互补误差函数 1 - erf(X),X 很大时仍然精确"
+  },
+  "Fcc_BESSELJ": {
+   "en-US": "Bessel function of the first kind, of order 0 to 1000000",
+   "es-ES": "Función de Bessel de primera especie, de orden 0 a 1000000",
+   "fr-FR": "Fonction de Bessel de première espèce, d'ordre 0 à 1000000",
+   "de-DE": "Bessel-Funktion erster Art, der Ordnung 0 bis 1000000",
+   "ja-JP": "第 1 種ベッセル関数(次数は 0 から 1000000)",
+   "zh-CN": "第一类贝塞尔函数,阶数为 0 到 1000000"
+  },
+  "Fcc_BESSELY": {
+   "en-US": "Bessel function of the second kind, of order 0 to 1000000, for positive X",
+   "es-ES": "Función de Bessel de segunda especie, de orden 0 a 1000000, para X positivo",
+   "fr-FR": "Fonction de Bessel de deuxième espèce, d'ordre 0 à 1000000, pour X positif",
+   "de-DE": "Bessel-Funktion zweiter Art, der Ordnung 0 bis 1000000, für positive X",
+   "ja-JP": "第 2 種ベッセル関数(次数は 0 から 1000000、X は正)",
+   "zh-CN": "第二类贝塞尔函数,阶数为 0 到 1000000,X 为正数"
+  },
+  "Fcc_ZETA": {
+   "en-US": "Riemann zeta function, for X from 1",
+   "es-ES": "Función zeta de Riemann, para X desde 1",
+   "fr-FR": "Fonction zêta de Riemann, pour X à partir de 1",
+   "de-DE": "Riemannsche Zetafunktion, für X ab 1",
+   "ja-JP": "リーマンのゼータ関数(1 以上の X)",
+   "zh-CN": "黎曼 ζ 函数,X 不小于 1"
+  },
+  "Fcc_LAMBERTW": {
+   "en-US": "Principal branch of the Lambert W function: W with W*exp(W) = X, for X from -1/e",
+   "es-ES": "Rama principal de la función W de Lambert: W con W*exp(W) = X, para X desde -1/e",
+   "fr-FR": "Branche principale de la fonction W de Lambert : W avec W*exp(W) = X, pour X à partir de -1/e",
+   "de-DE": "Hauptzweig der Lambertschen W-Funktion: W mit W*exp(W) = X, für X ab -1/e",
+   "ja-JP": "ランベルトの W 関数の主枝。W*exp(W) = X となる W(X は -1/e 以上)",
+   "zh-CN": "朗伯 W 函数的主支:满足 W*exp(W) = X 的 W,X 不小于 -1/e"
+  },
   "Fcc_OPEN": {
    "en-US": "File; NULL on failure; modes r (read), w (truncate and write), a (append)",
    "es-ES": "File; NULL si falla; modos r (leer), w (truncar y escribir), a (añadir)",

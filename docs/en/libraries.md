@@ -1,6 +1,6 @@
 # Libraries
 
-31 libraries, 681 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
+31 libraries, 690 functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. The Portuguese page of each library has its limits and hypotheses.
 
 - [AKMATH](#akmath): Mathematics
 - [AKFILE](#akfile): Files and folders
@@ -102,6 +102,15 @@ Mathematics. [Contract and limits](../libraries/AKMATH.md) (in Portuguese).
 | `Fcc_PELL(Int N)` | Int | Term N of the Pell sequence (0, 1, 2, 5...), with N from 0 to 50 |
 | `Fcc_TRIANGULAR(Int N)` | Int | Sum of the integers from 1 to N, with N from 0 to 4294967295 |
 | `Fcc_HARMONIC(Int N)` | Double | Sum of 1/K for K from 1 to N. Zero gives 0 and a negative gives NaN |
+| `Fcc_GAMMA(Double X)` | Double | Gamma function. For integers, the factorial of X-1 |
+| `Fcc_LGAMMA(Double X)` | Double | Natural logarithm of the absolute value of the Gamma function |
+| `Fcc_BETA(Double X, Double Y)` | Double | Beta function of positive numbers |
+| `Fcc_ERF(Double X)` | Double | Error function |
+| `Fcc_ERFC(Double X)` | Double | Complementary error function, 1 - erf(X), also accurate for large X |
+| `Fcc_BESSELJ(Int Ordem, Double X)` | Double | Bessel function of the first kind, of order 0 to 1000000 |
+| `Fcc_BESSELY(Int Ordem, Double X)` | Double | Bessel function of the second kind, of order 0 to 1000000, for positive X |
+| `Fcc_ZETA(Double X)` | Double | Riemann zeta function, for X from 1 |
+| `Fcc_LAMBERTW(Double X)` | Double | Principal branch of the Lambert W function: W with W*exp(W) = X, for X from -1/e |
 
 ## AKFILE
 
