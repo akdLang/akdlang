@@ -151,7 +151,7 @@ def suite_line(group, name):
     """Where the test is: its name in the module of the group, or the group."""
     for file in sorted(Path('qa').rglob('*.py')):
         lines = file.read_text().splitlines()
-        starts = [i for i, x in enumerate(lines) if re.search(rf"\(case, {group},|'(?:LIB|CLASS){group}'|(?:check|rows)\({group},", x)]
+        starts = [i for i, x in enumerate(lines) if re.search(rf"\(case, {group},|'(?:LIB|CLASS|GEN){group}'|(?:check|rows)\({group},", x)]
         if starts:
             found = [i for i, x in enumerate(lines) if i >= starts[0] and f"'{name}'" in x]
             return f'{file}#L{(found or starts)[0]+1}'
@@ -207,7 +207,7 @@ for log in RUN:
             known[label] -= 1
             continue
         if log == 'ampliada':
-            number = int(re.match(r'PASS: (?:LIB|CLASS)(\d+)/', label)[1])
+            number = int(re.match(r'PASS: (?:LIB|CLASS|GEN)(\d+)/', label)[1])
         elif log == 'memoria':
             number = 509 if label.startswith('PASS polimorfismo_') else 493 if label.startswith('PASS heranca_') else 478 if label.startswith('PASS metodo_') else 465
         elif 'FALHAS textos de terceiros' in label:
@@ -249,7 +249,7 @@ for number in sorted(groups):
     for log, label in groups[number]:
         last += 1
         case = f'CT-{last}'
-        short = re.sub(r'^PASS:? ?((?:LIB|CLASS)\d+/)?', '', label)
+        short = re.sub(r'^PASS:? ?((?:LIB|CLASS|GEN)\d+/)?', '', label)
         with (proof/(log+'.txt')).open('a') as stream:
             stream.write(label+'\n')
         line = len((proof/(log+'.txt')).read_text().splitlines())
