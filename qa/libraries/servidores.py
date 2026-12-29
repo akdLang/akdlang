@@ -14,6 +14,7 @@ import socket
 import socketserver
 import ssl
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -26,6 +27,7 @@ processes = []
 
 ATTEMPTS = 3
 WAIT = 40  # seconds for a server to answer
+LIMIT = 90  # no other attempt after these seconds
 used = set()
 
 
@@ -38,17 +40,19 @@ def free_port():
     are left out: any connection could take one before the server opens it."""
     start = int(pathlib.Path('/proc/sys/net/ipv4/ip_local_port_range').read_text().split()[0])
     with lock_port:
-        while True:
-            port = random.SystemRandom().randrange(min(10000, start - 5000), start)
-            if port in used:
-                continue
-            used.add(port)
+        for _ in range(500):
+            # Few ports are left when that range starts low. Then the system chooses.
+            port = random.SystemRandom().randrange(10000, start) if start >= 15000 else 0
             with socket.socket() as s:
                 try:
                     s.bind(('127.0.0.1', port))
-                    return port
                 except OSError:
-                    pass
+                    continue
+                port = s.getsockname()[1]
+            if port not in used:
+                used.add(port)
+                return port
+    raise AssertionError('nenhuma porta livre')
 
 
 def tool(name, *places):
@@ -60,16 +64,18 @@ def tool(name, *places):
 
 def finish(p):
     """Ends the server and what it started: each one has its own session."""
-    for way in (signal.SIGTERM, signal.SIGKILL):
+    def send(way):
         try:
             os.killpg(p.pid, way)
         except ProcessLookupError:
             pass
-        try:
-            p.wait(10)
-        except subprocess.TimeoutExpired:
-            continue
-        return
+    send(signal.SIGTERM)
+    try:
+        p.wait(10)
+    except subprocess.TimeoutExpired:
+        pass
+    send(signal.SIGKILL)  # also what ignored the first signal
+    p.wait()
 
 
 def quiet(command, wait=60, **kw):
@@ -79,9 +85,9 @@ def quiet(command, wait=60, **kw):
         try:
             code = p.wait(wait)
         except subprocess.TimeoutExpired:
-            finish(p)
             code = f'sem resposta em {wait} s'
         if code:
+            finish(p)
             out.seek(0)
             text = out.read().decode(errors='replace')
             errors = [line for line in text.splitlines() if 'ERROR' in line]
@@ -288,17 +294,20 @@ def mongo(d, env, home):
 
 
 def stop():
-    for p in processes:
-        if p.poll() is None:
-            p.terminate()
-    for p in processes:
+    # The number of one that already ended may belong to another program.
+    running = [p for p in processes if p.poll() is None]
+    for p in running:
+        p.terminate()
+    for p in running:
         finish(p)
+    processes.clear()
     if ready is not None and 'AKD_DIR' in ready:
         shutil.rmtree(ready['AKD_DIR'], ignore_errors=True)
 
 
 def start(function, d, env, failures):
     """Starts one server. Each attempt has its own folder and port, and says why it failed."""
+    begin = time.monotonic()
     for attempt in range(1, ATTEMPTS + 1):
         home = pathlib.Path(tempfile.mkdtemp(prefix=function.__name__ + '-', dir=d))
         home.chmod(0o755)
@@ -309,7 +318,10 @@ def start(function, d, env, failures):
         except Exception as e:  # reported by the cases that need this server
             failures[function.__name__] = str(e)
             print(f'servidor de teste {function.__name__}, tentativa {attempt} de {ATTEMPTS}: {e!r}', flush=True)
-            if isinstance(e, Missing):
+            for p in [p for p in processes if str(home) in ' '.join(map(str, p.args))]:
+                finish(p)
+                processes.remove(p)
+            if isinstance(e, Missing) or time.monotonic() - begin > LIMIT:
                 return
 
 
@@ -326,6 +338,9 @@ def environment(source):
             d.chmod(0o755)
             ready = {'AKD_DIR': str(d)}
             atexit.register(stop)
+            # The servers are in other sessions, which the signal does not reach.
+            if threading.current_thread() is threading.main_thread() and signal.getsignal(signal.SIGTERM) == signal.SIG_DFL:
+                signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
             certificates(d)
             failures = {}
 
