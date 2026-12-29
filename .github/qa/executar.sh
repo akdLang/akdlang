@@ -69,7 +69,9 @@ run aplicacoes python3 applications/testar.py ./akdlangc
 run documentacao python3 qa/test-docs.py ./akdlangc
 for which in base pr; do
   cd "$tmp/$which"
-  run "cobertura-$which" ./medir-cobertura.sh
+  revision=$base
+  if [[ $which == pr ]]; then revision=$tested; fi
+  run "cobertura-$which" env AKD_COVERAGE_REVISION="$revision" ./medir-cobertura.sh
   reports=qa-results/coverage
   if [[ ! -d "$reports" && "$which" == base ]]; then reports=qa-results/cobertura; fi
   if [[ -d "$reports" ]]; then

@@ -255,10 +255,18 @@ python3 qa/metadata.py "$tmp/akdlangc-cov" > qa-results/coverage/metadata.log
 # The same runtime inside programs that use a compiled library, apart from the totals above.
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime_native.o" "$root/runtime_native.c" > runtime_native.log; cp runtime_native.c.gcov "$root/qa-results/coverage/runtime_native.gcov"; cp runtime_native.log "$root/qa-results/coverage/runtime_native.log")
 sed -n "/runtime_native.c'/,/^$/p" qa-results/coverage/runtime_native.log
-python3 - <<'PY'
+AKD_COVERAGE_STATUS=$status python3 - <<'PY'
 from pathlib import Path
-import re,json
-p=Path('qa-results/coverage'); result={}
+import re,json,os,subprocess
+p=Path('qa-results/coverage')
+revision = os.environ.get("AKD_COVERAGE_REVISION")
+if not revision:
+    try:
+        revision = subprocess.check_output(["git","describe","--always","--dirty","--abbrev=40"],stderr=subprocess.DEVNULL,text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        revision = None
+result={"revision":revision, "gcov":subprocess.check_output(["gcov","--version"],text=True).splitlines()[0],
+        "status": "partial" if int(os.environ["AKD_COVERAGE_STATUS"]) else "passed"}
 for tag in ['antes','depois']:
     s=(p/(tag+'.log')).read_text()
     block=re.search(r"File '[^']*akdlangc\.cpp'\n(.*?)(?:\n\n|\Z)",s,re.S)
@@ -273,5 +281,6 @@ result['runtime']=block.group(1)
 (p/'resumo.json').write_text(json.dumps(result,indent=2))
 PY
 # Every source file, libraries included. The totals above do not change.
-python3 qa/cobertura-arquivos.py "$tmp" | tee qa-results/coverage/arquivos.txt
+python3 qa/cobertura-arquivos.py "$tmp" > qa-results/coverage/arquivos.txt
+cat qa-results/coverage/arquivos.txt
 exit "$status"

@@ -62,3 +62,32 @@ python3 qa/test-nesting.py ./akdlangc
 ```
 
 Additive, like the namespace gate. [Contract and cases](docs/tests/aninhamento.md).
+
+## Local reproduction of the pull request job
+
+On Linux x86-64 with Docker, run `.github/qa/local.sh BASE /tmp/akd-evidence`
+from the checkout. BASE must resolve to a local commit and the destination
+must be new. Commit changes first. The job compares BASE and HEAD using
+Git archives, just like Actions. Use a checkout readable by container UID
+1000. The Ubuntu 24.04 image uses the MongoDB digest from the workflow.
+Package versions may drift with Ubuntu updates. Network access is required
+to build the image. Tests run on loopback only. Logs and checksums are
+copied out even on a failed campaign. Check the exit status before using
+the results. This command does not publish anything.
+
+The legacy akadec reports are in qa-results/coverage-akadec-historical.
+Current coverage is generated in the ignored qa-results/coverage directory.
+The summary records revision, gcov version and whether the measured tests
+passed. The overall job can still fail at later stages.
+
+## Compiler timing comparison
+
+Run `python3 qa/benchmark-compiler.py BASE_BINARY NEW_BINARY > times.json`
+on two optimized builds on an idle host. Use distinct paths. Each mode
+(check and ELF generation) uses 100, 1000, 5000 and 10000 integer additions.
+One warm-up pair is discarded. The next 11 pairs alternate order. The default
+alert requires both a median increase above 20% and at least 9 pairs above
+the same threshold. Use --limit to change the percentage and --fail to exit
+with code 1 on alerts. A command failure invalidates the run. A same-build
+comparison checks noise. A wrapper adding a delay checks alert detection.
+This synthetic measurement is independent of the mandatory QA job.
