@@ -15,7 +15,7 @@
 ## Reference and tools
 
 - [Command line](cli.md)
-- [Standard library API](libraries.md): 31 libraries, 681 functions
+- [Standard library API](libraries.md): 31 libraries, 690 functions
 - [Debugging and VS Code](debugging.md)
 - [Errors and messages](errors.md) and [message languages](languages.md)
 - [Quality and testing](../../QA.md), including [AKQUALY](../libraries/AKQUALY.md)

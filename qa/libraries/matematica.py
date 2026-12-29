@@ -37,6 +37,8 @@ def register(case):
     integers(case)
     fibonacci(case)
     sequences(case)
+    gamma(case)
+    bessel(case)
 
 
 # The smallest positive Double. A literal cannot be so small.
@@ -261,3 +263,61 @@ def sequences(case):
     rejects('rejeita-sem-importar', 'Psh >> Fcc_LUCAS(4);', 'funcao inexistente: Fcc_LUCAS; importe CALL_LIB AKMATH;', header='')
     rejects('rejeita-tipo', 'Psh >> Fcc_CATALAN("7");', 'tipos incompativeis: esperado Int, recebido Str')
     case('LIB531', 'em-metodo', 'Psh >> (Fcc_ABS(Fcc_BISECTION("Fcc_F",0.0,20.0,1e-12,200)-6.5)<1e-10);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret $VR_X-Fcc_FIBONACCI(5)-Fcc_HARMONIC(2)+Fcc_HARMONIC(9223372036854775807)*0; ::EFcc\n', expected='1')
+
+
+def limits(*rows):
+    """Calls whose result is NaN or infinity of the given sign."""
+    return [(f'Fcc_ISNAN({call})' if kind == 'nan' else f'(Fcc_ISINF({call}) && {call}{"<" if kind == "-inf" else ">"}0)', 1) for kind, calls in rows for call in calls]
+
+
+def gamma(case):
+    body, show, close, near, stops, rejects = forms(case, 532, 'AKMATH')
+    nan, inf = '(0.0/0.0)', '(1.0/0.0)'
+    references(near, 'GAMMA LGAMMA BETA ERF ERFC')
+    show('gamma-fatorial', *[(f'(Fcc_GAMMA({n})=={float(math.factorial(n-1))!r})', 1) for n in range(1, 24)])
+    near('gamma-meio', ('Fcc_GAMMA(0.5)', math.sqrt(math.pi), 1e-15), ('Fcc_GAMMA(-0.5)', -2*math.sqrt(math.pi), 2e-15))
+    show('gamma-fora-do-dominio', *limits(('nan', ['Fcc_GAMMA(0.0)', 'Fcc_GAMMA(-0.0)', 'Fcc_GAMMA(-1.0)', 'Fcc_GAMMA(-170.0)', 'Fcc_GAMMA(-1e300)', f'Fcc_GAMMA(-{inf})', f'Fcc_GAMMA({nan})'])))
+    show('gamma-limites', *limits(('inf', ['Fcc_GAMMA(171.7)', 'Fcc_GAMMA(1e300)', f'Fcc_GAMMA({inf})', f'Fcc_GAMMA({TINY})']), ('-inf', [f'Fcc_GAMMA(-{TINY})'])), ('(Fcc_GAMMA(-200.5)==0)', 1), ('Fcc_ISFINITE(Fcc_GAMMA(171.6))', 1))
+    show('lgamma-limites', *limits(('inf', ['Fcc_LGAMMA(0.0)', 'Fcc_LGAMMA(-1.0)', 'Fcc_LGAMMA(-1e300)', f'Fcc_LGAMMA({inf})', f'Fcc_LGAMMA(-{inf})', 'Fcc_LGAMMA(1.7e308)']), ('nan', [f'Fcc_LGAMMA({nan})'])), ('Fcc_LGAMMA(1.0)', 0), ('Fcc_LGAMMA(2.0)', 0))
+    show('beta-limites', *limits(('inf', ['Fcc_BETA(0.0,1.0)', 'Fcc_BETA(3.0,0.0)', 'Fcc_BETA(0.0,0.0)', f'Fcc_BETA({TINY},1.0)']), ('nan', ['Fcc_BETA(-1.0,2.0)', 'Fcc_BETA(2.0,-0.5)', f'Fcc_BETA(0.0,{inf})', f'Fcc_BETA({inf},0.0)', f'Fcc_BETA({nan},1.0)', f'Fcc_BETA(1.0,{nan})'])), (f'Fcc_BETA({inf},2.0)', 0), (f'Fcc_BETA({inf},{inf})', 0), ('Fcc_BETA(1e300,1e300)', 0))
+    # B(1,y)=1/y and B(x,y)=(x-1)!(y-1)!/(x+y-1)!, in each of the methods.
+    exact = lambda x, y: float(Fraction(math.factorial(x-1)*math.factorial(y-1), math.factorial(x+y-1)))
+    near('beta-inteiros', *[(f'Fcc_BETA({x},{y})', exact(x, y), exact(x, y)*1e-15) for x, y in [(1, 1), (1, 15), (1, 16), (1, 1000), (2, 3), (15, 15), (15, 16), (16, 16), (16, 17), (40, 60), (300, 200)]])
+    body('beta-simetrica', 'FOR Int $VR_I=1; $VR_I<=40; $VR_I++ :: FOR Int $VR_J=1; $VR_J<=40; $VR_J++ :: ASSERT Fcc_BETA($VR_I*0.7,$VR_J*0.9)==Fcc_BETA($VR_J*0.9,$VR_I*0.7), "simetria"; ::EFOR ::EFOR Psh >> "ok";', 'ok')
+    show('erro-limites', ('Fcc_ERF(0.0)', 0), (f'Fcc_ERF({inf})', 1), (f'Fcc_ERF(-{inf})', -1), (f'Fcc_ERFC({inf})', 0), (f'Fcc_ERFC(-{inf})', 2), ('Fcc_ERFC(30.0)', 0), ('(Fcc_ERFC(26.5)>0)', 1), *limits(('nan', [f'Fcc_ERF({nan})', f'Fcc_ERFC({nan})'])))
+    body('erro-simetria', 'FOR Int $VR_I=-300; $VR_I<=300; $VR_I++ :: Double $VR_X=$VR_I*0.02; ASSERT Fcc_ERF(-$VR_X)==-Fcc_ERF($VR_X), "impar"; ASSERT Fcc_ABS(Fcc_ERF($VR_X)+Fcc_ERFC($VR_X)-1.0)<=3e-16, "soma"; ::EFOR Psh >> "ok";', 'ok')
+    body('nome-livre', 'Psh >> Fcc_GAMMA(4) >> Fcc_BETA();', '83', extra='Int Fcc_GAMMA(Int $VR_X) :: ret 2*$VR_X; ::EFcc\nInt Fcc_BETA() :: ret 3; ::EFcc')
+    rejects('rejeita-sem-importar', 'Psh >> Fcc_ERF(1.0);', 'funcao inexistente: Fcc_ERF; importe CALL_LIB AKMATH;', header='')
+    rejects('rejeita-tipo', 'Psh >> Fcc_GAMMA("5");', 'tipos incompativeis: esperado Double, recebido Str')
+    # The root of each function in a method: it must not see an underflow that did not happen.
+    case('LIB532', 'em-metodo', 'Psh >> (Fcc_ABS(Fcc_BISECTION("Fcc_F",0.0,2.0,1e-12,200)-0.5)<1e-10);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret Fcc_ERF($VR_X)-Fcc_ERF(0.5)+(Fcc_GAMMA(1e-300)-Fcc_GAMMA(1e-300))+Fcc_LGAMMA(1.0)+Fcc_ERF(1e-300)+(Fcc_ERFC(26.0)-Fcc_ERFC(26.0))+(Fcc_BETA(500.0,500.0)-Fcc_BETA(500.0,500.0)); ::EFcc\n', expected='1')
+    # erfc(30) is about 2.6e-393: the zero comes from a real underflow, which the method refuses.
+    case('LIB532', 'underflow-real-em-metodo', 'Psh >> Fcc_BISECTION("Fcc_F",0.0,2.0,1e-12,200);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret Fcc_ERFC(30.0+$VR_X); ::EFcc\n', expected='', err='AKSOLVER: underflow na amostra', rc=2)
+
+
+def bessel(case):
+    body, show, close, near, stops, rejects = forms(case, 533, 'AKMATH')
+    nan, inf = '(0.0/0.0)', '(1.0/0.0)'
+    references(near, 'BESSELJ BESSELY ZETA LAMBERTW')
+    # Zeros published in Abramowitz and Stegun, table 9.5. The slope there is below 1.
+    near('besselj-zeros', *[(f'Fcc_BESSELJ({n},{x!r})', 0.0, 4e-16) for n, x in [(0, 2.404825557695773), (0, 5.520078110286311), (1, 3.831705970207512), (2, 5.135622301840683)]])
+    show('besselj-limites', ('Fcc_BESSELJ(0,0.0)', 1), ('Fcc_BESSELJ(1,0.0)', 0), ('Fcc_BESSELJ(1000000,0.0)', 0), (f'Fcc_BESSELJ(3,{inf})', 0), (f'(Fcc_BESSELJ(3,-{inf})==0)', 1), ('Fcc_BESSELJ(1000000,0.5)', 0), *limits(('nan', [f'Fcc_BESSELJ(0,{nan})'])))
+    show('bessely-limites', *limits(('-inf', ['Fcc_BESSELY(0,0.0)', 'Fcc_BESSELY(4,-0.0)', 'Fcc_BESSELY(200,0.5)', 'Fcc_BESSELY(1000000,1.0)']), ('nan', ['Fcc_BESSELY(0,-1.0)', f'Fcc_BESSELY(1,-{inf})', f'Fcc_BESSELY(1,{nan})'])), (f'Fcc_BESSELY(2,{inf})', 0))
+    show('ordem-fora-do-dominio', *limits(('nan', [f'Fcc_BESSEL{kind}({n},1.0)' for kind in 'JY' for n in (-1, 1000001, 2**32, 2**32+1, MOST, LEAST)])))
+    # J(n+1)Y(n)-J(n)Y(n+1)=2/(pi x), for any order. Near the order, both are of the same size.
+    body('bessel-wronskiano', 'FOR Int $VR_N=0; $VR_N<=60; $VR_N++ :: FOR Int $VR_K=1; $VR_K<=20; $VR_K++ :: Double $VR_X=$VR_N*0.5+$VR_K*3.7; Double $VR_W=(Fcc_BESSELJ($VR_N+1,$VR_X)*Fcc_BESSELY($VR_N,$VR_X)-Fcc_BESSELJ($VR_N,$VR_X)*Fcc_BESSELY($VR_N+1,$VR_X))*PI*$VR_X/2; ASSERT Fcc_ABS($VR_W-1.0)<=2e-14, "wronskiano"; ::EFOR ::EFOR Psh >> "ok";', 'ok')
+    # J(n,n) tends to Gamma(1/3)/(2^(2/3) 3^(1/6) pi n^(1/3)); the next term is of relative order n^(-4/3).
+    top = math.gamma(1/3)/(2**(2/3)*3**(1/6)*math.pi*100)
+    near('ordem-maxima', ('Fcc_BESSELJ(1000000,1000000.0)', top, top*1e-7), ('Fcc_BESSELY(1000000,1000000.0)', -top*math.sqrt(3), top*1e-7))
+
+    near('zeta-pares', ('Fcc_ZETA(2.0)', math.pi**2/6, 1e-15), ('Fcc_ZETA(4.0)', math.pi**4/90, 1e-15), ('Fcc_ZETA(6.0)', math.pi**6/945, 1e-15), ('Fcc_ZETA(12.0)', 691*math.pi**12/638512875, 2e-15))
+    show('zeta-limites', *limits(('inf', ['Fcc_ZETA(1.0)']), ('nan', ['Fcc_ZETA(0.999)', 'Fcc_ZETA(0.0)', 'Fcc_ZETA(-2.0)', f'Fcc_ZETA(-{inf})', f'Fcc_ZETA({nan})'])), ('Fcc_ZETA(65.0)', 1), ('Fcc_ZETA(1e300)', 1), (f'Fcc_ZETA({inf})', 1), ('(Fcc_ZETA(1.0000000000000002)==4503599627370497)', 1), ('(Fcc_ZETA(52.0)>1)', 1), ('(Fcc_ZETA(64.0)==1)', 1))
+
+    show('lambertw-limites', ('Fcc_LAMBERTW(0.0)', 0), ('Fcc_LAMBERTW(-0.36787944117144233)', -1), ('Fcc_LAMBERTW(-1.0/Fcc_EXP(1.0))', -1), ('(Fcc_LAMBERTW(2.718281828459045)==1)', 1), (f'(Fcc_LAMBERTW({TINY})=={TINY})', 1), *limits(('nan', ['Fcc_LAMBERTW(-0.3678794411714424)', 'Fcc_LAMBERTW(-1.0)', f'Fcc_LAMBERTW(-{inf})', f'Fcc_LAMBERTW({nan})']), ('inf', [f'Fcc_LAMBERTW({inf})'])))
+    body('lambertw-inversa', 'FOR Int $VR_I=-99; $VR_I<=2000; $VR_I++ :: Double $VR_W=$VR_I*0.01; Double $VR_X=$VR_W*Fcc_EXP($VR_W); ASSERT Fcc_ABS(Fcc_LAMBERTW($VR_X)-$VR_W)<=(1e-15+4e-16/(1.0+$VR_W))*(1.0+Fcc_ABS($VR_W)), "inversa"; ::EFOR Psh >> "ok";', 'ok')
+    body('nome-livre', 'Psh >> Fcc_ZETA(4) >> Fcc_LAMBERTW();', '83', extra='Int Fcc_ZETA(Int $VR_X) :: ret 2*$VR_X; ::EFcc\nInt Fcc_LAMBERTW() :: ret 3; ::EFcc')
+    rejects('rejeita-sem-importar', 'Psh >> Fcc_BESSELJ(0,1.0);', 'funcao inexistente: Fcc_BESSELJ; importe CALL_LIB AKMATH;', header='')
+    rejects('rejeita-tipo', 'Psh >> Fcc_ZETA("2");', 'tipos incompativeis: esperado Double, recebido Str')
+    case('LIB533', 'em-metodo', 'Psh >> (Fcc_ABS(Fcc_BISECTION("Fcc_F",2.0,3.0,1e-13,200)-2.404825557695773)<1e-11);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret Fcc_BESSELJ(0,$VR_X)+(Fcc_BESSELY(50,1.0)-Fcc_BESSELY(50,1.0))+(Fcc_ZETA(50.0)-Fcc_ZETA(50.0))+Fcc_LAMBERTW(1e-300)+(Fcc_LAMBERTW(1e300)-Fcc_LAMBERTW(1e300)); ::EFcc\n', expected='1')
+    # J(300,x) is about (x/2)^300/300!, far below the smallest Double.
+    case('LIB533', 'underflow-real-em-metodo', 'Psh >> Fcc_BISECTION("Fcc_F",0.5,2.0,1e-12,200);', lib='CALL_LIB AKSOLVER;\nCALL_LIB AKMATH;\n', extra='Double Fcc_F(Double $VR_X) :: ret Fcc_BESSELJ(300,$VR_X); ::EFcc\n', expected='', err='AKSOLVER: underflow na amostra', rc=2)

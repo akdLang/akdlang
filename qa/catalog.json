@@ -5733,6 +5733,90 @@
     "description": "Soma de 1/K para K de 1 a N. Zero dá 0 e negativo dá NaN"
   },
   {
+    "name": "Fcc_GAMMA",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Função Gamma. Para inteiros, é o fatorial de X-1"
+  },
+  {
+    "name": "Fcc_LGAMMA",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Logaritmo natural do módulo da função Gamma"
+  },
+  {
+    "name": "Fcc_BETA",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X",
+      "Double Y"
+    ],
+    "description": "Função Beta de números positivos"
+  },
+  {
+    "name": "Fcc_ERF",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Função erro"
+  },
+  {
+    "name": "Fcc_ERFC",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Função erro complementar, 1 - erf(X), precisa também para X grande"
+  },
+  {
+    "name": "Fcc_BESSELJ",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Int Ordem",
+      "Double X"
+    ],
+    "description": "Função de Bessel de primeira espécie, de ordem 0 a 1000000"
+  },
+  {
+    "name": "Fcc_BESSELY",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Int Ordem",
+      "Double X"
+    ],
+    "description": "Função de Bessel de segunda espécie, de ordem 0 a 1000000, para X positivo"
+  },
+  {
+    "name": "Fcc_ZETA",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Função zeta de Riemann, para X a partir de 1"
+  },
+  {
+    "name": "Fcc_LAMBERTW",
+    "lib": "AKMATH",
+    "ret": "Double",
+    "args": [
+      "Double X"
+    ],
+    "description": "Ramo principal da função W de Lambert: W com W*exp(W) = X, para X a partir de -1/e"
+  },
+  {
     "name": "Fcc_SUITE",
     "lib": "AKQUALY",
     "ret": "Qualy",

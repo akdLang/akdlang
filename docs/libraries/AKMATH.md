@@ -109,6 +109,27 @@ O termo 1 aparece duas vezes, nos índices 1 e 2, e `Fcc_FIBONACCI_RANGE` manté
 
 `Fcc_HARMONIC` devolve Double e aceita qualquer N a partir de 0, em tempo constante. Até 64, soma os termos. Acima, usa a série de Euler-Maclaurin.
 
+## Funções especiais
+
+Seguem a regra das funções que devolvem Double: NaN fora do domínio e infinito quando a função tende a infinito ou o resultado não cabe. NaN como argumento dá NaN.
+
+| Função | NaN quando | Nos limites |
+|---|---|---|
+| `Fcc_GAMMA` | Zero, inteiro negativo ou -infinito | A partir de 171,63 dá infinito. Use `Fcc_LGAMMA` |
+| `Fcc_LGAMMA` | Nunca, exceto se receber NaN | Zero, inteiro negativo e infinito dão infinito. O sinal de Gamma se perde |
+| `Fcc_BETA` | Um argumento negativo, ou zero com infinito | Zero dá infinito e infinito dá 0 |
+| `Fcc_ERF`, `Fcc_ERFC` | Nunca, exceto se receber NaN | `Fcc_ERFC` dá 0 a partir de 27,3 |
+| `Fcc_BESSELJ` | Ordem negativa ou maior que 1000000 | Aceita X negativo. Infinito dá 0 |
+| `Fcc_BESSELY` | A mesma ordem, ou X negativo | Zero dá -infinito. Infinito dá 0 |
+| `Fcc_ZETA` | X menor que 1 | 1 dá infinito e infinito dá 1 |
+| `Fcc_LAMBERTW` | X menor que -1/e | -1/e dá -1 |
+
+O Double mais próximo de -1/e fica um pouco abaixo do valor exato. `Fcc_LAMBERTW` aceita esse Double como -1/e, para que `Fcc_LAMBERTW(-1.0/Fcc_EXP(1.0))` dê -1.
+
+**Precisão:** para X grande, prefira `Fcc_ERFC(X)` a `1-Fcc_ERF(X)`, e `Fcc_BETA(X, Y)` à fórmula com `Fcc_GAMMA`, que não cabe em Double, ou com `Fcc_LGAMMA`, que perde dígitos. O cálculo usa precisão estendida e o erro fica em torno de uma unidade no último dígito. A exceção é `Fcc_BESSELJ` e `Fcc_BESSELY` muito perto de um zero: ali o erro relativo cresce, mas o absoluto continua abaixo de 1e-16 para resultados de até 1.
+
+**Tempo:** em `Fcc_BESSELJ` e `Fcc_BESSELY`, cresce com a ordem. Na ordem 1000000, uma chamada leva alguns milissegundos.
+
 ## Funções
 
 <!-- funcoes -->
@@ -176,4 +197,13 @@ O termo 1 aparece duas vezes, nos índices 1 e 2, e `Fcc_FIBONACCI_RANGE` manté
 | `Fcc_PELL(Int N)` | Int | Termo N da sequência de Pell (0, 1, 2, 5...), com N de 0 a 50 |
 | `Fcc_TRIANGULAR(Int N)` | Int | Soma dos inteiros de 1 a N, com N de 0 a 4294967295 |
 | `Fcc_HARMONIC(Int N)` | Double | Soma de 1/K para K de 1 a N. Zero dá 0 e negativo dá NaN |
+| `Fcc_GAMMA(Double X)` | Double | Função Gamma. Para inteiros, é o fatorial de X-1 |
+| `Fcc_LGAMMA(Double X)` | Double | Logaritmo natural do módulo da função Gamma |
+| `Fcc_BETA(Double X, Double Y)` | Double | Função Beta de números positivos |
+| `Fcc_ERF(Double X)` | Double | Função erro |
+| `Fcc_ERFC(Double X)` | Double | Função erro complementar, 1 - erf(X), precisa também para X grande |
+| `Fcc_BESSELJ(Int Ordem, Double X)` | Double | Função de Bessel de primeira espécie, de ordem 0 a 1000000 |
+| `Fcc_BESSELY(Int Ordem, Double X)` | Double | Função de Bessel de segunda espécie, de ordem 0 a 1000000, para X positivo |
+| `Fcc_ZETA(Double X)` | Double | Função zeta de Riemann, para X a partir de 1 |
+| `Fcc_LAMBERTW(Double X)` | Double | Ramo principal da função W de Lambert: W com W*exp(W) = X, para X a partir de -1/e |
 <!-- fim -->
