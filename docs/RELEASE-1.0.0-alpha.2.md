@@ -11,7 +11,7 @@
 - AKQUALY: native test suites, assertions and JSON/JUnit reports.
 - VS Code extension 0.9.102 recognizes the updated grammar and library catalog.
 - Installer displays the SE version and an English language-selection prompt, including in an 80×24 terminal.
-- Canonical repository: [thiagoalanjs/akdlang](https://github.com/thiagoalanjs/akdlang).
+- Canonical repository: [akdLang/akdlang](https://github.com/akdLang/akdlang).
 
 ## Acceptance checklist
 

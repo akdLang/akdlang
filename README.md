@@ -21,7 +21,7 @@ akdLang is a statically typed language supporting procedural and object-oriented
 | Edition | Standard Edition (SE) |
 | Current source version | `1.0.0-alpha.2` |
 | Development phase | Beta testing after the feature freeze on 2026-12-24 |
-| Latest published package | [v1.0.0-alpha.1](https://github.com/thiagoalanjs/akdlang/releases/tag/v1.0.0-alpha.1) (pre-release) |
+| Latest published package | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (pre-release) |
 | Release candidate | `1.0.0-alpha.2` (not yet published; see [installation](docs/en/install.md)) |
 | Target | Linux x86-64; Ubuntu 24.04 package |
 
@@ -38,7 +38,7 @@ To build the compiler from source instead (repository access required):
 ```bash
 sudo apt update
 sudo apt install git build-essential binutils python3 libgmp-dev
-git clone https://github.com/thiagoalanjs/akdlang.git
+git clone https://github.com/akdLang/akdlang.git
 cd akdlang
 ./build.sh
 ./akdlang --version
