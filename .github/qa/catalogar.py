@@ -10,10 +10,16 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 out, theme, title, revision = Path(sys.argv[1]), *sys.argv[2:5]
 notes = Path(sys.argv[5]).read_text() if len(sys.argv) > 5 else ''
+# The link to a test names the commit, since its line moves when the file changes.
+commit = subprocess.run(['git', 'rev-parse', '--verify', revision+'^{commit}'], check=True, capture_output=True, text=True).stdout.strip()
+SOURCE = 'https://github.com/akdLang/akdlang/blob/'+commit
+if subprocess.run(['git', 'diff', '--quiet', commit, '--', 'qa']).returncode:
+    raise SystemExit(f'qa/ não é o de {revision}: as linhas dos links seriam outras')
 docs = Path('docs/tests')
 proof = docs/'evidence'
 # Number of the scenario: name and what it checks.
@@ -305,7 +311,7 @@ for number in sorted(groups):
 - Objetivo · Conferir {what}, em `{short}`.
 - Pré-condições · Linux x86-64, GCC, GMP, Python 3, Node.js, componentes de docs/SPRINT-09.md e compilação isolada de `{revision}`.
 - Reprodução · `./build.sh` e `{RUN[log]}`. Procure `{label}`.
-- Código · [{code}](../../../{path}#{at})
+- Código · [{code}]({SOURCE}/{path}#{at})
 - Evidências · [{log}.txt#L{line}](../evidence/{log}.txt#L{line}) e [{capture}](../evidence/{capture})
 - Tolerância · {margin}
 
