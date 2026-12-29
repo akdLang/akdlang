@@ -91,3 +91,21 @@ the same threshold. Use --limit to change the percentage and --fail to exit
 with code 1 on alerts. A command failure invalidates the run. A same-build
 comparison checks noise. A wrapper adding a delay checks alert detection.
 This synthetic measurement is independent of the mandatory QA job.
+
+### VFS and sanitizer checks
+
+On Docker hosts using the VFS storage driver use
+`AKD_QA_TMPFS=1 .github/qa/local.sh BASE /tmp/akd-evidence`.
+The runner extracts only mongod from the pinned image and installs the same
+Ubuntu package list directly in a disposable container. Allow 4 GiB of
+temporary memory for /tmp plus room for the build processes and APT.
+The container disconnects from the bridge before testing. A package install
+failure stops the run. Both modes run as ubuntu and copy the evidence before
+container cleanup. Use a regular checkout with its own .git directory.
+
+The sanitizer script first checks the runtime's shared library alternatives
+with `python3 qa/check-native-deps.py`. Missing components stop the campaign
+with code 2 and diagnostics listing Ubuntu packages. With all components
+installed the full suite runs. The HTTP failure fixture supplies a fixed
+message for curl code 7 to check exact fallback propagation independently
+of libcurl wording. An explicit error buffer must still take precedence.
