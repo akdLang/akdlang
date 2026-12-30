@@ -4,11 +4,11 @@ Base `286918c014c77758b0120546663d6013412e9d5d`, proposta `3c92835eb838dc4d46cf4
 
 | Métrica | Base | Proposta |
 | --- | ---: | ---: |
-| Compilador, linhas | 99,96% | 99,97% |
-| Compilador, desvios | 79,47% (9703/12210) | 78,85% (10077/12780) |
+| akdlangc.cpp linhas | 99,96% | 99,97% |
+| akdlangc.cpp branches | 79,47% (9703/12210) | 78,85% (10077/12780) |
 | Desvios sem os de exceção | 94,91% (8371/8820) | 94,72% (8744/9231) |
 | runtime.c linhas | 99,40% | 99,41% |
-| runtime.c desvios | 96,97% | 97,03% |
+| runtime.c branches | 96,97% | 97,03% |
 | libraries/lista.c, linhas e desvios | não existia | 100% |
 
 ## Análise
