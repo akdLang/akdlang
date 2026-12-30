@@ -37,7 +37,7 @@ Uso: [capítulo de mapas](pt-BR/language.md#mapas).
 | Variável do `FOREACH` | Cópia do item, com as conversões de uma atribuição. Vale na função inteira. Outro `FOREACH` com o mesmo tipo pode reusar o nome, se não estiver dentro do primeiro |
 | Mudar o tamanho durante o `FOREACH` | Erro `R528` na volta seguinte, inclusive depois do último item e se o tamanho voltou ao anterior. Trocar valores e ordenar é permitido, e `BREAK` antes da volta seguinte evita o erro |
 | Underflow em função protegida | Interrompe o programa ao gravar um valor ou ao usar uma chave calculada com perda |
-| Memória | 40 bytes por lugar, no mesmo limite de `List`. Os lugares dobram quando faltam e não diminuem, exceto em `Fcc_CLEAR` |
+| Memória | 40 bytes por lugar, no mesmo limite de `List`. Os lugares dobram quando faltam e não diminuem, exceto em `Fcc_CLEAR`. Se o dobro passa do limite, o mapa é refeito no mesmo tamanho, sem as chaves retiradas |
 
 `FOREACH` sobre `Map` entrega só as chaves. A proposta não dizia o que ele entregaria.
 

@@ -99,6 +99,7 @@ def register(case):
     check(556, 'try-dentro-e-fora', L+'TRY :: FOREACH Int $VR_X IN $VR_L :: TRY :: IF $VR_X==2 :: CONTINUE; ::EIF Psh >> 6/($VR_X-1); ::ETRY CATCH Error $VR_E :: Psh >> "e"; ::ECATCH IF $VR_X==3 :: THROW "fim"; ::EIF ::EFOREACH ::ETRY CATCH Error $VR_E :: Psh >> $VR_E.$VR_MESSAGE; ::ECATCH', 'e3fim')
     check(556, 'captura-a-mudanca', L+'TRY :: FOREACH Int $VR_X IN $VR_L :: $VR_L.Fcc_CLEAR(); ::EFOREACH ::ETRY CATCH Error $VR_E :: Psh >> $VR_E.$VR_CODE; ::ECATCH FOREACH Int $VR_X IN $VR_L :: Psh >> "x"; ::EFOREACH', 'R528')
     check(556, 'captura-a-chave', M+'TRY ::\n Psh >> $VR_M["nada"]; ::ETRY CATCH Error $VR_E :: Psh >> $VR_E.$VR_CODE >> $VR_E.$VR_LINE >> $VR_E.$VR_MESSAGE; ::ECATCH', 'R5263chave ausente em Map: nada')
+    check(556, 'item-sem-perda-anterior', 'Psh >> Fcc_BISECTION(Fcc_F,0.5,3.0,0.000000001,100);', '0.99999999988358468', header='CALL_LIB AKSOLVER;\n', helper='Double Fcc_F(Double $VR_X) :: List<Double> $VR_L; $VR_L.Fcc_ADD(1.0); $VR_L.Fcc_ADD(0.0); Double $VR_T=0; Double $VR_Z=0; FOREACH Double $VR_K IN $VR_L :: $VR_T+=$VR_K; $VR_Z=$VR_X*1.0e-200*1.0e-200; ::EFOREACH ret $VR_X-$VR_T; ::EFcc\n')
     check(556, 'em-callback', 'Psh >> Fcc_BISECTION(Fcc_F,0.0,3.0,0.000000001,100);', '1.5', header='CALL_LIB AKSOLVER;\n', helper='Double Fcc_F(Double $VR_X) :: Map<Str, Double> $VR_M; $VR_M["x"]=$VR_X; $VR_M["y"]=0-1; $VR_M["y"]-=0.5; Double $VR_T=0; FOREACH Str $VR_K IN $VR_M :: $VR_T+=$VR_M[$VR_K]; ::EFOREACH ret $VR_T; ::EFcc\n')
 
     # Errors while the program runs
@@ -172,6 +173,11 @@ def register(case):
     # The collector runs inside the method, when only it has the new collection.
     check(558, 'coleta-dentro-de-keys', N+'List<Int> $VR_B; WHILE $VR_B.Fcc_LEN()<4096 :: $VR_B.Fcc_ADD(1); ::EWHILE WHILE $VR_I<49152 :: $VR_M[$VR_I]=$VR_I; $VR_I++; ::EWHILE List<Int> $VR_G; '+'$VR_G=$VR_B.Fcc_COPY(); '*3+'$VR_G=$VR_B; List<Int> $VR_K=$VR_M.Fcc_KEYS(); Psh >> $VR_K.Fcc_LEN() >> $VR_K[49151]; // AKDLANG_MEMORY=3\n', '4915249151')
     check(558, 'coleta-dentro-de-copy', N+'WHILE $VR_I<3000 :: $VR_M[$VR_I]=$VR_I; $VR_I++; ::EWHILE Map<Int, Int> $VR_C; '+'$VR_C=$VR_M.Fcc_COPY(); '*30+'Psh >> $VR_C.Fcc_LEN() >> $VR_C[2999]; // AKDLANG_MEMORY=1\n', '30002999')
+    # 26,214 entries fit in 1 MiB: these maps cannot double.
+    check(558, 'limite-reusa-lugar', N+'WHILE $VR_I<16384 :: $VR_M[$VR_I]=$VR_I; $VR_I++; ::EWHILE WHILE $VR_I<16390 :: $VR_M.Fcc_REMOVE($VR_I-16384); $VR_M[$VR_I]=$VR_I; $VR_I++; ::EWHILE Int $VR_T=0; FOREACH Int $VR_K IN $VR_M :: $VR_T+=$VR_M[$VR_K]-$VR_K+1; ::EFOREACH Psh >> $VR_M.Fcc_LEN() >> " " >> $VR_T >> $VR_M.Fcc_HAS(5) >> $VR_M.Fcc_HAS(6); // AKDLANG_MEMORY=1\n', '16384 1638401')
+    check(558, 'limite-sem-lugar', N+'WHILE $VR_I<16384 :: $VR_M[$VR_I]=1; $VR_I++; ::EWHILE Psh >> $VR_M.Fcc_LEN(); $VR_M[$VR_I]=1; // AKDLANG_MEMORY=1\n', '16384', error='limite de memoria de Map excedido', rc=2)
+    check(558, 'copia-justa', N+'WHILE $VR_I<28000 :: $VR_M[$VR_I]=$VR_I; $VR_I++; ::EWHILE Map<Int, Int> $VR_C=$VR_M.Fcc_COPY(); $VR_C[$VR_I]=1; Psh >> $VR_C.Fcc_LEN() >> " " >> $VR_C[27999]; // AKDLANG_MEMORY=3\n', '28001 27999')
+    check(558, 'laco-solta-a-colecao', N+'Int $VR_T=0; WHILE $VR_I<6000 :: $VR_M[$VR_I]=1; $VR_I++; ::EWHILE '+'FOREACH Int $VR_K IN $VR_M.Fcc_COPY() :: $VR_T++; IF $VR_K==9 :: BREAK; ::EIF ::EFOREACH '*8+'Psh >> $VR_T; // AKDLANG_MEMORY=1\n', '80')
     check(558, 'remover-devolve-lugar', N+'WHILE $VR_I<200000 :: $VR_M[$VR_I]=1; IF $VR_I>99 :: $VR_M.Fcc_REMOVE($VR_I-100); ::EIF $VR_I++; ::EWHILE Psh >> $VR_M.Fcc_LEN(); // AKDLANG_MEMORY=1\n', '100')
     check(558, 'laco-de-foreach-nao-acumula', L+'Int $VR_I; Int $VR_T=0; FOR $VR_I=0; $VR_I<3000; $VR_I++ :: FOREACH Int $VR_X IN $VR_L.Fcc_COPY() :: $VR_T+=$VR_X; ::EFOREACH ::EFOR Psh >> $VR_T; // AKDLANG_MEMORY=1\n', '18000')
 

@@ -162,6 +162,7 @@ auto Compiler::foreachLoop() -> void {
   loopBody(next,end,"EFOREACH");
   walking.erase(name);
   a.jmp(next);a.mark(end);
+  a.imm(0);a.store(state); // the collection is no longer kept
  }
 
 auto Compiler::loopJump() -> void {

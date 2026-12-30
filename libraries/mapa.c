@@ -61,8 +61,10 @@ static void map_append(Map*m,uint64_t hash,uint64_t key,uint64_t value){
 static void map_room(Map*m,size_t n,uintptr_t low){
  size_t cap=m->cap?m->cap:4;
  while(n>cap/4*3)cap*=2;
- const size_t more=MAP_BYTES*(cap-m->cap);
+ size_t more=MAP_BYTES*(cap-m->cap);
  if(more>ARRAY_LIMIT-array_bytes)gc_collect(low);
+ // Near the limit, the places of the removed entries still serve.
+ if(more>ARRAY_LIMIT-array_bytes&&n<=cap/2){cap/=2;more=MAP_BYTES*(cap-m->cap);}
  if(more>ARRAY_LIMIT-array_bytes)fail("limite de memoria de Map excedido");
  MapEntry*old=m->entries;
  MapEntry*entries=calloc(cap,MAP_BYTES);

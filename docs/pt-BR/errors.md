@@ -41,7 +41,7 @@ A extensão agrupa os erros de compilação nestes códigos.
 | AKD318 | Semântica | Declare os membros da CLASS com PUBLIC, PRIVATE ou PROTECTED. O construtor exige PUBLIC. Confira a classe que declarou o membro e use um método público para acesso externo. |
 | AKD319 | Semântica | Escreva List&lt;Tipo>, com um tipo de item aceito. Leia ou troque um item por vez; REF aceita a lista, não o item. Fcc_SORT de objetos, ENUM e Bool recebe o nome de uma função Int(Tipo, Tipo). |
 | AKD320 | Sintaxe | Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro. |
-| AKD321 | Semântica | Escreva Map&lt;Chave, Valor>, com chave Str, Int, Char, Byte, Bool ou ENUM, e percorra List ou Map com FOREACH Tipo $VR_NOME IN coleção :: ... ::EFOREACH. Num Map, FOREACH dá as chaves. |
+| AKD321 | Semântica | Escreva Map&lt;Chave, Valor>, com chave Str, Int, Char, Byte, Bool ou ENUM, e percorra List ou Map com FOREACH Tipo $VR_NOME IN coleção :: ... ::EFOREACH. Num Map, FOREACH dá as chaves. REF aceita o mapa, não o item. |
 | AKD900 | Editor | Não foi possível executar o compilador. |
 
 ## Compilador

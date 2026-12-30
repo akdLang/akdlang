@@ -41,7 +41,7 @@
 | AKD318 | 语义 | CLASS 成员使用 PUBLIC、PRIVATE 或 PROTECTED。构造函数需要 PUBLIC。外部访问请使用公共方法。 |
 | AKD319 | 语义 | 请写成 List&lt;类型>，并使用可接受的元素类型。每次读取或替换一个元素；REF 接受列表，但不接受元素。对象、ENUM 和 Bool 的 Fcc_SORT 需要传入函数 Int(类型, 类型) 的名称。 |
 | AKD320 | 语法 | 请用 ::ETRY 结束 TRY，然后编写 CATCH Error $VR_NAME :: ... ::ECATCH。使用 THROW 和 Str 文本创建错误。 |
-| AKD321 | 语义 | 请写成 Map&lt;键, 值>，键的类型为 Str、Int、Char、Byte、Bool 或 ENUM，并使用 FOREACH 类型 $VR_NAME IN 集合 :: ... ::EFOREACH 遍历 List 或 Map。对于 Map，FOREACH 给出键。 |
+| AKD321 | 语义 | 请写成 Map&lt;键, 值>，键的类型为 Str、Int、Char、Byte、Bool 或 ENUM，并使用 FOREACH 类型 $VR_NAME IN 集合 :: ... ::EFOREACH 遍历 List 或 Map。对于 Map，FOREACH 给出键。REF 接受映射，不接受元素。 |
 | AKD900 | 编辑器 | 无法运行编译器。 |
 
 ## 编译器

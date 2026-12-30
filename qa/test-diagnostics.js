@@ -184,6 +184,7 @@ cases.push(
  ['MAP printed',program('Map<Str, Int> $VR_M; Psh >> $VR_M;'),'AKD321',';'],
  ['MAP unknown method',program('Map<Str, Int> $VR_M; $VR_M.Fcc_ADD(1);'),'AKD321','Fcc_ADD'],
  ['MAP extra index',program('Map<Str, Int> $VR_M; Psh >> $VR_M["a"][1];'),'AKD321','['],
+ ['MAP item by REF','Void Fcc_R(REF Int $VR_X) :: ret; ::EFcc\n'+program('Map<Str, Int> $VR_M; Fcc_R(REF $VR_M["a"]);'),'AKD321','['],
  ['MAP key value',program('Map<Str, Int> $VR_M; $VR_M[7]=1;'),'AKD304','7'],
  ['FOREACH type',program('FOREACH Int $VR_X IN 3 :: ::EFOREACH'),'AKD321','3'],
  ['FOREACH without type',program('List<Int> $VR_L; FOREACH $VR_X IN $VR_L :: ::EFOREACH'),'AKD321','$VR_X'],

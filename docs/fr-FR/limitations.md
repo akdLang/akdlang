@@ -26,7 +26,7 @@ La version publiée est une préversion alpha. Le projet est en phase alpha ; ne
 - Textes : 1 Gio utilisés simultanément. Même limite pour les matrices et vecteurs.
 - `AKDLANG_MEMORY`, une variable d’environnement du programme compilé, modifie ces limites, en Mio : `AKDLANG_MEMORY=4096 ./programme` donne 4 Gio à chaque groupe. Les objets des bibliothèques disposent de quatre fois plus. Un texte occupe au plus 1 Gio. Près de la limite, un texte ou un objet très grand peut être refusé même s’il reste de la mémoire que le programme n’utilise plus et qui n’est pas encore libérée.
 - `List` : 1 Gio d’éléments, avec les tableaux de taille calculée. `AKDLANG_MEMORY` change aussi cette limite. `Fcc_SORT` utilise 16 octets de plus par élément pendant le tri, hors de cette limite.
-- `Map` : partage la limite de `List`, avec 40 octets par emplacement. Les emplacements doublent quand ils manquent ; la limite par défaut permet donc 16 777 216 clés.
+- `Map` : partage la limite de `List`, avec 40 octets par emplacement. Les emplacements doublent quand ils manquent ; la limite par défaut permet donc 16 777 216 clés. Près de la limite, la map réutilise encore les emplacements des clés retirées.
 - `BigInt`, `BigRat` et `Complex` : 262144 objets simultanément. `BigInt` : 16384 bits.
 
 **Nombres**

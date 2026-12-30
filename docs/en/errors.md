@@ -41,7 +41,7 @@ The extension groups the compilation errors under these codes.
 | AKD318 | Semantics | Declare CLASS members with PUBLIC, PRIVATE or PROTECTED. Constructors require PUBLIC. Check the declaring class and use a public method for external access. |
 | AKD319 | Semantics | Write List&lt;Type>, with an accepted item type. Read or replace one item at a time; REF accepts the list, not the item. Fcc_SORT of objects, ENUM and Bool takes the name of an Int(Type, Type) function. |
 | AKD320 | Syntax | Close TRY with ::ETRY and then write CATCH Error $VR_NAME :: ... ::ECATCH. Use THROW with a Str text to create an error. |
-| AKD321 | Semantics | Write Map&lt;Key, Value>, with a Str, Int, Char, Byte, Bool or ENUM key, and go through a List or Map with FOREACH Type $VR_NAME IN collection :: ... ::EFOREACH. In a Map, FOREACH gives the keys. |
+| AKD321 | Semantics | Write Map&lt;Key, Value>, with a Str, Int, Char, Byte, Bool or ENUM key, and go through a List or Map with FOREACH Type $VR_NAME IN collection :: ... ::EFOREACH. In a Map, FOREACH gives the keys. REF accepts the map, not the item. |
 | AKD900 | Editor | The compiler could not be run. |
 
 ## Compiler

@@ -26,7 +26,7 @@ La versión publicada es una versión preliminar alpha. El proyecto se encuentra
 - Textos: 1 GiB en uso simultáneo. Matrices y vectores: lo mismo.
 - `AKDLANG_MEMORY`, una variable de entorno del programa compilado, cambia estos límites, en MiB: `AKDLANG_MEMORY=4096 ./programa` da 4 GiB a cada grupo. Los objetos de las bibliotecas tienen cuatro veces más. Un texto tiene hasta 1 GiB. Cerca del límite, un texto u objeto muy grande puede rechazarse aunque haya memoria que el programa ya no usa y que aún no se ha liberado.
 - `List`: 1 GiB de elementos, junto con los arrays de tamaño calculado. `AKDLANG_MEMORY` también cambia este límite. `Fcc_SORT` usa 16 bytes más por elemento mientras ordena, fuera del límite.
-- `Map`: usa el mismo límite que `List`, con 40 bytes por lugar. Los lugares se duplican cuando faltan, por lo que el límite predeterminado admite 16.777.216 claves.
+- `Map`: usa el mismo límite que `List`, con 40 bytes por lugar. Los lugares se duplican cuando faltan, por lo que el límite predeterminado admite 16.777.216 claves. Cerca del límite, el mapa aún aprovecha los lugares de las claves quitadas.
 - `BigInt`, `BigRat` y `Complex`: 262144 objetos simultáneos. `BigInt`: 16384 bits.
 
 **Números**

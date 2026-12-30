@@ -41,7 +41,7 @@
 | AKD318 | 意味 | CLASS のメンバーには PUBLIC、PRIVATE、PROTECTED を指定します。コンストラクタには PUBLIC が必要です。外部からは公開メソッドを使用します。 |
 | AKD319 | 意味 | 使用できる要素の型を指定して List&lt;型> と書いてください。要素の読み書きは 1 つずつ行います。REF はリストを受け付けますが、要素は受け付けません。オブジェクト、ENUM、Bool の Fcc_SORT には関数 Int(型, 型) の名前を渡します。 |
 | AKD320 | 構文 | TRY を ::ETRY で閉じ、続けて CATCH Error $VR_NAME :: ... ::ECATCH と書いてください。エラーを作成するには Str のテキストを付けて THROW を使います。 |
-| AKD321 | 意味 | キーに Str、Int、Char、Byte、Bool、ENUM のいずれかを指定して Map&lt;キー, 値> と書き、List や Map は FOREACH 型 $VR_NAME IN コレクション :: ... ::EFOREACH で順に処理してください。Map では FOREACH はキーを返します。 |
+| AKD321 | 意味 | キーに Str、Int、Char、Byte、Bool、ENUM のいずれかを指定して Map&lt;キー, 値> と書き、List や Map は FOREACH 型 $VR_NAME IN コレクション :: ... ::EFOREACH で順に処理してください。Map では FOREACH はキーを返します。REF はマップを受け付けますが、要素は受け付けません。 |
 | AKD900 | エディター | コンパイラを実行できませんでした。 |
 
 ## コンパイラ
