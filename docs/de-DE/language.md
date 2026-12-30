@@ -195,7 +195,7 @@ Int Fcc_MAIN() ::
 
 ## Arrays
 
-`Int $VR_A[10];` und `Double $VR_T[3][4];` enthalten Zahlen in einer bzw. zwei Dimensionen, beginnend bei Index 0. Die Größe kann ein `Int`-Ausdruck sein. Ein Index außerhalb des Arrays beendet das Programm.
+`Int $VR_A[10];` und `Double $VR_T[3][4];` enthalten Zahlen in einer bzw. zwei Dimensionen, beginnend bei Index 0. Die Größe kann ein `Int`-Ausdruck sein. Ein Index außerhalb des Arrays beendet das Programm. Klassen- und Schnittstellenarrays sind als lokale Variablen und Parameter ebenfalls ein- oder zweidimensional, jedoch nicht als Felder zulässig.
 
 ## Strukturen
 
@@ -231,7 +231,7 @@ Int Fcc_MAIN() ::
 
 ## Klassen
 
-Diese Beispiele zeigen die schrittweise Einführung der Objektorientierung: Klassen mit öffentlichen Attributen, Methoden und einem Konstruktor, Einfachvererbung, von abgeleiteten Klassen überschreibbare Methoden und mit `NEW` erstellte Objekte. Der ältere Abschnitt der englischen Referenz behauptet, dass `PRIVATE` und Schnittstellen mit Angabe der Datei und Zeile abgelehnt werden. Dies widerspricht der neueren Seite [Klassen und Instanz-Callbacks](objects.md); die Angaben werden noch technisch abgeglichen.
+Diese Version unterstützt Klassen mit Attributen, Methoden und Konstruktoren, Einfachvererbung, dynamische Methodenbindung, Schnittstellen und mit `NEW` erzeugte Objekte. Attribute und Methoden werden explizit mit `PUBLIC`, `PROTECTED` oder `PRIVATE` deklariert; Konstruktoren müssen `PUBLIC` sein. Schnittstellen werden mit `INTF` und `::EINTF` deklariert; Klassen implementieren Schnittstellen mit `IMPL`. Gewöhnliche Methoden und Konstruktoren können nach Anzahl der Argumente überladen werden, nicht allein nach Parametertyp bei gleicher Argumentzahl. Siehe [Klassen und Instanz-Callbacks](objects.md) und die nachfolgenden Klassenbeispiele.
 
 ```akdlang
 CLASS Person ::
@@ -263,7 +263,7 @@ Bia
 - **`NULL`.** Das Lesen oder Schreiben eines Attributs von `NULL` beendet das Programm mit Exitcode 2 und Zeilenangabe.
 - **Speicher.** Nicht mehr erreichbare Objekte werden einschließlich zyklischer Referenzen freigegeben. Objekte und `LIVE STRUCT`-Instanzen teilen ein Limit von 64 MiB.
 
-Eine Klasse kann auch Methoden (in der Klasse geschriebene Funktionen) und einen Konstruktor besitzen, der denselben Namen wie die Klasse und keinen Rückgabetyp hat:
+Eine Klasse kann auch Methoden (in der Klasse geschriebene Funktionen) und öffentliche Konstruktoren besitzen, die denselben Namen wie die Klasse und keinen Rückgabetyp haben:
 
 ```akdl
 CLASS Account ::
@@ -292,7 +292,7 @@ Ana 150
 ```
 
 - **`this`** ist das Objekt des Aufrufs, ausschließlich innerhalb einer Methode oder eines Konstruktors. Ein Attribut wird immer als `this.$VR_X` geschrieben, eine andere Methode als `this.Fcc_X()`. `this` kann nicht zugewiesen werden.
-- **Aufrufe** beginnen bei einer Variable oder bei `this`. `NEW Account("Ana", 0).Fcc_X()` und `$VR_A.Fcc_X().Fcc_Y()` werden abgelehnt. Der Aufruf einer Methode von `NULL` beendet das Programm mit Exitcode 2 und Zeilenangabe.
+- **Aufrufe.** Methoden können auch bei temporären Objekten und in Aufrufketten verwendet werden; für den Zugriff auf Felder temporärer Objekte muss das Objekt zuvor einer Variablen zugewiesen werden. Der Aufruf einer Methode von `NULL` beendet das Programm mit Exitcode 2 und Zeilenangabe.
 - **Konstruktor.** `NEW` erzeugt das Objekt mit den Standardwerten und führt dann den Konstruktor aus. Eine Klasse ohne Konstruktor akzeptiert keine Argumente.
 
 `EXTENDS` bezeichnet die Basisklasse einer Klasse. Die abgeleitete Klasse übernimmt Attribute und Methoden der Basisklasse und fügt eigene hinzu:
@@ -387,7 +387,7 @@ square, a shape: 16
 - **`SUPER.Fcc_NAME()`** ruft die Version der Basisklasse in jeder Methode oder jedem Konstruktor der abgeleiteten Klasse auf.
 - **Konstruktoren.** Eine virtuelle Methode, die im Konstruktor der Basisklasse aufgerufen wird, führt bereits die Version des tatsächlichen Objekts aus. Die Attribute der abgeleiteten Klasse haben zu diesem Zeitpunkt noch ihre Standardwerte.
 
-Schreiben Sie `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` und `::ECLASS` in Großbuchstaben. Die ältere Referenz verlangt für jedes Attribut, jede Methode und jeden Konstruktor `PUBLIC` und beschreibt Attributtypen wie bei `STRUCT`: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` oder eine Klasse, auch eine später deklarierte. Danach besitzt ein Attribut keinen Initialwert und ist kein Array. Zu neueren Zugriffsbeschränkungen und Schnittstellen siehe [Klassen und Instanz-Callbacks](objects.md). `CLASS`, `ECLASS`, `PUBLIC` und `NEW` sind reservierte Wörter. Die vollständigen ursprünglichen Verträge auf Portugiesisch finden Sie in [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) und [POO-06](../POO-06.md).
+Schreiben Sie `CLASS`, `EXTENDS`, `PUBLIC`, `PROTECTED`, `PRIVATE`, `NEW`, `SUPER` und `::ECLASS` in Großbuchstaben. Jedes Attribut und jede Methode benötigt einen expliziten Zugriffsmodifikator; Konstruktoren erfordern `PUBLIC`. Attribute können die Typen `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT`, Klassen oder die wissenschaftlichen Typen `Vector`, `Matrix`, `Complex`, `BigInt` und `BigRat` besitzen. Klassen- und Schnittstellenarrays mit einer oder zwei Dimensionen werden als lokale Variablen und Parameter unterstützt, nicht als Felder. `CLASS`, `ECLASS`, `PUBLIC` und `NEW` sind reservierte Wörter. Siehe [Klassen und Instanz-Callbacks](objects.md); die ursprünglichen Verträge stehen in [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-04](../POO-04.md), [POO-05](../POO-05.md), [POO-06](../POO-06.md), [POO-07](../POO-07.md), [POO-08](../POO-08.md), [POO-09](../POO-09.md), [POO-10](../POO-10.md), [POO-11](../POO-11.md), [POO-12](../POO-12.md), [POO-13](../POO-13.md) und [POO-15–18](../POO-15-18.md) zur Verfügung.
 
 ## Prüfungen
 

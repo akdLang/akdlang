@@ -10,7 +10,7 @@ Die veröffentlichte Version ist eine Alpha-Vorabversion. Das Projekt befindet s
 
 **Sprache**
 
-- Der ältere Stand der englischen Sprachreferenz beschreibt nur öffentliche Attribute und Methoden und [kein `PRIVATE`, keine Schnittstellen oder Methodenüberladung](language.md#klassen) sowie keine Objektarrays. Die Seite [Klassen und Instanz-Callbacks](objects.md) beschreibt neuere Funktionen; dieser Widerspruch wird noch technisch geprüft.
+- [Klassen](language.md#klassen) benötigen explizite Zugriffsmodifikatoren (`PUBLIC`, `PROTECTED`, `PRIVATE`); Konstruktoren sind `PUBLIC`. Schnittstellen (`INTF`/`IMPL`) und Klassen- bzw. Schnittstellenarrays (lokale Variablen und Parameter, eine oder zwei Dimensionen) werden unterstützt; solche Arrays sind keine Felder. Gewöhnliche Methoden und Konstruktoren werden nach Argumentanzahl überladen, nicht nach Typ bei gleicher Argumentanzahl. Weitere Einzelheiten: [Klassen und Instanz-Callbacks](objects.md).
 - Blöcke, Klammern, Vorzeichen, Aufrufe und verkettete Methoden lassen sich insgesamt bis zu 256 Ebenen verschachteln. Eine lange `ELSE IF`-Kette oder eine lange Summe gilt nicht als Verschachtelung. `NAMESPACE`-Blöcke werden gesondert gezählt, ebenfalls bis zu 256 Ebenen.
 
 **Plattform**
