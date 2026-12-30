@@ -989,6 +989,16 @@
    "de-DE": "Schließen Sie TRY mit ::ETRY und schreiben Sie danach CATCH Error $VR_NAME :: ... ::ECATCH. Mit THROW und einem Str-Text erzeugen Sie einen Fehler.",
    "ja-JP": "TRY を ::ETRY で閉じ、続けて CATCH Error $VR_NAME :: ... ::ECATCH と書いてください。エラーを作成するには Str のテキストを付けて THROW を使います。",
    "zh-CN": "请用 ::ETRY 结束 TRY，然后编写 CATCH Error $VR_NAME :: ... ::ECATCH。使用 THROW 和 Str 文本创建错误。"
+  },
+  "Escreva Map<Chave, Valor>, com chave Str, Int, Char, Byte, Bool ou ENUM, e percorra List ou Map com FOREACH Tipo $VR_NOME IN colecao :: ... ::EFOREACH. Num Map, FOREACH da as chaves.": {
+   "id": "E100",
+   "en-US": "Write Map<Key, Value>, with a Str, Int, Char, Byte, Bool or ENUM key, and go through a List or Map with FOREACH Type $VR_NAME IN collection :: ... ::EFOREACH. In a Map, FOREACH gives the keys.",
+   "pt-BR": "Escreva Map<Chave, Valor>, com chave Str, Int, Char, Byte, Bool ou ENUM, e percorra List ou Map com FOREACH Tipo $VR_NOME IN coleção :: ... ::EFOREACH. Num Map, FOREACH dá as chaves.",
+   "es-ES": "Escriba Map<Clave, Valor>, con una clave Str, Int, Char, Byte, Bool o ENUM, y recorra List o Map con FOREACH Tipo $VR_NOMBRE IN colección :: ... ::EFOREACH. En un Map, FOREACH da las claves.",
+   "fr-FR": "Écrivez Map<Clé, Valeur>, avec une clé Str, Int, Char, Byte, Bool ou ENUM, et parcourez List ou Map avec FOREACH Type $VR_NOM IN collection :: ... ::EFOREACH. Pour une Map, FOREACH donne les clés.",
+   "de-DE": "Schreiben Sie Map<Schlüssel, Wert> mit einem Schlüssel vom Typ Str, Int, Char, Byte, Bool oder ENUM und durchlaufen Sie List oder Map mit FOREACH Typ $VR_NAME IN Sammlung :: ... ::EFOREACH. Bei einer Map liefert FOREACH die Schlüssel.",
+   "ja-JP": "キーに Str、Int、Char、Byte、Bool、ENUM のいずれかを指定して Map<キー, 値> と書き、List や Map は FOREACH 型 $VR_NAME IN コレクション :: ... ::EFOREACH で順に処理してください。Map では FOREACH はキーを返します。",
+   "zh-CN": "请写成 Map<键, 值>，键的类型为 Str、Int、Char、Byte、Bool 或 ENUM，并使用 FOREACH 类型 $VR_NAME IN 集合 :: ... ::EFOREACH 遍历 List 或 Map。对于 Map，FOREACH 给出键。"
   }
  },
  "functions": {

@@ -52,8 +52,8 @@ auto Compiler::field(Var v) -> Var {
   }
   for(;;){
    if(itemAhead(v)&&t[afterIndices(p)].s=="."){
-    const Ty item=lists[v.ty-LIST];
-    itemPlace(v);itemLoad();
+    const Ty item=itemType(v.ty);
+    itemPlace(v);itemLoad(v.ty);
     int off=reserve(1);
     a.store(off);
     v=Var{off,item};

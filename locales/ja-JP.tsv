@@ -822,6 +822,10 @@ R521	List が初期化されていません
 R522	Fcc_SORT の実行中は List を使用できません
 R523	List のインデックスが範囲外です
 R524	List のメモリ上限を超えました
+R525	Map が初期化されていません
+R526	Map にキーがありません: %.255s
+R527	Map のメモリ上限を超えました
+R528	FOREACH の実行中にコレクションが変更されました
 C313	CLASS のコンストラクタには PUBLIC が必要です
 C314	OVRD で可視性を下げられません: {0}
 C307	{0} メンバーへのアクセスが拒否されました: {1}.{2}
@@ -831,8 +835,8 @@ C310	NEW は INTF を受け付けません: {0}
 C311	{0} には {1} の公開メソッドが必要です
 C312	{0} と互換性のないシグネチャ
 C315	ネストが上限の {0} 段を超えています
-C316	REF は List の要素を受け付けません
-C317	ここでは List の要素を使用できません。変数を使用してください
+C316	REF は {0} の要素を受け付けません
+C317	ここでは {0} の要素を使用できません。変数を使用してください
 C318	Psh は List を出力しません: {0}
 C319	List には Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS、LIVE STRUCT のいずれかが必要ですが、{0} を受け取りました
 C320	{0} に余分なインデックスがあります
@@ -840,3 +844,9 @@ C321	{0} の Fcc_SORT には比較関数が必要です: Int Fcc_X({1}, {1})
 C322	List には要素の型が必要です: List<Int>
 C323	TRY には ::ETRY の後に CATCH Error $VR_NAME :: が必要です
 C324	CATCH は ::ETRY の後に 1 回だけ使用できます
+C325	Map のキーには Str、Int、Char、Byte、Bool、ENUM のいずれかが必要ですが、{0} が指定されました
+C326	Map の値には Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS、LIVE STRUCT のいずれかが必要ですが、{0} が指定されました
+C327	Map にはキーと値の型が必要です: Map<Str, Int>
+C328	Psh は Map を出力しません: {0}
+C329	FOREACH には List または Map が必要ですが、{0} が指定されました
+C330	FOREACH には 型 $VR_NAME IN コレクション が必要です

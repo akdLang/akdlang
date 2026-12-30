@@ -1590,6 +1590,7 @@ for name in ['textos','matematica','exatos','dados','rede','ciencia','sinais','e
 runpy.run_path(str(ROOT/'qa/gerador.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/memoria.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/erros.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/mapas.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/listas.py'))['register'](case)
 
 

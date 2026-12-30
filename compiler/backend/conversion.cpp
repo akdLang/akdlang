@@ -30,7 +30,7 @@ auto Compiler::toReal(Ty from,Ty to) -> void {
   a.emit({0x66,0x48,0x0f,0x7e,0xc0});
  }
 
-auto Compiler::tyName(Ty ty) -> string {if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isList(ty))return ty==LIST?"List":"List<"+tyName(lists[ty-LIST])+">";if(isArray(ty))return tyName(arrayElement(ty))+(arrayDimensions(ty)==2?"[][]":"[]");if(isStruct(ty)||isInstance(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","Void"};return names[ty];}
+auto Compiler::tyName(Ty ty) -> string {if(isFback(ty))return fbacks[ty-FBACK].name;if(isRef(ty))return "REF "+tyName(Ty(ty-REF));if(isList(ty))return ty==LIST?"List":"List<"+tyName(lists[ty-LIST])+">";if(isMap(ty))return ty==MAP?"Map":"Map<"+tyName(maps[ty-MAP].first)+", "+tyName(maps[ty-MAP].second)+">";if(isArray(ty))return tyName(arrayElement(ty))+(arrayDimensions(ty)==2?"[][]":"[]");if(isStruct(ty)||isInstance(ty))return record(ty).name;if(isOpaque(ty))return opaqueTypes()[ty-OPAQUE].name;if(ty>=ENUM)return enums.at(ty-ENUM);const char* names[]={"Int","Float","Double","Str","File","NULL","Matrix","Vector","Complex","BigInt","BigRat","Bool","Byte","Char","Void"};return names[ty];}
 
 auto Compiler::convert(Ty from,Ty to,size_t start,size_t expectedAt) -> void {if(from==to||derives(from,to)|| (from==N&&(to==H||isInstance(to)||isOpaque(to))))return;if(numeric(to))from=promoted(from);if(from==to)return;if(!numeric(from)||!numeric(to)){
    size_t actualAt=string::npos;

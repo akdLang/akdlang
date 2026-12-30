@@ -45,7 +45,7 @@ uint64_t ak_list_len(uint64_t h){return list_open(h)->n;}
 static void list_insert(List*l,size_t at,uint64_t x,uintptr_t low){
  list_room(l,l->n+1,low);
  memmove(l->items+at+1,l->items+at,8*(l->n-at));
- l->items[at]=x;l->n++;
+ l->items[at]=x;l->n++;l->changes++;
 }
 void ak_list_add(uint64_t h,uint64_t x,uintptr_t low){List*l=list_open(h);list_insert(l,l->n,x,low);}
 // The position after the last item is accepted, as in Fcc_ADD.
@@ -58,7 +58,7 @@ uint64_t ak_list_remove(uint64_t h,uint64_t at){
  List*l=list_open(h);
  if(at>=l->n)language_error("indice de List fora dos limites");
  const uint64_t x=l->items[at];
- l->n--;
+ l->n--;l->changes++;
  memmove(l->items+at,l->items+at+1,8*(l->n-at));
  return x;
 }
@@ -67,7 +67,7 @@ static void list_free(List*l){
  array_bytes-=bytes;gc_bytes-=bytes;
  free(l->items);l->items=NULL;l->n=l->cap=0;
 }
-void ak_list_clear(uint64_t h){list_free(list_open(h));}
+void ak_list_clear(uint64_t h){List*l=list_open(h);list_free(l);l->changes++;}
 // Equal as in ==: the text of a Str, the value of a number, the same object.
 uint64_t ak_list_find(uint64_t h,uint64_t x){
  const List*l=list_open(h);

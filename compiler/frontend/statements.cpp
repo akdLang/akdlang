@@ -78,7 +78,7 @@ auto Compiler::arrayDeclaration(const string& s,Ty ty,size_t declAt) -> void {
 auto Compiler::store(Var v,bool decl,bool forInit) -> void {
   if(!decl&&itemAhead(v)){itemAssignment(v,forInit);return;}bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
   if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
-  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newInstance(v.ty);else if(isList(v.ty))newList(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
+  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newInstance(v.ty);else if(isCollection(v.ty))newCollection(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
  }
 
 auto Compiler::assignment(bool forInit,bool allowMultiple) -> void {
@@ -111,6 +111,57 @@ auto Compiler::loopBody(int next,int end,const string& close,bool* jumps) -> boo
   if(jumps)*jumps=loops.back().jumps;
   loops.pop_back();
   return returns;
+ }
+
+// FOREACH and IN are not reserved. A type of the program named FOREACH would
+// have a variable next, never another name with a capital.
+auto Compiler::foreachAhead() -> bool {
+  if(!is("FOREACH")||t[p+1].literal)return false;
+  return namespacePart(p+1)||(t[p+1].s.rfind("$VR_",0)==0&&!isType());
+ }
+
+// FOREACH Tipo $VR_X IN colecao :: ... ::EFOREACH. The frame has the four words
+// that the runtime uses. The variable belongs to the whole function.
+auto Compiler::foreachLoop() -> void {
+  const size_t start=p++;
+  currentLine=t[start].line;
+  if(varToken())err("FOREACH requer Tipo $VR_NOME IN colecao");
+  const size_t typeAt=p;
+  const Ty ty=type();
+  if(aggregate(ty))errAt(typeAt,"FOREACH requer Tipo $VR_NOME IN colecao");
+  const string name=ident("$VR_");
+  const size_t nameAt=p-1;
+  if(!take("IN"))err("FOREACH requer Tipo $VR_NOME IN colecao");
+  const size_t from=p;
+  const auto array=vars.find(t[p].s);
+  if(array!=vars.end()&&array->second.array()&&is("::",1))err({"FOREACH requer List ou Map, recebido {0}",{"array"}});
+  const Ty collection=expr();
+  if(!isCollection(collection))errAt(from,{"FOREACH requer List ou Map, recebido {0}",{tyName(collection)}});
+  const size_t close=p;
+  need("::");
+  const size_t body=p;
+  guard();
+  const int state=reserve(4);
+  a.store(state);a.imm(0);a.store(state+8);
+  const auto known=vars.find(name);
+  if(known!=vars.end()&&(!known->second.each||known->second.ty!=ty||walking.count(name)))errAt(nameAt,{"variavel duplicada: {0}",{name}});
+  if(known==vars.end()){declare(name,ty,0,typeAt);vars[name].each=true;}
+  const Var v=vars[name];
+  const int next=a.label(),end=a.label();
+  a.mark(next);
+  p=start;point();
+  a.emit({0x48,0x8d,0xbd});a.u32(state); // rdi=state
+  rt(isMap(collection)?AK_MAP_EACH:AK_LIST_EACH);
+  a.test();a.jz(end);
+  slotAddress(v);a.emit({0x50});
+  a.load(state+24);clean();
+  p=close;convert(isMap(collection)?maps[collection-MAP].first:lists[collection-LIST],ty,from,typeAt);
+  writeValue(false,v);
+  p=body;
+  walking.insert(name);
+  loopBody(next,end,"EFOREACH");
+  walking.erase(name);
+  a.jmp(next);a.mark(end);
  }
 
 auto Compiler::loopJump() -> void {
@@ -220,7 +271,7 @@ auto Compiler::switchBody() -> bool {
 
 auto Compiler::compound() -> bool {
   static const set<string> words={"IF","WHILE","FOR","DO","SWITCH"};
-  return word(words)||tryAhead();
+  return word(words)||tryAhead()||foreachAhead();
  }
 
 auto Compiler::simple() -> bool {
@@ -266,7 +317,7 @@ auto Compiler::rejectDeclaration() -> void {
   if(word(words))err({"{0} antes das funcoes",{is("LIVE")?"LIVE STRUCT":t[p].s}});
  }
 
-auto Compiler::stmtImpl() -> bool {const Level level(*this);rejectDeclaration();if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
+auto Compiler::stmtImpl() -> bool {const Level level(*this);rejectDeclaration();if(foreachAhead()){foreachLoop();return false;}if(!is("WHILE"))point();if(take("IF")){int end=a.label();bool returns=ifbody(end);a.mark(end);return returns;}
   if(is("WHILE")){int start=a.label(),end=a.label();a.mark(start);point();need("WHILE");Ty x=expr();need("::");guard();truth(x);a.jz(end);loopBody(start,end,"EWHILE");a.jmp(start);a.mark(end);return false;}
   if(take("FOR")){assignment(true);need(";");int test=a.label(),inc=a.label(),body=a.label(),end=a.label();a.mark(test);point();Ty x=expr();need(";");guard();truth(x);a.jz(end);a.jmp(body);a.mark(inc);point();assignment();a.jmp(test);need("::");a.mark(body);loopBody(inc,end,"EFOR");a.jmp(inc);a.mark(end);return false;}
   if(take("DO")){need("::");return doLoop();}
@@ -275,13 +326,13 @@ auto Compiler::stmtImpl() -> bool {const Level level(*this);rejectDeclaration();
   if(take("ASSERT")){assertion();return false;}
   if(tryAhead())return tryBlock();
   if(throwAhead()){throwing();return true;}
-  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(isList(x))err({"Psh nao imprime List: {0}",{tyName(x)}});if(isClass(x))classErr({"Psh nao imprime objeto de CLASS: {0}",{tyName(x)}});if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
-  if(take("Scn")){need("<<");do{thisSpelling();auto v=field(writable(varIdent()));const bool item=itemAhead(v);if(item){itemPlace(v);itemLoad(true);v.ty=lists[v.ty-LIST];if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");}
+  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(isCollection(x))err({isMap(x)?"Psh nao imprime Map: {0}":"Psh nao imprime List: {0}",{tyName(x)}});if(isClass(x))classErr({"Psh nao imprime objeto de CLASS: {0}",{tyName(x)}});if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
+  if(take("Scn")){need("<<");do{thisSpelling();auto v=field(writable(varIdent()));const bool item=itemAhead(v);const Ty owner=v.ty;if(item){itemPlace(v);if(isList(v.ty))itemLoad(v.ty,true);v.ty=itemType(v.ty);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");}
    bool cell=!item&&aggregate(v.ty)&&is("[");if(!item){v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
    a.emit({0x50});}
    if(v.ty==CHAR)rt(AK_CHAR_INPUT);
    else{arg(7,v.ty);rt(AK_INPUT);}
-   clean();if(item)itemStore();else writeValue(cell,v);}while(take("<<"));need(";");return false;}
+   clean();if(item)itemStore(owner);else writeValue(cell,v);}while(take("<<"));need(";");return false;}
   if(take("ret")){
    if(retTy==VOID_RETURN){
     if(constructing&&!is(";"))classErr({"construtor de CLASS nao tem retorno: {0}",{tyName(vars.at("this").ty)}});

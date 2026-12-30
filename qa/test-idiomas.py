@@ -472,5 +472,12 @@ for code in LANGUAGES:
     rc, out, err = compiler('--lang', code, 'exec', p)
     check(f'erro capturado em {code}', (rc, out, err.split('\n')[0]), (2, f"{TEXTS[code][IDS['R', 'divisao Int por zero']]}|{IDS['R', 'divisao Int por zero']}\ndivisao Int por zero|\n", 'akdLang runtime: divisao Int por zero'))
 group('erros capturados por TRY')
+
+# The key keeps its text in every language.
+p = write('programas/mapa.akdl', main(' Map<Str, Int> $VR_M; Psh >> $VR_M["ação"];'))
+for code in LANGUAGES:
+    rc, out, err = compiler('--lang', code, 'exec', p)
+    check(f'chave ausente em {code}', (rc, out, err.split('\n')[0]), (2, '', 'akdLang runtime: '+TEXTS[code][IDS['R', 'chave ausente em Map: %.255s']].replace('%.255s', 'ação')))
+group('chave ausente em Map')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)

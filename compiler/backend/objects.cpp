@@ -60,14 +60,14 @@ auto Compiler::staticMember(bool instruction) -> Ty {
   if(it==classSlots.end()||t[p].literal)classErr({"atributo inexistente em {0}: {1}",{record(owner).name,name}});
   const ClassSlot& slot=it->second;
   checkAccess(owner,slot.access,name,p++);
-  if(isList(slot.ty)&&(is("[")||is("."))){ // from here on, as a variable
+  if(isCollection(slot.ty)&&(is("[")||is("."))){ // from here on, as a variable
    staticAddress(slot.index);deref();
    const int off=reserve(1);
    a.store(off);
    const Var v=field(Var{off,slot.ty});
    if(is("."))return methodCall(v);
    if(instruction){store(v,false,false);return v.ty;}
-   if(itemAhead(v)){itemPlace(v);itemLoad();return lists[v.ty-LIST];}
+   if(itemAhead(v)){itemPlace(v);itemLoad(v.ty);return itemType(v.ty);}
    const Ty ty=address(v);
    if(isStruct(ty))localStruct(v);else readValue(aggregate(v.ty)&&ty==D,v);
    return ty;
@@ -95,7 +95,7 @@ auto Compiler::initializeStatics() -> void {
   a.emit({0x48,0xb8});a.address(AK_STATIC_COUNT);a.emit({0x48,0xc7,0x00});a.u32(classSlots.size());
   for(auto& pair:classSlots){
    const auto& slot=pair.second;
-   if(isList(slot.ty)){newList(slot.ty);a.emit({0x50});staticAddress(slot.index);a.emit({0x59,0x48,0x89,0x08});}
+   if(isCollection(slot.ty)){newCollection(slot.ty);a.emit({0x50});staticAddress(slot.index);a.emit({0x59,0x48,0x89,0x08});}
    if(slot.literal==string::npos)continue;
    size_t saved=p;p=slot.literal;
    constantValue(Var{0,slot.ty});

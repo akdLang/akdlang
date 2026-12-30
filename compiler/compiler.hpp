@@ -135,22 +135,35 @@ struct Compiler : Libraries, CompilerTypes {
   // The type of the items of each List. The first one is not a type: it stands
   // for a List whose items are wrong, until type() tells the error.
   vector<Ty> lists{VOID_RETURN};
-  Ty listFound = LIST; // what resolveType() points at
-  bool listAhead(size_t at);
+  // The types of the key and of the value of each Map. The first one stands for
+  // a wrong Map, as in lists.
+  vector<pair<Ty, Ty>> maps{{VOID_RETURN, VOID_RETURN}};
+  Ty collectionFound = LIST; // what resolveType() points at
+  bool collectionAhead(size_t at, const char *name);
+  bool listAhead(size_t at) { return collectionAhead(at, "List"); }
+  bool mapAhead(size_t at) { return collectionAhead(at, "Map"); }
   size_t typeEnd(size_t at);
   Ty listOf(Ty item);
   bool listItem(Ty ty);
-  Ty listType();
-  void newList(Ty ty);
-  void listWords(Ty ty, int at, vector<pair<int, Ty>> &found);
-  void instanceLists(Ty ty);
-  bool itemAhead(const Var &v) { return isList(v.ty) && is("["); }
+  Ty mapOf(Ty key, Ty value);
+  bool mapKey(Ty ty) { return ty == S || ty == I || ty == CHAR || ty == BYTE || ty == BOOL || isEnum(ty); }
+  Ty innerType(const char *requirement, bool (Compiler::*accepted)(Ty));
+  Ty collectionType();
+  int debugType(Ty ty);
+  void newCollection(Ty ty);
+  void collectionWords(Ty ty, int at, vector<pair<int, Ty>> &found);
+  void instanceCollections(Ty ty);
+  Ty itemType(Ty ty) { return isMap(ty) ? maps[ty - MAP].second : lists[ty - LIST]; }
+  bool itemAhead(const Var &v) { return isCollection(v.ty) && is("["); }
   void itemPlace(const Var &v);
   void itemCheck();
-  void itemLoad(bool keep = false);
-  void itemStore();
+  void itemLoad(Ty ty, bool keep = false);
+  void itemStore(Ty ty);
   void itemAssignment(const Var &v, bool forInit);
-  Ty listCall(const Var &v);
+  Ty collectionCall(const Var &v);
+  bool foreachAhead();
+  void foreachLoop();
+  set<string> walking; // the variables of the FOREACH around this point
   void scanInstances();
   // Every name declared at the top of a file, with the token that declares it.
   // The program has one namespace. A file sees its own names and those of the
