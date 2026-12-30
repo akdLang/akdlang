@@ -228,7 +228,7 @@ Int Fcc_MAIN() ::
 
 ## 类
 
-面向对象功能分多阶段实现。本节中的早期示例展示公开属性、方法、构造函数、单继承、方法重写以及通过 `NEW` 创建对象。旧版英文说明曾将 `PRIVATE` 和接口标记为未支持；关于当前接口与访问权限，请以[类与实例方法回调](objects.md)及版本匹配的技术记录为准。
+面向对象功能支持类、属性、方法、构造函数、单继承、方法重写、通过 `NEW` 创建对象以及接口。使用 `PUBLIC`、`PROTECTED` 或 `PRIVATE` 显式声明成员的访问权限；构造函数必须为 `PUBLIC`。接口使用 `INTF` 和 `::EINTF` 声明，类使用 `IMPL` 声明所实现的接口。普通方法和构造函数的重载按参数个数区分，不支持参数个数相同而仅类型不同的重载。
 
 ```akdlang
 CLASS Person ::
@@ -289,7 +289,7 @@ Ana 150
 ```
 
 - **`this`** 表示此次调用的对象，仅能在方法或构造函数内部使用。属性写作 `this.$VR_X`，其他方法写作 `this.Fcc_X()`。不能对 `this` 本身赋值。
-- **调用。** 从变量或 `this` 发起调用。本节早期实现拒绝 `NEW Account("Ana", 0).Fcc_X()` 和 `$VR_A.Fcc_X().Fcc_Y()`；请参阅当前技术合同以核实较新版本的限制。调用 `NULL` 对象的方法会使程序停止，并报告退出码 2 及行号。
+- **调用。** 可从变量、`this` 和临时对象发起调用，也可进行方法链式调用（例如 `NEW Account("Ana", 0).Fcc_X()`、`$VR_A.Fcc_X().Fcc_Y()`）。访问临时对象的字段时须先将其赋给变量。调用 `NULL` 对象的方法会使程序停止，并报告退出码 2 及行号。
 - **构造函数。** `NEW` 使用默认值创建对象，然后运行构造函数。没有构造函数的类不接受参数。
 
 `EXTENDS` 指定类的基类。派生类具有基类的属性和方法，并添加自身的属性和方法：
@@ -384,7 +384,7 @@ square, a shape: 16
 - **`SUPER.Fcc_NAME()`** 在派生类的任意方法或构造函数中调用基类的实现。
 - **构造函数。** 在基类构造函数中调用虚方法时，会运行对象的实际方法版本。此时派生类的属性仍保留默认值。
 
-使用大写书写 `CLASS`、`EXTENDS`、`PUBLIC`、`NEW`、`SUPER` 和 `::ECLASS`。构造函数需要 `PUBLIC`。属性以 `STRUCT` 字段所支持的类型为基础：`Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`STRUCT`、`LIVE STRUCT` 或类（包括稍后声明的类）。关于属性的初始化、数组及访问修饰符，请参阅当前技术合同；旧版关于所有成员必须为 `PUBLIC` 的说明不适用于已引入访问控制的类。`CLASS`、`ECLASS`、`PUBLIC` 和 `NEW` 为保留关键字。葡萄牙语的原始技术合同位于 [POO-01](../POO-01.md)、[POO-02](../POO-02.md)、[POO-03](../POO-03.md)、[POO-05](../POO-05.md) 和 [POO-06](../POO-06.md)。
+使用大写书写 `CLASS`、`EXTENDS`、`PUBLIC`、`NEW`、`SUPER` 和 `::ECLASS`。属性和方法声明显式使用 `PUBLIC`、`PROTECTED` 或 `PRIVATE`，构造函数使用 `PUBLIC`。属性以 `STRUCT` 字段支持的类型为基础：`Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`STRUCT`、`LIVE STRUCT` 或类（包括稍后声明的类），也支持科学类型 `Vector`、`Matrix`、`Complex`、`BigInt` 和 `BigRat`。局部变量和参数支持一维、二维的类或接口对象数组，但不支持将此类数组声明为对象字段。`CLASS`、`ECLASS`、`PUBLIC` 和 `NEW` 为保留关键字。葡萄牙语的原始技术合同位于 [POO-01](../POO-01.md)、[POO-02](../POO-02.md)、[POO-03](../POO-03.md)、[POO-05](../POO-05.md) 和 [POO-06](../POO-06.md)。进一步查阅[类与实例方法回调](objects.md)、[POO-04](../POO-04.md)、[POO-07](../POO-07.md)、[POO-08](../POO-08.md)、[POO-09](../POO-09.md)、[POO-10](../POO-10.md)、[POO-11](../POO-11.md)、[POO-12](../POO-12.md)、[POO-13](../POO-13.md)及[POO-15-18](../POO-15-18.md)，了解扩展后的面向对象功能。
 
 ## 断言检查
 
