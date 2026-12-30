@@ -29,7 +29,7 @@ akdLang is a statically typed language supporting procedural and object-oriented
 | Release candidate | `1.0.0-alpha.2` (not yet published; see [installation](docs/en/install.md)) |
 | Target | Linux x86-64; Ubuntu 24.04 package |
 
-The beta testing phase is not a published beta package. The release sequence remains `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Not production-ready.** See [known limitations](docs/en/limitations.md).
+The release sequence remains `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Not production-ready.** See [known limitations](docs/en/limitations.md).
 
 ## Quick start
 

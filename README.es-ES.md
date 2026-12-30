@@ -29,7 +29,7 @@ akdLang es un lenguaje de tipado estático que admite programación procedural y
 | Versión candidata | `1.0.0-alpha.2` (aún no publicada; consulte la [instalación](docs/es-ES/install.md)) |
 | Plataforma de destino | Linux x86-64; paquete para Ubuntu 24.04 |
 
-La fase de pruebas beta no equivale a la publicación de un paquete beta. La secuencia de versiones sigue siendo `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Aún no está listo para producción.** Consulte las [limitaciones conocidas](docs/es-ES/limitations.md).
+La secuencia de versiones sigue siendo `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Aún no está listo para producción.** Consulte las [limitaciones conocidas](docs/es-ES/limitations.md).
 
 ## Inicio rápido
 
