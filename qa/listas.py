@@ -2,6 +2,8 @@
 contract, or from the same operations in Python, never from the compiler."""
 import functools
 import random
+import sys
+from pathlib import Path
 
 A = ('CLASS A ::\n PUBLIC Int $VR_N;\n PUBLIC Str $VR_T;\n PUBLIC List<A> $VR_F;\n PUBLIC A(Int $VR_X, Str $VR_Y) :: this.$VR_N=$VR_X; this.$VR_T=$VR_Y; ::EFcc\n'
      ' PUBLIC List<A> Fcc_FILHOS() :: ret this.$VR_F; ::EFcc\n PUBLIC VIRT Int Fcc_V() :: ret this.$VR_N; ::EFcc\n'
@@ -144,6 +146,8 @@ def register(case):
             ('for-composto', 'FOR $VR_L[0]+=1; TRUE; $VR_L[0]++ :: ::EFOR', 'atribuicao composta invalida na inicializacao de FOR'), ('assinatura', '$VR_L.Fcc_SORT(Fcc_R);', 'assinatura incompativel com Fcc_SORT: esperado Int(Int, Int), recebido Void(REF Int)'),
             ('new', '$VR_L=NEW List<Int>();', 'NEW requer uma CLASS, recebido List<Int>')]:
         refused(name, L+body, message, helper='Void Fcc_R(REF Int $VR_X) :: ::EFcc\n')
+    for name, after in [('texto', '"x"'), ('numero', '5'), ('nada', '')]:
+        refused('item-seguido-de-'+name, f'{L}$VR_L[0] {after};', 'atribuicao esperada')
     refused('texto-composto', 'List<Str> $VR_L; $VR_L[0]+="a";', 'atribuicao composta requer alvo numerico')
     refused('texto-incremento', 'List<Str> $VR_L; $VR_L[0]++;', 'incremento requer numero')
     refused('texto-scn', 'List<Str> $VR_L; Scn << $VR_L[0];', 'Scn requer variavel numerica ou Char')
@@ -186,3 +190,13 @@ def register(case):
             size = 'Fcc_STRBYTES(%s)' if kind == 'Str' else 'Fcc_ABS(%s)'
             check(543, f'{kind}-{number}', f'List<{kind}> $VR_L;\n'+'\n'.join(lines)+'\nInt $VR_I; FOR $VR_I=0; $VR_I<$VR_L.Fcc_LEN(); $VR_I++ :: Psh >> $VR_L[$VR_I] >> ","; ::EFOR', ''.join(out)+''.join(f'{x},' for x in model),
                   header='CALL_LIB AKSTR;\nCALL_LIB AKMATH;\n', helper=f'Int Fcc_C({kind} $VR_X, {kind} $VR_Y) :: ret {size % "$VR_Y"}-{size % "$VR_X"}; ::EFcc\n')
+
+
+if __name__ == '__main__':
+    folder = Path(sys.argv[1])
+    folder.mkdir()
+
+    def save(group, name, source, files=None, **_):
+        if group != 'GEN543' and not files and len(source) < 2000:
+            (folder/f'{group}-{name}.akdl').write_text(source)
+    register(save)
