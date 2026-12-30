@@ -18,3 +18,124 @@ Distribuições de probabilidade.
 | `Fcc_POISSON(Double, Int)` | Double | P(X=k), lambda>=0, 0<=k<=1000000 |
 | `Fcc_GAUSSIAN(Double, Double, Double)` | Double | Densidade normal (não CDF), desvio>0 |
 <!-- fim -->
+
+## Exemplos resolvidos
+
+Cada programa independente demonstra uma contagem combinatória ou uma distribuição de probabilidade. As contagens são valores Int exatos; valores acima do limite de 64 bits com sinal são rejeitados. Os resultados binomial e Poisson são probabilidades pontuais, e não probabilidades acumuladas. Gaussian retorna uma densidade de probabilidade, não uma probabilidade nem uma distribuição acumulada. Aqui x, μ e σ não têm unidades; quando x tem uma unidade física, μ e σ têm a mesma unidade e a densidade tem a unidade inversa. As entradas de ponto flutuante devem ser finitas; as seis casas decimais são apenas formatação de exibição, não uma garantia de precisão.
+
+### Fcc_FACTORIAL
+
+- **Cálculo:** 5! = 5·4·3·2·1 = 120.
+- **Domínio no exemplo:** n ∈ ℤ; 0 ≤ n ≤ 20.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKPROB;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FACTORIAL(5) \L;
+    ret 0;
+::EFcc
+```
+```output
+120
+```
+
+### Fcc_COMBINATION
+
+- **Cálculo:** C(10,3) = 10!/(3!·7!) = 120.
+- **Domínio no exemplo:** n,k ∈ ℤ; 0 ≤ k ≤ n.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKPROB;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_COMBINATION(10, 3) \L;
+    ret 0;
+::EFcc
+```
+```output
+120
+```
+
+### Fcc_PERMUTATION
+
+- **Cálculo:** P(10,3) = 10!/7! = 720.
+- **Domínio no exemplo:** n,k ∈ ℤ; 0 ≤ k ≤ n.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKPROB;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_PERMUTATION(10, 3) \L;
+    ret 0;
+::EFcc
+```
+```output
+720
+```
+
+### Fcc_BINOMIAL
+
+- **Cálculo:** P(X=2) = C(4,2)·0.5²·(1−0.5)² = 6/16 = 0.375.
+- **Domínio no exemplo:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 10⁶; 0 ≤ p ≤ 1.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKPROB;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_BINOMIAL(4, 2, 0.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.375000
+```
+
+### Fcc_POISSON
+
+- **Cálculo:** P(X=3) = e⁻²·2³/3! ≈ 0.180447.
+- **Domínio no exemplo:** λ ≥ 0; k ∈ ℤ; 0 ≤ k ≤ 10⁶.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKPROB;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_POISSON(2.0, 3), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.180447
+```
+
+### Fcc_GAUSSIAN
+
+- **Cálculo:** f(x;μ,σ) = exp(−(x−μ)²/(2σ²))/(σ√(2π)); f(0;0,1)=1/√(2π) ≈ 0.398942.
+- **Domínio no exemplo:** x,μ,σ ∈ ℝ; σ > 0.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKPROB;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_GAUSSIAN(0.0, 0.0, 1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.398942
+```

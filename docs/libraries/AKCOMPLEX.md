@@ -28,3 +28,363 @@ Números complexos de precisão Double. Consulte também o [README](../pt-BR/lib
 | `Fcc_CCOS(Complex)` | Complex | Cosseno complexo |
 | `Fcc_CPOW(Complex, Complex)` | Complex | Potencia complexa |
 <!-- fim -->
+
+## Exemplos resolvidos
+
+Cada programa independente utiliza números complexos sem unidades z=x+iy, com i²=−1. As componentes são valores Double finitos; resultados não finitos, divisão por zero e o logaritmo complexo de zero geram erros. Os ângulos são expressos em radianos. A raiz quadrada e o logaritmo usam valores principais; para potências, os exemplos usam uma base não nula. O argumento de zero está fora do domínio matemático utilizado aqui. Os resultados complexos são exibidos em duas linhas, com a parte real seguida da imaginária. Seis casas decimais são uma formatação de exibição, não uma garantia de precisão.
+
+### Fcc_COMPLEX
+
+- **Cálculo:** z = 3 + 4i.
+- **Domínio no exemplo:** x,y ∈ ℝ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_COMPLEX(3.0, 4.0);
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+4.000000
+```
+
+### Fcc_REAL
+
+- **Cálculo:** Re(3 + 4i) = 3.
+- **Domínio no exemplo:** z ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_REAL(Fcc_COMPLEX(3.0, 4.0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_IMAG
+
+- **Cálculo:** Im(3 + 4i) = 4.
+- **Domínio no exemplo:** z ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG(Fcc_COMPLEX(3.0, 4.0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```
+
+### Fcc_CABS
+
+- **Cálculo:** |3 + 4i| = √(3²+4²) = 5.
+- **Domínio no exemplo:** z ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CABS(Fcc_COMPLEX(3.0, 4.0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_CARG
+
+- **Cálculo:** arg(3 + 4i) = atan2(4,3) ≈ 0.927295 rad.
+- **Domínio no exemplo:** z ∈ ℂ; z ≠ 0.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CARG(Fcc_COMPLEX(3.0, 4.0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.927295
+```
+
+### Fcc_CONJ
+
+- **Cálculo:** conj(3 + 4i) = 3 − 4i.
+- **Domínio no exemplo:** z ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CONJ(Fcc_COMPLEX(3.0, 4.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+-4.000000
+```
+
+### Fcc_CADD
+
+- **Cálculo:** (3+4i)+(1+2i) = 4+6i.
+- **Domínio no exemplo:** z,w ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CADD(Fcc_COMPLEX(3.0, 4.0), Fcc_COMPLEX(1.0, 2.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+6.000000
+```
+
+### Fcc_CSUB
+
+- **Cálculo:** (3+4i)−(1+2i) = 2+2i.
+- **Domínio no exemplo:** z,w ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CSUB(Fcc_COMPLEX(3.0, 4.0), Fcc_COMPLEX(1.0, 2.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000
+2.000000
+```
+
+### Fcc_CMUL
+
+- **Cálculo:** (3+4i)(1+2i) = 3+6i+4i−8 = −5+10i.
+- **Domínio no exemplo:** z,w ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CMUL(Fcc_COMPLEX(3.0, 4.0), Fcc_COMPLEX(1.0, 2.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-5.000000
+10.000000
+```
+
+### Fcc_CDIV
+
+- **Cálculo:** (3+4i)/(1+2i) = (11−2i)/5 = 2.2−0.4i.
+- **Domínio no exemplo:** z,w ∈ ℂ; w ≠ 0.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CDIV(Fcc_COMPLEX(3.0, 4.0), Fcc_COMPLEX(1.0, 2.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.200000
+-0.400000
+```
+
+### Fcc_CSQRT
+
+- **Cálculo:** √(3+4i) = 2+i; (2+i)²=3+4i.
+- **Domínio no exemplo:** z ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CSQRT(Fcc_COMPLEX(3.0, 4.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000
+1.000000
+```
+
+### Fcc_CEXP
+
+- **Cálculo:** exp(1+i) = e·(cos(1)+i·sin(1)) ≈ 1.468694+2.287355i.
+- **Domínio no exemplo:** z ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CEXP(Fcc_COMPLEX(1.0, 1.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.468694
+2.287355
+```
+
+### Fcc_CLOG
+
+- **Cálculo:** Log(2i) = ln(2)+i·π/2 ≈ 0.693147+1.570796i.
+- **Domínio no exemplo:** z ∈ ℂ; z ≠ 0.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CLOG(Fcc_COMPLEX(0.0, 2.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.693147
+1.570796
+```
+
+### Fcc_CSIN
+
+- **Cálculo:** sin(1+i) = sin(1)·cosh(1)+i·cos(1)·sinh(1).
+- **Domínio no exemplo:** z ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CSIN(Fcc_COMPLEX(1.0, 1.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.298458
+0.634964
+```
+
+### Fcc_CCOS
+
+- **Cálculo:** cos(1+i) = cos(1)·cosh(1)−i·sin(1)·sinh(1).
+- **Domínio no exemplo:** z ∈ ℂ.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CCOS(Fcc_COMPLEX(1.0, 1.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.833730
+-0.988898
+```
+
+### Fcc_CPOW
+
+- **Cálculo:** (2+i)² = 4+4i−1 = 3+4i.
+- **Domínio no exemplo:** z,w ∈ ℂ; z ≠ 0.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKCOMPLEX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Complex $VR_Z = Fcc_CPOW(Fcc_COMPLEX(2.0, 1.0), Fcc_COMPLEX(2.0, 0.0));
+    Psh >> Fcc_FMTFIXED(Fcc_REAL($VR_Z), 6) \L;
+    Psh >> Fcc_FMTFIXED(Fcc_IMAG($VR_Z), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+4.000000
+```
