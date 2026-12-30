@@ -450,6 +450,56 @@ square, a shape: 16
 
 使用大写书写 `CLASS`、`EXTENDS`、`PUBLIC`、`NEW`、`SUPER` 和 `::ECLASS`。属性和方法声明显式使用 `PUBLIC`、`PROTECTED` 或 `PRIVATE`，构造函数使用 `PUBLIC`。属性以 `STRUCT` 字段支持的类型为基础：`Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`STRUCT`、`LIVE STRUCT` 或类（包括稍后声明的类），也支持科学类型 `Vector`、`Matrix`、`Complex`、`BigInt` 和 `BigRat`。局部变量和参数支持一维、二维的类或接口对象数组，但不支持将此类数组声明为对象字段。`CLASS`、`ECLASS`、`PUBLIC` 和 `NEW` 为保留关键字。葡萄牙语的原始技术合同位于 [POO-01](../POO-01.md)、[POO-02](../POO-02.md)、[POO-03](../POO-03.md)、[POO-05](../POO-05.md) 和 [POO-06](../POO-06.md)。进一步查阅[类与实例方法回调](objects.md)、[POO-04](../POO-04.md)、[POO-07](../POO-07.md)、[POO-08](../POO-08.md)、[POO-09](../POO-09.md)、[POO-10](../POO-10.md)、[POO-11](../POO-11.md)、[POO-12](../POO-12.md)、[POO-13](../POO-13.md)及[POO-15-18](../POO-15-18.md)，了解扩展后的面向对象功能。
 
+## 错误处理
+
+`TRY` 执行一个代码块。如果发生错误，代码块的其余部分不再执行，程序转到 `CATCH` 继续。没有错误时跳过 `CATCH`。
+
+```akdlang
+Int Fcc_SACAR(Int $VR_SALDO, Int $VR_VALOR) ::
+    IF $VR_VALOR > $VR_SALDO :: THROW "saldo insuficiente"; ::EIF
+    ret $VR_SALDO - $VR_VALOR;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "12x";
+    TRY ::
+        Int $VR_N = Int($VR_TEXTO);
+        Psh >> 100 / $VR_N \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_LINE >> " " >> $VR_E.$VR_CODE \L;
+    ::ECATCH
+
+    TRY ::
+        Psh >> Fcc_SACAR(50, 80) \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_MESSAGE \L;
+    ::ECATCH
+    ret 0;
+::EFcc
+```
+```output
+9 R039
+saldo insuficiente
+```
+
+| 字段 | 内容 |
+|---|---|
+| `$VR_E.$VR_MESSAGE` | 消息，使用运行中程序的语言 |
+| `$VR_E.$VR_LINE` | 发生错误的源代码行 |
+| `$VR_E.$VR_CODE` | [消息](errors.md)的标识符，七种语言相同。`THROW` 时为空 |
+
+`THROW` 用程序中的文本创建错误。在 `TRY` 之外，错误或 `THROW` 会以退出码 2 结束程序。
+
+`TRY` 捕获语言本身的错误：`Int` 除以零、`Int` 溢出、数组、`List`、`Matrix` 或 `Vector` 的索引越界、无效的转换或 `Scn` 输入、使用 `NULL` 以及无效的数组大小。错误也可以来自代码块中调用的函数，即使经由 AKSOLVER、AKFLUX、AKOPT、AKODE、AKSIGNAL、AKQUALY 或 `Fcc_SORT` 调用。
+
+**以下情况即使在 `TRY` 中仍会结束程序：** 库的错误（如 AKMATH、AKTRIX、AKFILE 和 AKDB）、内存不足、内存限制、`ASSERT`，以及受 AKSOLVER 保护的函数中的下溢。
+
+代码块已做的更改会保留，已打开的文件保持打开。`ret`、`BREAK` 和 `CONTINUE` 可以离开 `TRY` 和 `CATCH`。`TRY` 可以嵌套，`CATCH` 中的错误会传给外层的 `TRY`。
+
+`Error` 只有在 `CATCH` 之后才是类型。同一函数的两个 `CATCH` 可以使用相同的变量名，只要其中一个不在另一个之内。已将 `TRY`、`CATCH`、`THROW` 或 `Error` 用作名称的程序仍可编译。
+
 ## 断言检查
 
 当条件为假时，`ASSERT condition, "message";` 会停止程序，退出码为 2。消息为文本字面量。

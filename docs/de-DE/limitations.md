@@ -18,6 +18,7 @@ Die veröffentlichte Version ist eine Alpha-Vorabversion. Das Projekt befindet s
 - Nur Linux x86-64. Das Paket wurde unter Ubuntu 24.04 getestet.
 - Ein Thread. Keine Echtzeitgarantie.
 - Die kompilierten Programme sind statisch, aber die Bibliotheken, die SQLite, HTTP, Bilder, Kryptografie oder reguläre Ausdrücke verwenden, benötigen Systempakete.
+- `TRY` fängt keine Fehler der Bibliotheken, keinen Speichermangel und kein `ASSERT` ab: Das Programm endet mit Code 2. `FINALLY` gibt es nicht.
 
 **Größen**
 

@@ -130,3 +130,7 @@ CT-10631 a CT-10662. [Capturas individuais](memoria-limites.jsonl), uma linha JS
 ## Listas · List com índice e ordenação
 
 CT-10663 a CT-10810. [Capturas individuais](listas.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../listas.md).
+
+## Erros · TRY, CATCH e THROW
+
+CT-10811 a CT-11100. [Capturas individuais](erros.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../erros.md).

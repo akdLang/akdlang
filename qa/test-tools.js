@@ -402,6 +402,24 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('LIST symbols and native debug preview');
  await req('disconnect');
  adapter.dispose();
+ // The debugger stops at CATCH with the error, as a STRUCT.
+ const trySource='Int Fcc_X() :: ret Int("x"); ::EFcc\nInt Fcc_MAIN() ::\n TRY ::\n  Fcc_X();\n ::ETRY\n CATCH Error $VR_E ::\n  Psh >> 1;\n ::ECATCH\n ret 0;\n::EFcc\n';
+ const trySymbols=symbols(trySource,trySource.indexOf('Psh'));
+ assert.deepEqual(pathFields(trySymbols,'$VR_E.').map(x=>[x.name,x.type]),[['$VR_MESSAGE','Str'],['$VR_LINE','Int'],['$VR_CODE','Str']]);
+ assert.deepEqual(symbols('CLASS Error :: PUBLIC Int $VR_N; ::ECLASS\n'+trySource,99).fieldsOf('Error').map(x=>x.name),['$VR_N']);
+ const tryPath=path.join(tmp,'try.akdl');
+ await fs.writeFile(tryPath,trySource);
+ init();
+ await req('launch',{program:tryPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:tryPath},breakpoints:[{line:6}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_E.$VR_MESSAGE','Str','"texto Int invalido"'],['$VR_E.$VR_LINE','Int','1'],['$VR_E.$VR_CODE','Str','"R039"']]);
+ pass('TRY symbols and native debug stop at CATCH');
+ await req('disconnect');
+ adapter.dispose();
  // A REF parameter shows the value of the argument, before and after a change.
  const refSource='STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT\nInt Fcc_MAIN() ::\n P $VR_P; $VR_P.$VR_Y=4; Str $VR_S="a"; Double $VR_V[2]={0.5,1.5};\n Fcc_F(REF $VR_P, REF $VR_S, REF $VR_V[1]);\n ret 0;\n::EFcc\nVoid Fcc_F(REF P $VR_A, REF Str $VR_B, REF Double $VR_C) ::\n $VR_A.$VR_Y=5; $VR_B="b"; $VR_C=2.5;\n ret;\n::EFcc\n';
  assert.deepEqual(symbols(refSource,refSource.indexOf(' $VR_A.')).variables.map(v=>[v.name,v.type]),[['$VR_A','P'],['$VR_B','Str'],['$VR_C','Double']]);

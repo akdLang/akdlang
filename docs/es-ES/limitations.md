@@ -18,6 +18,7 @@ La versión publicada es una versión preliminar alpha. El proyecto se encuentra
 - Solo Linux x86-64. El paquete se ha probado en Ubuntu 24.04.
 - Un solo hilo. No hay garantía de tiempo real.
 - Los programas compilados son estáticos, pero las bibliotecas que utilizan SQLite, HTTP, imágenes, criptografía o expresiones regulares necesitan los paquetes del sistema.
+- `TRY` no captura los errores de las bibliotecas, la falta de memoria ni `ASSERT`: el programa termina con el código 2. No existe `FINALLY`.
 
 **Tamaños**
 

@@ -358,8 +358,15 @@ struct Compiler : Libraries, CompilerTypes {
     if (tracked) {
       a.emit({0x88, 0x95});
       tagOffset(depth);
+      // CATCH stops when a marked value may have caused the error.
+      if (usesTry) {
+        a.emit({0x49, 0xbb});
+        a.address(AK_LOST);
+        a.emit({0x41, 0x08, 0x13}); // or [r11],dl
+      }
     }
   }
+  bool usesTry = false; // some file has the word TRY
   void numericRt(uint64_t plain, uint64_t tagged);
   void merge(int count = 2);
   void guard();
@@ -661,8 +668,23 @@ struct Compiler : Libraries, CompilerTypes {
   struct Loop {
     int next, end;
     bool jumps = false;
+    size_t tries = 0; // those open outside the loop
   };
   vector<Loop> loops;
+  // Each open TRY has a Catch of the runtime in the frame, linked to the one
+  // outside it, and ak_catcher points at the innermost. Any way out of a TRY
+  // that is not an error puts back the one outside.
+  static constexpr int catchWords = 13;
+  vector<int> tries;
+  Ty errorType = I;    // the STRUCT of CATCH, created by the first one
+  set<string> caught;  // variables of the CATCH blocks being compiled
+  bool blockWord(const char *name);
+  bool tryAhead() { return blockWord("TRY"); }
+  bool throwAhead() { return is("THROW") && !is("::", 1) && !isType(); }
+  void leaveTries(size_t open);
+  bool tryBlock();
+  void caughtError(size_t at);
+  void throwing();
   bool loopBody(int next, int end, const string &close, bool *jumps = nullptr);
   void loopJump();
   bool doLoop();

@@ -40,6 +40,7 @@ A extensão agrupa os erros de compilação nestes códigos.
 | AKD317 | Módulos | O caminho é relativo à pasta deste arquivo. Use IMPORT para fonte comum e IMPORT_LIB para arquivo com LIB. Cada arquivo importa diretamente o que usa, sem ciclos nem nomes repetidos. |
 | AKD318 | Semântica | Declare os membros da CLASS com PUBLIC, PRIVATE ou PROTECTED. O construtor exige PUBLIC. Confira a classe que declarou o membro e use um método público para acesso externo. |
 | AKD319 | Semântica | Escreva List&lt;Tipo>, com um tipo de item aceito. Leia ou troque um item por vez; REF aceita a lista, não o item. Fcc_SORT de objetos, ENUM e Bool recebe o nome de uma função Int(Tipo, Tipo). |
+| AKD320 | Sintaxe | Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro. |
 | AKD900 | Editor | Não foi possível executar o compilador. |
 
 ## Compilador
@@ -364,6 +365,8 @@ Código de saída 1. `{0}` é substituído por um nome do seu programa. O identi
 | C320 | índice a mais para {0} |
 | C321 | Fcc_SORT de {0} requer função de comparação: Int Fcc_X({1}, {1}) |
 | C322 | List requer o tipo dos itens: List&lt;Int> |
+| C323 | TRY requer CATCH Error $VR_NOME :: depois de ::ETRY |
+| C324 | CATCH apenas uma vez, depois de ::ETRY |
 
 ## Programa em execução e bibliotecas
 

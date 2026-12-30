@@ -451,6 +451,56 @@ square, a shape: 16
 
 Écrivez `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` et `::ECLASS` en majuscules. Chaque attribut et chaque méthode doit comporter explicitement un modificateur d’accès : `PUBLIC`, `PROTECTED` ou `PRIVATE`. Les constructeurs doivent être `PUBLIC`. Un attribut peut avoir l’un des types acceptés dans un champ `STRUCT` (`Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` ou une classe, même déclarée plus loin), ou un type scientifique `Vector`, `Matrix`, `Complex`, `BigInt` ou `BigRat`. Les tableaux de classes ou d’interfaces sont autorisés en tant que variables locales ou paramètres à une ou deux dimensions, mais pas comme champs d’une classe. `CLASS`, `ECLASS`, `PUBLIC` et `NEW` sont des mots réservés. Les contrats détaillés originaux, en portugais, sont [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) [POO-06](../POO-06.md), [POO-04](../POO-04.md), [POO-07](../POO-07.md), [POO-08](../POO-08.md), [POO-09](../POO-09.md), [POO-10](../POO-10.md), [POO-11](../POO-11.md), [POO-12](../POO-12.md), [POO-13](../POO-13.md) et [POO-15-18](../POO-15-18.md).
 
+## Gestion des erreurs
+
+`TRY` exécute un bloc. Si une erreur survient, le reste du bloc n’est pas exécuté et le programme continue dans `CATCH`. Sans erreur, `CATCH` est ignoré.
+
+```akdlang
+Int Fcc_SACAR(Int $VR_SALDO, Int $VR_VALOR) ::
+    IF $VR_VALOR > $VR_SALDO :: THROW "saldo insuficiente"; ::EIF
+    ret $VR_SALDO - $VR_VALOR;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "12x";
+    TRY ::
+        Int $VR_N = Int($VR_TEXTO);
+        Psh >> 100 / $VR_N \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_LINE >> " " >> $VR_E.$VR_CODE \L;
+    ::ECATCH
+
+    TRY ::
+        Psh >> Fcc_SACAR(50, 80) \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_MESSAGE \L;
+    ::ECATCH
+    ret 0;
+::EFcc
+```
+```output
+9 R039
+saldo insuficiente
+```
+
+| Champ | Contenu |
+|---|---|
+| `$VR_E.$VR_MESSAGE` | Le message, dans la langue du programme en cours d’exécution |
+| `$VR_E.$VR_LINE` | La ligne source où l’erreur est survenue |
+| `$VR_E.$VR_CODE` | L’identifiant du [message](errors.md), identique dans les sept langues. Vide pour `THROW` |
+
+`THROW` crée une erreur avec un texte du programme. En dehors de `TRY`, une erreur ou un `THROW` termine le programme avec le code de sortie 2.
+
+`TRY` intercepte les erreurs du langage : division de `Int` par zéro, dépassement de `Int`, indice hors d’un tableau, d’une `List`, d’une `Matrix` ou d’un `Vector`, conversion ou entrée `Scn` invalide, utilisation de `NULL` et taille de tableau invalide. L’erreur peut aussi venir d’une fonction appelée dans le bloc, même à travers AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY ou `Fcc_SORT`.
+
+**Terminent encore le programme, même dans `TRY` :** les erreurs des bibliothèques (comme AKMATH, AKTRIX, AKFILE et AKDB), le manque de mémoire, les limites de mémoire, `ASSERT` et l’underflow dans une fonction protégée par AKSOLVER.
+
+Ce que le bloc a déjà modifié reste modifié, et les fichiers ouverts restent ouverts. `ret`, `BREAK` et `CONTINUE` peuvent sortir de `TRY` et de `CATCH`. Un `TRY` peut se trouver dans un autre, et une erreur dans `CATCH` va au `TRY` extérieur.
+
+`Error` n’est un type qu’après `CATCH`. Deux `CATCH` d’une même fonction peuvent utiliser le même nom de variable, si l’un n’est pas dans l’autre. Un programme qui utilise déjà `TRY`, `CATCH`, `THROW` ou `Error` comme nom compile toujours.
+
 ## Vérifications
 
 `ASSERT condition, "message";` arrête le programme avec le code de sortie 2 lorsque la condition est fausse. Le message est un texte littéral.

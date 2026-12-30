@@ -40,6 +40,7 @@ Die Erweiterung fasst Kompilierungsfehler unter diesen Codes zusammen.
 | AKD317 | Module | Der Pfad ist relativ zum Ordner dieser Datei. Verwenden Sie IMPORT für gewöhnlichen Quelltext und IMPORT_LIB für eine Datei mit LIB. Jede Datei importiert direkt, was sie benutzt, ohne Zyklen und doppelte Namen. |
 | AKD318 | Semantik | Deklarieren Sie CLASS-Mitglieder mit PUBLIC, PRIVATE oder PROTECTED. Konstruktoren erfordern PUBLIC. Verwenden Sie für externe Zugriffe eine öffentliche Methode. |
 | AKD319 | Semantik | Schreiben Sie List&lt;Typ> mit einem zulässigen Elementtyp. Lesen oder ersetzen Sie jeweils ein Element; REF akzeptiert die Liste, nicht das Element. Fcc_SORT für Objekte, ENUM und Bool erhält den Namen einer Funktion Int(Typ, Typ). |
+| AKD320 | Syntax | Schließen Sie TRY mit ::ETRY und schreiben Sie danach CATCH Error $VR_NAME :: ... ::ECATCH. Mit THROW und einem Str-Text erzeugen Sie einen Fehler. |
 | AKD900 | Editor | Der Compiler konnte nicht ausgeführt werden. |
 
 ## Compiler
@@ -364,6 +365,8 @@ Exit-Code 1. `{0}` wird durch einen Namen in Ihrem Programm ersetzt. Die Kennung
 | C320 | überzähliger Index für {0} |
 | C321 | Fcc_SORT von {0} erfordert eine Vergleichsfunktion: Int Fcc_X({1}, {1}) |
 | C322 | List erfordert den Typ ihrer Elemente: List&lt;Int> |
+| C323 | TRY erfordert CATCH Error $VR_NAME :: nach ::ETRY |
+| C324 | CATCH nur einmal, nach ::ETRY |
 
 ## Laufendes Programm und Bibliotheken
 

@@ -7,7 +7,7 @@ const {say,describe}=require('./textos');
 const types=['Int','Float','Double','Str','String','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char','List'];
 // Types that only a library creates, such as Json.
 for(const {ret} of catalog)if(/^[A-Z][a-z]\w*$/.test(ret)&&!types.includes(ret))types.push(ret);
-const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','CLASS','EXTENDS','ABSTRACT','FINAL','PUBLIC','PRIVATE','PROTECTED','STATIC','IMPL','INTF','::EINTF','is','as','VIRT','OVRD','::ECLASS','NEW','SUPER','this','Void','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','NAMESPACE','::ENSPACE','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
+const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','CLASS','EXTENDS','ABSTRACT','FINAL','PUBLIC','PRIVATE','PROTECTED','STATIC','IMPL','INTF','::EINTF','is','as','VIRT','OVRD','::ECLASS','NEW','SUPER','this','Void','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','NAMESPACE','::ENSPACE','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','TRY','CATCH Error','THROW','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','::ETRY','::ECATCH','TRUE','FALSE','NULL','PI','E'];
 // Preserve positions, ignoring quoted text and comments.
 function mask(text){return text.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/g,s=>s.replace(/[^\r\n]/g,' '));}
 // Namespace blocks are independent of function blocks. Masked text keeps
@@ -171,6 +171,8 @@ function symbols(text,offset,file,open=new Set()){
   bases.set(name,bases.get(base));
   aliases.push({name,type:bases.get(base),offset:match.index+match[0].indexOf(name,start)});
  }
+ // The variable of CATCH, unless the program has a type with that name.
+ if(!bases.has('Error')){bases.set('Error','Error');structs.set('Error',[['$VR_MESSAGE','Str'],['$VR_LINE','Int'],['$VR_CODE','Str']].map(([name,type])=>({name,type})));}
  const fn=/\b([A-Z]\w*)\s+(Fcc_\w+|[A-Z]\w*)\s*\(([^)]*)\)\s*(::|=)/g;let m;const functions=[],variables=[];while((m=fn.exec(clean))){const owner=classes.find(c=>m.index>=c.start&&m.index<c.end)?.name;if(owner&&m[1]==="PUBLIC"?m[2]!==owner:(!m[2].startsWith("Fcc_")||(!bases.has(m[1])&&m[1]!=="Void")))continue;const end=m[4]==='='?clean.indexOf(';',fn.lastIndex):clean.indexOf('::EFcc',fn.lastIndex);const stop=end<0?clean.length:end;const ns=namespaceAt(regions,m.index);if(!owner)functions.push({name:ns?ns+"::"+m[2]:m[2],type:m[1],args:m[3],offset:m.index+m[0].indexOf(m[2])});if(offset>=m.index&&offset<=stop){if(owner&&!memberFlags(clean,m.index,owner).shared)variables.push({name:'this',type:owner,offset:aliases.find(a=>a.name===owner).offset});const region=clean.slice(m.index,Math.min(offset,stop));const v=/\b([A-Z]\w*)\s+(\$(?:VR_|VT_)\w+)/g;let x;
  while((x=v.exec(region)))if(bases.has(x[1])){
   variables.push({name:x[2],type:x[1],offset:m.index+x.index+x[0].indexOf(x[2])});

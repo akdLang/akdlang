@@ -20,4 +20,4 @@ Aprovado em 2026-12-30 na [proposta de coleções e erros](PROPOSTA-COLECOES-E-E
 
 ## Etapas seguintes
 
-`TRY`/`CATCH`/`THROW`; `Map` e `FOREACH`; erros das bibliotecas e `FINALLY`; demais tipos e coleções dentro de coleções; `Matrix` e `Vector` maiores.
+`TRY`/`CATCH`/`THROW` ([contrato](ERROS.md)); `Map` e `FOREACH`; erros das bibliotecas e `FINALLY`; demais tipos e coleções dentro de coleções; `Matrix` e `Vector` maiores.

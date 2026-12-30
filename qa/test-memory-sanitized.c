@@ -25,6 +25,44 @@ static uint64_t flag_zero(uint64_t value){
  assert(!fetestexcept(FE_UNDERFLOW));
  return bits(0);
 }
+// TRY as the generated code does it, but an error continues at a longjmp.
+#include <setjmp.h>
+void ak_try(Catch*);
+static jmp_buf landing;
+// Below every frame in use, where the generated code would be.
+static __attribute__((always_inline)) inline uintptr_t below(void){uintptr_t x;__asm__("mov %%rsp,%0":"=r"(x));return ((x-32768)&~(uintptr_t)15)+8;}
+static void land(void){longjmp(landing,1);}
+#define CATCHES(record,...) (setjmp(landing)?1:((record).resume=(uintptr_t)land,(record).rsp=below(),ak_try(&(record)),(void)(__VA_ARGS__),ak_catcher=(record).outer,0))
+// Every register that a C caller keeps comes back: 1 when all have their values.
+__attribute__((used)) Catch registers_record;
+__asm__(".text\nregisters_kept:\n push %rbx\n push %rbp\n push %r12\n push %r13\n push %r14\n push %r15\n sub $8,%rsp\n"
+ " mov $1,%ebx\n mov $2,%ebp\n mov $3,%r12d\n mov $4,%r13d\n mov $5,%r14d\n mov $6,%r15d\n"
+ " mov $registers_record,%edi\n movq $1f,8(%rdi)\n mov %rsp,16(%rdi)\n call ak_try\n"
+ " xor %ebx,%ebx\n xor %ebp,%ebp\n xor %r12d,%r12d\n xor %r13d,%r13d\n xor %r14d,%r14d\n xor %r15d,%r15d\n push %rax\n push %rax\n call ak_index\n"
+ "1: xor %eax,%eax\n cmp $1,%rbx\n jne 2f\n cmp $2,%rbp\n jne 2f\n cmp $3,%r12\n jne 2f\n cmp $4,%r13\n jne 2f\n cmp $5,%r14\n jne 2f\n cmp $6,%r15\n jne 2f\n inc %eax\n"
+ "2: add $8,%rsp\n pop %r15\n pop %r14\n pop %r13\n pop %r12\n pop %rbp\n pop %rbx\n ret\n");
+int registers_kept(void);
+static uint64_t bad_number(uint64_t x){(void)x;return ak_intop(1,0,3);}
+static uint64_t nested_number(uint64_t x){return ak_flux(bad_number,x,bits(1),4,1);}
+static uint64_t bad_callback(void){return ak_intop(1,0,3);} // the arguments are on the stack
+static uint64_t bad_order(void){return ak_string(0,0,1)?(ak_throw((uintptr_t)"order"),0):0;}
+static uint64_t bad_underflow(uint64_t x){
+ (void)x;
+ volatile double tiny=1e-300;tiny=tiny*tiny; // seen by the sample, and cleared by the method inside it
+ return ak_solver(bad_number,bits(1),bits(1e-9),9,0,0);
+}
+static Catch inner;
+static int lost_seen;
+static uint64_t catches_inside(uint64_t x){
+ jmp_buf outer;memcpy(outer,landing,sizeof outer);
+ volatile uint64_t value=x;
+ assert(CATCHES(inner,bad_underflow(value)));
+ lost_seen=sample_scope && sample_scope->protected && ak_lost;
+ feclearexcept(FE_UNDERFLOW);
+ memcpy(landing,outer,sizeof outer);
+ return ak_publish(bits(d(value)-2),0);
+}
+
 int main(void){
  double sec=d(ak_solver(solver_poly,bits(0),bits(2),100,2,bits(1e-12)));
  assert(fabs(sec-sqrt(2))<1e-12 && fabs(sec*sec-2)<1e-12 && !flux_depth);
@@ -479,6 +517,71 @@ int main(void){
  frame[0]=0;
  gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
  puts("PASS GEN542 list items order and bytes");
+ }
+ // An error that TRY catches gives back what the interrupted functions had.
+ {
+ static uint64_t frame[2];
+ const uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+2);
+ Catch c,outer;
+ uint64_t error[3];
+ ak_line=77;
+ assert(!CATCHES(c,ak_intop(4,2,3)) && !ak_catcher);
+ assert(CATCHES(c,ak_intop(4,0,3)) && !ak_catcher);
+ ak_caught(error);
+ assert(!strcmp(str(error[0]),"divisao Int por zero") && error[1]==77 && !strcmp(str(error[2]),"R009"));
+ assert(CATCHES(c,ak_live_null("$VR_X")));
+ ak_caught(error);frame[0]=error[0];
+ COLLECT_FROM(low);
+ assert(!strcmp(str(frame[0]),"acesso a campo de LIVE STRUCT NULL: $VR_X") && str(error[2])[0]=='R');
+ frame[0]=0;
+ assert(CATCHES(c,ak_throw((uintptr_t)"texto")));
+ ak_caught(error);assert(!strcmp(str(error[0]),"texto") && !*str(error[2]));
+ assert(registers_kept() && !ak_catcher);
+ // Input that is not a whole character.
+ {
+ char*const inputs[]={"\xff","\xe2\x82",""},*const messages[]={"UTF-8 invalido em Scn Char","UTF-8 truncado em Scn Char","EOF em Scn Char"};
+ FILE*const terminal=stdin;
+ for(int i=0;i<3;i++){
+  char empty[1];
+  stdin=*inputs[i]?fmemopen(inputs[i],strlen(inputs[i]),"r"):fmemopen(empty,1,"w+");
+  assert(stdin && CATCHES(c,ak_char_input()));
+  ak_caught(error);assert(!strcmp(str(error[0]),messages[i]) && str(error[2])[0]=='R');
+  fclose(stdin);
+ }
+ stdin=terminal;
+ }
+ // The one outside stays.
+ assert(!CATCHES(outer,({assert(CATCHES(c,ak_index()));assert(ak_catcher==&outer);})));
+ // Numerical methods, one inside the other.
+ const size_t matrices=mat_bytes;
+ assert(CATCHES(c,ak_solver(bad_number,bits(1),bits(1e-9),9,0,0)) && !flux_depth && !sample_scope);
+ assert(CATCHES(c,ak_solver(nested_number,bits(3),bits(1e-9),9,0,0)) && !flux_depth && !flux_mark[1]);
+ frame[0]=mh(mat_new(1,1));ms(mat(frame[0]),0,0,1);
+ assert(CATCHES(c,ak_newtonsystem(bad_number,frame[0],bits(1e-9),9)) && !flux_depth && !system_frames[0] && !system_inputs[0]);
+ COLLECT_FROM(low);assert(mat_bytes==matrices+sizeof(Mat)+8);
+ // The underflow of a sample is still known after an inner method failed.
+ assert(d(ak_solver(catches_inside,bits(3),bits(1e-9),50,0,0))==2 && lost_seen);
+ // Libraries: borrowed memory, and the list that was being sorted.
+ // The first argument has the highest address, as in the native stack.
+ uint64_t a[4]={50,bits(1e-9),frame[0],(uintptr_t)bad_callback};
+ assert(CATCHES(c,opt_min(a+3)) && !borrowed);
+ assert(CATCHES(c,opt_descent(a+3)) && !borrowed);
+ uint64_t o[6]={50,bits(1e-6),bits(1),frame[0],0,(uintptr_t)bad_callback};
+ assert(CATCHES(c,ode_adaptive(o+5)) && !borrowed);
+ frame[1]=ak_list_new(0,low);
+ for(int i=0;i<9;i++)ak_list_add(frame[1],9-i,low);
+ double*kept=borrow(8); // of a library that called the function with the TRY
+ lib_tracked=lib_mark=1; // of that library too
+ assert(CATCHES(c,ak_list_sort(frame[1],(uintptr_t)bad_order,0)) && borrowed->data==kept);
+ assert(lib_tracked==1 && lib_mark==1);
+ lib_tracked=lib_mark=0;
+ assert(ak_list_len(frame[1])==9 && ((List*)(uintptr_t)frame[1])->items[0]==9);
+ double*second=borrow(8);
+ give_back(kept);give_back(second);assert(!borrowed); // in any order
+ frame[0]=frame[1]=0;
+ gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
+ puts("PASS GEN551 errors caught by TRY");
  }
  // When a collection is asked for. The groups are only counted here.
  {

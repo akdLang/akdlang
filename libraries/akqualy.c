@@ -1,5 +1,6 @@
 /* AKQUALY: test results owned by a GC object; no global suite or shell.
-   A test callback returns Bool. Fatal runtime errors still terminate the process. */
+   A test callback returns Bool. A runtime error terminates the process, unless TRY
+   catches it: outside the callback, the interrupted case is not recorded. */
 #define QUALY_MAX_CASES 1024
 #define QUALY_NAME_MAX 256
 #define QUALY_REASON_MAX 1024

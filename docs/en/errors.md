@@ -40,6 +40,7 @@ The extension groups the compilation errors under these codes.
 | AKD317 | Modules | The path is relative to the folder of this file. Use IMPORT for ordinary source and IMPORT_LIB for a file with LIB. Each file imports directly what it uses, without cycles or repeated names. |
 | AKD318 | Semantics | Declare CLASS members with PUBLIC, PRIVATE or PROTECTED. Constructors require PUBLIC. Check the declaring class and use a public method for external access. |
 | AKD319 | Semantics | Write List&lt;Type>, with an accepted item type. Read or replace one item at a time; REF accepts the list, not the item. Fcc_SORT of objects, ENUM and Bool takes the name of an Int(Type, Type) function. |
+| AKD320 | Syntax | Close TRY with ::ETRY and then write CATCH Error $VR_NAME :: ... ::ECATCH. Use THROW with a Str text to create an error. |
 | AKD900 | Editor | The compiler could not be run. |
 
 ## Compiler
@@ -364,6 +365,8 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C320 | extra index for {0} |
 | C321 | Fcc_SORT of {0} requires a comparison function: Int Fcc_X({1}, {1}) |
 | C322 | List requires the type of its items: List&lt;Int> |
+| C323 | TRY requires CATCH Error $VR_NAME :: after ::ETRY |
+| C324 | only one CATCH is allowed, after ::ETRY |
 
 ## Running program and libraries
 

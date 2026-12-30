@@ -280,3 +280,12 @@ PASS: LIST extra index
 PASS: LIST sort without function
 PASS: LIST value
 PASS: LIST symbols and native debug preview
+PASS: TRY valid
+PASS: TRY without CATCH
+PASS: TRY CATCH alone
+PASS: TRY FINALLY
+PASS: TRY THROW type
+PASS: TRY CATCH field
+PASS: TRY delimiter
+PASS: TRY symbols and native debug stop at CATCH
+PASS akdLang try

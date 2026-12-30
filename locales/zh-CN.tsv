@@ -838,3 +838,5 @@ C319	List 要求 Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS 
 C320	{0} 的索引过多
 C321	{0} 的 Fcc_SORT 需要比较函数：Int Fcc_X({1}, {1})
 C322	List 需要指定元素类型：List<Int>
+C323	TRY 需要在 ::ETRY 之后使用 CATCH Error $VR_NAME ::
+C324	CATCH 只能在 ::ETRY 之后使用一次
