@@ -184,16 +184,20 @@ static void debug_text(FILE*out,uint64_t v){
  if(q&&i==80&&q[i])fputs("...",out);
  fputc('"',out);
 }
+// An item of a List or of an array.
+static void debug_item(FILE*out,uint64_t x,int type){
+ if(type==LIST_STR)debug_text(out,x);
+ else if(type==13)fprintf(out,"U+%04" PRIX64,x);
+ else if(type>LIST_ENUM)fputs(x?"<referencia>":"<nulo>",out);
+ else debug_number(out,x,type==LIST_FLOAT||type==LIST_DOUBLE?2:0);
+}
 static void debug_list(FILE*out,const List*l){
  const size_t n=l->busy?l->busy:l->n;
  fprintf(out,"[%zu] {",n);
  for(size_t i=0;i<n&&i<8;i++){
   const uint64_t x=l->items[i];
   if(i)fputs(", ",out);
-  if(l->type==LIST_STR)debug_text(out,x);
-  else if(l->type==13)fprintf(out,"U+%04" PRIX64,x);
-  else if(l->type>LIST_ENUM)fputs(x?"<referencia>":"<nulo>",out);
-  else debug_number(out,x,l->type==LIST_FLOAT||l->type==LIST_DOUBLE?2:0);
+  debug_item(out,x,(int)l->type);
  }
  fputs(n>8?", ...}":"}",out);
 }
@@ -211,8 +215,8 @@ uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
   uint64_t a[3];memcpy(a,(const void*)(frame+off),sizeof a);const uint64_t* x=(const uint64_t*)(uintptr_t)a[0];size_t n=a[1]*a[2];
   if(!x)fputs("<nulo>",evt);
   else if(count==-1)fprintf(evt,"[%" PRIu64 "] {",a[1]);else fprintf(evt,"[%" PRIu64 " x %" PRIu64 "] {",a[1],a[2]);
-  for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,x[i],ty);}if(x)fputs(n>8?", ...}":"}",evt);}
- else if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
+  for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_item(evt,x[i],ty);}if(x)fputs(n>8?", ...}":"}",evt);}
+ else if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_item(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
  else if(ty==13)fprintf(evt,"U+%04" PRIX64,v); /* Char */
  else if(ty==11||ty==12||ty==15)debug_number(evt,v,0); /* Bool, Byte, ENUM ordinal */
  else if(ty<=2)debug_number(evt,v,ty);

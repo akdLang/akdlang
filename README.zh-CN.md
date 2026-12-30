@@ -24,7 +24,7 @@ akdLang 是一种静态类型编程语言，支持过程式编程和面向对象
 |---|---|
 | 版本类型 | Standard Edition (SE) |
 | 当前源代码版本 | `1.0.0-alpha.2` |
-| 开发阶段 | 2026-12-24 功能冻结后的 beta 测试 |
+| 开发阶段 | Alpha：已批准的语言功能仍会在 beta 之前加入 |
 | 最新发布的软件包 | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (预发行版) |
 | 候选版本 | `1.0.0-alpha.2` (尚未发布；参见[安装](docs/zh-CN/install.md)) |
 | 目标平台 | Linux x86-64；Ubuntu 24.04 软件包 |

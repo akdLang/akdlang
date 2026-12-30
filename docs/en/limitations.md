@@ -10,7 +10,7 @@ The published version is an alpha pre-release. The project is in beta testing; d
 
 **Language**
 
-- Classes and interfaces support explicit access modifiers, references and arrays. Arrays as fields and resizable collections are not included. Overloading of ordinary methods and constructors distinguishes argument counts, not different types with the same count. Interfaces do not inherit from other interfaces and have no default method bodies. See [classes](language.md#classes) and [objects](objects.md).
+- Classes and interfaces support explicit access modifiers, references and arrays. Arrays as fields are not included: for a field that grows, use a [`List`](language.md#lists). Overloading of ordinary methods and constructors distinguishes argument counts, not different types with the same count. Interfaces do not inherit from other interfaces and have no default method bodies. See [classes](language.md#classes) and [objects](objects.md).
 - Blocks, parentheses, signs, calls and chained methods can be nested up to 256 levels in total. A long `ELSE IF` chain or a long sum is not nesting. `NAMESPACE` blocks are counted apart, also up to 256 levels.
 
 **Platform**

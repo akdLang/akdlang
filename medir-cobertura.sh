@@ -124,19 +124,22 @@ grep -Fxq "$(printf 'VAR\t$VR_A\t16\t<referencia>')" qa-results/coverage/live-de
 grep -Fxq "$(printf 'VAR\t$VR_B\t16\t<nulo>')" qa-results/coverage/live-debug.events
 # An array in the heap shows its shape. One that was not created is null.
 cat > "$tmp/array-debug.akdl" <<'EOF'
+CLASS P :: PUBLIC Int $VR_N; ::ECLASS
 Int Fcc_MAIN() ::
  Int $VR_N = 2;
  IF 0 :: Int $VR_X[$VR_N]; ::EIF
  Int $VR_A[$VR_N] = {3, 4};
  Double $VR_M[3][4] = {{0.5}};
+ P $VR_P[$VR_N]; $VR_P[0] = NEW P();
  ret 0;
 ::EFcc
 EOF
 "$tmp/akdlangc-cov" --debug "$tmp/array-debug.akdl" -o "$tmp/array-debug" > qa-results/coverage/array-debug.log
-printf 'go\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/array-debug" 3<&0 4>qa-results/coverage/array-debug.events
+yes go | head -50 | "$tmp/array-debug" 3<&0 4>qa-results/coverage/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_X\t0\t<nulo>')" qa-results/coverage/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_A\t0\t[2] {3, 4}')" qa-results/coverage/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_M\t2\t[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}')" qa-results/coverage/array-debug.events
+grep -Fxq "$(printf 'VAR\t$VR_P\t19\t[2] {<referencia>, <nulo>}')" qa-results/coverage/array-debug.events
 # A List shows its first items, also while Fcc_SORT uses it.
 cat > "$tmp/list-debug.akdl" <<'EOF'
 CLASS P :: PUBLIC Int $VR_N; PUBLIC STATIC List<Int> $VR_G; ::ECLASS
