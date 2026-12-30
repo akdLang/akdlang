@@ -272,57 +272,57 @@
       "library": "AKSOLVER",
       "name": "Fcc_LUDET",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_LUSOLVE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_JACOBI",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_GAUSSSEIDEL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_LU",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_RANK",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_RREF",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_GAUSSJORDAN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
@@ -1127,29 +1127,29 @@
       "library": "AKSOLVER",
       "name": "Fcc_NEWTONSYSTEM",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_NEWTON",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_BISECTION",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
       "name": "Fcc_SECANT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSTR",
@@ -2970,42 +2970,66 @@
       "name": "Fcc_UNITCONVERT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52709501909,
+        "commit": "78322b15eabb9ce4d169195f38a1dea31d4691f4"
+      }
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITCOMPATIBLE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52709501909,
+        "commit": "78322b15eabb9ce4d169195f38a1dea31d4691f4"
+      }
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITVALID",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52709501909,
+        "commit": "78322b15eabb9ce4d169195f38a1dea31d4691f4"
+      }
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITFACTOR",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52709501909,
+        "commit": "78322b15eabb9ce4d169195f38a1dea31d4691f4"
+      }
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITDIMENSION",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52709501909,
+        "commit": "78322b15eabb9ce4d169195f38a1dea31d4691f4"
+      }
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITERR",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52709501909,
+        "commit": "78322b15eabb9ce4d169195f38a1dea31d4691f4"
+      }
     },
     {
       "library": "AKPHYS",
