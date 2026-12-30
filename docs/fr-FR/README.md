@@ -1,8 +1,35 @@
-# Documentation d’akdLang
+# Documentation de l’édition standard d’akdLang
 
 [🇺🇸 English](../en/README.md) · [🇧🇷 Português (Brasil)](../pt-BR/README.md) · [🇪🇸 Español](../es-ES/README.md) · [🇫🇷 Français](../fr-FR/README.md) · [🇩🇪 Deutsch](../de-DE/README.md) · [🇯🇵 日本語](../ja-JP/README.md) · [🇨🇳 简体中文](../zh-CN/README.md)
 
-Traduction partielle en cours. Le manuel complet en anglais fait référence ; les calculs, contrats et exemples restent identiques dans toutes les langues.
+L’anglais est la langue de référence du manuel. Cette version française repose sur le manuel anglais ; la révision linguistique native et la localisation des contrats détaillés restent à effectuer.
 
-- [AKMATH : logarithmes](akmath-logarithms.md)
-- [🇺🇸 English reference manual](../en/README.md)
+**Academic Knowledge Development Language (SE)** pour Linux x86-64. La version actuelle des sources est `1.0.0-alpha.2`. Le projet est en phase de test bêta après le gel des fonctionnalités et aucun paquet bêta n’a été publié. Utilisez la commande `akdlang` et les fichiers sources `.akdl` pour cette révision. Les [documents techniques](../README.md) sont principalement en portugais.
+
+## Commencer à programmer
+
+[Classes et rappels de méthode d’instance](objects.md)
+
+- [Installation](install.md) : paquet candidat testé, compilation des sources et vérification sur une machine vierge
+- [Notes de version du candidat alpha.2](../RELEASE-1.0.0-alpha.2.md) (document original)
+- [Premiers pas](first-steps.md) : votre premier programme, fonctions, vecteurs et matrices
+- [Référence du langage](language.md) : types, opérateurs, flux de contrôle, modules, structures et mémoire
+- [Exemples](../../examples/README.md) et [neuf applications](../../applications/README.md) (documents originaux)
+
+## Référence et outils
+
+- [Ligne de commande](cli.md)
+- [API de la bibliothèque standard](libraries.md) : 31 bibliothèques, 700 fonctions
+- [AKMATH : logarithmes (exemples détaillés)](akmath-logarithms.md)
+- [Norme de documentation](../DOCUMENTATION-STANDARD.md) et [feuille de route de l’écosystème](../ECOSYSTEM.md) (en anglais)
+- [Débogage et VS Code](debugging.md)
+- [Erreurs et messages](errors.md) et [langues des messages](languages.md)
+- [Qualité et tests](../../QA.md), dont [AKQUALY](../libraries/AKQUALY.md) (documents originaux)
+
+## Distribution et limites
+
+- [Limites connues](limitations.md)
+- [Licence](licensing.md)
+- [Contribuer](../../CONTRIBUTING.md) (document original)
+
+Les exemples de code de ce manuel sont compilés et exécutés par `qa/test-docs.py` ; les liens relatifs et les pages de référence générées sont également vérifiés.

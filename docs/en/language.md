@@ -1,5 +1,7 @@
 # Language reference
 
+[🇺🇸 English](../en/language.md) · [🇧🇷 Português (Brasil)](../pt-BR/language.md) · [🇪🇸 Español](../es-ES/language.md) · [🇫🇷 Français](../fr-FR/language.md) · [🇩🇪 Deutsch](../de-DE/language.md) · [🇯🇵 日本語](../ja-JP/language.md) · [🇨🇳 简体中文](../zh-CN/language.md)
+
 akdLang is procedural, compiled and statically typed. It is case-sensitive. Source files are UTF-8, with the extension `.akdl` only. Rename legacy source files and update imports before rebuilding.
 
 ## Structure of a file
@@ -237,7 +239,7 @@ Int Fcc_MAIN() ::
 
 ## Classes
 
-Object orientation arrives in parts. This version has classes with public attributes, methods and one constructor, single inheritance, methods that a derived class can replace, and objects created with `NEW`. `PRIVATE` and interfaces are refused with the file and the line.
+Classes support explicit `PUBLIC`, `PROTECTED` and `PRIVATE` access, public constructors, single class inheritance, polymorphism and objects created with `NEW`. Interfaces use `INTF` and `IMPL`. See [classes and callbacks](objects.md) for additional features.
 
 ```akdlang
 CLASS Person ::
@@ -269,7 +271,7 @@ Bia
 - **`NULL`.** Reading or writing an attribute of `NULL` stops the program with exit code 2 and the line.
 - **Memory.** An object that the program can no longer reach is collected, cycles included. Objects and `LIVE STRUCT` instances share a limit of 64 MiB.
 
-A class can also have methods, which are functions written inside it, and one constructor, which has the name of the class and no return type:
+A class can also have methods, which are functions written inside it, and constructors, which have the name of the class and no return type. Ordinary methods and constructors can be overloaded by argument count:
 
 ```akdl
 CLASS Account ::
@@ -298,7 +300,7 @@ Ana 150
 ```
 
 - **`this`** is the object of the call, only inside a method or constructor. An attribute is always written `this.$VR_X`, and another method `this.Fcc_X()`. `this` cannot be assigned.
-- **Calls** start from a variable or from `this`. `NEW Account("Ana", 0).Fcc_X()` and `$VR_A.Fcc_X().Fcc_Y()` are rejected. Calling a method of `NULL` stops the program with exit code 2 and the line.
+- **Calls** may start from a variable, `this`, or a temporary object. Chained method calls are supported; direct field access on temporaries still requires a variable. Calling a method of `NULL` stops the program with exit code 2 and the line.
 - **Constructor.** `NEW` creates the object with the default values and then runs it. A class without a constructor takes no arguments.
 
 `EXTENDS` names the base of a class. The derived class has the attributes and methods of the base, and adds its own:
@@ -393,7 +395,7 @@ square, a shape: 16
 - **`SUPER.Fcc_NAME()`** calls the version of the base, in any method or constructor of the derived class.
 - **Constructors.** A virtual method called in the constructor of the base already runs the version of the object. The attributes of the derived class still have their default values there.
 
-Write `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` and `::ECLASS` in capital letters. Every attribute, method and constructor needs `PUBLIC`, and the type of an attribute is one of those of a `STRUCT` field: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` or a class, even one declared later. An attribute has no initial value and is not an array. `CLASS`, `ECLASS`, `PUBLIC` and `NEW` are reserved words. The full contracts, in Portuguese, are in [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) and [POO-06](../POO-06.md).
+Class keywords are uppercase. Each attribute and method needs an explicit access modifier; constructors are public. Scientific fields can also use `Vector`, `Matrix`, `Complex`, `BigInt` and `BigRat`. Local arrays and parameters may contain class or interface references in one or two dimensions; arrays as fields are not supported. Ordinary methods and constructors are overloaded by argument count, not by different types at the same count. See [encapsulation](../POO-04.md), [interfaces](../POO-07.md), [arrays](../POO-08.md), [scientific fields](../POO-09.md), [static members](../POO-10.md), [type tests and casts](../POO-11.md), [method calls](../POO-12.md) and [metadata](../POO-13.md) for the detailed contracts (Portuguese).
 
 ## Checks
 

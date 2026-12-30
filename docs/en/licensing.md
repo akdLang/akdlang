@@ -1,5 +1,7 @@
 # Licensing
 
+[🇺🇸 English](../en/licensing.md) · [🇧🇷 Português (Brasil)](../pt-BR/licensing.md) · [🇪🇸 Español](../es-ES/licensing.md) · [🇫🇷 Français](../fr-FR/licensing.md) · [🇩🇪 Deutsch](../de-DE/licensing.md) · [🇯🇵 日本語](../ja-JP/licensing.md) · [🇨🇳 简体中文](../zh-CN/licensing.md)
+
 Copyright 2026 Thiago Alan. akdLang is under the [Apache License 2.0 with the LLVM exception](../../LICENSE), including the documentation and the examples. You may use, change and distribute it, also in commercial products. This page is a summary, not legal advice.
 
 ## Your programs

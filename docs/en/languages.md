@@ -1,5 +1,7 @@
 # Message languages
 
+[🇺🇸 English](../en/languages.md) · [🇧🇷 Português (Brasil)](../pt-BR/languages.md) · [🇪🇸 Español](../es-ES/languages.md) · [🇫🇷 Français](../fr-FR/languages.md) · [🇩🇪 Deutsch](../de-DE/languages.md) · [🇯🇵 日本語](../ja-JP/languages.md) · [🇨🇳 简体中文](../zh-CN/languages.md)
+
 The errors and messages of the compiler, of the compiled programs and of the extension exist in seven languages: `en-US`, `pt-BR`, `es-ES`, `fr-FR`, `de-DE`, `ja-JP` and `zh-CN`.
 
 **The language you program in does not change.** Keywords, types, functions, libraries and the texts in your own code are the same everywhere. The same source generates the same executable and the same results in every language.

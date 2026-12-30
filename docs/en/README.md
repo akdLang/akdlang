@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/README.md) · [🇧🇷 Português (Brasil)](../pt-BR/README.md) · [🇪🇸 Español](../es-ES/README.md) · [🇫🇷 Français](../fr-FR/README.md) · [🇩🇪 Deutsch](../de-DE/README.md) · [🇯🇵 日本語](../ja-JP/README.md) · [🇨🇳 简体中文](../zh-CN/README.md)
 
-English is the complete reference manual. Other languages are being introduced incrementally; their indexes clearly identify partial coverage.
+English is the canonical reference. The manual and generated API and diagnostic references are available in seven languages. Detailed contracts and worked examples are being expanded; check the linked documentation standard for coverage and review requirements.
 
 **Academic Knowledge Development Language (SE)** for Linux x86-64. The current source version is `1.0.0-alpha.2`; the project is under beta testing after the feature freeze, and no beta package has been released. Use the `akdlang` command and `.akdl` source files for this revision. English is the reference language for the user manual. [Technical records](../README.md) are mostly in Portuguese.
 

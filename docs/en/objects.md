@@ -1,5 +1,7 @@
 # Classes and instance callbacks
 
+[🇺🇸 English](../en/objects.md) · [🇧🇷 Português (Brasil)](../pt-BR/objects.md) · [🇪🇸 Español](../es-ES/objects.md) · [🇫🇷 Français](../fr-FR/objects.md) · [🇩🇪 Deutsch](../de-DE/objects.md) · [🇯🇵 日本語](../ja-JP/objects.md) · [🇨🇳 简体中文](../zh-CN/objects.md)
+
 Use [the example](../../examples/oop/callback.akdl) to call an instance
 method through a typed function parameter. It prints 42.
 
