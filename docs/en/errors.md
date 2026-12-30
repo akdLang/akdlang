@@ -882,3 +882,4 @@ Exit code 2 when the message stops the program. The others are returned by funct
 | R517 | Fcc_BIGMODPOW requires a non-negative exponent and a modulus greater than zero |
 | R518 | Fcc_BIGMODINV requires a modulus greater than 1 |
 | R519 | Fcc_BIGMODINV requires coprime numbers |
+| R520 | AKDLANG_MEMORY requires MiB between 1 and 1048576 |

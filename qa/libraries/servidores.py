@@ -7,6 +7,7 @@ import json
 import os
 import pathlib
 import random
+import re
 import secrets
 import shutil
 import signal
@@ -330,6 +331,9 @@ def environment(source):
     global ready
     if source.startswith('// LD_LIBRARY_PATH=.'):  # components beside the program hide those of the system
         return {**os.environ, 'LD_LIBRARY_PATH': '.'}
+    memory = re.search(r'// AKDLANG_MEMORY=(\S*)', source)
+    if memory:
+        return {**os.environ, 'AKDLANG_MEMORY': memory[1]}
     if 'Fcc_ENV("AKD_' not in source:
         return None
     with lock:

@@ -21,7 +21,7 @@ Elles sont au nombre de 31. Importez chacune avec `CALL_LIB NOME;` au début du 
 - Un **échec dépendant de l’environnement ou des données** (fichier absent, JSON non valide, base de données indisponible) renvoie `NULL`, `FALSE`, -1 ou un texte vide. La fonction dont le nom se termine en `ERR` indique la raison.
 - Les angles sont exprimés en radians.
 - `Csv`, `Database`, `DbResult`, `HttpResponse`, `Image`, `Json`, `Socket` et `StrList` sont des types des bibliothèques. Le nom n’existe que dans un fichier qui en importe une.
-- Ces objets sont libérés automatiquement par le récupérateur de mémoire. Ensemble, ils sont limités à 256 Mio. Fermez les connexions avec `DBCLOSE` et `NETCLOSE` pour ne pas dépendre de la récupération automatique.
+- Ces objets sont libérés automatiquement par le récupérateur de mémoire. Ensemble, ils sont limités à 4 Gio. Fermez les connexions avec `DBCLOSE` et `NETCLOSE` pour ne pas dépendre de la récupération automatique.
 - Un rappel est le nom d’une fonction du programme ou un paramètre FBACK.
 - Matrix et Vector contiennent jusqu’à 8 192 éléments. Cette limite préexistante s’applique à AKFFT, AKSIGNAL, AKODE, `CSVVECTOR` et `IMGMATRIX`.
 

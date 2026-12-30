@@ -882,3 +882,4 @@
 | R517 | Fcc_BIGMODPOW 需要非负指数和大于零的模 |
 | R518 | Fcc_BIGMODINV 需要大于 1 的模 |
 | R519 | Fcc_BIGMODINV 需要互素的数 |
+| R520 | AKDLANG_MEMORY 需要 1 到 1048576 之间的 MiB |

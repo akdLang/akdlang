@@ -2,7 +2,7 @@
 
 [🇺🇸 English](AKTRIX.md) · [🇧🇷 Português (Brasil)](../../libraries/AKTRIX.md) · [🇪🇸 Español](../../es-ES/libraries/AKTRIX.md) · [🇫🇷 Français](../../fr-FR/libraries/AKTRIX.md) · [🇩🇪 Deutsch](../../de-DE/libraries/AKTRIX.md) · [🇯🇵 日本語](../../ja-JP/libraries/AKTRIX.md) · [🇨🇳 简体中文](../../zh-CN/libraries/AKTRIX.md)
 
-Matrix and Vector of Double, with up to 8,192 elements per object and 64 MiB combined.
+Matrix and Vector of Double, with up to 8,192 elements per object and 1 GiB combined.
 
 [Executable example](../../../examples/matrizes.akdl) · [All libraries](README.md)
 

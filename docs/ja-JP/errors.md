@@ -882,3 +882,4 @@
 | R517 | Fcc_BIGMODPOW には負でない指数と 0 より大きい法が必要です |
 | R518 | Fcc_BIGMODINV には 1 より大きい法が必要です |
 | R519 | Fcc_BIGMODINV には互いに素な数が必要です |
+| R520 | AKDLANG_MEMORY には 1 から 1048576 までの MiB が必要です |

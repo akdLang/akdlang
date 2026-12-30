@@ -24,7 +24,9 @@ add('nested_initializer','Matrix $VT_A[2][2]={{Fcc_TEMP(),2},{3,4}}; Psh >> $VT_
 add('recursive_return','Psh >> Fcc_REC(500) \\L;', '501\n','BigInt Fcc_REC(Int $VR_N) :: BigInt $VR_ONE=Fcc_BIGINT("1"); IF $VR_N==0 :: ret $VR_ONE; ::EIF ret Fcc_BIGADD($VR_ONE,Fcc_REC($VR_N-1)); ::EFcc')
 add('loop_for','BigInt $VR_N=Fcc_BIGINT("0"); Int $VR_I; FOR $VR_I=0; $VR_I<1000; $VR_I++ :: $VR_N=Fcc_BIGADD($VR_N,Fcc_BIGINT("1")); ::EFOR Psh >> $VR_N \\L;', '1000\n')
 add('live_matrix_limit','Psh >> Fcc_REC(1100);',None,'Int Fcc_REC(Int $VR_N) :: Matrix $VT_A=Fcc_IDENTITY(90); IF $VR_N==0 :: ret 0; ::EIF ret Fcc_REC($VR_N-1)+$VT_A[0][0]; ::EFcc',error='limite de memoria AKTRIX')
-add('live_advanced_limit','Psh >> Fcc_REC(8200);',None,'Int Fcc_REC(Int $VR_N) :: BigInt $VR_A=Fcc_BIGINT("1"); IF $VR_N==0 :: ret 0; ::EIF ret Fcc_REC($VR_N-1)+Fcc_BIGCMP($VR_A,$VR_A); ::EFcc',error='limite de objetos')
+common=libs; libs+='CLASS N :: PUBLIC BigInt $VR_V; PUBLIC N $VR_P; ::ECLASS\n'
+add('live_advanced_limit','N $VR_L; Int $VR_I; FOR $VR_I=0; $VR_I<=262144; $VR_I++ :: N $VR_A=NEW N(); $VR_A.$VR_V=Fcc_BIGINT("1"); $VR_A.$VR_P=$VR_L; $VR_L=$VR_A; ::EFOR',None,error='limite de objetos')
+libs=common
 add('decimal_temporaries','BigRat $VR_A=Fcc_BIGRAT("1/3"); Str $VR_S; Int $VR_I=0; WHILE $VR_I<10000 :: $VR_S=Fcc_BIGDECIMAL($VR_A,100); $VR_I++; ::EWHILE Psh >> ($VR_S=="0.'+('3'*100)+'") \\L;', '1\n',limit=32,reclaimed=9900)
 add('gmp_large_integer_limbs','BigInt $VR_TWO=Fcc_BIGINT("2"); BigInt $VR_A; Int $VR_I=0; WHILE $VR_I<50000 :: $VR_A=Fcc_BIGPOW($VR_TWO,8192); $VR_I++; ::EWHILE Psh >> Fcc_BIGCMP($VR_A,Fcc_BIGPOW($VR_TWO,8192)) \\L;', '0\n',limit=32,reclaimed=49000)
 add('gmp_large_rational_limbs','BigInt $VR_ONE=Fcc_BIGINT("1"); BigInt $VR_DEN=Fcc_BIGPOW(Fcc_BIGINT("2"),8192); BigRat $VR_A; Int $VR_I=0; WHILE $VR_I<50000 :: $VR_A=Fcc_RATFROM($VR_ONE,$VR_DEN); $VR_I++; ::EWHILE Psh >> Fcc_RATCMP($VR_A,Fcc_RATFROM($VR_ONE,$VR_DEN)) \\L;', '0\n',limit=32,reclaimed=49000)
@@ -137,6 +139,7 @@ with tempfile.TemporaryDirectory() as tmp:
             modes=['normal'] if kw.get('error') or kw.get('limit') else ['normal','stress']
             for mode in modes:
                 env=dict(os.environ,AKDLANG_GC_STATS='1',AKDLANG_GC_STRESS='1' if mode=='stress' else '0')
+                if kw.get('error'): env['AKDLANG_MEMORY']='64' # so that the limits are reached soon
                 def cap():
                     if kw.get('limit'): resource.setrlimit(resource.RLIMIT_AS,(kw['limit']*1024**2,)*2)
                     if kw.get('stack'): resource.setrlimit(resource.RLIMIT_STACK,(kw['stack']*1024,)*2)

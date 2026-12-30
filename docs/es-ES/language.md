@@ -261,7 +261,7 @@ Bia
 - **Creación.** Solo `NEW Person()` crea un objeto. `Person $VR_P;` empieza como `NULL`, a diferencia de un `LIVE STRUCT`. Los atributos empiezan con el valor predeterminado de su tipo, y los que contienen referencias comienzan como `NULL`.
 - **Referencias.** Una asignación, un argumento y `ret` comparten el objeto. `==` y `!=` comparan la identidad, no los atributos.
 - **`NULL`.** Leer o escribir un atributo de `NULL` detiene el programa con el código de salida 2 y la línea.
-- **Memoria.** Se recolecta un objeto al que el programa ya no puede acceder, incluidos los ciclos. Los objetos y las instancias de `LIVE STRUCT` comparten un límite de 64 MiB.
+- **Memoria.** Se recolecta un objeto al que el programa ya no puede acceder, incluidos los ciclos. Los objetos y las instancias de `LIVE STRUCT` comparten un límite de 1 GiB.
 
 Una clase también puede tener métodos, que son funciones escritas dentro de ella, y constructores, que tienen el nombre de la clase y ningún tipo de retorno:
 

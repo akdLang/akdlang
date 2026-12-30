@@ -19,7 +19,7 @@ Die Standardbibliothek umfasst 31 Bibliotheken. Importieren Sie eine Bibliothek 
 - **Umgebungs- oder datenabhängige Fehler** (fehlende Datei, ungültiges JSON, nicht verfügbare Datenbank) liefern `NULL`, `FALSE`, -1 oder leeren Text zurück. Die Funktion mit der Endung `ERR` gibt den Grund an.
 - Winkel werden im Bogenmaß angegeben.
 - `Csv`, `Database`, `DbResult`, `HttpResponse`, `Image`, `Json`, `Socket` und `StrList` sind Bibliothekstypen. Ein Typname steht nur in Dateien zur Verfügung, die die entsprechende Bibliothek importieren.
-- Diese Objekte werden durch die Speicherbereinigung freigegeben. Für sie gilt eine gemeinsame Obergrenze von 256 MiB. Schließen Sie Verbindungen mit `DBCLOSE` und `NETCLOSE`, statt auf die Speicherbereinigung zu warten.
+- Diese Objekte werden durch die Speicherbereinigung freigegeben. Für sie gilt eine gemeinsame Obergrenze von 4 GiB. Schließen Sie Verbindungen mit `DBCLOSE` und `NETCLOSE`, statt auf die Speicherbereinigung zu warten.
 - Ein Callback ist der Name einer Programmfunktion oder ein FBACK-Parameter. Siehe [Klassen und Instanz-Callbacks](../objects.md).
 - Matrix und Vector können bis zu 8.192 Elemente enthalten. Diese bereits bestehende Grenze gilt auch für AKFFT, AKSIGNAL, AKODE, `CSVVECTOR` und `IMGMATRIX`.
 

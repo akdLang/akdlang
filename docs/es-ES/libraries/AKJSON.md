@@ -10,7 +10,7 @@ JSON conforme a RFC 8259.
 - El orden de las propiedades se conserva. Un nombre repetido queda con el último valor.
 - `JSONFIND` utiliza las rutas de RFC 6901, como `/itens/0/nome`.
 
-**Límites.** 256 niveles de profundidad y 256 MiB sumados entre todos los objetos de biblioteca.
+**Límites.** 256 niveles de profundidad y 4 GiB sumados entre todos los objetos de biblioteca.
 
 **Errores.** Leer un valor con la función de otro tipo. `JSONTYPE` informa antes del tipo.
 

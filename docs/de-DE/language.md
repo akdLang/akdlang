@@ -261,7 +261,7 @@ Bia
 - **Erzeugung.** Nur `NEW Person()` erstellt ein Objekt. `Person $VR_P;` beginnt, anders als ein `LIVE STRUCT`, als `NULL`. Die Attribute beginnen mit dem Standardwert ihres Typs; Attribute, die Referenzen enthalten, beginnen mit `NULL`.
 - **Referenzen.** Eine Zuweisung, ein Argument und `ret` teilen das Objekt. `==` und `!=` vergleichen die Identität, nicht die Attribute.
 - **`NULL`.** Das Lesen oder Schreiben eines Attributs von `NULL` beendet das Programm mit Exitcode 2 und Zeilenangabe.
-- **Speicher.** Nicht mehr erreichbare Objekte werden einschließlich zyklischer Referenzen freigegeben. Objekte und `LIVE STRUCT`-Instanzen teilen ein Limit von 64 MiB.
+- **Speicher.** Nicht mehr erreichbare Objekte werden einschließlich zyklischer Referenzen freigegeben. Objekte und `LIVE STRUCT`-Instanzen teilen ein Limit von 1 GiB.
 
 Eine Klasse kann auch Methoden (in der Klasse geschriebene Funktionen) und öffentliche Konstruktoren besitzen, die denselben Namen wie die Klasse und keinen Rückgabetyp haben:
 

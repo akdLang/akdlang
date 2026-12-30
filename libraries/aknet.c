@@ -114,7 +114,7 @@ static ssize_t net_recv(Socket*s,void*p,size_t n,int flags,int64_t until){
  }
 }
 LIB(net_send_text){return (uint64_t)net_send(socket_stream(A(0)),STR(1),strlen(STR(1)));}
-static size_t net_size(uint64_t n){if(!n||n>STR_LIMIT/4)fail("quantidade de bytes entre 1 e 16777216");return n;}
+static size_t net_size(uint64_t n){if(!n||n>16*MIB)fail("quantidade de bytes entre 1 e 16777216");return n;}
 // What has arrived, up to the limit, without cutting a character. NULL bytes do
 // not fit in Str: binary content uses the functions with bytes.
 static int whole_text(const char*b,size_t*n){
@@ -331,7 +331,7 @@ LIB(http_header){
  }
  return str_copy("",0);
 }
-LIB(http_set_limit){if(INT(0)<1||A(0)>OBJECT_LIMIT/2)fail("limite HTTP entre 1 e 134217728 bytes");http_limit=INT(0);return 0;}
+LIB(http_set_limit){if(INT(0)<1||A(0)>128*MIB)fail("limite HTTP entre 1 e 134217728 bytes");http_limit=INT(0);return 0;}
 LIB(http_set_redirects){if(A(0)>20)fail("redirecionamentos entre 0 e 20");http_redirects=INT(0);return 0;}
 LIB(http_set_ca){const char*s=STR(0);free(http_ca);http_ca=NULL;if(*s){http_ca=memory(strlen(s)+1);strcpy(http_ca,s);}return 0;}
 LIB(http_escape){

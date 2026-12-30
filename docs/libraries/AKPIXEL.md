@@ -20,7 +20,7 @@ Imagens RGBA de 8 bits por canal, com origem no canto superior esquerdo.
 
 `IMGLOAD` reconhece o formato pelo conteúdo, e `IMGSAVE`, pela extensão. Em caso de falha, devolvem `NULL` ou `FALSE`, com o motivo em `IMGERR`.
 
-**Limites.** 32.768 pixels por lado e 67.108.864 pixels por imagem, dentro dos 256 MiB somados dos objetos. A orientação EXIF e os perfis de cor são ignorados.
+**Limites.** 32.768 pixels por lado e 67.108.864 pixels por imagem, dentro dos 4 GiB somados dos objetos. A orientação EXIF e os perfis de cor são ignorados.
 
 [Exemplo executável](../../examples/libraries/akpixel.akdl) · [Todas as bibliotecas](README.md)
 

@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../../en/libraries/AKTRIX.md) · [🇧🇷 Português (Brasil)](../../libraries/AKTRIX.md) · [🇪🇸 Español](../../es-ES/libraries/AKTRIX.md) · [🇫🇷 Français](../../fr-FR/libraries/AKTRIX.md) · [🇩🇪 Deutsch](../../de-DE/libraries/AKTRIX.md) · [🇯🇵 日本語](../../ja-JP/libraries/AKTRIX.md) · [🇨🇳 简体中文](AKTRIX.md)
 
-由 Double 元素组成的 Matrix 和 Vector，每个对象最多含 8192 个元素，两种类型合计最多使用 64 MiB。
+由 Double 元素组成的 Matrix 和 Vector，每个对象最多含 8192 个元素，两种类型合计最多使用 1 GiB。
 
 [可执行示例](../../../examples/matrizes.akdl) · [所有库](../libraries.md)
 

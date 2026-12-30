@@ -60,7 +60,7 @@ static void memory(void){
  STOPS("acesso a campo de LIVE STRUCT NULL: $VR_A.$VR_B",ak_live_null("$VR_A.$VR_B"));
  STOPS("limite de memoria de arrays excedido",uint64_t a[8]={0};for(int i=0;i<2;i++){ak_array_new(5000000,1,(uintptr_t)roots,a,0);roots[i]=a[0];});
  WORKS(uint64_t a[8]={0};for(int i=0;i<4;i++){ak_array_new(5000000,1,(uintptr_t)roots,a,0);CHECK(a[1]==5000000&&a[2]==1&&!a[3]);}); // collects the previous one
- STOPS("limite de objetos AKMAG/AKCOMPLEX excedido",for(int i=0;i<=8192;i++)GMP("7"));
+ STOPS("limite de objetos AKMAG/AKCOMPLEX excedido",for(int i=0;i<=262144;i++)GMP("7"));
  done("memoria e coletor");
 }
 // Objects of a CLASS share the limit of LIVE STRUCT. The descriptor is the same.
@@ -456,7 +456,15 @@ static void algebra(void){
   uint64_t x=ak_matnew(256,1),y=ak_matnew(256,1);for(int i=0;i<256;i++){MAT(x)->v[i]=bits(ldexp(1+i*DBL_EPSILON,8*i-1020>1000?1000:8*i-1020));MAT(y)->v[i]=bits(i%2?1e300:-1e-300);}ak_lagrange(x,y,bits(0.7)));
  done("AKTRIX, LU e interpolacao");
 }
+static void json_items(void){
+ // An array of 2^31 items, without its memory: the number of items and the room,
+ // both 4, are next to each other in the document.
+ STOPS("limite de memoria de objetos de biblioteca excedido",uint64_t x=CALL(JSONPARSE,T("[1,2,3,4]"));uint32_t*word=(uint32_t*)(uintptr_t)x;int i=0;
+  while(i<16&&(word[i]!=4||word[i+1]!=4))i++;
+  CHECK(i<16);word[i]=word[i+1]=UINT32_C(1)<<31;CALL(JSONPUSH,x,CALL(JSONPARSE,T("5"))));
+ done("array Json de 2^31 itens");
+}
 int __wrap_main(void){
- memory();objects();methods();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();
+ memory();objects();methods();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();json_items();
  return failures!=0;
 }

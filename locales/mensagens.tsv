@@ -817,6 +817,7 @@ R516	%s requer numero nao negativo
 R517	Fcc_BIGMODPOW requer expoente nao negativo e modulo maior que zero
 R518	Fcc_BIGMODINV requer modulo maior que 1
 R519	Fcc_BIGMODINV requer numeros primos entre si
+R520	AKDLANG_MEMORY requer MiB entre 1 e 1048576
 C313	construtor de CLASS exige PUBLIC
 C314	OVRD nao pode reduzir visibilidade: {0}
 C307	acesso negado a membro {0}: {1}.{2}

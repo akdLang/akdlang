@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../../en/libraries/AKTRIX.md) · [🇧🇷 Português (Brasil)](../../libraries/AKTRIX.md) · [🇪🇸 Español](../../es-ES/libraries/AKTRIX.md) · [🇫🇷 Français](../../fr-FR/libraries/AKTRIX.md) · [🇩🇪 Deutsch](../../de-DE/libraries/AKTRIX.md) · [🇯🇵 日本語](AKTRIX.md) · [🇨🇳 简体中文](../../zh-CN/libraries/AKTRIX.md)
 
-Double 型の Matrix と Vector。1 オブジェクト当たり最大 8,192 要素で、合計 64 MiB です。
+Double 型の Matrix と Vector。1 オブジェクト当たり最大 8,192 要素で、合計 1 GiB です。
 
 [実行可能なサンプル](../../../examples/matrizes.akdl) · [ライブラリ一覧](README.md)
 

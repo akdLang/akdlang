@@ -882,3 +882,4 @@ Código de salida 2 cuando el mensaje detiene el programa. Los demás son devuel
 | R517 | Fcc_BIGMODPOW requiere un exponente no negativo y un módulo mayor que cero |
 | R518 | Fcc_BIGMODINV requiere un módulo mayor que 1 |
 | R519 | Fcc_BIGMODINV requiere números coprimos |
+| R520 | AKDLANG_MEMORY requiere MiB entre 1 y 1048576 |

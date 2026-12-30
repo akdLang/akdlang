@@ -64,7 +64,7 @@ O responsável aprovou o contrato sem responder a estas questões. Foi adotada a
 | File, Complex, BigInt, BigRat e array numérico | Rejeitados como campo |
 | Array de LIVE STRUCT e CONST | Rejeitados, como na STRUCT |
 | `Psh`, `Scn`, condição e conversão | Exigem um campo |
-| Limites | 8.192 campos por tipo, como na STRUCT, e 64 MiB de instâncias simultâneas |
+| Limites | 8.192 campos por tipo, como na STRUCT, e 1 GiB de instâncias simultâneas |
 | Acesso a `NULL` | Código de saída 2, linha do fonte e `acesso a campo de LIVE STRUCT NULL: $VR_X` |
 
 O nome pode vir por DEFINITION, desde que a LIVE STRUCT já esteja declarada. O acesso parte sempre de uma variável, como na STRUCT.

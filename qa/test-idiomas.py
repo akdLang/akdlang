@@ -362,7 +362,7 @@ for name, source, message, argument in [
         ('limite', f'CLASS G :: {many} PUBLIC G $VR_P; ::ECLASS\n'+main('G $VR_L; WHILE TRUE :: G $VR_A = NEW G(); $VR_A.$VR_P = $VR_L; $VR_L = $VR_A; ::EWHILE'), 'limite de memoria de objetos excedido', '')]:
     p = write(f'objetos/{name}.akdl', source)
     for code in LANGUAGES:
-        rc, out, err = compiler('exec', p, env={'AKDLANG_LANG': code})
+        rc, out, err = compiler('exec', p, env={'AKDLANG_LANG': code, 'AKDLANG_MEMORY': '64'})
         check(f'{code}: {message}', (rc, out, TEXTS[code][IDS['R', message]].replace('%.255s', argument) in err), (2, '', True))
 check('exemplo de objetos nos 7 idiomas', same(ROOT/'examples/oop/objetos.akdl')[1], (1, 1))
 check('exemplo de objetos', compiler('exec', ROOT/'examples/oop/objetos.akdl')[:2], (0, '30 0 1 0\nBia e Ana\n1\n'))

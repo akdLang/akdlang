@@ -35,6 +35,7 @@ static Json*json_get(uint64_t h){return object_get(h,OBJ_JSON,"Json");}
 static void jtext(Object*o,JNode*x,const char*s,size_t n){x->type=J_STR;x->u.str.s=object_text(o,s,n);x->u.str.n=n;}
 static JNode*jslot(Object*o,JNode*x){ // room for one more item, not counted yet
  if(x->u.list.count==x->u.list.cap){
+  if(x->u.list.cap>>31)fail("limite de memoria de objetos de biblioteca excedido");
   uint32_t cap=x->u.list.cap?x->u.list.cap*2:4;
   JNode*item=jalloc(o,cap*sizeof(JNode));
   if(x->u.list.count)memcpy(item,x->u.list.item,x->u.list.count*sizeof(JNode));
