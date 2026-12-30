@@ -126,3 +126,7 @@ CT-10630. [Captura](akmag-limites.jsonl), uma linha JSON, gerada por `.github/qa
 ## Memória · Limites configuráveis
 
 CT-10631 a CT-10662. [Capturas individuais](memoria-limites.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../memoria-limites.md).
+
+## Listas · List com índice e ordenação
+
+CT-10663 a CT-10807. [Capturas individuais](listas.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../listas.md).
