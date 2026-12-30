@@ -81,7 +81,7 @@ acesso    = variavel { "." atributo }
 
 - O objeto vive enquanto for alcançável. Não há `DELETE` nem destrutor, e o momento da coleta não faz parte do contrato.
 - O coletor é o mesmo da `LIVE STRUCT`. Ciclos abandonados são recolhidos e as [raízes conservadoras](LIVE-STRUCT.md#limites) continuam valendo.
-- Objetos e instâncias de `LIVE STRUCT` dividem o limite de 64 MiB. Excedê-lo encerra o programa com código 2.
+- Objetos e instâncias de `LIVE STRUCT` dividem o mesmo limite: 64 MiB nesta entrega e, desde 2026-12-30, 1 GiB por padrão. Excedê-lo encerra o programa com código 2.
 
 ## Erros
 

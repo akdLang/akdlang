@@ -95,10 +95,13 @@ uint64_t ak_gc_pending;
 static void gc_destroy(GcObject *o);
 /* Asks for a collection when enough was allocated since the last one: half of
    what survived, so that the work stays proportional to the allocations, but
-   never more than a quarter of the room left in a group, so that garbage alone
-   does not reach a limit. */
+   never more than a quarter of the room left in the fullest group, so that
+   garbage alone rarely reaches a limit. Arrays collect before their own limit
+   is an error, so they do not count. */
 static void gc_pace(void){
- size_t due=gc_kept/2,language=gc_bytes<ak_memory_limit?(ak_memory_limit-gc_bytes)/4:0,library=(OBJECT_LIMIT-object_bytes)/4;
+ size_t full=str_bytes>mat_bytes?str_bytes:mat_bytes;
+ if(full<live_bytes)full=live_bytes;
+ size_t due=gc_kept/2,language=(ak_memory_limit-full)/4,library=(OBJECT_LIMIT-object_bytes)/4;
  if(due>language)due=language;
  if(due>library)due=library;
  if(due<MIB)due=MIB;

@@ -341,6 +341,18 @@ static int pg_size(void){return pg.size;}
 static const char*pg_count(void){return "3";}
 static const char*pg_tag(void){return pg.tag?pg.tag:"";}
 #define PG(...) (pg=(__typeof__(pg)){.result=2,__VA_ARGS__},DOUBLE(PQconnectdbParams,pg_connect),DOUBLE(PQstatus,pg_state),DOUBLE(PQerrorMessage,pg_error),DOUBLE(PQfinish,zero),DOUBLE(PQsetNoticeProcessor,zero),DOUBLE(PQexecParams,pg_exec),DOUBLE(PQresultStatus,pg_status),DOUBLE(PQresultErrorMessage,pg_detail),DOUBLE(PQntuples,pg_rows),DOUBLE(PQnfields,pg_columns),DOUBLE(PQfname,column_name),DOUBLE(PQftype,pg_type),DOUBLE(PQgetisnull,zero),DOUBLE(PQgetvalue,pg_value),DOUBLE(PQgetlength,pg_size),DOUBLE(PQcmdTuples,pg_count),DOUBLE(PQcmdStatus,pg_tag),DOUBLE(PQclear,zero))
+// A text above the limit of SQLite, without its 1 GB: only its size is given.
+static int text_too_big(void*st,int i,const char*s,int n,void(*f)(void*)){
+ int(*bind)(void*,int,const char*,int,void(*)(void*))=(int(*)(void*,int,const char*,int,void(*)(void*)))__real_dlsym(__real_dlopen("libsqlite3.so.0",RTLD_NOW),"sqlite3_bind_text");
+ return bind(st,i,s,*s=='g'?1000000001:n,f);
+}
+static void sqlite_text(void){
+ WORKS(DOUBLE(sqlite3_bind_text,text_too_big);MEMORY;CHECK(EXEC(x,"CREATE TABLE t(a,b)","[]")==0);
+  FAILS_WITH(EXEC(x,"INSERT INTO t VALUES(?,?)","[\"g\",1]"),"string or blob too big");
+  SELECTS(x,"SELECT count(*) n FROM t","[]","[{\"n\":0}]");
+  CHECK(EXEC(x,"INSERT INTO t VALUES(?,?)","[\"p\",1]")==1);SELECTS(x,"SELECT a FROM t","[]","[{\"a\":\"p\"}]"));
+ done("texto recusado pelo SQLite");
+}
 static void postgres(void){
 #define PAIRS "texto de conexao invalido: esperado nome=valor"
  static const char*const wrong[]={"=x","host","host x","'a'=b"," 'x"};for(int i=0;i<5;i++)WORKS(PG();FAILS_WITH(NATIVE(DBOPEN,T("postgresql"),T(wrong[i]),1),PAIRS));
@@ -440,6 +452,6 @@ static void mongo(void){
  done("AKDB: respostas simuladas da libmongoc");
 }
 int __wrap_main(void){
- user_libraries();expressions();secrets();network();web_answers();pictures();sqlite();postgres();mysql();redis();mongo();
+ user_libraries();expressions();secrets();network();web_answers();pictures();sqlite();sqlite_text();postgres();mysql();redis();mongo();
  return failures!=0;
 }
