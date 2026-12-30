@@ -66,14 +66,55 @@ check('fenced example parser regression',
 fences = r'(?m)^```[^\n]*\n[\s\S]*?^```[ \t]*$'
 LANGUAGE_LABELS = ('🇺🇸 English', '🇧🇷 Português (Brasil)', '🇪🇸 Español',
                    '🇫🇷 Français', '🇩🇪 Deutsch', '🇯🇵 日本語', '🇨🇳 简体中文')
-# The seven locale entry points must be visible on the repository landing page.
-root_selector = ' · '.join(f'[{label}](docs/{locale}/README.md)'
-                           for locale, label in zip(LOCALES, LANGUAGE_LABELS))
+# The repository landing page has equivalent localized editions; manual
+# language navigation remains separate and must not skip the project overview.
+root_pages = ('README.md',) + tuple(f'README.{locale}.md' for locale in LOCALES[1:])
+root_selector = ' · '.join(f'[{label}]({filename})'
+                           for filename, label in zip(root_pages, LANGUAGE_LABELS))
 root_intro = (ROOT/'README.md').read_text().split('\n## About', 1)[0]
-check('landing page seven-language selector',
-      root_selector in root_intro.splitlines()
-      and all((ROOT/'docs'/locale/'README.md').is_file() for locale in LOCALES))
+check('landing page generic documentation label',
+      '[Documentation](docs/en/README.md)' in root_intro
+      and '[Documentation (English)]' not in root_intro)
+root_fences = re.findall(fences, (ROOT/'README.md').read_text())
+root_headings = re.findall(r'^## .+$', (ROOT/'README.md').read_text(), re.M)
+for locale, filename in zip(LOCALES, root_pages):
+    page = ROOT/filename
+    text = page.read_text()
+    prefix = text.split('\n## ', 1)[0]
+    check(f'{locale} project landing selector',
+          root_selector in prefix.splitlines()
+          and all((ROOT/target).is_file() for target in root_pages)
+          and f'](docs/{locale}/README.md)' in prefix)
+    check(f'{locale} project landing section and code parity',
+          len(re.findall(r'^## .+$', text, re.M)) == len(root_headings)
+          and re.findall(fences, text) == root_fences
+          and '`1.414214`' in text)
+    bad = []
+    for link in re.findall(r'\]\(([^)#\s]*(?:#[^)]*)?)\)',
+                           re.sub(r'(?s)```.*?```|`[^`\n]*`', '', text)):
+        file, _, anchor = link.partition('#')
+        if '://' in link:
+            continue
+        target = (page.parent/file).resolve() if file else page
+        if not target.exists() or anchor and anchor not in anchors(target):
+            bad.append(link)
+    check(f'{locale} project landing links', not bad, ', '.join(bad))
+    for source, _ in executable_examples(text):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d)/'p.akdl').write_text(source)
+            p = subprocess.run([compiler, 'exec', 'p.akdl'], cwd=d,
+                               capture_output=True, text=True)
+            check(f'{locale} project landing program',
+                  (p.returncode, p.stdout) == (0, '1.414214\n'), p.stderr)
 for locale in LOCALES:
+    landing = (ROOT/'docs'/locale/'README.md').read_text()
+    local_contract = '../libraries/README.md' if locale == 'pt-BR' else 'libraries/README.md'
+    required_links = ('install.md', 'first-steps.md', 'language.md', 'cli.md',
+                      'libraries.md', local_contract, 'debugging.md', 'errors.md', 'languages.md',
+                      'objects.md', 'limitations.md', 'licensing.md')
+    check(f'{locale} landing page local navigation',
+          all(f']({target})' in landing and (ROOT/'docs'/locale/target).is_file()
+              for target in required_links))
     pilot = (ROOT/'docs'/locale/'akmath-logarithms.md').read_text()
     localized_contract = '../libraries/AKMATH.md' if locale == 'pt-BR' else 'libraries/AKMATH.md'
     check(f'{locale} logarithms local links',
