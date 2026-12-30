@@ -10,7 +10,7 @@ JSON according to RFC 8259.
 - Property order is preserved. When a name appears more than once, the last value is retained.
 - `JSONFIND` uses paths from RFC 6901, such as `/itens/0/nome`.
 
-**Limits.** 256 levels of nesting and 256 MiB combined across all library objects.
+**Limits.** 256 levels of nesting and 4 GiB combined across all library objects.
 
 **Errors.** Reading a value with the function of another type. `JSONTYPE` reports the type beforehand.
 

@@ -80,6 +80,7 @@ __attribute__((unused)) static int struck(int which){
 #define WRAP(ret,name,bad,params,...) ret __real_##name params; ret __wrap_##name params; ret __wrap_##name params{return struck(F_##name)?(bad):__real_##name(__VA_ARGS__);}
 
 // ---- checks -----------------------------------------------------------------
+extern size_t ak_memory_limit;
 static int checks,failures;
 static uint64_t roots[64]; // the only stack that the collector sees here
 static struct { int out,err; } capture;
@@ -93,6 +94,7 @@ static pid_t begin_check(void){
  if(!child){
   dup2(capture.out,1);dup2(capture.err,2);close(capture.out);close(capture.err);
   ak_stack_top=(uintptr_t)(roots+64);
+  ak_memory_limit=64UL*1024*1024; // small, so that the limits are reached soon
  }
  return child;
 }

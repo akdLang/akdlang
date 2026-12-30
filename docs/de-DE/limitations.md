@@ -22,8 +22,9 @@ Die veröffentlichte Version ist eine Alpha-Vorabversion. Das Projekt befindet s
 **Größen**
 
 - `Matrix`, `Vector` und Arrays mit Literalgröße: 8192 Elemente. Ein Spektrum hat bis zu 4096 Abtastwerte.
-- Texte: gleichzeitig 64 MiB in Benutzung. Matrizen und Vektoren: ebenso.
-- `BigInt`, `BigRat` und `Complex`: gleichzeitig 8192 Objekte. `BigInt`: 16384 Bit.
+- Texte: gleichzeitig 1 GiB in Benutzung. Matrizen und Vektoren: ebenso.
+- `AKDLANG_MEMORY`, eine Umgebungsvariable des kompilierten Programms, ändert diese Grenzen, in MiB: `AKDLANG_MEMORY=4096 ./programm` gibt jeder Gruppe 4 GiB. Die Bibliotheksobjekte erhalten das Vierfache. Ein Text umfasst höchstens 1 GiB.
+- `BigInt`, `BigRat` und `Complex`: gleichzeitig 262144 Objekte. `BigInt`: 16384 Bit.
 
 **Zahlen**
 

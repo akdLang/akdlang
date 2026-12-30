@@ -29,7 +29,7 @@ Acceso a SQLite, PostgreSQL, MySQL/MariaDB, MongoDB y Redis mediante los cliente
 - MySQL solo utiliza TLS, con verificación del certificado, cuando se especifica `sslca`. En PostgreSQL, utilice `sslmode=verify-full`. En MongoDB, `tls=true` en la dirección.
 - **Se accede a Redis sin TLS.** Utilícelo en una red local de confianza.
 
-**Límites.** El resultado completo permanece en memoria, hasta 256 MiB sumados a los demás objetos. La lectura de una fila por vez, los conjuntos de conexiones y `BLOB` como bytes quedan para la Beta.
+**Límites.** El resultado completo permanece en memoria, hasta 4 GiB sumados a los demás objetos. La lectura de una fila por vez, los conjuntos de conexiones y `BLOB` como bytes quedan para la Beta.
 
 [Ejemplo ejecutable](../../../examples/libraries/akdb.akdl) · [Todas las bibliotecas](../libraries.md)
 

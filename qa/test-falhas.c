@@ -60,7 +60,7 @@ static void memory(void){
  STOPS("acesso a campo de LIVE STRUCT NULL: $VR_A.$VR_B",ak_live_null("$VR_A.$VR_B"));
  STOPS("limite de memoria de arrays excedido",uint64_t a[8]={0};for(int i=0;i<2;i++){ak_array_new(5000000,1,(uintptr_t)roots,a,0);roots[i]=a[0];});
  WORKS(uint64_t a[8]={0};for(int i=0;i<4;i++){ak_array_new(5000000,1,(uintptr_t)roots,a,0);CHECK(a[1]==5000000&&a[2]==1&&!a[3]);}); // collects the previous one
- STOPS("limite de objetos AKMAG/AKCOMPLEX excedido",for(int i=0;i<=8192;i++)GMP("7"));
+ STOPS("limite de objetos AKMAG/AKCOMPLEX excedido",for(int i=0;i<=262144;i++)GMP("7"));
  done("memoria e coletor");
 }
 // Objects of a CLASS share the limit of LIVE STRUCT. The descriptor is the same.

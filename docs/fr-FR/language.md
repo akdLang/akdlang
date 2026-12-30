@@ -259,7 +259,7 @@ Bia
 - **Création.** Seul `NEW Person()` crée un objet. `Person $VR_P;` commence avec `NULL`, contrairement à un `LIVE STRUCT`. Les attributs prennent la valeur par défaut de leur type ; ceux qui contiennent des références commencent à `NULL`.
 - **Références.** Une affectation, un argument et `ret` partagent l’objet. `==` et `!=` comparent l’identité, et non les attributs.
 - **`NULL`.** Lire ou écrire un attribut de `NULL` arrête le programme avec le code de sortie 2 et la ligne.
-- **Mémoire.** Un objet que le programme ne peut plus atteindre est récupéré automatiquement, cycles inclus. Les objets et les instances de `LIVE STRUCT` partagent une limite de 64 Mio.
+- **Mémoire.** Un objet que le programme ne peut plus atteindre est récupéré automatiquement, cycles inclus. Les objets et les instances de `LIVE STRUCT` partagent une limite de 1 Gio.
 
 Une classe peut aussi avoir des méthodes, qui sont des fonctions écrites dans celle-ci, ainsi que des constructeurs qui portent le nom de la classe et n’ont pas de type de retour. Les constructeurs doivent être `PUBLIC`. Les méthodes ordinaires et les constructeurs peuvent être surchargés selon le nombre d’arguments, mais pas selon des types différents pour un même nombre d’arguments :
 

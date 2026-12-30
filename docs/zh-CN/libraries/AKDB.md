@@ -29,7 +29,7 @@
 - MySQL 仅在指定 `sslca` 时使用验证证书的 TLS。PostgreSQL 请使用 `sslmode=verify-full`。MongoDB 在连接地址中使用 `tls=true`。
 - **Redis 使用未加 TLS 的连接。** 请在受信任的本地网络中使用。
 
-**限制。** 完整结果保存在内存中，与其他对象合计最多 256 MiB。逐行读取、连接池及以字节形式处理 `BLOB` 计划在 Beta 中支持。
+**限制。** 完整结果保存在内存中，与其他对象合计最多 4 GiB。逐行读取、连接池及以字节形式处理 `BLOB` 计划在 Beta 中支持。
 
 [可执行示例](../../../examples/libraries/akdb.akdl) · [所有库](../libraries.md)
 

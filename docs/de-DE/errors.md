@@ -882,3 +882,4 @@ Exit-Code 2, wenn die Meldung das Programm beendet. Andere Meldungen werden von 
 | R517 | Fcc_BIGMODPOW erfordert einen nicht negativen Exponenten und einen Modul größer als null |
 | R518 | Fcc_BIGMODINV erfordert einen Modul größer als 1 |
 | R519 | Fcc_BIGMODINV erfordert teilerfremde Zahlen |
+| R520 | AKDLANG_MEMORY erfordert MiB zwischen 1 und 1048576 |

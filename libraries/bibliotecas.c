@@ -38,14 +38,12 @@ static uint64_t lib_error_text(const LibError*e){return str_copy(e->text,strlen(
 /* Objects with memory outside the collected block. The collector only calls
    release. The header counts the outside bytes, so that a program that creates
    many of them collects in time and has a limit. */
-#define OBJECT_LIMIT (256UL*1024*1024)
 typedef struct Object { void (*release)(struct Object*); int kind; size_t bytes; } Object;
 enum { OBJ_LIST=1, OBJ_JSON, OBJ_CSV, OBJ_IMAGE, OBJ_SOCKET, OBJ_HTTP, OBJ_DB, OBJ_RESULT, OBJ_QUALY };
-static size_t object_bytes;
 static void object_charge(Object*o,size_t n){
  if(n>OBJECT_LIMIT-object_bytes)fail("limite de memoria de objetos de biblioteca excedido");
  o->bytes+=n;object_bytes+=n;gc_debt+=n;
- if(gc_debt>=1024*1024)ak_gc_pending=1;
+ gc_pace();
 }
 static void object_discharge(Object*o,size_t n){o->bytes-=n;object_bytes-=n;}
 static void object_release(void*p){

@@ -64,12 +64,19 @@ typedef struct { size_t r,c; uint64_t v[]; } Mat;
    their descriptor lists. GMP owns its internal limbs.
    Interior roots keep a matrix alive during nested indexed assignments. */
 enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY, GC_REFS, GC_MARKED_REFS, GC_OBJECT };
-#define STR_LIMIT (64UL*1024*1024)
-#define MAT_LIMIT (64UL*1024*1024)
-#define ADV_MAX 8192u
-#define LIVE_LIMIT (64UL*1024*1024)
-#define ARRAY_LIMIT (64UL*1024*1024)
-static size_t str_bytes,mat_bytes,adv_count,live_bytes,array_bytes;
+/* Bytes that each group may have in use: Str, Matrix and Vector, arrays, and
+   objects with LIVE STRUCT. The objects of the libraries have four times as
+   much. AKDLANG_MEMORY changes it, in MiB. */
+#define MIB ((size_t)1024*1024)
+size_t ak_memory_limit=1024*MIB;
+// One text has up to 1 GiB, so that its length fits in the int of the C libraries.
+#define STR_LIMIT (ak_memory_limit<1024*MIB?ak_memory_limit:1024*MIB)
+#define MAT_LIMIT ak_memory_limit
+#define ADV_MAX 262144u
+#define LIVE_LIMIT ak_memory_limit
+#define ARRAY_LIMIT ak_memory_limit
+#define OBJECT_LIMIT (4*ak_memory_limit)
+static size_t str_bytes,mat_bytes,adv_count,live_bytes,array_bytes,object_bytes;
 typedef struct { uintptr_t base; size_t size,next; unsigned kind,mark; } GcObject;
 // Marked instances whose fields were not followed yet, linked by table index.
 #define GC_NONE SIZE_MAX
@@ -77,6 +84,7 @@ static size_t gc_work=GC_NONE,gc_live_kept;
 static GcObject *gc_objects;
 static size_t gc_count,gc_cap,gc_debt,gc_new,gc_bytes,gc_peak,gc_allocated,gc_freed,gc_cycles;
 static int gc_stress;
+static size_t gc_kept; // bytes in use after the last collection
 // Explicit roots for callback arguments, including nested numerical calls.
 #define NUMERICAL_DEPTH 32
 static uintptr_t system_inputs[NUMERICAL_DEPTH];
@@ -85,14 +93,29 @@ uint64_t ak_class_statics[8192], ak_static_count;
 unsigned char ak_static_tags[8192];
 uint64_t ak_gc_pending;
 static void gc_destroy(GcObject *o);
+/* Asks for a collection when enough was allocated since the last one: half of
+   what survived, so that the work stays proportional to the allocations, but
+   never more than a quarter of the room left in a group, so that garbage alone
+   does not reach a limit. */
+static void gc_pace(void){
+ size_t due=gc_kept/2,language=gc_bytes<ak_memory_limit?(ak_memory_limit-gc_bytes)/4:0,library=(OBJECT_LIMIT-object_bytes)/4;
+ if(due>language)due=language;
+ if(due>library)due=library;
+ if(due<MIB)due=MIB;
+ // Wait for as many allocations as instances survived, so that building a
+ // large structure does not mark all of it again every 256 allocations.
+ // The numbers of AKMAG and AKCOMPLEX have a limit of their own.
+ size_t fresh=gc_live_kept;
+ if(adv_count&&fresh>(ADV_MAX-adv_count)/2)fresh=(ADV_MAX-adv_count)/2;
+ if(fresh<256)fresh=256;
+ if(gc_stress||gc_new>=fresh||gc_debt>=due)ak_gc_pending=1;
+}
 static void *gc_alloc(size_t n,unsigned kind){
  if(gc_count==gc_cap){size_t cap=gc_cap?gc_cap*2:256;if(cap<gc_cap||cap>SIZE_MAX/sizeof(GcObject))fail("limite de metadados GC");void*p=realloc(gc_objects,cap*sizeof(GcObject));if(!p)fail("memoria GC insuficiente");gc_objects=p;gc_cap=cap;}
  void*p=calloc(1,n);if(!p)fail("memoria GC insuficiente");
  gc_objects[gc_count++]=(GcObject){(uintptr_t)p,n,GC_NONE,kind,0};
  gc_bytes+=n;if(gc_bytes>gc_peak)gc_peak=gc_bytes;gc_allocated++;gc_debt+=n;gc_new++;
- // Wait for as many allocations as instances survived, so that building a
- // large structure does not mark all of it again every 256 allocations.
- if(gc_stress||gc_new>=(gc_live_kept>256?gc_live_kept:256)||gc_debt>=1024*1024)ak_gc_pending=1;
+ gc_pace();
  return p;
 }
 static int gc_compare(const void*a,const void*b){uintptr_t x=((const GcObject*)a)->base,y=((const GcObject*)b)->base;return (x>y)-(x<y);}
@@ -126,7 +149,7 @@ static void gc_collect(uintptr_t low){
  for(size_t i=0;i<ak_static_count;i++)gc_mark(ak_class_statics[i]);
  gc_trace();gc_live_kept=0;
  size_t keep=0;for(size_t i=0;i<gc_count;i++){GcObject*o=&gc_objects[i];if(o->mark){o->mark=0;gc_live_kept+=o->kind==GC_LIVE;gc_objects[keep++]=*o;}else gc_destroy(o);}
- gc_count=keep;gc_cycles++;gc_debt=gc_new=0;ak_gc_pending=0;
+ gc_count=keep;gc_cycles++;gc_debt=gc_new=0;gc_kept=gc_bytes+object_bytes;ak_gc_pending=0;
 }
 uint64_t ak_gc_point(uintptr_t low){if(ak_gc_pending)gc_collect(low);return 0;}
 static void gc_finish(void){
@@ -225,7 +248,7 @@ uint64_t ak_array_at(uint64_t i,uint64_t j,const uint64_t* a){return array_at(i,
 uint64_t ak_array_init(uint64_t i,uint64_t j,const uint64_t* a){return array_at(i,j,a,"inicializadores excedem tamanho do array");}
 uint64_t ak_array_len(const uint64_t* a){if(!a[0])fail("array nao inicializado");return a[1]*a[2];}
 static const char* str(uint64_t p){return p?(const char*)(uintptr_t)p:"";}
-static char* str_alloc(size_t n){if(n>STR_LIMIT-str_bytes)fail("limite de memoria Str excedido");char*p=gc_alloc(n,GC_STR);str_bytes+=n;return p;}
+static char* str_alloc(size_t n){if(n>STR_LIMIT||n>ak_memory_limit-str_bytes)fail("limite de memoria Str excedido");char*p=gc_alloc(n,GC_STR);str_bytes+=n;return p;}
 static uint64_t str_copy(const char*s,size_t n){if(memchr(s,0,n))fail("FILE contem byte NUL; apenas texto");char*p=str_alloc(n+1);memcpy(p,s,n);p[n]=0;return (uintptr_t)p;}
 uint64_t ak_char(uint64_t x){
  if(!char_scalar(x))fail("Char fora do dominio Unicode");
@@ -585,7 +608,15 @@ uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
 }
 
 uint64_t ak_math(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y),v=0;switch(op){case 0:v=sqrt(a);break;case 1:v=sin(a);break;case 2:v=cos(a);break;case 3:v=tan(a);break;case 4:v=log(a);break;case 5:v=log10(a);break;case 6:v=exp(a);break;case 7:v=fabs(a);break;case 8:v=pow(a,b);break;case 9:v=floor(a);break;case 10:v=ceil(a);break;case 11:return isfinite(a)!=0;case 12:return isnan(a)!=0;default:fail("funcao matematica invalida");}return bits(v);}
-int main(void){const char* stress=getenv("AKDLANG_GC_STRESS");gc_stress=stress&&strcmp(stress,"1")==0;int64_t (*entry)(void)=(void*)ENTRY;int rc=(int)entry();gc_finish();return rc;}
+static void memory_setting(void){
+ const char*text=getenv("AKDLANG_MEMORY");
+ if(!text||!*text)return;
+ char*end;errno=0;
+ unsigned long long n=strtoull(text,&end,10);
+ if(!(*text>='0'&&*text<='9')||*end||errno||!n||n>1048576)fail("AKDLANG_MEMORY requer MiB entre 1 e 1048576");
+ ak_memory_limit=(size_t)n*MIB;
+}
+int main(void){memory_setting();const char* stress=getenv("AKDLANG_GC_STRESS");gc_stress=stress&&strcmp(stress,"1")==0;int64_t (*entry)(void)=(void*)ENTRY;int rc=(int)entry();gc_finish();return rc;}
 
 /* AKTRIX: binary64, mutable reference semantics, garbage-collected allocations. */
 
@@ -638,7 +669,7 @@ static void mark_cell(Mat *a,size_t i,int flag){
   m->bytes=bytes;m->owner=a;m->next=maps;maps=m;
   mat_bytes+=bytes;gc_bytes+=bytes;gc_debt+=bytes;
   if(gc_peak<gc_bytes)gc_peak=gc_bytes;
-  if(gc_debt>=1024*1024 || gc_stress)ak_gc_pending=1;
+  gc_pace();
  }
  unsigned char mask=1u<<(i%8);
  if(flag)m->flags[i/8]|=mask;

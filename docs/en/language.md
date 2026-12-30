@@ -269,7 +269,7 @@ Bia
 - **Creation.** Only `NEW Person()` creates an object. `Person $VR_P;` starts as `NULL`, unlike a `LIVE STRUCT`. The attributes start with the default value of their type, and those that hold references start as `NULL`.
 - **References.** An assignment, an argument and `ret` share the object. `==` and `!=` compare identity, not the attributes.
 - **`NULL`.** Reading or writing an attribute of `NULL` stops the program with exit code 2 and the line.
-- **Memory.** An object that the program can no longer reach is collected, cycles included. Objects and `LIVE STRUCT` instances share a limit of 64 MiB.
+- **Memory.** An object that the program can no longer reach is collected, cycles included. Objects and `LIVE STRUCT` instances share a limit of 1 GiB.
 
 A class can also have methods, which are functions written inside it, and constructors, which have the name of the class and no return type. Ordinary methods and constructors can be overloaded by argument count:
 

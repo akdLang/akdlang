@@ -38,7 +38,7 @@ Parcial. A base foi entregue na [Sprint 08](SPRINT-08.md#bibliotecas-compiladas)
 
 ## TECH-008 · Tamanho de Matrix e Vector
 
-Pendente. O limite homologado de 8.192 elementos restringe sinais a 8.192 amostras, espectros a 4.096 e trajetórias de AKODE. Ampliá-lo muda um contrato, mensagens e testes existentes. Requer aprovação do responsável.
+Pendente. O limite homologado de 8.192 elementos restringe sinais a 8.192 amostras, espectros a 4.096 e trajetórias de AKODE. Ampliá-lo muda um contrato, mensagens e testes existentes. O responsável aprovou limites de memória maiores e configuráveis em 2026-12-30: os totais por grupo foram ampliados, e este item é a etapa 6 da [proposta](PROPOSTA-COLECOES-E-ERROS.md).
 
 ## TECH-009 · Fcc_ROUND na AKMATH
 
