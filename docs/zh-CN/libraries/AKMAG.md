@@ -1,6 +1,6 @@
 # AKMAG
 
-通过 GMP 提供最多 16384 位的精确整数和分数。另请参阅[项目 README（原文）](../../../README.md#akmag--números-exatos)。
+通过 GMP 提供最多 16384 位的精确整数和分数。另请参阅[标准库 API 中的 AKMAG](../libraries.md#akmag)。
 
 [可执行示例](../../../examples/precisao.akdl) · [所有库](../libraries.md)
 

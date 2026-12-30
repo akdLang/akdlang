@@ -1,6 +1,6 @@
 # AKCOMPLEX
 
-Double 精度的复数。另请参阅[项目 README（原文）](../../../README.md#akcomplex--números-complexos)。AKFFT 通过 `FFTBIN` 和 `FFTSETBIN` 与本库交换数值。
+Double 精度的复数。另请参阅[标准库 API 中的 AKCOMPLEX](../libraries.md#akcomplex)。AKFFT 通过 `FFTBIN` 和 `FFTSETBIN` 与本库交换数值。
 
 [可执行示例](../../../examples/complexos.akdl) · [所有库](../libraries.md)
 
