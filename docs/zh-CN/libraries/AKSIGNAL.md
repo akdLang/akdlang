@@ -47,3 +47,210 @@
 | `Fcc_RESAMPLE(Vector Sinal, Int Amostras)` | Vector | 用线性插值改变样本数 |
 | `Fcc_DECIMATE(Vector Sinal, Int Fator)` | Vector | 每 Fator 个样本保留一个 |
 <!-- fim -->
+
+## 计算示例
+
+### Fcc_SINEWAVE
+
+$$
+x_n=A\sin(2\pi fn/f_s),\quad A=2,\ f=1,\ f_s=4,\ n=0,1,2,3,\quad x=(0,2,0,-2)
+$$
+
+以每秒4个采样点生成振幅为2、频率为1 Hz的正弦波的4个样本。
+
+预期输出：
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_SINEWAVE(4, 1, 4, 2);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) >> " " >> Fcc_FMTFIXED($VT_R[3], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.000000 2.000000 0.000000 -2.000000
+```
+
+### Fcc_SAMPLE
+
+$$
+g(t)=t^2,\quad t_n=1+n/2,\quad (g(1),g(1.5),g(2))=(1,2.25,4)
+$$
+
+以每秒2个采样点对函数在1、1.5和2秒处取样。
+
+预期输出：
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Double Fcc_VALUE(Double $VR_T) ::
+    ret $VR_T * $VR_T;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_SAMPLE(Fcc_VALUE, 1, 2, 3);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000 2.250000 4.000000
+```
+
+### Fcc_PEAK
+
+$$
+x=(-2,1,4),\quad \max_i|x_i|=\max(2,1,4)=4
+$$
+
+峰值是样本绝对值的最大值，而不是其索引。
+
+预期输出：
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {-2, 1, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_PEAK($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```
+
+### Fcc_NORMALIZE
+
+$$
+x=(-2,1,4),\quad y_i=x_i/\max_j|x_j|,\quad y=(-0.5,0.25,1)
+$$
+
+将此非零信号除以其峰值，使峰值为1。
+
+预期输出：
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {-2, 1, 4};
+    Vector $VT_R[1];
+    $VT_R = Fcc_NORMALIZE($VT_X);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-0.500000 0.250000 1.000000
+```
+
+### Fcc_REMOVEMEAN
+
+$$
+x=(1,2,6),\quad \bar{x}=(1+2+6)/3=3,\quad y=x-\bar{x}=(-2,-1,3)
+$$
+
+从每个样本中减去算术平均值，结果的平均值为零。
+
+预期输出：
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 2, 6};
+    Vector $VT_R[1];
+    $VT_R = Fcc_REMOVEMEAN($VT_X);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000 -1.000000 3.000000
+```
+
+### Fcc_ENERGY
+
+$$
+x=(-2,1,4),\quad E=\sum_i x_i^2=4+1+16=21
+$$
+
+将离散信号能量计算为平方和，不乘以采样间隔。
+
+预期输出：
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {-2, 1, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_ENERGY($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+21.000000
+```
+
+### Fcc_RMS
+
+$$
+x=(-2,1,4),\quad x_{\rm RMS}=\sqrt{\frac{4+1+16}{3}}=\sqrt7\approx2.645751
+$$
+
+均方根值是样本平方的平均值的平方根。
+
+预期输出：
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {-2, 1, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_RMS($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.645751
+```
+
+### Fcc_CONVOLVE
+
+$$
+x=(1,2),\ h=(3,4),\quad y_k=\sum_i x_i h_{k-i},\quad y=(3,4+6,8)=(3,10,8)
+$$
+
+完整卷积将各输入索引范围之外的值视为零，返回2+2−1 = 3个样本。
+
+预期输出：
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[2] = {1, 2};
+    Vector $VT_H[2] = {3, 4};
+    Vector $VT_R[1];
+    $VT_R = Fcc_CONVOLVE($VT_X, $VT_H);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000 10.000000 8.000000
+```
