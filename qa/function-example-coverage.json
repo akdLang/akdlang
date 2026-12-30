@@ -2331,22 +2331,22 @@
       "library": "AKGEOMATH",
       "name": "Fcc_DEG2RAD",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_RAD2DEG",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_WRAPANGLE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
@@ -2457,43 +2457,43 @@
       "library": "AKGEOMATH",
       "name": "Fcc_CIRCLEAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CIRCLELENGTH",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_SECTORAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_ELLIPSEAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_TRAPAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_HERON",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
@@ -2534,64 +2534,64 @@
       "library": "AKGEOMATH",
       "name": "Fcc_SPHEREAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_SPHEREVOLUME",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CYLINDERAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CYLINDERVOLUME",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CONEAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CONEVOLUME",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_BOXAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_BOXVOLUME",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_PYRAMIDVOLUME",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
@@ -2604,8 +2604,8 @@
       "library": "AKGEOMATH",
       "name": "Fcc_TORUSVOLUME",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
