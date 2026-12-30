@@ -1,6 +1,6 @@
 # AKMATH: logaritmos
 
-[English](../en/akmath-logarithms.md) · [Português (Brasil)](../pt-BR/akmath-logarithms.md) · [Español](../es-ES/akmath-logarithms.md) · [Français](../fr-FR/akmath-logarithms.md) · [Deutsch](../de-DE/akmath-logarithms.md) · [日本語](../ja-JP/akmath-logarithms.md) · [简体中文](../zh-CN/akmath-logarithms.md)
+[🇺🇸 English](../en/akmath-logarithms.md) · [🇧🇷 Português (Brasil)](../pt-BR/akmath-logarithms.md) · [🇪🇸 Español](../es-ES/akmath-logarithms.md) · [🇫🇷 Français](../fr-FR/akmath-logarithms.md) · [🇩🇪 Deutsch](../de-DE/akmath-logarithms.md) · [🇯🇵 日本語](../ja-JP/akmath-logarithms.md) · [🇨🇳 简体中文](../zh-CN/akmath-logarithms.md)
 
 `Fcc_LOG(Number)` e `Fcc_LOG10(Number)` retornam o logaritmo na base 10; `Fcc_LN(Number)` retorna o logaritmo natural. As três funções retornam `Double`. `Number` indica um argumento numérico aceito na referência da API, não um tipo de declaração.
 
@@ -33,4 +33,4 @@ Int Fcc_MAIN() ::
 
 Funções relacionadas: `Fcc_LOG2` (base 2), `Fcc_LOGBASE` (base escolhida) e `Fcc_LOG1P` (logaritmo natural de 1 + x, útil perto de zero).
 
-[Português (Brasil)](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)
+[🇧🇷 Português (Brasil)](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)

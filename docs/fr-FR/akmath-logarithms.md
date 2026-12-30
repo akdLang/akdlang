@@ -1,6 +1,6 @@
 # AKMATH : logarithmes
 
-[English](../en/akmath-logarithms.md) · [Português (Brasil)](../pt-BR/akmath-logarithms.md) · [Español](../es-ES/akmath-logarithms.md) · [Français](../fr-FR/akmath-logarithms.md) · [Deutsch](../de-DE/akmath-logarithms.md) · [日本語](../ja-JP/akmath-logarithms.md) · [简体中文](../zh-CN/akmath-logarithms.md)
+[🇺🇸 English](../en/akmath-logarithms.md) · [🇧🇷 Português (Brasil)](../pt-BR/akmath-logarithms.md) · [🇪🇸 Español](../es-ES/akmath-logarithms.md) · [🇫🇷 Français](../fr-FR/akmath-logarithms.md) · [🇩🇪 Deutsch](../de-DE/akmath-logarithms.md) · [🇯🇵 日本語](../ja-JP/akmath-logarithms.md) · [🇨🇳 简体中文](../zh-CN/akmath-logarithms.md)
 
 `Fcc_LOG(Number)` et `Fcc_LOG10(Number)` renvoient le logarithme décimal ; `Fcc_LN(Number)` renvoie le logarithme népérien. Les trois fonctions renvoient un `Double`. `Number` désigne un argument numérique accepté dans la référence de l’API, et non un type de déclaration.
 
@@ -33,4 +33,4 @@ Int Fcc_MAIN() ::
 
 Fonctions associées : `Fcc_LOG2` (base 2), `Fcc_LOGBASE` (base choisie) et `Fcc_LOG1P` (logarithme népérien de 1 + x, utile près de zéro).
 
-[Français](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)
+[🇫🇷 Français](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)
