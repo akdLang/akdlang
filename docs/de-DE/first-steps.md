@@ -75,7 +75,7 @@ Int Fcc_MAIN() ::
 5.00
 ```
 
-`Psh` zeigt einen `Double`-Wert mit allen Ziffern, die für ein exaktes Wiedereinlesen erforderlich sind. Verwenden Sie `Fcc_FMTFIXED`, um die Anzahl der Nachkommastellen festzulegen.
+`Psh` zeigt einen `Double`-Wert mit so vielen Ziffern an, dass ein erneutes Einlesen exakt denselben Wert ergibt. Verwenden Sie `Fcc_FMTFIXED`, um die Anzahl der Nachkommastellen festzulegen.
 
 ## Vektoren und Matrizen
 

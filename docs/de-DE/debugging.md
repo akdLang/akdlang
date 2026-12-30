@@ -22,7 +22,7 @@ Wenn sich der Pfad in Ihrem Arbeitsbereich nicht auflösen lässt, verwenden Sie
 
 ## Beim Schreiben
 
-- Syntaxhervorhebung, Codeausschnitte, Autovervollständigung und Parameter der einzelnen Funktionen.
+- Syntaxhervorhebung, Codeausschnitte, Autovervollständigung und Anzeige der Funktionsparameter.
 - Fehler werden beim Tippen unterstrichen und erläutert. **Ctrl+.** bietet bei häufigen Fehlern eine Korrektur an.
 - Halten Sie den Mauszeiger über einen Namen, um Informationen darüber anzuzeigen. **F12** springt zur Definition, auch in einer importierten Datei.
 
@@ -32,7 +32,7 @@ Wenn sich der Pfad in Ihrem Arbeitsbereich nicht auflösen lässt, verwenden Sie
 
 1. Klicken Sie links neben eine Zeilennummer oder drücken Sie **F9**, um einen Haltepunkt zu setzen.
 2. Wählen Sie **akdLang: Debug File**. Das Programm hält an der ersten Anweisung.
-3. **F5** setzt die Ausführung fort, **F10** führt eine Zeile aus, **F11** springt in die Funktion und **Shift+F11** verlässt sie.
+3. **F5** setzt die Ausführung fort, **F10** führt eine Zeile aus, **F11** springt in eine Funktion und **Shift+F11** verlässt sie.
 4. Die lokalen Variablen stehen unter **Variables**.
 
 Liest das Programm mit `Scn`, geben Sie während der Ausführung `input 42` in die Debug Console ein oder verwenden Sie **akdLang: Send Input to Scn**.

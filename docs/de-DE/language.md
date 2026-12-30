@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/language.md) · [🇧🇷 Português (Brasil)](../pt-BR/language.md) · [🇪🇸 Español](../es-ES/language.md) · [🇫🇷 Français](../fr-FR/language.md) · [🇩🇪 Deutsch](../de-DE/language.md) · [🇯🇵 日本語](../ja-JP/language.md) · [🇨🇳 简体中文](../zh-CN/language.md)
 
-akdLang ist prozedural, kompiliert und statisch typisiert. Groß- und Kleinschreibung werden unterschieden. Quelldateien sind UTF-8-kodiert und besitzen ausschließlich die Erweiterung `.akdl`. Benennen Sie alte Quelldateien um und aktualisieren Sie die Importe, bevor Sie erneut kompilieren.
+akdLang ist eine kompilierte, statisch typisierte Sprache, die prozedurale und objektorientierte Programmierung unterstützt. Groß- und Kleinschreibung werden unterschieden. Quelldateien sind UTF-8-kodiert und besitzen ausschließlich die Erweiterung `.akdl`. Benennen Sie alte Quelldateien um und aktualisieren Sie die Importe, bevor Sie erneut kompilieren.
 
 ## Aufbau einer Datei
 
@@ -50,7 +50,7 @@ Die Grammatik für eine lokale skalare Deklaration lautet
 Der Typ wird einmal angegeben. Ein Verweis auf einen weiter rechts stehenden Namen wird abgewiesen, sofern dieser Name nicht bereits unabhängig deklariert wurde. Ein doppelter Name oder ein abschließendes Komma ist ein Fehler. Kommas in einem Funktionsaufruf, einer Zeichenkette oder einem anderen Ausdruck trennen keine Deklarationen.
 
 Diese Form akzeptiert `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`,
-`Str`, `Complex`, `BigInt`, `BigRat`, Aufzählungstypen und deren Aliasse.
+`Str`, `Complex`, `BigInt`, `BigRat`, Aufzählungstypen und Aliasnamen für diese Typen.
 Arrays, `Vector`, `Matrix`, `CONST`, Felder und Instanzen von `STRUCT` und `LIVE STRUCT`, Handles für Datei- und Bibliotheksressourcen sowie `FOR`-Köpfe behalten ihre einzelne Deklarationssyntax. Funktionsparameter bleiben unverändert.
 
 ## Namen
@@ -199,7 +199,7 @@ Int Fcc_MAIN() ::
 
 ## Strukturen
 
-Eine Variable eines `STRUCT` ist ein Wert: Eine Zuweisung kopiert ihn. Eine Variable eines `LIVE STRUCT` ist eine Referenz: Eine Zuweisung teilt dasselbe Objekt. Bei der Deklaration der Variable wird das Objekt erzeugt; um ohne Objekt zu beginnen, schreiben Sie `= NULL`.
+Eine Variable eines `STRUCT` ist ein Wert: Eine Zuweisung kopiert ihn. Eine Variable eines `LIVE STRUCT` ist eine Referenz: Eine Zuweisung teilt dasselbe Objekt. Bei der Deklaration der Variablen wird das Objekt erzeugt; um ohne Objekt zu beginnen, schreiben Sie `= NULL`.
 
 ```akdlang
 STRUCT Point ::
@@ -335,7 +335,7 @@ Hi, Ana
 Ana Physics
 ```
 
-- **Basis.** Eine Klasse besitzt eine Basisklasse, die vor ihr in derselben Datei oder in einer importierten Datei deklariert ist. Die Basisklasse kann ihrerseits eine Basis besitzen.
+- **Basis.** Eine Klasse besitzt höchstens eine Basisklasse, die vor ihr in derselben Datei oder in einer importierten Datei deklariert ist. Die Basisklasse kann ihrerseits eine Basis besitzen.
 - **Namen.** Eine abgeleitete Klasse kann weder den Namen eines geerbten Attributs noch den einer Methode ohne `VIRT` oder `ABSTRACT` wiederholen.
 - **Kompatibilität.** Ein Objekt der abgeleiteten Klasse wird ohne Kopie akzeptiert, wenn ein Objekt einer ihrer Vorgängerklassen erwartet wird. Die umgekehrte Richtung wird abgelehnt, und `REF` verlangt dieselbe Klasse.
 - **`SUPER(...)`** führt den Konstruktor der Basisklasse als erste Anweisung des Konstruktors aus. Er kann entfallen, wenn die Basisklasse keine Argumente benötigt.
@@ -395,7 +395,7 @@ Schreiben Sie `CLASS`, `EXTENDS`, `PUBLIC`, `PROTECTED`, `PRIVATE`, `NEW`, `SUPE
 
 ## Mehrere Dateien
 
-`IMPORT "file.akdl";` bindet die Funktionen und Typen einer anderen Datei ein. `IMPORT_LIB "file.akdl";` bindet eine Bibliothek ein, d. h. eine Datei, deren Funktionen innerhalb von `LIB NAME :: … ::ELIB` stehen. Der Pfad ist relativ zur importierenden Datei. Jede Datei importiert direkt, was sie benötigt, ohne Zyklen. Eine vollständige Bibliothek steht in [applications/biblioteca-propria](../../applications/custom-library/boletim.akdl).
+`IMPORT "file.akdl";` bindet die Funktionen und Typen einer anderen Datei ein. `IMPORT_LIB "file.akdl";` bindet eine Bibliothek ein, d. h. eine Datei, deren Funktionen innerhalb von `LIB NAME :: … ::ELIB` stehen. Der Pfad ist relativ zur importierenden Datei. Jede Datei importiert direkt, was sie benötigt, ohne Zyklen. Eine vollständige Bibliothek steht in [applications/custom-library](../../applications/custom-library/boletim.akdl).
 
 `IMPORT_LIB` deklariert auch Funktionen einer kompilierten `.so`-Bibliothek: siehe [examples/nativa.akdl](../../examples/nativa.akdl).
 
