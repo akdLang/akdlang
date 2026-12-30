@@ -67,8 +67,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{Md}(x)=\begin{cases}x_{((n+1)/2)}&n\equiv1\pmod2\\\frac{x_{(n/2)}+x_{(n/2+1)}}2&n\equiv0\pmod2\end{cases} \\
-\operatorname{Md}(1,2,4,8)=\frac{2+4}2=3 
+\mathrm{Md}(x)=\begin{cases}x_{((n+1)/2)}&n\equiv1\pmod2\\\frac{x_{(n/2)}+x_{(n/2+1)}}2&n\equiv0\pmod2\end{cases} \\
+\mathrm{Md}(1,2,4,8)=\frac{2+4}2=3 
 \end{gathered}
 $$
 
@@ -95,8 +95,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{Mo}(x)=\min\left\{v:\#\{i:x_i=v\}=\max_{u\in x}\#\{i:x_i=u\}\right\} \\
-\operatorname{Mo}(3,2,3,2)=2 
+\mathrm{Mo}(x)=\min\left\{v:\#\{i:x_i=v\}=\max_{u\in x}\#\{i:x_i=u\}\right\} \\
+\mathrm{Mo}(3,2,3,2)=2 
 \end{gathered}
 $$
 
@@ -291,8 +291,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{cov}(X,Y)=\frac1n\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y) \\
-\operatorname{cov}(X,Y)=\frac{2+0+2}{3}=\frac43 
+\mathrm{cov}(X,Y)=\frac1n\sum_{i=1}^n(x_i-\bar x)(y_i-\bar y) \\
+\mathrm{cov}(X,Y)=\frac{2+0+2}{3}=\frac43 
 \end{gathered}
 $$
 
@@ -320,7 +320,7 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-r=\frac{\operatorname{cov}(X,Y)}{\sigma_X\sigma_Y} \\
+r=\frac{\mathrm{cov}(X,Y)}{\sigma_X\sigma_Y} \\
  r=\frac{-2/3}{2/3}=-1 
 \end{gathered}
 $$
