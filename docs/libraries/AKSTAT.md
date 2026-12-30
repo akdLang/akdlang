@@ -1,5 +1,7 @@
 # AKSTAT
 
+[🇺🇸 English](../en/libraries/AKSTAT.md) · [🇧🇷 Português (Brasil)](AKSTAT.md) · [🇪🇸 Español](../es-ES/libraries/AKSTAT.md) · [🇫🇷 Français](../fr-FR/libraries/AKSTAT.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKSTAT.md) · [🇯🇵 日本語](../ja-JP/libraries/AKSTAT.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKSTAT.md)
+
 Medidas estatísticas de amostras em Vector.
 
 [Exemplo executável](../../examples/estatistica.akdl) · [Todas as bibliotecas](README.md)

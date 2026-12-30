@@ -1,5 +1,7 @@
 # Command line
 
+[🇺🇸 English](../en/cli.md) · [🇧🇷 Português (Brasil)](../pt-BR/cli.md) · [🇪🇸 Español](../es-ES/cli.md) · [🇫🇷 Français](../fr-FR/cli.md) · [🇩🇪 Deutsch](../de-DE/cli.md) · [🇯🇵 日本語](../ja-JP/cli.md) · [🇨🇳 简体中文](../zh-CN/cli.md)
+
 Use `akdlang` for normal operation; `akdlangc` remains the compatible compiler entry point. The source checkout provides `./akdlang` after building, and the Debian package installs both commands.
 
 | Command | What it does |

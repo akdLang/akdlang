@@ -1,5 +1,7 @@
 # AKPIXEL
 
+[🇺🇸 English](../en/libraries/AKPIXEL.md) · [🇧🇷 Português (Brasil)](AKPIXEL.md) · [🇪🇸 Español](../es-ES/libraries/AKPIXEL.md) · [🇫🇷 Français](../fr-FR/libraries/AKPIXEL.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKPIXEL.md) · [🇯🇵 日本語](../ja-JP/libraries/AKPIXEL.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKPIXEL.md)
+
 Imagens RGBA de 8 bits por canal, com origem no canto superior esquerdo.
 
 - Uma cor é um Int `0xRRGGBBAA`, que `RGB` e `RGBA` montam.

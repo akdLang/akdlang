@@ -1,5 +1,7 @@
 # AKFLUX
 
+[🇺🇸 English](../en/libraries/AKFLUX.md) · [🇧🇷 Português (Brasil)](AKFLUX.md) · [🇪🇸 Español](../es-ES/libraries/AKFLUX.md) · [🇫🇷 Français](../fr-FR/libraries/AKFLUX.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKFLUX.md) · [🇯🇵 日本語](../ja-JP/libraries/AKFLUX.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKFLUX.md)
+
 Derivadas, integrais e interpolação. O contrato de cada método está em [AKFLUX.md](../../AKFLUX.md).
 
 [Exemplo executável](../../examples/akflux.akdl) · [Todas as bibliotecas](README.md)

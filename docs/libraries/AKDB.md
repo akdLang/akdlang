@@ -1,5 +1,7 @@
 # AKDB
 
+[🇺🇸 English](../en/libraries/AKDB.md) · [🇧🇷 Português (Brasil)](AKDB.md) · [🇪🇸 Español](../es-ES/libraries/AKDB.md) · [🇫🇷 Français](../fr-FR/libraries/AKDB.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKDB.md) · [🇯🇵 日本語](../ja-JP/libraries/AKDB.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKDB.md)
+
 Acesso a SQLite, PostgreSQL, MySQL/MariaDB, MongoDB e Redis pelos clientes de cada banco. Nenhum protocolo foi reescrito.
 
 | Banco | Nome em `DBOPEN` | Conexão | Componente |

@@ -1,5 +1,7 @@
 # AKSOLVER
 
+[🇺🇸 English](../en/libraries/AKSOLVER.md) · [🇧🇷 Português (Brasil)](AKSOLVER.md) · [🇪🇸 Español](../es-ES/libraries/AKSOLVER.md) · [🇫🇷 Français](../fr-FR/libraries/AKSOLVER.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKSOLVER.md) · [🇯🇵 日本語](../ja-JP/libraries/AKSOLVER.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKSOLVER.md)
+
 Raízes de funções e sistemas lineares e não lineares. O contrato de cada método está em [AKSOLVER.md](../../AKSOLVER.md).
 
 [Exemplo executável](../../examples/gauss.akdl) · [Todas as bibliotecas](README.md)

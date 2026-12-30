@@ -1,5 +1,7 @@
 # AKREGEX
 
+[🇺🇸 English](../en/libraries/AKREGEX.md) · [🇧🇷 Português (Brasil)](AKREGEX.md) · [🇪🇸 Español](../es-ES/libraries/AKREGEX.md) · [🇫🇷 Français](../fr-FR/libraries/AKREGEX.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKREGEX.md) · [🇯🇵 日本語](../ja-JP/libraries/AKREGEX.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKREGEX.md)
+
 Expressões regulares pela PCRE2, com Unicode.
 
 - `REGEXTEST` procura em qualquer ponto. `REGEXMATCH` exige o texto inteiro.

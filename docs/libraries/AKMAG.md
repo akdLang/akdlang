@@ -1,6 +1,8 @@
 # AKMAG
 
-Inteiros e frações exatos, com até 16384 bits, pela GMP. Consulte também o [histórico](../HISTORICO-ALPHA.md#akmag--números-exatos).
+[🇺🇸 English](../en/libraries/AKMAG.md) · [🇧🇷 Português (Brasil)](AKMAG.md) · [🇪🇸 Español](../es-ES/libraries/AKMAG.md) · [🇫🇷 Français](../fr-FR/libraries/AKMAG.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKMAG.md) · [🇯🇵 日本語](../ja-JP/libraries/AKMAG.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKMAG.md)
+
+Inteiros e frações exatos, com até 16384 bits, pela GMP. Consulte também o [README](../pt-BR/libraries.md#akmag).
 
 [Exemplo executável](../../examples/precisao.akdl) · [Todas as bibliotecas](README.md)
 
@@ -21,7 +23,7 @@ Um argumento fora do domínio encerra o programa com erro.
 | `Fcc_BIGCOMBINATION`, `Fcc_BIGPERMUTATION` | 0 <= K <= N | Com K = 0, dá 1. O maior resultado depende de N e de K |
 | `Fcc_BIGLCM` | Todos | Sinal ignorado. Com zero, dá 0 |
 | `Fcc_BIGSQRT` | N a partir de 0 | Arredonda para baixo: a raiz de 10 é 3 |
-| `Fcc_BIGMODPOW` | Expoente a partir de 0 e módulo maior que zero | Base negativa aceita. Módulo 1 dá 0. Base 0 com expoente 0 dá 1 |
+| `Fcc_BIGMODPOW` | Expoente a partir de 0 e módulo maior que zero | Base negativa aceita. Módulo 1 dá 0. Base 0 com expoente 0 dá 1 se o módulo for maior que 1 |
 | `Fcc_BIGMODINV` | Módulo maior que 1, sem fator comum com N | N negativo aceito |
 | `Fcc_BIGISPRIME` | Todos | Negativos, 0 e 1 dão 0 |
 | `Fcc_BIGNEXTPRIME` | Todos | Para N menor que 2, dá 2 |
@@ -49,9 +51,9 @@ Int Fcc_MAIN() ::
 
 A partir de 2^64, o teste é o Baillie-PSW, seguido de uma rodada de Miller-Rabin com base pseudoaleatória, que se repete para o mesmo N. Não se conhece um composto que passe no Baillie-PSW, mas também não há prova de que não exista. Por isso a resposta é 1. Para saber apenas se é primo, compare com `> 0`, e não com `== 1`.
 
-`Fcc_BIGNEXTPRIME` usa o mesmo tipo de teste: o resultado menor que 2^64 é primo com certeza, e acima disso é um provável primo. Todo número pulado é composto.
+`Fcc_BIGNEXTPRIME` usa o mesmo tipo de teste: o resultado menor que 2^64 é primo com certeza, e acima disso é um provável primo. Todo inteiro pulado maior que 1 é composto.
 
-O tempo cresce depressa com o tamanho. `Fcc_BIGNEXTPRIME` testa vários candidatos: leva frações de segundo com 2048 bits, mas uma busca a partir de um número de 16384 bits levou quase 15 minutos. Ali a busca também pode terminar no erro de limite, se não houver outro primo que caiba.
+O tempo cresce depressa com o tamanho. `Fcc_BIGNEXTPRIME` testa vários candidatos: uma medição histórica registrou frações de segundo com 2048 bits, e uma busca a partir de um número de 16384 bits levou quase 15 minutos; os tempos dependem da entrada e do ambiente. Ali a busca também pode terminar no erro de limite, se não houver outro primo que caiba.
 
 ## Criptografia
 

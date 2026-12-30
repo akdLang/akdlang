@@ -1,5 +1,7 @@
 # AKQUALY
 
+[🇺🇸 English](../en/libraries/AKQUALY.md) · [🇧🇷 Português (Brasil)](AKQUALY.md) · [🇪🇸 Español](../es-ES/libraries/AKQUALY.md) · [🇫🇷 Français](../fr-FR/libraries/AKQUALY.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKQUALY.md) · [🇯🇵 日本語](../ja-JP/libraries/AKQUALY.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKQUALY.md)
+
 Testes e evidências de qualidade escritos em akdLang. Importe com `CALL_LIB AKQUALY;`.
 
 - `Qualy` é um objeto de biblioteca com semântica de referência, gerenciado pelo coletor. Cada `Fcc_SUITE` cria uma suíte independente; atribuir uma variável a outra compartilha a mesma suíte.

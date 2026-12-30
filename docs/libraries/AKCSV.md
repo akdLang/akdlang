@@ -1,5 +1,7 @@
 # AKCSV
 
+[🇺🇸 English](../en/libraries/AKCSV.md) · [🇧🇷 Português (Brasil)](AKCSV.md) · [🇪🇸 Español](../es-ES/libraries/AKCSV.md) · [🇫🇷 Français](../fr-FR/libraries/AKCSV.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKCSV.md) · [🇯🇵 日本語](../ja-JP/libraries/AKCSV.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKCSV.md)
+
 CSV conforme a RFC 4180, com qualquer separador de um caractere ASCII.
 
 - Todas as linhas têm a mesma quantidade de colunas. Uma diferença é erro, com o número da linha.

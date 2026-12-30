@@ -1,5 +1,7 @@
 # AKMATH
 
+[🇺🇸 English](../en/libraries/AKMATH.md) · [🇧🇷 Português (Brasil)](AKMATH.md) · [🇪🇸 Español](../es-ES/libraries/AKMATH.md) · [🇫🇷 Français](../fr-FR/libraries/AKMATH.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKMATH.md) · [🇯🇵 日本語](../ja-JP/libraries/AKMATH.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKMATH.md)
+
 Funções matemáticas elementares sobre Int e Double. Os ângulos são em radianos, e `PI` é uma constante da linguagem.
 
 [Exemplo executável](../../examples/calculo.akdl) · [Todas as bibliotecas](README.md)
@@ -197,7 +199,7 @@ O Double mais próximo de -1/e fica um pouco abaixo do valor exato. `Fcc_LAMBERT
 | `Fcc_PELL(Int N)` | Int | Termo N da sequência de Pell (0, 1, 2, 5...), com N de 0 a 50 |
 | `Fcc_TRIANGULAR(Int N)` | Int | Soma dos inteiros de 1 a N, com N de 0 a 4294967295 |
 | `Fcc_HARMONIC(Int N)` | Double | Soma de 1/K para K de 1 a N. Zero dá 0 e negativo dá NaN |
-| `Fcc_GAMMA(Double X)` | Double | Função Gamma. Para inteiros, é o fatorial de X-1 |
+| `Fcc_GAMMA(Double X)` | Double | Função Gamma. Para inteiros positivos, é o fatorial de X-1 |
 | `Fcc_LGAMMA(Double X)` | Double | Logaritmo natural do módulo da função Gamma |
 | `Fcc_BETA(Double X, Double Y)` | Double | Função Beta de números positivos |
 | `Fcc_ERF(Double X)` | Double | Função erro |

@@ -1,5 +1,7 @@
 # Bibliotecas da akdLang
 
+[🇺🇸 English](../en/libraries/README.md) · [🇧🇷 Português (Brasil)](README.md) · [🇪🇸 Español](../es-ES/libraries/README.md) · [🇫🇷 Français](../fr-FR/libraries/README.md) · [🇩🇪 Deutsch](../de-DE/libraries/README.md) · [🇯🇵 日本語](../ja-JP/libraries/README.md) · [🇨🇳 简体中文](../zh-CN/libraries/README.md)
+
 São 31. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcadas com ● são da Sprint 09, assim como a expansão da AKFILE.
 
 | Área | Bibliotecas |

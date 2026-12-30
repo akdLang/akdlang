@@ -1,5 +1,7 @@
 # AKSIGNAL
 
+[🇺🇸 English](../en/libraries/AKSIGNAL.md) · [🇧🇷 Português (Brasil)](AKSIGNAL.md) · [🇪🇸 Español](../es-ES/libraries/AKSIGNAL.md) · [🇫🇷 Français](../fr-FR/libraries/AKSIGNAL.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKSIGNAL.md) · [🇯🇵 日本語](../ja-JP/libraries/AKSIGNAL.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKSIGNAL.md)
+
 Sinais digitais como Vector, com até 8.192 amostras. As taxas são em amostras por segundo.
 
 - `CONVOLVE` e `CORRELATE` devolvem o resultado completo, com N + M - 1 amostras.

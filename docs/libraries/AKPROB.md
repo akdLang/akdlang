@@ -1,5 +1,7 @@
 # AKPROB
 
+[🇺🇸 English](../en/libraries/AKPROB.md) · [🇧🇷 Português (Brasil)](AKPROB.md) · [🇪🇸 Español](../es-ES/libraries/AKPROB.md) · [🇫🇷 Français](../fr-FR/libraries/AKPROB.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKPROB.md) · [🇯🇵 日本語](../ja-JP/libraries/AKPROB.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKPROB.md)
+
 Distribuições de probabilidade.
 
 [Exemplo executável](../../examples/estatistica.akdl) · [Todas as bibliotecas](README.md)

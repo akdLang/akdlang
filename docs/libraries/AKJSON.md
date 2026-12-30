@@ -1,5 +1,7 @@
 # AKJSON
 
+[🇺🇸 English](../en/libraries/AKJSON.md) · [🇧🇷 Português (Brasil)](AKJSON.md) · [🇪🇸 Español](../es-ES/libraries/AKJSON.md) · [🇫🇷 Français](../fr-FR/libraries/AKJSON.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKJSON.md) · [🇯🇵 日本語](../ja-JP/libraries/AKJSON.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKJSON.md)
+
 JSON conforme a RFC 8259.
 
 - `JSONPARSE` e `JSONREAD` devolvem `NULL` em caso de erro, e `JSONERR` diz a linha e o motivo.
