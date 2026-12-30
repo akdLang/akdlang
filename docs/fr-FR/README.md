@@ -11,7 +11,7 @@ L’anglais est la langue de référence. Le manuel d’utilisation, les référ
 [Classes et rappels de méthode d’instance](objects.md)
 
 - [Installation](install.md) : paquet candidat testé, compilation des sources et vérification sur une machine vierge
-- [Notes de version du candidat alpha.2](../RELEASE-1.0.0-alpha.2.md) (document original)
+- [Notes de version du candidat alpha.2](../RELEASE-1.0.0-alpha.2.fr-FR.md)
 - [Premiers pas](first-steps.md) : votre premier programme, fonctions, vecteurs et matrices
 - [Référence du langage](language.md) : types, opérateurs, flux de contrôle, modules, structures et mémoire
 - [Exemples](../../examples/README.fr-FR.md) et [neuf applications](../../applications/README.fr-FR.md)
@@ -21,7 +21,7 @@ L’anglais est la langue de référence. Le manuel d’utilisation, les référ
 - [Ligne de commande](cli.md)
 - [API de la bibliothèque standard](libraries.md) : 31 bibliothèques, 700 fonctions ; [contrats détaillés](libraries/README.md)
 - [AKMATH : logarithmes (exemples détaillés)](akmath-logarithms.md)
-- [Norme de documentation](../DOCUMENTATION-STANDARD.md) et [feuille de route de l’écosystème](../ECOSYSTEM.md) (en anglais)
+- [Norme de documentation (en anglais)](../DOCUMENTATION-STANDARD.md) et [feuille de route de l’écosystème](../ECOSYSTEM.fr-FR.md)
 - [Débogage et VS Code](debugging.md) · [Guide de l’extension VS Code](../../extension/README.fr-FR.md)
 - [Erreurs et messages](errors.md) et [langues des messages](languages.md)
 - [Qualité et tests](../../QA.md) (document original), dont [AKQUALY](libraries/AKQUALY.md)

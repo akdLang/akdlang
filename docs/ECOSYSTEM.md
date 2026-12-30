@@ -1,5 +1,7 @@
 # akdLang GitHub ecosystem
 
+[🇺🇸 English](ECOSYSTEM.md) · [🇧🇷 Português (Brasil)](ECOSYSTEM.pt-BR.md) · [🇪🇸 Español](ECOSYSTEM.es-ES.md) · [🇫🇷 Français](ECOSYSTEM.fr-FR.md) · [🇩🇪 Deutsch](ECOSYSTEM.de-DE.md) · [🇯🇵 日本語](ECOSYSTEM.ja-JP.md) · [🇨🇳 简体中文](ECOSYSTEM.zh-CN.md)
+
 ## Repository responsibilities
 
 This is a phased organization plan, not a claim that the proposed repositories already exist. As of this inventory, the private organization repository is [akdLang/akdlang](https://github.com/akdLang/akdlang). The two established demonstration repositories are currently maintained under the owner's personal account.

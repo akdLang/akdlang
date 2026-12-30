@@ -7,7 +7,7 @@
 
 [Dokumentation](docs/de-DE/README.md) · [Schnellstart](#schnellstart) · [Bibliotheken](docs/de-DE/libraries.md) · [Anwendungen](applications/README.de-DE.md) · [Qualität (Original)](QA.md)
 
-[Entwicklungsplan des Ökosystems (Original)](docs/ECOSYSTEM.md)
+[Entwicklungsplan des Ökosystems](docs/ECOSYSTEM.de-DE.md)
 
 ## Über das Projekt
 

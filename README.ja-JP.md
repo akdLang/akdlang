@@ -7,7 +7,7 @@
 
 [ドキュメント](docs/ja-JP/README.md) · [クイックスタート](#クイックスタート) · [ライブラリ](docs/ja-JP/libraries.md) · [アプリケーション](applications/README.ja-JP.md) · [品質（原文）](QA.md)
 
-[エコシステムのロードマップ（原文）](docs/ECOSYSTEM.md)
+[エコシステムのロードマップ](docs/ECOSYSTEM.ja-JP.md)
 
 ## 概要
 

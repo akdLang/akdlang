@@ -7,7 +7,7 @@
 
 [Documentación](docs/es-ES/README.md) · [Inicio rápido](#inicio-rápido) · [Bibliotecas](docs/es-ES/libraries.md) · [Aplicaciones](applications/README.es-ES.md) · [Calidad (original)](QA.md)
 
-[Plan de evolución del ecosistema (original)](docs/ECOSYSTEM.md)
+[Plan de evolución del ecosistema](docs/ECOSYSTEM.es-ES.md)
 
 ## Acerca de
 

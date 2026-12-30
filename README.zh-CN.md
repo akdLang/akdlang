@@ -7,7 +7,7 @@
 
 [文档](docs/zh-CN/README.md) · [快速入门](#快速入门) · [库](docs/zh-CN/libraries.md) · [应用程序](applications/README.zh-CN.md) · [质量（原文）](QA.md)
 
-[生态系统路线图（原文）](docs/ECOSYSTEM.md)
+[生态系统路线图](docs/ECOSYSTEM.zh-CN.md)
 
 ## 关于
 

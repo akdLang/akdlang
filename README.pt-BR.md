@@ -7,7 +7,7 @@
 
 [Documentação](docs/pt-BR/README.md) · [Início rápido](#início-rápido) · [Bibliotecas](docs/pt-BR/libraries.md) · [Aplicações](applications/README.pt-BR.md) · [Qualidade (original)](QA.md)
 
-[Roteiro do ecossistema (original)](docs/ECOSYSTEM.md)
+[Roteiro do ecossistema](docs/ECOSYSTEM.pt-BR.md)
 
 ## Sobre
 

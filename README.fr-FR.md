@@ -7,7 +7,7 @@
 
 [Documentation](docs/fr-FR/README.md) · [Démarrage rapide](#démarrage-rapide) · [Bibliothèques](docs/fr-FR/libraries.md) · [Applications](applications/README.fr-FR.md) · [Qualité (original)](QA.md)
 
-[Feuille de route de l’écosystème (original)](docs/ECOSYSTEM.md)
+[Feuille de route de l’écosystème](docs/ECOSYSTEM.fr-FR.md)
 
 ## À propos
 
