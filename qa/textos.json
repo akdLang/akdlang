@@ -1469,12 +1469,12 @@
    "zh-CN": "K 从 1 到 N 的 1/K 之和。零得 0,负数得 NaN"
   },
   "Fcc_GAMMA": {
-   "en-US": "Gamma function. For integers, the factorial of X-1",
-   "es-ES": "Función Gamma. Para enteros, es el factorial de X-1",
-   "fr-FR": "Fonction Gamma. Pour les entiers, la factorielle de X-1",
-   "de-DE": "Gammafunktion. Für ganze Zahlen die Fakultät von X-1",
-   "ja-JP": "ガンマ関数。整数では X-1 の階乗",
-   "zh-CN": "伽马函数。对整数为 X-1 的阶乘"
+   "en-US": "Gamma function. For positive integers, the factorial of X-1",
+   "es-ES": "Función gamma. Para enteros positivos, es el factorial de X-1",
+   "fr-FR": "Fonction gamma. Pour les entiers strictement positifs, elle vaut la factorielle de X-1",
+   "de-DE": "Gammafunktion. Für positive ganze Zahlen ist dies die Fakultät von X-1",
+   "ja-JP": "ガンマ関数。正の整数 X に対しては X-1 の階乗",
+   "zh-CN": "伽马函数。对于正整数 X，其值为 X-1 的阶乘"
   },
   "Fcc_LGAMMA": {
    "en-US": "Natural logarithm of the absolute value of the Gamma function",

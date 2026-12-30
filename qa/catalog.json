@@ -5739,7 +5739,7 @@
     "args": [
       "Double X"
     ],
-    "description": "Função Gamma. Para inteiros, é o fatorial de X-1"
+    "description": "Função Gamma. Para inteiros positivos, é o fatorial de X-1"
   },
   {
     "name": "Fcc_LGAMMA",
