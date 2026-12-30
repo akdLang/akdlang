@@ -271,3 +271,12 @@ PASS: VIRTUAL definition by the class of the variable
 PASS: VIRTUAL signature of abstract and replaced methods
 PASS: VIRTUAL version of the object in native debug preview
 PASS akdLang abstract class
+PASS: LIST valid
+PASS: LIST without type
+PASS: LIST item type
+PASS: LIST printed
+PASS: LIST unknown method
+PASS: LIST extra index
+PASS: LIST sort without function
+PASS: LIST value
+PASS: LIST symbols and native debug preview

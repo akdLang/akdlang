@@ -148,3 +148,5 @@ PASS FALHAS objeto criado em instrucao com erro (6 verificacoes)
 PASS FALHAS SUPER atrasado no limite de erros e com classe de mesmo nome (2 verificacoes)
 PASS IDIOMAS encapsulamento (21 verificacoes)
 PASS LIBS AKMAG
+PASS GEN542 list items order and bytes
+PASS FALHAS listas (5 verificacoes)
