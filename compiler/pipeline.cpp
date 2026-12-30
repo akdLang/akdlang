@@ -2,7 +2,7 @@
 
 auto Compiler::compile() -> vector<uint8_t> {
   if(!errors.empty())return {};
-  usesTry=any_of(t.begin(),t.end(),[](const Token& x){return x.s=="TRY";});
+  usesTry=any_of(t.begin(),t.end(),[](const Token& x){return x.s=="TRY"&&!x.literal;});
   header(modules.front());
   if(!errors.empty())return {};
   for(Module* m:order){

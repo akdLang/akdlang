@@ -188,6 +188,8 @@ def register(case):
     protected('perda-em-vector', '$VR_P=Fcc_ODERK4(Fcc_BY,0.0,1.0,1.0,10);', setup='Matrix $VT_M[1][1]={{1e-200}}; $VT_M=Fcc_MATMUL($VT_M,$VT_M);', **stop)
     protected('perda-antes-do-metodo', '$VR_P=Fcc_SIMPSON("Fcc_B",0.0,1.0,4);', setup='$VR_P=Fcc_Z();', **stop)
     protected('perda-antes-de-um-metodo-que-termina', '$VR_P=Fcc_SIMPSON("Fcc_T",0.0,1.0,4); THROW "x";', setup='$VR_P=Fcc_Z();', **stop)
+    protected('perda-no-sistema', '$VT_V=Fcc_NEWTONSYSTEM("Fcc_S",$VT_V,1e-9,50);', setup='Vector $VT_V[2]={0.0,0.0};', **stop,
+              helper='Vector Fcc_S(Vector $VT_Y) :: Vector $VT_R[2]; IF $VT_Y[1]<0.0 :: THROW "x"; ::EIF $VT_R[0]=$VT_Y[0]-1; $VT_R[1]=$VT_Y[1]*1e-306/3; ret $VT_R; ::EFcc\n')
     # And without a loss, or outside the protected function, the error is only an error.
     protected('sem-perda', '$VR_P=Fcc_SIMPSON("Fcc_H",0,1,4);', 'Double Fcc_H(Double $VR_Y) :: IF $VR_Y>0.0 :: THROW "x"; ::EIF ret 1; ::EFcc\n', expected='1')
     check(550, 'perda-sem-protecao', 'Psh >> Fcc_SIMPSON("Fcc_U",0,1,4);', '1', header=STOP['header'], helper=LOST+'Double Fcc_U(Double $VR_X) :: Double $VR_P=1e-200; TRY :: $VR_P=$VR_P*$VR_P; THROW "x"; ::ETRY CATCH Error $VR_E :: ::ECATCH ret 1; ::EFcc\n')

@@ -1456,7 +1456,7 @@ static void system_sample(NewtonSystem*w,const long double*x,long double*f){
   double y=mg(result,i,0);
   if(!isfinite(y))fail("AKSOLVER: componente nao finita no callback");
   if(marked || flagged(marks(result),i) || (underflow && y==0)){
-   if(w->perturbation && fpclassify(y)==FP_SUBNORMAL)w->pending_loss=1;
+   if(w->perturbation && fpclassify(y)==FP_SUBNORMAL)w->pending_loss=ak_lost=1;
    else fail("AKSOLVER: possivel underflow no callback");
   }
   f[i]=y;
@@ -1544,7 +1544,7 @@ static _Noreturn void go_back(const char*message,const char*code){
 static _Noreturn void language_error(const char*s){
  if(!ak_catcher)fail(s);
  const CatalogMessage*m=catalog_find(runtime_messages,sizeof runtime_messages/sizeof*runtime_messages,s);
- go_back(tr(s),m?m->id:"");
+ go_back(tr(s),m->id);
 }
 static _Noreturn void language_error_of(const char*s,const char*part){
  char text[640];
