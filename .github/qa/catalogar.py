@@ -234,7 +234,7 @@ for log in RUN:
         elif label.startswith('PASS FALHAS '):
             number = 537 if 'recusado pelo SQLite' in label or 'array Json' in label else 542 if 'FALHAS listas' in label else 511 if 'instrucao com erro' in label else 512 if 'SUPER atrasado' in label else 510 if 'polimorfismo' in label else 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else 494 if 'heranca' in label else failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
-            number = 508 if 'polimorfismo' in label else 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 492 if 'heranca' in label else 446
+            number = 545 if 'TRY' in label else 508 if 'polimorfismo' in label else 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 492 if 'heranca' in label else 446
         elif log == 'editor' and re.search(r'\bTRY |akdLang try$', label):
             number = 553
         elif log == 'editor' and re.search(r'\bLIST ', label):

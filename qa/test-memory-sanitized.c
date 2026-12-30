@@ -538,6 +538,19 @@ int main(void){
  assert(CATCHES(c,ak_throw((uintptr_t)"texto")));
  ak_caught(error);assert(!strcmp(str(error[0]),"texto") && !*str(error[2]));
  assert(registers_kept() && !ak_catcher);
+ // Input that is not a whole character.
+ {
+ char*const inputs[]={"\xff","\xe2\x82",""},*const messages[]={"UTF-8 invalido em Scn Char","UTF-8 truncado em Scn Char","EOF em Scn Char"};
+ FILE*const terminal=stdin;
+ for(int i=0;i<3;i++){
+  char empty[1];
+  stdin=*inputs[i]?fmemopen(inputs[i],strlen(inputs[i]),"r"):fmemopen(empty,1,"w+");
+  assert(stdin && CATCHES(c,ak_char_input()));
+  ak_caught(error);assert(!strcmp(str(error[0]),messages[i]) && str(error[2])[0]=='R');
+  fclose(stdin);
+ }
+ stdin=terminal;
+ }
  // The one outside stays.
  assert(!CATCHES(outer,({assert(CATCHES(c,ak_index()));assert(ak_catcher==&outer);})));
  // Numerical methods, one inside the other.
