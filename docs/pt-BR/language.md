@@ -239,9 +239,7 @@ Int Fcc_MAIN() ::
 
 ## Classes
 
-A orientação a objetos chega em etapas. Esta seção exemplifica classes com atributos públicos, métodos e um construtor, herança simples, métodos que uma classe derivada pode sobrescrever e objetos criados com `NEW`.
-
-> Nota de atualização: a afirmação do manual inglês de origem de que `PRIVATE` e interfaces ainda são recusadas é anterior às entregas da POO. Consulte [classes e callbacks de instância](objects.md) para os recursos mais recentes; os exemplos a seguir continuam demonstrando os contratos públicos.
+A orientação a objetos inclui classes, atributos e métodos com visibilidade explícita, construtores públicos, herança simples, sobrescrita de métodos virtuais, interfaces e objetos criados com `NEW`. Os exemplos a seguir demonstram os contratos públicos. Consulte [classes e callbacks de instância](objects.md) para callbacks e os contratos da POO para detalhes.
 
 ```akdlang
 CLASS Person ::
@@ -273,7 +271,7 @@ Bia
 - **`NULL`.** Ler ou escrever um atributo de `NULL` interrompe o programa com código de saída 2 e indicação da linha.
 - **Memória.** Um objeto que o programa não consegue mais alcançar é coletado, inclusive ciclos. Objetos e instâncias de `LIVE STRUCT` compartilham o limite de 64 MiB.
 
-Uma classe também pode ter métodos, que são funções escritas dentro dela, e um construtor, que tem o nome da classe e nenhum tipo de retorno:
+Uma classe também pode ter métodos, que são funções escritas dentro dela, e construtores públicos, que têm o nome da classe e nenhum tipo de retorno:
 
 ```akdl
 CLASS Account ::
@@ -302,7 +300,7 @@ Ana 150
 ```
 
 - **`this`** é o objeto da chamada, apenas dentro de um método ou construtor. Um atributo é sempre escrito `this.$VR_X`, e outro método `this.Fcc_X()`. Não é possível atribuir um valor a `this`.
-- **Chamadas** partem de uma variável ou de `this`. `NEW Account("Ana", 0).Fcc_X()` e `$VR_A.Fcc_X().Fcc_Y()` são recusadas. Chamar um método de `NULL` interrompe o programa com código de saída 2 e indicação da linha.
+- **Chamadas** podem partir de uma variável, de `this` ou de uma referência temporária. Chamadas como `NEW Account("Ana", 0).Fcc_X()` e `$VR_A.Fcc_X().Fcc_Y()` são válidas quando as assinaturas e os retornos são compatíveis. O acesso direto a campos de temporários exige uma variável. Chamar um método de `NULL` interrompe o programa com código de saída 2 e indicação da linha.
 - **Construtor.** `NEW` cria o objeto com os valores padrão e depois executa o construtor. Uma classe sem construtor não aceita argumentos.
 
 `EXTENDS` identifica a base de uma classe. A classe derivada tem os atributos e métodos da base e adiciona os próprios:
@@ -397,7 +395,16 @@ square, a shape: 16
 - **`SUPER.Fcc_NAME()`** chama a versão da base, em qualquer método ou construtor da classe derivada.
 - **Construtores.** Um método virtual chamado no construtor da base já executa a versão do objeto. Nesse momento, os atributos da classe derivada ainda têm seus valores padrão.
 
-Escreva `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` e `::ECLASS` em maiúsculas. Nos exemplos desta seção, cada atributo, método e construtor é `PUBLIC`; o tipo de um atributo é um dos tipos de campo de `STRUCT`: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` ou uma classe, mesmo uma declarada posteriormente. Os exemplos usam atributos sem valor inicial e sem arrays. `CLASS`, `ECLASS`, `PUBLIC` e `NEW` são palavras reservadas. Os contratos completos, em português, estão em [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) e [POO-06](../POO-06.md).
+Escreva `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` e `::ECLASS` em maiúsculas. Cada atributo e método exige visibilidade explícita: `PUBLIC`, `PROTECTED` ou `PRIVATE`. Os construtores continuam `PUBLIC`. Os tipos de atributos incluem `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT`, classes e tipos científicos `Vector`, `Matrix`, `Complex`, `BigInt` e `BigRat`. Classes podem ser declaradas posteriormente. Os exemplos usam atributos sem valor inicial e sem arrays; arrays como campos não são admitidos. `CLASS`, `ECLASS`, `PUBLIC` e `NEW` são palavras reservadas.
+
+- **Interfaces:** declare `INTF Nome :: ... ::EINTF` e declare a implementação explicitamente com `IMPL`. Os métodos públicos próprios ou herdados precisam corresponder à assinatura do contrato. Não há herança entre interfaces nem corpos padrão.
+- **Referências em arrays:** classes e interfaces podem ser tipos dos elementos de arrays locais de uma ou duas dimensões e parâmetros de array de dimensões abertas. O tamanho permanece fixo após a criação; referências começam em `NULL`.
+- **Sobrecarga:** métodos comuns e construtores podem ter alternativas com quantidades distintas de argumentos. Não há seleção por tipos com a mesma aridade nem sobrecarga de métodos virtuais ou de contratos de interface.
+- **Membros da classe:** `STATIC` e `CONST` são acessados pelo nome da classe declarante. A visibilidade é obrigatória; `CONST` exige literal. Métodos estáticos não recebem `this` ou `SUPER`.
+- **Identificação e conversão:** o teste de compatibilidade `is` produz Bool; `as` preserva a referência ou retorna `NULL` no caso incompatível.
+- **Metadados:** anotações sobre classes, interfaces ou membros podem ser exportadas com `--metadata`. Não realizam acesso ao banco de dados.
+
+Consulte os contratos em português [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-04](../POO-04.md), [POO-05](../POO-05.md), [POO-06](../POO-06.md), [POO-07](../POO-07.md), [POO-08](../POO-08.md), [POO-09](../POO-09.md), [POO-10](../POO-10.md), [POO-11](../POO-11.md), [POO-12](../POO-12.md), [POO-13](../POO-13.md) e [POO-15 a 18](../POO-15-18.md).
 
 ## Verificações
 
