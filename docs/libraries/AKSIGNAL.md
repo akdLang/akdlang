@@ -47,3 +47,210 @@ Sinais digitais como Vector, com até 8.192 amostras. As taxas são em amostras 
 | `Fcc_RESAMPLE(Vector Sinal, Int Amostras)` | Vector | Nova quantidade de amostras por interpolação linear |
 | `Fcc_DECIMATE(Vector Sinal, Int Fator)` | Vector | Mantém uma amostra a cada Fator |
 <!-- fim -->
+
+## Exemplos resolvidos
+
+### Fcc_SINEWAVE
+
+$$
+x_n=A\sin(2\pi fn/f_s),\quad A=2,\ f=1,\ f_s=4,\ n=0,1,2,3,\quad x=(0,2,0,-2)
+$$
+
+Gere quatro amostras de uma senoide de 1 Hz a 4 amostras/s, com amplitude 2.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_SINEWAVE(4, 1, 4, 2);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) >> " " >> Fcc_FMTFIXED($VT_R[3], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.000000 2.000000 0.000000 -2.000000
+```
+
+### Fcc_SAMPLE
+
+$$
+g(t)=t^2,\quad t_n=1+n/2,\quad (g(1),g(1.5),g(2))=(1,2.25,4)
+$$
+
+Amostre a função nos instantes 1, 1,5 e 2 segundos, à taxa de 2 amostras/s.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Double Fcc_VALUE(Double $VR_T) ::
+    ret $VR_T * $VR_T;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_SAMPLE(Fcc_VALUE, 1, 2, 3);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000 2.250000 4.000000
+```
+
+### Fcc_PEAK
+
+$$
+x=(-2,1,4),\quad \max_i|x_i|=\max(2,1,4)=4
+$$
+
+O pico é o maior valor absoluto de uma amostra, não seu índice.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {-2, 1, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_PEAK($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```
+
+### Fcc_NORMALIZE
+
+$$
+x=(-2,1,4),\quad y_i=x_i/\max_j|x_j|,\quad y=(-0.5,0.25,1)
+$$
+
+Divida este sinal não nulo pelo pico para obter um pico igual a 1.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {-2, 1, 4};
+    Vector $VT_R[1];
+    $VT_R = Fcc_NORMALIZE($VT_X);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-0.500000 0.250000 1.000000
+```
+
+### Fcc_REMOVEMEAN
+
+$$
+x=(1,2,6),\quad \bar{x}=(1+2+6)/3=3,\quad y=x-\bar{x}=(-2,-1,3)
+$$
+
+Subtraia a média aritmética de cada amostra; a média resultante é zero.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 2, 6};
+    Vector $VT_R[1];
+    $VT_R = Fcc_REMOVEMEAN($VT_X);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000 -1.000000 3.000000
+```
+
+### Fcc_ENERGY
+
+$$
+x=(-2,1,4),\quad E=\sum_i x_i^2=4+1+16=21
+$$
+
+Calcule a energia discreta do sinal pela soma dos quadrados, sem multiplicar pelo intervalo de amostragem.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {-2, 1, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_ENERGY($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+21.000000
+```
+
+### Fcc_RMS
+
+$$
+x=(-2,1,4),\quad x_{\rm RMS}=\sqrt{\frac{4+1+16}{3}}=\sqrt7\approx2.645751
+$$
+
+O valor eficaz é a raiz quadrada da média dos quadrados das amostras.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {-2, 1, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_RMS($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.645751
+```
+
+### Fcc_CONVOLVE
+
+$$
+x=(1,2),\ h=(3,4),\quad y_k=\sum_i x_i h_{k-i},\quad y=(3,4+6,8)=(3,10,8)
+$$
+
+A convolução completa usa zero fora dos índices de cada entrada e retorna 2+2−1 = 3 amostras.
+
+Saída esperada:
+
+```akdlang
+CALL_LIB AKSIGNAL;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[2] = {1, 2};
+    Vector $VT_H[2] = {3, 4};
+    Vector $VT_R[1];
+    $VT_R = Fcc_CONVOLVE($VT_X, $VT_H);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000 10.000000 8.000000
+```

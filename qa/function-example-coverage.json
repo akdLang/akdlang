@@ -3756,84 +3756,132 @@
       "name": "Fcc_MINIMIZE1",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_MAXIMIZE1",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_GOLDEN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_MINIMIZE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_MAXIMIZE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_GRADMIN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_GRADMINWITH",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_GRADIENT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_OPTCONVERGED",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_OPTITER",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_OPTVALUE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKOPT",
       "name": "Fcc_OPTSTATUS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52809289244,
+        "commit": "f36a6bd0a4c81e1ad88085f7bb3965d054dfdaf8"
+      }
     },
     {
       "library": "AKODE",
@@ -4081,8 +4129,8 @@
       "library": "AKSIGNAL",
       "name": "Fcc_SINEWAVE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSIGNAL",
@@ -4116,50 +4164,50 @@
       "library": "AKSIGNAL",
       "name": "Fcc_SAMPLE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSIGNAL",
       "name": "Fcc_PEAK",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSIGNAL",
       "name": "Fcc_NORMALIZE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSIGNAL",
       "name": "Fcc_REMOVEMEAN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSIGNAL",
       "name": "Fcc_ENERGY",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSIGNAL",
       "name": "Fcc_RMS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSIGNAL",
       "name": "Fcc_CONVOLVE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSIGNAL",
