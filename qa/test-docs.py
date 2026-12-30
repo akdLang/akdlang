@@ -85,6 +85,32 @@ for page in sorted(set(contract_pages + [p for locale in LOCALES for p in (ROOT/
         if not target.exists() or anchor and anchor not in anchors(target):
             bad.append(link)
     check(f'{page.parent.name}/{page.name} links', not bad, ', '.join(bad))
+# Worked-example coverage is separate from API contract coverage.
+coverage = json.loads((ROOT/'qa/function-example-coverage.json').read_text())['functions']
+check('worked-example matrix matches API registry',
+      [(x['library'], x['name']) for x in coverage] ==
+      [(x['lib'], x['name']) for x in catalog])
+for lib in libraries:
+    names = [x['name'] for x in coverage
+             if x['library'] == lib and x['worked_example'] == 'written']
+    if not names:
+        continue
+    for locale in LOCALES:
+        path = contract_path(locale, lib+'.md')
+        text = path.read_text()
+        sections = re.split(r'(?m)^### (Fcc_\w+)[ \t]*$', text)
+        documented = {}
+        for i in range(1, len(sections), 2):
+            name, section = sections[i:i+2]
+            examples = re.findall(example_pattern, section, re.S)
+            if examples and examples[0][1]:
+                documented[name] = examples
+        check(f'{locale}/{lib} worked examples',
+              set(documented) >= set(names)
+              and all(len(documented[n]) == 1 and re.search(r'\b'+re.escape(n)+r'\(', documented[n][0][0])
+                      for n in names if n in documented),
+              str(sorted(set(names)-set(documented))))
+
 check('paginas geradas em dia', subprocess.run([sys.executable, ROOT/'qa/referencia.py', '--check']).returncode == 0)
 print(f'RESULTADO DOCS {sum(results)}/{len(results)}')
 sys.exit(not all(results))

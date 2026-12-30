@@ -207,3 +207,1473 @@ Der zu -1/e nächstgelegene Double-Wert liegt etwas unter dem exakten Wert. `Fcc
 | `Fcc_BESSELY(Int Ordem, Double X)` | Double | Bessel-Funktion zweiter Art, der Ordnung 0 bis 1000000, für positive X |
 | `Fcc_ZETA(Double X)` | Double | Riemannsche Zetafunktion, für X ab 1 |
 | `Fcc_LAMBERTW(Double X)` | Double | Hauptzweig der Lambertschen W-Funktion: W mit W*exp(W) = X, für X ab -1/e |
+
+## Rechenbeispiele
+
+Die folgenden Beispiele decken alle Funktionen von AKMATH einschließlich der Aliasse ab. Jedes Programm ist eigenständig ausführbar. Angegeben ist der übliche mathematische Definitionsbereich oder der im Beispiel verwendete Teilbereich; der obige Vertrag beschreibt die Implementierungsgrenzen und die Behandlung von Sonderwerten. Argumente trigonometrischer Funktionen und Ergebnisse ihrer Umkehrfunktionen werden im Bogenmaß angegeben. Die übrigen Beispiele sind dimensionslos; bei HYPOT hat das Ergebnis dieselbe Einheit wie beide Eingaben. Double-Ergebnisse werden mit sechs Nachkommastellen ausgegeben. Das ist ein Anzeigeformat und keine Garantie für numerische Genauigkeit. Die erwarteten Ausgaben wurden unabhängig aus den angegebenen mathematischen Ausdrücken hergeleitet und werden durch die Dokumentationstests überprüft.
+
+### Fcc_SQRT
+
+- **Berechnung:** √16 = 4.
+- **Definitionsbereich:** x ≥ 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SQRT(16), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```
+
+### Fcc_SIN
+
+- **Berechnung:** sin(π/6) = 1/2.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SIN(PI/6.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.500000
+```
+
+### Fcc_COS
+
+- **Berechnung:** cos(π/3) = 1/2.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_COS(PI/3.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.500000
+```
+
+### Fcc_TAN
+
+- **Berechnung:** tan(π/4) = 1.
+- **Definitionsbereich:** x ∉ {π/2 + kπ}.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TAN(PI/4.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000
+```
+
+### Fcc_LN
+
+- **Berechnung:** ln(10).
+- **Definitionsbereich:** x > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LN(10), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.302585
+```
+
+### Fcc_LOG
+
+- **Berechnung:** log₁₀(1000) = 3.
+- **Definitionsbereich:** x > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOG(1000), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_LOG10
+
+- **Berechnung:** log₁₀(1000) = 3.
+- **Definitionsbereich:** x > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOG10(1000), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_EXP
+
+- **Berechnung:** e¹ = e.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_EXP(1), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.718282
+```
+
+### Fcc_ABS
+
+- **Berechnung:** abs(−7) = 7.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_ABS(-7) \L;
+    ret 0;
+::EFcc
+```
+```output
+7
+```
+
+### Fcc_POW
+
+- **Berechnung:** 2¹⁰ = 1024.
+- **Definitionsbereich:** x > 0; y ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_POW(2, 10), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1024.000000
+```
+
+### Fcc_FLOOR
+
+- **Berechnung:** ⌊−2.25⌋ = −3.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_FLOOR(-2.25), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3.000000
+```
+
+### Fcc_CEIL
+
+- **Berechnung:** ⌈−2.25⌉ = −2.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CEIL(-2.25), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000
+```
+
+### Fcc_ISFINITE
+
+- **Berechnung:** 1 ∈ ℝ.
+- **Definitionsbereich:** x ∈ Double.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_ISFINITE(1.0) \L;
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_ISNAN
+
+- **Berechnung:** 1 ≠ NaN.
+- **Definitionsbereich:** x ∈ Double.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_ISNAN(1.0) \L;
+    ret 0;
+::EFcc
+```
+```output
+0
+```
+
+### Fcc_ROUND
+
+- **Berechnung:** 2.375 → 2.38.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ROUND(2.375, 2), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.380000
+```
+
+### Fcc_ASIN
+
+- **Berechnung:** arcsin(1/2) = π/6.
+- **Definitionsbereich:** −1 ≤ x ≤ 1.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ASIN(0.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.523599
+```
+
+### Fcc_ACOS
+
+- **Berechnung:** arccos(1/2) = π/3.
+- **Definitionsbereich:** −1 ≤ x ≤ 1.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ACOS(0.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.047198
+```
+
+### Fcc_ATAN
+
+- **Berechnung:** arctan(1) = π/4.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ATAN(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.785398
+```
+
+### Fcc_ATAN2
+
+- **Berechnung:** arg(−1+i) = 3π/4.
+- **Definitionsbereich:** (x,y) ≠ (0,0).
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ATAN2(1.0, -1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.356194
+```
+
+### Fcc_CBRT
+
+- **Berechnung:** ∛(−8) = −2.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CBRT(-8.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000
+```
+
+### Fcc_NROOT
+
+- **Berechnung:** ⁵√(−32) = −2.
+- **Definitionsbereich:** n ≥ 1; x ≥ 0 ∨ n ≡ 1 (mod 2).
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_NROOT(-32.0, 5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000
+```
+
+### Fcc_LOG2
+
+- **Berechnung:** log₂(32) = 5.
+- **Definitionsbereich:** x > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOG2(32.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_LOGBASE
+
+- **Berechnung:** log₃(81) = 4.
+- **Definitionsbereich:** x > 0; b > 0; b ≠ 1.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOGBASE(81.0, 3.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```
+
+### Fcc_LOG1P
+
+- **Berechnung:** ln(1+1/2) = ln(1.5).
+- **Definitionsbereich:** x > −1.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOG1P(0.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.405465
+```
+
+### Fcc_EXPM1
+
+- **Berechnung:** e¹−1.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_EXPM1(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.718282
+```
+
+### Fcc_SIGN
+
+- **Berechnung:** sgn(−3) = −1.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_SIGN(-3.0) \L;
+    ret 0;
+::EFcc
+```
+```output
+-1
+```
+
+### Fcc_TRUNC
+
+- **Berechnung:** trunc(−2.75) = −2.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TRUNC(-2.75), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000
+```
+
+### Fcc_FRAC
+
+- **Berechnung:** −2.75 − (−2) = −0.75.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_FRAC(-2.75), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-0.750000
+```
+
+### Fcc_HYPOT
+
+- **Berechnung:** √(3²+4²) = 5.
+- **Definitionsbereich:** a,b ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_HYPOT(3.0, 4.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_ISINF
+
+- **Berechnung:** 1 ≠ ±∞.
+- **Definitionsbereich:** x ∈ Double.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISINF(1.0) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+FALSE
+```
+
+### Fcc_SINH
+
+- **Berechnung:** (e−1/e)/2.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SINH(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.175201
+```
+
+### Fcc_COSH
+
+- **Berechnung:** (e+1/e)/2.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_COSH(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.543081
+```
+
+### Fcc_TANH
+
+- **Berechnung:** (e−1/e)/(e+1/e).
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TANH(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.761594
+```
+
+### Fcc_ASINH
+
+- **Berechnung:** ln(1+√2).
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ASINH(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.881374
+```
+
+### Fcc_ACOSH
+
+- **Berechnung:** ln(2+√3).
+- **Definitionsbereich:** x ≥ 1.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ACOSH(2.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.316958
+```
+
+### Fcc_ATANH
+
+- **Berechnung:** ln(3)/2.
+- **Definitionsbereich:** −1 &lt; x &lt; 1.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ATANH(0.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.549306
+```
+
+### Fcc_ISPRIME
+
+- **Berechnung:** 17: {1,17}.
+- **Definitionsbereich:** n ∈ Int.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISPRIME(17) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_PRIMES
+
+- **Berechnung:** {2,3,5,7}.
+- **Definitionsbereich:** a ≤ b; b−a+1 ≤ 10⁷.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_PRIMES[93];
+    Int $VR_COUNT = Fcc_PRIMES(2, 10, $VR_PRIMES);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_PRIMES[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+4
+2
+3
+5
+7
+```
+
+### Fcc_NEXTPRIME
+
+- **Berechnung:** 19 > 17; 19 ∈ ℙ; 18 ∉ ℙ.
+- **Definitionsbereich:** n ∈ Int.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_NEXTPRIME(17) \L;
+    ret 0;
+::EFcc
+```
+```output
+19
+```
+
+### Fcc_GCD
+
+- **Berechnung:** gcd(18,24) = 6.
+- **Definitionsbereich:** a,b ∈ Int.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_GCD(18, 24) \L;
+    ret 0;
+::EFcc
+```
+```output
+6
+```
+
+### Fcc_LCM
+
+- **Berechnung:** lcm(18,24) = 72.
+- **Definitionsbereich:** a,b ∈ Int.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_LCM(18, 24) \L;
+    ret 0;
+::EFcc
+```
+```output
+72
+```
+
+### Fcc_DIVISORS
+
+- **Berechnung:** {1,2,3,4,6,12}.
+- **Definitionsbereich:** n > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_DIVISORS[93];
+    Int $VR_COUNT = Fcc_DIVISORS(12, $VR_DIVISORS);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_DIVISORS[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+6
+1
+2
+3
+4
+6
+12
+```
+
+### Fcc_PRIMEFACTORS
+
+- **Berechnung:** 60 = 2·2·3·5.
+- **Definitionsbereich:** n > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_PRIMEFACTORS[93];
+    Int $VR_COUNT = Fcc_PRIMEFACTORS(60, $VR_PRIMEFACTORS);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_PRIMEFACTORS[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+4
+2
+2
+3
+5
+```
+
+### Fcc_TOTIENT
+
+- **Berechnung:** φ(12) = #{1,5,7,11} = 4.
+- **Definitionsbereich:** n > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_TOTIENT(12) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_ISEVEN
+
+- **Berechnung:** 8 = 2·4.
+- **Definitionsbereich:** n ∈ Int.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISEVEN(8) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_ISODD
+
+- **Berechnung:** 7 = 2·3+1.
+- **Definitionsbereich:** n ∈ Int.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISODD(7) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_ISPERFECT
+
+- **Berechnung:** 28 = 1+2+4+7+14.
+- **Definitionsbereich:** n ∈ Int.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISPERFECT(28) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_ISPERFECTSQUARE
+
+- **Berechnung:** 49 = 7².
+- **Definitionsbereich:** n ∈ Int.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISPERFECTSQUARE(49) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_MODPOW
+
+- **Berechnung:** 1024 mod 7 = 2.
+- **Definitionsbereich:** e ≥ 0; m > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_MODPOW(2, 10, 7) \L;
+    ret 0;
+::EFcc
+```
+```output
+2
+```
+
+### Fcc_MODINV
+
+- **Berechnung:** 3·4 ≡ 1 (mod 11).
+- **Definitionsbereich:** m > 1; gcd(n,m) = 1.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_MODINV(3, 11) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_ISQRT
+
+- **Berechnung:** ⌊√20⌋ = 4.
+- **Definitionsbereich:** n ≥ 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_ISQRT(20) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_FIBONACCI
+
+- **Berechnung:** F₇ = 8+5 = 13.
+- **Definitionsbereich:** 0 ≤ n ≤ 92.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FIBONACCI(7) \L;
+    ret 0;
+::EFcc
+```
+```output
+13
+```
+
+### Fcc_FIBONACCI_RANGE
+
+- **Berechnung:** (F₁,F₂,F₃,F₄,F₅) = (1,1,2,3,5).
+- **Definitionsbereich:** a ≤ b.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_FIBONACCI_RANGE[93];
+    Int $VR_COUNT = Fcc_FIBONACCI_RANGE(1, 5, $VR_FIBONACCI_RANGE);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_FIBONACCI_RANGE[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+5
+1
+1
+2
+3
+5
+```
+
+### Fcc_FIBONACCI_TERMS
+
+- **Berechnung:** (F₂,F₃,F₄,F₅) = (1,2,3,5).
+- **Definitionsbereich:** 0 ≤ a ≤ b ≤ 92.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_FIBONACCI_TERMS[93];
+    Int $VR_COUNT = Fcc_FIBONACCI_TERMS(2, 5, $VR_FIBONACCI_TERMS);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_FIBONACCI_TERMS[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+4
+1
+2
+3
+5
+```
+
+### Fcc_ISFIBONACCI
+
+- **Berechnung:** 13 = F₇.
+- **Definitionsbereich:** n ∈ Int.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISFIBONACCI(13) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_LUCAS
+
+- **Berechnung:** L₅ = 7+4 = 11.
+- **Definitionsbereich:** 0 ≤ n ≤ 90.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_LUCAS(5) \L;
+    ret 0;
+::EFcc
+```
+```output
+11
+```
+
+### Fcc_TRIBONACCI
+
+- **Berechnung:** T₅ = 2+1+1 = 4.
+- **Definitionsbereich:** 0 ≤ n ≤ 74.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_TRIBONACCI(5) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_CATALAN
+
+- **Berechnung:** C₄ = (8!/(4!·4!))/5 = 14.
+- **Definitionsbereich:** 0 ≤ n ≤ 35.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_CATALAN(4) \L;
+    ret 0;
+::EFcc
+```
+```output
+14
+```
+
+### Fcc_BELL
+
+- **Berechnung:** B₃ = 1+3+1 = 5.
+- **Definitionsbereich:** 0 ≤ n ≤ 25.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BELL(3) \L;
+    ret 0;
+::EFcc
+```
+```output
+5
+```
+
+### Fcc_PELL
+
+- **Berechnung:** P₅ = 2·12+5 = 29.
+- **Definitionsbereich:** 0 ≤ n ≤ 50.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_PELL(5) \L;
+    ret 0;
+::EFcc
+```
+```output
+29
+```
+
+### Fcc_TRIANGULAR
+
+- **Berechnung:** 6·7/2 = 21.
+- **Definitionsbereich:** 0 ≤ n ≤ 4294967295.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_TRIANGULAR(6) \L;
+    ret 0;
+::EFcc
+```
+```output
+21
+```
+
+### Fcc_HARMONIC
+
+- **Berechnung:** 1+1/2+1/3+1/4 = 25/12.
+- **Definitionsbereich:** n ≥ 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_HARMONIC(4), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.083333
+```
+
+### Fcc_GAMMA
+
+- **Berechnung:** Γ(5) = 4! = 24.
+- **Definitionsbereich:** x ∉ {0,−1,−2,…}.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_GAMMA(5.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+24.000000
+```
+
+### Fcc_LGAMMA
+
+- **Berechnung:** ln(abs(Γ(5))) = ln(24).
+- **Definitionsbereich:** x ∉ {0,−1,−2,…}.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LGAMMA(5.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.178054
+```
+
+### Fcc_BETA
+
+- **Berechnung:** B(2,3) = 1!·2!/4! = 1/12.
+- **Definitionsbereich:** x,y > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_BETA(2.0, 3.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.083333
+```
+
+### Fcc_ERF
+
+- **Berechnung:** (2/√π) ∫₀¹ exp(−t²) dt.
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ERF(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.842701
+```
+
+### Fcc_ERFC
+
+- **Berechnung:** 1−erf(1).
+- **Definitionsbereich:** x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ERFC(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.157299
+```
+
+### Fcc_BESSELJ
+
+- **Berechnung:** J₀(0) = 1.
+- **Definitionsbereich:** 0 ≤ n ≤ 10⁶; x ∈ ℝ.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_BESSELJ(0, 0.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000
+```
+
+### Fcc_BESSELY
+
+- **Berechnung:** Y₀(1) ≈ 0.088256964.
+- **Definitionsbereich:** 0 ≤ n ≤ 10⁶; x > 0.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_BESSELY(0, 1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.088257
+```
+
+### Fcc_ZETA
+
+- **Berechnung:** ζ(2) = π²/6.
+- **Definitionsbereich:** x > 1.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ZETA(2.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.644934
+```
+
+### Fcc_LAMBERTW
+
+- **Berechnung:** W₀(0) = 0; 0·exp(0) = 0.
+- **Definitionsbereich:** x ≥ −1/e.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LAMBERTW(0.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.000000
+```
