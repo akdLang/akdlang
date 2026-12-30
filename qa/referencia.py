@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 ABOUT = {
     'AKMATH': 'Mathematics', 'AKFILE': 'Files and folders', 'AKTRIX': 'Matrices and vectors', 'AKSOLVER': 'Linear systems and roots',
-    'AKSTAT': 'Statistics', 'AKRAND': 'Random numbers', 'AKPROB': 'Probability', 'AKCOMPLEX': 'Complex numbers', 'AKMAG': 'Exact numbers of any size',
+    'AKSTAT': 'Statistics', 'AKRAND': 'Random numbers', 'AKPROB': 'Probability', 'AKCOMPLEX': 'Complex numbers', 'AKMAG': 'Exact integers and fractions',
     'AKFLUX': 'Interpolation, derivatives and integrals', 'AKSTR': 'Texts and lists of texts', 'AKCONVERT': 'Conversions', 'AKFORMAT': 'Formatting',
     'AKTIME': 'Dates and time', 'AKJSON': 'JSON', 'AKCSV': 'CSV tables', 'AKSYS': 'Operating system', 'AKGEOMATH': 'Geometry', 'AKUNIT': 'Units of measurement',
     'AKPHYS': 'Physics', 'AKASTRO': 'Astronomy', 'AKOPT': 'Optimization', 'AKODE': 'Differential equations', 'AKFFT': 'Fourier transform',

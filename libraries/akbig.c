@@ -29,7 +29,8 @@ LIB(big_lcm){
 }
 /* 0 composite, 1 probable prime, 2 proven prime. Up to 64 bits the test of
    AKMATH is a proof. Above, GMP does the Baillie-PSW test and one more round of
-   Miller-Rabin with a random base: 0 is always certain. */
+   Miller-Rabin with a pseudorandom base, the same for the
+   same number: 0 is always certain. */
 LIB(big_isprime){
  mpz_srcptr n=BIG(0);
  if(mpz_sgn(n)<=0)return 0;

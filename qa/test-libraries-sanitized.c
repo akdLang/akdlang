@@ -3,6 +3,27 @@
    argument at the highest address. Data that comes from outside (JSON, CSV,
    regular expressions, image files, connection texts) is also mutated: any
    answer is accepted, except memory errors, leaks and the end of the process. */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+#include <gmp.h>
+#include <sys/mman.h>
+#include <sys/wait.h>
+// What AKMAG asks of GMP, seen also by the parent of a process that stops.
+static struct work{long calls;size_t bits;}*work;
+static void counted(mpz_srcptr r){size_t n=mpz_sizeinbase(r,2);if(work){work->calls++;if(n>work->bits)work->bits=n;}}
+static void counted_fib(mpz_ptr r,unsigned long n){mpz_fib_ui(r,n);counted(r);}
+static void counted_bin(mpz_ptr r,unsigned long n,unsigned long k){mpz_bin_uiui(r,n,k);counted(r);}
+static void counted_mul(mpz_ptr r,mpz_srcptr x,mpz_srcptr y){mpz_mul(r,x,y);counted(r);}
+static void counted_step(mpz_ptr r,mpz_srcptr x,unsigned long y){mpz_mul_ui(r,x,y);counted(r);}
+#undef mpz_fib_ui
+#undef mpz_bin_uiui
+#undef mpz_mul
+#undef mpz_mul_ui
+#define mpz_fib_ui counted_fib
+#define mpz_bin_uiui counted_bin
+#define mpz_mul counted_mul
+#define mpz_mul_ui counted_step
 #define main akdlang_runtime_entry_unused
 #include "../runtime_native.c"
 #undef main
@@ -209,9 +230,38 @@ static void images(void){
  CALL(IMGBLUR,roots[0],bits(9.9));CALL(IMGSHARPEN,roots[0]);
  done("AKPIXEL");
 }
+static uint64_t ones(unsigned long n){AkBig*p=bnew();mpz_setbit(p->z,n);mpz_sub_ui(p->z,p->z,1);return bdone(p);}
+static void leave(void){_exit(2);} // the process stops halfway: its leaks are not counted
+// The call must stop with the error of the limit. Returns the calls of GMP.
+static long refused(uint64_t index,uint64_t x,uint64_t y){
+ fflush(NULL);*work=(struct work){0};
+ pid_t child=fork();assert(child>=0);
+ if(!child){atexit(leave);assert(freopen("erro","w",stderr));setvbuf(stderr,NULL,_IONBF,0);call(0,index,2,WORDS(x,y)+1);_exit(0);}
+ int status;assert(waitpid(child,&status,0)==child&&WIFEXITED(status)&&WEXITSTATUS(status)==2);
+ char text[200]={0};FILE*f=fopen("erro","r");assert(f&&fread(text,1,sizeof text-1,f));fclose(f);unlink("erro");
+ assert(strstr(text,"limite de precisao AKMAG excedido"));
+ return work->calls;
+}
+static void exact(void){
+ work=mmap(NULL,sizeof *work,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);assert(work!=MAP_FAILED);
+ // The size is refused before any product.
+ assert(!refused(L_BIGFIBONACCI,23602,0)&&!refused(L_BIGFIBONACCI,INT64_MAX,0));
+ assert(!refused(L_BIGCATALAN,8203,0)&&!refused(L_BIGCATALAN,INT64_MAX,0));
+ roots[0]=ones(16384);roots[1]=ones(16383);
+ assert(!refused(L_BIGLCM,roots[0],roots[1]));
+ // Or while it grows, with one factor beyond the limit at most.
+ assert(refused(L_BIGPERMUTATION,INT64_MAX,INT64_MAX)<=BIG_BITS/62+1&&work->bits<=BIG_BITS+64);
+ assert(refused(L_BIGCOMBINATION,INT64_MAX,INT64_MAX/2)<=BIG_BITS&&work->bits<=BIG_BITS+64);
+ // The largest results are accepted, so the counters do see the calls.
+ *work=(struct work){0};CALL(BIGFIBONACCI,23601);assert(work->calls==1&&work->bits==BIG_BITS);
+ *work=(struct work){0};CALL(BIGCATALAN,8202);assert(work->calls==1);
+ *work=(struct work){0};CALL(BIGLCM,ones(8192),ones(8191));assert(work->calls==1&&work->bits==BIG_BITS-1);
+ assert(!munmap(work,sizeof *work));work=NULL;
+ done("AKMAG");
+}
 int main(void){
  ak_stack_top=(uintptr_t)(roots+64);
- texts();files();documents();expressions();services();science();images();
+ texts();files();documents();expressions();services();science();images();exact();
  gc_finish();assert(!gc_bytes&&gc_allocated==gc_freed);
  puts("PASS LIBS all memory returned");
 }

@@ -1,6 +1,6 @@
 # AKMAG
 
-Inteiros e frações exatos, com até 16384 bits, pela GMP. Consulte também o [README](../../README.md#akmag--números-exatos).
+Inteiros e frações exatos, com até 16384 bits, pela GMP. Consulte também o [histórico](../HISTORICO-ALPHA.md#akmag--números-exatos).
 
 [Exemplo executável](../../examples/precisao.akdl) · [Todas as bibliotecas](README.md)
 
@@ -47,11 +47,11 @@ Int Fcc_MAIN() ::
 | 1 | Provavelmente primo. Não é uma prova |
 | 2 | Primo, com prova. Vale para todo N menor que 2^64 |
 
-A partir de 2^64, o teste é o Baillie-PSW, seguido de uma rodada de Miller-Rabin com base aleatória. Não se conhece um composto que passe no Baillie-PSW, mas também não há prova de que não exista. Por isso a resposta é 1. Para saber apenas se é primo, compare com `> 0`, e não com `== 1`.
+A partir de 2^64, o teste é o Baillie-PSW, seguido de uma rodada de Miller-Rabin com base pseudoaleatória, que se repete para o mesmo N. Não se conhece um composto que passe no Baillie-PSW, mas também não há prova de que não exista. Por isso a resposta é 1. Para saber apenas se é primo, compare com `> 0`, e não com `== 1`.
 
 `Fcc_BIGNEXTPRIME` usa o mesmo tipo de teste: o resultado menor que 2^64 é primo com certeza, e acima disso é um provável primo. Todo número pulado é composto.
 
-O tempo cresce depressa com o tamanho. `Fcc_BIGNEXTPRIME` testa vários candidatos: leva frações de segundo com 2048 bits, mas pode levar minutos perto de 16384 bits. Ali a busca também pode terminar no erro de limite, se não houver outro primo que caiba.
+O tempo cresce depressa com o tamanho. `Fcc_BIGNEXTPRIME` testa vários candidatos: leva frações de segundo com 2048 bits, mas uma busca a partir de um número de 16384 bits levou quase 15 minutos. Ali a busca também pode terminar no erro de limite, se não houver outro primo que caiba.
 
 ## Criptografia
 
