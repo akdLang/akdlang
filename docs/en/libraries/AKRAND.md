@@ -24,6 +24,10 @@ Each program checks a deterministic property rather than claiming a particular r
 
 ### Fcc_SEED
 
+$$
+R_1(s)=R_2(s),\quad s=42
+$$
+
 - **Calculation:** R₁ = R₂ (seed = 42).
 - **Domain in the example:** Integer seed; the function returns 0.
 
@@ -51,6 +55,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RANDOM
 
+$$
+X\in[0,1)
+$$
+
 - **Calculation:** 0 ≤ x < 1.
 - **Domain in the example:** Uniform value in [0,1).
 
@@ -75,6 +83,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RANDINT
+
+$$
+\begin{gathered}
+X\in\{a,a+1,\ldots,b\} \\
+ 3\le X\le7,\quad X\in\mathbb Z 
+\end{gathered}
+$$
 
 - **Calculation:** 3 ≤ k ≤ 7; k ∈ ℤ.
 - **Domain in the example:** Integer bounds a ≤ b, both inclusive.
@@ -101,6 +116,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_UNIFORM
 
+$$
+\begin{gathered}
+a\le X<b,\quad a<b \\
+2\le X<5,\quad U(2,2)=2 
+\end{gathered}
+$$
+
 - **Calculation:** 2 ≤ x < 5; U(2,2)=2.
 - **Domain in the example:** Finite bounds a ≤ b; when equal, returns a.
 
@@ -126,6 +148,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_NORMAL
 
+$$
+\begin{gathered}
+X=\mu+\sigma Z,\quad Z\sim\mathcal N(0,1) \\
+\sigma=0\Rightarrow X=\mu=4 
+\end{gathered}
+$$
+
 - **Calculation:** σ=0 ⇒ X=μ=4.
 - **Domain in the example:** Finite mean and standard deviation σ ≥ 0; zero deviation returns the mean.
 
@@ -150,6 +179,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_SHUFFLE
+
+$$
+\begin{gathered}
+Y=(x_{\pi(1)},\ldots,x_{\pi(n)}),\quad\pi\in S_n \\
+ \operatorname{sort}(Y)=(1,2,3) 
+\end{gathered}
+$$
 
 - **Calculation:** sort(Y)=[1,2,3]; X=[1,2,3].
 - **Domain in the example:** The returned vector is a permutation; the input is unchanged.

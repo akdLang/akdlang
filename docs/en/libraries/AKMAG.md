@@ -103,6 +103,10 @@ These examples cover all 30 AKMAG functions. Each program is standalone and uses
 
 ### Fcc_BIGINT
 
+$$
+2^{63}=9223372036854775808
+$$
+
 - **Calculation:** 2⁶³ = 9223372036854775808.
 - **Domain and limits:** Signed decimal integer text, without whitespace or exponent notation.
 
@@ -121,6 +125,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGADD
+
+$$
+\begin{gathered}
+a+b \\
+(2^{63}-1)+1=2^{63} 
+\end{gathered}
+$$
 
 - **Calculation:** (2⁶³ − 1) + 1 = 2⁶³.
 - **Domain and limits:** a,b ∈ ℤ.
@@ -141,6 +152,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGSUB
 
+$$
+\begin{gathered}
+a-b \\
+10^{20}-1=99999999999999999999 
+\end{gathered}
+$$
+
 - **Calculation:** 10²⁰ − 1 = 99999999999999999999.
 - **Domain and limits:** a,b ∈ ℤ.
 
@@ -159,6 +177,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGMUL
+
+$$
+\begin{gathered}
+ab \\
+10^{10}\cdot10^{10}=10^{20} 
+\end{gathered}
+$$
 
 - **Calculation:** 10¹⁰ · 10¹⁰ = 10²⁰.
 - **Domain and limits:** a,b ∈ ℤ.
@@ -179,6 +204,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGQUOT
 
+$$
+\begin{gathered}
+q=\operatorname{trunc}(a/b) \\
+\operatorname{trunc}(-17/5)=-3 
+\end{gathered}
+$$
+
 - **Calculation:** trunc(−17/5) = −3.
 - **Domain and limits:** a,b ∈ ℤ; b ≠ 0. Quotient truncated toward zero.
 
@@ -197,6 +229,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGMOD
+
+$$
+\begin{gathered}
+r=a-b\operatorname{trunc}(a/b) \\
+-17-5(-3)=-2 
+\end{gathered}
+$$
 
 - **Calculation:** −17 − 5·(−3) = −2.
 - **Domain and limits:** a,b ∈ ℤ; b ≠ 0. Remainder of truncated division, with the sign of the dividend when nonzero.
@@ -217,6 +256,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGPOW
 
+$$
+\begin{gathered}
+a^e \\
+2^{64}=18446744073709551616 
+\end{gathered}
+$$
+
 - **Calculation:** 2⁶⁴ = 18446744073709551616.
 - **Domain and limits:** a ∈ ℤ; e ∈ ℤ; 0 ≤ e ≤ 16384.
 
@@ -235,6 +281,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGGCD
+
+$$
+\begin{gathered}
+\gcd(a,b)=\gcd(b,a\bmod b),\quad b>0 \\
+\gcd(48,18)=6 
+\end{gathered}
+$$
 
 - **Calculation:** gcd(48,18) = gcd(18,12) = gcd(12,6) = 6.
 - **Domain and limits:** a,b ∈ ℤ.
@@ -255,6 +308,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGCMP
 
+$$
+\begin{gathered}
+\operatorname{cmp}(a,b)=\operatorname{sgn}(a-b) \\
+\operatorname{cmp}(10,20)=-1 
+\end{gathered}
+$$
+
 - **Calculation:** 10 < 20 ⇒ −1.
 - **Domain and limits:** a,b ∈ ℤ. Result −1, 0 or 1 according to the ordering.
 
@@ -273,6 +333,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGFACT
+
+$$
+\begin{gathered}
+n!=\prod_{k=1}^n k \\
+30!=265252859812191058636308480000000 
+\end{gathered}
+$$
 
 - **Calculation:** 30! = ∏ₖ₌₁³⁰ k = 265252859812191058636308480000000.
 - **Domain and limits:** 0 ≤ n ≤ 1754 fits; 1755! exceeds the bit limit. The input guard rejects n outside 0…2000.
@@ -293,6 +360,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGRAT
 
+$$
+0.125=\frac{125}{1000}=\frac18
+$$
+
 - **Calculation:** 0.125 = 125/1000 = 1/8.
 - **Domain and limits:** Signed decimal integer, finite decimal or fraction text using '.' for the decimal point; nonzero denominator.
 
@@ -311,6 +382,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATFROM
+
+$$
+\begin{gathered}
+\frac{a}{b},\ b\ne0 \\
+\frac6{-8}=-\frac34 
+\end{gathered}
+$$
 
 - **Calculation:** 6/(−8) = −3/4.
 - **Domain and limits:** a,b ∈ ℤ; b ≠ 0.
@@ -331,6 +409,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATADD
 
+$$
+\begin{gathered}
+\frac ab+\frac cd=\frac{ad+bc}{bd} \\
+\frac13+\frac16=\frac12 
+\end{gathered}
+$$
+
 - **Calculation:** 1/3 + 1/6 = 3/6 = 1/2.
 - **Domain and limits:** a,b ∈ ℚ.
 
@@ -349,6 +434,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATSUB
+
+$$
+\begin{gathered}
+\frac ab-\frac cd=\frac{ad-bc}{bd} \\
+\frac56-\frac14=\frac7{12} 
+\end{gathered}
+$$
 
 - **Calculation:** 5/6 − 1/4 = (10−3)/12 = 7/12.
 - **Domain and limits:** a,b ∈ ℚ.
@@ -369,6 +461,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATMUL
 
+$$
+\begin{gathered}
+\frac ab\frac cd=\frac{ac}{bd} \\
+\frac23\cdot\frac9{10}=\frac35 
+\end{gathered}
+$$
+
 - **Calculation:** (2/3)·(9/10) = 18/30 = 3/5.
 - **Domain and limits:** a,b ∈ ℚ.
 
@@ -387,6 +486,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATDIV
+
+$$
+\begin{gathered}
+\frac ab\div\frac cd=\frac{ad}{bc} \\
+\frac34\div\frac25=\frac{15}8 
+\end{gathered}
+$$
 
 - **Calculation:** (3/4)/(2/5) = (3/4)·(5/2) = 15/8.
 - **Domain and limits:** a,b ∈ ℚ; b ≠ 0.
@@ -407,6 +513,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATCMP
 
+$$
+\begin{gathered}
+\operatorname{cmp}(a/b,c/d)=\operatorname{sgn}(ad-bc),\quad b,d>0 \\
+\operatorname{cmp}(2/3,3/4)=-1 
+\end{gathered}
+$$
+
 - **Calculation:** 2·4 = 8 < 9 = 3·3 ⇒ −1.
 - **Domain and limits:** a,b ∈ ℚ. Result −1, 0 or 1 according to the ordering.
 
@@ -425,6 +538,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGDECIMAL
+
+$$
+\begin{gathered}
+q_d(x)=10^{-d}\operatorname{round}_{\mathrm{even}}(10^d x) \\
+ q_2(1/8)=0.12 
+\end{gathered}
+$$
 
 - **Calculation:** 1/8 = 0.125 → 0.12.
 - **Domain and limits:** x ∈ ℚ; d ∈ ℤ. 0 ≤ d ≤ 4096 decimal places; ties round to the nearest even last digit, here 2.
@@ -445,6 +565,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATNUM
 
+$$
+\begin{gathered}
+x=\frac pq,\quad q>0,\ \gcd(|p|,q)=1 \\
+-\frac68=-\frac34\Rightarrow p=-3 
+\end{gathered}
+$$
+
 - **Calculation:** −6/8 = −3/4 ⇒ −3.
 - **Domain and limits:** x ∈ ℚ.
 
@@ -463,6 +590,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATDEN
+
+$$
+\begin{gathered}
+x=\frac pq,\quad q>0,\ \gcd(|p|,q)=1 \\
+-\frac68=-\frac34\Rightarrow q=4 
+\end{gathered}
+$$
 
 - **Calculation:** −6/8 = −3/4 ⇒ 4.
 - **Domain and limits:** x ∈ ℚ.
@@ -483,6 +617,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGFIBONACCI
 
+$$
+\begin{gathered}
+F_0=0,\ F_1=1,\ F_n=F_{n-1}+F_{n-2} \\
+ F_{10}=55 
+\end{gathered}
+$$
+
 - **Calculation:** F₀=0, F₁=1, Fₙ=Fₙ₋₁+Fₙ₋₂ ⇒ F₁₀=55.
 - **Domain and limits:** n ∈ ℤ; 0 ≤ n ≤ 23601.
 
@@ -501,6 +642,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGLCM
+
+$$
+\begin{gathered}
+\operatorname{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)},\ ab\ne0 \\
+\operatorname{lcm}(12,18)=36 
+\end{gathered}
+$$
 
 - **Calculation:** lcm(12,18) = |12·18|/gcd(12,18) = 36.
 - **Domain and limits:** a,b ∈ ℤ. For either argument zero, the result is 0; otherwise the least common multiple is nonnegative.
@@ -521,6 +669,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGISPRIME
 
+$$
+\begin{gathered}
+\sqrt{97}<10,\quad97\bmod2=1,\ 97\bmod3=1,\ 97\bmod5=2,\ 97\bmod7=6 \\
+97\in\mathbb P 
+\end{gathered}
+$$
+
 - **Calculation:** √97 < 10; 97 mod 2 = 1, mod 3 = 1, mod 5 = 2, mod 7 = 6 ⇒ 2.
 - **Domain and limits:** n ∈ ℤ. For n ≤ 1 the result is 0; 2 means proven prime, 1 means probably prime.
 
@@ -539,6 +694,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGNEXTPRIME
+
+$$
+\begin{gathered}
+p(n)=\min\{p\in\mathbb P:p>n\} \\
+ p(13)=17 
+\end{gathered}
+$$
 
 - **Calculation:** 13 < 14 < 15 < 16 < 17; 14=2·7, 15=3·5, 16=2⁴; 17.
 - **Domain and limits:** n ∈ ℤ. The next prime candidate is strictly greater than n; for n < 2 the result is 2. For large values consult the certainty caveat above.
@@ -559,6 +721,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGMODPOW
 
+$$
+\begin{gathered}
+r=a^e\bmod m,\quad0\le r<m \\
+2^{10}\bmod1000=24 
+\end{gathered}
+$$
+
 - **Calculation:** 2¹⁰ mod 1000 = 1024 mod 1000 = 24.
 - **Domain and limits:** a,e,m ∈ ℤ; e ≥ 0; m > 0.
 
@@ -577,6 +746,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGMODINV
+
+$$
+\begin{gathered}
+ar\equiv1\pmod m,\quad1\le r<m \\
+3\cdot4\equiv1\pmod{11} 
+\end{gathered}
+$$
 
 - **Calculation:** 3·4 = 12 ≡ 1 (mod 11).
 - **Domain and limits:** a,m ∈ ℤ; m > 1; gcd(a,m)=1.
@@ -597,6 +773,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGSQRT
 
+$$
+\begin{gathered}
+r=\lfloor\sqrt n\rfloor \\
+\lfloor\sqrt{10}\rfloor=3 
+\end{gathered}
+$$
+
 - **Calculation:** 3² ≤ 10 < 4² ⇒ ⌊√10⌋ = 3.
 - **Domain and limits:** n ∈ ℤ; n ≥ 0.
 
@@ -615,6 +798,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGCOMBINATION
+
+$$
+\begin{gathered}
+\binom nk=\frac{n!}{k!(n-k)!} \\
+\binom{10}{3}=120 
+\end{gathered}
+$$
 
 - **Calculation:** C(10,3) = 10!/(3!·7!) = 120.
 - **Domain and limits:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
@@ -635,6 +825,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGPERMUTATION
 
+$$
+\begin{gathered}
+P(n,k)=\frac{n!}{(n-k)!} \\
+ P(10,3)=720 
+\end{gathered}
+$$
+
 - **Calculation:** P(10,3) = 10!/7! = 10·9·8 = 720.
 - **Domain and limits:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
 
@@ -653,6 +850,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGCATALAN
+
+$$
+\begin{gathered}
+C_n=\frac1{n+1}\binom{2n}{n} \\
+ C_4=14 
+\end{gathered}
+$$
 
 - **Calculation:** C₄ = (1/5)·C(8,4) = 70/5 = 14.
 - **Domain and limits:** n ∈ ℤ; 0 ≤ n ≤ 8202.

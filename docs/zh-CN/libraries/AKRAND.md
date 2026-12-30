@@ -25,6 +25,10 @@
 
 ### Fcc_SEED
 
+$$
+R_1(s)=R_2(s),\quad s=42
+$$
+
 - **计算:** R₁ = R₂ (seed = 42).
 - **示例定义域:** 整数种子；函数返回 0。
 
@@ -52,6 +56,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RANDOM
 
+$$
+X\in[0,1)
+$$
+
 - **计算:** 0 ≤ x < 1.
 - **示例定义域:** [0,1) 内的均匀随机值。
 
@@ -76,6 +84,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RANDINT
+
+$$
+\begin{gathered}
+X\in\{a,a+1,\ldots,b\} \\
+ 3\le X\le7,\quad X\in\mathbb Z 
+\end{gathered}
+$$
 
 - **计算:** 3 ≤ k ≤ 7; k ∈ ℤ.
 - **示例定义域:** 整数上下界 a ≤ b，包含两端。
@@ -102,6 +117,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_UNIFORM
 
+$$
+\begin{gathered}
+a\le X<b,\quad a<b \\
+2\le X<5,\quad U(2,2)=2 
+\end{gathered}
+$$
+
 - **计算:** 2 ≤ x < 5; U(2,2)=2.
 - **示例定义域:** 有限上下界 a ≤ b；若相等，则返回 a。
 
@@ -127,6 +149,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_NORMAL
 
+$$
+\begin{gathered}
+X=\mu+\sigma Z,\quad Z\sim\mathcal N(0,1) \\
+\sigma=0\Rightarrow X=\mu=4 
+\end{gathered}
+$$
+
 - **计算:** σ=0 ⇒ X=μ=4.
 - **示例定义域:** 有限均值和有限标准差 σ ≥ 0；σ=0 时返回均值。
 
@@ -151,6 +180,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_SHUFFLE
+
+$$
+\begin{gathered}
+Y=(x_{\pi(1)},\ldots,x_{\pi(n)}),\quad\pi\in S_n \\
+ \operatorname{sort}(Y)=(1,2,3) 
+\end{gathered}
+$$
 
 - **计算:** sort(Y)=[1,2,3]; X=[1,2,3].
 - **示例定义域:** 返回向量为输入向量的一个排列；输入不变。

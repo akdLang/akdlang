@@ -121,20 +121,31 @@ coverage = json.loads((ROOT/'qa/function-example-coverage.json').read_text())['f
 check('worked-example matrix matches API registry',
       [(x['library'], x['name']) for x in coverage] ==
       [(x['lib'], x['name']) for x in catalog])
+# Numerical libraries use GitHub display math, identical across locales.
+# A worked formula is required even when the code and output already agree.
+math_libraries = {
+    'AKMATH', 'AKMAG', 'AKCOMPLEX', 'AKPROB', 'AKSTAT', 'AKRAND',
+    'AKTRIX', 'AKSOLVER', 'AKFLUX', 'AKGEOMATH', 'AKUNIT', 'AKPHYS',
+    'AKASTRO', 'AKOPT', 'AKODE', 'AKFFT'
+}
+display_math = re.compile(r'(?ms)^\$\$[ \t]*\n(.+?)\n\$\$[ \t]*$')
 for lib in libraries:
     names = [x['name'] for x in coverage
              if x['library'] == lib and x['worked_example'] == 'written']
     if not names:
         continue
     canonical = None
+    canonical_math = None
     for locale in LOCALES:
         path = contract_path(locale, lib+'.md')
         text = path.read_text()
         sections = re.split(r'(?m)^### (Fcc_\w+)[ \t]*$', text)
         documented = {}
+        mathematical = {}
         for i in range(1, len(sections), 2):
             name, section = sections[i:i+2]
             examples = list(executable_examples(section))
+            mathematical[name] = display_math.findall(section)
             if examples and examples[0][1]:
                 documented[name] = examples
         check(f'{locale}/{lib} worked examples',
@@ -143,9 +154,17 @@ for lib in libraries:
                       for n in names if n in documented),
               str(sorted(set(names)-set(documented))))
         selected = {n: documented.get(n) for n in names}
+        math_selected = {n: mathematical.get(n, []) for n in names}
+        if lib in math_libraries:
+            check(f'{locale}/{lib} mathematical notation',
+                  all(len(v) == 1 and v[0].strip() for v in math_selected.values()),
+                  str([n for n, v in math_selected.items() if len(v) != 1 or not v[0].strip()]))
         if locale == 'en':
             canonical = selected
+            canonical_math = math_selected
         else:
+            check(f'{locale}/{lib} formula parity', math_selected == canonical_math,
+                  str([n for n in names if math_selected[n] != canonical_math[n]]))
             check(f'{locale}/{lib} example code and output parity',
                   selected == canonical,
                   str([n for n in names if selected[n] != canonical[n]]))

@@ -25,6 +25,10 @@ Chaque programme vérifie une propriété déterministe, sans supposer une suite
 
 ### Fcc_SEED
 
+$$
+R_1(s)=R_2(s),\quad s=42
+$$
+
 - **Calcul:** R₁ = R₂ (seed = 42).
 - **Domaine de l’exemple:** Graine entière ; la fonction renvoie 0.
 
@@ -52,6 +56,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RANDOM
 
+$$
+X\in[0,1)
+$$
+
 - **Calcul:** 0 ≤ x < 1.
 - **Domaine de l’exemple:** Valeur uniforme dans [0,1).
 
@@ -76,6 +84,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RANDINT
+
+$$
+\begin{gathered}
+X\in\{a,a+1,\ldots,b\} \\
+ 3\le X\le7,\quad X\in\mathbb Z 
+\end{gathered}
+$$
 
 - **Calcul:** 3 ≤ k ≤ 7; k ∈ ℤ.
 - **Domaine de l’exemple:** Bornes entières a ≤ b, toutes deux incluses.
@@ -102,6 +117,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_UNIFORM
 
+$$
+\begin{gathered}
+a\le X<b,\quad a<b \\
+2\le X<5,\quad U(2,2)=2 
+\end{gathered}
+$$
+
 - **Calcul:** 2 ≤ x < 5; U(2,2)=2.
 - **Domaine de l’exemple:** Bornes finies a ≤ b ; si elles sont égales, renvoie a.
 
@@ -127,6 +149,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_NORMAL
 
+$$
+\begin{gathered}
+X=\mu+\sigma Z,\quad Z\sim\mathcal N(0,1) \\
+\sigma=0\Rightarrow X=\mu=4 
+\end{gathered}
+$$
+
 - **Calcul:** σ=0 ⇒ X=μ=4.
 - **Domaine de l’exemple:** Moyenne et écart-type finis, σ ≥ 0 ; si σ=0, renvoie la moyenne.
 
@@ -151,6 +180,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_SHUFFLE
+
+$$
+\begin{gathered}
+Y=(x_{\pi(1)},\ldots,x_{\pi(n)}),\quad\pi\in S_n \\
+ \operatorname{sort}(Y)=(1,2,3) 
+\end{gathered}
+$$
 
 - **Calcul:** sort(Y)=[1,2,3]; X=[1,2,3].
 - **Domaine de l’exemple:** Le vecteur renvoyé est une permutation ; l’entrée reste inchangée.

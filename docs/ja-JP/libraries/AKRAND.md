@@ -25,6 +25,10 @@
 
 ### Fcc_SEED
 
+$$
+R_1(s)=R_2(s),\quad s=42
+$$
+
 - **計算:** R₁ = R₂ (seed = 42).
 - **例の定義域:** 整数シード。関数は 0 を返す。
 
@@ -52,6 +56,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RANDOM
 
+$$
+X\in[0,1)
+$$
+
 - **計算:** 0 ≤ x < 1.
 - **例の定義域:** [0,1) の一様乱数。
 
@@ -76,6 +84,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RANDINT
+
+$$
+\begin{gathered}
+X\in\{a,a+1,\ldots,b\} \\
+ 3\le X\le7,\quad X\in\mathbb Z 
+\end{gathered}
+$$
 
 - **計算:** 3 ≤ k ≤ 7; k ∈ ℤ.
 - **例の定義域:** 整数の上下限 a ≤ b（両端を含む）。
@@ -102,6 +117,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_UNIFORM
 
+$$
+\begin{gathered}
+a\le X<b,\quad a<b \\
+2\le X<5,\quad U(2,2)=2 
+\end{gathered}
+$$
+
 - **計算:** 2 ≤ x < 5; U(2,2)=2.
 - **例の定義域:** 有限の上下限 a ≤ b。等しい場合は a を返す。
 
@@ -127,6 +149,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_NORMAL
 
+$$
+\begin{gathered}
+X=\mu+\sigma Z,\quad Z\sim\mathcal N(0,1) \\
+\sigma=0\Rightarrow X=\mu=4 
+\end{gathered}
+$$
+
 - **計算:** σ=0 ⇒ X=μ=4.
 - **例の定義域:** 有限の平均と有限の標準偏差 σ ≥ 0。σ=0 の場合は平均を返す。
 
@@ -151,6 +180,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_SHUFFLE
+
+$$
+\begin{gathered}
+Y=(x_{\pi(1)},\ldots,x_{\pi(n)}),\quad\pi\in S_n \\
+ \operatorname{sort}(Y)=(1,2,3) 
+\end{gathered}
+$$
 
 - **計算:** sort(Y)=[1,2,3]; X=[1,2,3].
 - **例の定義域:** 戻り値は入力の順列であり、入力は変更されない。

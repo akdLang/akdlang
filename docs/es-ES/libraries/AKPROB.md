@@ -25,6 +25,13 @@ Cada programa independiente demuestra un recuento combinatorio o una distribuci�
 
 ### Fcc_FACTORIAL
 
+$$
+\begin{gathered}
+n!=\prod_{k=1}^n k \\
+5!=120 
+\end{gathered}
+$$
+
 - **Cálculo:** 5! = 5·4·3·2·1 = 120.
 - **Dominio en el ejemplo:** n ∈ ℤ; 0 ≤ n ≤ 20.
 
@@ -43,6 +50,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_COMBINATION
+
+$$
+\begin{gathered}
+\binom nk=\frac{n!}{k!(n-k)!} \\
+\binom{10}{3}=120 
+\end{gathered}
+$$
 
 - **Cálculo:** C(10,3) = 10!/(3!·7!) = 120.
 - **Dominio en el ejemplo:** n,k ∈ ℤ; 0 ≤ k ≤ n.
@@ -63,6 +77,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_PERMUTATION
 
+$$
+\begin{gathered}
+P(n,k)=\frac{n!}{(n-k)!} \\
+ P(10,3)=720 
+\end{gathered}
+$$
+
 - **Cálculo:** P(10,3) = 10!/7! = 720.
 - **Dominio en el ejemplo:** n,k ∈ ℤ; 0 ≤ k ≤ n.
 
@@ -81,6 +102,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BINOMIAL
+
+$$
+\begin{gathered}
+\Pr(X=k)=\binom nk p^k(1-p)^{n-k} \\
+ \binom42(0.5)^4=\frac{6}{16}=0.375 
+\end{gathered}
+$$
 
 - **Cálculo:** P(X=2) = C(4,2)·0.5²·(1−0.5)² = 6/16 = 0.375.
 - **Dominio en el ejemplo:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 10⁶; 0 ≤ p ≤ 1.
@@ -102,6 +130,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_POISSON
 
+$$
+\begin{gathered}
+\Pr(X=k)=e^{-\lambda}\frac{\lambda^k}{k!} \\
+ e^{-2}\frac{2^3}{3!}\approx0.180447 
+\end{gathered}
+$$
+
 - **Cálculo:** P(X=3) = e⁻²·2³/3! ≈ 0.180447.
 - **Dominio en el ejemplo:** λ ≥ 0; k ∈ ℤ; 0 ≤ k ≤ 10⁶.
 
@@ -121,6 +156,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_GAUSSIAN
+
+$$
+\begin{gathered}
+f(x;\mu,\sigma)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right) \\
+ f(0;0,1)=\frac1{\sqrt{2\pi}} 
+\end{gathered}
+$$
 
 - **Cálculo:** f(x;μ,σ) = exp(−(x−μ)²/(2σ²))/(σ√(2π)); f(0;0,1)=1/√(2π) ≈ 0.398942.
 - **Dominio en el ejemplo:** x,μ,σ ∈ ℝ; σ > 0.

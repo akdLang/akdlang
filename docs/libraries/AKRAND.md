@@ -25,6 +25,10 @@ Cada programa verifica uma propriedade determinística, sem pressupor uma sequê
 
 ### Fcc_SEED
 
+$$
+R_1(s)=R_2(s),\quad s=42
+$$
+
 - **Cálculo:** R₁ = R₂ (seed = 42).
 - **Domínio no exemplo:** Semente inteira; a função retorna 0.
 
@@ -52,6 +56,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RANDOM
 
+$$
+X\in[0,1)
+$$
+
 - **Cálculo:** 0 ≤ x < 1.
 - **Domínio no exemplo:** Valor uniforme em [0,1).
 
@@ -76,6 +84,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RANDINT
+
+$$
+\begin{gathered}
+X\in\{a,a+1,\ldots,b\} \\
+ 3\le X\le7,\quad X\in\mathbb Z 
+\end{gathered}
+$$
 
 - **Cálculo:** 3 ≤ k ≤ 7; k ∈ ℤ.
 - **Domínio no exemplo:** Limites inteiros a ≤ b, ambos inclusivos.
@@ -102,6 +117,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_UNIFORM
 
+$$
+\begin{gathered}
+a\le X<b,\quad a<b \\
+2\le X<5,\quad U(2,2)=2 
+\end{gathered}
+$$
+
 - **Cálculo:** 2 ≤ x < 5; U(2,2)=2.
 - **Domínio no exemplo:** Limites finitos a ≤ b; quando iguais, retorna a.
 
@@ -127,6 +149,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_NORMAL
 
+$$
+\begin{gathered}
+X=\mu+\sigma Z,\quad Z\sim\mathcal N(0,1) \\
+\sigma=0\Rightarrow X=\mu=4 
+\end{gathered}
+$$
+
 - **Cálculo:** σ=0 ⇒ X=μ=4.
 - **Domínio no exemplo:** Média finita e desvio padrão finito σ ≥ 0; se σ=0, retorna a média.
 
@@ -151,6 +180,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_SHUFFLE
+
+$$
+\begin{gathered}
+Y=(x_{\pi(1)},\ldots,x_{\pi(n)}),\quad\pi\in S_n \\
+ \operatorname{sort}(Y)=(1,2,3) 
+\end{gathered}
+$$
 
 - **Cálculo:** sort(Y)=[1,2,3]; X=[1,2,3].
 - **Domínio no exemplo:** O vetor retornado é uma permutação; a entrada permanece inalterada.

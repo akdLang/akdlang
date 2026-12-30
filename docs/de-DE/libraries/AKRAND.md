@@ -23,6 +23,10 @@ Jedes Programm prüft eine deterministische Eigenschaft, statt eine bestimmte Zu
 
 ### Fcc_SEED
 
+$$
+R_1(s)=R_2(s),\quad s=42
+$$
+
 - **Berechnung:** R₁ = R₂ (seed = 42).
 - **Definitionsbereich im Beispiel:** Ganzzahliger Startwert; die Funktion liefert 0.
 
@@ -50,6 +54,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RANDOM
 
+$$
+X\in[0,1)
+$$
+
 - **Berechnung:** 0 ≤ x < 1.
 - **Definitionsbereich im Beispiel:** Gleichverteilter Wert in [0,1).
 
@@ -74,6 +82,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RANDINT
+
+$$
+\begin{gathered}
+X\in\{a,a+1,\ldots,b\} \\
+ 3\le X\le7,\quad X\in\mathbb Z 
+\end{gathered}
+$$
 
 - **Berechnung:** 3 ≤ k ≤ 7; k ∈ ℤ.
 - **Definitionsbereich im Beispiel:** Ganzzahlige Grenzen a ≤ b, beide eingeschlossen.
@@ -100,6 +115,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_UNIFORM
 
+$$
+\begin{gathered}
+a\le X<b,\quad a<b \\
+2\le X<5,\quad U(2,2)=2 
+\end{gathered}
+$$
+
 - **Berechnung:** 2 ≤ x < 5; U(2,2)=2.
 - **Definitionsbereich im Beispiel:** Endliche Grenzen a ≤ b; bei Gleichheit wird a zurückgegeben.
 
@@ -125,6 +147,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_NORMAL
 
+$$
+\begin{gathered}
+X=\mu+\sigma Z,\quad Z\sim\mathcal N(0,1) \\
+\sigma=0\Rightarrow X=\mu=4 
+\end{gathered}
+$$
+
 - **Berechnung:** σ=0 ⇒ X=μ=4.
 - **Definitionsbereich im Beispiel:** Endlicher Mittelwert und endliche Standardabweichung σ ≥ 0; bei σ=0 wird der Mittelwert zurückgegeben.
 
@@ -149,6 +178,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_SHUFFLE
+
+$$
+\begin{gathered}
+Y=(x_{\pi(1)},\ldots,x_{\pi(n)}),\quad\pi\in S_n \\
+ \operatorname{sort}(Y)=(1,2,3) 
+\end{gathered}
+$$
 
 - **Berechnung:** sort(Y)=[1,2,3]; X=[1,2,3].
 - **Definitionsbereich im Beispiel:** Der zurückgegebene Vektor ist eine Permutation; die Eingabe bleibt unverändert.
