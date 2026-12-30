@@ -33,4 +33,4 @@ Int Fcc_MAIN() ::
 
 関連関数：`Fcc_LOG2`（底 2）、`Fcc_LOGBASE`（任意の底）、`Fcc_LOG1P`（1 + x の自然対数。0 に近い x に有用）。
 
-[🇯🇵 日本語](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)
+[🇯🇵 日本語](README.md) · [AKMATH — API リファレンス](libraries.md#akmath) · [AKMATH — 詳細仕様](libraries/AKMATH.md)

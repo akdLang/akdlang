@@ -104,6 +104,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGINT
 
+$$
+2^{63}=9223372036854775808
+$$
+
 - **計算:** 2⁶³ = 9223372036854775808.
 - **定義域と制限:** 任意の符号を付けた10進整数の文字列。空白と指数表記は使用できません。
 
@@ -122,6 +126,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGADD
+
+$$
+\begin{gathered}
+a+b \\
+(2^{63}-1)+1=2^{63} 
+\end{gathered}
+$$
 
 - **計算:** (2⁶³ − 1) + 1 = 2⁶³.
 - **定義域と制限:** a,b ∈ ℤ.
@@ -142,6 +153,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGSUB
 
+$$
+\begin{gathered}
+a-b \\
+10^{20}-1=99999999999999999999 
+\end{gathered}
+$$
+
 - **計算:** 10²⁰ − 1 = 99999999999999999999.
 - **定義域と制限:** a,b ∈ ℤ.
 
@@ -160,6 +178,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGMUL
+
+$$
+\begin{gathered}
+ab \\
+10^{10}\cdot10^{10}=10^{20} 
+\end{gathered}
+$$
 
 - **計算:** 10¹⁰ · 10¹⁰ = 10²⁰.
 - **定義域と制限:** a,b ∈ ℤ.
@@ -180,6 +205,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGQUOT
 
+$$
+\begin{gathered}
+q=\operatorname{trunc}(a/b) \\
+\operatorname{trunc}(-17/5)=-3 
+\end{gathered}
+$$
+
 - **計算:** trunc(−17/5) = −3.
 - **定義域と制限:** a,b ∈ ℤ; b ≠ 0. 商はゼロ方向に切り捨てます。
 
@@ -198,6 +230,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGMOD
+
+$$
+\begin{gathered}
+r=a-b\operatorname{trunc}(a/b) \\
+-17-5(-3)=-2 
+\end{gathered}
+$$
 
 - **計算:** −17 − 5·(−3) = −2.
 - **定義域と制限:** a,b ∈ ℤ; b ≠ 0. ゼロ方向に切り捨てた除算の余り。ゼロでない場合、被除数と同じ符号になります。
@@ -218,6 +257,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGPOW
 
+$$
+\begin{gathered}
+a^e \\
+2^{64}=18446744073709551616 
+\end{gathered}
+$$
+
 - **計算:** 2⁶⁴ = 18446744073709551616.
 - **定義域と制限:** a ∈ ℤ; e ∈ ℤ; 0 ≤ e ≤ 16384.
 
@@ -236,6 +282,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGGCD
+
+$$
+\begin{gathered}
+\gcd(a,b)=\gcd(b,a\bmod b),\quad b>0 \\
+\gcd(48,18)=6 
+\end{gathered}
+$$
 
 - **計算:** gcd(48,18) = gcd(18,12) = gcd(12,6) = 6.
 - **定義域と制限:** a,b ∈ ℤ.
@@ -256,6 +309,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGCMP
 
+$$
+\begin{gathered}
+\operatorname{cmp}(a,b)=\operatorname{sgn}(a-b) \\
+\operatorname{cmp}(10,20)=-1 
+\end{gathered}
+$$
+
 - **計算:** 10 < 20 ⇒ −1.
 - **定義域と制限:** a,b ∈ ℤ. 大小関係に応じて −1、0、1 を返します。
 
@@ -274,6 +334,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGFACT
+
+$$
+\begin{gathered}
+n!=\prod_{k=1}^n k \\
+30!=265252859812191058636308480000000 
+\end{gathered}
+$$
 
 - **計算:** 30! = ∏ₖ₌₁³⁰ k = 265252859812191058636308480000000.
 - **定義域と制限:** 0 ≤ n ≤ 1754 は表現可能ですが、1755! はビット数の上限を超えます。入力検査では 0…2000 の範囲外の n を拒否します。
@@ -294,6 +361,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGRAT
 
+$$
+0.125=\frac{125}{1000}=\frac18
+$$
+
 - **計算:** 0.125 = 125/1000 = 1/8.
 - **定義域と制限:** 任意の符号を付けた10進整数、有限小数、または分数の文字列。小数点は '.'、分母はゼロ以外とします。
 
@@ -312,6 +383,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATFROM
+
+$$
+\begin{gathered}
+\frac{a}{b},\ b\ne0 \\
+\frac6{-8}=-\frac34 
+\end{gathered}
+$$
 
 - **計算:** 6/(−8) = −3/4.
 - **定義域と制限:** a,b ∈ ℤ; b ≠ 0.
@@ -332,6 +410,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATADD
 
+$$
+\begin{gathered}
+\frac ab+\frac cd=\frac{ad+bc}{bd} \\
+\frac13+\frac16=\frac12 
+\end{gathered}
+$$
+
 - **計算:** 1/3 + 1/6 = 3/6 = 1/2.
 - **定義域と制限:** a,b ∈ ℚ.
 
@@ -350,6 +435,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATSUB
+
+$$
+\begin{gathered}
+\frac ab-\frac cd=\frac{ad-bc}{bd} \\
+\frac56-\frac14=\frac7{12} 
+\end{gathered}
+$$
 
 - **計算:** 5/6 − 1/4 = (10−3)/12 = 7/12.
 - **定義域と制限:** a,b ∈ ℚ.
@@ -370,6 +462,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATMUL
 
+$$
+\begin{gathered}
+\frac ab\frac cd=\frac{ac}{bd} \\
+\frac23\cdot\frac9{10}=\frac35 
+\end{gathered}
+$$
+
 - **計算:** (2/3)·(9/10) = 18/30 = 3/5.
 - **定義域と制限:** a,b ∈ ℚ.
 
@@ -388,6 +487,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATDIV
+
+$$
+\begin{gathered}
+\frac ab\div\frac cd=\frac{ad}{bc} \\
+\frac34\div\frac25=\frac{15}8 
+\end{gathered}
+$$
 
 - **計算:** (3/4)/(2/5) = (3/4)·(5/2) = 15/8.
 - **定義域と制限:** a,b ∈ ℚ; b ≠ 0.
@@ -408,6 +514,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATCMP
 
+$$
+\begin{gathered}
+\operatorname{cmp}(a/b,c/d)=\operatorname{sgn}(ad-bc),\quad b,d>0 \\
+\operatorname{cmp}(2/3,3/4)=-1 
+\end{gathered}
+$$
+
 - **計算:** 2·4 = 8 < 9 = 3·3 ⇒ −1.
 - **定義域と制限:** a,b ∈ ℚ. 大小関係に応じて −1、0、1 を返します。
 
@@ -426,6 +539,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGDECIMAL
+
+$$
+\begin{gathered}
+q_d(x)=10^{-d}\operatorname{round}_{\mathrm{even}}(10^d x) \\
+ q_2(1/8)=0.12 
+\end{gathered}
+$$
 
 - **計算:** 1/8 = 0.125 → 0.12.
 - **定義域と制限:** x ∈ ℚ; d ∈ ℤ. 小数桁数は 0 ≤ d ≤ 4096。ちょうど中間の場合は末尾の数字が偶数となる方に丸めます。ここでは 2 です。
@@ -446,6 +566,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATNUM
 
+$$
+\begin{gathered}
+x=\frac pq,\quad q>0,\ \gcd(|p|,q)=1 \\
+-\frac68=-\frac34\Rightarrow p=-3 
+\end{gathered}
+$$
+
 - **計算:** −6/8 = −3/4 ⇒ −3.
 - **定義域と制限:** x ∈ ℚ.
 
@@ -464,6 +591,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATDEN
+
+$$
+\begin{gathered}
+x=\frac pq,\quad q>0,\ \gcd(|p|,q)=1 \\
+-\frac68=-\frac34\Rightarrow q=4 
+\end{gathered}
+$$
 
 - **計算:** −6/8 = −3/4 ⇒ 4.
 - **定義域と制限:** x ∈ ℚ.
@@ -484,6 +618,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGFIBONACCI
 
+$$
+\begin{gathered}
+F_0=0,\ F_1=1,\ F_n=F_{n-1}+F_{n-2} \\
+ F_{10}=55 
+\end{gathered}
+$$
+
 - **計算:** F₀=0, F₁=1, Fₙ=Fₙ₋₁+Fₙ₋₂ ⇒ F₁₀=55.
 - **定義域と制限:** n ∈ ℤ; 0 ≤ n ≤ 23601.
 
@@ -502,6 +643,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGLCM
+
+$$
+\begin{gathered}
+\operatorname{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)},\ ab\ne0 \\
+\operatorname{lcm}(12,18)=36 
+\end{gathered}
+$$
 
 - **計算:** lcm(12,18) = |12·18|/gcd(12,18) = 36.
 - **定義域と制限:** a,b ∈ ℤ. いずれかの引数がゼロなら結果は 0 です。それ以外の場合、最小公倍数は非負です。
@@ -522,6 +670,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGISPRIME
 
+$$
+\begin{gathered}
+\sqrt{97}<10,\quad97\bmod2=1,\ 97\bmod3=1,\ 97\bmod5=2,\ 97\bmod7=6 \\
+97\in\mathbb P 
+\end{gathered}
+$$
+
 - **計算:** √97 < 10; 97 mod 2 = 1, mod 3 = 1, mod 5 = 2, mod 7 = 6 ⇒ 2.
 - **定義域と制限:** n ∈ ℤ. n ≤ 1 では 0 を返します。2 は素数であることが確定、1 はおそらく素数であることを示します。
 
@@ -540,6 +695,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGNEXTPRIME
+
+$$
+\begin{gathered}
+p(n)=\min\{p\in\mathbb P:p>n\} \\
+ p(13)=17 
+\end{gathered}
+$$
 
 - **計算:** 13 < 14 < 15 < 16 < 17; 14=2·7, 15=3·5, 16=2⁴; 17.
 - **定義域と制限:** n ∈ ℤ. 次の素数候補は n より厳密に大きく、n < 2 の場合は 2 を返します。大きな値については、上記の判定の確実性に関する注意を参照してください。
@@ -560,6 +722,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGMODPOW
 
+$$
+\begin{gathered}
+r=a^e\bmod m,\quad0\le r<m \\
+2^{10}\bmod1000=24 
+\end{gathered}
+$$
+
 - **計算:** 2¹⁰ mod 1000 = 1024 mod 1000 = 24.
 - **定義域と制限:** a,e,m ∈ ℤ; e ≥ 0; m > 0.
 
@@ -578,6 +747,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGMODINV
+
+$$
+\begin{gathered}
+ar\equiv1\pmod m,\quad1\le r<m \\
+3\cdot4\equiv1\pmod{11} 
+\end{gathered}
+$$
 
 - **計算:** 3·4 = 12 ≡ 1 (mod 11).
 - **定義域と制限:** a,m ∈ ℤ; m > 1; gcd(a,m)=1.
@@ -598,6 +774,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGSQRT
 
+$$
+\begin{gathered}
+r=\lfloor\sqrt n\rfloor \\
+\lfloor\sqrt{10}\rfloor=3 
+\end{gathered}
+$$
+
 - **計算:** 3² ≤ 10 < 4² ⇒ ⌊√10⌋ = 3.
 - **定義域と制限:** n ∈ ℤ; n ≥ 0.
 
@@ -616,6 +799,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGCOMBINATION
+
+$$
+\begin{gathered}
+\binom nk=\frac{n!}{k!(n-k)!} \\
+\binom{10}{3}=120 
+\end{gathered}
+$$
 
 - **計算:** C(10,3) = 10!/(3!·7!) = 120.
 - **定義域と制限:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
@@ -636,6 +826,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGPERMUTATION
 
+$$
+\begin{gathered}
+P(n,k)=\frac{n!}{(n-k)!} \\
+ P(10,3)=720 
+\end{gathered}
+$$
+
 - **計算:** P(10,3) = 10!/7! = 10·9·8 = 720.
 - **定義域と制限:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
 
@@ -654,6 +851,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGCATALAN
+
+$$
+\begin{gathered}
+C_n=\frac1{n+1}\binom{2n}{n} \\
+ C_4=14 
+\end{gathered}
+$$
 
 - **計算:** C₄ = (1/5)·C(8,4) = 70/5 = 14.
 - **定義域と制限:** n ∈ ℤ; 0 ≤ n ≤ 8202.

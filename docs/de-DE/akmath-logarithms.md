@@ -33,4 +33,4 @@ Int Fcc_MAIN() ::
 
 Verwandte Funktionen: `Fcc_LOG2` (Basis 2), `Fcc_LOGBASE` (gewählte Basis) und `Fcc_LOG1P` (natürlicher Logarithmus von 1 + x, nützlich nahe null).
 
-[🇩🇪 Deutsch](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)
+[🇩🇪 Deutsch](README.md) · [AKMATH — API-Referenz](libraries.md#akmath) · [AKMATH — Detaillierte Bibliotheksspezifikation](libraries/AKMATH.md)
