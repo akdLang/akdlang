@@ -4,7 +4,7 @@
 
 Englisch ist die Referenzsprache. Das Benutzerhandbuch, die API- und Diagnosereferenzen sowie die detaillierten Bibliotheksverträge sind in allen sieben Sprachen verfügbar. Die Übersetzungen wurden mit KI-Unterstützung geprüft, jedoch nicht von menschlichen Muttersprachlern freigegeben. Noch nicht für jede Funktion gibt es ein durchgerechnetes Beispiel; die historischen Entwicklungsunterlagen werden getrennt geführt.
 
-**Academic Knowledge Development Language (SE)** für Linux x86-64. Die aktuelle Version des Quellcodes ist `1.0.0-alpha.2`; das Projekt befindet sich nach dem Einfrieren des Funktionsumfangs in der Betatestphase. Ein Betapaket wurde noch nicht veröffentlicht. Verwenden Sie bei dieser Version den Befehl `akdlang` und Quelldateien mit der Erweiterung `.akdl`. Die [technischen Aufzeichnungen](../README.md) sind überwiegend auf Portugiesisch.
+**Academic Knowledge Development Language (SE)** für Linux x86-64. Die aktuelle Version des Quellcodes ist `1.0.0-alpha.2`; das Projekt befindet sich in der Alphaphase: Genehmigte Sprachfunktionen kommen noch vor der Beta hinzu. Verwenden Sie bei dieser Version den Befehl `akdlang` und Quelldateien mit der Erweiterung `.akdl`. Die [technischen Aufzeichnungen](../README.md) sind überwiegend auf Portugiesisch.
 
 ## Einstieg in die Programmierung
 

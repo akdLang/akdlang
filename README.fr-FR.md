@@ -29,7 +29,7 @@ akdLang est un langage à typage statique qui prend en charge la programmation p
 | Version candidate | `1.0.0-alpha.2` (pas encore publiée ; voir l’[installation](docs/fr-FR/install.md)) |
 | Plateforme cible | Linux x86-64 ; paquet pour Ubuntu 24.04 |
 
-La phase de tests bêta ne signifie pas qu’un paquet bêta a été publié. La séquence des versions reste `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Pas encore prêt pour la production.** Consultez les [limites connues](docs/fr-FR/limitations.md).
+La séquence des versions reste `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Pas encore prêt pour la production.** Consultez les [limites connues](docs/fr-FR/limitations.md).
 
 ## Démarrage rapide
 
