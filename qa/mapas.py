@@ -8,6 +8,7 @@ A = ('CLASS A ::\n PUBLIC Int $VR_N;\n PUBLIC Map<Str, A> $VR_F;\n PUBLIC A(Int 
      ' PUBLIC Map<Str, A> Fcc_FILHOS() :: ret this.$VR_F; ::EFcc\n PUBLIC VIRT Int Fcc_V() :: ret this.$VR_N; ::EFcc\n::ECLASS\n'
      'CLASS B EXTENDS A ::\n PUBLIC B(Int $VR_X) :: SUPER($VR_X); ::EFcc\n PUBLIC OVRD Int Fcc_V() :: ret 100+this.$VR_N; ::EFcc\n::ECLASS\n')
 SHOW = 'Void Fcc_SHOW(Map<Str, Int> $VR_M) :: FOREACH Str $VR_K IN $VR_M :: Psh >> $VR_K >> $VR_M[$VR_K] >> " "; ::EFOREACH ::EFcc\n'
+LAST = '$VR_L.Fcc_ADD(Fcc_N()); FOREACH A $VR_X IN $VR_L :: $VR_T+=$VR_X.$VR_M.Fcc_LEN(); ::EFOREACH $VR_X=NULL; $VR_L.Fcc_CLEAR(); '
 CHANGED = 'colecao alterada durante FOREACH'
 M = 'Map<Str, Int> $VR_M; '
 L = 'List<Int> $VR_L; $VR_L.Fcc_ADD(1); $VR_L.Fcc_ADD(2); $VR_L.Fcc_ADD(3); '
@@ -178,6 +179,7 @@ def register(case):
     check(558, 'limite-sem-lugar', N+'WHILE $VR_I<16384 :: $VR_M[$VR_I]=1; $VR_I++; ::EWHILE Psh >> $VR_M.Fcc_LEN(); $VR_M[$VR_I]=1; // AKDLANG_MEMORY=1\n', '16384', error='limite de memoria de Map excedido', rc=2)
     check(558, 'copia-justa', N+'WHILE $VR_I<28000 :: $VR_M[$VR_I]=$VR_I; $VR_I++; ::EWHILE Map<Int, Int> $VR_C=$VR_M.Fcc_COPY(); $VR_C[$VR_I]=1; Psh >> $VR_C.Fcc_LEN() >> " " >> $VR_C[27999]; // AKDLANG_MEMORY=3\n', '28001 27999')
     check(558, 'laco-solta-a-colecao', N+'Int $VR_T=0; WHILE $VR_I<6000 :: $VR_M[$VR_I]=1; $VR_I++; ::EWHILE '+'FOREACH Int $VR_K IN $VR_M.Fcc_COPY() :: $VR_T++; IF $VR_K==9 :: BREAK; ::EIF ::EFOREACH '*8+'Psh >> $VR_T; // AKDLANG_MEMORY=1\n', '80')
+    check(558, 'laco-solta-o-item', 'List<A> $VR_L; Int $VR_T=0; '+LAST*8+'Psh >> $VR_T; // AKDLANG_MEMORY=1\n', '48000', header='CLASS A :: PUBLIC Map<Int, Int> $VR_M; ::ECLASS\n', helper='A Fcc_N() :: A $VR_A=NEW A(); Int $VR_I; FOR $VR_I=0; $VR_I<6000; $VR_I++ :: $VR_A.$VR_M[$VR_I]=1; ::EFOR ret $VR_A; ::EFcc\n')
     check(558, 'remover-devolve-lugar', N+'WHILE $VR_I<200000 :: $VR_M[$VR_I]=1; IF $VR_I>99 :: $VR_M.Fcc_REMOVE($VR_I-100); ::EIF $VR_I++; ::EWHILE Psh >> $VR_M.Fcc_LEN(); // AKDLANG_MEMORY=1\n', '100')
     check(558, 'laco-de-foreach-nao-acumula', L+'Int $VR_I; Int $VR_T=0; FOR $VR_I=0; $VR_I<3000; $VR_I++ :: FOREACH Int $VR_X IN $VR_L.Fcc_COPY() :: $VR_T+=$VR_X; ::EFOREACH ::EFOR Psh >> $VR_T; // AKDLANG_MEMORY=1\n', '18000')
 

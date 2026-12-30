@@ -33,11 +33,11 @@ Uso: [capítulo de mapas](pt-BR/language.md#mapas).
 | Métodos | `Fcc_HAS`, `Fcc_REMOVE`, que devolve o valor, `Fcc_CLEAR`, `Fcc_LEN`, `Fcc_KEYS` e `Fcc_COPY` |
 | Ordem | A de inserção. Trocar o valor mantém o lugar; retirar e inserir de novo leva ao fim |
 | Tabela | SipHash-1-3 com semente sorteada em cada execução. A ordem não depende dela. Quem fornece as chaves não consegue escolher textos que tornem o mapa lento |
-| `FOREACH` | Itens de `List` ou chaves de `Map`. A coleção é calculada uma vez e continua viva até o fim do laço |
+| `FOREACH` | Itens de `List` ou chaves de `Map`. A coleção é calculada uma vez e continua viva até o fim do laço. Se um erro sai do laço para um `CATCH` da mesma função, ela pode continuar viva até a função terminar |
 | Variável do `FOREACH` | Cópia do item, com as conversões de uma atribuição. Vale na função inteira. Outro `FOREACH` com o mesmo tipo pode reusar o nome, se não estiver dentro do primeiro |
 | Mudar o tamanho durante o `FOREACH` | Erro `R528` na volta seguinte, inclusive depois do último item e se o tamanho voltou ao anterior. Trocar valores e ordenar é permitido, e `BREAK` antes da volta seguinte evita o erro |
 | Underflow em função protegida | Interrompe o programa ao gravar um valor ou ao usar uma chave calculada com perda |
-| Memória | 40 bytes por lugar, no mesmo limite de `List`. Os lugares dobram quando faltam e não diminuem, exceto em `Fcc_CLEAR`. Se o dobro passa do limite, o mapa é refeito no mesmo tamanho, sem as chaves retiradas |
+| Memória | 40 bytes por lugar, no mesmo limite de `List`. Os lugares dobram quando faltam e não diminuem, exceto em `Fcc_CLEAR`. Se o dobro passa do limite, o mapa é refeito no mesmo tamanho, sem as chaves retiradas. Com o mapa quase cheio, isso pode se repetir a cada troca de chave e deixar o programa lento |
 
 `FOREACH` sobre `Map` entrega só as chaves. A proposta não dizia o que ele entregaria.
 
