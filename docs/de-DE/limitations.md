@@ -1,0 +1,45 @@
+# Bekannte Einschränkungen
+
+[🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
+
+Die veröffentlichte Version ist eine Alpha-Vorabversion. Das Projekt befindet sich in Betatests; setzen Sie es nicht produktiv ein.
+
+**Quelldateien**
+
+- `.akdl` ist die einzige unterstützte Quelldateierweiterung. Alte `.akd`-Dateien müssen umbenannt und Importe angepasst werden.
+
+**Sprache**
+
+- Der ältere Stand der englischen Sprachreferenz beschreibt nur öffentliche Attribute und Methoden und [kein `PRIVATE`, keine Schnittstellen oder Methodenüberladung](language.md#klassen) sowie keine Objektarrays. Die Seite [Klassen und Instanz-Callbacks](objects.md) beschreibt neuere Funktionen; dieser Widerspruch wird noch technisch geprüft.
+- Blöcke, Klammern, Vorzeichen, Aufrufe und verkettete Methoden lassen sich insgesamt bis zu 256 Ebenen verschachteln. Eine lange `ELSE IF`-Kette oder eine lange Summe gilt nicht als Verschachtelung. `NAMESPACE`-Blöcke werden gesondert gezählt, ebenfalls bis zu 256 Ebenen.
+
+**Plattform**
+
+- Nur Linux x86-64. Das Paket wurde unter Ubuntu 24.04 getestet.
+- Ein Thread. Keine Echtzeitgarantie.
+- Die kompilierten Programme sind statisch, aber die Bibliotheken, die SQLite, HTTP, Bilder, Kryptografie oder reguläre Ausdrücke verwenden, benötigen Systempakete.
+
+**Größen**
+
+- `Matrix`, `Vector` und Arrays mit Literalgröße: 8192 Elemente. Ein Spektrum hat bis zu 4096 Abtastwerte.
+- Texte: gleichzeitig 64 MiB in Benutzung. Matrizen und Vektoren: ebenso.
+- `BigInt`, `BigRat` und `Complex`: gleichzeitig 8192 Objekte. `BigInt`: 16384 Bit.
+
+**Zahlen**
+
+- Bei `Double` treten Rundungen auf, wie bei jeder Sprache, die IEEE 754 verwendet. Verwenden Sie für exakte Geldbeträge `Int` in Cent oder `BigRat`.
+- `Psh` zeigt `Double` mit bis zu 17 Ziffern an: 33.21 erscheint als 33.210000000000001. Verwenden Sie `Fcc_FMTFIXED` oder `Fcc_DOUBLESTR`.
+- `Fcc_BIGDECIMAL` rundet bei genau halbem Abstand auf die gerade Ziffer.
+
+**Bibliotheken**
+
+- AKODE verfügt über kein Verfahren für steife Aufgaben.
+- AKASTRO unterstützt nur zwei Körper und elliptische Umlaufbahnen. Die Bibliothek ist für Studienzwecke gedacht, nicht zur Navigation.
+- AKNET bedient jeweils eine Verbindung. IPv6 wurde nicht in einem realen Netzwerk getestet.
+- AKDB liest das ganze Ergebnis in den Speicher, und Redis verfügt über kein TLS.
+
+**Werkzeuge**
+
+- Siehe [Einschränkungen des Debuggers](debugging.md#einschränkungen).
+- Die Übersetzungen wurden [noch nicht von Muttersprachlern geprüft](languages.md#stand-der-übersetzungen).
+- Die Pakete stehen nur Personen mit Zugriff auf das Repository zur Verfügung. Es gibt noch kein PPA, und die Dateien sind nicht signiert.
