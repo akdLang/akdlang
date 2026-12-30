@@ -73,7 +73,18 @@ root_intro = (ROOT/'README.md').read_text().split('\n## About', 1)[0]
 check('landing page seven-language selector',
       root_selector in root_intro.splitlines()
       and all((ROOT/'docs'/locale/'README.md').is_file() for locale in LOCALES))
+check('landing page generic documentation label',
+      '[Documentation](docs/en/README.md)' in root_intro
+      and '[Documentation (English)]' not in root_intro)
 for locale in LOCALES:
+    landing = (ROOT/'docs'/locale/'README.md').read_text()
+    local_contract = '../libraries/README.md' if locale == 'pt-BR' else 'libraries/README.md'
+    required_links = ('install.md', 'first-steps.md', 'language.md', 'cli.md',
+                      'libraries.md', local_contract, 'debugging.md', 'errors.md', 'languages.md',
+                      'objects.md', 'limitations.md', 'licensing.md')
+    check(f'{locale} landing page local navigation',
+          all(f']({target})' in landing and (ROOT/'docs'/locale/target).is_file()
+              for target in required_links))
     pilot = (ROOT/'docs'/locale/'akmath-logarithms.md').read_text()
     localized_contract = '../libraries/AKMATH.md' if locale == 'pt-BR' else 'libraries/AKMATH.md'
     check(f'{locale} logarithms local links',

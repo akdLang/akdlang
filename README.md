@@ -5,7 +5,7 @@
 
 [🇺🇸 English](docs/en/README.md) · [🇧🇷 Português (Brasil)](docs/pt-BR/README.md) · [🇪🇸 Español](docs/es-ES/README.md) · [🇫🇷 Français](docs/fr-FR/README.md) · [🇩🇪 Deutsch](docs/de-DE/README.md) · [🇯🇵 日本語](docs/ja-JP/README.md) · [🇨🇳 简体中文](docs/zh-CN/README.md)
 
-[Documentation (English)](docs/en/README.md) · [Quick start](#quick-start) · [Libraries](docs/en/libraries.md) · [Applications](applications/README.md) · [Quality](QA.md)
+[Documentation](docs/en/README.md) · [Quick start](#quick-start) · [Libraries](docs/en/libraries.md) · [Applications](applications/README.md) · [Quality](QA.md)
 
 [Ecosystem roadmap](docs/ECOSYSTEM.md)
 
