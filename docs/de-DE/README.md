@@ -4,13 +4,13 @@
 
 Englisch ist die Referenzsprache des Benutzerhandbuchs. Die Übersetzung des Handbuchs ins Deutsche ist von den ausführlichen technischen Verträgen und den noch ausstehenden sprachlichen Fachprüfungen zu unterscheiden.
 
-**Academic Knowledge Development Language (SE)** für Linux x86-64. Die aktuelle Quellcodeversion ist `1.0.0-alpha.2`; das Projekt befindet sich nach dem Funktionsstopp in der Betatestphase. Ein Betapaket wurde noch nicht veröffentlicht. Verwenden Sie bei dieser Version den Befehl `akdlang` und Quelldateien mit der Erweiterung `.akdl`. Die [technischen Aufzeichnungen](../README.md) sind überwiegend auf Portugiesisch.
+**Academic Knowledge Development Language (SE)** für Linux x86-64. Die aktuelle Version des Quellcodes ist `1.0.0-alpha.2`; das Projekt befindet sich nach dem Einfrieren des Funktionsumfangs in der Betatestphase. Ein Betapaket wurde noch nicht veröffentlicht. Verwenden Sie bei dieser Version den Befehl `akdlang` und Quelldateien mit der Erweiterung `.akdl`. Die [technischen Aufzeichnungen](../README.md) sind überwiegend auf Portugiesisch.
 
 ## Einstieg in die Programmierung
 
 [Klassen und Instanz-Callbacks](objects.md)
 
-- [Installation](install.md): getestetes Kandidatenpaket, Erstellen aus dem Quellcode und Überprüfung auf einem frisch eingerichteten System
+- [Installation](install.md): getestetes Release-Kandidatenpaket, Erstellen aus dem Quellcode und Überprüfung auf einem frisch eingerichteten System
 - [Versionshinweise zum Kandidaten Alpha.2 (Original)](../RELEASE-1.0.0-alpha.2.md)
 - [Erste Schritte](first-steps.md): erstes Programm, Funktionen, Vektoren und Matrizen
 - [Sprachreferenz](language.md): Typen, Operatoren, Kontrollfluss, Module, Strukturen und Speicher

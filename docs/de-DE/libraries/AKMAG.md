@@ -17,7 +17,7 @@ Ein Argument außerhalb des Definitionsbereichs beendet das Programm mit einem F
 | Funktion | Definitionsbereich | An den Grenzen |
 |---|---|---|
 | `Fcc_BIGFIBONACCI` | N von 0 bis 23601 | Folgenglied 23602 ist nicht darstellbar |
-| `Fcc_BIGCATALAN` | N von 0 bis 8202 | Zahl 8203 ist nicht darstellbar |
+| `Fcc_BIGCATALAN` | N von 0 bis 8202 | Catalan-Zahl mit Index 8203 ist nicht darstellbar |
 | `Fcc_BIGCOMBINATION`, `Fcc_BIGPERMUTATION` | 0 <= K <= N | Bei K = 0 ergibt sich 1. Das größte Ergebnis hängt von N und K ab |
 | `Fcc_BIGLCM` | Alle | Vorzeichen wird ignoriert. Mit null ergibt sich 0 |
 | `Fcc_BIGSQRT` | N ab 0 | Rundet ab: Die Wurzel aus 10 ist 3 |
@@ -47,7 +47,7 @@ Int Fcc_MAIN() ::
 | 1 | Wahrscheinlich prim. Kein Beweis |
 | 2 | Prim, mit Beweis. Gilt für alle N kleiner als 2^64 |
 
-Ab 2^64 wird der Baillie-PSW-Test verwendet, gefolgt von einer Runde Miller-Rabin mit zufälliger Basis. Es ist keine zusammengesetzte Zahl bekannt, die Baillie-PSW besteht; es gibt jedoch auch keinen Beweis, dass eine solche Zahl nicht existiert. Daher lautet das Ergebnis 1. Wenn Sie nur prüfen möchten, ob eine Zahl prim ist, vergleichen Sie mit `> 0` und nicht mit `== 1`.
+Ab 2^64 wird der Baillie-PSW-Test verwendet, gefolgt von einer Runde Miller-Rabin mit zufälliger Basis. Es ist keine zusammengesetzte Zahl bekannt, die Baillie-PSW besteht; es gibt jedoch auch keinen Beweis, dass eine solche Zahl nicht existiert. Daher lautet das Ergebnis 1. Wenn Ihnen sowohl ein wahrscheinlicher als auch ein bewiesener Primzahlstatus genügt, vergleichen Sie mit `> 0` und nicht mit `== 1`.
 
 `Fcc_BIGNEXTPRIME` verwendet denselben Testtyp: Ein Ergebnis kleiner als 2^64 ist sicher prim, ein größeres Ergebnis wahrscheinlich prim. Jede übersprungene Zahl ist zusammengesetzt.
 
@@ -57,7 +57,7 @@ Die Zeit steigt mit der Größe stark an. `Fcc_BIGNEXTPRIME` testet mehrere Kand
 
 **Verwenden Sie `Fcc_BIGMODPOW` nicht mit geheimen Schlüsseln.** Die Berechnungszeit hängt vom Exponenten und den übrigen Zahlen ab; wer sie misst, kann unter Umständen den Schlüssel ermitteln. Dieselbe Vorsicht gilt für `Fcc_BIGMODINV` und die übrigen Funktionen von AKMAG, die ebenfalls keine konstante Laufzeit besitzen. Außerdem bleiben die Werte bis zur Speicherbereinigung im Speicher und werden nicht überschrieben.
 
-Die Funktionen sind für Studienzwecke, öffentliche Daten und Berechnungen geeignet, bei denen die Laufzeit nichts preisgibt. Verwenden Sie zum Datenschutz die [AKCRYPTO (Original auf Portugiesisch)](../../libraries/AKCRYPTO.md).
+Die Funktionen sind für Studienzwecke, öffentliche Daten und Berechnungen geeignet, bei denen die Laufzeit nichts preisgibt. Verwenden Sie zum Datenschutz die [AKCRYPTO](AKCRYPTO.md).
 
 ## Funktionen
 

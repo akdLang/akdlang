@@ -29,7 +29,7 @@ Academic Knowledge Development Language
 Target: x86_64-linux
 ```
 
-Die ältere Version alpha.1 meldet `SV` / Standard Version. In einem interaktiven Terminal erscheinen Name und Version in Violett, die Edition in Hellgrau. Umgeleitete Ausgaben und die Verwendung von `NO_COLOR` bleiben ohne Farbcodes.
+Die ältere Version alpha.1 gibt `SV` / Standard Version aus. In einem interaktiven Terminal erscheinen Name und Version in Violett, die Edition in Hellgrau. Umgeleitete Ausgaben und die Verwendung von `NO_COLOR` bleiben ohne Farbcodes.
 
 ## Exitcodes
 
@@ -43,4 +43,4 @@ Bei `exec` ist der Exitcode derjenige Ihres Programms. Wird es durch ein Signal 
 
 ## Für Werkzeuge
 
-Kompilierungsfehler werden zusätzlich als Zeile ausgegeben, die mit `AKD_DIAG` beginnt, gefolgt von JSON: `line`, `offset`, `length`, `token` und `message` (ein stabiler technischer Text). Für die sieben Sprachen enthält `id` die Kennung der Meldung und `text` ihre Übersetzung. Laufzeitfehler erscheinen als `AKD_RUNTIME file:line: message`.
+Kompilierungsfehler werden zusätzlich als Zeile ausgegeben, die mit `AKD_DIAG` beginnt, gefolgt von JSON: `line`, `offset`, `length`, `token` und `message` (ein stabiler technischer Text). Bei Verwendung einer der sieben Sprachen enthält `id` die Kennung der Meldung und `text` ihre Übersetzung. Laufzeitfehler erscheinen als `AKD_RUNTIME file:line: message`.

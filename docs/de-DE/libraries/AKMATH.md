@@ -38,7 +38,7 @@ Eine Funktion, die Double zurückgibt, beendet das Programm nicht aufgrund ihres
 | `Fcc_ATANH` | Wert außerhalb von -1 bis 1 | -1 und 1 ergeben minus bzw. plus unendlich |
 | `Fcc_HARMONIC` | N negativ | 0 ergibt 0 |
 
-**Genauigkeit:** Nahe null ist `Fcc_LOG1P(X)` gegenüber `Fcc_LN(1+X)`, `Fcc_EXPM1(X)` gegenüber `Fcc_EXP(X)-1` und sind hyperbolische Funktionen gegenüber Formeln mit `Fcc_EXP` vorzuziehen. Die Formeln verlieren durch Auslöschung Stellen. Die Tests vergleichen die Funktionen mit einer relativen Toleranz von 1e-15 mit Werten, die auf 60 Stellen berechnet wurden.
+**Genauigkeit:** Nahe null sollten Sie `Fcc_LOG1P(X)` anstelle von `Fcc_LN(1+X)` und `Fcc_EXPM1(X)` anstelle von `Fcc_EXP(X)-1` verwenden. Ziehen Sie außerdem die hyperbolischen Funktionen den entsprechenden Formeln mit `Fcc_EXP` vor. Die Formeln verlieren durch Auslöschung Stellen. Die Tests vergleichen die Funktionen mit einer relativen Toleranz von 1e-15 mit Werten, die auf 60 Stellen berechnet wurden.
 
 ## Ganze Zahlen
 
@@ -74,7 +74,7 @@ Int Fcc_MAIN() ::
 | `Fcc_MODPOW` | Exponent ab 0, Modul größer als 0. Akzeptiert negative Basis |
 | `Fcc_MODINV` | Modul größer als 1 und teilerfremde Zahlen |
 
-**Sicherheit:** `Fcc_MODPOW` und `Fcc_MODINV` sind nicht für Kryptografie geeignet. Die Laufzeit hängt von den Werten ab und kann einen Schlüssel offenlegen; außerdem sind 63 Bit zu wenig. Verwenden Sie [AKCRYPTO (Original auf Portugiesisch)](../../libraries/AKCRYPTO.md).
+**Sicherheit:** `Fcc_MODPOW` und `Fcc_MODINV` sind nicht für Kryptografie geeignet. Die Laufzeit hängt von den Werten ab und kann einen Schlüssel offenlegen; außerdem sind 63 Bit zu wenig. Verwenden Sie [AKCRYPTO](AKCRYPTO.md).
 
 ## Folgen
 
@@ -126,7 +126,7 @@ Sie folgen der Regel für Funktionen mit Rückgabetyp Double: NaN außerhalb des
 
 Der zu -1/e nächstgelegene Double-Wert liegt etwas unter dem exakten Wert. `Fcc_LAMBERTW` akzeptiert diesen Double-Wert als -1/e, sodass `Fcc_LAMBERTW(-1.0/Fcc_EXP(1.0))` den Wert -1 ergibt.
 
-**Genauigkeit:** Für große X bevorzugen Sie `Fcc_ERFC(X)` gegenüber `1-Fcc_ERF(X)`, und `Fcc_BETA(X, Y)` gegenüber der Formel mit `Fcc_GAMMA`, deren Ergebnis nicht in Double passt, oder mit `Fcc_LGAMMA`, die Stellen verliert. Die Berechnung nutzt erweiterte Genauigkeit; der Fehler liegt bei etwa einer Einheit der letzten Stelle. Ausnahmen sind `Fcc_BESSELJ` und `Fcc_BESSELY` nahe einer Nullstelle: Dort wächst der relative Fehler, der absolute Fehler bleibt jedoch bei Ergebnissen bis 1 unter 1e-16.
+**Genauigkeit:** Für große X bevorzugen Sie `Fcc_ERFC(X)` gegenüber `1-Fcc_ERF(X)`, und `Fcc_BETA(X, Y)` gegenüber der Formel mit `Fcc_GAMMA`, deren Ergebnis nicht in Double passt, oder mit `Fcc_LGAMMA`, die Stellen verliert. Die Berechnung verwendet erweiterte Genauigkeit; der Fehler liegt bei etwa einer Einheit der letzten Stelle. Ausnahmen sind `Fcc_BESSELJ` und `Fcc_BESSELY` nahe einer Nullstelle: Dort wächst der relative Fehler, der absolute Fehler bleibt jedoch bei Ergebnissen bis 1 unter 1e-16.
 
 **Zeit:** Bei `Fcc_BESSELJ` und `Fcc_BESSELY` wächst die Laufzeit mit der Ordnung. Bei Ordnung 1000000 dauert ein Aufruf einige Millisekunden.
 
