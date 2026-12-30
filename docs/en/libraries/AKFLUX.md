@@ -16,3 +16,153 @@ Derivatives, integrals and interpolation. The contract of each method is in [AKF
 | `Fcc_DERIV(Str, Number, Number)` | Double | Central derivative with the literal name of a Double(Double) function |
 | `Fcc_SIMPSON(Str, Number, Number, Int)` | Double | Composite Simpson with the literal name of a Double(Double) function |
 | `Fcc_TRAPEZOID(Str, Number, Number, Int)` | Double | Composite trapezoids with the literal name of a Double(Double) function |
+
+## Worked examples
+
+### Fcc_LAGRANGE
+
+$$
+\begin{gathered}
+P(q)=\sum_{i=1}^{n}y_i\prod_{j\ne i}\frac{q-x_j}{x_i-x_j}\\
+P(1.5)=0\cdot(-0.125)+1\cdot0.75+4\cdot0.375=2.25
+\end{gathered}
+$$
+
+- **Domain in the example:** Two vectors of equal length, 2–256 finite nodes with strictly increasing abscissas; the query must lie within their interval. The formula is the Lagrange basis form.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKFLUX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {0, 1, 2};
+    Vector $VT_Y[3] = {0, 1, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_LAGRANGE($VT_X, $VT_Y, 1.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.250000
+```
+
+### Fcc_INTERPLIN
+
+$$
+\begin{gathered}
+L(q)=y_i+\frac{q-x_i}{x_{i+1}-x_i}(y_{i+1}-y_i)\\
+L(1.5)=1+\frac{1.5-1}{2-1}(4-1)=2.5
+\end{gathered}
+$$
+
+- **Domain in the example:** Equal-length vectors, 2–8,192 finite points with strictly increasing abscissas; no extrapolation. The query lies between 1 and 2.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKFLUX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {0, 1, 2};
+    Vector $VT_Y[3] = {0, 1, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_INTERPLIN($VT_X, $VT_Y, 1.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.500000
+```
+
+### Fcc_DERIV
+
+$$
+\begin{gathered}
+D_h f(x)=\frac{f(x+h)-f(x-h)}{2h}\\
+f(x)=x^2,\quad D_{0.125}f(2)=\frac{2.125^2-1.875^2}{0.25}=4
+\end{gathered}
+$$
+
+- **Domain in the example:** Positive step h; the sampled values must be finite. The approximation uses the central difference; if the representable sample points differ from the ideal points, the actual separation is used.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKFLUX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_DERIV("Fcc_QUAD", 2, 0.125), 6) \L;
+    ret 0;
+::EFcc
+
+Double Fcc_QUAD(Double $VR_X) ::
+    ret $VR_X * $VR_X;
+::EFcc
+```
+```output
+4.000000
+```
+
+### Fcc_SIMPSON
+
+$$
+\begin{gathered}
+h=\frac{b-a}{n},\quad x_i=a+ih,\quad n=2m\\
+S_n=\frac h3\left(f(x_0)+4\sum_{j=1}^{m}f(x_{2j-1})+2\sum_{j=1}^{m-1}f(x_{2j})+f(x_n)\right)\\
+f(x)=x^2,\quad S_2=\frac{0.5}{3}(0+4\cdot0.25+1)=\frac13
+\end{gathered}
+$$
+
+- **Domain in the example:** The number of subintervals n must be even, from 2 to 1,000,000; all samples must be finite. Simpson’s rule is exact for this quadratic in exact arithmetic; the printed result is rounded.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKFLUX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SIMPSON("Fcc_QUAD", 0, 1, 2), 6) \L;
+    ret 0;
+::EFcc
+
+Double Fcc_QUAD(Double $VR_X) ::
+    ret $VR_X * $VR_X;
+::EFcc
+```
+```output
+0.333333
+```
+
+### Fcc_TRAPEZOID
+
+$$
+\begin{gathered}
+h=\frac{b-a}{n},\quad x_i=a+ih\\
+T_n=h\left(\frac{f(x_0)+f(x_n)}2+\sum_{i=1}^{n-1}f(x_i)\right)\\
+f(x)=x^2,\quad T_2=0.5(0.5+0.25)=0.375
+\end{gathered}
+$$
+
+- **Domain in the example:** The number of subintervals n is an integer from 1 to 1,000,000; all samples must be finite. The trapezoidal result is an approximation, not the exact integral 1/3.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKFLUX;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TRAPEZOID("Fcc_QUAD", 0, 1, 2), 6) \L;
+    ret 0;
+::EFcc
+
+Double Fcc_QUAD(Double $VR_X) ::
+    ret $VR_X * $VR_X;
+::EFcc
+```
+```output
+0.375000
+```

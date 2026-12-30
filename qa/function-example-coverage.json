@@ -9,8 +9,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -20,8 +20,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -31,8 +31,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -42,8 +42,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -53,8 +53,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -64,8 +64,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -75,8 +75,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -86,8 +86,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -97,8 +97,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -108,8 +108,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -119,8 +119,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -130,8 +130,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -141,8 +141,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -152,8 +152,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -216,57 +216,57 @@
       "library": "AKTRIX",
       "name": "Fcc_MATMUL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_MATADD",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_MATSUB",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_DET",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_INV",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_TRANSPOSE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_IDENTITY",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_TRACE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
@@ -328,540 +328,800 @@
       "library": "AKTRIX",
       "name": "Fcc_SOLVE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_DOT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_CROSS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_NORM",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_ROWS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_COLS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKTRIX",
       "name": "Fcc_LEN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_MEAN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_MEDIAN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_MODE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_VARIANCE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_STDDEV",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_MIN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_MAX",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_SUM",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_PERCENTILE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_COVARIANCE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_CORRELATION",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_REGRESSION",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_GEOMEAN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_HARMEAN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_QUARTILE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_SAMPLEVAR",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKSTAT",
       "name": "Fcc_SAMPLESTD",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKRAND",
       "name": "Fcc_SEED",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKRAND",
       "name": "Fcc_RANDOM",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKRAND",
       "name": "Fcc_RANDINT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKRAND",
       "name": "Fcc_UNIFORM",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKRAND",
       "name": "Fcc_NORMAL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKRAND",
       "name": "Fcc_SHUFFLE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKPROB",
       "name": "Fcc_FACTORIAL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKPROB",
       "name": "Fcc_COMBINATION",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKPROB",
       "name": "Fcc_PERMUTATION",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKPROB",
       "name": "Fcc_BINOMIAL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKPROB",
       "name": "Fcc_POISSON",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKPROB",
       "name": "Fcc_GAUSSIAN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_COMPLEX",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_REAL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_IMAG",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CABS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CARG",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CONJ",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CADD",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CSUB",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CMUL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CDIV",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CSQRT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CEXP",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CLOG",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CSIN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CCOS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKCOMPLEX",
       "name": "Fcc_CPOW",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGINT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGADD",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGSUB",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGMUL",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGQUOT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGMOD",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGPOW",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGGCD",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGCMP",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGFACT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGRAT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATFROM",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATADD",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATSUB",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATMUL",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATDIV",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATCMP",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGDECIMAL",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATNUM",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATDEN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKFLUX",
       "name": "Fcc_LAGRANGE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKFLUX",
       "name": "Fcc_INTERPLIN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKFLUX",
       "name": "Fcc_DERIV",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKFLUX",
       "name": "Fcc_SIMPSON",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKFLUX",
       "name": "Fcc_TRAPEZOID",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKSOLVER",
@@ -3810,8 +4070,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3821,8 +4081,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3832,8 +4092,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3843,8 +4103,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3854,8 +4114,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3865,8 +4125,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3876,8 +4136,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3887,8 +4147,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3898,8 +4158,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3909,8 +4169,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3920,8 +4180,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3931,8 +4191,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3942,8 +4202,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3953,8 +4213,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3964,8 +4224,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3975,8 +4235,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3986,8 +4246,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -3997,8 +4257,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4008,8 +4268,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4019,8 +4279,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4030,8 +4290,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4041,8 +4301,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4052,8 +4312,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4063,8 +4323,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4074,8 +4334,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4085,8 +4345,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4096,8 +4356,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4107,8 +4367,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4118,8 +4378,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4129,8 +4389,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4140,8 +4400,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4151,8 +4411,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4162,8 +4422,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4173,8 +4433,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4184,8 +4444,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4195,8 +4455,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4206,8 +4466,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4217,8 +4477,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4228,8 +4488,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4239,8 +4499,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4250,8 +4510,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4261,8 +4521,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4272,8 +4532,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4283,8 +4543,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4294,8 +4554,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4305,8 +4565,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4316,8 +4576,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4327,8 +4587,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4338,8 +4598,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4349,8 +4609,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4360,8 +4620,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4371,8 +4631,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4382,8 +4642,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4393,8 +4653,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4404,8 +4664,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4415,8 +4675,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4426,8 +4686,8 @@
       "worked_example": "written",
       "execution": "validated_ci",
       "evidence": {
-        "run": 52657112668,
-        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
       }
     },
     {
@@ -4435,70 +4695,110 @@
       "name": "Fcc_BIGFIBONACCI",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGLCM",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGISPRIME",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGNEXTPRIME",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGMODPOW",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGMODINV",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGSQRT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGCOMBINATION",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGPERMUTATION",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGCATALAN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
     },
     {
       "library": "AKQUALY",

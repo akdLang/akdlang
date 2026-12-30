@@ -102,6 +102,10 @@ Diese Beispiele decken alle 30 Funktionen von AKMAG ab. Jedes Programm ist eigen
 
 ### Fcc_BIGINT
 
+$$
+2^{63}=9223372036854775808
+$$
+
 - **Berechnung:** 2⁶³ = 9223372036854775808.
 - **Definitionsbereich und Grenzen:** Text einer dezimalen Ganzzahl mit optionalem Vorzeichen, ohne Leerzeichen oder Exponentialschreibweise.
 
@@ -120,6 +124,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGADD
+
+$$
+\begin{gathered}
+a+b \\
+(2^{63}-1)+1=2^{63} 
+\end{gathered}
+$$
 
 - **Berechnung:** (2⁶³ − 1) + 1 = 2⁶³.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℤ.
@@ -140,6 +151,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGSUB
 
+$$
+\begin{gathered}
+a-b \\
+10^{20}-1=99999999999999999999 
+\end{gathered}
+$$
+
 - **Berechnung:** 10²⁰ − 1 = 99999999999999999999.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℤ.
 
@@ -158,6 +176,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGMUL
+
+$$
+\begin{gathered}
+ab \\
+10^{10}\cdot10^{10}=10^{20} 
+\end{gathered}
+$$
 
 - **Berechnung:** 10¹⁰ · 10¹⁰ = 10²⁰.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℤ.
@@ -178,6 +203,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGQUOT
 
+$$
+\begin{gathered}
+q=\operatorname{trunc}(a/b) \\
+\operatorname{trunc}(-17/5)=-3 
+\end{gathered}
+$$
+
 - **Berechnung:** trunc(−17/5) = −3.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℤ; b ≠ 0. Quotient durch Abschneiden in Richtung null.
 
@@ -196,6 +228,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGMOD
+
+$$
+\begin{gathered}
+r=a-b\operatorname{trunc}(a/b) \\
+-17-5(-3)=-2 
+\end{gathered}
+$$
 
 - **Berechnung:** −17 − 5·(−3) = −2.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℤ; b ≠ 0. Rest der Division mit Abschneiden; bei einem Rest ungleich null hat er das Vorzeichen des Dividenden.
@@ -216,6 +255,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGPOW
 
+$$
+\begin{gathered}
+a^e \\
+2^{64}=18446744073709551616 
+\end{gathered}
+$$
+
 - **Berechnung:** 2⁶⁴ = 18446744073709551616.
 - **Definitionsbereich und Grenzen:** a ∈ ℤ; e ∈ ℤ; 0 ≤ e ≤ 16384.
 
@@ -234,6 +280,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGGCD
+
+$$
+\begin{gathered}
+\gcd(a,b)=\gcd(b,a\bmod b),\quad b>0 \\
+\gcd(48,18)=6 
+\end{gathered}
+$$
 
 - **Berechnung:** gcd(48,18) = gcd(18,12) = gcd(12,6) = 6.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℤ.
@@ -254,6 +307,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGCMP
 
+$$
+\begin{gathered}
+\operatorname{cmp}(a,b)=\operatorname{sgn}(a-b) \\
+\operatorname{cmp}(10,20)=-1 
+\end{gathered}
+$$
+
 - **Berechnung:** 10 < 20 ⇒ −1.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℤ. Ergebnis −1, 0 oder 1 entsprechend der Reihenfolge der Werte.
 
@@ -272,6 +332,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGFACT
+
+$$
+\begin{gathered}
+n!=\prod_{k=1}^n k \\
+30!=265252859812191058636308480000000 
+\end{gathered}
+$$
 
 - **Berechnung:** 30! = ∏ₖ₌₁³⁰ k = 265252859812191058636308480000000.
 - **Definitionsbereich und Grenzen:** 0 ≤ n ≤ 1754 ist darstellbar; 1755! überschreitet die Bitgrenze. Die Eingabeprüfung weist n außerhalb von 0…2000 zurück.
@@ -292,6 +359,10 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGRAT
 
+$$
+0.125=\frac{125}{1000}=\frac18
+$$
+
 - **Berechnung:** 0.125 = 125/1000 = 1/8.
 - **Definitionsbereich und Grenzen:** Text einer dezimalen Ganzzahl, endlichen Dezimalzahl oder eines Bruchs mit optionalem Vorzeichen und Dezimalpunkt '.'; Nenner ungleich null.
 
@@ -310,6 +381,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATFROM
+
+$$
+\begin{gathered}
+\frac{a}{b},\ b\ne0 \\
+\frac6{-8}=-\frac34 
+\end{gathered}
+$$
 
 - **Berechnung:** 6/(−8) = −3/4.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℤ; b ≠ 0.
@@ -330,6 +408,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATADD
 
+$$
+\begin{gathered}
+\frac ab+\frac cd=\frac{ad+bc}{bd} \\
+\frac13+\frac16=\frac12 
+\end{gathered}
+$$
+
 - **Berechnung:** 1/3 + 1/6 = 3/6 = 1/2.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℚ.
 
@@ -348,6 +433,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATSUB
+
+$$
+\begin{gathered}
+\frac ab-\frac cd=\frac{ad-bc}{bd} \\
+\frac56-\frac14=\frac7{12} 
+\end{gathered}
+$$
 
 - **Berechnung:** 5/6 − 1/4 = (10−3)/12 = 7/12.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℚ.
@@ -368,6 +460,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATMUL
 
+$$
+\begin{gathered}
+\frac ab\frac cd=\frac{ac}{bd} \\
+\frac23\cdot\frac9{10}=\frac35 
+\end{gathered}
+$$
+
 - **Berechnung:** (2/3)·(9/10) = 18/30 = 3/5.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℚ.
 
@@ -386,6 +485,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATDIV
+
+$$
+\begin{gathered}
+\frac ab\div\frac cd=\frac{ad}{bc} \\
+\frac34\div\frac25=\frac{15}8 
+\end{gathered}
+$$
 
 - **Berechnung:** (3/4)/(2/5) = (3/4)·(5/2) = 15/8.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℚ; b ≠ 0.
@@ -406,6 +512,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATCMP
 
+$$
+\begin{gathered}
+\operatorname{cmp}(a/b,c/d)=\operatorname{sgn}(ad-bc),\quad b,d>0 \\
+\operatorname{cmp}(2/3,3/4)=-1 
+\end{gathered}
+$$
+
 - **Berechnung:** 2·4 = 8 < 9 = 3·3 ⇒ −1.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℚ. Ergebnis −1, 0 oder 1 entsprechend der Reihenfolge der Werte.
 
@@ -424,6 +537,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGDECIMAL
+
+$$
+\begin{gathered}
+q_d(x)=10^{-d}\operatorname{round}_{\mathrm{even}}(10^d x) \\
+ q_2(1/8)=0.12 
+\end{gathered}
+$$
 
 - **Berechnung:** 1/8 = 0.125 → 0.12.
 - **Definitionsbereich und Grenzen:** x ∈ ℚ; d ∈ ℤ. 0 ≤ d ≤ 4096 Dezimalstellen; bei Gleichstand wird auf die nächstgelegene gerade letzte Ziffer gerundet, hier 2.
@@ -444,6 +564,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_RATNUM
 
+$$
+\begin{gathered}
+x=\frac pq,\quad q>0,\ \gcd(|p|,q)=1 \\
+-\frac68=-\frac34\Rightarrow p=-3 
+\end{gathered}
+$$
+
 - **Berechnung:** −6/8 = −3/4 ⇒ −3.
 - **Definitionsbereich und Grenzen:** x ∈ ℚ.
 
@@ -462,6 +589,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_RATDEN
+
+$$
+\begin{gathered}
+x=\frac pq,\quad q>0,\ \gcd(|p|,q)=1 \\
+-\frac68=-\frac34\Rightarrow q=4 
+\end{gathered}
+$$
 
 - **Berechnung:** −6/8 = −3/4 ⇒ 4.
 - **Definitionsbereich und Grenzen:** x ∈ ℚ.
@@ -482,6 +616,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGFIBONACCI
 
+$$
+\begin{gathered}
+F_0=0,\ F_1=1,\ F_n=F_{n-1}+F_{n-2} \\
+ F_{10}=55 
+\end{gathered}
+$$
+
 - **Berechnung:** F₀=0, F₁=1, Fₙ=Fₙ₋₁+Fₙ₋₂ ⇒ F₁₀=55.
 - **Definitionsbereich und Grenzen:** n ∈ ℤ; 0 ≤ n ≤ 23601.
 
@@ -500,6 +641,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGLCM
+
+$$
+\begin{gathered}
+\operatorname{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)},\ ab\ne0 \\
+\operatorname{lcm}(12,18)=36 
+\end{gathered}
+$$
 
 - **Berechnung:** lcm(12,18) = |12·18|/gcd(12,18) = 36.
 - **Definitionsbereich und Grenzen:** a,b ∈ ℤ. Ist eines der Argumente null, ist das Ergebnis 0; andernfalls ist das kleinste gemeinsame Vielfache nicht negativ.
@@ -520,6 +668,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGISPRIME
 
+$$
+\begin{gathered}
+\sqrt{97}<10,\quad97\bmod2=1,\ 97\bmod3=1,\ 97\bmod5=2,\ 97\bmod7=6 \\
+97\in\mathbb P 
+\end{gathered}
+$$
+
 - **Berechnung:** √97 < 10; 97 mod 2 = 1, mod 3 = 1, mod 5 = 2, mod 7 = 6 ⇒ 2.
 - **Definitionsbereich und Grenzen:** n ∈ ℤ. Für n ≤ 1 ist das Ergebnis 0; 2 bedeutet nachweislich prim, 1 wahrscheinlich prim.
 
@@ -538,6 +693,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGNEXTPRIME
+
+$$
+\begin{gathered}
+p(n)=\min\{p\in\mathbb P:p>n\} \\
+ p(13)=17 
+\end{gathered}
+$$
 
 - **Berechnung:** 13 < 14 < 15 < 16 < 17; 14=2·7, 15=3·5, 16=2⁴; 17.
 - **Definitionsbereich und Grenzen:** n ∈ ℤ. Der nächste Primzahlkandidat ist strikt größer als n; für n < 2 ist das Ergebnis 2. Bei großen Werten gilt der obige Hinweis zur Gewissheit.
@@ -558,6 +720,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGMODPOW
 
+$$
+\begin{gathered}
+r=a^e\bmod m,\quad0\le r<m \\
+2^{10}\bmod1000=24 
+\end{gathered}
+$$
+
 - **Berechnung:** 2¹⁰ mod 1000 = 1024 mod 1000 = 24.
 - **Definitionsbereich und Grenzen:** a,e,m ∈ ℤ; e ≥ 0; m > 0.
 
@@ -576,6 +745,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGMODINV
+
+$$
+\begin{gathered}
+ar\equiv1\pmod m,\quad1\le r<m \\
+3\cdot4\equiv1\pmod{11} 
+\end{gathered}
+$$
 
 - **Berechnung:** 3·4 = 12 ≡ 1 (mod 11).
 - **Definitionsbereich und Grenzen:** a,m ∈ ℤ; m > 1; gcd(a,m)=1.
@@ -596,6 +772,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGSQRT
 
+$$
+\begin{gathered}
+r=\lfloor\sqrt n\rfloor \\
+\lfloor\sqrt{10}\rfloor=3 
+\end{gathered}
+$$
+
 - **Berechnung:** 3² ≤ 10 < 4² ⇒ ⌊√10⌋ = 3.
 - **Definitionsbereich und Grenzen:** n ∈ ℤ; n ≥ 0.
 
@@ -614,6 +797,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGCOMBINATION
+
+$$
+\begin{gathered}
+\binom nk=\frac{n!}{k!(n-k)!} \\
+\binom{10}{3}=120 
+\end{gathered}
+$$
 
 - **Berechnung:** C(10,3) = 10!/(3!·7!) = 120.
 - **Definitionsbereich und Grenzen:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
@@ -634,6 +824,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BIGPERMUTATION
 
+$$
+\begin{gathered}
+P(n,k)=\frac{n!}{(n-k)!} \\
+ P(10,3)=720 
+\end{gathered}
+$$
+
 - **Berechnung:** P(10,3) = 10!/7! = 10·9·8 = 720.
 - **Definitionsbereich und Grenzen:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
 
@@ -652,6 +849,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BIGCATALAN
+
+$$
+\begin{gathered}
+C_n=\frac1{n+1}\binom{2n}{n} \\
+ C_4=14 
+\end{gathered}
+$$
 
 - **Berechnung:** C₄ = (1/5)·C(8,4) = 70/5 = 14.
 - **Definitionsbereich und Grenzen:** n ∈ ℤ; 0 ≤ n ≤ 8202.

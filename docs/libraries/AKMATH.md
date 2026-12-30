@@ -216,6 +216,13 @@ Os exemplos a seguir abrangem todas as funções da AKMATH, inclusive os aliases
 
 ### Fcc_SQRT
 
+$$
+\begin{gathered}
+\sqrt{x}=y,\quad y\ge0,\ y^2=x \\
+ \sqrt{16}=4 
+\end{gathered}
+$$
+
 - **Cálculo:** √16 = 4.
 - **Domínio:** x ≥ 0.
 
@@ -235,6 +242,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_SIN
+
+$$
+\begin{gathered}
+\sin\theta=\frac yr,\quad x^2+y^2=r^2 \\
+ \sin(\pi/6)=\frac12 
+\end{gathered}
+$$
 
 - **Cálculo:** sin(π/6) = 1/2.
 - **Domínio:** x ∈ ℝ.
@@ -256,6 +270,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_COS
 
+$$
+\begin{gathered}
+\cos\theta=\frac xr,\quad x^2+y^2=r^2 \\
+ \cos(\pi/3)=\frac12 
+\end{gathered}
+$$
+
 - **Cálculo:** cos(π/3) = 1/2.
 - **Domínio:** x ∈ ℝ.
 
@@ -275,6 +296,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_TAN
+
+$$
+\begin{gathered}
+\tan x=\frac{\sin x}{\cos x} \\
+ \tan(\pi/4)=1 
+\end{gathered}
+$$
 
 - **Cálculo:** tan(π/4) = 1.
 - **Domínio:** x ∉ {π/2 + kπ}.
@@ -296,6 +324,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_LN
 
+$$
+\begin{gathered}
+\ln x=y\Longleftrightarrow e^y=x \\
+ \ln 10\approx2.302585 
+\end{gathered}
+$$
+
 - **Cálculo:** ln(10).
 - **Domínio:** x > 0.
 
@@ -315,6 +350,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_LOG
+
+$$
+\begin{gathered}
+\log_{10}x=y\Longleftrightarrow 10^y=x \\
+ \log_{10}1000=3 
+\end{gathered}
+$$
 
 - **Cálculo:** log₁₀(1000) = 3.
 - **Domínio:** x > 0.
@@ -336,6 +378,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_LOG10
 
+$$
+\begin{gathered}
+\log_{10}x=y\Longleftrightarrow 10^y=x \\
+ \log_{10}1000=3 
+\end{gathered}
+$$
+
 - **Cálculo:** log₁₀(1000) = 3.
 - **Domínio:** x > 0.
 
@@ -355,6 +404,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_EXP
+
+$$
+\begin{gathered}
+\exp(x)=e^x \\
+ \exp(1)=e 
+\end{gathered}
+$$
 
 - **Cálculo:** e¹ = e.
 - **Domínio:** x ∈ ℝ.
@@ -376,6 +432,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ABS
 
+$$
+\begin{gathered}
+|x|=\begin{cases}x&x\ge0\\-x&x<0\end{cases} \\
+ |-7|=7 
+\end{gathered}
+$$
+
 - **Cálculo:** abs(−7) = 7.
 - **Domínio:** x ∈ ℝ.
 
@@ -394,6 +457,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_POW
+
+$$
+\begin{gathered}
+f(x,y)=x^y \\
+ 2^{10}=1024 
+\end{gathered}
+$$
 
 - **Cálculo:** 2¹⁰ = 1024.
 - **Domínio:** x > 0; y ∈ ℝ.
@@ -415,6 +485,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_FLOOR
 
+$$
+\begin{gathered}
+\lfloor x\rfloor=\max\{k\in\mathbb Z:k\le x\} \\
+ \lfloor-2.25\rfloor=-3 
+\end{gathered}
+$$
+
 - **Cálculo:** ⌊−2.25⌋ = −3.
 - **Domínio:** x ∈ ℝ.
 
@@ -434,6 +511,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_CEIL
+
+$$
+\begin{gathered}
+\lceil x\rceil=\min\{k\in\mathbb Z:k\ge x\} \\
+ \lceil-2.25\rceil=-2 
+\end{gathered}
+$$
 
 - **Cálculo:** ⌈−2.25⌉ = −2.
 - **Domínio:** x ∈ ℝ.
@@ -455,6 +539,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ISFINITE
 
+$$
+\begin{gathered}
+\operatorname{isfinite}(x)=\mathbf1_{\mathbb R}(x) \\
+\operatorname{isfinite}(1)=1 
+\end{gathered}
+$$
+
 - **Cálculo:** 1 ∈ ℝ.
 - **Domínio:** x ∈ Double.
 
@@ -474,6 +565,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ISNAN
 
+$$
+\begin{gathered}
+\operatorname{isnan}(x)=\mathbf1_{\{\mathrm{NaN}\}}(x) \\
+\operatorname{isnan}(1)=0 
+\end{gathered}
+$$
+
 - **Cálculo:** 1 ≠ NaN.
 - **Domínio:** x ∈ Double.
 
@@ -492,6 +590,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_ROUND
+
+$$
+\begin{gathered}
+q_d(x)=10^{-d}\operatorname{round}_{\mathrm{even}}(10^d x) \\
+ q_2(2.375)=2.38 
+\end{gathered}
+$$
 
 - **Cálculo:** 2.375 → 2.38.
 - **Domínio:** x ∈ ℝ.
@@ -513,6 +618,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ASIN
 
+$$
+\begin{gathered}
+\sin y=x,\quad -\pi/2\le y\le\pi/2 \\
+ \arcsin(1/2)=\pi/6 
+\end{gathered}
+$$
+
 - **Cálculo:** arcsin(1/2) = π/6.
 - **Domínio:** −1 ≤ x ≤ 1.
 
@@ -532,6 +644,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_ACOS
+
+$$
+\begin{gathered}
+\cos y=x,\quad 0\le y\le\pi \\
+ \arccos(1/2)=\pi/3 
+\end{gathered}
+$$
 
 - **Cálculo:** arccos(1/2) = π/3.
 - **Domínio:** −1 ≤ x ≤ 1.
@@ -553,6 +672,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ATAN
 
+$$
+\begin{gathered}
+\tan y=x,\quad -\pi/2<y<\pi/2 \\
+ \arctan(1)=\pi/4 
+\end{gathered}
+$$
+
 - **Cálculo:** arctan(1) = π/4.
 - **Domínio:** x ∈ ℝ.
 
@@ -572,6 +698,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_ATAN2
+
+$$
+\begin{gathered}
+\theta=\arg(x+iy) \\
+ \operatorname{atan2}(1,-1)=3\pi/4 
+\end{gathered}
+$$
 
 - **Cálculo:** arg(−1+i) = 3π/4.
 - **Domínio:** (x,y) ≠ (0,0).
@@ -593,6 +726,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_CBRT
 
+$$
+\begin{gathered}
+y=\sqrt[3]{x}\Longleftrightarrow y^3=x \\
+ \sqrt[3]{-8}=-2 
+\end{gathered}
+$$
+
 - **Cálculo:** ∛(−8) = −2.
 - **Domínio:** x ∈ ℝ.
 
@@ -612,6 +752,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_NROOT
+
+$$
+\begin{gathered}
+y=\sqrt[n]{x},\quad y^n=x \\
+ \sqrt[5]{-32}=-2 
+\end{gathered}
+$$
 
 - **Cálculo:** ⁵√(−32) = −2.
 - **Domínio:** n ≥ 1; x ≥ 0 ∨ n ≡ 1 (mod 2).
@@ -633,6 +780,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_LOG2
 
+$$
+\begin{gathered}
+\log_2x=y\Longleftrightarrow 2^y=x \\
+ \log_2 32=5 
+\end{gathered}
+$$
+
 - **Cálculo:** log₂(32) = 5.
 - **Domínio:** x > 0.
 
@@ -652,6 +806,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_LOGBASE
+
+$$
+\begin{gathered}
+\log_b x=\frac{\ln x}{\ln b} \\
+ \log_3 81=\frac{\ln81}{\ln3}=4 
+\end{gathered}
+$$
 
 - **Cálculo:** log₃(81) = 4.
 - **Domínio:** x > 0; b > 0; b ≠ 1.
@@ -673,6 +834,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_LOG1P
 
+$$
+\begin{gathered}
+f(x)=\ln(1+x) \\
+ f(0.5)=\ln(1.5) 
+\end{gathered}
+$$
+
 - **Cálculo:** ln(1+1/2) = ln(1.5).
 - **Domínio:** x > −1.
 
@@ -692,6 +860,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_EXPM1
+
+$$
+\begin{gathered}
+f(x)=e^x-1 \\
+ f(1)=e-1 
+\end{gathered}
+$$
 
 - **Cálculo:** e¹−1.
 - **Domínio:** x ∈ ℝ.
@@ -713,6 +888,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_SIGN
 
+$$
+\begin{gathered}
+\operatorname{sgn}(x)=\begin{cases}-1&x<0\\0&x=0\\1&x>0\end{cases} \\
+ \operatorname{sgn}(-3)=-1 
+\end{gathered}
+$$
+
 - **Cálculo:** sgn(−3) = −1.
 - **Domínio:** x ∈ ℝ.
 
@@ -731,6 +913,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_TRUNC
+
+$$
+\begin{gathered}
+\operatorname{trunc}(x)=\operatorname{sgn}(x)\lfloor|x|\rfloor \\
+ \operatorname{trunc}(-2.75)=-2 
+\end{gathered}
+$$
 
 - **Cálculo:** trunc(−2.75) = −2.
 - **Domínio:** x ∈ ℝ.
@@ -752,6 +941,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_FRAC
 
+$$
+\begin{gathered}
+f(x)=x-\operatorname{trunc}(x) \\
+ -2.75-(-2)=-0.75 
+\end{gathered}
+$$
+
 - **Cálculo:** −2.75 − (−2) = −0.75.
 - **Domínio:** x ∈ ℝ.
 
@@ -772,6 +968,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_HYPOT
 
+$$
+\begin{gathered}
+h=\sqrt{a^2+b^2} \\
+ \sqrt{3^2+4^2}=5 
+\end{gathered}
+$$
+
 - **Cálculo:** √(3²+4²) = 5.
 - **Domínio:** a,b ∈ ℝ.
 
@@ -791,6 +994,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_ISINF
+
+$$
+\begin{gathered}
+\operatorname{isinf}(x)=(x=+\infty)\lor(x=-\infty) \\
+\operatorname{isinf}(1)=\mathrm{false} 
+\end{gathered}
+$$
 
 - **Cálculo:** 1 ≠ ±∞.
 - **Domínio:** x ∈ Double.
@@ -815,6 +1025,13 @@ FALSE
 
 ### Fcc_SINH
 
+$$
+\begin{gathered}
+\sinh x=\frac{e^x-e^{-x}}2 \\
+\sinh1=\frac{e-e^{-1}}2 
+\end{gathered}
+$$
+
 - **Cálculo:** (e−1/e)/2.
 - **Domínio:** x ∈ ℝ.
 
@@ -834,6 +1051,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_COSH
+
+$$
+\begin{gathered}
+\cosh x=\frac{e^x+e^{-x}}2 \\
+\cosh1=\frac{e+e^{-1}}2 
+\end{gathered}
+$$
 
 - **Cálculo:** (e+1/e)/2.
 - **Domínio:** x ∈ ℝ.
@@ -855,6 +1079,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_TANH
 
+$$
+\begin{gathered}
+\tanh x=\frac{e^x-e^{-x}}{e^x+e^{-x}} \\
+\tanh1=\frac{e-e^{-1}}{e+e^{-1}} 
+\end{gathered}
+$$
+
 - **Cálculo:** (e−1/e)/(e+1/e).
 - **Domínio:** x ∈ ℝ.
 
@@ -874,6 +1105,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_ASINH
+
+$$
+\begin{gathered}
+\operatorname{arsinh}x=\ln(x+\sqrt{x^2+1}) \\
+\operatorname{arsinh}1=\ln(1+\sqrt2) 
+\end{gathered}
+$$
 
 - **Cálculo:** ln(1+√2).
 - **Domínio:** x ∈ ℝ.
@@ -895,6 +1133,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ACOSH
 
+$$
+\begin{gathered}
+\operatorname{arcosh}x=\ln(x+\sqrt{x^2-1}) \\
+\operatorname{arcosh}2=\ln(2+\sqrt3) 
+\end{gathered}
+$$
+
 - **Cálculo:** ln(2+√3).
 - **Domínio:** x ≥ 1.
 
@@ -915,6 +1160,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ATANH
 
+$$
+\begin{gathered}
+\operatorname{artanh}x=\frac12\ln\frac{1+x}{1-x} \\
+\operatorname{artanh}(1/2)=\frac{\ln3}2 
+\end{gathered}
+$$
+
 - **Cálculo:** ln(3)/2.
 - **Domínio:** −1 &lt; x &lt; 1.
 
@@ -934,6 +1186,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_ISPRIME
+
+$$
+\begin{gathered}
+n\in\mathbb P\Longleftrightarrow n>1\land\{d\in\mathbb N:d\mid n\}=\{1,n\} \\
+17\in\mathbb P 
+\end{gathered}
+$$
 
 - **Cálculo:** 17: {1,17}.
 - **Domínio:** n ∈ Int.
@@ -957,6 +1216,13 @@ TRUE
 ```
 
 ### Fcc_PRIMES
+
+$$
+\begin{gathered}
+P(a,b)=\{p\in\mathbb P:a\le p\le b\} \\
+ P(2,10)=\{2,3,5,7\} 
+\end{gathered}
+$$
 
 - **Cálculo:** {2,3,5,7}.
 - **Domínio:** a ≤ b; b−a+1 ≤ 10⁷.
@@ -986,6 +1252,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_NEXTPRIME
 
+$$
+\begin{gathered}
+p(n)=\min\{p\in\mathbb P:p>n\} \\
+ p(17)=19 
+\end{gathered}
+$$
+
 - **Cálculo:** 19 > 17; 19 ∈ ℙ; 18 ∉ ℙ.
 - **Domínio:** n ∈ Int.
 
@@ -1004,6 +1277,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_GCD
+
+$$
+\begin{gathered}
+\gcd(a,b)=\max\{d\in\mathbb N:d\mid a,\ d\mid b\},\ (a,b)\ne(0,0) \\
+ \gcd(18,24)=6 
+\end{gathered}
+$$
 
 - **Cálculo:** gcd(18,24) = 6.
 - **Domínio:** a,b ∈ Int.
@@ -1024,6 +1304,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_LCM
 
+$$
+\begin{gathered}
+\operatorname{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)},\ ab\ne0 \\
+\operatorname{lcm}(18,24)=72 
+\end{gathered}
+$$
+
 - **Cálculo:** lcm(18,24) = 72.
 - **Domínio:** a,b ∈ Int.
 
@@ -1042,6 +1329,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_DIVISORS
+
+$$
+\begin{gathered}
+D(n)=\{d\in\mathbb N_{>0}:d\mid n\} \\
+ D(12)=\{1,2,3,4,6,12\} 
+\end{gathered}
+$$
 
 - **Cálculo:** {1,2,3,4,6,12}.
 - **Domínio:** n > 0.
@@ -1073,6 +1367,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_PRIMEFACTORS
 
+$$
+\begin{gathered}
+n=\prod_{j=1}^{k}p_j,\quad p_j\in\mathbb P \\
+60=2^2\cdot3\cdot5 
+\end{gathered}
+$$
+
 - **Cálculo:** 60 = 2·2·3·5.
 - **Domínio:** n > 0.
 
@@ -1101,6 +1402,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_TOTIENT
 
+$$
+\begin{gathered}
+\varphi(n)=|\{k:1\le k\le n,\ \gcd(k,n)=1\}| \\
+\varphi(12)=4 
+\end{gathered}
+$$
+
 - **Cálculo:** φ(12) = #{1,5,7,11} = 4.
 - **Domínio:** n > 0.
 
@@ -1119,6 +1427,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_ISEVEN
+
+$$
+\begin{gathered}
+n\equiv0\pmod2 \\
+8=2\cdot4 
+\end{gathered}
+$$
 
 - **Cálculo:** 8 = 2·4.
 - **Domínio:** n ∈ Int.
@@ -1143,6 +1458,13 @@ TRUE
 
 ### Fcc_ISODD
 
+$$
+\begin{gathered}
+n\equiv1\pmod2 \\
+7=2\cdot3+1 
+\end{gathered}
+$$
+
 - **Cálculo:** 7 = 2·3+1.
 - **Domínio:** n ∈ Int.
 
@@ -1165,6 +1487,13 @@ TRUE
 ```
 
 ### Fcc_ISPERFECT
+
+$$
+\begin{gathered}
+n=\sum_{\substack{d\mid n\\1\le d<n}}d \\
+28=1+2+4+7+14 
+\end{gathered}
+$$
 
 - **Cálculo:** 28 = 1+2+4+7+14.
 - **Domínio:** n ∈ Int.
@@ -1189,6 +1518,13 @@ TRUE
 
 ### Fcc_ISPERFECTSQUARE
 
+$$
+\begin{gathered}
+\exists k\in\mathbb Z:\ n=k^2 \\
+49=7^2 
+\end{gathered}
+$$
+
 - **Cálculo:** 49 = 7².
 - **Domínio:** n ∈ Int.
 
@@ -1212,6 +1548,13 @@ TRUE
 
 ### Fcc_MODPOW
 
+$$
+\begin{gathered}
+r=a^e\bmod m,\quad0\le r<m \\
+2^{10}\bmod7=2 
+\end{gathered}
+$$
+
 - **Cálculo:** 1024 mod 7 = 2.
 - **Domínio:** e ≥ 0; m > 0.
 
@@ -1230,6 +1573,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_MODINV
+
+$$
+\begin{gathered}
+ar\equiv1\pmod m,\quad1\le r<m \\
+3\cdot4\equiv1\pmod{11} 
+\end{gathered}
+$$
 
 - **Cálculo:** 3·4 ≡ 1 (mod 11).
 - **Domínio:** m > 1; gcd(n,m) = 1.
@@ -1250,6 +1600,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ISQRT
 
+$$
+\begin{gathered}
+r=\lfloor\sqrt n\rfloor \\
+\lfloor\sqrt{20}\rfloor=4 
+\end{gathered}
+$$
+
 - **Cálculo:** ⌊√20⌋ = 4.
 - **Domínio:** n ≥ 0.
 
@@ -1269,6 +1626,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_FIBONACCI
 
+$$
+\begin{gathered}
+F_0=0,\ F_1=1,\ F_n=F_{n-1}+F_{n-2} \\
+ F_7=13 
+\end{gathered}
+$$
+
 - **Cálculo:** F₇ = 8+5 = 13.
 - **Domínio:** 0 ≤ n ≤ 92.
 
@@ -1287,6 +1651,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_FIBONACCI_RANGE
+
+$$
+\begin{gathered}
+(F_k)_{k\ge0,\ a\le F_k\le b} \\
+ (F_1,F_2,F_3,F_4,F_5)=(1,1,2,3,5) 
+\end{gathered}
+$$
 
 - **Cálculo:** (F₁,F₂,F₃,F₄,F₅) = (1,1,2,3,5).
 - **Domínio:** a ≤ b.
@@ -1317,6 +1688,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_FIBONACCI_TERMS
 
+$$
+\begin{gathered}
+(F_a,\ldots,F_b) \\
+(F_2,F_3,F_4,F_5)=(1,2,3,5) 
+\end{gathered}
+$$
+
 - **Cálculo:** (F₂,F₃,F₄,F₅) = (1,2,3,5).
 - **Domínio:** 0 ≤ a ≤ b ≤ 92.
 
@@ -1345,6 +1723,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ISFIBONACCI
 
+$$
+\begin{gathered}
+\exists k\ge0:\ n=F_k \\
+13=F_7 
+\end{gathered}
+$$
+
 - **Cálculo:** 13 = F₇.
 - **Domínio:** n ∈ Int.
 
@@ -1368,6 +1753,13 @@ TRUE
 
 ### Fcc_LUCAS
 
+$$
+\begin{gathered}
+L_0=2,\ L_1=1,\ L_n=L_{n-1}+L_{n-2} \\
+ L_5=11 
+\end{gathered}
+$$
+
 - **Cálculo:** L₅ = 7+4 = 11.
 - **Domínio:** 0 ≤ n ≤ 90.
 
@@ -1386,6 +1778,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_TRIBONACCI
+
+$$
+\begin{gathered}
+T_0=T_1=0,\ T_2=1,\ T_n=T_{n-1}+T_{n-2}+T_{n-3} \\
+ T_5=4 
+\end{gathered}
+$$
 
 - **Cálculo:** T₅ = 2+1+1 = 4.
 - **Domínio:** 0 ≤ n ≤ 74.
@@ -1406,6 +1805,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_CATALAN
 
+$$
+\begin{gathered}
+C_n=\frac1{n+1}\binom{2n}{n} \\
+ C_4=\frac15\binom84=14 
+\end{gathered}
+$$
+
 - **Cálculo:** C₄ = (8!/(4!·4!))/5 = 14.
 - **Domínio:** 0 ≤ n ≤ 35.
 
@@ -1424,6 +1830,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BELL
+
+$$
+\begin{gathered}
+B_n=\sum_{k=0}^n\left\{\begin{matrix}n\\k\end{matrix}\right\} \\
+ B_3=1+3+1=5 
+\end{gathered}
+$$
 
 - **Cálculo:** B₃ = 1+3+1 = 5.
 - **Domínio:** 0 ≤ n ≤ 25.
@@ -1444,6 +1857,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_PELL
 
+$$
+\begin{gathered}
+P_0=0,\ P_1=1,\ P_n=2P_{n-1}+P_{n-2} \\
+ P_5=29 
+\end{gathered}
+$$
+
 - **Cálculo:** P₅ = 2·12+5 = 29.
 - **Domínio:** 0 ≤ n ≤ 50.
 
@@ -1463,6 +1883,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_TRIANGULAR
 
+$$
+\begin{gathered}
+S_n=\sum_{k=1}^n k=\frac{n(n+1)}2 \\
+ S_6=21 
+\end{gathered}
+$$
+
 - **Cálculo:** 6·7/2 = 21.
 - **Domínio:** 0 ≤ n ≤ 4294967295.
 
@@ -1481,6 +1908,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_HARMONIC
+
+$$
+\begin{gathered}
+H_n=\sum_{k=1}^n\frac1k \\
+ H_4=\frac{25}{12} 
+\end{gathered}
+$$
 
 - **Cálculo:** 1+1/2+1/3+1/4 = 25/12.
 - **Domínio:** n ≥ 0.
@@ -1502,6 +1936,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_GAMMA
 
+$$
+\begin{gathered}
+\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}\,dt,\quad x>0 \\
+\Gamma(5)=4!=24 
+\end{gathered}
+$$
+
 - **Cálculo:** Γ(5) = 4! = 24.
 - **Domínio:** x ∉ {0,−1,−2,…}.
 
@@ -1521,6 +1962,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_LGAMMA
+
+$$
+\begin{gathered}
+f(x)=\ln|\Gamma(x)| \\
+ f(5)=\ln24 
+\end{gathered}
+$$
 
 - **Cálculo:** ln(abs(Γ(5))) = ln(24).
 - **Domínio:** x ∉ {0,−1,−2,…}.
@@ -1542,6 +1990,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BETA
 
+$$
+\begin{gathered}
+B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)} \\
+ B(2,3)=\frac{1!\,2!}{4!}=\frac1{12} 
+\end{gathered}
+$$
+
 - **Cálculo:** B(2,3) = 1!·2!/4! = 1/12.
 - **Domínio:** x,y > 0.
 
@@ -1561,6 +2016,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_ERF
+
+$$
+\begin{gathered}
+\operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^x e^{-t^2}\,dt \\
+\operatorname{erf}(1)\approx0.842701 
+\end{gathered}
+$$
 
 - **Cálculo:** (2/√π) ∫₀¹ exp(−t²) dt.
 - **Domínio:** x ∈ ℝ.
@@ -1582,6 +2044,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ERFC
 
+$$
+\begin{gathered}
+\operatorname{erfc}(x)=1-\operatorname{erf}(x) \\
+\operatorname{erfc}(1)\approx0.157299 
+\end{gathered}
+$$
+
 - **Cálculo:** 1−erf(1).
 - **Domínio:** x ∈ ℝ.
 
@@ -1601,6 +2070,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_BESSELJ
+
+$$
+\begin{gathered}
+J_n(x)=\sum_{k=0}^{\infty}\frac{(-1)^k}{k!(n+k)!}\left(\frac x2\right)^{2k+n} \\
+ J_0(0)=1 
+\end{gathered}
+$$
 
 - **Cálculo:** J₀(0) = 1.
 - **Domínio:** 0 ≤ n ≤ 10⁶; x ∈ ℝ.
@@ -1622,6 +2098,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_BESSELY
 
+$$
+\begin{gathered}
+Y_n(x)=\lim_{\nu\to n}\frac{J_\nu(x)\cos(\pi\nu)-J_{-\nu}(x)}{\sin(\pi\nu)} \\
+ Y_0(1)\approx0.088256964 
+\end{gathered}
+$$
+
 - **Cálculo:** Y₀(1) ≈ 0.088256964.
 - **Domínio:** 0 ≤ n ≤ 10⁶; x > 0.
 
@@ -1642,6 +2125,13 @@ Int Fcc_MAIN() ::
 
 ### Fcc_ZETA
 
+$$
+\begin{gathered}
+\zeta(s)=\sum_{n=1}^{\infty}n^{-s},\quad s>1 \\
+\zeta(2)=\frac{\pi^2}{6} 
+\end{gathered}
+$$
+
 - **Cálculo:** ζ(2) = π²/6.
 - **Domínio:** x > 1.
 
@@ -1661,6 +2151,13 @@ Int Fcc_MAIN() ::
 ```
 
 ### Fcc_LAMBERTW
+
+$$
+\begin{gathered}
+W_0(x)e^{W_0(x)}=x,\quad W_0(x)\ge-1 \\
+ W_0(0)=0 
+\end{gathered}
+$$
 
 - **Cálculo:** W₀(0) = 0; 0·exp(0) = 0.
 - **Domínio:** x ≥ −1/e.

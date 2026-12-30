@@ -1,5 +1,7 @@
 # akdLang for Visual Studio Code
 
+[🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
+
 Syntax highlighting, snippets, completion, signature help, hover documentation, go to definition, live diagnostics with quick fixes, and debugging with breakpoints, stepping and local variables, for `.akdl` files.
 
 Install the VSIX matching the compiler release (alpha.2 uses extension 0.9.102). See the [official repository and installation documentation](https://github.com/akdLang/akdlang/blob/main/docs/en/install.md).

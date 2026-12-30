@@ -11,10 +11,10 @@ Linux x86-64 向けの **Academic Knowledge Development Language (SE)** です�
 [クラスとインスタンスコールバック](objects.md)
 
 - [インストール](install.md)：テスト済みリリース候補パッケージ、ソースからのビルド、クリーンな環境での検証
-- [Alpha.2 リリース候補のリリースノート（ポルトガル語）](../RELEASE-1.0.0-alpha.2.md)
+- [Alpha.2 リリース候補のリリースノート](../RELEASE-1.0.0-alpha.2.ja-JP.md)
 - [はじめの一歩](first-steps.md)：最初のプログラム、関数、ベクトルと行列
 - [言語リファレンス](language.md)：型、演算子、制御フロー、モジュール、構造体とメモリ
-- [サンプル（原文）](../../examples/README.md) と [9 種類のアプリケーション（原文）](../../applications/README.md)
+- [サンプル](../../examples/README.ja-JP.md) と [9 種類のアプリケーション](../../applications/README.ja-JP.md)
 
 ## リファレンスとツール
 
@@ -22,8 +22,8 @@ Linux x86-64 向けの **Academic Knowledge Development Language (SE)** です�
 - [標準ライブラリ API](libraries.md)：31 ライブラリ、700 関数
 - [ライブラリの詳細仕様](libraries/README.md)
 - [AKMATH：対数（計算例）](akmath-logarithms.md)
-- [ドキュメント作成基準（英語）](../DOCUMENTATION-STANDARD.md) と [エコシステムのロードマップ（英語）](../ECOSYSTEM.md)
-- [デバッグと VS Code](debugging.md)
+- [ドキュメント作成基準（英語）](../DOCUMENTATION-STANDARD.md) と [エコシステムのロードマップ](../ECOSYSTEM.ja-JP.md)
+- [デバッグと VS Code](debugging.md) · [VS Code 拡張機能ガイド](../../extension/README.ja-JP.md)
 - [エラーとメッセージ](errors.md) と [メッセージの言語](languages.md)
 - [品質とテスト（原文）](../../QA.md)：[AKQUALY](libraries/AKQUALY.md) を含みます
 

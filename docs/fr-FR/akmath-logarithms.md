@@ -33,4 +33,4 @@ Int Fcc_MAIN() ::
 
 Fonctions associées : `Fcc_LOG2` (base 2), `Fcc_LOGBASE` (base choisie) et `Fcc_LOG1P` (logarithme népérien de 1 + x, utile près de zéro).
 
-[🇫🇷 Français](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)
+[🇫🇷 Français](README.md) · [AKMATH — Référence de l’API](libraries.md#akmath) · [AKMATH — Spécification détaillée](libraries/AKMATH.md)

@@ -23,7 +23,7 @@ English is the canonical reference. The user manual, API and diagnostic referenc
 - [Detailed library contracts](libraries/README.md)
 - [AKMATH: logarithms (worked examples)](akmath-logarithms.md)
 - [Documentation standard](../DOCUMENTATION-STANDARD.md) and [ecosystem roadmap](../ECOSYSTEM.md)
-- [Debugging and VS Code](debugging.md)
+- [Debugging and VS Code](debugging.md) · [VS Code extension guide](../../extension/README.md)
 - [Errors and messages](errors.md) and [message languages](languages.md)
 - [Quality and testing](../../QA.md), including [AKQUALY](libraries/AKQUALY.md)
 

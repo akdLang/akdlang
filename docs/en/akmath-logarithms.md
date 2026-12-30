@@ -33,4 +33,4 @@ Int Fcc_MAIN() ::
 
 Related: `Fcc_LOG2` (base 2), `Fcc_LOGBASE` (chosen base), and `Fcc_LOG1P` (natural logarithm of 1 + x, useful near zero).
 
-[🇺🇸 English](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)
+[🇺🇸 English](README.md) · [AKMATH — API reference](libraries.md#akmath) · [AKMATH — Detailed contract](libraries/AKMATH.md)
