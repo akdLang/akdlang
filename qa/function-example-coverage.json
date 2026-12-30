@@ -2772,168 +2772,240 @@
       "name": "Fcc_POLAR2CART",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CART2POLAR",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_SPHERE2CART",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CART2SPHERE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CYL2CART",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CART2CYL",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_ROT2",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_ROTX",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_ROTY",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_ROTZ",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_ROTAXIS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_ROTEULER",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_SCALEMATRIX",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_AFFINE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_TRANSFORM",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_QUATAXIS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_QUATMUL",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_QUATROTATE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52704149177,
+        "commit": "a029b6a9c0f39cf90ab9ba6d6399b88969d308c0"
+      }
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITCONVERT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITCOMPATIBLE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITVALID",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITFACTOR",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITDIMENSION",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKUNIT",
       "name": "Fcc_UNITERR",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKPHYS",
