@@ -53,7 +53,6 @@ auto Compiler::caughtError(size_t at) -> void {
   auto known=vars.find(name);
   const Var v=known!=vars.end()&&known->second.ty==errorType?known->second:declare(name,errorType);
   a.emit({0x48,0x8d,0xbd});a.u32(v.off);rt(AK_CAUGHT);
-  if(tracked){localTags(true,v.off);a.emit({0x31,0xc0,0xb9});a.u32(3);a.emit({0xf3,0xaa});}
  }
 
 auto Compiler::throwing() -> void {

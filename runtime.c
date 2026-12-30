@@ -226,7 +226,7 @@ uint64_t ak_convert(uint64_t x,uint64_t from,uint64_t to){if(from==to)return x; 
 uint64_t ak_binary(uint64_t x,uint64_t y,uint64_t op,uint64_t type){double a=d(x),b=d(y),v=0;switch(op){case 0:v=a+b;break;case 1:v=a-b;break;case 2:v=a*b;break;case 3:v=a/b;break;case 4:v=pow(a,b);break;case 5:return a==b;case 6:return a!=b;case 7:return a<b;case 8:return a<=b;case 9:return a>b;case 10:return a>=b;default:fail("operador invalido");}return bits(type==1?(double)(float)v:v);}
 uint64_t ak_intop(uint64_t ux,uint64_t uy,uint64_t op){int64_t x=(int64_t)ux,y=(int64_t)uy,r=0;int bad=0;switch(op){case 0:bad=__builtin_add_overflow(x,y,&r);break;case 1:bad=__builtin_sub_overflow(x,y,&r);break;case 2:bad=__builtin_mul_overflow(x,y,&r);break;case 3:case 4:if(!y)language_error("divisao Int por zero");if(x==INT64_MIN&&y==-1)language_error("overflow Int");r=op==3?x/y:x%y;break;default:fail("operador Int invalido");}if(bad)language_error("overflow Int");return (uint64_t)r;}
 uint64_t ak_ineg(uint64_t x){return ak_intop(0,x,1);}
-uint64_t ak_iabs(uint64_t x){return (int64_t)x<0?ak_ineg(x):x;}
+uint64_t ak_iabs(uint64_t x){if((int64_t)x==INT64_MIN)fail("overflow Int");return (int64_t)x<0?-x:x;} // of a library
 uint64_t ak_ipow(uint64_t x,uint64_t y){if((int64_t)y<0)language_error("expoente Int negativo; use Double");uint64_t r=1;while(y){if(y&1)r=ak_intop(r,x,2);y>>=1;if(y)x=ak_intop(x,x,2);}return r;}
 uint64_t ak_byte(uint64_t x){
  // The unsigned comparison also rejects every negative signed Int word.
@@ -405,9 +405,13 @@ static uint64_t numerical_return(NumericalFlags saved,uint64_t result){
 // of a clear bit on entry and exit no write to the FP environment is needed.
 // Each invocation owns its return channel. A nested call suspends the
 // parent without merging hardware exceptions into that parent.
-// lost keeps an underflow of the sample whose flag was cleared for a while.
-typedef struct { unsigned char marked, protected, published, lost; } SampleScope;
+typedef struct SampleScope { struct SampleScope*parent; unsigned char marked, protected, published, lost; } SampleScope;
 static _Thread_local SampleScope *sample_scope;
+// An underflow reached the current sample, although its flag may be clear: it
+// was isolated for a while, or came in a marked value, which the generated code
+// tells here when the program has a TRY. A nested sample starts without it, and
+// the one that waits keeps its own in the scope.
+unsigned char ak_lost;
 typedef struct { uint64_t value, marked; } TaggedResult;
 static _Thread_local unsigned char *flux_mark[NUMERICAL_DEPTH];
 
@@ -417,7 +421,7 @@ static _Thread_local unsigned char *flux_mark[NUMERICAL_DEPTH];
 typedef struct { int prior; fexcept_t saved; } OriginScope;
 static void origin_begin(OriginScope *s){
  s->prior=fetestexcept(FE_UNDERFLOW);
- if(s->prior && sample_scope)sample_scope->lost=1;
+ if(s->prior)ak_lost=1;
  if(s->prior && (fegetexceptflag(&s->saved,FE_UNDERFLOW) ||
                  feclearexcept(FE_UNDERFLOW)))
   fail("AKSOLVER: falha ao isolar underflow da operacao");
@@ -443,13 +447,15 @@ static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow,int solver
   if((underflow && fegetexceptflag(&saved,FE_UNDERFLOW)) || feclearexcept(FE_UNDERFLOW))
    fail("AKSOLVER/AKFLUX: falha ao isolar underflow");
  }
- SampleScope *parent=sample_scope, local={0,solver || (parent && parent->protected),0,0};
- if(prior && parent)parent->lost=1;
+ SampleScope *parent=sample_scope, local={parent,0,solver || (parent && parent->protected),0,0};
+ const unsigned char lost=ak_lost|(prior!=0);
+ if(parent)parent->lost=lost;
+ ak_lost=0;
  sample_scope=&local;
  uint64_t line=ak_line;
  uint64_t result=fn(arg);
  ak_line=line;
- sample_scope=parent;
+ sample_scope=parent;ak_lost=lost;
  *marked=local.marked;
  if(!underflow)return result;
  *underflow=fetestexcept(FE_UNDERFLOW);
@@ -471,6 +477,7 @@ static long double numerical_sample(FluxFn fn,double x,int solver,int *pending){
  double y=d(numerical_invoke(fn,bits(x),solver||dest?&underflow:NULL,solver,&marked));
  if(!isfinite(y))fail(solver?"AKSOLVER: amostra nao finita":"AKFLUX: amostra nao finita");
  if(marked || (y==0 && underflow)){
+  ak_lost=1; // a later sample may fail because of it
   if(pending && fpclassify(y)==FP_SUBNORMAL)*pending=1;
   else if(solver)fail("AKSOLVER: underflow na amostra");
   if(dest)*dest=1;
@@ -605,7 +612,7 @@ TaggedResult ak_flux_tagged(FluxFn fn,uint64_t left,uint64_t right,int64_t n,uns
  // Isolate the quadrature kernel too, including its final binary64 cast.
  // Each protected callback restores the flags it saw on entry.
  if(flux_mark[flux_depth-1] && (saved.active & FE_UNDERFLOW)){
-  sample_scope->lost=1;
+  ak_lost=1;
   if(feclearexcept(FE_UNDERFLOW))fail("AKFLUX: falha ao isolar underflow");
  }
  long double result=0;
@@ -1529,10 +1536,9 @@ static _Noreturn void go_back(const char*message,const char*code){
  caught.message=message;caught.code=code;caught.line=ak_line;
  while(flux_depth>c->depth){--flux_depth;flux_mark[flux_depth]=NULL;system_release(flux_depth);}
  library_undo(c);
- // The events of a method do not belong to the sample that called it.
- if(sample_scope!=c->scope)feclearexcept(FE_UNDERFLOW);
- sample_scope=c->scope;
- if(sample_scope && sample_scope->lost)feraiseexcept(FE_UNDERFLOW);
+ // The error may be a consequence of any loss on the way.
+ if(fetestexcept(FE_UNDERFLOW))ak_lost=1;
+ while(sample_scope!=c->scope){sample_scope=sample_scope->parent;if(sample_scope)ak_lost|=sample_scope->lost;}
  ak_try_resume(c);
 }
 static _Noreturn void language_error(const char*s){
@@ -1555,7 +1561,7 @@ _Noreturn void ak_throw(uint64_t message){
 // Nothing is allocated between the error and this call, at the start of CATCH.
 void ak_caught(uint64_t*error){
  // The error may exist only because of a loss that no mark would tell.
- if(sample_scope && sample_scope->protected && fetestexcept(FE_UNDERFLOW))ak_guard();
+ if(sample_scope && sample_scope->protected && ak_lost)ak_guard();
  error[0]=(uintptr_t)caught.message;error[1]=caught.line;error[2]=(uintptr_t)caught.code;
 }
 

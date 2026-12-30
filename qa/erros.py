@@ -168,16 +168,36 @@ def register(case):
           helper='Double Fcc_U(Double $VR_X) :: Double $VR_P=1e-200; TRY :: $VR_P=$VR_P*$VR_P; THROW "x"; ::ETRY CATCH Error $VR_E :: ::ECATCH ret $VR_X-1; ::EFcc\n')
     check(550, 'underflow-depois-de-atravessar', 'Psh >> Fcc_NEWTON("Fcc_U",1,1e-9,50);', error='AKSOLVER: underflow em dependencia numerica', rc=2, header=LIBS,
           helper=BAD+'Double Fcc_U(Double $VR_X) :: Double $VR_P=1e-200; TRY :: $VR_P=$VR_P*$VR_P; $VR_P=Fcc_SIMPSON("Fcc_B",0.0,1.0,4); ::ETRY CATCH Error $VR_E :: ::ECATCH ret $VR_X-1; ::EFcc\n')
-    check(550, 'underflow-do-metodo-nao-conta', 'Psh >> Fcc_NEWTON("Fcc_U",3,1e-9,50);', '1', header=LIBS,
-          helper=BAD+'Double Fcc_W(Double $VR_X) :: Double $VR_P=1e-200; $VR_P=$VR_P*$VR_P; ret $VR_X+Int("z"); ::EFcc\nDouble Fcc_U(Double $VR_X) :: TRY :: Double $VR_P=Fcc_SIMPSON("Fcc_W",0,1,4); ::ETRY CATCH Error $VR_E :: ::ECATCH ret $VR_X-1; ::EFcc\n')
-    check(550, 'underflow-antes-da-biblioteca', 'Psh >> Fcc_NEWTON("Fcc_U",3,1e-9,50);', error='AKSOLVER: underflow em dependencia numerica', rc=2, header=LIBS,
-          helper=BAD+'Double Fcc_U(Double $VR_X) :: Double $VR_P=1e-200; TRY :: $VR_P=$VR_P*$VR_P; $VR_P=Fcc_ODERK4(Fcc_BY,0,1,1,10); ::ETRY CATCH Error $VR_E :: ::ECATCH ret $VR_X-1; ::EFcc\n')
-    # A loss that came from a method inside has a mark, and no event in this sample.
-    LOST = BAD+'Double Fcc_W(Double $VR_X) :: ret 1e-200*1e-200*$VR_X; ::EFcc\n'
-    check(550, 'marca-no-throw', 'Psh >> Fcc_NEWTON("Fcc_U",3,1e-9,50);', error='AKSOLVER: underflow em dependencia numerica', rc=2, header=LIBS,
-          helper=LOST+'Double Fcc_U(Double $VR_X) :: TRY :: THROW Str(Fcc_SIMPSON("Fcc_W",1,2,4)); ::ETRY CATCH Error $VR_E :: ::ECATCH ret $VR_X-1; ::EFcc\n')
-    check(550, 'marca-antiga-da-variavel', 'Psh >> Fcc_NEWTON("Fcc_U",3,1e-9,50);', '1', header=LIBS,
-          helper=LOST+'Double Fcc_U(Double $VR_X) :: Int $VR_I; FOR $VR_I=0; $VR_I<2; $VR_I++ :: TRY :: THROW "x"; ::ETRY CATCH Error $VR_E :: IF $VR_I==0 :: $VR_E.$VR_LINE=Int(Fcc_SIMPSON("Fcc_W",1,2,4)); ::EIF ::ECATCH ::EFOR ret $VR_X-1+$VR_E.$VR_LINE*0; ::EFcc\n')
+    # A loss from a method inside, from a library, from what they called or from an
+    # earlier evaluation may be the cause of the error, and no flag tells it.
+    STOP = dict(error='AKSOLVER: underflow em dependencia numerica', rc=2, header='CLASS G :: PUBLIC STATIC Double $VR_S; ::ECLASS\n')
+    STOP['header'] = 'CALL_LIB AKTRIX;\n'+LIBS+STOP['header']
+    LOST = BAD+'Double Fcc_W(Double $VR_X) :: ret 1e-200*1e-200*$VR_X; ::EFcc\nDouble Fcc_Z() :: ret Fcc_SIMPSON("Fcc_W",1,2,4); ::EFcc\nInt Fcc_DI(Int $VR_A, Int $VR_B) :: ret $VR_A/$VR_B; ::EFcc\n'
+    def protected(name, attempt, helper='', setup='', after='$VR_X-1', **options):
+        check(550, name, 'Psh >> Fcc_NEWTON("Fcc_U",3,1e-9,50);', header=options.pop('header', STOP['header']), **options,
+              helper=LOST+helper+f'Double Fcc_U(Double $VR_X) :: Double $VR_P=1; {setup} TRY :: {attempt} ::ETRY CATCH Error $VR_E :: ::ECATCH ret {after}; ::EFcc\n')
+    for name, attempt in {'throw': 'THROW Str(Fcc_Z());', 'divisao': '$VR_P=1/Int(Fcc_Z());', 'resto': '$VR_P=1%Int(Fcc_Z());', 'conversao': '$VR_P=Int(3.0/Fcc_Z());', 'expoente': '$VR_P=2^(Int(Fcc_Z())-1);',
+                          'em-outra-funcao': '$VR_P=Fcc_DI(1,Int(Fcc_Z()));', 'biblioteca': '$VR_P=Fcc_ODERK4(Fcc_G,0,0,1,10);', 'integral': '$VR_P=Fcc_SIMPSON("Fcc_H",0,1,4);', 'metodo-direto': '$VR_P=Fcc_SIMPSON("Fcc_I",0,1,4);',
+                          'metodo-que-chama-metodo': '$VR_P=Fcc_SIMPSON("Fcc_J",0,1,4);', 'ordenacao': '$VR_L.Fcc_SORT(Fcc_C);'}.items():
+        protected('perda-'+name, attempt, 'Double Fcc_G(Double $VR_T, Double $VR_Y) :: IF $VR_T>0.0 :: THROW "x"; ::EIF ret Fcc_Z(); ::EFcc\nDouble Fcc_H(Double $VR_Y) :: IF $VR_Y>0.0 :: THROW "x"; ::EIF ret Fcc_Z(); ::EFcc\n'
+                  'Double Fcc_I(Double $VR_Y) :: Double $VR_Q=1e-200; $VR_Q=$VR_Q*$VR_Q; ret 1/Int($VR_Q); ::EFcc\nDouble Fcc_J(Double $VR_Y) :: Double $VR_Q=Fcc_Z(); ret Fcc_SIMPSON("Fcc_B",0,1,4); ::EFcc\n'
+                  'Int Fcc_C(Int $VR_A, Int $VR_B) :: IF $VR_A==3||$VR_B==3 :: THROW "x"; ::EIF ret Int(Fcc_Z()); ::EFcc\n', 'List<Int> $VR_L; $VR_L.Fcc_ADD(1); $VR_L.Fcc_ADD(2); $VR_L.Fcc_ADD(3); $VR_L.Fcc_ADD(3);', **{k: v for k, v in STOP.items() if k != 'header'})
+    stop = {k: v for k, v in STOP.items() if k != 'header'}
+    protected('perda-de-avaliacao-anterior', 'IF $VR_X!=3.0 :: $VR_P=1/Int(G.$VR_S); ::EIF', setup='IF $VR_X==3.0 :: G.$VR_S=Fcc_Z(); ::EIF', **stop)
+    # The marks of a Vector are in its cells, so only the flag tells of this one.
+    protected('perda-em-vector', '$VR_P=Fcc_ODERK4(Fcc_BY,0.0,1.0,1.0,10);', setup='Matrix $VT_M[1][1]={{1e-200}}; $VT_M=Fcc_MATMUL($VT_M,$VT_M);', **stop)
+    protected('perda-antes-do-metodo', '$VR_P=Fcc_SIMPSON("Fcc_B",0.0,1.0,4);', setup='$VR_P=Fcc_Z();', **stop)
+    protected('perda-antes-de-um-metodo-que-termina', '$VR_P=Fcc_SIMPSON("Fcc_T",0.0,1.0,4); THROW "x";', setup='$VR_P=Fcc_Z();', **stop)
+    # And without a loss, or outside the protected function, the error is only an error.
+    protected('sem-perda', '$VR_P=Fcc_SIMPSON("Fcc_H",0,1,4);', 'Double Fcc_H(Double $VR_Y) :: IF $VR_Y>0.0 :: THROW "x"; ::EIF ret 1; ::EFcc\n', expected='1')
+    check(550, 'perda-sem-protecao', 'Psh >> Fcc_SIMPSON("Fcc_U",0,1,4);', '1', header=STOP['header'], helper=LOST+'Double Fcc_U(Double $VR_X) :: Double $VR_P=1e-200; TRY :: $VR_P=$VR_P*$VR_P; THROW "x"; ::ETRY CATCH Error $VR_E :: ::ECATCH ret 1; ::EFcc\n')
+    check(550, 'perda-de-quem-chamou', 'Psh >> Fcc_NEWTON("Fcc_U",3,1e-9,50);', '1', header=STOP['header'],
+          helper=LOST+'Double Fcc_U(Double $VR_X) :: Double $VR_P=Fcc_Z(); $VR_P=Fcc_SIMPSON("Fcc_T",0.0,1.0,4); ret $VR_X-1; ::EFcc\n')
+    check(550, 'perda-na-avaliacao-ja-encerrada', 'Psh >> Fcc_NEWTON("Fcc_U",3,1e-9,50);', '1', header=STOP['header'],
+          helper=LOST+'Double Fcc_U(Double $VR_X) :: IF $VR_X==3.0 :: Double $VR_P=Fcc_Z(); ::EIF TRY :: IF $VR_X!=3.0 :: THROW "x"; ::EIF ::ETRY CATCH Error $VR_E :: ::ECATCH ret $VR_X-1; ::EFcc\n')
+    check(550, 'perda-com-try-fora', 'TRY :: Psh >> Fcc_NEWTON("Fcc_U",3,1e-9,50); '+SHOW, '<x|0|>'.replace('0', str(STOP['header'].count(chr(10))+5+LOST.count(chr(10)))), header=STOP['header'], helper=LOST+'Double Fcc_U(Double $VR_X) :: Double $VR_P=Fcc_Z(); THROW "x"; ::EFcc\n')
+    check(550, 'throw-marcado-sem-try', 'Psh >> Fcc_NEWTON("Fcc_U",3,1e-9,50); TRY :: '+SHOW, **STOP, helper=LOST+'Double Fcc_U(Double $VR_X) :: THROW Str(Fcc_Z()); ::EFcc\n')
+    check(550, 'biblioteca-abs', 'Int $VR_X=-9223372036854775807; TRY :: $VR_X=Fcc_ABS($VR_X); Psh >> $VR_X; $VR_X=Fcc_ABS(-$VR_X-1); '+SHOW, '9223372036854775807', error='overflow Int', rc=2, header='CALL_LIB AKMATH;\n')
     # The method inside changed the registers that the one outside still needs.
     check(550, 'metodo-dentro-de-metodo', ' '.join(ok % x for x in (('Fcc_NEWTON("Fcc_R",1,1e-9,50)', root), ('Fcc_SIMPSON("Fcc_R",0,3,3000)', '3'), ('Fcc_MINIMIZE1(Fcc_R,0-1,1,1e-9,99)', '0'), ('Fcc_ODERK4(Fcc_RY,0,1,1,100)', '2.718281828'))), '1111', header='CALL_LIB AKMATH;\n'+LIBS,
           helper=BAD+'Double Fcc_R(Double $VR_X) :: Vector $VT_V[1]={1.0}; TRY :: Psh >> Fcc_NEWTON("Fcc_N",1,1e-9,50); ::ETRY CATCH Error $VR_E :: ::ECATCH TRY :: $VT_V=Fcc_GRADMIN(Fcc_BO,$VT_V,1e-9,50); ::ETRY CATCH Error $VR_E :: ::ECATCH ret $VR_X*$VR_X-2; ::EFcc\n'

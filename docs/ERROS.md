@@ -28,15 +28,17 @@ Divisão e resto de `Int` por zero, overflow de `Int`, expoente `Int` negativo, 
 | Erros das bibliotecas, inclusive AKFILE e AKTRIX | Etapa 4: cada uma precisa desfazer o que deixou pela metade |
 | Falta de memória e limites de `AKDLANG_MEMORY` | O programa não teria como continuar com segurança |
 | `ASSERT` | Indica defeito do programa |
-| Underflow em função protegida pela AKSOLVER | O resultado numérico não seria confiável |
+| Underflow antes de um erro capturado dentro de função protegida pela AKSOLVER | O resultado numérico não seria confiável |
 | Estado interno inválido | Defeito da linguagem |
 
 ### Função chamada por uma biblioteca
 
 O erro pode ser capturado dentro da função. Se escapar, atravessa o método até o `TRY` de fora, em AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY e `Fcc_SORT`. A memória de trabalho é devolvida, a lista em ordenação volta a ter seus itens na ordem anterior e o método pode ser chamado de novo. Em AKQUALY, o caso interrompido não é registrado.
 
-Dentro de uma função protegida, `CATCH` interrompe o programa se houve underflow antes do erro na mesma avaliação, pois a perda pode ter causado o erro. Um valor perdido em uma avaliação anterior e guardado fora da função não é percebido aqui.
+Se o `CATCH` está dentro de uma função protegida, o programa para quando algum valor já tinha sofrido underflow na mesma avaliação, inclusive dentro de um método interno, ou quando foi lido um valor marcado de uma avaliação anterior. A perda pode ter causado o erro, e o método devolveria um número errado sem aviso. A regra é conservadora: vale também quando o erro não tem relação com a perda.
+
+Se o `TRY` está fora do método, o método não devolve resultado e o erro é capturado normalmente.
 
 ### Custo
 
-Sem erro, entrar em um `TRY` grava um registro de 104 bytes no quadro da função e sair dele é uma atribuição. Funções sem `TRY` geram o mesmo código de antes.
+Sem erro, entrar em um `TRY` grava um registro de 104 bytes no quadro da função e sair dele é uma atribuição. Programas sem `TRY` geram o mesmo código de antes. Nos que têm `TRY`, cada valor lido dentro de uma função protegida pela AKSOLVER custa mais uma instrução de memória.

@@ -503,7 +503,7 @@ saldo insuficiente
 
 `THROW` creates an error with a text of the program. Outside `TRY`, an error or a `THROW` ends the program with exit code 2.
 
-`TRY` catches the errors of the language: `Int` division by zero, `Int` overflow, an index out of an array, `List`, `Matrix` or `Vector`, an invalid conversion or `Scn` input, use of `NULL` and an invalid array size. The error can also come from a function called in the block, even through AKSOLVER, AKFLUX, AKOPT, AKODE or `Fcc_SORT`.
+`TRY` catches the errors of the language: `Int` division by zero, `Int` overflow, an index out of an array, `List`, `Matrix` or `Vector`, an invalid conversion or `Scn` input, use of `NULL` and an invalid array size. The error can also come from a function called in the block, even through AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY or `Fcc_SORT`.
 
 **These still end the program, even inside `TRY`:** errors of the libraries (such as AKMATH, AKTRIX, AKFILE and AKDB), lack of memory, memory limits, `ASSERT` and underflow in a function protected by AKSOLVER.
 

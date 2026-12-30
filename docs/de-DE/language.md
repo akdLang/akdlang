@@ -495,7 +495,7 @@ saldo insuficiente
 
 `THROW` erzeugt einen Fehler mit einem Text des Programms. Außerhalb von `TRY` beendet ein Fehler oder ein `THROW` das Programm mit Exitcode 2.
 
-`TRY` fängt die Fehler der Sprache ab: `Int`-Division durch null, `Int`-Überlauf, Index außerhalb von Array, `List`, `Matrix` oder `Vector`, ungültige Umwandlung oder `Scn`-Eingabe, Verwendung von `NULL` und ungültige Arraygröße. Der Fehler kann auch aus einer im Block aufgerufenen Funktion kommen, selbst über AKSOLVER, AKFLUX, AKOPT, AKODE oder `Fcc_SORT`.
+`TRY` fängt die Fehler der Sprache ab: `Int`-Division durch null, `Int`-Überlauf, Index außerhalb von Array, `List`, `Matrix` oder `Vector`, ungültige Umwandlung oder `Scn`-Eingabe, Verwendung von `NULL` und ungültige Arraygröße. Der Fehler kann auch aus einer im Block aufgerufenen Funktion kommen, selbst über AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY oder `Fcc_SORT`.
 
 **Diese beenden das Programm weiterhin, auch innerhalb von `TRY`:** Fehler der Bibliotheken (etwa AKMATH, AKTRIX, AKFILE und AKDB), Speichermangel, Speichergrenzen, `ASSERT` und Unterlauf in einer durch AKSOLVER geschützten Funktion.
 

@@ -495,7 +495,7 @@ saldo insuficiente
 
 `THROW` crea un error con un texto del programa. Fuera de `TRY`, un error o un `THROW` termina el programa con el código de salida 2.
 
-`TRY` captura los errores del lenguaje: división de `Int` por cero, desbordamiento de `Int`, índice fuera de un array, `List`, `Matrix` o `Vector`, conversión o entrada de `Scn` no válida, uso de `NULL` y tamaño de array no válido. El error también puede venir de una función llamada en el bloque, incluso a través de AKSOLVER, AKFLUX, AKOPT, AKODE o `Fcc_SORT`.
+`TRY` captura los errores del lenguaje: división de `Int` por cero, desbordamiento de `Int`, índice fuera de un array, `List`, `Matrix` o `Vector`, conversión o entrada de `Scn` no válida, uso de `NULL` y tamaño de array no válido. El error también puede venir de una función llamada en el bloque, incluso a través de AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY o `Fcc_SORT`.
 
 **Todavía terminan el programa, incluso dentro de `TRY`:** los errores de las bibliotecas (como AKMATH, AKTRIX, AKFILE y AKDB), la falta de memoria, los límites de memoria, `ASSERT` y el underflow en una función protegida por AKSOLVER.
 

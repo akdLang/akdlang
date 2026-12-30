@@ -57,7 +57,7 @@ static uint64_t catches_inside(uint64_t x){
  jmp_buf outer;memcpy(outer,landing,sizeof outer);
  volatile uint64_t value=x;
  assert(CATCHES(inner,bad_underflow(value)));
- lost_seen=sample_scope && sample_scope->lost && fetestexcept(FE_UNDERFLOW);
+ lost_seen=sample_scope && sample_scope->protected && ak_lost;
  feclearexcept(FE_UNDERFLOW);
  memcpy(landing,outer,sizeof outer);
  return ak_publish(bits(d(value)-2),0);

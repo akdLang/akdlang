@@ -492,7 +492,7 @@ saldo insuficiente
 
 `THROW` 用程序中的文本创建错误。在 `TRY` 之外，错误或 `THROW` 会以退出码 2 结束程序。
 
-`TRY` 捕获语言本身的错误：`Int` 除以零、`Int` 溢出、数组、`List`、`Matrix` 或 `Vector` 的索引越界、无效的转换或 `Scn` 输入、使用 `NULL` 以及无效的数组大小。错误也可以来自代码块中调用的函数，即使经由 AKSOLVER、AKFLUX、AKOPT、AKODE 或 `Fcc_SORT` 调用。
+`TRY` 捕获语言本身的错误：`Int` 除以零、`Int` 溢出、数组、`List`、`Matrix` 或 `Vector` 的索引越界、无效的转换或 `Scn` 输入、使用 `NULL` 以及无效的数组大小。错误也可以来自代码块中调用的函数，即使经由 AKSOLVER、AKFLUX、AKOPT、AKODE、AKSIGNAL、AKQUALY 或 `Fcc_SORT` 调用。
 
 **以下情况即使在 `TRY` 中仍会结束程序：** 库的错误（如 AKMATH、AKTRIX、AKFILE 和 AKDB）、内存不足、内存限制、`ASSERT`，以及受 AKSOLVER 保护的函数中的下溢。
 

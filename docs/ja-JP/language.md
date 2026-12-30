@@ -493,7 +493,7 @@ saldo insuficiente
 
 `THROW` はプログラムのテキストからエラーを作成します。`TRY` の外でエラーまたは `THROW` が発生すると、プログラムは終了コード 2 で終了します。
 
-`TRY` は言語のエラーを捕捉します。対象は、`Int` のゼロ除算、`Int` のオーバーフロー、配列・`List`・`Matrix`・`Vector` の範囲外の添字、無効な変換または `Scn` 入力、`NULL` の使用、無効な配列サイズです。ブロック内で呼び出した関数のエラーも対象で、AKSOLVER、AKFLUX、AKOPT、AKODE、`Fcc_SORT` を経由した場合も同様です。
+`TRY` は言語のエラーを捕捉します。対象は、`Int` のゼロ除算、`Int` のオーバーフロー、配列・`List`・`Matrix`・`Vector` の範囲外の添字、無効な変換または `Scn` 入力、`NULL` の使用、無効な配列サイズです。ブロック内で呼び出した関数のエラーも対象で、AKSOLVER、AKFLUX、AKOPT、AKODE、AKSIGNAL、AKQUALY、`Fcc_SORT` を経由した場合も同様です。
 
 **次のものは `TRY` の中でもプログラムを終了させます：** ライブラリのエラー（AKMATH、AKTRIX、AKFILE、AKDB など）、メモリ不足、メモリの上限、`ASSERT`、AKSOLVER が保護する関数でのアンダーフロー。
 

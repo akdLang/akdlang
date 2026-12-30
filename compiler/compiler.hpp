@@ -358,8 +358,15 @@ struct Compiler : Libraries, CompilerTypes {
     if (tracked) {
       a.emit({0x88, 0x95});
       tagOffset(depth);
+      // CATCH stops when a marked value may have caused the error.
+      if (usesTry) {
+        a.emit({0x49, 0xbb});
+        a.address(AK_LOST);
+        a.emit({0x41, 0x08, 0x13}); // or [r11],dl
+      }
     }
   }
+  bool usesTry = false; // some file has the word TRY
   void numericRt(uint64_t plain, uint64_t tagged);
   void merge(int count = 2);
   void guard();
