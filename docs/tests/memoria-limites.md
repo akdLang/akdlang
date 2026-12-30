@@ -53,6 +53,6 @@ A [revisão do PR 140](https://github.com/akdLang/akdlang/pull/140#issuecomment-
 
 - **Ritmo do coletor:** a soma de todos os grupos era comparada com o limite de um. Um array de 458 MiB com 700 mil objetos e textos de 1 KB levava 35 s e agora leva 1,5 s.
 - **SQLite:** um texto acima de 1.000.000.000 bytes era gravado como NULL, sem erro. Agora `Fcc_DBEXEC` devolve -1, e `Fcc_DBERR`, o motivo. O teste informa só o tamanho, sem alocar 1 GB.
-- **Testes:** as condições do ritmo são conferidas uma a uma, com ASan e UBSan. Nove alterações propositais em `runtime.c` são detectadas, entre elas as sete que antes passavam. Há casos novos para vetores acima de 64 MiB e para as quatro vezes das bibliotecas.
+- **Testes:** as condições do ritmo são conferidas uma a uma, com ASan e UBSan. Nove alterações propositais em `runtime.c` são detectadas, entre elas seis das sete que antes passavam. A sétima retirava uma proteção que o código novo dispensa. Há casos novos para vetores acima de 64 MiB e para as quatro vezes das bibliotecas.
 - **Json:** um array recusa crescer além de 2^31 itens. O teste altera a contagem do documento, sem alocar os itens.
 - **Documentação:** aviso sobre lixo perto do limite nos sete idiomas e três páginas com o limite antigo.
