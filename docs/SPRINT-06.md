@@ -43,7 +43,7 @@ Fcc_PREENCHER($VR_M, 3, 4);
 ## Memória
 
 - Um array de uma dimensão com tamanho literal de 1 a 8192 continua na pilha, com o limite de 16.384 posições por função.
-- Os demais ficam no heap e são liberados pelo coletor. O limite é de 64 MiB simultâneos (1 GiB por padrão desde 2026-12-30), separado dos limites de Str, Matrix e LIVE STRUCT. Equivale a 8.388.608 elementos, ou 7.456.540 em funções executadas por AKSOLVER e AKFLUX, que guardam também as marcas de underflow.
+- Os demais ficam no heap e são liberados pelo coletor. O limite é de 64 MiB simultâneos (1 GiB por padrão desde 2026-12-30), separado dos limites de Str, Matrix e LIVE STRUCT. Os 64 MiB equivaliam a 8.388.608 elementos, ou 7.456.540 em funções executadas por AKSOLVER e AKFLUX, que guardam também as marcas de underflow.
 - Quando um array novo não cabe no limite, o coletor roda antes de o programa encerrar.
 - Um array declarado em um ramo que não executou não existe. Usá-lo encerra com `array nao inicializado`.
 

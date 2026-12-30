@@ -517,6 +517,9 @@ int main(void){
  COLLECT_FROM(low);assert(!gc_count && !gc_kept);
  frame[0]=(uintptr_t)str_alloc(5000);
  COLLECT_FROM(low);assert(gc_count==1 && gc_kept==5000);
+ object_bytes+=7000; // The bytes of the libraries count too.
+ COLLECT_FROM(low);assert(gc_count==1 && gc_kept==12000);
+ object_bytes-=7000;
  #undef ASKS
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS GEN537 when a collection is asked for");
