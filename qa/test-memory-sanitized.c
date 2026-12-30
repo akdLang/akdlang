@@ -479,6 +479,7 @@ int main(void){
  frame[0]=0;
  gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
  puts("PASS GEN542 list items order and bytes");
+ }
  // When a collection is asked for. The groups are only counted here.
  {
  const size_t limit=ak_memory_limit;
