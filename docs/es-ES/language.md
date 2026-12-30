@@ -231,7 +231,7 @@ Int Fcc_MAIN() ::
 
 ## Clases
 
-La orientación a objetos llega por partes. Esta versión tiene clases con atributos públicos, métodos y un constructor, herencia simple, métodos que una clase derivada puede sobrescribir y objetos creados con `NEW`. Se rechazan `PRIVATE` y las interfaces indicando el archivo y la línea.
+Esta versión admite clases, atributos y métodos con acceso explícito `PUBLIC`, `PROTECTED` o `PRIVATE`, constructores públicos, herencia simple, interfaces (`INTF` y `IMPL`), métodos virtuales sobrescritos y objetos creados con `NEW`. También admite arrays locales y parámetros de clase o interfaz, de una o dos dimensiones (no campos de array). Consulte [clases y funciones de retorno de llamada de instancia](objects.md).
 
 ```akdlang
 CLASS Person ::
@@ -263,7 +263,7 @@ Bia
 - **`NULL`.** Leer o escribir un atributo de `NULL` detiene el programa con el código de salida 2 y la línea.
 - **Memoria.** Se recolecta un objeto al que el programa ya no puede acceder, incluidos los ciclos. Los objetos y las instancias de `LIVE STRUCT` comparten un límite de 64 MiB.
 
-Una clase también puede tener métodos, que son funciones escritas dentro de ella, y un constructor, que tiene el nombre de la clase y ningún tipo de retorno:
+Una clase también puede tener métodos, que son funciones escritas dentro de ella, y constructores, que tienen el nombre de la clase y ningún tipo de retorno:
 
 ```akdl
 CLASS Account ::
@@ -292,7 +292,7 @@ Ana 150
 ```
 
 - **`this`** es el objeto de la llamada, solo dentro de un método o constructor. Un atributo se escribe siempre como `this.$VR_X` y otro método como `this.Fcc_X()`. No se puede asignar a `this`.
-- **Llamadas.** Comienzan desde una variable o desde `this`. Se rechazan `NEW Account("Ana", 0).Fcc_X()` y `$VR_A.Fcc_X().Fcc_Y()`. Llamar a un método de `NULL` detiene el programa con el código de salida 2 y la línea.
+- **Llamadas.** Se admiten llamadas encadenadas y sobre objetos temporales. Para acceder a los campos de un objeto temporal, almacénelo primero en una variable. Llamar a un método de `NULL` detiene el programa con el código de salida 2 y la línea.
 - **Constructor.** `NEW` crea el objeto con los valores predeterminados y después ejecuta el constructor. Una clase sin constructor no recibe argumentos.
 
 `EXTENDS` nombra la base de una clase. La clase derivada tiene los atributos y métodos de la base y añade los suyos:
@@ -387,7 +387,7 @@ square, a shape: 16
 - **`SUPER.Fcc_NAME()`** llama a la versión de la base en cualquier método o constructor de la clase derivada.
 - **Constructores.** Un método virtual llamado en el constructor de la base ya ejecuta la versión del objeto. Los atributos de la clase derivada conservan allí sus valores predeterminados.
 
-Escriba `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` y `::ECLASS` en mayúsculas. Cada atributo, método y constructor necesita `PUBLIC`, y el tipo de un atributo es uno de los de un campo `STRUCT`: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` o una clase, incluso una declarada más adelante. Un atributo no tiene un valor inicial y no es un array. `CLASS`, `ECLASS`, `PUBLIC` y `NEW` son palabras reservadas. Los contratos completos, en portugués, están en [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) y [POO-06](../POO-06.md).
+Escriba `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` y `::ECLASS` en mayúsculas. Los atributos y métodos requieren un modificador explícito (`PUBLIC`, `PROTECTED` o `PRIVATE`); los constructores requieren `PUBLIC`. Un atributo admite los tipos de los campos de `STRUCT`: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` o una clase, incluso una declarada más adelante; también admite `Vector`, `Matrix`, `Complex`, `BigInt` y `BigRat`. Un atributo no tiene un valor inicial y no es un array. Se permite la sobrecarga de métodos comunes y constructores por número de argumentos, no por tipo con el mismo número. `CLASS`, `ECLASS`, `PUBLIC` y `NEW` son palabras reservadas. Consulte los contratos originales de [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-04](../POO-04.md), [POO-05](../POO-05.md), [POO-06](../POO-06.md), [POO-07](../POO-07.md), [POO-08](../POO-08.md), [POO-09](../POO-09.md), [POO-10](../POO-10.md), [POO-11](../POO-11.md), [POO-12](../POO-12.md), [POO-13](../POO-13.md) y [POO-15–18](../POO-15-18.md).
 
 ## Comprobaciones
 

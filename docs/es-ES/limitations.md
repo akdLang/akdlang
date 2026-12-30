@@ -10,7 +10,7 @@ La versión publicada es una versión preliminar alpha. El proyecto se encuentra
 
 **Lenguaje**
 
-- Todos los atributos y métodos son públicos. Todavía [no existen `PRIVATE`, interfaces ni sobrecarga de métodos](language.md#clases), ni arrays de objetos.
+- [Orientación a objetos](language.md#clases): se admiten modificadores `PUBLIC`, `PROTECTED` y `PRIVATE`, interfaces, sobrecargas de métodos comunes y constructores por cantidad de argumentos, y arrays locales o parámetros de clase o interfaz de una o dos dimensiones. No se admite la sobrecarga por tipo con igual número de argumentos ni los campos de array.
 - Los bloques, paréntesis, signos, llamadas y métodos encadenados se pueden anidar hasta un total de 256 niveles. Una cadena larga de `ELSE IF` o una suma larga no cuenta como anidamiento. Los bloques `NAMESPACE` se cuentan aparte, también hasta 256 niveles.
 
 **Plataforma**
