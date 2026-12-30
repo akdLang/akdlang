@@ -818,6 +818,10 @@ R517	Fcc_BIGMODPOW erfordert einen nicht negativen Exponenten und einen Modul gr
 R518	Fcc_BIGMODINV erfordert einen Modul größer als 1
 R519	Fcc_BIGMODINV erfordert teilerfremde Zahlen
 R520	AKDLANG_MEMORY erfordert MiB zwischen 1 und 1048576
+R521	List nicht initialisiert
+R522	eine List kann während Fcc_SORT nicht verwendet werden
+R523	List-Index außerhalb der Grenzen
+R524	Speichergrenze für List überschritten
 C313	CLASS-Konstruktor erfordert PUBLIC
 C314	OVRD darf Sichtbarkeit nicht einschränken: {0}
 C307	Zugriff auf {0}-Mitglied verweigert: {1}.{2}
@@ -827,3 +831,10 @@ C310	NEW akzeptiert keine INTF: {0}
 C311	{0} erfordert eine öffentliche Methode für {1}
 C312	Signatur nicht mit {0} kompatibel
 C315	Verschachtelung über der Grenze von {0} Ebenen
+C316	REF akzeptiert kein Element einer List
+C317	ein Element einer List wird hier nicht akzeptiert; verwenden Sie eine Variable
+C318	Psh gibt keine List aus: {0}
+C319	List erfordert Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS oder LIVE STRUCT, erhalten {0}
+C320	überzähliger Index für {0}
+C321	Fcc_SORT von {0} erfordert eine Vergleichsfunktion: Int Fcc_X({1}, {1})
+C322	List erfordert den Typ ihrer Elemente: List<Int>

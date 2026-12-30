@@ -24,6 +24,7 @@ The published version is an alpha pre-release. The project is in beta testing; d
 - `Matrix`, `Vector` and arrays with a literal size: 8192 elements. A spectrum has up to 4096 samples.
 - Texts: 1 GiB in use at the same time. Matrices and vectors: the same.
 - `AKDLANG_MEMORY`, an environment variable of the compiled program, changes these limits, in MiB: `AKDLANG_MEMORY=4096 ./program` gives 4 GiB to each group. The objects of the libraries have four times as much. One text has up to 1 GiB.
+- `List`: 1 GiB of items, shared with arrays whose size is computed. `AKDLANG_MEMORY` changes this limit too.
 - `BigInt`, `BigRat` and `Complex`: 262144 objects at the same time. `BigInt`: 16384 bits.
 
 **Numbers**

@@ -39,6 +39,7 @@ La extensión agrupa los errores de compilación en estos códigos.
 | AKD316 | Semántica | Declare FBACK Tipo Nombre(parámetros); antes de las funciones y use Nombre solo en un parámetro. Pase el nombre de una función con la misma firma, sin comillas ni paréntesis. El parámetro solo se puede llamar o reenviar. |
 | AKD317 | Módulos | La ruta es relativa a la carpeta de este archivo. Use IMPORT para código común e IMPORT_LIB para un archivo con LIB. Cada archivo importa directamente lo que usa, sin ciclos ni nombres repetidos. |
 | AKD318 | Semántica | Declare los miembros de CLASS con PUBLIC, PRIVATE o PROTECTED. El constructor requiere PUBLIC. Use un método público para el acceso externo. |
+| AKD319 | Semántica | Escriba List&lt;Tipo>, con un tipo de elemento aceptado. Lea o cambie un elemento cada vez; REF acepta la lista, no el elemento. Fcc_SORT de objetos, ENUM y Bool recibe el nombre de una función Int(Tipo, Tipo). |
 | AKD900 | Editor | No se pudo ejecutar el compilador. |
 
 ## Compilador
@@ -356,6 +357,13 @@ Código de salida 1. `{0}` se sustituye por un nombre de su programa. El identif
 | C311 | {0} requiere un método público para {1} |
 | C312 | firma incompatible con {0} |
 | C315 | anidamiento por encima del límite de {0} niveles |
+| C316 | REF no acepta un elemento de List |
+| C317 | un elemento de List no se acepta aquí; use una variable |
+| C318 | Psh no imprime List: {0} |
+| C319 | List requiere Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS o LIVE STRUCT, recibido {0} |
+| C320 | índice de más para {0} |
+| C321 | Fcc_SORT de {0} requiere una función de comparación: Int Fcc_X({1}, {1}) |
+| C322 | List requiere el tipo de sus elementos: List&lt;Int> |
 
 ## Programa en ejecución y bibliotecas
 
@@ -883,3 +891,7 @@ Código de salida 2 cuando el mensaje detiene el programa. Los demás son devuel
 | R518 | Fcc_BIGMODINV requiere un módulo mayor que 1 |
 | R519 | Fcc_BIGMODINV requiere números coprimos |
 | R520 | AKDLANG_MEMORY requiere MiB entre 1 y 1048576 |
+| R521 | List no inicializada |
+| R522 | una List no se puede usar durante Fcc_SORT |
+| R523 | índice de List fuera de los límites |
+| R524 | límite de memoria de List excedido |

@@ -24,6 +24,7 @@ A versão publicada é um pré-lançamento alpha. O projeto está em testes beta
 - `Matrix`, `Vector` e arrays com tamanho literal: 8192 elementos. Um espectro tem até 4096 amostras.
 - Textos: 1 GiB em uso simultâneo. O mesmo vale para matrizes e vetores.
 - `AKDLANG_MEMORY`, uma variável de ambiente do programa compilado, muda esses limites, em MiB: `AKDLANG_MEMORY=4096 ./programa` dá 4 GiB a cada grupo. Os objetos das bibliotecas têm quatro vezes mais. Um texto tem até 1 GiB.
+- `List`: 1 GiB de itens, junto com os arrays de tamanho calculado. `AKDLANG_MEMORY` também muda esse limite.
 - `BigInt`, `BigRat` e `Complex`: 262144 objetos simultâneos. `BigInt`: 16384 bits.
 
 **Números**

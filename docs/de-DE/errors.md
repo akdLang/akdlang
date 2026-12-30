@@ -39,6 +39,7 @@ Die Erweiterung fasst Kompilierungsfehler unter diesen Codes zusammen.
 | AKD316 | Semantik | Deklarieren Sie FBACK Typ Name(Parameter); vor den Funktionen und verwenden Sie Name nur als Parameter. Übergeben Sie den Namen einer Funktion mit gleicher Signatur, ohne Anführungszeichen und Klammern. Der Parameter kann nur aufgerufen oder weitergereicht werden. |
 | AKD317 | Module | Der Pfad ist relativ zum Ordner dieser Datei. Verwenden Sie IMPORT für gewöhnlichen Quelltext und IMPORT_LIB für eine Datei mit LIB. Jede Datei importiert direkt, was sie benutzt, ohne Zyklen und doppelte Namen. |
 | AKD318 | Semantik | Deklarieren Sie CLASS-Mitglieder mit PUBLIC, PRIVATE oder PROTECTED. Konstruktoren erfordern PUBLIC. Verwenden Sie für externe Zugriffe eine öffentliche Methode. |
+| AKD319 | Semantik | Schreiben Sie List&lt;Typ> mit einem zulässigen Elementtyp. Lesen oder ersetzen Sie jeweils ein Element; REF akzeptiert die Liste, nicht das Element. Fcc_SORT für Objekte, ENUM und Bool erhält den Namen einer Funktion Int(Typ, Typ). |
 | AKD900 | Editor | Der Compiler konnte nicht ausgeführt werden. |
 
 ## Compiler
@@ -356,6 +357,13 @@ Exit-Code 1. `{0}` wird durch einen Namen in Ihrem Programm ersetzt. Die Kennung
 | C311 | {0} erfordert eine öffentliche Methode für {1} |
 | C312 | Signatur nicht mit {0} kompatibel |
 | C315 | Verschachtelung über der Grenze von {0} Ebenen |
+| C316 | REF akzeptiert kein Element einer List |
+| C317 | ein Element einer List wird hier nicht akzeptiert; verwenden Sie eine Variable |
+| C318 | Psh gibt keine List aus: {0} |
+| C319 | List erfordert Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS oder LIVE STRUCT, erhalten {0} |
+| C320 | überzähliger Index für {0} |
+| C321 | Fcc_SORT von {0} erfordert eine Vergleichsfunktion: Int Fcc_X({1}, {1}) |
+| C322 | List erfordert den Typ ihrer Elemente: List&lt;Int> |
 
 ## Laufendes Programm und Bibliotheken
 
@@ -883,3 +891,7 @@ Exit-Code 2, wenn die Meldung das Programm beendet. Andere Meldungen werden von 
 | R518 | Fcc_BIGMODINV erfordert einen Modul größer als 1 |
 | R519 | Fcc_BIGMODINV erfordert teilerfremde Zahlen |
 | R520 | AKDLANG_MEMORY erfordert MiB zwischen 1 und 1048576 |
+| R521 | List nicht initialisiert |
+| R522 | eine List kann während Fcc_SORT nicht verwendet werden |
+| R523 | List-Index außerhalb der Grenzen |
+| R524 | Speichergrenze für List überschritten |

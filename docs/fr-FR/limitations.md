@@ -24,6 +24,7 @@ La version publiée est une préversion alpha. Le projet est en phase de test b�
 - `Matrix`, `Vector` et tableaux dont la taille est un littéral : 8192 éléments. Un spectre contient jusqu’à 4096 échantillons.
 - Textes : 1 Gio utilisés simultanément. Même limite pour les matrices et vecteurs.
 - `AKDLANG_MEMORY`, une variable d’environnement du programme compilé, modifie ces limites, en Mio : `AKDLANG_MEMORY=4096 ./programme` donne 4 Gio à chaque groupe. Les objets des bibliothèques disposent de quatre fois plus. Un texte occupe au plus 1 Gio.
+- `List` : 1 Gio d’éléments, avec les tableaux de taille calculée. `AKDLANG_MEMORY` change aussi cette limite.
 - `BigInt`, `BigRat` et `Complex` : 262144 objets simultanément. `BigInt` : 16384 bits.
 
 **Nombres**

@@ -4,7 +4,7 @@ const catalog=require('./catalog.json');
 const mainSnippet=require('./snippets/akdlang.json')['akdLang main'];
 const helloSnippet=require('./snippets/startup.json')['akdLang Hello World'];
 const {say,describe}=require('./textos');
-const types=['Int','Float','Double','Str','String','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char'];
+const types=['Int','Float','Double','Str','String','File','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char','List'];
 // Types that only a library creates, such as Json.
 for(const {ret} of catalog)if(/^[A-Z][a-z]\w*$/.test(ret)&&!types.includes(ret))types.push(ret);
 const words=['DEFINITION','ENUM','CONST','::EENUM','STRUCT','LIVE STRUCT','::ESTRUCT','CLASS','EXTENDS','ABSTRACT','FINAL','PUBLIC','PRIVATE','PROTECTED','STATIC','IMPL','INTF','::EINTF','is','as','VIRT','OVRD','::ECLASS','NEW','SUPER','this','Void','CALL_LIB','IMPORT','IMPORT_LIB','LIB','::ELIB','NAMESPACE','::ENSPACE','IF','ELSE','FOR','WHILE','DO','SWITCH','CASE','DEFAULT','BREAK','CONTINUE','ASSERT','REF','FBACK','ret','Psh','Scn','::EFcc','::EIF','::EFOR','::EWHILE','::EDO','::ECASE','::ESWITCH','TRUE','FALSE','NULL','PI','E'];
@@ -108,10 +108,16 @@ function classMembers(name,body,from){
  });
  return {methods,attributes};
 }
+const listMethods=[['Fcc_ADD','Void','T $VR_X'],['Fcc_INSERT','Void','Int $VR_I, T $VR_X'],['Fcc_REMOVE','T','Int $VR_I'],['Fcc_CLEAR','Void',''],['Fcc_LEN','Int',''],['Fcc_FIND','Int','T $VR_X'],['Fcc_SORT','Void','Int(T, T) Fcc_X'],['Fcc_COPY','List<T>','']];
+const listItem=type=>/^List<(\w+)>$/.exec(type||'')?.[1];
 function symbols(text,offset,file,open=new Set()){
- const clean=mask(text).replace(/%\s*<[^>]*>/g,m=>m.replace(/[^\n]/g,' '));
+ // List<Str> is read as one name of the same length, and shown as written.
+ const lists=new Map();
+ const clean=mask(text).replace(/%\s*<[^>]*>/g,m=>m.replace(/[^\n]/g,' ')).replace(/\bList<\s*([A-Z]\w*)\s*>/g,(all,item)=>{const name=all.replace(/\W/g,'_');lists.set(name,`List<${item}>`);return name;});
+ const written=s=>s.replace(/\bList_\w+/g,x=>lists.get(x)||x);
+ const shown=list=>list.map(x=>({...x,type:written(x.type),...(x.args===undefined?{}:{args:written(x.args)})}));
  const regions=namespaceRegions(clean);
- const aliases=[],values=[],structs=new Map(),methods=new Map(),classes=[],parents=new Map(),bases=new Map(types.map(name=>[name,name]));
+ const aliases=[],values=[],structs=new Map(),methods=new Map(),classes=[],parents=new Map(),bases=new Map([...types.map(name=>[name,name]),...[...lists].flatMap(([name,list])=>[[name,list],[list,list]])]);
  const outer=[];
  const inside=new Set([...open,file]);
  for(const next of importPaths(text,file)){
@@ -172,7 +178,7 @@ function symbols(text,offset,file,open=new Set()){
   if(m[4]!=='::'||m.index+x.index<fn.lastIndex||(!scalarTypes.has(base)&&!isEnum)||/\b(?:CONST|FOR)\s*$/.test(region.slice(0,x.index)))continue;
   for(const n of moreDeclarators(region,v.lastIndex))variables.push({name:n.name,type:x[1],offset:m.index+n.offset});
  }}if(end>=0)fn.lastIndex=end+(m[4]==='='?1:6);}const imports=[...clean.matchAll(/\bCALL_LIB\s+(\w+)\s*;/g)].map(x=>({MATH:'AKMATH',FILE:'AKFILE'}[x[1]]||x[1]));const visible=key=>outer.flatMap(m=>m[key].map(x=>({...x,file:m.file,text:m.text})));
- return {functions,variables,imports,aliases,values,namespace:namespaceAt(regions,offset),outer:{functions:visible('functions'),aliases:visible('aliases'),values:visible('values')},baseOf:type=>bases.get(type),parentOf:type=>parents.get(type),fieldsOf:type=>structs.get(bases.get(type))||[],methodsOf:type=>methods.get(bases.get(type))||[]};}
+ return {functions:shown(functions),variables:shown(variables),imports,aliases:shown(aliases),values,namespace:namespaceAt(regions,offset),outer:{functions:visible('functions'),aliases:visible('aliases'),values:visible('values')},baseOf:type=>bases.get(type),parentOf:type=>parents.get(type),fieldsOf:type=>shown(structs.get(bases.get(type))||[]),methodsOf:type=>{const base=listItem(type)?type:bases.get(type),item=listItem(base);return item?listMethods.map(([name,result,args])=>({name,type:result.replace(/\bT\b/g,item),args:args.replace(/\bT\b/g,item)})):shown(methods.get(base)||[]);}};}
 // Files that an IMPORT can name, for the part of the path already written.
 function importEntries(file,written,library){
  const dir=path.resolve(path.dirname(file),written.slice(0,written.lastIndexOf('/')+1)||'.');
@@ -200,10 +206,12 @@ function pathFields(s,before){
   return [...s.fieldsOf(qualifier),...s.methodsOf(qualifier)].filter(x=>x.shared&&x.owner===qualifier&&allowed(x));
  // SUPER. reaches the methods of the base that have a body.
  if(/\bSUPER\s*\.\s*$/.test(before))return s.methodsOf(s.parentOf(s.variables.find(v=>v.name==='this')?.type)).filter(x=>x.type&&!x.abstract&&!x.shared&&allowed(x));
- const path=before.match(/((?:\$VR_\w+|\bthis)\s*\.\s*(?:\$VR_\w+\s*\.\s*)*)$/)?.[1].match(/\$VR_\w+|this/g);
+ const path=before.match(/((?:\$VR_\w+|\bthis)\s*(?:\[[^[\]]*\]\s*)?\.\s*(?:\$VR_\w+\s*(?:\[[^[\]]*\]\s*)?\.\s*)*)$/)?.[1].replace(/\[[^[\]]*\]/g,'[]').match(/\$VR_\w+\s*(?:\[\])?|this/g);
  if(!path)return null;
- let type=[...s.variables].reverse().find(v=>v.name===path[0])?.type;
- for(const name of path.slice(1))type=s.fieldsOf(type).find(f=>f.name===name)?.type;
+ // An index reaches the item of a List.
+ const step=(part,from)=>{const name=part.replace(/\W+$/,''),type=from.find(x=>x.name===name)?.type;return part.endsWith(']')?listItem(s.baseOf(type)||type):type;};
+ let type=step(path[0],[...s.variables].reverse());
+ for(const part of path.slice(1))type=step(part,s.fieldsOf(type));
  return [...s.fieldsOf(type),...s.methodsOf(type).filter(x=>x.type)].filter(x=>!x.shared&&allowed(x));
 }
 function register(vscode,context){const selector={language:'akdlang'};const id=/\$(?:VR_|VT_)\w+|Fcc_\w+|[A-Z]\w*|\bthis\b/;const word=(doc,pos)=>{const r=doc.getWordRangeAtPosition(pos,id);return r?doc.getText(r):'';};const lookup=(doc,pos)=>symbols(doc.getText(),doc.offsetAt(pos),doc.uri?.fsPath);const libs=[...new Set(catalog.map(x=>x.lib))];const find=(doc,pos)=>{const n=word(doc,pos),s=lookup(doc,pos);const r=doc.getWordRangeAtPosition(pos,id),fields=r&&pathFields(s,mask(doc.getText()).slice(0,doc.offsetAt(r.start)));if(fields)return fields.find(x=>x.name===n);const own=r&&s.aliases.flatMap(x=>s.methodsOf(x.name)).find(x=>x.type&&!x.file&&x.offset===doc.offsetAt(r.start));if(own)return own;if(n.startsWith('Fcc_')){const at=r&&doc.offsetAt(r.start),prefix=r?namespaceQualifier(mask(doc.getText()).slice(0,at)):'';return s.functions.find(x=>x.offset===at)||lookupFunction(s,n,prefix);}return [...s.variables,...s.aliases,...s.values,...s.outer.aliases,...s.outer.values].find(x=>x.name===n);};
@@ -231,5 +239,5 @@ const hover={provideHover(doc,pos){const x=find(doc,pos);if(!x)return;const text
 const definition={provideDefinition(doc,pos){const file=doc.uri?.fsPath,at=doc.offsetAt(pos);const named=importPaths(doc.getText(),file).find(x=>at>=x.start&&at<=x.start+x.length);if(named)return new vscode.Location(vscode.Uri.file(named.file),new vscode.Position(0,0));const x=find(doc,pos);if(!x||x.offset===undefined)return;if(x.file){const lines=x.text.slice(0,x.offset).split('\n');return new vscode.Location(vscode.Uri.file(x.file),new vscode.Position(lines.length-1,lines.at(-1).length));}return new vscode.Location(doc.uri,doc.positionAt(x.offset));}};
 const signature={provideSignatureHelp(doc,pos){const txt=mask(doc.getText()).slice(0,doc.offsetAt(pos));let depth=0,commas=0,i=txt.length-1;for(;i>=0;i--){if(txt[i]===')')depth++;else if(txt[i]==='('){if(!depth)break;depth--;}else if(!depth&&txt[i]===',')commas++;}if(i<0)return;const call=txt.slice(0,i),above=/\bSUPER\s*$/.test(call)&&!/\bNEW\s+SUPER\s*$/.test(call),name=call.match(/\bNEW\s+([A-Z]\w*)\s*$/)?.[1]||call.match(/(Fcc_\w+|\bSUPER)\s*$/)?.[1];if(!name)return;const s=lookup(doc,pos);const created=above?s.parentOf(s.variables.find(v=>v.name==='this')?.type):name.startsWith('Fcc_')?undefined:name;if(above&&!created)return;const members=created?s.methodsOf(created).filter(f=>!f.type):pathFields(s,call.replace(/Fcc_\w+\s*$/,''));const x=members?members.find(f=>created||f.name===name):lookupFunction(s,name,namespaceQualifier(call.replace(/Fcc_\w+\s*$/,'')));if(!x||x.args===undefined)return;const args=Array.isArray(x.args)?x.args:x.args.split(',').map(a=>a.trim()).filter(Boolean);const sig=new vscode.SignatureInformation(`${x.ret||x.type||(above?'':'NEW')} ${name}(${args.join(', ')})`.trim(),describe(x)||x.lib);sig.parameters=args.map(a=>new vscode.ParameterInformation(a));const h=new vscode.SignatureHelp();h.signatures=[sig];h.activeSignature=0;h.activeParameter=Math.min(commas,Math.max(0,args.length-1));return h;}};
 context.subscriptions.push(vscode.languages.registerCompletionItemProvider(selector,complete,'$','_','.','"','/',':'),vscode.languages.registerHoverProvider(selector,hover),vscode.languages.registerDefinitionProvider(selector,definition),vscode.languages.registerSignatureHelpProvider(selector,signature,'(',','));}
-module.exports={register,symbols,mask,programFunctions,catalog,importEntries};
+module.exports={register,symbols,pathFields,mask,programFunctions,catalog,importEntries};
 

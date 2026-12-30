@@ -24,6 +24,7 @@
 - `Matrix`、`Vector` 及使用字面量大小的数组：8192 个元素。一个频谱最多 4096 个采样点。
 - 文本：同时使用的容量为 1 GiB。矩阵和向量的限制相同。
 - 已编译程序的环境变量 `AKDLANG_MEMORY` 可更改这些限制，单位为 MiB：`AKDLANG_MEMORY=4096 ./program` 为每组提供 4 GiB。库对象的限制是其四倍。单个文本最多 1 GiB。
+- `List`：元素共 1 GiB，与计算大小的数组共用。`AKDLANG_MEMORY` 也会改变此限制。
 - `BigInt`、`BigRat` 和 `Complex`：同时最多 262144 个对象。`BigInt`：16384 位。
 
 **数值**

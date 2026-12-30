@@ -372,9 +372,9 @@ int main(void){
   a=NEW_LIVE();a->v[0]=live_roots[0]*(i>0);live_roots[0]=(uintptr_t)a;
   if(!i)COLLECT();else ak_gc_point((uintptr_t)live_roots);
  }
- COLLECT();assert(gc_count==200000 && gc_live_kept==200000);
+ COLLECT();assert(gc_count==200000 && gc_survivors==200000);
  live_roots[0]=0;
- COLLECT();assert(!gc_count && !live_bytes && !gc_live_kept);
+ COLLECT();assert(!gc_count && !live_bytes && !gc_survivors);
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS LIVE365 long list without recursion");
  // Objects of a CLASS. The marks end at a multiple of 8, and the last byte of
@@ -441,6 +441,44 @@ int main(void){
  }
  gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
  puts("PASS ARR377 shapes marks and release before allocation");
+ }
+ // A List: growth, the items seen by the collector and the bytes of each list.
+ {
+ static uint64_t frame[4];
+ const uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+4);
+ uint64_t l=frame[0]=ak_list_new(LIST_STR,low);
+ for(int i=0;i<1000;i++){char text[8];snprintf(text,sizeof text,"%d",999-i);ak_list_add(l,str_copy(text,strlen(text)),low);}
+ COLLECT_FROM(low);assert(gc_count==1001 && ak_list_len(l)==1000);
+ ak_list_sort(l,0,0);
+ const List*x=(const List*)(uintptr_t)l;
+ for(size_t i=1;i<1000;i++)assert(strcmp((char*)(uintptr_t)x->items[i-1],(char*)(uintptr_t)x->items[i])<0);
+ const uint64_t c=frame[1]=ak_list_copy(l,low);
+ assert(array_bytes==2*sizeof(List)+8*(x->cap+1000));
+ ak_list_insert(c,0,ak_list_remove(l,999),low);
+ ak_list_insert(c,1001,ak_list_remove(l,0),low);
+ assert(ak_list_len(c)==1002 && ak_list_find(c,((List*)(uintptr_t)c)->items[1001])==1);
+ ak_list_clear(l);ak_list_clear(l);
+ COLLECT_FROM(low);assert(gc_count==1002 && array_bytes==2*sizeof(List)+8*((List*)(uintptr_t)c)->cap);
+ frame[1]=0;
+ COLLECT_FROM(low);assert(gc_count==1 && array_bytes==sizeof(List));
+ // Numbers are not references, even when they look like one.
+ l=frame[0]=ak_list_new(0,low);
+ ak_list_add(l,str_copy("number",6),low);
+ COLLECT_FROM(low);assert(gc_count==1);
+ for(uint64_t i=0;i<9;i++)ak_list_add(l,-i*7%5,low);
+ ak_list_remove(l,0);
+ ak_list_sort(l,0,0);
+ for(size_t i=1;i<9;i++)assert((int64_t)((List*)(uintptr_t)l)->items[i-1]<=(int64_t)((List*)(uintptr_t)l)->items[i]);
+ frame[0]=0;
+ // Growing near the limit first releases what nobody uses.
+ for(int i=0;i<3;i++){
+  l=frame[0]=ak_list_new(0,low);
+  while(ak_list_len(l)<ARRAY_LIMIT/8/3*2)ak_list_add(l,1,low);
+ }
+ frame[0]=0;
+ gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
+ puts("PASS GEN542 list items order and bytes");
  }
  }
 }

@@ -62,7 +62,9 @@ SCENARIOS = {
     532: ('AKMATH', 'funções Gamma, Beta e erro'), 533: ('AKMATH', 'funções de Bessel, zeta de Riemann e W de Lambert'),
     534: ('AKMAG', 'primos, múltiplo comum, aritmética modular e raiz inteira com BigInt'), 535: ('AKMAG', 'Fibonacci, Catalan, combinações e permutações exatas, com limite de tamanho'),
     536: ('AKMAG', 'tamanho recusado antes dos produtos ou a cada fator, com ASan e UBSan'),
-    537: ('Memória', 'limites padrão, AKDLANG_MEMORY e lixo perto do limite')}
+    537: ('Memória', 'limites padrão, AKDLANG_MEMORY e lixo perto do limite'),
+    538: ('Listas', 'operações, índice e atribuição'), 539: ('Listas', 'tipos dos itens, lugares aceitos e nomes já usados'), 540: ('Listas', 'ordenação estável e função de comparação'),
+    541: ('Listas', 'erros de compilação e de execução'), 542: ('Listas', 'coletor e limite de memória'), 543: ('Listas', 'operações sorteadas, comparadas com o Python')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.

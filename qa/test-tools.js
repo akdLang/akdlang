@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict');const fs=require('fs').promises;const path=require('path');const os=require('os');const {execFileSync}=require('child_process');const {validate}=require('./diagnostics');const {symbols,catalog}=require('./intellisense');const {Adapter}=require('./debugger');
+const assert=require('node:assert/strict');const fs=require('fs').promises;const path=require('path');const os=require('os');const {execFileSync}=require('child_process');const {validate}=require('./diagnostics');const {symbols,catalog,pathFields}=require('./intellisense');const {Adapter}=require('./debugger');
 const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function pass(name){console.log('PASS:',name);passed++;}
 (async()=>{const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'akdlang-tools-test-'));try{
  const src=path.join(tmp,'program.akdl');const text='Int Fcc_DOUBLE(Int $VR_ARG) ::\n ret $VR_ARG * 2;\n::EFcc\nInt Fcc_MAIN () ::\n Int $VR_X = 2;\n $VR_X = Fcc_DOUBLE($VR_X);\n Psh >> $VR_X \\L;\n ret 0;\n::EFcc\n';await fs.writeFile(src,text);
@@ -368,6 +368,34 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  vars=await req('variables',{variablesReference:1});
  assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_X','Int','[2] {3, 4}'],['$VR_Y','Double','[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}'],['$VR_Z','Int','[1] {0}']]);
  pass('ARRAY symbols and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
+ // A List shows its first items. The editor knows its methods and its items.
+ const listSource='CLASS P :: PUBLIC Int $VR_N; PUBLIC List<P> $VR_F; ::ECLASS\nInt Fcc_MAIN() ::\n List<Int> $VR_L; List<Str> $VR_S; List<Double> $VR_D; List<P> $VR_P; List< Char > $VR_C;\n $VR_L.Fcc_ADD(3); $VR_L.Fcc_ADD(4); $VR_S.Fcc_ADD("a\\"b"); $VR_D.Fcc_ADD(0.5); $VR_P.Fcc_ADD(NEW P()); $VR_P.Fcc_ADD(NULL); $VR_C.Fcc_ADD(\'ç\');\n WHILE $VR_D.Fcc_LEN()<9 :: $VR_D.Fcc_ADD(1); ::EWHILE\n ret 0;\n::EFcc\nList<Str> Fcc_X(List<Int> $VR_A) :: List<Str> $VR_Z; ret $VR_Z; ::EFcc\n';
+ let listSymbols=symbols(listSource,listSource.indexOf(' ret 0'));
+ assert.deepEqual(listSymbols.variables.map(v=>[v.name,v.type]),[['$VR_L','List<Int>'],['$VR_S','List<Str>'],['$VR_D','List<Double>'],['$VR_P','List<P>'],['$VR_C','List<Char>']]);
+ assert.deepEqual(listSymbols.fieldsOf('P').map(v=>[v.name,v.type]),[['$VR_N','Int'],['$VR_F','List<P>']]);
+ assert.deepEqual(listSymbols.functions.map(f=>[f.name,f.type,f.args]).at(-1),['Fcc_X','List<Str>','List<Int> $VR_A']);
+ assert.deepEqual(listSymbols.methodsOf('List<Str>').map(m=>[m.name,m.type,m.args]).slice(0,3),[['Fcc_ADD','Void','Str $VR_X'],['Fcc_INSERT','Void','Int $VR_I, Str $VR_X'],['Fcc_REMOVE','Str','Int $VR_I']]);
+ for(const [before,names] of [['$VR_L.',['Fcc_ADD','Fcc_INSERT','Fcc_REMOVE','Fcc_CLEAR','Fcc_LEN','Fcc_FIND','Fcc_SORT','Fcc_COPY']],['$VR_P[0].',['$VR_N','$VR_F']],['$VR_P[$VR_L.Fcc_LEN()-1].$VR_F[0].',['$VR_N','$VR_F']]])
+  assert.deepEqual(pathFields(listSymbols,before).map(x=>x.name),names);
+ const listPath=path.join(tmp,'list.akdl');
+ await fs.writeFile(listPath,listSource);
+ init();
+ await req('launch',{program:listPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:listPath},breakpoints:[{line:4},{line:6}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_C','List','[0] {}'],['$VR_D','List','[0] {}'],['$VR_L','List','[0] {}'],['$VR_P','List','[0] {}'],['$VR_S','List','[0] {}']]);
+ await req('setBreakpoints',{source:{path:listPath},breakpoints:[{line:6}]});
+ i=messages.length;
+ await req('continue');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>v.value),['[1] {U+00E7}','[9] {0.5, 1, 1, 1, 1, 1, 1, 1, ...}','[2] {3, 4}','[2] {<referencia>, <nulo>}','[1] {"a\\"b"}']);
+ pass('LIST symbols and native debug preview');
  await req('disconnect');
  adapter.dispose();
  // A REF parameter shows the value of the argument, before and after a change.

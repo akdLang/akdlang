@@ -20,6 +20,7 @@ akdLang 是支持过程式编程的编译型静态类型语言，区分大小写
 | `Byte` | 0 至 255 |
 | `Char` | 一个 Unicode 字符，例如 `'ç'` |
 | `Str`、`String` | UTF-8 文本。两种写法表示同一类型，且支持同样的转换 |
+| `List<类型>` | 可增长的列表，元素类型相同。参见[列表](#列表) |
 | `Vector`、`Matrix` | `Double` 元素，最多 8192 个 |
 | `File`、`Complex`、`BigInt`、`BigRat` 等 | 由库创建 |
 
@@ -193,6 +194,69 @@ Int Fcc_MAIN() ::
 ## 数组
 
 `Int $VR_A[10];` 和 `Double $VR_T[3][4];` 分别保存一维和二维数值，索引从 0 开始。大小可为 `Int` 表达式。索引越界会停止程序。
+
+## 列表
+
+`List<类型>` 保存同一类型的元素，并按需增长。类型可以是 `Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`CLASS`、接口或 `LIVE STRUCT`。不带值的声明会创建空列表。
+
+| 用法 | 作用 |
+|---|---|
+| `$VR_L[i]` | 元素，从 0 开始。索引超出列表时程序停止 |
+| `$VR_L.Fcc_ADD(x)` | 添加到末尾 |
+| `$VR_L.Fcc_INSERT(i, x)` | 插入到位置 `i` 之前。`i` 可以等于列表长度 |
+| `$VR_L.Fcc_REMOVE(i)` | 移除元素并返回它 |
+| `$VR_L.Fcc_CLEAR()` | 清空列表 |
+| `$VR_L.Fcc_LEN()` | 元素数量 |
+| `$VR_L.Fcc_FIND(x)` | 第一个等于 `x` 的元素的位置，没有则为 -1 |
+| `$VR_L.Fcc_SORT()` | 将数字、`Byte`、`Char` 和 `Str` 按升序排序 |
+| `$VR_L.Fcc_SORT(Fcc_F)` | 使用函数 `Int(类型, 类型)` 排序：第一个参数在前时为负，顺序无所谓时为 0 |
+| `$VR_L.Fcc_COPY()` | 包含相同元素的另一个列表 |
+
+```akdlang
+CLASS Aluno ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Double $VR_NOTA;
+    PUBLIC Aluno(Str $VR_N, Double $VR_X) ::
+        this.$VR_NOME = $VR_N;
+        this.$VR_NOTA = $VR_X;
+    ::EFcc
+::ECLASS
+
+Int Fcc_NOTA(Aluno $VR_A, Aluno $VR_B) ::
+    IF $VR_A.$VR_NOTA > $VR_B.$VR_NOTA :: ret -1; ::EIF
+    IF $VR_A.$VR_NOTA < $VR_B.$VR_NOTA :: ret 1; ::EIF
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    List<Str> $VR_L;
+    $VR_L.Fcc_ADD("Caio");
+    $VR_L.Fcc_ADD("Ana");
+    $VR_L.Fcc_INSERT(0, "Bia");
+    $VR_L.Fcc_SORT();
+    $VR_L[2] = $VR_L[2] + "!";
+    Psh >> $VR_L[0] >> " " >> $VR_L[2] >> " " >> $VR_L.Fcc_FIND("Bia") \L;
+
+    List<Aluno> $VR_T;
+    $VR_T.Fcc_ADD(NEW Aluno("Ana", 7.5));
+    $VR_T.Fcc_ADD(NEW Aluno("Bia", 9.0));
+    $VR_T.Fcc_SORT(Fcc_NOTA);
+    Psh >> $VR_T[0].$VR_NOME >> " " >> $VR_T.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+Ana Caio! 1
+Bia 2
+```
+
+赋值会共享列表，与对象相同。`Fcc_COPY` 创建另一个列表；其中的对象仍然共享。
+
+排序是稳定的：相等的元素保持原来的顺序。`Str` 按 Unicode 码位而非某种语言的字母表排序，`NaN` 排在最后。`Fcc_SORT` 执行期间，比较函数不能使用同一个列表。
+
+列表可以是变量、参数、返回值、`CLASS` 的属性和 `STRUCT` 的字段。列表不能比较，不能整体输出，也不能包含其他列表、`STRUCT`、`Matrix` 或库对象。`REF` 接受列表，但不接受元素。
+
+`List` 仅在 `<` 之前才是语言的单词。已经有同名类型的程序仍可编译。
 
 ## 结构
 
