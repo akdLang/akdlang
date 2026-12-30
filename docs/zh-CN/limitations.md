@@ -1,0 +1,45 @@
+# 已知限制
+
+[🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
+
+已发布的版本是 alpha 预发布版本。项目处于 beta 测试阶段，请勿用于生产环境。
+
+**源文件**
+
+- `.akdl` 是唯一支持的源文件后缀。旧的 `.akd` 文件必须重命名并更新导入语句。
+
+**语言**
+
+- 关于访问权限、接口、方法重载及对象数组的旧版限制说明尚待同步核实；请参阅[类与实例方法回调](objects.md)及官方 [POO-15-18 技术记录（葡萄牙语）](../POO-15-18.md)，而不是将早期公开成员限制视为当前完整的类接口。
+- 代码块、圆括号、符号、调用和链式方法合计最多嵌套 256 层。长的 `ELSE IF` 链或长加法表达式不属于嵌套。`NAMESPACE` 代码块单独计数，最多也是 256 层。
+
+**平台**
+
+- 仅支持 Linux x86-64。软件包已在 Ubuntu 24.04 上测试。
+- 单线程，不保证实时性。
+- 编译后的程序采用静态方式，但使用 SQLite、HTTP、图像、密码学或正则表达式的库需要系统软件包。
+
+**容量**
+
+- `Matrix`、`Vector` 及使用字面量大小的数组：8192 个元素。一个频谱最多 4096 个采样点。
+- 文本：同时使用的容量为 64 MiB。矩阵和向量的限制相同。
+- `BigInt`、`BigRat` 和 `Complex`：同时最多 8192 个对象。`BigInt`：16384 位。
+
+**数值**
+
+- 与其他采用 IEEE 754 的语言一样，`Double` 存在舍入。若要精确表示金额，请使用以分为单位的 `Int` 或 `BigRat`。
+- `Psh` 输出 `Double` 时最多使用 17 位有效数字：33.21 显示为 33.210000000000001。使用 `Fcc_FMTFIXED` 或 `Fcc_DOUBLESTR`。
+- `Fcc_BIGDECIMAL` 将中间值舍入到偶数位（ties to even）。
+
+**库**
+
+- AKODE 不包含适用于刚性问题的方法。
+- AKASTRO 仅支持二体问题及椭圆轨道。它供学习使用，不用于导航。
+- AKNET 一次服务一个连接。IPv6 尚未在真实网络中测试。
+- AKDB 将整个结果读取到内存；Redis 不支持 TLS。
+
+**工具**
+
+- 参阅[调试器限制](debugging.md#限制)。
+- 译文[尚未由母语使用者审校](languages.md#翻译状态)。
+- 仅具有仓库访问权限的人可以获取软件包。尚无 PPA，且文件未签名。
