@@ -29,3 +29,370 @@ Mesures statistiques d’échantillons dans Vector.
 | `Fcc_SAMPLEVAR(Vector)` | Double | Variance d'échantillon (n-1) : Double ; n>=2 |
 | `Fcc_SAMPLESTD(Vector)` | Double | Écart type d'échantillon : Double ; n>=2 |
 <!-- fim -->
+
+## Exemples détaillés
+
+Tous les exemples utilisent des données finies et sans dimension. La variance et la covariance de population utilisent le diviseur n ; la variance d’échantillon utilise n−1. Si les données ont des unités, la moyenne et l’écart-type conservent ces unités, la variance s’exprime dans l’unité au carré, la covariance dans le produit des deux unités et la corrélation de Pearson est sans dimension. La régression renvoie [pente, ordonnée à l’origine]. En cas d’égalité, le mode retient la plus petite valeur. L’affichage à six décimales ne constitue pas une garantie d’exactitude.
+
+### Fcc_MEAN
+
+- **Calcul:** (1+2+3+4)/4 = 2.5.
+- **Domaine de l’exemple:** Vecteur non vide de valeurs réelles finies.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[4] = {1, 2, 3, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_MEAN($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.500000
+```
+
+### Fcc_MEDIAN
+
+- **Calcul:** (2+4)/2 = 3.
+- **Domaine de l’exemple:** Vecteur non vide de valeurs réelles finies.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[4] = {1, 2, 4, 8};
+    Psh >> Fcc_FMTFIXED(Fcc_MEDIAN($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_MODE
+
+- **Calcul:** freq(2)=freq(3)=2; min{2,3}=2.
+- **Domaine de l’exemple:** Vecteur non vide de valeurs réelles finies.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[4] = {3, 2, 3, 2};
+    Psh >> Fcc_FMTFIXED(Fcc_MODE($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000
+```
+
+### Fcc_VARIANCE
+
+- **Calcul:** μ=2; σ²=((1−2)²+(2−2)²+(3−2)²)/3=2/3.
+- **Domaine de l’exemple:** Vecteur non vide de valeurs réelles finies.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 2, 3};
+    Psh >> Fcc_FMTFIXED(Fcc_VARIANCE($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.666667
+```
+
+### Fcc_STDDEV
+
+- **Calcul:** σ=√(2/3)≈0.816497.
+- **Domaine de l’exemple:** Vecteur non vide de valeurs réelles finies.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 2, 3};
+    Psh >> Fcc_FMTFIXED(Fcc_STDDEV($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.816497
+```
+
+### Fcc_MIN
+
+- **Calcul:** min{4,−2,7}=−2.
+- **Domaine de l’exemple:** Vecteur non vide de valeurs réelles finies.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {4, -2, 7};
+    Psh >> Fcc_FMTFIXED(Fcc_MIN($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000
+```
+
+### Fcc_MAX
+
+- **Calcul:** max{4,−2,7}=7.
+- **Domaine de l’exemple:** Vecteur non vide de valeurs réelles finies.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {4, -2, 7};
+    Psh >> Fcc_FMTFIXED(Fcc_MAX($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+7.000000
+```
+
+### Fcc_SUM
+
+- **Calcul:** 1.5+2.25−0.5=3.25.
+- **Domaine de l’exemple:** Vecteur non vide de valeurs réelles finies.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1.5, 2.25, -0.5};
+    Psh >> Fcc_FMTFIXED(Fcc_SUM($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.250000
+```
+
+### Fcc_PERCENTILE
+
+- **Calcul:** h=(4−1)·25/100=0.75; 10+0.75(20−10)=17.5.
+- **Domaine de l’exemple:** Vecteur non vide ; 0 ≤ p ≤ 100.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[4] = {10, 20, 30, 40};
+    Psh >> Fcc_FMTFIXED(Fcc_PERCENTILE($VT_X, 25.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+17.500000
+```
+
+### Fcc_COVARIANCE
+
+- **Calcul:** μₓ=2; μᵧ=4; cov(X,Y)=((−1)(−2)+0+1·2)/3=4/3.
+- **Domaine de l’exemple:** Deux vecteurs non vides de même longueur.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 2, 3};
+    Vector $VT_Y[3] = {2, 4, 6};
+    Psh >> Fcc_FMTFIXED(Fcc_COVARIANCE($VT_X, $VT_Y), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.333333
+```
+
+### Fcc_CORRELATION
+
+- **Calcul:** cov(X,Y)=−2/3; σₓ=σᵧ=√(2/3); r=−1.
+- **Domaine de l’exemple:** Deux vecteurs de même longueur ; aucun n’est constant.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 2, 3};
+    Vector $VT_Y[3] = {3, 2, 1};
+    Psh >> Fcc_FMTFIXED(Fcc_CORRELATION($VT_X, $VT_Y), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-1.000000
+```
+
+### Fcc_REGRESSION
+
+- **Calcul:** Y=2X+1; a=2; b=1.
+- **Domaine de l’exemple:** Deux vecteurs de même longueur ; X n’est pas constant.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 2, 3};
+    Vector $VT_Y[3] = {3, 5, 7};
+    Vector $VT_MODEL = Fcc_REGRESSION($VT_X, $VT_Y);
+    Psh >> Fcc_FMTFIXED($VT_MODEL[0], 6) \L;
+    Psh >> Fcc_FMTFIXED($VT_MODEL[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000
+1.000000
+```
+
+### Fcc_GEOMEAN
+
+- **Calcul:** (1·4·16)^(1/3)=4.
+- **Domaine de l’exemple:** Toutes les valeurs sont strictement positives.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 4, 16};
+    Psh >> Fcc_FMTFIXED(Fcc_GEOMEAN($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```
+
+### Fcc_HARMEAN
+
+- **Calcul:** 2/(1/2+1/4)=8/3.
+- **Domaine de l’exemple:** Toutes les valeurs sont strictement positives.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[2] = {2, 4};
+    Psh >> Fcc_FMTFIXED(Fcc_HARMEAN($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.666667
+```
+
+### Fcc_QUARTILE
+
+- **Calcul:** p=25·3=75; h=2.25; 30+0.25(40−30)=32.5.
+- **Domaine de l’exemple:** Vecteur non vide ; q ∈ ℤ, 0 ≤ q ≤ 4.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[4] = {10, 20, 30, 40};
+    Psh >> Fcc_FMTFIXED(Fcc_QUARTILE($VT_X, 3), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+32.500000
+```
+
+### Fcc_SAMPLEVAR
+
+- **Calcul:** s²=(1+0+1)/(3−1)=1.
+- **Domaine de l’exemple:** n ≥ 2.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 2, 3};
+    Psh >> Fcc_FMTFIXED(Fcc_SAMPLEVAR($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000
+```
+
+### Fcc_SAMPLESTD
+
+- **Calcul:** s=√((1+0+1)/(3−1))=1.
+- **Domaine de l’exemple:** n ≥ 2.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKSTAT;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Vector $VT_X[3] = {1, 2, 3};
+    Psh >> Fcc_FMTFIXED(Fcc_SAMPLESTD($VT_X), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000
+```

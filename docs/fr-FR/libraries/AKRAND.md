@@ -18,3 +18,160 @@ Nombres pseudo-aléatoires reproductibles à partir d’une graine. Ils ne convi
 | `Fcc_NORMAL(Double, Double)` | Double | Tirage normal ; écart >=0, si nul renvoie la moyenne |
 | `Fcc_SHUFFLE(Vector)` | Vector | Nouveau vecteur mélangé, sans modifier l'original |
 <!-- fim -->
+
+## Exemples détaillés
+
+Chaque programme vérifie une propriété déterministe, sans supposer une suite aléatoire particulière. Il affiche 1 si la propriété est satisfaite et 0 sinon. Une graine fixe permet de reproduire la suite avec la même implémentation, mais ne garantit pas sa reproductibilité d’une version à l’autre. Ces tests ne valident ni la qualité de la distribution ni la sécurité cryptographique.
+
+### Fcc_SEED
+
+- **Calcul:** R₁ = R₂ (seed = 42).
+- **Domaine de l’exemple:** Graine entière ; la fonction renvoie 0.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKRAND;
+
+Int Fcc_MAIN() ::
+    Int $VR_STATUS = Fcc_SEED(42);
+    Double $VR_A = Fcc_RANDOM();
+    Fcc_SEED(42);
+    Double $VR_B = Fcc_RANDOM();
+    IF $VR_STATUS == 0 && $VR_A == $VR_B ::
+        Psh >> 1 \L;
+    ELSE ::
+        Psh >> 0 \L;
+    ::EIF
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_RANDOM
+
+- **Calcul:** 0 ≤ x < 1.
+- **Domaine de l’exemple:** Valeur uniforme dans [0,1).
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKRAND;
+
+Int Fcc_MAIN() ::
+    Fcc_SEED(42);
+    Double $VR_X = Fcc_RANDOM();
+    IF $VR_X >= 0.0 && $VR_X < 1.0 ::
+        Psh >> 1 \L;
+    ELSE ::
+        Psh >> 0 \L;
+    ::EIF
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_RANDINT
+
+- **Calcul:** 3 ≤ k ≤ 7; k ∈ ℤ.
+- **Domaine de l’exemple:** Bornes entières a ≤ b, toutes deux incluses.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKRAND;
+
+Int Fcc_MAIN() ::
+    Fcc_SEED(42);
+    Int $VR_X = Fcc_RANDINT(3, 7);
+    IF $VR_X >= 3 && $VR_X <= 7 && Fcc_RANDINT(5, 5) == 5 ::
+        Psh >> 1 \L;
+    ELSE ::
+        Psh >> 0 \L;
+    ::EIF
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_UNIFORM
+
+- **Calcul:** 2 ≤ x < 5; U(2,2)=2.
+- **Domaine de l’exemple:** Bornes finies a ≤ b ; si elles sont égales, renvoie a.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKRAND;
+
+Int Fcc_MAIN() ::
+    Fcc_SEED(42);
+    Double $VR_X = Fcc_UNIFORM(2.0, 5.0);
+    IF $VR_X >= 2.0 && $VR_X < 5.0 && Fcc_UNIFORM(2.0, 2.0) == 2.0 ::
+        Psh >> 1 \L;
+    ELSE ::
+        Psh >> 0 \L;
+    ::EIF
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_NORMAL
+
+- **Calcul:** σ=0 ⇒ X=μ=4.
+- **Domaine de l’exemple:** Moyenne et écart-type finis, σ ≥ 0 ; si σ=0, renvoie la moyenne.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKRAND;
+
+Int Fcc_MAIN() ::
+    Fcc_SEED(42);
+    Double $VR_X = Fcc_NORMAL(4.0, 0.0);
+    IF $VR_X == 4.0 ::
+        Psh >> 1 \L;
+    ELSE ::
+        Psh >> 0 \L;
+    ::EIF
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_SHUFFLE
+
+- **Calcul:** sort(Y)=[1,2,3]; X=[1,2,3].
+- **Domaine de l’exemple:** Le vecteur renvoyé est une permutation ; l’entrée reste inchangée.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKRAND;
+
+Int Fcc_MAIN() ::
+    Fcc_SEED(42);
+    Vector $VT_X[3] = {1, 2, 3};
+    Vector $VT_Y = Fcc_SHUFFLE($VT_X);
+    IF $VT_X[0] == 1.0 && $VT_X[1] == 2.0 && $VT_X[2] == 3.0 && ($VT_Y[0] == 1.0 || $VT_Y[1] == 1.0 || $VT_Y[2] == 1.0) && ($VT_Y[0] == 2.0 || $VT_Y[1] == 2.0 || $VT_Y[2] == 2.0) && ($VT_Y[0] == 3.0 || $VT_Y[1] == 3.0 || $VT_Y[2] == 3.0) ::
+        Psh >> 1 \L;
+    ELSE ::
+        Psh >> 0 \L;
+    ::EIF
+    ret 0;
+::EFcc
+```
+```output
+1
+```
