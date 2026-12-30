@@ -126,6 +126,7 @@ for lib in libraries:
              if x['library'] == lib and x['worked_example'] == 'written']
     if not names:
         continue
+    canonical = None
     for locale in LOCALES:
         path = contract_path(locale, lib+'.md')
         text = path.read_text()
@@ -141,6 +142,13 @@ for lib in libraries:
               and all(len(documented[n]) == 1 and re.search(r'\b'+re.escape(n)+r'\(', documented[n][0][0])
                       for n in names if n in documented),
               str(sorted(set(names)-set(documented))))
+        selected = {n: documented.get(n) for n in names}
+        if locale == 'en':
+            canonical = selected
+        else:
+            check(f'{locale}/{lib} example code and output parity',
+                  selected == canonical,
+                  str([n for n in names if selected[n] != canonical[n]]))
 
 check('paginas geradas em dia', subprocess.run([sys.executable, ROOT/'qa/referencia.py', '--check']).returncode == 0)
 print(f'RESULTADO DOCS {sum(results)}/{len(results)}')

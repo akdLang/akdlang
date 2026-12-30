@@ -97,3 +97,577 @@ Int Fcc_MAIN() ::
 | `Fcc_BIGPERMUTATION(Int N, Int K)` | BigInt | N 個から K 個を選んで並べる順列の正確な数(0<=K<=N) |
 | `Fcc_BIGCATALAN(Int N)` | BigInt | N 番目の正確なカタラン数(N は 0 から 8202) |
 <!-- fim -->
+
+## 計算例
+
+以下は AKMAG の全30関数の計算例です。各プログラムは単独で実行でき、単位を持たない整数または有理数の厳密な演算を行います。BigInt の絶対値と BigRat の約分後の分子および正の分母は、それぞれ16,384ビットに制限されます。未初期化の値、不正な入力、ゼロ除算、上限を超える結果は実行時エラーになります。Fcc_BIGDECIMAL は指定された小数桁数に丸めた文字列を返します。丸めが必要な場合、その文字列は厳密な有理数を表しません。素数判定の確実性については上記の説明を参照してください。ここでの剰余演算は公開された値のみを対象とし、秘密鍵には使用しません。期待される出力は示された計算から導かれます。
+
+### Fcc_BIGINT
+
+- **計算:** 2⁶³ = 9223372036854775808.
+- **定義域と制限:** 任意の符号を付けた10進整数の文字列。空白と指数表記は使用できません。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGINT("9223372036854775808") \L;
+    ret 0;
+::EFcc
+```
+```output
+9223372036854775808
+```
+
+### Fcc_BIGADD
+
+- **計算:** (2⁶³ − 1) + 1 = 2⁶³.
+- **定義域と制限:** a,b ∈ ℤ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGADD(Fcc_BIGINT("9223372036854775807"), Fcc_BIGINT("1")) \L;
+    ret 0;
+::EFcc
+```
+```output
+9223372036854775808
+```
+
+### Fcc_BIGSUB
+
+- **計算:** 10²⁰ − 1 = 99999999999999999999.
+- **定義域と制限:** a,b ∈ ℤ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGSUB(Fcc_BIGINT("100000000000000000000"), Fcc_BIGINT("1")) \L;
+    ret 0;
+::EFcc
+```
+```output
+99999999999999999999
+```
+
+### Fcc_BIGMUL
+
+- **計算:** 10¹⁰ · 10¹⁰ = 10²⁰.
+- **定義域と制限:** a,b ∈ ℤ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMUL(Fcc_BIGINT("10000000000"), Fcc_BIGINT("10000000000")) \L;
+    ret 0;
+::EFcc
+```
+```output
+100000000000000000000
+```
+
+### Fcc_BIGQUOT
+
+- **計算:** trunc(−17/5) = −3.
+- **定義域と制限:** a,b ∈ ℤ; b ≠ 0. 商はゼロ方向に切り捨てます。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGQUOT(Fcc_BIGINT("-17"), Fcc_BIGINT("5")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3
+```
+
+### Fcc_BIGMOD
+
+- **計算:** −17 − 5·(−3) = −2.
+- **定義域と制限:** a,b ∈ ℤ; b ≠ 0. ゼロ方向に切り捨てた除算の余り。ゼロでない場合、被除数と同じ符号になります。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMOD(Fcc_BIGINT("-17"), Fcc_BIGINT("5")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2
+```
+
+### Fcc_BIGPOW
+
+- **計算:** 2⁶⁴ = 18446744073709551616.
+- **定義域と制限:** a ∈ ℤ; e ∈ ℤ; 0 ≤ e ≤ 16384.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGPOW(Fcc_BIGINT("2"), 64) \L;
+    ret 0;
+::EFcc
+```
+```output
+18446744073709551616
+```
+
+### Fcc_BIGGCD
+
+- **計算:** gcd(48,18) = gcd(18,12) = gcd(12,6) = 6.
+- **定義域と制限:** a,b ∈ ℤ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGGCD(Fcc_BIGINT("48"), Fcc_BIGINT("18")) \L;
+    ret 0;
+::EFcc
+```
+```output
+6
+```
+
+### Fcc_BIGCMP
+
+- **計算:** 10 < 20 ⇒ −1.
+- **定義域と制限:** a,b ∈ ℤ. 大小関係に応じて −1、0、1 を返します。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGCMP(Fcc_BIGINT("10"), Fcc_BIGINT("20")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-1
+```
+
+### Fcc_BIGFACT
+
+- **計算:** 30! = ∏ₖ₌₁³⁰ k = 265252859812191058636308480000000.
+- **定義域と制限:** 0 ≤ n ≤ 1754 は表現可能ですが、1755! はビット数の上限を超えます。入力検査では 0…2000 の範囲外の n を拒否します。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGFACT(30) \L;
+    ret 0;
+::EFcc
+```
+```output
+265252859812191058636308480000000
+```
+
+### Fcc_BIGRAT
+
+- **計算:** 0.125 = 125/1000 = 1/8.
+- **定義域と制限:** 任意の符号を付けた10進整数、有限小数、または分数の文字列。小数点は '.'、分母はゼロ以外とします。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGRAT("0.125") \L;
+    ret 0;
+::EFcc
+```
+```output
+1/8
+```
+
+### Fcc_RATFROM
+
+- **計算:** 6/(−8) = −3/4.
+- **定義域と制限:** a,b ∈ ℤ; b ≠ 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATFROM(Fcc_BIGINT("6"), Fcc_BIGINT("-8")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3/4
+```
+
+### Fcc_RATADD
+
+- **計算:** 1/3 + 1/6 = 3/6 = 1/2.
+- **定義域と制限:** a,b ∈ ℚ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATADD(Fcc_BIGRAT("1/3"), Fcc_BIGRAT("1/6")) \L;
+    ret 0;
+::EFcc
+```
+```output
+1/2
+```
+
+### Fcc_RATSUB
+
+- **計算:** 5/6 − 1/4 = (10−3)/12 = 7/12.
+- **定義域と制限:** a,b ∈ ℚ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATSUB(Fcc_BIGRAT("5/6"), Fcc_BIGRAT("1/4")) \L;
+    ret 0;
+::EFcc
+```
+```output
+7/12
+```
+
+### Fcc_RATMUL
+
+- **計算:** (2/3)·(9/10) = 18/30 = 3/5.
+- **定義域と制限:** a,b ∈ ℚ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATMUL(Fcc_BIGRAT("2/3"), Fcc_BIGRAT("9/10")) \L;
+    ret 0;
+::EFcc
+```
+```output
+3/5
+```
+
+### Fcc_RATDIV
+
+- **計算:** (3/4)/(2/5) = (3/4)·(5/2) = 15/8.
+- **定義域と制限:** a,b ∈ ℚ; b ≠ 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATDIV(Fcc_BIGRAT("3/4"), Fcc_BIGRAT("2/5")) \L;
+    ret 0;
+::EFcc
+```
+```output
+15/8
+```
+
+### Fcc_RATCMP
+
+- **計算:** 2·4 = 8 < 9 = 3·3 ⇒ −1.
+- **定義域と制限:** a,b ∈ ℚ. 大小関係に応じて −1、0、1 を返します。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATCMP(Fcc_BIGRAT("2/3"), Fcc_BIGRAT("3/4")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-1
+```
+
+### Fcc_BIGDECIMAL
+
+- **計算:** 1/8 = 0.125 → 0.12.
+- **定義域と制限:** x ∈ ℚ; d ∈ ℤ. 小数桁数は 0 ≤ d ≤ 4096。ちょうど中間の場合は末尾の数字が偶数となる方に丸めます。ここでは 2 です。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGDECIMAL(Fcc_BIGRAT("1/8"), 2) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.12
+```
+
+### Fcc_RATNUM
+
+- **計算:** −6/8 = −3/4 ⇒ −3.
+- **定義域と制限:** x ∈ ℚ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATNUM(Fcc_BIGRAT("-6/8")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3
+```
+
+### Fcc_RATDEN
+
+- **計算:** −6/8 = −3/4 ⇒ 4.
+- **定義域と制限:** x ∈ ℚ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATDEN(Fcc_BIGRAT("-6/8")) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_BIGFIBONACCI
+
+- **計算:** F₀=0, F₁=1, Fₙ=Fₙ₋₁+Fₙ₋₂ ⇒ F₁₀=55.
+- **定義域と制限:** n ∈ ℤ; 0 ≤ n ≤ 23601.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGFIBONACCI(10) \L;
+    ret 0;
+::EFcc
+```
+```output
+55
+```
+
+### Fcc_BIGLCM
+
+- **計算:** lcm(12,18) = |12·18|/gcd(12,18) = 36.
+- **定義域と制限:** a,b ∈ ℤ. いずれかの引数がゼロなら結果は 0 です。それ以外の場合、最小公倍数は非負です。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGLCM(Fcc_BIGINT("12"), Fcc_BIGINT("18")) \L;
+    ret 0;
+::EFcc
+```
+```output
+36
+```
+
+### Fcc_BIGISPRIME
+
+- **計算:** √97 < 10; 97 mod 2 = 1, mod 3 = 1, mod 5 = 2, mod 7 = 6 ⇒ 2.
+- **定義域と制限:** n ∈ ℤ. n ≤ 1 では 0 を返します。2 は素数であることが確定、1 はおそらく素数であることを示します。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGISPRIME(Fcc_BIGINT("97")) \L;
+    ret 0;
+::EFcc
+```
+```output
+2
+```
+
+### Fcc_BIGNEXTPRIME
+
+- **計算:** 13 < 14 < 15 < 16 < 17; 14=2·7, 15=3·5, 16=2⁴; 17.
+- **定義域と制限:** n ∈ ℤ. 次の素数候補は n より厳密に大きく、n < 2 の場合は 2 を返します。大きな値については、上記の判定の確実性に関する注意を参照してください。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGNEXTPRIME(Fcc_BIGINT("13")) \L;
+    ret 0;
+::EFcc
+```
+```output
+17
+```
+
+### Fcc_BIGMODPOW
+
+- **計算:** 2¹⁰ mod 1000 = 1024 mod 1000 = 24.
+- **定義域と制限:** a,e,m ∈ ℤ; e ≥ 0; m > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMODPOW(Fcc_BIGINT("2"), Fcc_BIGINT("10"), Fcc_BIGINT("1000")) \L;
+    ret 0;
+::EFcc
+```
+```output
+24
+```
+
+### Fcc_BIGMODINV
+
+- **計算:** 3·4 = 12 ≡ 1 (mod 11).
+- **定義域と制限:** a,m ∈ ℤ; m > 1; gcd(a,m)=1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMODINV(Fcc_BIGINT("3"), Fcc_BIGINT("11")) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_BIGSQRT
+
+- **計算:** 3² ≤ 10 < 4² ⇒ ⌊√10⌋ = 3.
+- **定義域と制限:** n ∈ ℤ; n ≥ 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGSQRT(Fcc_BIGINT("10")) \L;
+    ret 0;
+::EFcc
+```
+```output
+3
+```
+
+### Fcc_BIGCOMBINATION
+
+- **計算:** C(10,3) = 10!/(3!·7!) = 120.
+- **定義域と制限:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGCOMBINATION(10, 3) \L;
+    ret 0;
+::EFcc
+```
+```output
+120
+```
+
+### Fcc_BIGPERMUTATION
+
+- **計算:** P(10,3) = 10!/7! = 10·9·8 = 720.
+- **定義域と制限:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGPERMUTATION(10, 3) \L;
+    ret 0;
+::EFcc
+```
+```output
+720
+```
+
+### Fcc_BIGCATALAN
+
+- **計算:** C₄ = (1/5)·C(8,4) = 70/5 = 14.
+- **定義域と制限:** n ∈ ℤ; 0 ≤ n ≤ 8202.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGCATALAN(4) \L;
+    ret 0;
+::EFcc
+```
+```output
+14
+```
