@@ -1117,3 +1117,473 @@ Int Fcc_MAIN() ::
 ```output
 4.000000
 ```
+
+### Fcc_POLAR2CART
+
+$$
+\begin{gathered}x=r\cos\theta,\quad y=r\sin\theta\\r=2,\ \theta=\pi/3\Rightarrow(x,y)=(1,\sqrt3)\end{gathered}
+$$
+
+- **定義域と単位:** 慣例上は半径r≥0、+Xからの角度はラジアン。実装は負の半径を拒否しない。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_POLAR2CART(2, 1.0471975511965976);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000 1.732051
+```
+
+### Fcc_CART2POLAR
+
+$$
+\begin{gathered}r=\sqrt{x^2+y^2},\quad\theta=\operatorname{atan2}(y,x)\\(x,y)=(3,4)\Rightarrow(r,\theta)=(5,\operatorname{atan2}(4,3))\end{gathered}
+$$
+
+- **定義域と単位:** 半径とatan2による方位角（ラジアン）を返す。原点では方位角は数学的に未定義であり、実装は浮動小数点atan2の規約に従う。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_CART2POLAR(3, 4);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000 0.927295
+```
+
+### Fcc_SPHERE2CART
+
+$$
+\begin{gathered}(x,y,z)=(r\sin\phi\cos\theta,r\sin\phi\sin\theta,r\cos\phi)\\r=2,\ \phi=\theta=\pi/3\Rightarrow(x,y,z)=(\sqrt3/2,3/2,1)\end{gathered}
+$$
+
+- **定義域と単位:** 慣例上r≥0、極角φは+Zから[0,π]、方位角θは+Xから測る。角度はラジアン。実装はこれらの範囲を制限せず式を計算する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_SPHERE2CART(2, 1.0471975511965976, 1.0471975511965976);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.866025 1.500000 1.000000
+```
+
+### Fcc_CART2SPHERE
+
+$$
+\begin{gathered}\rho=\sqrt{x^2+y^2},\quad r=\sqrt{\rho^2+z^2}\\\phi=\operatorname{atan2}(\rho,z),\quad\theta=\operatorname{atan2}(y,x)\\(x,y,z)=(3,4,12)\Rightarrow(r,\phi,\theta)=(13,\operatorname{atan2}(5,12),\operatorname{atan2}(4,3))\end{gathered}
+$$
+
+- **定義域と単位:** 半径、+Zからの極角、+Xからの方位角を返す。角度はラジアン。Z軸上の方位角と原点での両角度は数学的に一意でなく、atan2が戻り値を決める。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_CART2SPHERE(3, 4, 12);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+13.000000 0.394791 0.927295
+```
+
+### Fcc_CYL2CART
+
+$$
+\begin{gathered}(x,y,z)=(r\cos\theta,r\sin\theta,z)\\r=2,\ \theta=\pi/3,\ z=5\Rightarrow(x,y,z)=(1,\sqrt3,5)\end{gathered}
+$$
+
+- **定義域と単位:** 慣例上は半径r≥0、+Xからの角度はラジアン。実装は負の半径を拒否しない。 高さzは変わらない。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_CYL2CART(2, 1.0471975511965976, 5);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000 1.732051 5.000000
+```
+
+### Fcc_CART2CYL
+
+$$
+\begin{gathered}(r,\theta,z)=(\sqrt{x^2+y^2},\operatorname{atan2}(y,x),z)\\(x,y,z)=(3,4,5)\Rightarrow(r,\theta,z)=(5,\operatorname{atan2}(4,3),5)\end{gathered}
+$$
+
+- **定義域と単位:** 半径、方位角（ラジアン）、変化しない高さを返す。x=y=0では方位角は数学的に未定義であり、atan2が値を決める。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_CART2CYL(3, 4, 5);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000 0.927295 5.000000
+```
+
+### Fcc_ROT2
+
+$$
+\begin{gathered}R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\\R(\pi/2)(2,3)^T=(-3,2)^T\end{gathered}
+$$
+
+- **定義域と単位:** 角度はラジアン。右手系の能動回転。例では返された行列を点に適用する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_TRANSFORM(Fcc_ROT2(Fcc_DEG2RAD(90)), Fcc_POINT2(2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3.000000 2.000000
+```
+
+### Fcc_ROTX
+
+$$
+\begin{gathered}R_x(\theta)=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}\\R_x(\pi/2)(1,2,3)^T=(1,-3,2)^T\end{gathered}
+$$
+
+- **定義域と単位:** 角度はラジアン。右手系の能動回転。例では返された行列を点に適用する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_TRANSFORM(Fcc_ROTX(Fcc_DEG2RAD(90)), Fcc_POINT3(1, 2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000 -3.000000 2.000000
+```
+
+### Fcc_ROTY
+
+$$
+\begin{gathered}R_y(\theta)=\begin{pmatrix}\cos\theta&0&\sin\theta\\0&1&0\\-\sin\theta&0&\cos\theta\end{pmatrix}\\R_y(\pi/2)(1,2,3)^T=(3,2,-1)^T\end{gathered}
+$$
+
+- **定義域と単位:** 角度はラジアン。右手系の能動回転。例では返された行列を点に適用する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_TRANSFORM(Fcc_ROTY(Fcc_DEG2RAD(90)), Fcc_POINT3(1, 2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000 2.000000 -1.000000
+```
+
+### Fcc_ROTZ
+
+$$
+\begin{gathered}R_z(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}\\R_z(\pi/2)(1,2,3)^T=(-2,1,3)^T\end{gathered}
+$$
+
+- **定義域と単位:** 角度はラジアン。右手系の能動回転。例では返された行列を点に適用する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_TRANSFORM(Fcc_ROTZ(Fcc_DEG2RAD(90)), Fcc_POINT3(1, 2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000 1.000000 3.000000
+```
+
+### Fcc_ROTAXIS
+
+$$
+\begin{gathered}\hat u=u/\|u\|,\quad R=I\cos\theta+(1-\cos\theta)\hat u\hat u^T+[\hat u]_\times\sin\theta\\{}[\hat u]_\times v=\hat u\times v\\u=(0,0,2),\ \theta=\pi/2,\ v=(1,2,3)\Rightarrow Rv=(-2,1,3)\end{gathered}
+$$
+
+- **定義域と単位:** 非零の3次元軸（内部で正規化）とラジアン角。例では回転行列を点に適用する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_TRANSFORM(Fcc_ROTAXIS(Fcc_POINT3(0, 0, 2), Fcc_DEG2RAD(90)), Fcc_POINT3(1, 2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000 1.000000 3.000000
+```
+
+### Fcc_ROTEULER
+
+$$
+\begin{gathered}R=R_z(\psi)R_y(\theta)R_x(\phi)\\\psi=\theta=\phi=\pi/2,\ v=(1,2,3)^T\Rightarrow Rv=(3,2,-1)^T\end{gathered}
+$$
+
+- **定義域と単位:** 引数はヨーψ、ピッチθ、ロールφ（ラジアン）。能動回転はX、Y、Zの順に適用される。例では返された行列を点に適用する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_TRANSFORM(Fcc_ROTEULER(Fcc_DEG2RAD(90), Fcc_DEG2RAD(90), Fcc_DEG2RAD(90)), Fcc_POINT3(1, 2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000 2.000000 -1.000000
+```
+
+### Fcc_SCALEMATRIX
+
+$$
+\begin{gathered}S=\operatorname{diag}(s_x,s_y,s_z)\\S=\operatorname{diag}(2,3,4),\ v=(1,2,3)^T\Rightarrow Sv=(2,6,12)^T\end{gathered}
+$$
+
+- **定義域と単位:** 有限で無次元の3つの拡大縮小係数。0は軸方向をつぶし、負の値は反転する。例では返された行列を適用する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_TRANSFORM(Fcc_SCALEMATRIX(2, 3, 4), Fcc_POINT3(1, 2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 6.000000 12.000000
+```
+
+### Fcc_AFFINE
+
+$$
+\begin{gathered}H=\begin{pmatrix}R&t\\0&1\end{pmatrix},\quad H\binom{v}{1}=\binom{Rv+t}{1}\\R=\operatorname{diag}(2,3,4),\ v=(1,2,3)^T,\ t=(5,6,7)^T\\Rv+t=(7,12,19)^T\end{gathered}
+$$
+
+- **定義域と単位:** 3×3行列と3成分の並進ベクトルを指定する。同次4×4行列を返す。線形変換の後に並進を適用する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_TRANSFORM(Fcc_AFFINE(Fcc_SCALEMATRIX(2, 3, 4), Fcc_POINT3(5, 6, 7)), Fcc_POINT3(1, 2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+7.000000 12.000000 19.000000
+```
+
+### Fcc_TRANSFORM
+
+$$
+\begin{gathered}v'=Mv\quad(M\in\mathbb R^{n\times n},\ n=2,3)\\(w_1,w_2,w_3,w_4)^T=H(v_1,v_2,v_3,1)^T,\quad v'=(w_1,w_2,w_3)^T/w_4\\M=\operatorname{diag}(2,3,4),\ v=(1,2,3)^T\Rightarrow v'=(2,6,12)^T\end{gathered}
+$$
+
+- **定義域と単位:** 対応する次元の2×2または3×3行列、あるいは3次元点と4×4行列。後者では第4同次成分で除算し、0ならエラーとなる。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_TRANSFORM(Fcc_SCALEMATRIX(2, 3, 4), Fcc_POINT3(1, 2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 6.000000 12.000000
+```
+
+### Fcc_QUATAXIS
+
+$$
+\begin{gathered}\hat u=u/\|u\|,\quad q=(\cos(\theta/2),\hat u\sin(\theta/2))\\u=(0,0,2),\ \theta=\pi/2\Rightarrow q=(\sqrt2/2,0,0,\sqrt2/2)\end{gathered}
+$$
+
+- **定義域と単位:** 非零の3次元軸（内部で正規化）とラジアン角。単位四元数を[w,x,y,z]の順で返す。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_QUATAXIS(Fcc_POINT3(0, 0, 2), Fcc_DEG2RAD(90));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) >> " " >> Fcc_FMTFIXED($VT_R[3], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.707107 0.000000 0.000000 0.707107
+```
+
+### Fcc_QUATMUL
+
+$$
+\begin{gathered}p=(a,u),\ q=(b,v),\quad pq=(ab-u\cdot v,av+bu+u\times v)\\p=(1,2,3,4),\ q=(5,6,7,8)\Rightarrow pq=(-60,12,30,24)\end{gathered}
+$$
+
+- **定義域と単位:** 4成分の四元数2つ[w,x,y,z]を指定する。成分ごとの積でなくハミルトン積。単位四元数の回転ではQがPより先に作用する。実装はオペランドを正規化しない。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_P[4] = {1,2,3,4};
+    Vector $VT_Q[4] = {5,6,7,8};
+    Vector $VT_R[1];
+    $VT_R = Fcc_QUATMUL($VT_P, $VT_Q);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) >> " " >> Fcc_FMTFIXED($VT_R[3], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-60.000000 12.000000 30.000000 24.000000
+```
+
+### Fcc_QUATROTATE
+
+$$
+\begin{gathered}\hat q=q/\|q\|,\quad (0,v')=\hat q(0,v)\hat q^*\\q=(\sqrt2/2,0,0,\sqrt2/2),\ v=(1,2,3)\Rightarrow v'=(-2,1,3)\end{gathered}
+$$
+
+- **定義域と単位:** 非零の4成分四元数（内部で正規化）と3次元点。共役q*はベクトル部の符号を反転する。結果は元の座標単位を保つ。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_QUATROTATE(Fcc_QUATAXIS(Fcc_POINT3(0, 0, 2), Fcc_DEG2RAD(90)), Fcc_POINT3(1, 2, 3));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000 1.000000 3.000000
+```
