@@ -69,7 +69,7 @@ auto Compiler::staticMember(bool instruction) -> Ty {
    if(instruction){store(v,false,false);return v.ty;}
    if(itemAhead(v)){itemPlace(v);itemLoad();return lists[v.ty-LIST];}
    const Ty ty=address(v);
-   if(isStruct(ty))localStruct(v);else readValue(false,v);
+   if(isStruct(ty))localStruct(v);else readValue(aggregate(v.ty)&&ty==D,v);
    return ty;
   }
   if(instruction){

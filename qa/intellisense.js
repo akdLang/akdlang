@@ -113,7 +113,7 @@ const listItem=type=>/^List<(\w+)>$/.exec(type||'')?.[1];
 function symbols(text,offset,file,open=new Set()){
  // List<Str> is read as one name of the same length, and shown as written.
  const lists=new Map();
- const clean=mask(text).replace(/%\s*<[^>]*>/g,m=>m.replace(/[^\n]/g,' ')).replace(/\bList<\s*([A-Z]\w*)\s*>/g,(all,item)=>{const name=all.replace(/\W/g,'_');lists.set(name,`List<${item}>`);return name;});
+ const clean=mask(text).replace(/%\s*<[^>]*>/g,m=>m.replace(/[^\n]/g,' ')).replace(/\bList\s*<\s*([A-Z]\w*)\s*>/g,(all,item)=>{const name=all.replace(/\W/g,'_');lists.set(name,`List<${item}>`);return name;});
  const written=s=>s.replace(/\bList_\w+/g,x=>lists.get(x)||x);
  const shown=list=>list.map(x=>({...x,type:written(x.type),...(x.args===undefined?{}:{args:written(x.args)})}));
  const regions=namespaceRegions(clean);
@@ -206,11 +206,15 @@ function pathFields(s,before){
   return [...s.fieldsOf(qualifier),...s.methodsOf(qualifier)].filter(x=>x.shared&&x.owner===qualifier&&allowed(x));
  // SUPER. reaches the methods of the base that have a body.
  if(/\bSUPER\s*\.\s*$/.test(before))return s.methodsOf(s.parentOf(s.variables.find(v=>v.name==='this')?.type)).filter(x=>x.type&&!x.abstract&&!x.shared&&allowed(x));
- const path=before.match(/((?:\$VR_\w+|\bthis)\s*(?:\[[^[\]]*\]\s*)?\.\s*(?:\$VR_\w+\s*(?:\[[^[\]]*\]\s*)?\.\s*)*)$/)?.[1].replace(/\[[^[\]]*\]/g,'[]').match(/\$VR_\w+\s*(?:\[\])?|this/g);
- if(!path)return null;
+ // Each index becomes #, from the inside out, since it can have others.
+ let plain=before;
+ for(let next;(next=plain.replace(/\s*\[[^[\]]*\]/g,'#'))!==plain;)plain=next;
+ const [,owner,chain]=plain.match(/(?:(?<![\w$])([A-Z]\w*)\s*\.\s*)?((?:\$VR_\w+|\bthis)#*\s*\.\s*(?:\$VR_\w+#*\s*\.\s*)*)$/)||[];
+ if(!chain)return null;
+ const path=chain.match(/\$VR_\w+#*|this/g);
  // An index reaches the item of a List.
- const step=(part,from)=>{const name=part.replace(/\W+$/,''),type=from.find(x=>x.name===name)?.type;return part.endsWith(']')?listItem(s.baseOf(type)||type):type;};
- let type=step(path[0],[...s.variables].reverse());
+ const step=(part,from)=>{const name=part.replace(/\W+$/,''),type=from.find(x=>x.name===name)?.type;return part.endsWith('#')?listItem(s.baseOf(type)||type):type;};
+ let type=step(path[0],owner?s.fieldsOf(owner).filter(x=>x.shared&&x.owner===owner&&allowed(x)):[...s.variables].reverse());
  for(const part of path.slice(1))type=step(part,s.fieldsOf(type));
  return [...s.fieldsOf(type),...s.methodsOf(type).filter(x=>x.type)].filter(x=>!x.shared&&allowed(x));
 }

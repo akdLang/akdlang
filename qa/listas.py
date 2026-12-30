@@ -101,6 +101,10 @@ def register(case):
     root = 'CALL_LIB AKSOLVER;\n'
     check(540, 'em-callback-protegido', 'Psh >> Fcc_BISECTION(Fcc_F,0.0,3.0,0.000000001,100);', '1.5', header=root, helper='Double Fcc_F(Double $VR_X) :: List<Double> $VR_L; $VR_L.Fcc_ADD($VR_X); $VR_L.Fcc_ADD(0-1.5); $VR_L.Fcc_SORT(Fcc_G); $VR_L[0]+=$VR_L[1]; ret $VR_L[0]; ::EFcc\nInt Fcc_G(Double $VR_A, Double $VR_B) :: IF $VR_A>$VR_B :: ret 0-1; ::EIF ret 1; ::EFcc\n')
 
+    # The items are only in the list while the function allocates.
+    check(540, 'comparacao-coleta-textos-calculados', 'List<Str> $VR_L; Int $VR_I; FOR $VR_I=0; $VR_I<40; $VR_I++ :: $VR_L.Fcc_ADD("item"+Str(50-$VR_I)); ::EFOR $VR_L.Fcc_SORT(Fcc_C); Fcc_SHOW($VR_L);', ''.join(f'item{50-i} ' for i in reversed(range(40))),
+          helper=SHOWS+'Int Fcc_C(Str $VR_X, Str $VR_Y) :: Str $VR_S=$VR_X+"abc"+$VR_Y; ret 0-1; ::EFcc\n')
+
     # Errors while the program runs
     for name, body in [('le-vazia', 'Psh >> $VR_L[0];'), ('grava-vazia', '$VR_L[0]=1;'), ('le-negativo', '$VR_L.Fcc_ADD(1); Psh >> $VR_L[0-1];'), ('grava-no-fim', '$VR_L.Fcc_ADD(1); $VR_L[1]=2;'),
                        ('remove-no-fim', '$VR_L.Fcc_ADD(1); $VR_L.Fcc_REMOVE(1);'), ('remove-negativo', '$VR_L.Fcc_ADD(1); $VR_L.Fcc_REMOVE(0-1);'), ('insere-depois-do-fim', '$VR_L.Fcc_INSERT(1,1);'), ('insere-negativo', '$VR_L.Fcc_INSERT(0-1,1);')]:
@@ -116,6 +120,14 @@ def register(case):
     stops('underflow-nao-se-perde', 'Psh >> Fcc_BISECTION(Fcc_F,0.5,3.0,0.000000001,100);', 'AKSOLVER: underflow em dependencia numerica', header=root, helper=tiny)
     stops('underflow-na-comparacao', 'Psh >> Fcc_BISECTION(Fcc_F,0.5,3.0,0.000000001,100);', 'AKSOLVER: underflow em dependencia numerica', header=root,
           helper='Double Fcc_F(Double $VR_X) :: List<Double> $VR_L; $VR_L.Fcc_ADD(1.0e-200); $VR_L.Fcc_ADD(1.0e-201); $VR_L.Fcc_SORT(Fcc_G); ret $VR_X-1; ::EFcc\nInt Fcc_G(Double $VR_A, Double $VR_B) :: ret Int($VR_A*$VR_B); ::EFcc\n')
+    stops('underflow-na-gravacao', 'Psh >> Fcc_BISECTION(Fcc_F,0.5,3.0,0.000000001,100);', 'AKSOLVER: underflow em dependencia numerica', header=root,
+          helper='Double Fcc_F(Double $VR_X) :: List<Double> $VR_L; $VR_L.Fcc_ADD(1); $VR_L[0]=$VR_X*1.0e-200*1.0e-200; ret $VR_L[0]+$VR_X-1; ::EFcc\n')
+    # The mark stays in the cell of the Vector or Matrix, whatever the path to it.
+    header = root+'LIVE STRUCT N :: Vector $VT_V; Matrix $VT_M; ::ESTRUCT\nCLASS X :: PUBLIC STATIC List<N> $VR_G; ::ECLASS\n'
+    for cell in ('$VT_V[0]', '$VT_M[0][1]'):
+        for name, start in (('static', 'X.$VR_G[0]'), ('local', '$VR_L[0]')):
+            stops(f'underflow-na-celula-{name}-{cell[4].lower()}', 'Vector $VT_A[2]; Matrix $VT_B[1][2]; N $VR_N; $VR_N.$VT_V=$VT_A; $VR_N.$VT_M=$VT_B; X.$VR_G.Fcc_ADD($VR_N); Psh >> Fcc_BISECTION(Fcc_F,0.5,3.0,0.000000001,100);', 'AKSOLVER: underflow na amostra', header=header,
+                  helper=f'Double Fcc_F(Double $VR_X) :: List<N> $VR_L=X.$VR_G; $VR_L[0].{cell}=$VR_X*1.0e-200*1.0e-200; ret {start}.{cell}+$VR_X-1; ::EFcc\n')
     # Refused by the compiler
     refused('sem-tipo', 'List $VR_L;', 'List requer o tipo dos itens: List<Int>')
     for name, ty, shown in [('matrix', 'Matrix', 'Matrix'), ('lista', 'List<Int>', 'List'), ('struct', 'S', 'S')]:
@@ -142,6 +154,7 @@ def register(case):
 
     # Memory
     check(542, 'mil-objetos-em-anel', 'List<A> $VR_L; Int $VR_I; FOR $VR_I=0; $VR_I<1000; $VR_I++ :: A $VR_X=NEW A($VR_I,"t"+Str($VR_I)); $VR_X.$VR_F.Fcc_ADD($VR_X); $VR_L.Fcc_ADD($VR_X); ::EFOR Psh >> $VR_L[0].$VR_T >> $VR_L[999].$VR_F[0].$VR_T;', 't0t999', header=A)
+    check(542, 'live-struct-so-na-lista', 'List<No> $VR_L; Int $VR_I; FOR $VR_I=0; $VR_I<9; $VR_I++ :: No $VR_X; $VR_X.$VR_T="n"+Str($VR_I); $VR_L.Fcc_ADD($VR_X); ::EFOR $VR_X=NULL; FOR $VR_I=0; $VR_I<600; $VR_I++ :: Str $VR_S="z"+Str($VR_I); ::EFOR FOR $VR_I=0; $VR_I<9; $VR_I++ :: Psh >> $VR_L[$VR_I].$VR_T >> " "; ::EFOR', ''.join(f'n{i} ' for i in range(9)), header='LIVE STRUCT No :: Str $VR_T; ::ESTRUCT\n')
     check(542, 'listas-abandonadas', 'Int $VR_J; FOR $VR_J=0; $VR_J<60; $VR_J++ :: List<Int> $VR_L; WHILE $VR_L.Fcc_LEN()<20000 :: $VR_L.Fcc_ADD(1); ::EWHILE ::EFOR Psh >> $VR_L.Fcc_LEN(); // AKDLANG_MEMORY=2\n', '20000')
     check(542, 'quase-no-limite', L+'WHILE $VR_L.Fcc_LEN()<100000 :: $VR_L.Fcc_ADD(1); ::EWHILE Psh >> $VR_L.Fcc_LEN(); // AKDLANG_MEMORY=1\n', '100000')
     check(542, 'limite', L+'WHILE TRUE :: $VR_L.Fcc_ADD(1); ::EWHILE // AKDLANG_MEMORY=1\n', error='limite de memoria de List excedido', rc=2)
