@@ -479,6 +479,46 @@ int main(void){
  frame[0]=0;
  gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
  puts("PASS GEN542 list items order and bytes");
+ // When a collection is asked for. The groups are only counted here.
+ {
+ const size_t limit=ak_memory_limit;
+ #define ASKS(...) (gc_debt=gc_new=ak_gc_pending=gc_kept=str_bytes=mat_bytes=live_bytes=array_bytes=object_bytes=adv_count=gc_survivors=0,(__VA_ARGS__),gc_pace(),ak_gc_pending)
+ const size_t big=1024*MIB;
+ ak_memory_limit=big;
+ // At least 1 MiB, and half of what survived.
+ assert(!ASKS(gc_debt=MIB-1) && ASKS(gc_debt=MIB));
+ assert(!ASKS(gc_kept=200*MIB,gc_debt=100*MIB-1) && ASKS(gc_kept=200*MIB,gc_debt=100*MIB));
+ // Every group below its limit, and 1.8 GiB in all: the fullest one decides.
+ assert(!ASKS(gc_kept=1800*MIB,str_bytes=mat_bytes=live_bytes=600*MIB,gc_debt=106*MIB-1));
+ assert(ASKS(gc_kept=1800*MIB,str_bytes=mat_bytes=live_bytes=600*MIB,gc_debt=106*MIB));
+ assert(ASKS(gc_kept=big,str_bytes=big-40*MIB,gc_debt=10*MIB) && !ASKS(gc_kept=big,str_bytes=big-40*MIB,gc_debt=10*MIB-1));
+ assert(ASKS(gc_kept=big,mat_bytes=big-40*MIB,gc_debt=10*MIB) && !ASKS(gc_kept=big,mat_bytes=big-40*MIB,gc_debt=10*MIB-1));
+ assert(ASKS(gc_kept=big,live_bytes=big-40*MIB,gc_debt=10*MIB) && !ASKS(gc_kept=big,live_bytes=big-40*MIB,gc_debt=10*MIB-1));
+ // Arrays have a collection of their own.
+ assert(!ASKS(gc_kept=big,array_bytes=big,gc_debt=200*MIB));
+ // The objects of the libraries have four times the limit.
+ assert(ASKS(gc_kept=4*big,object_bytes=4*big-40*MIB,gc_debt=10*MIB) && !ASKS(gc_kept=4*big,object_bytes=4*big-40*MIB,gc_debt=10*MIB-1));
+ // As many allocations as survivors, but fewer near the limit of numbers.
+ assert(!ASKS(gc_new=255) && ASKS(gc_new=256));
+ assert(!ASKS(gc_survivors=100000,gc_new=99999) && ASKS(gc_survivors=100000,gc_new=100000));
+ assert(ASKS(gc_survivors=100000,adv_count=ADV_MAX-1000,gc_new=500) && !ASKS(gc_survivors=100000,adv_count=ADV_MAX-1000,gc_new=499));
+ // One text has up to 1 GiB, and all of them the limit of the group.
+ ak_memory_limit=4*big;
+ assert(STR_LIMIT==big && MAT_LIMIT==4*big && LIVE_LIMIT==4*big && ARRAY_LIMIT==4*big && OBJECT_LIMIT==16*big);
+ (void)ASKS(str_bytes=big-5);
+ str_alloc(10);
+ (void)ASKS(0);
+ gc_survivors=0;ak_gc_pending=0;str_bytes=10;ak_memory_limit=limit;
+ // What survives a collection is what the next one waits for.
+ static uint64_t frame[1];
+ const uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+1);
+ COLLECT_FROM(low);assert(!gc_count && !gc_kept);
+ frame[0]=(uintptr_t)str_alloc(5000);
+ COLLECT_FROM(low);assert(gc_count==1 && gc_kept==5000);
+ #undef ASKS
+ gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
+ puts("PASS GEN537 when a collection is asked for");
  }
  }
 }

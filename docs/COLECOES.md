@@ -16,7 +16,7 @@ Aprovado em 2026-12-30 na [proposta de coleções e erros](PROPOSTA-COLECOES-E-E
 | `Fcc_SORT(função)` | `Int(Tipo, Tipo)`, de qualquer forma aceita por `FBACK`. Obrigatória em `Bool`, `ENUM` e objetos |
 | Uso da lista pela função de comparação | Erro |
 | Underflow em função protegida | Interrompe o programa ao gravar na lista, que não guarda a marca |
-| Memória | Itens somam com os arrays de tamanho calculado no limite de `AKDLANG_MEMORY`. Lixo é coletado antes do erro |
+| Memória | Itens somam com os arrays de tamanho calculado no limite de `AKDLANG_MEMORY`. Lixo é coletado antes do erro. `Fcc_SORT` usa mais 16 bytes por item enquanto ordena, fora desse limite |
 
 ## Etapas seguintes
 

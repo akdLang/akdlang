@@ -19,19 +19,25 @@ def register(case):
     chain = 'N $VR_L; Int $VR_I; FOR $VR_I=0; $VR_I<1100; $VR_I++ :: N $VR_X=NEW N(); $VR_X.$VR_F7999=$VR_I; $VR_X.$VR_P=$VR_L; $VR_L=$VR_X; ::EFOR Psh >> $VR_L.$VR_F7999 >> " " >> $VR_L.$VR_P.$VR_F7999;'
     check(537, 'objetos-acima-de-64-mib', chain, '1099 1098', functions=node)
     check(537, 'objetos-no-limite-menor', chain, err='limite de memoria de objetos excedido', functions=node, memory=64)
+    vectors = 'V $VR_L; Int $VR_I; FOR $VR_I=0; $VR_I<1100; $VR_I++ :: V $VR_X; Vector $VT_A[8192]; $VT_A[8191]=$VR_I; $VR_X.$VT_V=$VT_A; $VR_X.$VR_P=$VR_L; $VR_L=$VR_X; ::EFOR Psh >> $VR_L.$VT_V[8191] >> " " >> $VR_L.$VR_P.$VT_V[8191];'
+    check(537, 'vetores-acima-de-64-mib', vectors, '1099 1098', functions='LIVE STRUCT V :: Vector $VT_V; V $VR_P; ::ESTRUCT\n')
+    check(537, 'vetores-no-limite-menor', vectors, err='limite de memoria AKTRIX excedido', functions='LIVE STRUCT V :: Vector $VT_V; V $VR_P; ::ESTRUCT\n', memory=64)
     # The old limit was 8192 numbers in use.
     fields = ' '.join(f'PUBLIC BigInt $VR_B{i};' for i in range(100))
     values = ' '.join(f'$VR_X.$VR_B{i}=Fcc_BIGFACT({i});' for i in range(100))
     check(537, 'nove-mil-bigint', f'N $VR_L; Int $VR_I; FOR $VR_I=0; $VR_I<90; $VR_I++ :: N $VR_X=NEW N(); {values} $VR_X.$VR_P=$VR_L; $VR_L=$VR_X; ::EFOR Psh >> $VR_L.$VR_P.$VR_B5;', '120', header='CALL_LIB AKMAG;\n', functions=f'CLASS N ::\n {fields}\n PUBLIC N $VR_P;\n::ECLASS\n')
 
-    # Garbage never reaches the limit, however small the room.
+    # Garbage of 1 MB at a time does not reach the limit, even with little room.
     loop = 'Str $VR_A; Int $VR_I; FOR $VR_I=0; $VR_I<200; $VR_I++ :: $VR_A=Fcc_STRREPEAT("abcdefghij",100000); ::EFOR Psh >> Fcc_STRBYTES($VR_A);'
     check(537, 'lixo-com-pouca-memoria', loop, '1000000', header=string, memory=4)
     check(537, 'lixo-com-muito-vivo', 'Str $VR_B=Fcc_STRREPEAT("abcdefghij",2000000); '+loop, '1000000', header=string, memory=24)
 
-    # The objects of the libraries: 28 MiB in use, of 32, and 200 lists of 1 MiB.
-    fill = 'Str $VR_S=Fcc_STRREPEAT("abcdefgh",131000); StrList $VR_L=Fcc_LISTNEW(); Int $VR_I; FOR $VR_I=0; $VR_I<28; $VR_I++ :: Fcc_LISTADD($VR_L,$VR_S); ::EFOR '
-    check(537, 'lixo-de-biblioteca', fill+'FOR $VR_I=0; $VR_I<200; $VR_I++ :: StrList $VR_M=Fcc_LISTNEW(); Fcc_LISTADD($VR_M,$VR_S); ::EFOR Psh >> Fcc_LISTLEN($VR_L);', '28', header=string, memory=8)
+    # The objects of the libraries: 122 MiB in use, of 128, and 200 lists of 1 MiB.
+    fill = 'Str $VR_S=Fcc_STRREPEAT("abcdefgh",131000); StrList $VR_L=Fcc_LISTNEW(); Int $VR_I; FOR $VR_I=0; $VR_I<122; $VR_I++ :: Fcc_LISTADD($VR_L,$VR_S); ::EFOR '
+    check(537, 'lixo-de-biblioteca', fill+'FOR $VR_I=0; $VR_I<200; $VR_I++ :: StrList $VR_M=Fcc_LISTNEW(); Fcc_LISTADD($VR_M,$VR_S); ::EFOR Psh >> Fcc_LISTLEN($VR_L);', '122', header=string, memory=32)
+    kept = 'Str $VR_S=Fcc_STRREPEAT("abcdefgh",131000); StrList $VR_L=Fcc_LISTNEW(); Int $VR_I; FOR $VR_I=0; $VR_I<%d; $VR_I++ :: Fcc_LISTADD($VR_L,$VR_S); ::EFOR Psh >> Fcc_LISTLEN($VR_L);'
+    check(537, 'biblioteca-quatro-vezes', kept % 7, '7', header=string, memory=2)
+    check(537, 'biblioteca-acima-de-quatro-vezes', kept % 9, err='limite de memoria de objetos de biblioteca excedido', header=string, memory=2)
 
     text = 'Str $VR_A=Fcc_STRREPEAT("a",1048575); Psh >> Fcc_STRBYTES($VR_A);'
     check(537, 'um-mib-exato', text, '1048575', header=string, memory=1)

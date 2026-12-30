@@ -24,7 +24,7 @@ A assinatura, a documentação e o editor vêm da mesma tabela, `libraries/libs.
 
 - **A gramática não mudou.** Os tipos novos são nomes que só existem em um arquivo que importa a biblioteca deles. Um programa antigo com o mesmo nome continua válido.
 - **As funções novas da AKFILE não reservam o nome.** Um programa que já tinha uma `Fcc_RENAME` própria, por exemplo, continua usando a dele.
-- **Objetos são rastreados pelo coletor existente**, com limite próprio de 256 MiB somados.
+- **Objetos são rastreados pelo coletor existente**, com limite próprio de 256 MiB somados (4 GiB por padrão desde 2026-12-30).
 - **As marcas de underflow** de AKSOLVER e AKFLUX atravessam as funções novas. Um objeto não guarda marcas, então criar um a partir de um valor com underflow, dentro de um método numérico, é erro.
 - **Matrix e Vector continuam com até 8.192 elementos.** É um contrato homologado. Ampliá-lo está no [backlog](backlog-tecnico.md).
 - **glibc 2.35** continua suficiente para os programas que usam componentes do sistema. Um teste confere.
