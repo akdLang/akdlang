@@ -1,6 +1,6 @@
 # AKMATH：対数
 
-[English](../en/akmath-logarithms.md) · [Português (Brasil)](../pt-BR/akmath-logarithms.md) · [Español](../es-ES/akmath-logarithms.md) · [Français](../fr-FR/akmath-logarithms.md) · [Deutsch](../de-DE/akmath-logarithms.md) · [日本語](../ja-JP/akmath-logarithms.md) · [简体中文](../zh-CN/akmath-logarithms.md)
+[🇺🇸 English](../en/akmath-logarithms.md) · [🇧🇷 Português (Brasil)](../pt-BR/akmath-logarithms.md) · [🇪🇸 Español](../es-ES/akmath-logarithms.md) · [🇫🇷 Français](../fr-FR/akmath-logarithms.md) · [🇩🇪 Deutsch](../de-DE/akmath-logarithms.md) · [🇯🇵 日本語](../ja-JP/akmath-logarithms.md) · [🇨🇳 简体中文](../zh-CN/akmath-logarithms.md)
 
 `Fcc_LOG(Number)` と `Fcc_LOG10(Number)` は常用対数（底 10）を返し、`Fcc_LN(Number)` は自然対数を返します。3 つの関数はいずれも `Double` を返します。`Number` は API リファレンスで使用できる数値引数を表し、宣言用の型ではありません。
 
@@ -33,4 +33,4 @@ Int Fcc_MAIN() ::
 
 関連関数：`Fcc_LOG2`（底 2）、`Fcc_LOGBASE`（任意の底）、`Fcc_LOG1P`（1 + x の自然対数。0 に近い x に有用）。
 
-[日本語](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)
+[🇯🇵 日本語](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)

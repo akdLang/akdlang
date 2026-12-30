@@ -31,6 +31,20 @@ for locale in LOCALES:
     page = ROOT/'docs'/locale/PILOT
     check(f'{locale} {PILOT} example parity', bool(canonical_examples) and page.is_file() and re.findall(example_pattern, page.read_text(), re.S) == canonical_examples)
 
+# Every localized index and translated pilot keeps the same ordered, textual
+# language links. Flags decorate the labels; the links remain ordinary Markdown.
+LANGUAGE_LABELS = ('🇺🇸 English', '🇧🇷 Português (Brasil)', '🇪🇸 Español',
+                   '🇫🇷 Français', '🇩🇪 Deutsch', '🇯🇵 日本語', '🇨🇳 简体中文')
+for locale in LOCALES:
+    for filename in ('README.md', PILOT):
+        page = ROOT/'docs'/locale/filename
+        selector = ' · '.join(
+            f'[{label}](../{target}/{filename})'
+            for target, label in zip(LOCALES, LANGUAGE_LABELS)
+        )
+        check(f'{locale}/{filename} language navigation',
+              page.is_file() and selector in page.read_text().splitlines())
+
 for page in sorted(p for locale in LOCALES for p in (ROOT/'docs'/locale).glob('*.md')):
     text = page.read_text()
     for i, (source, expected) in enumerate(re.findall(r'```akdlang\n(.*?)```\n(?:```output\n(.*?)```)?', text, re.S), 1):
