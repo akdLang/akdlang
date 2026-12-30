@@ -564,11 +564,15 @@ int main(void){
  for(uint64_t i=0;i<100000;i++){ak_map_put(q,i,i*3,low);if(i>=20)assert(ak_map_remove(q,i-20)==(i-20)*3);}
  assert(ak_map_len(q)==20 && ((Map*)(uintptr_t)q)->cap==32);
  // Growing near the limit first releases what nobody uses.
- for(int i=0;i<3;i++){
+ const uint64_t limit=ak_memory_limit;
+ ak_memory_limit=1<<20;
+ for(int i=0;i<9;i++){
   const uint64_t n=frame[0]=ak_map_new(0,0,low);
   for(uint64_t k=0;((Map*)(uintptr_t)n)->cap<=ARRAY_LIMIT/MAP_BYTES/4;k++)ak_map_put(n,k,1,low);
  }
  frame[0]=0;
+ for(size_t i=0;i<=ARRAY_LIMIT/sizeof(Map);i++)ak_map_new(0,0,low);
+ ak_memory_limit=limit;
  gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
  puts("PASS GEN558 map hash entries order and bytes");
  }

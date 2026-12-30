@@ -169,6 +169,9 @@ def register(case):
     N = 'Map<Int, Int> $VR_M; Int $VR_I; '
     check(558, 'limite', N+'WHILE TRUE :: $VR_M[$VR_I]=1; $VR_I++; ::EWHILE // AKDLANG_MEMORY=1\n', error='limite de memoria de Map excedido', rc=2)
     check(558, 'limite-na-copia', N+'WHILE $VR_I<10000 :: $VR_M[$VR_I]=1; $VR_I++; ::EWHILE Map<Int, Int> $VR_C=$VR_M.Fcc_COPY(); // AKDLANG_MEMORY=1\n', error='limite de memoria de Map excedido', rc=2)
+    # The collector runs inside the method, when only it has the new collection.
+    check(558, 'coleta-dentro-de-keys', N+'WHILE $VR_I<49152 :: $VR_M[$VR_I]=$VR_I; $VR_I++; ::EWHILE List<Int> $VR_B; WHILE $VR_B.Fcc_LEN()<8192 :: $VR_B.Fcc_ADD(1); ::EWHILE List<Int> $VR_G=$VR_B.Fcc_COPY(); $VR_G=$VR_B; List<Int> $VR_K=$VR_M.Fcc_KEYS(); Psh >> $VR_K.Fcc_LEN() >> $VR_K[49151]; // AKDLANG_MEMORY=3\n', '4915249151')
+    check(558, 'coleta-dentro-de-copy', N+'WHILE $VR_I<3000 :: $VR_M[$VR_I]=$VR_I; $VR_I++; ::EWHILE Map<Int, Int> $VR_C; '+'$VR_C=$VR_M.Fcc_COPY(); '*30+'Psh >> $VR_C.Fcc_LEN() >> $VR_C[2999]; // AKDLANG_MEMORY=1\n', '30002999')
     check(558, 'remover-devolve-lugar', N+'WHILE $VR_I<200000 :: $VR_M[$VR_I]=1; IF $VR_I>99 :: $VR_M.Fcc_REMOVE($VR_I-100); ::EIF $VR_I++; ::EWHILE Psh >> $VR_M.Fcc_LEN(); // AKDLANG_MEMORY=1\n', '100')
     check(558, 'laco-de-foreach-nao-acumula', L+'Int $VR_I; Int $VR_T=0; FOR $VR_I=0; $VR_I<3000; $VR_I++ :: FOREACH Int $VR_X IN $VR_L.Fcc_COPY() :: $VR_T+=$VR_X; ::EFOREACH ::EFOR Psh >> $VR_T; // AKDLANG_MEMORY=1\n', '18000')
 
