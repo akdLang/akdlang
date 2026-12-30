@@ -106,6 +106,33 @@ for locale, filename in zip(LOCALES, root_pages):
                                capture_output=True, text=True)
             check(f'{locale} project landing program',
                   (p.returncode, p.stdout) == (0, '1.414214\n'), p.stderr)
+# Public project example and application pages have locale-specific editions.
+shared_selector = ' · '.join(f'[{label}]({filename})'
+                             for filename, label in zip(root_pages, LANGUAGE_LABELS))
+for directory in ('examples', 'applications', 'extension'):
+    original = (ROOT/directory/'README.md').read_text()
+    canonical_fences = re.findall(fences, original)
+    for locale, filename in zip(LOCALES, root_pages):
+        page = ROOT/directory/filename
+        text = page.read_text()
+        check(f'{locale}/{directory} public page and code parity',
+              shared_selector in text.splitlines()
+              and re.findall(fences, text) == canonical_fences)
+        root_landing = (ROOT/filename).read_text()
+        manual_landing = (ROOT/'docs'/locale/'README.md').read_text()
+        check(f'{locale}/{directory} public page local navigation',
+              f']({directory}/{filename})' in root_landing
+              and f'](../../{directory}/{filename})' in manual_landing)
+        bad = []
+        for link in re.findall(r'\]\(([^)#\s]*(?:#[^)]*)?)\)',
+                               re.sub(r'(?s)```.*?```|`[^`\n]*`', '', text)):
+            file, _, anchor = link.partition('#')
+            if '://' in link:
+                continue
+            target = (page.parent/file).resolve() if file else page
+            if not target.exists() or anchor and anchor not in anchors(target):
+                bad.append(link)
+        check(f'{locale}/{directory} public page links', not bad, ', '.join(bad))
 for locale in LOCALES:
     landing = (ROOT/'docs'/locale/'README.md').read_text()
     local_contract = '../libraries/README.md' if locale == 'pt-BR' else 'libraries/README.md'

@@ -14,7 +14,7 @@ Englisch ist die Referenzsprache. Das Benutzerhandbuch, die API- und Diagnoseref
 - [Versionshinweise zum Kandidaten Alpha.2 (Original)](../RELEASE-1.0.0-alpha.2.md)
 - [Erste Schritte](first-steps.md): erstes Programm, Funktionen, Vektoren und Matrizen
 - [Sprachreferenz](language.md): Typen, Operatoren, Kontrollfluss, Module, Strukturen und Speicher
-- [Beispiele (Original)](../../examples/README.md) und [neun Anwendungen (Original)](../../applications/README.md)
+- [Beispiele](../../examples/README.de-DE.md) und [neun Anwendungen](../../applications/README.de-DE.md)
 
 ## Referenz und Werkzeuge
 
@@ -23,7 +23,7 @@ Englisch ist die Referenzsprache. Das Benutzerhandbuch, die API- und Diagnoseref
 - [Detaillierte Bibliotheksverträge](libraries/README.md)
 - [AKMATH: Logarithmen (Rechenbeispiele)](akmath-logarithms.md)
 - [Dokumentationsstandard (Original)](../DOCUMENTATION-STANDARD.md) und [Entwicklungsplan des Ökosystems (Original)](../ECOSYSTEM.md)
-- [Debugging und VS Code](debugging.md)
+- [Debugging und VS Code](debugging.md) · [Anleitung zur VS-Code-Erweiterung](../../extension/README.de-DE.md)
 - [Fehler und Meldungen](errors.md) und [Meldungssprachen](languages.md)
 - [Qualität und Tests (Original)](../../QA.md), einschließlich [AKQUALY](libraries/AKQUALY.md)
 

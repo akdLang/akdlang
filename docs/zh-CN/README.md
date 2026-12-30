@@ -14,7 +14,7 @@
 - [Alpha.2 候选版本发布说明（葡萄牙语）](../RELEASE-1.0.0-alpha.2.md)
 - [入门](first-steps.md)：第一个程序、函数、向量和矩阵
 - [语言参考](language.md)：类型、运算符、控制流、模块、结构和内存
-- [示例](../../examples/README.md) 和 [九个应用程序](../../applications/README.md)
+- [示例](../../examples/README.zh-CN.md) 和 [九个应用程序](../../applications/README.zh-CN.md)
 
 ## 参考与工具
 
@@ -23,7 +23,7 @@
 - [库的详细技术规范](libraries/README.md)
 - [AKMATH：对数（计算示例）](akmath-logarithms.md)
 - [文档规范（英语）](../DOCUMENTATION-STANDARD.md) 和 [生态系统路线图（英语）](../ECOSYSTEM.md)
-- [调试及 VS Code](debugging.md)
+- [调试及 VS Code](debugging.md) · [VS Code 扩展指南](../../extension/README.zh-CN.md)
 - [错误与消息](errors.md) 和 [消息语言](languages.md)
 - [质量与测试（原文）](../../QA.md)，包括 [AKQUALY](libraries/AKQUALY.md)
 

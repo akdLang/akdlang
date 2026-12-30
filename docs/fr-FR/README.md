@@ -14,7 +14,7 @@ L’anglais est la langue de référence. Le manuel d’utilisation, les référ
 - [Notes de version du candidat alpha.2](../RELEASE-1.0.0-alpha.2.md) (document original)
 - [Premiers pas](first-steps.md) : votre premier programme, fonctions, vecteurs et matrices
 - [Référence du langage](language.md) : types, opérateurs, flux de contrôle, modules, structures et mémoire
-- [Exemples](../../examples/README.md) et [neuf applications](../../applications/README.md) (documents originaux)
+- [Exemples](../../examples/README.fr-FR.md) et [neuf applications](../../applications/README.fr-FR.md)
 
 ## Référence et outils
 
@@ -22,7 +22,7 @@ L’anglais est la langue de référence. Le manuel d’utilisation, les référ
 - [API de la bibliothèque standard](libraries.md) : 31 bibliothèques, 700 fonctions ; [contrats détaillés](libraries/README.md)
 - [AKMATH : logarithmes (exemples détaillés)](akmath-logarithms.md)
 - [Norme de documentation](../DOCUMENTATION-STANDARD.md) et [feuille de route de l’écosystème](../ECOSYSTEM.md) (en anglais)
-- [Débogage et VS Code](debugging.md)
+- [Débogage et VS Code](debugging.md) · [Guide de l’extension VS Code](../../extension/README.fr-FR.md)
 - [Erreurs et messages](errors.md) et [langues des messages](languages.md)
 - [Qualité et tests](../../QA.md) (document original), dont [AKQUALY](libraries/AKQUALY.md)
 
