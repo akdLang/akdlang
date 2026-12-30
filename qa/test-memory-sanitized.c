@@ -372,9 +372,9 @@ int main(void){
   a=NEW_LIVE();a->v[0]=live_roots[0]*(i>0);live_roots[0]=(uintptr_t)a;
   if(!i)COLLECT();else ak_gc_point((uintptr_t)live_roots);
  }
- COLLECT();assert(gc_count==200000 && gc_live_kept==200000);
+ COLLECT();assert(gc_count==200000 && gc_survivors==200000);
  live_roots[0]=0;
- COLLECT();assert(!gc_count && !live_bytes && !gc_live_kept);
+ COLLECT();assert(!gc_count && !live_bytes && !gc_survivors);
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS LIVE365 long list without recursion");
  // Objects of a CLASS. The marks end at a multiple of 8, and the last byte of
@@ -442,11 +442,48 @@ int main(void){
  gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
  puts("PASS ARR377 shapes marks and release before allocation");
  }
+ // A List: growth, the items seen by the collector and the bytes of each list.
+ {
+ static uint64_t frame[4];
+ const uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+4);
+ uint64_t l=frame[0]=ak_list_new(LIST_STR,low);
+ for(int i=0;i<1000;i++){char text[8];snprintf(text,sizeof text,"%d",999-i);ak_list_add(l,str_copy(text,strlen(text)),low);}
+ COLLECT_FROM(low);assert(gc_count==1001 && ak_list_len(l)==1000);
+ ak_list_sort(l,0,0);
+ const List*x=(const List*)(uintptr_t)l;
+ for(size_t i=1;i<1000;i++)assert(strcmp((char*)(uintptr_t)x->items[i-1],(char*)(uintptr_t)x->items[i])<0);
+ const uint64_t c=frame[1]=ak_list_copy(l,low);
+ assert(array_bytes==2*sizeof(List)+8*(x->cap+1000));
+ ak_list_insert(c,0,ak_list_remove(l,999),low);
+ ak_list_insert(c,1001,ak_list_remove(l,0),low);
+ assert(ak_list_len(c)==1002 && ak_list_find(c,((List*)(uintptr_t)c)->items[1001])==1);
+ ak_list_clear(l);ak_list_clear(l);
+ COLLECT_FROM(low);assert(gc_count==1002 && array_bytes==2*sizeof(List)+8*((List*)(uintptr_t)c)->cap);
+ frame[1]=0;
+ COLLECT_FROM(low);assert(gc_count==1 && array_bytes==sizeof(List));
+ // Numbers are not references, even when they look like one.
+ l=frame[0]=ak_list_new(0,low);
+ ak_list_add(l,str_copy("number",6),low);
+ COLLECT_FROM(low);assert(gc_count==1);
+ for(uint64_t i=0;i<9;i++)ak_list_add(l,-i*7%5,low);
+ ak_list_remove(l,0);
+ ak_list_sort(l,0,0);
+ for(size_t i=1;i<9;i++)assert((int64_t)((List*)(uintptr_t)l)->items[i-1]<=(int64_t)((List*)(uintptr_t)l)->items[i]);
+ frame[0]=0;
+ // Growing near the limit first releases what nobody uses.
+ for(int i=0;i<3;i++){
+  l=frame[0]=ak_list_new(0,low);
+  while(ak_list_len(l)<ARRAY_LIMIT/8/3*2)ak_list_add(l,1,low);
+ }
+ frame[0]=0;
+ gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
+ puts("PASS GEN542 list items order and bytes");
+ }
  // When a collection is asked for. The groups are only counted here.
  {
  const size_t limit=ak_memory_limit;
- #define ASKS(...) (gc_debt=gc_new=ak_gc_pending=gc_kept=str_bytes=mat_bytes=live_bytes=array_bytes=object_bytes=adv_count=gc_survived=0,(__VA_ARGS__),gc_pace(),ak_gc_pending)
- #define gc_survived gc_live_kept
+ #define ASKS(...) (gc_debt=gc_new=ak_gc_pending=gc_kept=str_bytes=mat_bytes=live_bytes=array_bytes=object_bytes=adv_count=gc_survivors=0,(__VA_ARGS__),gc_pace(),ak_gc_pending)
  const size_t big=1024*MIB;
  ak_memory_limit=big;
  // At least 1 MiB, and half of what survived.
@@ -464,15 +501,15 @@ int main(void){
  assert(ASKS(gc_kept=4*big,object_bytes=4*big-40*MIB,gc_debt=10*MIB) && !ASKS(gc_kept=4*big,object_bytes=4*big-40*MIB,gc_debt=10*MIB-1));
  // As many allocations as survivors, but fewer near the limit of numbers.
  assert(!ASKS(gc_new=255) && ASKS(gc_new=256));
- assert(!ASKS(gc_survived=100000,gc_new=99999) && ASKS(gc_survived=100000,gc_new=100000));
- assert(ASKS(gc_survived=100000,adv_count=ADV_MAX-1000,gc_new=500) && !ASKS(gc_survived=100000,adv_count=ADV_MAX-1000,gc_new=499));
+ assert(!ASKS(gc_survivors=100000,gc_new=99999) && ASKS(gc_survivors=100000,gc_new=100000));
+ assert(ASKS(gc_survivors=100000,adv_count=ADV_MAX-1000,gc_new=500) && !ASKS(gc_survivors=100000,adv_count=ADV_MAX-1000,gc_new=499));
  // One text has up to 1 GiB, and all of them the limit of the group.
  ak_memory_limit=4*big;
  assert(STR_LIMIT==big && MAT_LIMIT==4*big && LIVE_LIMIT==4*big && ARRAY_LIMIT==4*big && OBJECT_LIMIT==16*big);
  (void)ASKS(str_bytes=big-5);
  str_alloc(10);
  (void)ASKS(0);
- gc_survived=0;ak_gc_pending=0;str_bytes=10;ak_memory_limit=limit;
+ gc_survivors=0;ak_gc_pending=0;str_bytes=10;ak_memory_limit=limit;
  // What survives a collection is what the next one waits for.
  static uint64_t frame[1];
  const uintptr_t low=(uintptr_t)frame;
@@ -480,8 +517,10 @@ int main(void){
  COLLECT_FROM(low);assert(!gc_count && !gc_kept);
  frame[0]=(uintptr_t)str_alloc(5000);
  COLLECT_FROM(low);assert(gc_count==1 && gc_kept==5000);
+ object_bytes+=7000; // The bytes of the libraries count too.
+ COLLECT_FROM(low);assert(gc_count==1 && gc_kept==12000);
+ object_bytes-=7000;
  #undef ASKS
- #undef gc_survived
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS GEN537 when a collection is asked for");
  }

@@ -46,7 +46,7 @@ auto Compiler::fieldDeclaration(StructType& record,bool live,bool object,const F
   Ty ty;
   if(later){ty=*later;++p;}
   else ty=type();
-  if(!isLive(ty)&&!(object&&(isClass(ty)||scientific(ty)||isOpaque(ty)))&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
+  if(!isLive(ty)&&!isList(ty)&&!(object&&(isClass(ty)||scientific(ty)||isOpaque(ty)))&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
    errAt(at,{texts.type,{displayType(ty,at)}});
   string name=typedIdent(ty);
   for(auto& field:record.fields)if(field.name==name)errAt(p-1,{texts.repeated,{name}});
@@ -108,14 +108,14 @@ auto Compiler::methodDeclaration(StructType& record,size_t start,bool visible,Ac
   const size_t at=p;
   const string& owner=record.name;
   const Ty base=record.base;
-  if(result)errAt(p+1,{"construtor de CLASS nao tem retorno: {0}",{owner}});
-  if(!constructor)++p;
+  if(result)errAt(typeEnd(p),{"construtor de CLASS nao tem retorno: {0}",{owner}});
+  if(!constructor)p=typeEnd(p);
   if(!visible)err({"metodo de CLASS exige PUBLIC, PRIVATE ou PROTECTED: {0}",{t[p].s}});
   string name=owner+"."+(constructor?t[p++].s:newFunctionName());
   if(name==owner+".Fcc_MAIN")errAt(p-1,"Fcc_MAIN nao pode ser metodo de CLASS");
   if(methodNames.count(name)){
    const auto& first=methods[methodNames.at(name)];
-   if(words.empty()&&first.slot<0&&!record.contract&&arity(first.at+(constructor?1:2))!=arity(p))
+   if(words.empty()&&first.slot<0&&!record.contract&&arity(constructor?first.at+1:typeEnd(first.at)+1)!=arity(p))
     name+="#"+to_string(arity(p));
   }
   if(methodNames.count(name))
@@ -226,12 +226,12 @@ auto Compiler::classBody(const vector<size_t>& words,bool contract) -> void {
     while(i<t.size()&&!t[i].literal&&(modifiers.count(t[i].s)||t[i].s=="PUBLIC"||t[i].s=="PRIVATE"||
           t[i].s=="PROTECTED"||t[i].s=="STATIC"||t[i].s=="CONST"))++i;
     if(i+1>=t.size())err("tipo esperado");
-    if(t[i+1].s!="(")++i;
+    if(t[i+1].s!="(")i=typeEnd(i);
     annotate(first,record.name+"."+t[i].s);
    }
    if(contract){
     take("PUBLIC");
-    if(is("<EOF>")||!functionToken(p+1))err("INTF exige assinatura de metodo publico");
+    if(is("<EOF>")||!functionToken(typeEnd(p)))err("INTF exige assinatura de metodo publico");
     methodDeclaration(record,start,true,Access::Public,false,false,{});
     continue;
    }
@@ -244,7 +244,7 @@ auto Compiler::classBody(const vector<size_t>& words,bool contract) -> void {
    }
    const bool shared=visible&&is("STATIC")&&!functionToken(p+1)&&t[p+1].s.rfind("$",0)!=0&&take("STATIC");
    const bool constant=visible&&!functionToken(p+2)&&take("CONST");
-   if(constant||(shared&&!functionToken(p+1))){
+   if(constant||(shared&&!functionToken(typeEnd(p)))){
     size_t at=p;
     const Ty* later=isType()?nullptr:instanceName();
     Ty ty=later?*later:type();
@@ -273,7 +273,7 @@ auto Compiler::classBody(const vector<size_t>& words,bool contract) -> void {
    if(is("<EOF>"))classOpen(start);
    if(!before.empty()&&is("PUBLIC"))err({"combinacao invalida de modificadores: {0}",{spelled(before)+" PUBLIC"}});
    const bool result=!t[p+1].literal&&t[p+1].s==record.name&&is("(",2); // a type before the constructor
-   const bool constructor=result||(is(record.name)&&is("(",1)),function=constructor||functionToken(p+1);
+   const bool constructor=result||(is(record.name)&&is("(",1)),function=constructor||functionToken(typeEnd(p));
    if(!visible&&(function||word(topWords))&&!closedAhead())classOpen(start);
    if(word(topWords))err({"declaracao dentro de CLASS nao e aceita: {0}",{t[p].s}});
    if((isType()||instanceName()||is("Void"))&&!t[p+1].literal&&modifiers.count(t[p+1].s)&&functionToken(p+2))

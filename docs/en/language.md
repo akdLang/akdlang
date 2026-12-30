@@ -20,6 +20,7 @@ Comments are `// to the end of the line` and `/* in a block */`. Blocks of comme
 | `Byte` | 0 to 255 |
 | `Char` | One Unicode character, such as `'ç'` |
 | `Str`, `String` | UTF-8 text. Both spellings denote the same type and support the same conversions. |
+| `List<Type>` | A list that grows, with items of one type. See [Lists](#lists) |
 | `Vector`, `Matrix` | `Double` elements, up to 8192 |
 | `File`, `Complex`, `BigInt`, `BigRat` and others | Created by the libraries |
 
@@ -204,6 +205,69 @@ Int Fcc_MAIN() ::
 ## Arrays
 
 `Int $VR_A[10];` and `Double $VR_T[3][4];` hold numbers in one or two dimensions, starting at 0. The size can be an `Int` expression. An index outside the array stops the program.
+
+## Lists
+
+`List<Type>` holds items of one type and grows as needed. The type can be `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, an `ENUM`, a `CLASS`, an interface or a `LIVE STRUCT`. A declaration without a value creates an empty list.
+
+| Use | Effect |
+|---|---|
+| `$VR_L[i]` | The item, starting at 0. An index outside the list stops the program |
+| `$VR_L.Fcc_ADD(x)` | Appends at the end |
+| `$VR_L.Fcc_INSERT(i, x)` | Inserts before position `i`. `i` can be the length of the list |
+| `$VR_L.Fcc_REMOVE(i)` | Removes the item and returns it |
+| `$VR_L.Fcc_CLEAR()` | Empties the list |
+| `$VR_L.Fcc_LEN()` | Number of items |
+| `$VR_L.Fcc_FIND(x)` | Position of the first item equal to `x`, or -1 |
+| `$VR_L.Fcc_SORT()` | Sorts numbers, `Byte`, `Char` and `Str` in ascending order |
+| `$VR_L.Fcc_SORT(Fcc_F)` | Sorts with an `Int(Type, Type)` function: negative if the first argument comes first, 0 if either order will do |
+| `$VR_L.Fcc_COPY()` | Another list with the same items |
+
+```akdlang
+CLASS Aluno ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Double $VR_NOTA;
+    PUBLIC Aluno(Str $VR_N, Double $VR_X) ::
+        this.$VR_NOME = $VR_N;
+        this.$VR_NOTA = $VR_X;
+    ::EFcc
+::ECLASS
+
+Int Fcc_NOTA(Aluno $VR_A, Aluno $VR_B) ::
+    IF $VR_A.$VR_NOTA > $VR_B.$VR_NOTA :: ret -1; ::EIF
+    IF $VR_A.$VR_NOTA < $VR_B.$VR_NOTA :: ret 1; ::EIF
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    List<Str> $VR_L;
+    $VR_L.Fcc_ADD("Caio");
+    $VR_L.Fcc_ADD("Ana");
+    $VR_L.Fcc_INSERT(0, "Bia");
+    $VR_L.Fcc_SORT();
+    $VR_L[2] = $VR_L[2] + "!";
+    Psh >> $VR_L[0] >> " " >> $VR_L[2] >> " " >> $VR_L.Fcc_FIND("Bia") \L;
+
+    List<Aluno> $VR_T;
+    $VR_T.Fcc_ADD(NEW Aluno("Ana", 7.5));
+    $VR_T.Fcc_ADD(NEW Aluno("Bia", 9.0));
+    $VR_T.Fcc_SORT(Fcc_NOTA);
+    Psh >> $VR_T[0].$VR_NOME >> " " >> $VR_T.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+Ana Caio! 1
+Bia 2
+```
+
+An assignment shares the list, as with objects. `Fcc_COPY` creates another one; the objects inside it are still shared.
+
+Sorting is stable: equal items keep their previous order. `Str` follows Unicode code points, not the alphabet of a language, and `NaN` goes last. During `Fcc_SORT`, the comparison function cannot use the same list.
+
+A list can be a variable, a parameter, a return value, a `CLASS` attribute and a `STRUCT` field. Lists cannot be compared, printed whole, or hold other lists, a `STRUCT`, a `Matrix` or library objects. `REF` accepts the list, but not an item.
+
+`List` is a word of the language only before `<`. A program that already has a type with this name still compiles.
 
 ## Structures
 

@@ -74,6 +74,13 @@ auto Compiler::arrayDeclaration(const string& s,Ty ty,size_t declAt) -> void {
   else list(rows,"inicializadores excedem linhas",[&](int i){list(cols,"inicializadores excedem colunas",[&](int j){element(i,j);});});
  }
 
+// The rest of an assignment, or the initial value of a declaration.
+auto Compiler::store(Var v,bool decl,bool forInit) -> void {
+  if(!decl&&itemAhead(v)){itemAssignment(v,forInit);return;}bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
+  if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
+  if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newInstance(v.ty);else if(isList(v.ty))newList(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
+ }
+
 auto Compiler::assignment(bool forInit,bool allowMultiple) -> void {
   if(!isType())thisSpelling(); // the program may have a type with that name
   if(is("(",1)&&!t[p].literal&&(classTypes.count(t[p].s)||is("SUPER")))rejectObjectWords();
@@ -89,9 +96,7 @@ auto Compiler::assignment(bool forInit,bool allowMultiple) -> void {
    }
    if(take("=")){need("{");int i=0;if(!is("}")){do{if(i>=count)err("inicializadores excedem tamanho do array");size_t exprpos=p;Ty x=expr();convert(x,ty,exprpos,declAt);directTag(v.off+8*i);a.store(v.off+8*i++);}while(take(","));}need("}");}return;}
   for(;;){
-   Var v=decl?declare(s,ty,0,declAt):field(writable(s));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);a.emit({0x50});
-   if(!t[p].literal && compoundToken(t[p].s)){compoundAssignment(v,cell,decl,forInit);return;}
-   if(take("=")){size_t exprpos=p;Ty x=expr();convert(x,v.ty,exprpos,v.typeAt);if(isStruct(v.ty))storeStruct(v);else writeValue(cell,v);}else if(!decl&&(is("++")||is("--"))){if(!numeric(v.ty))err("incremento requer numero");string op=t[p++].s;readValue(cell,v);a.emit({0x50});a.imm(1);binary(op=="++"?"+":"-",v.ty,I);writeValue(cell,v);}else if(decl&&isStruct(v.ty))clearStruct(v);else if(decl){if(isLive(v.ty))newInstance(v.ty);else a.imm(0);clean();writeValue(cell,v);}else err("atribuicao esperada");
+   store(decl?declare(s,ty,0,declAt):field(writable(s)),decl,forInit);
    // Finish this initializer before declaring the next name. Reuse the
    // original type token so aliases and their diagnostics stay identical.
    if(!allowMultiple||!decl||!is(",")||!scalarDeclarator(ty))return;
@@ -267,12 +272,13 @@ auto Compiler::stmtImpl() -> bool {const Level level(*this);rejectDeclaration();
   if(take("SWITCH"))return switchBody();
   if(is("BREAK")||is("CONTINUE")){loopJump();return false;}
   if(take("ASSERT")){assertion();return false;}
-  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(isClass(x))classErr({"Psh nao imprime objeto de CLASS: {0}",{tyName(x)}});if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
-  if(take("Scn")){need("<<");do{thisSpelling();auto v=field(writable(varIdent()));bool cell=aggregate(v.ty)&&is("[");v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
-   a.emit({0x50});
+  if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(isList(x))err({"Psh nao imprime List: {0}",{tyName(x)}});if(isClass(x))classErr({"Psh nao imprime objeto de CLASS: {0}",{tyName(x)}});if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
+  if(take("Scn")){need("<<");do{thisSpelling();auto v=field(writable(varIdent()));const bool item=itemAhead(v);if(item){itemPlace(v);itemLoad(true);v.ty=lists[v.ty-LIST];if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");}
+   bool cell=!item&&aggregate(v.ty)&&is("[");if(!item){v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
+   a.emit({0x50});}
    if(v.ty==CHAR)rt(AK_CHAR_INPUT);
    else{arg(7,v.ty);rt(AK_INPUT);}
-   clean();writeValue(cell,v);}while(take("<<"));need(";");return false;}
+   clean();if(item)itemStore();else writeValue(cell,v);}while(take("<<"));need(";");return false;}
   if(take("ret")){
    if(retTy==VOID_RETURN){
     if(constructing&&!is(";"))classErr({"construtor de CLASS nao tem retorno: {0}",{tyName(vars.at("this").ty)}});

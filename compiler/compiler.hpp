@@ -132,6 +132,25 @@ struct Compiler : Libraries, CompilerTypes {
   };
   vector<FbackType> fbacks;
   map<string, Ty> fbackTypes;
+  // The type of the items of each List. The first one is not a type: it stands
+  // for a List whose items are wrong, until type() tells the error.
+  vector<Ty> lists{VOID_RETURN};
+  Ty listFound = LIST; // what resolveType() points at
+  bool listAhead(size_t at);
+  size_t typeEnd(size_t at);
+  Ty listOf(Ty item);
+  bool listItem(Ty ty);
+  Ty listType();
+  void newList(Ty ty);
+  void listWords(Ty ty, int at, vector<pair<int, Ty>> &found);
+  void instanceLists(Ty ty);
+  bool itemAhead(const Var &v) { return isList(v.ty) && is("["); }
+  void itemPlace(const Var &v);
+  void itemCheck();
+  void itemLoad(bool keep = false);
+  void itemStore();
+  void itemAssignment(const Var &v, bool forInit);
+  Ty listCall(const Var &v);
   void scanInstances();
   // Every name declared at the top of a file, with the token that declares it.
   // The program has one namespace. A file sees its own names and those of the
@@ -634,6 +653,7 @@ struct Compiler : Libraries, CompilerTypes {
   // Comma-separated declarations are limited to local scalar values, not
   // arrays, matrices, records, file/connection handles or FOR clauses.
   bool scalarDeclarator(Ty ty) { return ty <= S || (ty >= C && ty <= CHAR) || isEnum(ty); }
+  void store(Var v, bool decl, bool forInit);
   void assignment(bool forInit = false, bool allowMultiple = false);
   // Innermost loop last. SWITCH does not add an entry, so BREAK inside a CASE
   // leaves the enclosing loop. Statements keep the native stack balanced, so a

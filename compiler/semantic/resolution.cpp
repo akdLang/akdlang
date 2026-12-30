@@ -73,6 +73,15 @@ auto Compiler::resolveType() -> const Ty* {
    for(auto& o:opaqueTypes())all.emplace(o.name,Ty(OPAQUE+all.size()));
    return all;
   }();
+  if(listAhead(p)){
+   p+=2;
+   const Ty* item=resolveType();
+   if(!item)item=instanceName();
+   p-=2;
+   const Ty ty=item&&listItem(*item)?listOf(*item):LIST;
+   listFound=ty;
+   return &listFound;
+  }
   // tipos.def is in alphabetical order, as the map.
   auto object=objects.find(name);
   if(object!=objects.end()){
@@ -189,6 +198,7 @@ auto Compiler::misspelledClass() -> void {
 auto Compiler::rejectObjectWords() -> void {
   if(is("SUPER")&&is("(",1)&&derivedConstructor())classErr(superLate); // even if a type has this name
   if(enumValues.count(t[p].s)||declares({"DEFINITION","ENUM","STRUCT"},true))return;
+  if(is("List"))err("List requer o tipo dos itens: List<Int>");
   if(!t[p].literal&&classTypes.count(t[p].s))classErr({"nome de CLASS nao e um valor: {0}; use NEW para criar o objeto",{t[p].s}});
   if(!t[p].literal&&declares({"CLASS"},false))classErr({"CLASS precisa ser declarada antes deste uso: {0}",{t[p].s}});
   if(word(laterWords))classErr({"{0} ainda nao e aceito nesta versao",{t[p].s}});
@@ -218,6 +228,7 @@ auto Compiler::type(bool fback) -> Ty {
   if(is("VOID"))err({"grafia invalida: {0}; use {1}",{"VOID","Void"}});
   if(is("Void"))err("Void apenas como retorno de funcao");
   rejectRef();
+  if(listAhead(p))return listType();
   const Ty* ty=resolveType();
   if(!ty){typeElsewhere();rejectObjectWords();err("tipo esperado");}
   require(p);

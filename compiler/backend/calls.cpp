@@ -117,14 +117,14 @@ auto Compiler::userCall(const Func& f,int slot,bool written,bool direct) -> void
 auto Compiler::methodAhead() -> size_t {
   if(!varToken())return 0;
   size_t at=afterIndices(p+1);
-  while(t[at].s=="."&&!t[at].literal&&!functionToken(at+1)&&t[at+1].s!="<EOF>")at+=2;
+  while(t[at].s=="."&&!t[at].literal&&!functionToken(at+1)&&t[at+1].s!="<EOF>")at=afterIndices(at+2);
   return t[at].s=="."&&!t[at].literal&&functionToken(at+1)?at+1:0;
  }
 
 // After the path to the object, at the dot. The object is checked before the
  // arguments are evaluated, and stays on the stack during the call.
 auto Compiler::chain(Ty ty) -> Ty {
-  if(isClass(ty)&&is(".")&&functionToken(p+1)){
+  if((isClass(ty)||isList(ty))&&is(".")&&functionToken(p+1)){
    int off=reserve(1);
    a.store(off);
    return methodCall(Var{off,ty});
@@ -134,6 +134,7 @@ auto Compiler::chain(Ty ty) -> Ty {
 
 auto Compiler::methodCall(const Var& v) -> Ty {
   const Level level(*this);
+  if(isList(v.ty))return listCall(v);
   const bool self=t[p-1].s=="this";
   ++p;
   const string name=t[p].s;

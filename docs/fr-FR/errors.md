@@ -39,6 +39,7 @@ L’extension regroupe les erreurs de compilation sous ces codes.
 | AKD316 | Sémantique | Déclarez FBACK Type Nom(paramètres); avant les fonctions et n'utilisez Nom qu'en paramètre. Passez le nom d'une fonction de même signature, sans guillemets ni parenthèses. Le paramètre ne peut être qu'appelé ou transmis. |
 | AKD317 | Modules | Le chemin est relatif au dossier de ce fichier. Utilisez IMPORT pour un source ordinaire et IMPORT_LIB pour un fichier avec LIB. Chaque fichier importe directement ce qu'il utilise, sans cycle ni nom répété. |
 | AKD318 | Sémantique | Déclarez les membres de CLASS avec PUBLIC, PRIVATE ou PROTECTED. Le constructeur exige PUBLIC. Pour un accès externe, utilisez une méthode publique. |
+| AKD319 | Sémantique | Écrivez List&lt;Type>, avec un type d’élément accepté. Lisez ou remplacez un élément à la fois ; REF accepte la liste, pas l’élément. Fcc_SORT d’objets, d’ENUM et de Bool reçoit le nom d’une fonction Int(Type, Type). |
 | AKD900 | Éditeur | Le compilateur n’a pas pu être exécuté. |
 
 ## Compilateur
@@ -356,6 +357,13 @@ Code de sortie 1. `{0}` est remplacé par un nom de votre programme. L’identif
 | C311 | {0} exige une méthode publique pour {1} |
 | C312 | signature incompatible avec {0} |
 | C315 | imbrication au-delà de la limite de {0} niveaux |
+| C316 | REF n’accepte pas un élément de List |
+| C317 | un élément de List n’est pas accepté ici ; utilisez une variable |
+| C318 | Psh n’affiche pas une List : {0} |
+| C319 | List exige Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS ou LIVE STRUCT, reçu {0} |
+| C320 | indice en trop pour {0} |
+| C321 | Fcc_SORT de {0} exige une fonction de comparaison : Int Fcc_X({1}, {1}) |
+| C322 | List exige le type de ses éléments : List&lt;Int> |
 
 ## Programme en cours d’exécution et bibliothèques
 
@@ -883,3 +891,7 @@ Code de sortie 2 lorsque le message arrête le programme. Les autres sont renvoy
 | R518 | Fcc_BIGMODINV exige un module supérieur à 1 |
 | R519 | Fcc_BIGMODINV exige des nombres premiers entre eux |
 | R520 | AKDLANG_MEMORY exige des MiB entre 1 et 1048576 |
+| R521 | List non initialisée |
+| R522 | une List ne peut pas être utilisée pendant Fcc_SORT |
+| R523 | indice de List hors limites |
+| R524 | limite de mémoire de List dépassée |

@@ -39,6 +39,7 @@
 | AKD316 | 语义 | 请在函数前声明 FBACK 类型 名称(参数);,且名称只用于参数。传入签名相同的函数名,不加引号和括号。该参数只能被调用或继续传递。 |
 | AKD317 | 模块 | 路径相对于本文件所在文件夹。普通源文件用 IMPORT,含 LIB 的文件用 IMPORT_LIB。每个文件直接导入所用内容,不得循环或重名。 |
 | AKD318 | 语义 | CLASS 成员使用 PUBLIC、PRIVATE 或 PROTECTED。构造函数需要 PUBLIC。外部访问请使用公共方法。 |
+| AKD319 | 语义 | 请写成 List&lt;类型>，并使用可接受的元素类型。每次读取或替换一个元素；REF 接受列表，但不接受元素。对象、ENUM 和 Bool 的 Fcc_SORT 需要传入函数 Int(类型, 类型) 的名称。 |
 | AKD900 | 编辑器 | 无法运行编译器。 |
 
 ## 编译器
@@ -356,6 +357,13 @@
 | C311 | {0} 需要为 {1} 提供公共方法 |
 | C312 | 签名与 {0} 不兼容 |
 | C315 | 嵌套超过 {0} 层的上限 |
+| C316 | REF 不接受 List 的元素 |
+| C317 | 此处不接受 List 的元素；请使用变量 |
+| C318 | Psh 不输出 List：{0} |
+| C319 | List 要求 Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS 或 LIVE STRUCT，实际为 {0} |
+| C320 | {0} 的索引过多 |
+| C321 | {0} 的 Fcc_SORT 需要比较函数：Int Fcc_X({1}, {1}) |
+| C322 | List 需要指定元素类型：List&lt;Int> |
 
 ## 运行中的程序与库
 
@@ -883,3 +891,7 @@
 | R518 | Fcc_BIGMODINV 需要大于 1 的模 |
 | R519 | Fcc_BIGMODINV 需要互素的数 |
 | R520 | AKDLANG_MEMORY 需要 1 到 1048576 之间的 MiB |
+| R521 | List 未初始化 |
+| R522 | Fcc_SORT 执行期间不能使用 List |
+| R523 | List 索引越界 |
+| R524 | 超出 List 的内存限制 |

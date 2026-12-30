@@ -20,6 +20,7 @@ akdLang は手続き型の、コンパイルされる静的型付け言語です
 | `Byte` | 0 から 255 |
 | `Char` | `'ç'` など、1 つの Unicode 文字 |
 | `Str`、`String` | UTF-8 テキスト。両方の表記が同じ型を表し、同じ型変換をサポートする |
+| `List<型>` | 同じ型の要素を持ち、必要に応じて伸びるリスト。[リスト](#リスト)を参照 |
 | `Vector`、`Matrix` | `Double` 型の要素を最大 8192 個保持する |
 | `File`、`Complex`、`BigInt`、`BigRat` など | ライブラリによって生成される |
 
@@ -194,6 +195,69 @@ Int Fcc_MAIN() ::
 ## 配列
 
 `Int $VR_A[10];` と `Double $VR_T[3][4];` は、添字 0 から始まる 1 次元または 2 次元の数値配列です。サイズには `Int` の式を使用できます。配列の範囲外の添字を指定すると、プログラムは停止します。
+
+## リスト
+
+`List<型>` は 1 つの型の要素を保持し、必要に応じて伸びます。型には `Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`CLASS`、インターフェース、`LIVE STRUCT` を指定できます。値のない宣言は空のリストを作成します。
+
+| 書き方 | 動作 |
+|---|---|
+| `$VR_L[i]` | 0 から始まる要素。範囲外のインデックスではプログラムが停止する |
+| `$VR_L.Fcc_ADD(x)` | 末尾に追加する |
+| `$VR_L.Fcc_INSERT(i, x)` | 位置 `i` の前に挿入する。`i` にはリストの長さも指定できる |
+| `$VR_L.Fcc_REMOVE(i)` | 要素を取り除いて返す |
+| `$VR_L.Fcc_CLEAR()` | リストを空にする |
+| `$VR_L.Fcc_LEN()` | 要素数 |
+| `$VR_L.Fcc_FIND(x)` | `x` と等しい最初の要素の位置。なければ -1 |
+| `$VR_L.Fcc_SORT()` | 数値、`Byte`、`Char`、`Str` を昇順に並べ替える |
+| `$VR_L.Fcc_SORT(Fcc_F)` | 関数 `Int(型, 型)` で並べ替える。最初の引数が先なら負、どちらでもよければ 0 |
+| `$VR_L.Fcc_COPY()` | 同じ要素を持つ別のリスト |
+
+```akdlang
+CLASS Aluno ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Double $VR_NOTA;
+    PUBLIC Aluno(Str $VR_N, Double $VR_X) ::
+        this.$VR_NOME = $VR_N;
+        this.$VR_NOTA = $VR_X;
+    ::EFcc
+::ECLASS
+
+Int Fcc_NOTA(Aluno $VR_A, Aluno $VR_B) ::
+    IF $VR_A.$VR_NOTA > $VR_B.$VR_NOTA :: ret -1; ::EIF
+    IF $VR_A.$VR_NOTA < $VR_B.$VR_NOTA :: ret 1; ::EIF
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    List<Str> $VR_L;
+    $VR_L.Fcc_ADD("Caio");
+    $VR_L.Fcc_ADD("Ana");
+    $VR_L.Fcc_INSERT(0, "Bia");
+    $VR_L.Fcc_SORT();
+    $VR_L[2] = $VR_L[2] + "!";
+    Psh >> $VR_L[0] >> " " >> $VR_L[2] >> " " >> $VR_L.Fcc_FIND("Bia") \L;
+
+    List<Aluno> $VR_T;
+    $VR_T.Fcc_ADD(NEW Aluno("Ana", 7.5));
+    $VR_T.Fcc_ADD(NEW Aluno("Bia", 9.0));
+    $VR_T.Fcc_SORT(Fcc_NOTA);
+    Psh >> $VR_T[0].$VR_NOME >> " " >> $VR_T.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+Ana Caio! 1
+Bia 2
+```
+
+代入ではオブジェクトと同様にリストが共有されます。`Fcc_COPY` は別のリストを作成しますが、中のオブジェクトは共有されたままです。
+
+並べ替えは安定です。等しい要素は元の順序を保ちます。`Str` は言語のアルファベットではなく Unicode のコード順に従い、`NaN` は最後になります。`Fcc_SORT` の実行中、比較関数は同じリストを使用できません。
+
+リストは変数、引数、戻り値、`CLASS` の属性、`STRUCT` のフィールドにできます。リスト同士の比較、リスト全体の出力はできず、別のリスト、`STRUCT`、`Matrix`、ライブラリのオブジェクトを要素にすることもできません。`REF` はリストを受け付けますが、要素は受け付けません。
+
+`List` は `<` の前でのみ言語の単語になります。すでにこの名前の型を持つプログラムも引き続きコンパイルできます。
 
 ## 構造体
 

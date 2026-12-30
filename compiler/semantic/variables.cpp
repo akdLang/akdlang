@@ -50,7 +50,15 @@ auto Compiler::field(Var v) -> Var {
     v=Var{off,v.ty,0,v.typeAt};
    }
   }
-  while(is(".")&&!functionToken(p+1)){
+  for(;;){
+   if(itemAhead(v)&&t[afterIndices(p)].s=="."){
+    const Ty item=lists[v.ty-LIST];
+    itemPlace(v);itemLoad();
+    int off=reserve(1);
+    a.store(off);
+    v=Var{off,item};
+   }
+   if(!is(".")||functionToken(p+1))return v;
    if(!isStruct(v.ty)&&!isInstance(v.ty))err({"acesso a campo requer STRUCT, recebido {0}",{(v.array()?"array":tyName(v.ty))}});
    ++p;
    if(isClass(v.ty)&&!t[p].literal&&classTypes.count(t[p].s))rejectObjectWords();
@@ -78,5 +86,4 @@ auto Compiler::field(Var v) -> Var {
    }
    v=next;
   }
-  return v;
  }

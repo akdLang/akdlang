@@ -22,6 +22,7 @@
 #include "compiler/pipeline.cpp"
 #include "compiler/semantic/declarations.cpp"
 #include "compiler/semantic/instances.cpp"
+#include "compiler/semantic/lists.cpp"
 #include "compiler/semantic/metadata.cpp"
 #include "compiler/semantic/resolution.cpp"
 #include "compiler/semantic/signatures.cpp"

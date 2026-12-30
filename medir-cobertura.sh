@@ -137,6 +137,32 @@ printf 'go\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/array-debug" 3<&0 4>qa-results/coverag
 grep -Fxq "$(printf 'VAR\t$VR_X\t0\t<nulo>')" qa-results/coverage/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_A\t0\t[2] {3, 4}')" qa-results/coverage/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_M\t2\t[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}')" qa-results/coverage/array-debug.events
+# A List shows its first items, also while Fcc_SORT uses it.
+cat > "$tmp/list-debug.akdl" <<'EOF'
+CLASS P :: PUBLIC Int $VR_N; PUBLIC STATIC List<Int> $VR_G; ::ECLASS
+Int Fcc_C(Int $VR_A, Int $VR_B) ::
+ List<Int> $VR_T = P.$VR_G;
+ ret $VR_A - $VR_B;
+::EFcc
+Int Fcc_MAIN() ::
+ IF 0 :: List<Int> $VR_X; ::EIF
+ List<Int> $VR_I; $VR_I.Fcc_ADD(4); $VR_I.Fcc_ADD(3);
+ List<Str> $VR_S; $VR_S.Fcc_ADD("a\"b\n"); $VR_S.Fcc_ADD("0123456789012345678901234567890123456789012345678901234567890123456789012345678901");
+ List<Double> $VR_D; WHILE $VR_D.Fcc_LEN() < 9 :: $VR_D.Fcc_ADD(0.5); ::EWHILE
+ List<Float> $VR_F; $VR_F.Fcc_ADD(0.5);
+ List<Char> $VR_H; $VR_H.Fcc_ADD('z');
+ List<P> $VR_P; $VR_P.Fcc_ADD(NEW P()); $VR_P.Fcc_ADD(NULL);
+ P.$VR_G = $VR_I; $VR_I.Fcc_SORT(Fcc_C);
+ ret 0;
+::EFcc
+EOF
+"$tmp/akdlangc-cov" --debug "$tmp/list-debug.akdl" -o "$tmp/list-debug" > qa-results/coverage/list-debug.log
+yes go | head -200 | "$tmp/list-debug" 3<&0 4>qa-results/coverage/list-debug.events
+for shown in 'X\t20\t<nulo>' 'I\t20\t[2] {4, 3}' 'T\t20\t[2] {4, 3}' 'I\t20\t[2] {3, 4}' 'F\t20\t[1] {0.5}' 'H\t20\t[1] {U+007A}' \
+ 'P\t20\t[2] {<referencia>, <nulo>}' 'D\t20\t[9] {0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, ...}'; do
+ grep -Fxq "$(printf 'VAR\t$VR_%b' "$shown")" qa-results/coverage/list-debug.events
+done
+grep -Fxq 'VAR	$VR_S	20	[2] {"a\"b\x0a", "01234567890123456789012345678901234567890123456789012345678901234567890123456789..."}' qa-results/coverage/list-debug.events
 # A REF parameter shows the value of the argument, and a STRUCT its fields.
 cat > "$tmp/ref-debug.akdl" <<'EOF'
 STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT

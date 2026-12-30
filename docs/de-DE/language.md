@@ -20,6 +20,7 @@ Kommentare werden als `// to the end of the line` (bis zum Zeilenende) oder `/* 
 | `Byte` | 0 bis 255 |
 | `Char` | Ein Unicode-Zeichen, z. B. `'ç'` |
 | `Str`, `String` | UTF-8-Text. Beide Schreibweisen bezeichnen denselben Typ und unterstützen dieselben Konvertierungen. |
+| `List<Typ>` | Wachsende Liste mit Elementen eines Typs. Siehe [Listen](#listen) |
 | `Vector`, `Matrix` | `Double`-Elemente, bis zu 8192 |
 | `File`, `Complex`, `BigInt`, `BigRat` und andere | Werden von den Bibliotheken erzeugt |
 
@@ -196,6 +197,69 @@ Int Fcc_MAIN() ::
 ## Arrays
 
 `Int $VR_A[10];` und `Double $VR_T[3][4];` enthalten Zahlen in einer bzw. zwei Dimensionen, beginnend bei Index 0. Die Größe kann ein `Int`-Ausdruck sein. Ein Index außerhalb des Arrays beendet das Programm. Klassen- und Schnittstellenarrays sind als lokale Variablen und Parameter ebenfalls ein- oder zweidimensional, jedoch nicht als Felder zulässig.
+
+## Listen
+
+`List<Typ>` enthält Elemente eines einzigen Typs und wächst nach Bedarf. Der Typ kann `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, ein `ENUM`, eine `CLASS`, eine Schnittstelle oder eine `LIVE STRUCT` sein. Eine Deklaration ohne Wert erzeugt eine leere Liste.
+
+| Verwendung | Wirkung |
+|---|---|
+| `$VR_L[i]` | Das Element, ab 0. Ein Index außerhalb der Liste beendet das Programm |
+| `$VR_L.Fcc_ADD(x)` | Fügt am Ende an |
+| `$VR_L.Fcc_INSERT(i, x)` | Fügt vor Position `i` ein. `i` darf die Länge der Liste sein |
+| `$VR_L.Fcc_REMOVE(i)` | Entfernt das Element und gibt es zurück |
+| `$VR_L.Fcc_CLEAR()` | Leert die Liste |
+| `$VR_L.Fcc_LEN()` | Anzahl der Elemente |
+| `$VR_L.Fcc_FIND(x)` | Position des ersten Elements, das gleich `x` ist, oder -1 |
+| `$VR_L.Fcc_SORT()` | Sortiert Zahlen, `Byte`, `Char` und `Str` aufsteigend |
+| `$VR_L.Fcc_SORT(Fcc_F)` | Sortiert mit einer Funktion `Int(Typ, Typ)`: negativ, wenn das erste Argument zuerst kommt, 0, wenn die Reihenfolge egal ist |
+| `$VR_L.Fcc_COPY()` | Eine andere Liste mit denselben Elementen |
+
+```akdlang
+CLASS Aluno ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Double $VR_NOTA;
+    PUBLIC Aluno(Str $VR_N, Double $VR_X) ::
+        this.$VR_NOME = $VR_N;
+        this.$VR_NOTA = $VR_X;
+    ::EFcc
+::ECLASS
+
+Int Fcc_NOTA(Aluno $VR_A, Aluno $VR_B) ::
+    IF $VR_A.$VR_NOTA > $VR_B.$VR_NOTA :: ret -1; ::EIF
+    IF $VR_A.$VR_NOTA < $VR_B.$VR_NOTA :: ret 1; ::EIF
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    List<Str> $VR_L;
+    $VR_L.Fcc_ADD("Caio");
+    $VR_L.Fcc_ADD("Ana");
+    $VR_L.Fcc_INSERT(0, "Bia");
+    $VR_L.Fcc_SORT();
+    $VR_L[2] = $VR_L[2] + "!";
+    Psh >> $VR_L[0] >> " " >> $VR_L[2] >> " " >> $VR_L.Fcc_FIND("Bia") \L;
+
+    List<Aluno> $VR_T;
+    $VR_T.Fcc_ADD(NEW Aluno("Ana", 7.5));
+    $VR_T.Fcc_ADD(NEW Aluno("Bia", 9.0));
+    $VR_T.Fcc_SORT(Fcc_NOTA);
+    Psh >> $VR_T[0].$VR_NOME >> " " >> $VR_T.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+Ana Caio! 1
+Bia 2
+```
+
+Eine Zuweisung teilt die Liste, wie bei Objekten. `Fcc_COPY` erzeugt eine neue; die Objekte darin bleiben geteilt.
+
+Die Sortierung ist stabil: Gleiche Elemente behalten ihre Reihenfolge. `Str` folgt den Unicode-Codepunkten, nicht dem Alphabet einer Sprache, und `NaN` steht am Ende. Während `Fcc_SORT` darf die Vergleichsfunktion dieselbe Liste nicht verwenden.
+
+Eine Liste kann Variable, Parameter, Rückgabewert, Attribut einer `CLASS` und Feld einer `STRUCT` sein. Listen können nicht verglichen oder als Ganzes ausgegeben werden und keine anderen Listen, `STRUCT`, `Matrix` oder Bibliotheksobjekte enthalten. `REF` akzeptiert die Liste, aber kein Element.
+
+`List` ist nur vor `<` ein Wort der Sprache. Ein Programm, das bereits einen Typ mit diesem Namen hat, lässt sich weiterhin kompilieren.
 
 ## Strukturen
 

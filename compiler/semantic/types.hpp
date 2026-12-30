@@ -31,6 +31,7 @@ struct CompilerTypes {
     LIVE = 1 << 25,
     CLASS = 3 << 24,
     ARRAY = 1 << 26,
+    LIST = 7 << 24,
     REF = 1 << 27,
     FBACK = 1 << 28
   };
@@ -55,7 +56,10 @@ struct CompilerTypes {
   static bool isClass(Ty ty) { return ty >= CLASS && ty < ARRAY; }
   // One word, the address of a collected instance with fields, or 0.
   static bool isInstance(Ty ty) { return isLive(ty) || isClass(ty); }
-  static bool isArray(Ty ty) { return ty >= ARRAY && ty < REF; }
+  static bool isArray(Ty ty) { return ty >= ARRAY && ty < LIST; }
+  // Each List<Tipo> of the program is LIST+k, in the order of the first use.
+  // One word, the address of the list.
+  static bool isList(Ty ty) { return ty >= LIST && ty < REF; }
   static bool isRef(Ty ty) { return ty >= REF && ty < FBACK; }
   static bool isFback(Ty ty) { return ty >= FBACK; }
   static Ty arrayOf(Ty element, int dims) {

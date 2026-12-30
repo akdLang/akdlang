@@ -170,6 +170,14 @@ cases.push(
 );
 const recebe='Void Fcc_F(Int $VR_X[]) :: ::EFcc\n';
 cases.push(
+ ['LIST valid',program('List<Int> $VR_L; $VR_L.Fcc_ADD(1); $VR_L[0]+=2; $VR_L.Fcc_SORT(); Psh >> $VR_L[0];'),null],
+ ['LIST without type',program('Psh >> "ação 😀"; List $VR_L;'),'AKD319','List'],
+ ['LIST item type',program('List<Matrix> $VR_L;'),'AKD319','Matrix'],
+ ['LIST printed',program('List<Int> $VR_L; Psh >> $VR_L;'),'AKD319',';'],
+ ['LIST unknown method',program('List<Int> $VR_L; $VR_L.Fcc_X();'),'AKD319','Fcc_X'],
+ ['LIST extra index',program('List<Int> $VR_L; Psh >> $VR_L[0][1];'),'AKD319','['],
+ ['LIST sort without function',program('List<Bool> $VR_L; $VR_L.Fcc_SORT();'),'AKD319','Fcc_SORT'],
+ ['LIST value',program('List<Int> $VR_L; $VR_L.Fcc_ADD("a");'),'AKD304','"a"'],
  ['ARRAY valid',recebe+program('Int $VR_N=2; Int $VR_A[$VR_N]; Double $VR_M[3][4]; Fcc_F($VR_A); Psh >> "ação" >> Fcc_LEN($VR_M);'),null],
  ['ARRAY size type',program('Psh >> "ação 😀"; Int $VR_A[2.5];'),'AKD305','2.5'],
  ['ARRAY three dimensions',program('Int $VR_A[2][2][2];'),'AKD305','['],

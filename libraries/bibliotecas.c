@@ -177,6 +177,7 @@ static Mat*finite_mat(uint64_t h,const char*lib){Mat*m=mat(h);for(size_t i=0;i<m
 static uint64_t finite_bits(double x,const char*lib){if(!isfinite(x))failf("resultado %s nao finito",lib);return bits(x);}
 static uint64_t finite_out(Mat*m,const char*lib){for(size_t i=0;i<m->r*m->c;i++)if(!isfinite(d(m->v[i])))failf("resultado %s nao finito",lib);return mh(m);}
 
+#include "lista.c"
 #include "akstr.c"
 #include "akconvert.c"
 #include "akformat.c"

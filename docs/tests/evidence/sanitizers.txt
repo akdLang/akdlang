@@ -151,3 +151,5 @@ PASS LIBS AKMAG
 PASS GEN537 when a collection is asked for
 PASS FALHAS array Json de 2^31 itens (1 verificacoes)
 PASS FALHAS texto recusado pelo SQLite (1 verificacoes)
+PASS GEN542 list items order and bytes
+PASS FALHAS listas (5 verificacoes)

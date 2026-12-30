@@ -55,6 +55,7 @@ auto Compiler::primary() -> Ty {const bool statement=this->statement;this->state
     size_t next=p;p=v.literalAt;constantValue(v);p=next;
     return v.ty;
    }
+   if(itemAhead(v)){itemPlace(v);itemLoad();return lists[v.ty-LIST];}
    Ty ty=address(v);if(!isStruct(ty))readValue(aggregate(v.ty)&&ty==D,v);else if(v.marks||v.ref)localStruct(v);return ty;}
   if(functionRefEnd(p)>p){
    const size_t at=p,end=functionRefEnd(p);
@@ -89,7 +90,7 @@ auto Compiler::primary() -> Ty {const bool statement=this->statement;this->state
     if(result==VOID_RETURN&&!statement)errAt(fnpos,"chamada Void sem valor: use como instrucao");
     return result;
    }
-   if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");thisSpelling();auto v=field(writable(is("this")?varIdent():ident("$VR_")));if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
+   if(files&&s=="Fcc_READLINE"){size_t exprpos=p;Ty h=expr();convert(h,H,exprpos);a.emit({0x50});need(",");thisSpelling();auto v=field(writable(is("this")?varIdent():ident("$VR_")));if(itemAhead(v))err("item de List nao e aceito aqui; use uma variavel");if(v.ty!=S||v.count)err("READLINE requer variavel Str");address(v);need(")");rsi();a.emit({0x5f});rt(AK_READLINE);return I;}
    if(flux&&(s=="Fcc_INTERPLIN"||s=="Fcc_LAGRANGE"))return interpolationCall(s=="Fcc_LAGRANGE");
    if(flux&&fluxOps.count(s))return numericalCall(fluxOps.at(s),false);
    if(solver&&s=="Fcc_NEWTONSYSTEM")return systemCall();

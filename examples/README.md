@@ -8,6 +8,7 @@ Run these commands from the repository root using a freshly built compiler (`./b
 |---|---|
 | Basic statements and arithmetic | [calculo.akdl](calculo.akdl), [fatorial.akdl](fatorial.akdl) |
 | Control flow and arrays | [controle-fluxo.akdl](controle-fluxo.akdl), [arrays-dinamicos.akdl](arrays-dinamicos.akdl) |
+| Lists: `List<Type>`, sorting and comparison | [collections/listas.akdl](collections/listas.akdl) |
 | Types and structures | [struct.akdl](struct.akdl), [live-struct.akdl](live-struct.akdl), [definition.akdl](definition.akdl) |
 | Classes with public attributes | [oop/pessoa.akdl](oop/pessoa.akdl) |
 | Objects: `NEW`, shared references and `NULL` | [oop/objetos.akdl](oop/objetos.akdl) |

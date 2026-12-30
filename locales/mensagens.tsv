@@ -818,6 +818,10 @@ R517	Fcc_BIGMODPOW requer expoente nao negativo e modulo maior que zero
 R518	Fcc_BIGMODINV requer modulo maior que 1
 R519	Fcc_BIGMODINV requer numeros primos entre si
 R520	AKDLANG_MEMORY requer MiB entre 1 e 1048576
+R521	List nao inicializada
+R522	List nao pode ser usada durante Fcc_SORT
+R523	indice de List fora dos limites
+R524	limite de memoria de List excedido
 C313	construtor de CLASS exige PUBLIC
 C314	OVRD nao pode reduzir visibilidade: {0}
 C307	acesso negado a membro {0}: {1}.{2}
@@ -827,3 +831,10 @@ C310	NEW nao aceita INTF: {0}
 C311	{0} exige metodo publico para {1}
 C312	assinatura incompativel com {0}
 C315	aninhamento acima do limite de {0} niveis
+C316	REF nao aceita item de List
+C317	item de List nao e aceito aqui; use uma variavel
+C318	Psh nao imprime List: {0}
+C319	List requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS ou LIVE STRUCT, recebido {0}
+C320	indice a mais para {0}
+C321	Fcc_SORT de {0} requer funcao de comparacao: Int Fcc_X({1}, {1})
+C322	List requer o tipo dos itens: List<Int>
