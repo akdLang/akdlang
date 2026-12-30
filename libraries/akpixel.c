@@ -4,7 +4,7 @@ typedef struct { Object o; uint32_t w,h; unsigned char*p; } Image;
 static LibError image_error;
 static void image_release(Object*o){free(((Image*)o)->p);}
 static Image*image_get(uint64_t h){return object_get(h,OBJ_IMAGE,"Image");}
-static int image_fits(int64_t w,int64_t h){return w>0&&h>0&&w<=32768&&h<=32768&&(uint64_t)w*(uint64_t)h*4<=OBJECT_LIMIT;}
+static int image_fits(int64_t w,int64_t h){return w>0&&h>0&&w<=32768&&h<=32768&&(uint64_t)w*(uint64_t)h<=64*MIB;}
 static Image*image_new(int64_t w,int64_t h){
  if(!image_fits(w,h))fail("AKPIXEL: dimensoes entre 1 e 32768, com ate 67108864 pixels");
  Image*m=object_new(sizeof(Image),OBJ_IMAGE,image_release);size_t n=(size_t)w*(size_t)h*4;

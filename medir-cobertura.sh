@@ -17,7 +17,7 @@ c++ -std=c++17 -O0 -g --coverage -I"$tmp" -c "$root/akdlangc.cpp" -o "$tmp/akdla
 c++ --coverage "$tmp/akdlangc.o" -o "$tmp/akdlangc-cov"
 # Both measurements use identical compiler instrumentation and cumulative counters.
 AKDLANG_COMPILER="$tmp/akdlangc-cov" ./testar-regressao.sh > qa-results/coverage/regressao.log 2>&1
-(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > baseline.log; cp akdlangc.cpp.gcov "$root/qa-results/coverage/antes.gcov"; cp baseline.log "$root/qa-results/coverage/antes.log")
+(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > baseline.log; cat *.cpp.gcov *.hpp.gcov > "$root/qa-results/coverage/antes.gcov"; cp baseline.log "$root/qa-results/coverage/antes.log")
 status=0
 python3 qa/suite.py --compiler "$tmp/akdlangc-cov" --report qa-results/coverage/execution > qa-results/coverage/ampliado.log || status=1
 python3 qa/test-memory.py --compiler "$tmp/akdlangc-cov" > qa-results/coverage/memoria.log || status=1
@@ -137,6 +137,50 @@ printf 'go\ngo\ngo\ngo\ngo\ngo\n' | "$tmp/array-debug" 3<&0 4>qa-results/coverag
 grep -Fxq "$(printf 'VAR\t$VR_X\t0\t<nulo>')" qa-results/coverage/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_A\t0\t[2] {3, 4}')" qa-results/coverage/array-debug.events
 grep -Fxq "$(printf 'VAR\t$VR_M\t2\t[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}')" qa-results/coverage/array-debug.events
+# A List shows its first items, also while Fcc_SORT uses it.
+cat > "$tmp/list-debug.akdl" <<'EOF'
+CLASS P :: PUBLIC Int $VR_N; PUBLIC STATIC List<Int> $VR_G; ::ECLASS
+Int Fcc_C(Int $VR_A, Int $VR_B) ::
+ List<Int> $VR_T = P.$VR_G;
+ ret $VR_A - $VR_B;
+::EFcc
+Int Fcc_MAIN() ::
+ IF 0 :: List<Int> $VR_X; ::EIF
+ List<Int> $VR_I; $VR_I.Fcc_ADD(4); $VR_I.Fcc_ADD(3);
+ List<Str> $VR_S; $VR_S.Fcc_ADD("a\"b\n"); $VR_S.Fcc_ADD("0123456789012345678901234567890123456789012345678901234567890123456789012345678901");
+ List<Double> $VR_D; WHILE $VR_D.Fcc_LEN() < 9 :: $VR_D.Fcc_ADD(0.5); ::EWHILE
+ List<Float> $VR_F; $VR_F.Fcc_ADD(0.5);
+ List<Char> $VR_H; $VR_H.Fcc_ADD('z');
+ List<P> $VR_P; $VR_P.Fcc_ADD(NEW P()); $VR_P.Fcc_ADD(NULL);
+ P.$VR_G = $VR_I; $VR_I.Fcc_SORT(Fcc_C);
+ ret 0;
+::EFcc
+EOF
+"$tmp/akdlangc-cov" --debug "$tmp/list-debug.akdl" -o "$tmp/list-debug" > qa-results/coverage/list-debug.log
+yes go | head -200 | "$tmp/list-debug" 3<&0 4>qa-results/coverage/list-debug.events
+for shown in 'X\t20\t<nulo>' 'I\t20\t[2] {4, 3}' 'T\t20\t[2] {4, 3}' 'I\t20\t[2] {3, 4}' 'F\t20\t[1] {0.5}' 'H\t20\t[1] {U+007A}' \
+ 'P\t20\t[2] {<referencia>, <nulo>}' 'D\t20\t[9] {0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, ...}'; do
+ grep -Fxq "$(printf 'VAR\t$VR_%b' "$shown")" qa-results/coverage/list-debug.events
+done
+grep -Fxq 'VAR	$VR_S	20	[2] {"a\"b\x0a", "01234567890123456789012345678901234567890123456789012345678901234567890123456789..."}' qa-results/coverage/list-debug.events
+# The debugger stops at CATCH, with the error.
+cat > "$tmp/try-debug.akdl" <<'EOF'
+Int Fcc_X() :: ret Int("x"); ::EFcc
+Int Fcc_MAIN() ::
+ TRY ::
+  Fcc_X();
+ ::ETRY
+ CATCH Error $VR_E ::
+  Psh >> 1;
+ ::ECATCH
+ ret 0;
+::EFcc
+EOF
+"$tmp/akdlangc-cov" --debug "$tmp/try-debug.akdl" -o "$tmp/try-debug" > qa-results/coverage/try-debug.log
+yes go | head -50 | "$tmp/try-debug" 3<&0 4>qa-results/coverage/try-debug.events
+for shown in 'MESSAGE\t3\t"texto Int invalido"' 'LINE\t0\t1' 'CODE\t3\t"R039"'; do
+ grep -Fxq "$(printf 'VAR\t$VR_E.$VR_%b' "$shown")" qa-results/coverage/try-debug.events
+done
 # A REF parameter shows the value of the argument, and a STRUCT its fields.
 cat > "$tmp/ref-debug.akdl" <<'EOF'
 STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT
@@ -249,22 +293,27 @@ grep -q '"token":"$VR_X".*"import":{"line":1,' qa-results/coverage/module-invali
 python3 qa/metadata.py "$tmp/akdlangc-cov" > qa-results/coverage/metadata.log
 # Simulated failures: memory, files, network, components and invalid sources.
 ./qa/test-falhas.sh "$tmp" --coverage > qa-results/coverage/falhas.log 2>&1 || status=1
-(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cp akdlangc.cpp.gcov "$root/qa-results/coverage/depois.gcov"; cp after.log "$root/qa-results/coverage/depois.log")
+(cd "$tmp"; gcov -b -c -o "$tmp/akdlangc.o" "$root/akdlangc.cpp" > after.log; cat *.cpp.gcov *.hpp.gcov > "$root/qa-results/coverage/depois.gcov"; cp after.log "$root/qa-results/coverage/depois.log")
 ./qa/test-fenv.sh "$tmp/runtime.o" --coverage > qa-results/coverage/fenv.log
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime.o" "$root/runtime.c" > runtime.log; cp runtime.c.gcov "$root/qa-results/coverage/runtime.gcov"; cp runtime.log "$root/qa-results/coverage/runtime.log")
 # The same runtime inside programs that use a compiled library, apart from the totals above.
 (cd "$tmp"; gcov -b -c -o "$tmp/runtime_native.o" "$root/runtime_native.c" > runtime_native.log; cp runtime_native.c.gcov "$root/qa-results/coverage/runtime_native.gcov"; cp runtime_native.log "$root/qa-results/coverage/runtime_native.log")
 sed -n "/runtime_native.c'/,/^$/p" qa-results/coverage/runtime_native.log
-python3 - <<'PY'
+AKD_COVERAGE_STATUS=$status python3 - <<'PY'
 from pathlib import Path
-import re,json
-p=Path('qa-results/coverage'); result={}
+import re,json,os,subprocess
+p=Path('qa-results/coverage')
+revision = os.environ.get("AKD_COVERAGE_REVISION")
+if not revision:
+    try:
+        revision = subprocess.check_output(["git","describe","--always","--dirty","--abbrev=40"],stderr=subprocess.DEVNULL,text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        revision = None
+result={"revision":revision, "gcov":subprocess.check_output(["gcov","--version"],text=True).splitlines()[0],
+        "status": "partial" if int(os.environ["AKD_COVERAGE_STATUS"]) else "passed"}
 for tag in ['antes','depois']:
-    s=(p/(tag+'.log')).read_text()
-    block=re.search(r"File '[^']*akdlangc\.cpp'\n(.*?)(?:\n\n|\Z)",s,re.S)
-    if not block: raise SystemExit('Relatorio do compilador nao localizado')
-    print(tag.upper()+' — akdlangc.cpp\n'+block.group(1))
-    result[tag]=block.group(1)
+    result[tag]=subprocess.check_output(['python3','qa/compiler-coverage.py',p/(tag+'.log')],text=True).strip()
+    print(tag.upper()+' — compiler\n'+result[tag])
 s=(p/'runtime.log').read_text()
 block=re.search(r"File '[^']*runtime\.c'\n(.*?)(?:\n\n|\Z)",s,re.S)
 if not block: raise SystemExit('Relatorio runtime nao localizado')
@@ -273,5 +322,6 @@ result['runtime']=block.group(1)
 (p/'resumo.json').write_text(json.dumps(result,indent=2))
 PY
 # Every source file, libraries included. The totals above do not change.
-python3 qa/cobertura-arquivos.py "$tmp" | tee qa-results/coverage/arquivos.txt
+python3 qa/cobertura-arquivos.py "$tmp" > qa-results/coverage/arquivos.txt
+cat qa-results/coverage/arquivos.txt
 exit "$status"

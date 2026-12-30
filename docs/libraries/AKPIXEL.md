@@ -1,5 +1,7 @@
 # AKPIXEL
 
+[🇺🇸 English](../en/libraries/AKPIXEL.md) · [🇧🇷 Português (Brasil)](AKPIXEL.md) · [🇪🇸 Español](../es-ES/libraries/AKPIXEL.md) · [🇫🇷 Français](../fr-FR/libraries/AKPIXEL.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKPIXEL.md) · [🇯🇵 日本語](../ja-JP/libraries/AKPIXEL.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKPIXEL.md)
+
 Imagens RGBA de 8 bits por canal, com origem no canto superior esquerdo.
 
 - Uma cor é um Int `0xRRGGBBAA`, que `RGB` e `RGBA` montam.
@@ -18,7 +20,7 @@ Imagens RGBA de 8 bits por canal, com origem no canto superior esquerdo.
 
 `IMGLOAD` reconhece o formato pelo conteúdo, e `IMGSAVE`, pela extensão. Em caso de falha, devolvem `NULL` ou `FALSE`, com o motivo em `IMGERR`.
 
-**Limites.** 32.768 pixels por lado e 67.108.864 pixels por imagem, dentro dos 256 MiB somados dos objetos. A orientação EXIF e os perfis de cor são ignorados.
+**Limites.** 32.768 pixels por lado e 67.108.864 pixels por imagem, dentro dos 4 GiB somados dos objetos. A orientação EXIF e os perfis de cor são ignorados.
 
 [Exemplo executável](../../examples/libraries/akpixel.akdl) · [Todas as bibliotecas](README.md)
 

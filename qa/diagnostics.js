@@ -50,7 +50,9 @@ function explain(d) {
     else if(/^arquivo importado (?:inexistente|ilegivel)|^importacao circular|^arquivo (?:sem|com) LIB|^biblioteca compilada|^bibliotecas compiladas|^IMPORT(?:_LIB)? |; importe (?:com IMPORT_LIB )?"|importa este arquivo$|^nome (?:repetido entre modulos|importado conflita)/.test(m)){code='AKD317';category='Modulos';hint='O caminho e relativo a pasta deste arquivo. Use IMPORT para fonte comum e IMPORT_LIB para arquivo com LIB. Cada arquivo importa diretamente o que usa, sem ciclos nem nomes repetidos.';}
     else if(expected){code='AKD201';category='Sintaxe';hint=({'>>':'Psh deve ser seguido por >>.','<<':'Scn deve ser seguido por <<.',';':'Finalize a instrucao anterior com ponto e virgula.','::':'Use :: para delimitar o bloco.','EFcc':'Feche a funcao com ::EFcc.','EIF':'Feche a condicao com ::EIF.','EFOR':'Feche o laco com ::EFOR.','EWHILE':'Feche o laco com ::EWHILE.','EDO':'Feche o corpo do DO com ::EDO WHILE condicao;.','ECASE':'Feche cada CASE ou DEFAULT com ::ECASE.','ESWITCH':'Feche a selecao com ::ESWITCH.','EENUM':'Separe os valores por virgula e feche com ::EENUM.','ESTRUCT':'Termine cada campo com ponto e virgula e feche com ::ESTRUCT.'})[expected[1]]||say("Verifique a presenca de '{0}' na estrutura atual.",expected[1]);}
     else if(/^(?:Int|Float|Double|Bool|Byte|Char|Str) requer /.test(m)){code='AKD304';category='Tipos';hint='Use Tipo(valor) com um dos tipos de origem indicados. Um valor que ja tem o tipo nao precisa de conversao.';}
-    else if(/^(?!nome de (?!CLASS )).*\b(?:CLASS|NEW)\b|^atributo (?:inexistente|ja existe na base)|^acesso negado a membro|^acesso a atributo|^this |^SUPER |^construtor da base |^metodo |^chamada de metodo| ainda nao e aceito nesta versao$|^grafia invalida: |^OVRD |^FINAL em metodo|^assinatura de OVRD|^combinacao invalida de modificadores/.test(m)){code='AKD318';category='Semantica';hint='Declare CLASS com PUBLIC, PRIVATE ou PROTECTED. O construtor exige PUBLIC. Confira a classe que declarou o membro e use um metodo publico para acesso externo.';}
+    else if(/^REF nao aceita item|^item de List |^Psh nao imprime List|^List requer|^Fcc_SORT de |^(?:indice a mais para|metodo inexistente em) List</.test(m)){code='AKD319';category='Semantica';hint='Escreva List<Tipo>, com um tipo de item aceito. Leia ou troque um item por vez; REF aceita a lista, nao o item. Fcc_SORT de objetos, ENUM e Bool recebe o nome de uma funcao Int(Tipo, Tipo).';}
+    else if(!/^FINALLY /.test(m)&&/^(?!nome de (?!CLASS )).*\b(?:CLASS|NEW)\b|^atributo (?:inexistente|ja existe na base)|^acesso negado a membro|^acesso a atributo|^this |^SUPER |^construtor da base |^metodo |^chamada de metodo| ainda nao e aceito nesta versao$|^grafia invalida: |^OVRD |^FINAL em metodo|^assinatura de OVRD|^combinacao invalida de modificadores/.test(m)){code='AKD318';category='Semantica';hint='Declare CLASS com PUBLIC, PRIVATE ou PROTECTED. O construtor exige PUBLIC. Confira a classe que declarou o membro e use um metodo publico para acesso externo.';}
+    else if(/^(?:TRY requer|CATCH apenas|FINALLY ainda)/.test(m)){code='AKD320';category='Sintaxe';hint='Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro.';}
     else if(m.startsWith('ASSERT requer')){code='AKD314';category='Sintaxe';hint='Use ASSERT condicao; ou ASSERT condicao, "mensagem";. A mensagem e um texto literal entre aspas duplas, sem variavel nem expressao.';}
     else if(m.includes('fora de laco')){code='AKD309';category='Semantica';hint='BREAK e CONTINUE so valem dentro de FOR, WHILE ou DO. Um SWITCH sozinho nao e um laco.';}
     else if(/\b(?:SWITCH|CASE|DEFAULT)\b/.test(m)){code='AKD310';category='Semantica';hint='SWITCH aceita Int, Char ou ENUM. Use constantes do mesmo tipo sem repeticao, e DEFAULT opcional por ultimo.';}
@@ -105,7 +107,7 @@ function suggestedFix(text,d,file) {
     if(d.message==='parametro REF exige REF tambem na chamada'&&/^\$VR_[A-Za-z0-9_]+$/.test(actual))
         return {start,end:start,replacement:'REF ',title:say('Inserir REF no argumento'),preferred:false,argument:true};
     if(d.message==="esperado ';'"&&start===end)return {start,end,replacement:';',title:say('Inserir ponto e virgula')};
-    if(d.message.startsWith('caractere nao reconhecido')&&actual===':'&&/^E(?:Fcc|IF|FOR|WHILE|DO|CASE|SWITCH|ENUM|STRUCT|CLASS)\b/.test(text.slice(end)))return {start,end,replacement:'::',title:say('Corrigir delimitador para ::')};
+    if(d.message.startsWith('caractere nao reconhecido')&&actual===':'&&/^E(?:Fcc|IF|FOR|WHILE|DO|CASE|SWITCH|TRY|CATCH|ENUM|STRUCT|CLASS)\b/.test(text.slice(end)))return {start,end,replacement:'::',title:say('Corrigir delimitador para ::')};
     if(d.message==="esperado '>>'"&&actual==='>')return {start,end,replacement:'>>',title:say('Corrigir operador Psh >>')};
     if(d.message==="esperado '<<'"&&actual==='<')return {start,end,replacement:'<<',title:say('Corrigir operador Scn <<')};
     const lib=d.message.match(/; importe CALL_LIB (AK[A-Z]+);$/);
@@ -134,34 +136,38 @@ async function resolves(compiler,text,file,fix){
         return span[0]<end||!/^esperado '[,)]'/.test(d.message);
     });
 }
-function invoke(compiler,args,dir,input){return new Promise(resolve=>{const child=execFile(compiler,args,{cwd:dir,env:language()==='C'?process.env:environment(),timeout:5000,maxBuffer:256*1024},(error,stdout,stderr)=>resolve({error,stdout,stderr,diagnostic:parseError(stderr),diagnostics:parseAll(stderr)}));child.stdin.on('error',()=>{});child.stdin.end(input||'');});}
+function invoke(compiler,args,dir,input,signal){return new Promise(resolve=>{const child=execFile(compiler,args,{cwd:dir,env:language()==='C'?process.env:environment(),timeout:5000,maxBuffer:256*1024,signal},(error,stdout,stderr)=>resolve({error,stdout,stderr,diagnostic:parseError(stderr),diagnostics:parseAll(stderr)}));child.stdin.on('error',()=>{});child.stdin.end(input||'');});}
 const old=result=>result.error&&result.error.code===2&&/Uso: (?:akdlangc|akadec)/.test(result.stderr);
 // With the path of the file, the compiler reads the text from stdin and finds
 // its imports beside the real file. An older compiler needs a copy.
-async function validate(compiler, text, file) {
+// signal stops the compiler when the text has changed.
+async function validate(compiler, text, file, signal) {
     if(file){
-        const result=await invoke(compiler,['--check-editor',file],path.dirname(file),text);
+        const result=await invoke(compiler,['--check-editor',file],path.dirname(file),text,signal);
         if(!old(result))return result;
     }
     const dir = await fs.mkdtemp(path.join(os.tmpdir(),'akdlang-check-'));
     try {
         const source = path.join(dir,'check.akdl');
         await fs.writeFile(source,text,'utf8');
-        let result=await invoke(compiler,['--check-all',source],dir);
-        if(old(result)) result=await invoke(compiler,['--check',source],dir);
-        if(old(result)) result=await invoke(compiler,[source,'-o',path.join(dir,'check.bin')],dir);
+        let result=await invoke(compiler,['--check-all',source],dir,'',signal);
+        if(old(result)) result=await invoke(compiler,['--check',source],dir,'',signal);
+        if(old(result)) result=await invoke(compiler,[source,'-o',path.join(dir,'check.bin')],dir,'',signal);
         return result;
     } finally { await fs.rm(dir,{recursive:true,force:true}); }
 }
+// Long enough to skip most keys of a word. The check itself takes a few ms.
+const DELAY=250;
 function register(vscode, context, locateCompiler) {
     const collection = vscode.languages.createDiagnosticCollection('akdlang');
     const output = vscode.window.createOutputChannel('akdLang Diagnostics');
     const states = new Map(); const fixes=new WeakMap();
     let disposed = false;
     const eligible = doc => doc.languageId==='akdlang' && doc.uri.scheme==='file' && vscode.workspace.isTrusted && process.platform==='linux' && process.arch==='x64' && vscode.workspace.getConfiguration('akdlang',doc.uri).get('liveDiagnostics',true);
+    function stop(state){clearTimeout(state.timer);state.running.abort();}
     function clear(doc) {
         const key=doc.uri.toString(); const old=states.get(key);
-        if(old) clearTimeout(old.timer);
+        if(old) stop(old);
         states.delete(key); collection.delete(doc.uri);
     }
     function infrastructure(doc,message){const item=new vscode.Diagnostic(new vscode.Range(0,0,0,0),say('Validacao indisponivel: {0}\nConsulte Output > akdLang Diagnostics.',message),vscode.DiagnosticSeverity.Warning);item.source='akdLang';item.code='AKD900';collection.set(doc.uri,[item]);}
@@ -169,7 +175,7 @@ function register(vscode, context, locateCompiler) {
         clear(doc);
         if(disposed || !eligible(doc) || !doc.getText().trim()) return;
         const key=doc.uri.toString();
-        const state={version:doc.version}; states.set(key,state);
+        const state={version:doc.version,running:new AbortController()}; states.set(key,state);
         const current=()=>!disposed && states.get(key)===state && doc.version===state.version && eligible(doc);
         state.timer=setTimeout(async()=>{
             try {
@@ -178,7 +184,7 @@ function register(vscode, context, locateCompiler) {
                 const config=vscode.workspace.getConfiguration('akdlang',doc.uri).get('compilerPath','');
                 const compiler=await locateCompiler(doc.uri.fsPath,folder && folder.uri.fsPath,config);
                 if(!current()) return;
-                const text=doc.getText(), result=await validate(compiler,text,doc.uri.fsPath);
+                const text=doc.getText(), result=await validate(compiler,text,doc.uri.fsPath,state.running.signal);
                 if(!current()) return;
                 const ds=result.diagnostics||[];
                 if(ds.length && result.error && result.error.code===1) {
@@ -205,7 +211,7 @@ function register(vscode, context, locateCompiler) {
             } catch(error) {
                 if(current()){output.appendLine(doc.uri.fsPath+': '+error.message);infrastructure(doc,error.message);}
             }
-        },550);
+        },DELAY);
     }
     // Only the correction of REF needs the compiler again, so it waits for the
     // request of the user and never delays the diagnostics.
@@ -219,7 +225,7 @@ function register(vscode, context, locateCompiler) {
         ...(vscode.workspace.onDidSaveTextDocument?[vscode.workspace.onDidSaveTextDocument(doc=>{if(doc.languageId==='akdlang')vscode.workspace.textDocuments.filter(other=>other!==doc).forEach(schedule);})]:[]),
         vscode.workspace.onDidChangeConfiguration(event=>{if(event.affectsConfiguration('akdlang')) refresh();}),
         vscode.workspace.onDidGrantWorkspaceTrust(refresh),
-        {dispose(){disposed=true; for(const state of states.values()) clearTimeout(state.timer); states.clear();}}
+        {dispose(){disposed=true; for(const state of states.values()) stop(state); states.clear();}}
     );
     refresh();
     return refresh;

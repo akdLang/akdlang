@@ -1,5 +1,7 @@
 # AKNET
 
+[🇺🇸 English](../en/libraries/AKNET.md) · [🇧🇷 Português (Brasil)](AKNET.md) · [🇪🇸 Español](../es-ES/libraries/AKNET.md) · [🇫🇷 Français](../fr-FR/libraries/AKNET.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKNET.md) · [🇯🇵 日本語](../ja-JP/libraries/AKNET.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKNET.md)
+
 TCP, UDP, DNS e HTTP/HTTPS.
 
 **TCP e UDP**

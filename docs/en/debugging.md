@@ -1,5 +1,7 @@
 # Debugging and the VS Code extension
 
+[🇺🇸 English](../en/debugging.md) · [🇧🇷 Português (Brasil)](../pt-BR/debugging.md) · [🇪🇸 Español](../es-ES/debugging.md) · [🇫🇷 Français](../fr-FR/debugging.md) · [🇩🇪 Deutsch](../de-DE/debugging.md) · [🇯🇵 日本語](../ja-JP/debugging.md) · [🇨🇳 简体中文](../zh-CN/debugging.md)
+
 Install the VSIX matching your compiler; for the alpha.2 candidate, obtain it alongside the Debian package from the [installation guide](install.md). It can also be built with `extension/empacotar.sh`:
 
 ```bash

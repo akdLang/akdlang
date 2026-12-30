@@ -362,7 +362,7 @@ for name, source, message, argument in [
         ('limite', f'CLASS G :: {many} PUBLIC G $VR_P; ::ECLASS\n'+main('G $VR_L; WHILE TRUE :: G $VR_A = NEW G(); $VR_A.$VR_P = $VR_L; $VR_L = $VR_A; ::EWHILE'), 'limite de memoria de objetos excedido', '')]:
     p = write(f'objetos/{name}.akdl', source)
     for code in LANGUAGES:
-        rc, out, err = compiler('exec', p, env={'AKDLANG_LANG': code})
+        rc, out, err = compiler('exec', p, env={'AKDLANG_LANG': code, 'AKDLANG_MEMORY': '64'})
         check(f'{code}: {message}', (rc, out, TEXTS[code][IDS['R', message]].replace('%.255s', argument) in err), (2, '', True))
 check('exemplo de objetos nos 7 idiomas', same(ROOT/'examples/oop/objetos.akdl')[1], (1, 1))
 check('exemplo de objetos', compiler('exec', ROOT/'examples/oop/objetos.akdl')[:2], (0, '30 0 1 0\nBia e Ana\n1\n'))
@@ -461,5 +461,16 @@ for i, (header, line, message, arguments) in enumerate(POLYMORPHISM):
 check('exemplo de polimorfismo nos 7 idiomas', same(ROOT/'examples/oop/polimorfismo.akdl')[1], (1, 1))
 check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/oop/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3.1415926535897931\n7.1415926535897931\n'))
 group('erros de polimorfismo')
+
+# What CATCH receives is in the language of the user, with the same code in all.
+# The text of THROW stays as written, even when it is also a message.
+p = write('programas/captura.akdl', main(''' Int $VR_Z=0; Str $VR_S;
+ TRY :: $VR_Z=1/$VR_Z; ::ETRY CATCH Error $VR_E :: Psh >> $VR_E.$VR_MESSAGE >> "|" >> $VR_E.$VR_CODE \\L; ::ECATCH
+ TRY :: THROW "divisao Int por zero"; ::ETRY CATCH Error $VR_E :: Psh >> $VR_E.$VR_MESSAGE >> "|" >> $VR_E.$VR_CODE \\L; ::ECATCH
+ THROW "divisao Int por zero";'''))
+for code in LANGUAGES:
+    rc, out, err = compiler('--lang', code, 'exec', p)
+    check(f'erro capturado em {code}', (rc, out, err.split('\n')[0]), (2, f"{TEXTS[code][IDS['R', 'divisao Int por zero']]}|{IDS['R', 'divisao Int por zero']}\ndivisao Int por zero|\n", 'akdLang runtime: divisao Int por zero'))
+group('erros capturados por TRY')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)

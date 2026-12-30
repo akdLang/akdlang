@@ -3,15 +3,19 @@
 <h1 align="center">akdLang Standard Edition</h1>
 <p align="center"><strong>Academic Knowledge Development Language</strong><br>SE · Native compiler · Linux x86-64</p>
 
+[🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
+
 [Documentation](docs/en/README.md) · [Quick start](#quick-start) · [Libraries](docs/en/libraries.md) · [Applications](applications/README.md) · [Quality](QA.md)
+
+[Ecosystem roadmap](docs/ECOSYSTEM.md)
 
 ## About
 
 akdLang is a statically typed language supporting procedural and object-oriented programming designed for scientific computing, engineering and education. Its compiler generates native x86-64 executables directly, without passing the user's program through C, an assembler or a linker. The compiler itself is written in C++, and the runtime and native library implementations are written in C.
 
-- **31 standard libraries, 690 functions:** numerical methods, exact arithmetic, matrices, statistics, physics, signals, images, files, databases, networks and software testing.
+- **31 standard libraries, 700 functions:** numerical methods, exact arithmetic, matrices, statistics, physics, signals, images, files, databases, networks and software testing.
 - **Language features:** functions, modules, callbacks, `REF`, `STRUCT`, `LIVE STRUCT` and automatic memory management.
-- **Developer tools:** [VS Code extension and debugger](extension/README.md), command-line diagnostics and [AKQUALY](docs/libraries/AKQUALY.md) for native tests and JSON/JUnit reports.
+- **Developer tools:** [VS Code extension and debugger](extension/README.md), command-line diagnostics and [AKQUALY](docs/en/libraries/AKQUALY.md) for native tests and JSON/JUnit reports.
 - **Diagnostics in seven languages:** English, Português, Español, Français, Deutsch, 日本語 and 简体中文. The programming syntax is the same in all seven.
 
 ## Release status
@@ -69,7 +73,7 @@ Expected output: `1.414214`. For installation with a Debian package, see the [in
 | Area | Start here |
 |---|---|
 | Getting started | [First steps](docs/en/first-steps.md) · [Language reference](docs/en/language.md) |
-| Standard libraries | [API reference](docs/en/libraries.md) · [Detailed contracts (PT)](docs/libraries/README.md) |
+| Standard libraries | [API reference](docs/en/libraries.md) · [Detailed library contracts](docs/en/libraries/README.md) |
 | Practical projects | [Examples](examples/README.md) · [Nine complete applications](applications/README.md) |
 | Development tools | [CLI](docs/en/cli.md) · [Debugging](docs/en/debugging.md) · [Diagnostics](docs/en/errors.md) |
 | Quality | [Test guide and historical reports](QA.md) · [Contributing](CONTRIBUTING.md) |

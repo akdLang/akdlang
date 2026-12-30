@@ -67,8 +67,9 @@ void* operator new(size_t n){
  void* p=malloc(n?n:1); if(!p)throw std::bad_alloc();
  return p;
 }
-void operator delete(void* p)noexcept{free(p);}
-void operator delete(void* p,size_t)noexcept{free(p);}
+// Keep the malloc/free replacement pair opaque to GCC 14 allocation diagnostics.
+[[gnu::noinline]] void operator delete(void* p)noexcept{free(p);}
+[[gnu::noinline]] void operator delete(void* p,size_t)noexcept{free(p);}
 
 extern "C" int posix_spawn(pid_t* child,const char* path,const posix_spawn_file_actions_t* actions,const posix_spawnattr_t* attributes,char* const argv[],char* const env[])noexcept{
  static const auto real=(decltype(&posix_spawn))dlsym(RTLD_NEXT,"posix_spawn");

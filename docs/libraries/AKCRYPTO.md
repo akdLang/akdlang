@@ -1,5 +1,7 @@
 # AKCRYPTO
 
+[🇺🇸 English](../en/libraries/AKCRYPTO.md) · [🇧🇷 Português (Brasil)](AKCRYPTO.md) · [🇪🇸 Español](../es-ES/libraries/AKCRYPTO.md) · [🇫🇷 Français](../fr-FR/libraries/AKCRYPTO.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKCRYPTO.md) · [🇯🇵 日本語](../ja-JP/libraries/AKCRYPTO.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKCRYPTO.md)
+
 Resumos, autenticação, derivação de chaves e cifra, pela libcrypto do OpenSSL 3. Nenhuma primitiva foi escrita aqui.
 
 - Chaves, sais e resultados são texto hexadecimal. O conteúdo é Str.

@@ -222,6 +222,9 @@ static int web_perform(void*c){
  return web.result;
 }
 static int web_info(void*c,int what,...){(void)c;(void)what;va_list a;va_start(a,what);*va_arg(a,long*)=web.code;va_end(a);return 0;}
+// libcurl changes its wording across releases. Verify the exact fallback and
+// the preference for the error buffer using a controlled message for code 7.
+static const char*web_error(int rc){return rc==7?"test connection refused":"unexpected curl error";}
 static void*web_new(void){static int x;return &x;}
 #define WEB(...) (web=(__typeof__(web)){__VA_ARGS__},DOUBLE(curl_easy_init,web_new),DOUBLE(curl_easy_setopt,web_option),DOUBLE(curl_easy_perform,web_perform),DOUBLE(curl_easy_getinfo,web_info),DOUBLE(curl_easy_cleanup,zero))
 #define GET NATIVE(HTTPGET,T("http://exemplo/"),1000)
@@ -236,7 +239,7 @@ static void web_answers(void){
  STOPS("memoria insuficiente",DOUBLE(curl_slist_append,null_result);REQUEST("GET","{\"a\":\"b\"}",""));STOPS("memoria insuficiente",DOUBLE(curl_easy_init,null_result);GET);
  WORKS(WEB(.code=204);uint64_t r=REQUEST("PUT","{\"X-A\":\"1\",\"X-B\":\"\"}","");CHECK(NATIVE(HTTPSTATUS,r)==204&&!NATIVE(HTTPSIZE,r)&&!strcmp(web.sent,"X-A: 1|X-B;|")&&!strcmp(web.method,"PUT")&&web.length==0&&!web.nobody);SAME(NATIVE(HTTPBODY,r),"");CHECK(NATIVE(HTTPSAVE,r,T("vazio.bin"))==1&&CALL(FILESIZE,T("vazio.bin"))==0);CHECK(!NATIVE(HTTPJSON,r));NET_ERROR("linha 1, coluna 1: valor esperado"));
  WORKS(WEB(.code=200,.length=-1);CHECK(REQUEST("HEAD","{}",""));CHECK(web.nobody&&!*web.method&&web.length==-1);WEB(.code=200,.length=-1);CHECK(REQUEST("DELETE","{}","abc"));CHECK(!strcmp(web.method,"DELETE")&&web.length==3));
- WORKS(WEB(.refused=68);CHECK(!GET);NET_ERROR("opcao recusada pela libcurl"));WORKS(WEB(.result=28);CHECK(!GET);NET_ERROR(LATE));WORKS(WEB(.result=7);CHECK(!GET);NET_ERROR("Couldn't connect to server"));WORKS(WEB(.result=7,.reason="porta 1 recusada");CHECK(!GET);NET_ERROR("porta 1 recusada"));
+ WORKS(WEB(.refused=68);CHECK(!GET);NET_ERROR("opcao recusada pela libcurl"));WORKS(WEB(.result=28);CHECK(!GET);NET_ERROR(LATE));WORKS(DOUBLE(curl_easy_strerror,web_error);WEB(.result=7);CHECK(!GET);NET_ERROR("test connection refused"));WORKS(WEB(.result=7,.reason="porta 1 recusada");CHECK(!GET);NET_ERROR("porta 1 recusada"));
  for(int i=0;i<2;i++)STOPS("limite HTTP entre 1 e 134217728 bytes",NATIVE(HTTPLIMIT,i?(128UL<<20)+1:0));
  STOPS("redirecionamentos entre 0 e 20",NATIVE(HTTPREDIRECTS,21));
  WORKS(NATIVE(HTTPLIMIT,20);WEB(.lines=LINES("HTTP/1.1 200 OK\r\n"),.content="1234",.size=4);CHECK(!GET);NET_ERROR("resposta acima do limite de 20 bytes");WEB(.lines=LINES("HTTP/1.1 200 OK\r\n","X: 1\r\n"));CHECK(!GET);NET_ERROR("resposta acima do limite de 20 bytes");WEB(.lines=LINES("HTTP/1.1 200 OK\r\n"),.content="123",.size=3,.code=200);SAME(NATIVE(HTTPBODY,GET),"123"));
@@ -338,6 +341,18 @@ static int pg_size(void){return pg.size;}
 static const char*pg_count(void){return "3";}
 static const char*pg_tag(void){return pg.tag?pg.tag:"";}
 #define PG(...) (pg=(__typeof__(pg)){.result=2,__VA_ARGS__},DOUBLE(PQconnectdbParams,pg_connect),DOUBLE(PQstatus,pg_state),DOUBLE(PQerrorMessage,pg_error),DOUBLE(PQfinish,zero),DOUBLE(PQsetNoticeProcessor,zero),DOUBLE(PQexecParams,pg_exec),DOUBLE(PQresultStatus,pg_status),DOUBLE(PQresultErrorMessage,pg_detail),DOUBLE(PQntuples,pg_rows),DOUBLE(PQnfields,pg_columns),DOUBLE(PQfname,column_name),DOUBLE(PQftype,pg_type),DOUBLE(PQgetisnull,zero),DOUBLE(PQgetvalue,pg_value),DOUBLE(PQgetlength,pg_size),DOUBLE(PQcmdTuples,pg_count),DOUBLE(PQcmdStatus,pg_tag),DOUBLE(PQclear,zero))
+// A text above the limit of SQLite, without its 1 GB: only its size is given.
+static int text_too_big(void*st,int i,const char*s,int n,void(*f)(void*)){
+ int(*bind)(void*,int,const char*,int,void(*)(void*))=(int(*)(void*,int,const char*,int,void(*)(void*)))__real_dlsym(__real_dlopen("libsqlite3.so.0",RTLD_NOW),"sqlite3_bind_text");
+ return bind(st,i,s,*s=='g'?1000000001:n,f);
+}
+static void sqlite_text(void){
+ WORKS(DOUBLE(sqlite3_bind_text,text_too_big);MEMORY;CHECK(EXEC(x,"CREATE TABLE t(a,b)","[]")==0);
+  FAILS_WITH(EXEC(x,"INSERT INTO t VALUES(?,?)","[\"g\",1]"),"string or blob too big");
+  SELECTS(x,"SELECT count(*) n FROM t","[]","[{\"n\":0}]");
+  CHECK(EXEC(x,"INSERT INTO t VALUES(?,?)","[\"p\",1]")==1);SELECTS(x,"SELECT a FROM t","[]","[{\"a\":\"p\"}]"));
+ done("texto recusado pelo SQLite");
+}
 static void postgres(void){
 #define PAIRS "texto de conexao invalido: esperado nome=valor"
  static const char*const wrong[]={"=x","host","host x","'a'=b"," 'x"};for(int i=0;i<5;i++)WORKS(PG();FAILS_WITH(NATIVE(DBOPEN,T("postgresql"),T(wrong[i]),1),PAIRS));
@@ -437,6 +452,6 @@ static void mongo(void){
  done("AKDB: respostas simuladas da libmongoc");
 }
 int __wrap_main(void){
- user_libraries();expressions();secrets();network();web_answers();pictures();sqlite();postgres();mysql();redis();mongo();
+ user_libraries();expressions();secrets();network();web_answers();pictures();sqlite();sqlite_text();postgres();mysql();redis();mongo();
  return failures!=0;
 }

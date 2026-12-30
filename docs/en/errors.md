@@ -1,5 +1,7 @@
 # Errors and messages
 
+[🇺🇸 English](../en/errors.md) · [🇧🇷 Português (Brasil)](../pt-BR/errors.md) · [🇪🇸 Español](../es-ES/errors.md) · [🇫🇷 Français](../fr-FR/errors.md) · [🇩🇪 Deutsch](../de-DE/errors.md) · [🇯🇵 日本語](../ja-JP/errors.md) · [🇨🇳 简体中文](../zh-CN/errors.md)
+
 This page is generated from the message catalogs.
 
 ## Codes of the editor
@@ -37,6 +39,8 @@ The extension groups the compilation errors under these codes.
 | AKD316 | Semantics | Declare FBACK Type Name(parameters); before the functions and use Name only in a parameter. Pass the name of a function with the same signature, without quotes or parentheses. The parameter can only be called or passed on. |
 | AKD317 | Modules | The path is relative to the folder of this file. Use IMPORT for ordinary source and IMPORT_LIB for a file with LIB. Each file imports directly what it uses, without cycles or repeated names. |
 | AKD318 | Semantics | Declare CLASS members with PUBLIC, PRIVATE or PROTECTED. Constructors require PUBLIC. Check the declaring class and use a public method for external access. |
+| AKD319 | Semantics | Write List&lt;Type>, with an accepted item type. Read or replace one item at a time; REF accepts the list, not the item. Fcc_SORT of objects, ENUM and Bool takes the name of an Int(Type, Type) function. |
+| AKD320 | Syntax | Close TRY with ::ETRY and then write CATCH Error $VR_NAME :: ... ::ECATCH. Use THROW with a Str text to create an error. |
 | AKD900 | Editor | The compiler could not be run. |
 
 ## Compiler
@@ -354,6 +358,15 @@ Exit code 1. `{0}` is replaced by a name of your program. The identifier is in t
 | C311 | {0} requires a public method for {1} |
 | C312 | signature incompatible with {0} |
 | C315 | nesting above the limit of {0} levels |
+| C316 | REF does not accept an item of a List |
+| C317 | an item of a List is not accepted here; use a variable |
+| C318 | Psh does not print a List: {0} |
+| C319 | List requires Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS or LIVE STRUCT, got {0} |
+| C320 | extra index for {0} |
+| C321 | Fcc_SORT of {0} requires a comparison function: Int Fcc_X({1}, {1}) |
+| C322 | List requires the type of its items: List&lt;Int> |
+| C323 | TRY requires CATCH Error $VR_NAME :: after ::ETRY |
+| C324 | only one CATCH is allowed, after ::ETRY |
 
 ## Running program and libraries
 
@@ -877,3 +890,11 @@ Exit code 2 when the message stops the program. The others are returned by funct
 | R514 | Fcc_MODINV requires a modulus greater than 1 |
 | R515 | Fcc_MODINV requires coprime numbers |
 | R516 | %s requires a non-negative number |
+| R517 | Fcc_BIGMODPOW requires a non-negative exponent and a modulus greater than zero |
+| R518 | Fcc_BIGMODINV requires a modulus greater than 1 |
+| R519 | Fcc_BIGMODINV requires coprime numbers |
+| R520 | AKDLANG_MEMORY requires MiB between 1 and 1048576 |
+| R521 | List not initialized |
+| R522 | a List cannot be used during Fcc_SORT |
+| R523 | List index out of bounds |
+| R524 | memory limit for List exceeded |

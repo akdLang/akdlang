@@ -969,6 +969,26 @@
    "de-DE": "Ausführen und Kompilieren erfordern einen vertrauenswürdigen Arbeitsbereich.",
    "ja-JP": "実行とビルドには信頼されたワークスペースが必要です。",
    "zh-CN": "运行和编译需要受信任的工作区。"
+  },
+  "Escreva List<Tipo>, com um tipo de item aceito. Leia ou troque um item por vez; REF aceita a lista, nao o item. Fcc_SORT de objetos, ENUM e Bool recebe o nome de uma funcao Int(Tipo, Tipo).": {
+   "id": "E098",
+   "en-US": "Write List<Type>, with an accepted item type. Read or replace one item at a time; REF accepts the list, not the item. Fcc_SORT of objects, ENUM and Bool takes the name of an Int(Type, Type) function.",
+   "pt-BR": "Escreva List<Tipo>, com um tipo de item aceito. Leia ou troque um item por vez; REF aceita a lista, não o item. Fcc_SORT de objetos, ENUM e Bool recebe o nome de uma função Int(Tipo, Tipo).",
+   "es-ES": "Escriba List<Tipo>, con un tipo de elemento aceptado. Lea o cambie un elemento cada vez; REF acepta la lista, no el elemento. Fcc_SORT de objetos, ENUM y Bool recibe el nombre de una función Int(Tipo, Tipo).",
+   "fr-FR": "Écrivez List<Type>, avec un type d’élément accepté. Lisez ou remplacez un élément à la fois ; REF accepte la liste, pas l’élément. Fcc_SORT d’objets, d’ENUM et de Bool reçoit le nom d’une fonction Int(Type, Type).",
+   "de-DE": "Schreiben Sie List<Typ> mit einem zulässigen Elementtyp. Lesen oder ersetzen Sie jeweils ein Element; REF akzeptiert die Liste, nicht das Element. Fcc_SORT für Objekte, ENUM und Bool erhält den Namen einer Funktion Int(Typ, Typ).",
+   "ja-JP": "使用できる要素の型を指定して List<型> と書いてください。要素の読み書きは 1 つずつ行います。REF はリストを受け付けますが、要素は受け付けません。オブジェクト、ENUM、Bool の Fcc_SORT には関数 Int(型, 型) の名前を渡します。",
+   "zh-CN": "请写成 List<类型>，并使用可接受的元素类型。每次读取或替换一个元素；REF 接受列表，但不接受元素。对象、ENUM 和 Bool 的 Fcc_SORT 需要传入函数 Int(类型, 类型) 的名称。"
+  },
+  "Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro.": {
+   "id": "E099",
+   "en-US": "Close TRY with ::ETRY and then write CATCH Error $VR_NAME :: ... ::ECATCH. Use THROW with a Str text to create an error.",
+   "pt-BR": "Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro.",
+   "es-ES": "Cierre TRY con ::ETRY y escriba después CATCH Error $VR_NOMBRE :: ... ::ECATCH. Use THROW con un texto Str para crear un error.",
+   "fr-FR": "Fermez TRY avec ::ETRY, puis écrivez CATCH Error $VR_NOM :: ... ::ECATCH. Utilisez THROW avec un texte Str pour créer une erreur.",
+   "de-DE": "Schließen Sie TRY mit ::ETRY und schreiben Sie danach CATCH Error $VR_NAME :: ... ::ECATCH. Mit THROW und einem Str-Text erzeugen Sie einen Fehler.",
+   "ja-JP": "TRY を ::ETRY で閉じ、続けて CATCH Error $VR_NAME :: ... ::ECATCH と書いてください。エラーを作成するには Str のテキストを付けて THROW を使います。",
+   "zh-CN": "请用 ::ETRY 结束 TRY，然后编写 CATCH Error $VR_NAME :: ... ::ECATCH。使用 THROW 和 Str 文本创建错误。"
   }
  },
  "functions": {
@@ -1469,12 +1489,12 @@
    "zh-CN": "K 从 1 到 N 的 1/K 之和。零得 0,负数得 NaN"
   },
   "Fcc_GAMMA": {
-   "en-US": "Gamma function. For integers, the factorial of X-1",
-   "es-ES": "Función Gamma. Para enteros, es el factorial de X-1",
-   "fr-FR": "Fonction Gamma. Pour les entiers, la factorielle de X-1",
-   "de-DE": "Gammafunktion. Für ganze Zahlen die Fakultät von X-1",
-   "ja-JP": "ガンマ関数。整数では X-1 の階乗",
-   "zh-CN": "伽马函数。对整数为 X-1 的阶乘"
+   "en-US": "Gamma function. For positive integers, the factorial of X-1",
+   "es-ES": "Función gamma. Para enteros positivos, es el factorial de X-1",
+   "fr-FR": "Fonction gamma. Pour les entiers strictement positifs, elle vaut la factorielle de X-1",
+   "de-DE": "Gammafunktion. Für positive ganze Zahlen ist dies die Fakultät von X-1",
+   "ja-JP": "ガンマ関数。正の整数 X に対しては X-1 の階乗",
+   "zh-CN": "伽马函数。对于正整数 X，其值为 X-1 的阶乘"
   },
   "Fcc_LGAMMA": {
    "en-US": "Natural logarithm of the absolute value of the Gamma function",
@@ -2499,6 +2519,86 @@
    "de-DE": "Gekürzter positiver Nenner",
    "ja-JP": "約分後の正の分母",
    "zh-CN": "约分后的正分母"
+  },
+  "Fcc_BIGFIBONACCI": {
+   "en-US": "Exact term N of the Fibonacci sequence, with N from 0 to 23601",
+   "es-ES": "Término N exacto de la sucesión de Fibonacci, con N de 0 a 23601",
+   "fr-FR": "Terme N exact de la suite de Fibonacci, avec N de 0 à 23601",
+   "de-DE": "Exaktes Glied N der Fibonacci-Folge, mit N von 0 bis 23601",
+   "ja-JP": "フィボナッチ数列の正確な第 N 項(N は 0 から 23601)",
+   "zh-CN": "斐波那契数列的精确第 N 项,N 为 0 到 23601"
+  },
+  "Fcc_BIGLCM": {
+   "en-US": "Least common multiple, never negative. With zero, the result is zero",
+   "es-ES": "Mínimo común múltiplo, nunca negativo. Con cero, da cero",
+   "fr-FR": "Plus petit commun multiple, jamais négatif. Avec zéro, donne zéro",
+   "de-DE": "Kleinstes gemeinsames Vielfaches, nie negativ. Mit null ist das Ergebnis null",
+   "ja-JP": "最小公倍数(負にならない)。ゼロを含む場合はゼロ",
+   "zh-CN": "最小公倍数,不为负。含零时结果为零"
+  },
+  "Fcc_BIGISPRIME": {
+   "en-US": "0 if N is composite or less than 2, 1 if probably prime, 2 if proven prime",
+   "es-ES": "0 si N es compuesto o menor que 2, 1 si es probablemente primo, 2 si está demostrado que es primo",
+   "fr-FR": "0 si N est composé ou inférieur à 2, 1 s'il est probablement premier, 2 s'il est premier avec preuve",
+   "de-DE": "0, wenn N zusammengesetzt oder kleiner als 2 ist, 1, wenn wahrscheinlich prim, 2, wenn bewiesen prim",
+   "ja-JP": "N が合成数または 2 未満なら 0、おそらく素数なら 1、証明済みの素数なら 2",
+   "zh-CN": "N 为合数或小于 2 时为 0,可能为素数时为 1,已证明为素数时为 2"
+  },
+  "Fcc_BIGNEXTPRIME": {
+   "en-US": "Next probable prime, greater than N",
+   "es-ES": "Siguiente primo probable, mayor que N",
+   "fr-FR": "Prochain nombre premier probable, supérieur à N",
+   "de-DE": "Nächste wahrscheinliche Primzahl, größer als N",
+   "ja-JP": "N より大きい次の確率的素数",
+   "zh-CN": "大于 N 的下一个可能素数"
+  },
+  "Fcc_BIGMODPOW": {
+   "en-US": "Remainder of Base raised to Expoente, from 0 to Modulo-1. Do not use with secret keys",
+   "es-ES": "Resto de Base elevada a Expoente, de 0 a Modulo-1. No la use con claves secretas",
+   "fr-FR": "Reste de Base puissance Expoente, de 0 à Modulo-1. Ne pas utiliser avec des clés secrètes",
+   "de-DE": "Rest von Base hoch Expoente, von 0 bis Modulo-1. Nicht mit geheimen Schlüsseln verwenden",
+   "ja-JP": "Base の Expoente 乗の剰余(0 から Modulo-1)。秘密鍵には使わないこと",
+   "zh-CN": "Base 的 Expoente 次幂的余数,0 到 Modulo-1。请勿用于密钥"
+  },
+  "Fcc_BIGMODINV": {
+   "en-US": "Inverse of N in the modulus, from 1 to Modulo-1. Requires coprime numbers",
+   "es-ES": "Inverso de N en el módulo, de 1 a Modulo-1. Exige números coprimos",
+   "fr-FR": "Inverse de N dans le module, de 1 à Modulo-1. Exige des nombres premiers entre eux",
+   "de-DE": "Inverses von N im Modul, von 1 bis Modulo-1. Erfordert teilerfremde Zahlen",
+   "ja-JP": "法における N の逆元(1 から Modulo-1)。互いに素であることが必要",
+   "zh-CN": "N 在模下的逆元,1 到 Modulo-1。要求两数互素"
+  },
+  "Fcc_BIGSQRT": {
+   "en-US": "Integer square root, rounded down",
+   "es-ES": "Raíz cuadrada entera, redondeada hacia abajo",
+   "fr-FR": "Racine carrée entière, arrondie vers le bas",
+   "de-DE": "Ganzzahlige Quadratwurzel, abgerundet",
+   "ja-JP": "整数の平方根(切り捨て)",
+   "zh-CN": "整数平方根,向下取整"
+  },
+  "Fcc_BIGCOMBINATION": {
+   "en-US": "Exact combinations of N elements taken K at a time, with 0<=K<=N",
+   "es-ES": "Combinaciones exactas de N elementos tomados de K en K, con 0<=K<=N",
+   "fr-FR": "Combinaisons exactes de N éléments pris K à K, avec 0<=K<=N",
+   "de-DE": "Exakte Kombinationen von N Elementen zu je K, mit 0<=K<=N",
+   "ja-JP": "N 個から K 個を選ぶ組合せの正確な数(0<=K<=N)",
+   "zh-CN": "从 N 个元素中取 K 个的精确组合数,0<=K<=N"
+  },
+  "Fcc_BIGPERMUTATION": {
+   "en-US": "Exact permutations of N elements taken K at a time, with 0<=K<=N",
+   "es-ES": "Permutaciones exactas de N elementos tomados de K en K, con 0<=K<=N",
+   "fr-FR": "Arrangements exacts de N éléments pris K à K, avec 0<=K<=N",
+   "de-DE": "Exakte Variationen von N Elementen zu je K, mit 0<=K<=N",
+   "ja-JP": "N 個から K 個を選んで並べる順列の正確な数(0<=K<=N)",
+   "zh-CN": "从 N 个元素中取 K 个的精确排列数,0<=K<=N"
+  },
+  "Fcc_BIGCATALAN": {
+   "en-US": "Exact Catalan number of order N, with N from 0 to 8202",
+   "es-ES": "Número de Catalan exacto de orden N, con N de 0 a 8202",
+   "fr-FR": "Nombre de Catalan exact d'ordre N, avec N de 0 à 8202",
+   "de-DE": "Exakte Catalan-Zahl der Ordnung N, mit N von 0 bis 8202",
+   "ja-JP": "N 番目の正確なカタラン数(N は 0 から 8202)",
+   "zh-CN": "精确的第 N 个卡特兰数,N 为 0 到 8202"
   },
   "Fcc_LAGRANGE": {
    "en-US": "Global polynomial interpolation with 2 to 256 nodes, no extrapolation",

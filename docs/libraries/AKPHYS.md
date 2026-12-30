@@ -1,5 +1,7 @@
 # AKPHYS
 
+[🇺🇸 English](../en/libraries/AKPHYS.md) · [🇧🇷 Português (Brasil)](AKPHYS.md) · [🇪🇸 Español](../es-ES/libraries/AKPHYS.md) · [🇫🇷 Français](../fr-FR/libraries/AKPHYS.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKPHYS.md) · [🇯🇵 日本語](../ja-JP/libraries/AKPHYS.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKPHYS.md)
+
 Fórmulas de física clássica e constantes do CODATA 2022.
 
 - Tudo em unidades do SI e radianos. Use a AKUNIT para converter.

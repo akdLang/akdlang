@@ -35,9 +35,9 @@ for pid in $a $b $c $d; do wait "$pid" || status=1; done
 # The compiler: first as a command, then with each of those sources and the
 # examples while the memory ends at every place that allocates.
 (
-  c++ $flags "$objects/akdlangc.o" -o "$dir/akdlangc"
-  c++ -std=c++17 -O1 -g -Wall -Wextra -Werror -c qa/test-falhas-compilador.cpp -o "$dir/compilador.o"
-  c++ $flags "$dir/compilador.o" "$objects/akdlangc.o" -Wl,--wrap=main -o "$dir/compilador"
+  c++ $flags "$objects/akdlangc.o" -o "$dir/akdlangc" || exit 1
+  c++ -std=c++17 -O1 -g -Wall -Wextra -Werror -c qa/test-falhas-compilador.cpp -o "$dir/compilador.o" || exit 1
+  c++ $flags "$dir/compilador.o" "$objects/akdlangc.o" -Wl,--wrap=main -o "$dir/compilador" || exit 1
   code=0
   python3 qa/test-comando.py "$dir/akdlangc" "$dir/fontes" || code=1
   python3 qa/test-idiomas.py "$dir/akdlangc" || code=1
@@ -50,7 +50,9 @@ for pid in $a $b $c $d; do wait "$pid" || status=1; done
   python3 "$root/qa/methods.py" "$dir/methods"
   python3 "$root/qa/inheritance.py" "$dir/inheritance"
   python3 "$root/qa/polymorphism.py" "$dir/polymorphism"
-  for source in "$root"/examples/*.akdl "$root"/examples/libraries/*.akdl "$root"/examples/oop/*.akdl "$dir"/classes/*.akdl "$dir"/objects/*.akdl "$dir"/methods/*.akdl "$dir"/inheritance/*.akdl "$dir"/polymorphism/*.akdl; do set -- "$@" "o:$source"; done
+  python3 "$root/qa/listas.py" "$dir/listas"
+  python3 "$root/qa/erros.py" "$dir/erros"
+  for source in "$root"/examples/*.akdl "$root"/examples/libraries/*.akdl "$root"/examples/oop/*.akdl "$root"/examples/collections/*.akdl "$root"/examples/errors/*.akdl "$dir"/classes/*.akdl "$dir"/objects/*.akdl "$dir"/methods/*.akdl "$dir"/inheritance/*.akdl "$dir"/polymorphism/*.akdl "$dir"/listas/*.akdl "$dir"/erros/*.akdl; do set -- "$@" "o:$source"; done
   for language in C de-DE ja-JP; do
     for words in --help --libs --version '--lang xx' --nada 'config set language pt-BR' 'config set language xx' 'config get language' 'config reset language' "exec $root/examples/primos.akdl" "--check-all $dir/fontes/0001/case.akdl" "$root/examples/libraries/"nada.akdl; do
       if [ $language != C ]; then words="--lang $language $words"; fi

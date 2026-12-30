@@ -1,5 +1,7 @@
 # akdLang SE 1.0.0-alpha.2 — release candidate
 
+[🇺🇸 English](RELEASE-1.0.0-alpha.2.md) · [🇧🇷 Português (Brasil)](RELEASE-1.0.0-alpha.2.pt-BR.md) · [🇪🇸 Español](RELEASE-1.0.0-alpha.2.es-ES.md) · [🇫🇷 Français](RELEASE-1.0.0-alpha.2.fr-FR.md) · [🇩🇪 Deutsch](RELEASE-1.0.0-alpha.2.de-DE.md) · [🇯🇵 日本語](RELEASE-1.0.0-alpha.2.ja-JP.md) · [🇨🇳 简体中文](RELEASE-1.0.0-alpha.2.zh-CN.md)
+
 **Status:** pre-release candidate, in acceptance testing. Last published version: alpha.1.  
 **Target:** Linux x86-64 / Ubuntu 24.04 LTS (amd64).
 

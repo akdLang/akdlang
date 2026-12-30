@@ -1,12 +1,14 @@
 # AKTIME
 
+[🇺🇸 English](../en/libraries/AKTIME.md) · [🇧🇷 Português (Brasil)](AKTIME.md) · [🇪🇸 Español](../es-ES/libraries/AKTIME.md) · [🇫🇷 Français](../fr-FR/libraries/AKTIME.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKTIME.md) · [🇯🇵 日本語](../ja-JP/libraries/AKTIME.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKTIME.md)
+
 Datas, horas e durações.
 
 - Um instante é um Int: segundos desde 1970-01-01 em UTC, sem segundos intercalares. O calendário é o gregoriano, do ano 1 ao 9999.
 - `DATEUTC` não depende da máquina. `DATELOCAL` usa o fuso do sistema (`TZ`).
 - `TIMEFORMAT` aceita `%Y %m %d %H %M %S %j %w %z`. `TIMEPARSE` aceita os mesmos, menos `%j` e `%w`, e exige ano, mês e dia.
 - `ADDMONTHS` mantém o dia, ou usa o último do mês: 31 de janeiro mais um mês é 28 ou 29 de fevereiro.
-- Para medir duração, use `MONOTONIC`, em milissegundos. Ele não volta quando o relógio é ajustado.
+- Para medir duração, use `MONOTONIC`, em nanossegundos. Ele não volta quando o relógio é ajustado.
 
 **Erros.** Data inexistente, inclusive uma hora pulada pelo horário de verão em `DATELOCAL`. `TIMEVALID` confere o texto antes.
 

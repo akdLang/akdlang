@@ -1,5 +1,7 @@
 # Known limitations
 
+[🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
+
 The published version is an alpha pre-release. The project is in beta testing; do not use it in production.
 
 **Source files**
@@ -8,7 +10,7 @@ The published version is an alpha pre-release. The project is in beta testing; d
 
 **Language**
 
-- Every attribute and method is public. There is [no `PRIVATE`, interface or method overloading yet](language.md#classes), and no arrays of objects.
+- Classes and interfaces support explicit access modifiers, references and arrays. Arrays as fields and resizable collections are not included. Overloading of ordinary methods and constructors distinguishes argument counts, not different types with the same count. Interfaces do not inherit from other interfaces and have no default method bodies. See [classes](language.md#classes) and [objects](objects.md).
 - Blocks, parentheses, signs, calls and chained methods can be nested up to 256 levels in total. A long `ELSE IF` chain or a long sum is not nesting. `NAMESPACE` blocks are counted apart, also up to 256 levels.
 
 **Platform**
@@ -16,12 +18,15 @@ The published version is an alpha pre-release. The project is in beta testing; d
 - Linux x86-64 only. The package was tested on Ubuntu 24.04.
 - One thread. There is no guarantee of real time.
 - The compiled programs are static, but the libraries that use SQLite, HTTP, images, cryptography or regular expressions need the packages of the system.
+- `TRY` does not catch errors of the libraries, lack of memory or `ASSERT`: the program ends with code 2. There is no `FINALLY`.
 
 **Sizes**
 
 - `Matrix`, `Vector` and arrays with a literal size: 8192 elements. A spectrum has up to 4096 samples.
-- Texts: 64 MiB in use at the same time. Matrices and vectors: the same.
-- `BigInt`, `BigRat` and `Complex`: 8192 objects at the same time. `BigInt`: 16384 bits.
+- Texts: 1 GiB in use at the same time. Matrices and vectors: the same.
+- `AKDLANG_MEMORY`, an environment variable of the compiled program, changes these limits, in MiB: `AKDLANG_MEMORY=4096 ./program` gives 4 GiB to each group. The objects of the libraries have four times as much. One text has up to 1 GiB. Near the limit, a very large text or object can be refused even when there is memory that the program no longer uses and that was not released yet.
+- `List`: 1 GiB of items, shared with arrays whose size is computed. `AKDLANG_MEMORY` changes this limit too. `Fcc_SORT` uses 16 more bytes for each item while it sorts, outside the limit.
+- `BigInt`, `BigRat` and `Complex`: 262144 objects at the same time. `BigInt`: 16384 bits.
 
 **Numbers**
 

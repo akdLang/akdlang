@@ -1,5 +1,7 @@
 # AKDB
 
+[🇺🇸 English](../en/libraries/AKDB.md) · [🇧🇷 Português (Brasil)](AKDB.md) · [🇪🇸 Español](../es-ES/libraries/AKDB.md) · [🇫🇷 Français](../fr-FR/libraries/AKDB.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKDB.md) · [🇯🇵 日本語](../ja-JP/libraries/AKDB.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKDB.md)
+
 Acesso a SQLite, PostgreSQL, MySQL/MariaDB, MongoDB e Redis pelos clientes de cada banco. Nenhum protocolo foi reescrito.
 
 | Banco | Nome em `DBOPEN` | Conexão | Componente |
@@ -27,7 +29,7 @@ Acesso a SQLite, PostgreSQL, MySQL/MariaDB, MongoDB e Redis pelos clientes de ca
 - MySQL só usa TLS, com verificação do certificado, quando `sslca` é informado. No PostgreSQL, use `sslmode=verify-full`. No MongoDB, `tls=true` no endereço.
 - **O Redis é acessado sem TLS.** Use-o em rede local confiável.
 
-**Limites.** O resultado inteiro fica na memória, até 256 MiB somados com os outros objetos. Uma linha por vez, conjuntos de conexões e `BLOB` como bytes ficam para a Beta.
+**Limites.** O resultado inteiro fica na memória, até 4 GiB somados com os outros objetos. Uma linha por vez, conjuntos de conexões e `BLOB` como bytes ficam para a Beta.
 
 [Exemplo executável](../../examples/libraries/akdb.akdl) · [Todas as bibliotecas](README.md)
 

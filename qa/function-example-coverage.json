@@ -1,0 +1,5490 @@
+{
+  "schema": 1,
+  "note": "Written examples are not execution evidence. Execution is recorded by the documentation QA log for each tested revision; manually reviewed mathematical examples do not imply exhaustive numerical validation.",
+  "functions": [
+    {
+      "library": "AKMATH",
+      "name": "Fcc_SQRT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_SIN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_COS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_TAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LOG",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LOG10",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_EXP",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ABS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_POW",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_FLOOR",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_CEIL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISFINITE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISNAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_OPEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_CLOSE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_READ",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_WRITE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_EOF",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_DELETE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_EXISTS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_READLINE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_MATMUL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_MATADD",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_MATSUB",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_DET",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_INV",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_TRANSPOSE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_IDENTITY",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_TRACE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_LUDET",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_LUSOLVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_JACOBI",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_GAUSSSEIDEL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_LU",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_RANK",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_RREF",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_GAUSSJORDAN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_SOLVE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_DOT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_CROSS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_NORM",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_ROWS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_COLS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKTRIX",
+      "name": "Fcc_LEN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_MEAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_MEDIAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_MODE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_VARIANCE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_STDDEV",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_MIN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_MAX",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_SUM",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_PERCENTILE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_COVARIANCE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_CORRELATION",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_REGRESSION",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_GEOMEAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_HARMEAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_QUARTILE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_SAMPLEVAR",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKSTAT",
+      "name": "Fcc_SAMPLESTD",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKRAND",
+      "name": "Fcc_SEED",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKRAND",
+      "name": "Fcc_RANDOM",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKRAND",
+      "name": "Fcc_RANDINT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKRAND",
+      "name": "Fcc_UNIFORM",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKRAND",
+      "name": "Fcc_NORMAL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKRAND",
+      "name": "Fcc_SHUFFLE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKPROB",
+      "name": "Fcc_FACTORIAL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKPROB",
+      "name": "Fcc_COMBINATION",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKPROB",
+      "name": "Fcc_PERMUTATION",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKPROB",
+      "name": "Fcc_BINOMIAL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKPROB",
+      "name": "Fcc_POISSON",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKPROB",
+      "name": "Fcc_GAUSSIAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_COMPLEX",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_REAL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_IMAG",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CABS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CARG",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CONJ",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CADD",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CSUB",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CMUL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CDIV",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CSQRT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CEXP",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CLOG",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CSIN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CCOS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKCOMPLEX",
+      "name": "Fcc_CPOW",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGINT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGADD",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGSUB",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGMUL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGQUOT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGMOD",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGPOW",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGGCD",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGCMP",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGFACT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGRAT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_RATFROM",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_RATADD",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_RATSUB",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_RATMUL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_RATDIV",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_RATCMP",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGDECIMAL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_RATNUM",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_RATDEN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKFLUX",
+      "name": "Fcc_LAGRANGE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKFLUX",
+      "name": "Fcc_INTERPLIN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKFLUX",
+      "name": "Fcc_DERIV",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKFLUX",
+      "name": "Fcc_SIMPSON",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKFLUX",
+      "name": "Fcc_TRAPEZOID",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "pending_ci"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_NEWTONSYSTEM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_NEWTON",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_BISECTION",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSOLVER",
+      "name": "Fcc_SECANT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRLEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRBYTES",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRVALID",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRCAT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_SUBSTR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRAT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRFIND",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRRFIND",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRCOUNT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRREPLACE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_UPPER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_LOWER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_TRIM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_LTRIM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_RTRIM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_SPLIT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_JOIN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_LISTNEW",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_LISTLEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_LISTGET",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_LISTSET",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_LISTADD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRCMP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRICMP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STARTSWITH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_ENDSWITH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRREPEAT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSTR",
+      "name": "Fcc_STRREVERSE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_CANINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_PARSEINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_CANDOUBLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_TOBASE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_TOHEX",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_TOBIN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_TOOCT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_CANBOOL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_PARSEBOOL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_BOOLSTR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_FITSINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_FITSBYTE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_FITSCHAR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_ISEXACT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_ROUNDINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_CLAMP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_DOUBLESTR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_DOUBLEBITS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCONVERT",
+      "name": "Fcc_BITSDOUBLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_FMTFIXED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_FMTSCI",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_FMTINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_FMTNUM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_FMTPERCENT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_FMTMONEY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_PADLEFT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_PADRIGHT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_CENTER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFORMAT",
+      "name": "Fcc_ZEROFILL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_NOW",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_NOWMS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_MONOTONIC",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_DATEUTC",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_DATELOCAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_TIMEPART",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_TIMEFORMAT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_TIMEISO",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_TIMEVALID",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_TIMEPARSE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_TIMEDIFF",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_DAYDIFF",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_ADDDAYS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_ADDMONTHS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_ISLEAP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_DAYSINMONTH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_UTCOFFSET",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKTIME",
+      "name": "Fcc_SLEEP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_FILEERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_FILESIZE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_FILETIME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_FILEMODE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_CHMOD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_CANREAD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_CANWRITE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_FILECOPY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_FILEMOVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_RENAME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_ISDIR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_MKDIR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_RMDIR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_DIRLIST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_FILEOPEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_READBYTES",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_WRITEBYTES",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_SEEK",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_TELL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFILE",
+      "name": "Fcc_FLUSH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONPARSE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONVALID",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONSTR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONPRETTY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONOBJECT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONARRAY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONNULL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONFROMSTR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONFROMINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONFROMDOUBLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONFROMBOOL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONTYPE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONISNULL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONTEXT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONDOUBLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONBOOL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONLEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONHAS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONGET",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONAT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONKEY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONFIND",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONSET",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONDELETE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONPUSH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONPUT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONREMOVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONEQUAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONREAD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKJSON",
+      "name": "Fcc_JSONWRITE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVPARSE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVREAD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVNEW",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVSTR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVWRITE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVROWS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVCOLS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVADDROW",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVCELL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVSETCELL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVHEADER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVSETHEADER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVCOLUMN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVDOUBLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCSV",
+      "name": "Fcc_CSVVECTOR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_OSNAME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_OSVERSION",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_OSARCH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_HOSTNAME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_CPUCOUNT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_PAGESIZE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_MEMTOTAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_MEMFREE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_MEMUSED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_DISKFREE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_UPTIME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_CPUTIME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_PID",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_PARENTPID",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_USERID",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_PROGRAMPATH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_ARGCOUNT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_ARG",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_HASENV",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_ENV",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_SETENV",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_CWD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_CHDIR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSYS",
+      "name": "Fcc_SYSERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_DEG2RAD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_RAD2DEG",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_WRAPANGLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_POINT2",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_POINT3",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_DISTANCE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_MIDPOINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_ANGLEBETWEEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_LINEDIST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_SEGMENTDIST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_PLANE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_PLANEDIST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_LINEPLANE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_PARALLEL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_LINECROSS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_SEGMENTCROSS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CIRCLEHITS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_LINECIRCLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CIRCLEAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CIRCLELENGTH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_SECTORAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_ELLIPSEAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_TRAPAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_HERON",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_TRIANGLEAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_POLYGONAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_POLYGONLENGTH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_POLYGONCENTER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_INPOLYGON",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_SPHEREAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_SPHEREVOLUME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CYLINDERAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CYLINDERVOLUME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CONEAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CONEVOLUME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_BOXAREA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_BOXVOLUME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_PYRAMIDVOLUME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_TETRAVOLUME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_TORUSVOLUME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_POLAR2CART",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CART2POLAR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_SPHERE2CART",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CART2SPHERE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CYL2CART",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_CART2CYL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_ROT2",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_ROTX",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_ROTY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_ROTZ",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_ROTAXIS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_ROTEULER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_SCALEMATRIX",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_AFFINE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_TRANSFORM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_QUATAXIS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_QUATMUL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKGEOMATH",
+      "name": "Fcc_QUATROTATE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKUNIT",
+      "name": "Fcc_UNITCONVERT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKUNIT",
+      "name": "Fcc_UNITCOMPATIBLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKUNIT",
+      "name": "Fcc_UNITVALID",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKUNIT",
+      "name": "Fcc_UNITFACTOR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKUNIT",
+      "name": "Fcc_UNITDIMENSION",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKUNIT",
+      "name": "Fcc_UNITERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_PHYSCONST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_POSITIONAT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_VELOCITYAT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_TORRICELLI",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_LAUNCHRANGE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_LAUNCHHEIGHT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_LAUNCHTIME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_LAUNCHAT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_FORCE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_FRICTION",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_INCLINE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_MOMENTUM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_SPRINGFORCE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_DRAG",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_TERMINALSPEED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_ELASTIC",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_INELASTIC",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_KINETIC",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_POTENTIAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_SPRINGENERGY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_MASSENERGY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_WORK",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_POWER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_GRAVITY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_GRAVFIELD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_GRAVENERGY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_CENTRIPETAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_ANGULARSPEED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_SPRINGPERIOD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_PENDULUMPERIOD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_HYDROSTATIC",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_BUOYANCY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_IDEALGAS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_HEAT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_EXPANSION",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_CARNOT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_CONDUCTION",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_RADIATION",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_GASSPEED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_ADIABATIC",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_ISOTHERMALWORK",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_ENTROPY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_COULOMB",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_ELECTRICFIELD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_ELECTRICPOTENTIAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_OHM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_JOULE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_RSERIES",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_RPARALLEL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_CAPENERGY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_PLATECAP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_CAPCHARGE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_WIREFIELD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_SOLENOIDFIELD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_FARADAY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_LORENTZ",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_PHOTON",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_WAVELENGTH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPHYS",
+      "name": "Fcc_LORENTZFACTOR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_BODYGM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_BODYMASS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_BODYRADIUS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_BODYAXIS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_PARALLAX",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_MAGDIST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ABSMAG",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_REDSHIFTSPEED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ORBITPERIOD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ORBITSPEED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ESCAPESPEED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_VISVIVA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ORBITAXIS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_PERIAPSIS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_APOAPSIS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_SYNODIC",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_HILL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ROCHE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_SCHWARZSCHILD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_KEPLER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_TRUEANOMALY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_MEANANOMALY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ORBITRADIUS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_HOHMANN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ORBITSTATE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ORBITELEMENTS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_JULIANDATE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_SIDEREAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_EQ2ECL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_ECL2EQ",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_EQ2GAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_GAL2EQ",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_EQ2HOR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_HOR2EQ",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_SKYDIST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_HMS2RAD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKASTRO",
+      "name": "Fcc_DMS2RAD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_MINIMIZE1",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_MAXIMIZE1",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_GOLDEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_MINIMIZE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_MAXIMIZE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_GRADMIN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_GRADMINWITH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_GRADIENT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_OPTCONVERGED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_OPTITER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_OPTVALUE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKOPT",
+      "name": "Fcc_OPTSTATUS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODEEULER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODEHEUN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODERK4",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODEEULERSYS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODEHEUNSYS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODERK4SYS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODEPATH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODEADAPT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODESTEPS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKODE",
+      "name": "Fcc_ODEREFUSED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_FFT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_FFTCOMPLEX",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_IFFT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_IFFTREAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_DFT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_MAGNITUDE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_PHASE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_POWERSPECTRUM",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_FFTFREQ",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_FFTSHIFT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_FFTBIN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKFFT",
+      "name": "Fcc_FFTSETBIN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_SINEWAVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_SQUAREWAVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_SAWWAVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_TRIANGLEWAVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_CHIRP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_SAMPLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_PEAK",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_NORMALIZE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_REMOVEMEAN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_ENERGY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_RMS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_CONVOLVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_CORRELATE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_WINDOW",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_FIRLOW",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_FIRHIGH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_FIRBAND",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_FILTERFIR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_FILTERIIR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_BIQUADLOW",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_BIQUADHIGH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_FILTERBIQUAD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_MOVINGAVG",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_MEDIANFILTER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_RESAMPLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKSIGNAL",
+      "name": "Fcc_DECIMATE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_RGB",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_RGBA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_COLORCHANNEL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGNEW",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGCOPY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGWIDTH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGHEIGHT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGPIXEL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGSET",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGGRAY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGINVERT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGBRIGHT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGCONTRAST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGTHRESHOLD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGCROP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGRESIZE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGNEAREST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGROTATE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGTURN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGFLIPH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGFLIPV",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGFILTER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGBLUR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGSHARPEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGEDGES",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGMATRIX",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGFROMMATRIX",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ROUND",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ASIN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ACOS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ATAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ATAN2",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_CBRT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_NROOT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LOG2",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LOGBASE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LOG1P",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_EXPM1",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_SIGN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_TRUNC",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_FRAC",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_HYPOT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISINF",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_SINH",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_COSH",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_TANH",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ASINH",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ACOSH",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ATANH",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISPRIME",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_PRIMES",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_NEXTPRIME",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_GCD",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LCM",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_DIVISORS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_PRIMEFACTORS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_TOTIENT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISEVEN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISODD",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISPERFECT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISPERFECTSQUARE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_MODPOW",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_MODINV",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISQRT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_FIBONACCI",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_FIBONACCI_RANGE",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_FIBONACCI_TERMS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ISFIBONACCI",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LUCAS",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_TRIBONACCI",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_CATALAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_BELL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_PELL",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_TRIANGULAR",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_HARMONIC",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_GAMMA",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LGAMMA",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_BETA",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ERF",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ERFC",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_BESSELJ",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_BESSELY",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_ZETA",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMATH",
+      "name": "Fcc_LAMBERTW",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGFIBONACCI",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGLCM",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGISPRIME",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGNEXTPRIME",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGMODPOW",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGMODINV",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGSQRT",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGCOMBINATION",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGPERMUTATION",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKMAG",
+      "name": "Fcc_BIGCATALAN",
+      "contract_documented": true,
+      "worked_example": "written",
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52670527405,
+        "commit": "65cd606f14f0889569d5a251146bec458ded18ce"
+      }
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_SUITE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_CHECK",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_TEST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_TESTWITH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_SKIP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_TESTCOUNT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_TESTPASSED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_TESTFAILED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_TESTSKIPPED",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_TESTEXIT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_TESTDURATION",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_ASSERTEQUALINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_ASSERTNOTEQUALINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_ASSERTEQUALSTR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_ASSERTNOTEQUALSTR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_ASSERTTRUE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_ASSERTFALSE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_ASSERTNEAR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_ASSERTCONTAINS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_REPORTJSON",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_REPORTJUNIT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKQUALY",
+      "name": "Fcc_QUALYERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKREGEX",
+      "name": "Fcc_REGEXVALID",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKREGEX",
+      "name": "Fcc_REGEXERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKREGEX",
+      "name": "Fcc_REGEXTEST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKREGEX",
+      "name": "Fcc_REGEXMATCH",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKREGEX",
+      "name": "Fcc_REGEXFIND",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKREGEX",
+      "name": "Fcc_REGEXGROUPS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKREGEX",
+      "name": "Fcc_REGEXALL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKREGEX",
+      "name": "Fcc_REGEXREPLACE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_SHA256",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_SHA512",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_SHA256HEX",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_SHA256FILE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_HMACSHA256",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_HMACSHA512",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_RANDOMHEX",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_PBKDF2",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_SCRYPT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_HKDF",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_AESENCRYPT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_AESVERIFY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_AESDECRYPT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_HASHEQUAL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKCRYPTO",
+      "name": "Fcc_CRYPTOERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBOPEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBCLOSE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBAVAILABLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBEXEC",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBQUERY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBCOMMAND",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBBEGIN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBCOMMIT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBROLLBACK",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBROWS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBCOLS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBCOLNAME",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBCOLUMN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBISNULL",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBTEXT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBINT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBDOUBLE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKDB",
+      "name": "Fcc_DBJSON",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETERR",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_TCPCONNECT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_TCPLISTEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_TCPACCEPT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETSEND",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETRECV",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETRECVLINE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETSENDBYTES",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETRECVBYTES",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETEOF",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETTIMEOUT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETPORT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETPEER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_NETCLOSE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_UDPOPEN",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_UDPSEND",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_UDPRECV",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_DNSLOOKUP",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_ISIPV4",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_ISIPV6",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPREQUEST",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPGET",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPSTATUS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPSIZE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPBODY",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPJSON",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPHEADER",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPSAVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPLIMIT",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPREDIRECTS",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_HTTPCA",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKNET",
+      "name": "Fcc_URLENCODE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGLOAD",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    },
+    {
+      "library": "AKPIXEL",
+      "name": "Fcc_IMGSAVE",
+      "contract_documented": true,
+      "worked_example": "pending",
+      "execution": "pending"
+    }
+  ]
+}

@@ -369,19 +369,20 @@ static char**param_texts(JNode*p){
 static void param_free(char**text,uint32_t n){for(uint32_t i=0;i<n;i++)free(text[i]);free(text);}
 
 static int run_sqlite(Database*x,const char*sql,JNode*p,DbResult*r,int64_t*changed){
- void*st=NULL,*more=NULL;const char*tail;uint32_t n=p->u.list.count;int ok=1,rc;
+ void*st=NULL,*more=NULL;const char*tail;uint32_t n=p->u.list.count;int ok=1,rc=0;
  x->deadline=clock_ms()+x->ms;
  if(sqlite3_prepare_v2(x->c,sql,-1,&st,&tail))return db_fail(sqlite3_errmsg(x->c));
  if(!st)return db_fail("comando SQL vazio");
  if(sqlite3_prepare_v2(x->c,tail,-1,&more,NULL)||more){sqlite3_finalize(more);sqlite3_finalize(st);return db_fail("apenas um comando SQL por chamada");}
  if(sqlite3_bind_parameter_count(st)!=(int)n){sqlite3_finalize(st);return db_fail("quantidade de parametros diferente do comando SQL");}
  char**text=param_texts(p);
- for(uint32_t i=0;i<n;i++){
+ for(uint32_t i=0;i<n&&!rc;i++){
   JNode*v=&p->u.list.item[i];
-  if(v->type==J_INT||v->type==J_BOOL)sqlite3_bind_int64(st,(int)i+1,v->u.i);
-  else if(v->type==J_DOUBLE)sqlite3_bind_double(st,(int)i+1,v->u.d);
-  else if(v->type!=J_NULL)sqlite3_bind_text(st,(int)i+1,text[i],-1,NULL);
+  if(v->type==J_INT||v->type==J_BOOL)rc=sqlite3_bind_int64(st,(int)i+1,v->u.i);
+  else if(v->type==J_DOUBLE)rc=sqlite3_bind_double(st,(int)i+1,v->u.d);
+  else if(v->type!=J_NULL)rc=sqlite3_bind_text(st,(int)i+1,text[i],-1,NULL);
  }
+ if(rc)ok=db_fail(sqlite3_errmsg(x->c)); // such as a text above the limit of SQLite
  int cols=sqlite3_column_count(st),before=sqlite3_total_changes(x->c);
  result_columns(r,(size_t)cols);
  for(int i=0;i<cols;i++)result_name(r,(size_t)i,sqlite3_column_name(st,i));

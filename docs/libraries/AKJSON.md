@@ -1,5 +1,7 @@
 # AKJSON
 
+[🇺🇸 English](../en/libraries/AKJSON.md) · [🇧🇷 Português (Brasil)](AKJSON.md) · [🇪🇸 Español](../es-ES/libraries/AKJSON.md) · [🇫🇷 Français](../fr-FR/libraries/AKJSON.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKJSON.md) · [🇯🇵 日本語](../ja-JP/libraries/AKJSON.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKJSON.md)
+
 JSON conforme a RFC 8259.
 
 - `JSONPARSE` e `JSONREAD` devolvem `NULL` em caso de erro, e `JSONERR` diz a linha e o motivo.
@@ -8,7 +10,7 @@ JSON conforme a RFC 8259.
 - A ordem das propriedades é preservada. Um nome repetido fica com o último valor.
 - `JSONFIND` usa os caminhos da RFC 6901, como `/itens/0/nome`.
 
-**Limites.** 256 níveis de profundidade e 256 MiB somados em todos os objetos de biblioteca.
+**Limites.** 256 níveis de profundidade e 4 GiB somados em todos os objetos de biblioteca.
 
 **Erros.** Ler um valor com a função de outro tipo. `JSONTYPE` informa o tipo antes.
 

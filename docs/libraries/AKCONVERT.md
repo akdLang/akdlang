@@ -1,5 +1,7 @@
 # AKCONVERT
 
+[🇺🇸 English](../en/libraries/AKCONVERT.md) · [🇧🇷 Português (Brasil)](AKCONVERT.md) · [🇪🇸 Español](../es-ES/libraries/AKCONVERT.md) · [🇫🇷 Français](../fr-FR/libraries/AKCONVERT.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKCONVERT.md) · [🇯🇵 日本語](../ja-JP/libraries/AKCONVERT.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKCONVERT.md)
+
 Conversões explícitas entre texto, número e Bool.
 
 - Cada conversão que pode falhar tem uma função que responde antes: `CANINT`, `CANDOUBLE`, `CANBOOL`, `FITSINT`, `FITSBYTE`, `FITSCHAR` e `ISEXACT`.

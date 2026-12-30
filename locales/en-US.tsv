@@ -814,6 +814,14 @@ R513	Fcc_MODPOW requires a non-negative exponent and a modulus greater than zero
 R514	Fcc_MODINV requires a modulus greater than 1
 R515	Fcc_MODINV requires coprime numbers
 R516	%s requires a non-negative number
+R517	Fcc_BIGMODPOW requires a non-negative exponent and a modulus greater than zero
+R518	Fcc_BIGMODINV requires a modulus greater than 1
+R519	Fcc_BIGMODINV requires coprime numbers
+R520	AKDLANG_MEMORY requires MiB between 1 and 1048576
+R521	List not initialized
+R522	a List cannot be used during Fcc_SORT
+R523	List index out of bounds
+R524	memory limit for List exceeded
 C313	CLASS constructor requires PUBLIC
 C314	OVRD cannot reduce visibility: {0}
 C307	access denied to {0} member: {1}.{2}
@@ -823,3 +831,12 @@ C310	NEW cannot instantiate INTF: {0}
 C311	{0} requires a public method for {1}
 C312	signature incompatible with {0}
 C315	nesting above the limit of {0} levels
+C316	REF does not accept an item of a List
+C317	an item of a List is not accepted here; use a variable
+C318	Psh does not print a List: {0}
+C319	List requires Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS or LIVE STRUCT, got {0}
+C320	extra index for {0}
+C321	Fcc_SORT of {0} requires a comparison function: Int Fcc_X({1}, {1})
+C322	List requires the type of its items: List<Int>
+C323	TRY requires CATCH Error $VR_NAME :: after ::ETRY
+C324	only one CATCH is allowed, after ::ETRY

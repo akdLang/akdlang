@@ -1,5 +1,7 @@
 # AKUNIT
 
+[🇺🇸 English](../en/libraries/AKUNIT.md) · [🇧🇷 Português (Brasil)](AKUNIT.md) · [🇪🇸 Español](../es-ES/libraries/AKUNIT.md) · [🇫🇷 Français](../fr-FR/libraries/AKUNIT.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKUNIT.md) · [🇯🇵 日本語](../ja-JP/libraries/AKUNIT.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKUNIT.md)
+
 Conversão de unidades com conferência de dimensões.
 
 - Uma unidade é um produto de símbolos com potências inteiras: `kg*m/s^2`, `km/h`, `m^-1`.

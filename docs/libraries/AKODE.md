@@ -1,5 +1,7 @@
 # AKODE
 
+[🇺🇸 English](../en/libraries/AKODE.md) · [🇧🇷 Português (Brasil)](AKODE.md) · [🇪🇸 Español](../es-ES/libraries/AKODE.md) · [🇫🇷 Français](../fr-FR/libraries/AKODE.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKODE.md) · [🇯🇵 日本語](../ja-JP/libraries/AKODE.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKODE.md)
+
 Problemas de valor inicial, y' = f(t, y).
 
 | Método | Uma equação | Sistema | Ordem |

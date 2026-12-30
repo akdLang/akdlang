@@ -1,5 +1,7 @@
 # Installation
 
+[🇺🇸 English](../en/install.md) · [🇧🇷 Português (Brasil)](../pt-BR/install.md) · [🇪🇸 Español](../es-ES/install.md) · [🇫🇷 Français](../fr-FR/install.md) · [🇩🇪 Deutsch](../de-DE/install.md) · [🇯🇵 日本語](../ja-JP/install.md) · [🇨🇳 简体中文](../zh-CN/install.md)
+
 akdLang Standard Edition is a native compiler for Linux x86-64. The Debian package is tested on Ubuntu 24.04 LTS (amd64). You do not need a C/C++ compiler or a development checkout to use the package.
 
 ## Choose your version

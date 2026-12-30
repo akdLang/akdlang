@@ -1,5 +1,7 @@
 # AKSYS
 
+[🇺🇸 English](../en/libraries/AKSYS.md) · [🇧🇷 Português (Brasil)](AKSYS.md) · [🇪🇸 Español](../es-ES/libraries/AKSYS.md) · [🇫🇷 Français](../fr-FR/libraries/AKSYS.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKSYS.md) · [🇯🇵 日本語](../ja-JP/libraries/AKSYS.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKSYS.md)
+
 Informações do sistema e do processo.
 
 - Nenhuma função executa outro programa. `SETENV` e `CHDIR` alteram só o processo.

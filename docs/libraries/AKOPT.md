@@ -1,5 +1,7 @@
 # AKOPT
 
+[🇺🇸 English](../en/libraries/AKOPT.md) · [🇧🇷 Português (Brasil)](AKOPT.md) · [🇪🇸 Español](../es-ES/libraries/AKOPT.md) · [🇫🇷 Français](../fr-FR/libraries/AKOPT.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKOPT.md) · [🇯🇵 日本語](../ja-JP/libraries/AKOPT.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKOPT.md)
+
 Mínimos e máximos de funções do programa.
 
 | Função | Método | Quando usar |
@@ -11,7 +13,7 @@ Mínimos e máximos de funções do programa.
 | `GRADMINWITH` | BFGS com gradiente do programa | Função suave, maior precisão |
 
 - A função é passada pelo nome, como `Fcc_CUSTO`, ou por um parâmetro FBACK.
-- Todos encontram um mínimo **local**. Em um intervalo com vários, o resultado pode ser qualquer um deles.
+- Todos encontram um extremo **local** (mínimo ou máximo, conforme o método). Em um intervalo com vários, o resultado pode ser qualquer um deles.
 - **Confira `OPTCONVERGED` depois de cada busca.** Se for falso, o resultado é o melhor ponto encontrado, e `OPTSTATUS` diz por que a busca parou.
 - Em `GRADMIN`, a tolerância é sobre o gradiente. O gradiente numérico raramente permite menos de 1e-7.
 

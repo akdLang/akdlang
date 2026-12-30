@@ -765,7 +765,7 @@ for name,body,lib,msg in [
 ]:
     case('LU compilacao',name,body,lib=lib,compile_error=True,err=msg)
 
-runtime('LU memoria','limit','Psh >> Fcc_REC(300);','limite de memoria AKTRIX',
+runtime('LU memoria','limit','Psh >> Fcc_REC(300); // AKDLANG_MEMORY=64\n','limite de memoria AKTRIX',
         lib=GAUSS+TRIX,extra='Int Fcc_REC(Int $VR_N) :: Matrix $VT_F=Fcc_LU(Fcc_IDENTITY(90)); '
         'IF $VR_N==0 :: ret 0; ::EIF ret Fcc_REC($VR_N-1)+$VT_F[0][0]; ::EFcc')
 
@@ -1586,8 +1586,11 @@ runpy.run_path(str(ROOT/'qa/libraries.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/native.py'))['register'](case)
 sys.path.insert(0,str(ROOT/'qa/libraries'))
 import servidores
-for name in ['textos','matematica','dados','rede','ciencia','sinais','exemplos']: runpy.run_path(str(ROOT/f'qa/libraries/{name}.py'))['register'](case)
+for name in ['textos','matematica','exatos','dados','rede','ciencia','sinais','exemplos']: runpy.run_path(str(ROOT/f'qa/libraries/{name}.py'))['register'](case)
 runpy.run_path(str(ROOT/'qa/gerador.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/memoria.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/erros.py'))['register'](case)
+runpy.run_path(str(ROOT/'qa/listas.py'))['register'](case)
 
 
 def shared(path,code,built={}):

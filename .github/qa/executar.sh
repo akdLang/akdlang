@@ -69,7 +69,9 @@ run aplicacoes python3 applications/testar.py ./akdlangc
 run documentacao python3 qa/test-docs.py ./akdlangc
 for which in base pr; do
   cd "$tmp/$which"
-  run "cobertura-$which" ./medir-cobertura.sh
+  revision=$base
+  if [[ $which == pr ]]; then revision=$tested; fi
+  run "cobertura-$which" env AKD_COVERAGE_REVISION="$revision" ./medir-cobertura.sh
   reports=qa-results/coverage
   if [[ ! -d "$reports" && "$which" == base ]]; then reports=qa-results/cobertura; fi
   if [[ -d "$reports" ]]; then
@@ -77,6 +79,23 @@ for which in base pr; do
   fi
 done
 cd "$tmp/pr"
+# Rebuild the reference compiler, even if its binary is tracked in Git.
+benchmark() {
+  (cd "$tmp/base" && ./build.sh) > "$out/build-base.log" 2>&1 || return 1
+  python3 qa/benchmark-compiler.py "$tmp/base/akdlangc" ./akdlangc > "$out/benchmark.json" || return 1
+  python3 - "$out/benchmark.json" <<'PYBENCH'
+import json, sys
+rows = json.load(open(sys.argv[1]))["results"]
+if len(rows) != 12:
+    raise SystemExit("Incomplete benchmark")
+for row in rows:
+    print("{mode} {size} {change_pct:+.2f}%".format(**row))
+PYBENCH
+}
+run benchmark benchmark
+if grep -q '"alert": true' "$out/benchmark.json" 2>/dev/null; then
+  echo "::warning::Possible compiler slowdown. Review benchmark.json in the QA artifact."
+fi
 run validacao python3 .github/qa/validar.py "$out" "$tmp/base"
 cat "$out/validacao.log"
 exit "$status"

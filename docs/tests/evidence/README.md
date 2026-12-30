@@ -114,3 +114,23 @@ CT-10449 a CT-10526. [Capturas individuais](akmath-sequencias.jsonl), uma linha 
 ## AKMATH · Funções especiais
 
 CT-10527 a CT-10565. [Capturas individuais](akmath-especiais.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmath-especiais.md).
+
+## AKMAG · Teoria dos números e combinatória
+
+CT-10566 a CT-10629. [Capturas individuais](akmag-inteiros.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmag-inteiros.md).
+
+## AKMAG · Limite antes da conta
+
+CT-10630. [Captura](akmag-limites.jsonl), uma linha JSON, gerada por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmag-limites.md).
+
+## Memória · Limites configuráveis
+
+CT-10631 a CT-10662. [Capturas individuais](memoria-limites.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../memoria-limites.md).
+
+## Listas · List com índice e ordenação
+
+CT-10663 a CT-10810. [Capturas individuais](listas.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../listas.md).
+
+## Erros · TRY, CATCH e THROW
+
+CT-10811 a CT-11100. [Capturas individuais](erros.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../erros.md).

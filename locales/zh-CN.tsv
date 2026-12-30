@@ -814,6 +814,14 @@ R513	Fcc_MODPOW 需要非负指数和大于零的模
 R514	Fcc_MODINV 需要大于 1 的模
 R515	Fcc_MODINV 需要互素的数
 R516	%s 需要非负数
+R517	Fcc_BIGMODPOW 需要非负指数和大于零的模
+R518	Fcc_BIGMODINV 需要大于 1 的模
+R519	Fcc_BIGMODINV 需要互素的数
+R520	AKDLANG_MEMORY 需要 1 到 1048576 之间的 MiB
+R521	List 未初始化
+R522	Fcc_SORT 执行期间不能使用 List
+R523	List 索引越界
+R524	超出 List 的内存限制
 C313	CLASS 构造函数需要 PUBLIC
 C314	OVRD 不能降低可见性: {0}
 C307	无法访问 {0} 成员: {1}.{2}
@@ -823,3 +831,12 @@ C310	NEW 不接受 INTF: {0}
 C311	{0} 需要为 {1} 提供公共方法
 C312	签名与 {0} 不兼容
 C315	嵌套超过 {0} 层的上限
+C316	REF 不接受 List 的元素
+C317	此处不接受 List 的元素；请使用变量
+C318	Psh 不输出 List：{0}
+C319	List 要求 Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS 或 LIVE STRUCT，实际为 {0}
+C320	{0} 的索引过多
+C321	{0} 的 Fcc_SORT 需要比较函数：Int Fcc_X({1}, {1})
+C322	List 需要指定元素类型：List<Int>
+C323	TRY 需要在 ::ETRY 之后使用 CATCH Error $VR_NAME ::
+C324	CATCH 只能在 ::ETRY 之后使用一次

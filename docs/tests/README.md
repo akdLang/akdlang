@@ -2,7 +2,7 @@
 
 A linguagem se chamava Akade, e o compilador, `akadec`. As fichas e os logs de cada campanha mantêm o nome usado no commit que registram. Em commits atuais, use `./akdlangc`. Consulte a [renomeação](../RENOMEACAO.md).
 
-**533 cenários e 10.565 verificações.** [AKMATH · Funções especiais](#akmath--funções-especiais) acrescenta 39 casos à base de 10.526. [AKMATH · Sequências](#akmath--sequências) acrescenta 78 casos à base de 10.448. [Aritmética no código gerado](#aritmética-no-código-gerado) acrescenta 52 casos à base de 10.396. [AKMATH · Teoria dos números](#akmath--teoria-dos-números) acrescenta 87 casos à base de 10.309. [AKMATH · Funções elementares e hiperbólicas](#akmath--funções-elementares-e-hiperbólicas) acrescenta 47 casos à base de 10.262. [POO-06](#poo-06) acrescenta 292 casos à base de 9.897. [POO-05](#poo-05) acrescenta 292 casos à base de 9.605. [POO-03](#poo-03) acrescenta 239 casos à base de 9.366. [POO-02](#poo-02) acrescenta 208 casos à base de 9.158. [POO-01](#poo-01) acrescenta 180 casos à base de 8.978. [String e Str](scenarios/CEN-447.md) acrescenta um caso à base de 8.977. [Sprint 10](#sprint-10) acrescenta 26 casos à base de 8.951. [Falhas simuladas](#falhas-simuladas) acrescenta 45 casos à base de 8.906. [Sinais, imagens e protótipo C](#sinais-imagens-e-protótipo-c) acrescenta 209 casos à base de 8.697. [Ciência, otimização e equações diferenciais](#ciência-otimização-e-equações-diferenciais) acrescenta 146 casos à base de 8.551. [Dados, bancos, rede, criptografia e sistema](#dados-bancos-rede-criptografia-e-sistema) acrescenta 185 casos à base de 8.366. [Textos, conversões, datas e arquivos](#textos-conversões-datas-e-arquivos) acrescenta 102 casos à base de 8.264. [IMPORT no editor](#import-no-editor) acrescenta 8 casos à base de 8.256. [Bibliotecas compiladas](#bibliotecas-compiladas) acrescentam 93 casos à base de 8.163. [LIB e IMPORT_LIB](#lib-e-import_lib) acrescentam 81 casos à base de 8.082. [IMPORT](#import) acrescenta 135 casos à base de 7.947. [Nomes de função](#nomes-de-função) acrescentam 21 casos à base de 7.926. [FBACK](#fback) acrescenta 106 casos à base de 7.820. [REF](#ref) acrescenta 130 casos à base de 7.690. [Arrays](#arrays) acrescentam 179 casos à base de 7.511. [ASSERT](#assert) acrescenta 77 casos à base de 7.434. [LIVE STRUCT](#live-struct) acrescenta 141 casos à base de 7.293. [STRUCT](#struct) acrescenta 133 casos à base de 7.160. [Conversões](#sprint-02--conversões) acrescentam 167 casos à base de 6.993. [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
+**553 cenários e 11.100 verificações.** [Erros · TRY, CATCH e THROW](#erros--try-catch-e-throw) acrescenta 290 casos à base de 10.810. [Listas · List com índice e ordenação](#listas--list-com-índice-e-ordenação) acrescenta 148 casos à base de 10.662. [Memória · Limites configuráveis](#memória--limites-configuráveis) acrescenta 32 casos à base de 10.630. [AKMAG · Limite antes da conta](#akmag--limite-antes-da-conta) acrescenta 1 casos à base de 10.629. [AKMAG · Teoria dos números e combinatória](#akmag--teoria-dos-números-e-combinatória) acrescenta 64 casos à base de 10.565. [AKMATH · Funções especiais](#akmath--funções-especiais) acrescenta 39 casos à base de 10.526. [AKMATH · Sequências](#akmath--sequências) acrescenta 78 casos à base de 10.448. [Aritmética no código gerado](#aritmética-no-código-gerado) acrescenta 52 casos à base de 10.396. [AKMATH · Teoria dos números](#akmath--teoria-dos-números) acrescenta 87 casos à base de 10.309. [AKMATH · Funções elementares e hiperbólicas](#akmath--funções-elementares-e-hiperbólicas) acrescenta 47 casos à base de 10.262. [POO-06](#poo-06) acrescenta 292 casos à base de 9.897. [POO-05](#poo-05) acrescenta 292 casos à base de 9.605. [POO-03](#poo-03) acrescenta 239 casos à base de 9.366. [POO-02](#poo-02) acrescenta 208 casos à base de 9.158. [POO-01](#poo-01) acrescenta 180 casos à base de 8.978. [String e Str](scenarios/CEN-447.md) acrescenta um caso à base de 8.977. [Sprint 10](#sprint-10) acrescenta 26 casos à base de 8.951. [Falhas simuladas](#falhas-simuladas) acrescenta 45 casos à base de 8.906. [Sinais, imagens e protótipo C](#sinais-imagens-e-protótipo-c) acrescenta 209 casos à base de 8.697. [Ciência, otimização e equações diferenciais](#ciência-otimização-e-equações-diferenciais) acrescenta 146 casos à base de 8.551. [Dados, bancos, rede, criptografia e sistema](#dados-bancos-rede-criptografia-e-sistema) acrescenta 185 casos à base de 8.366. [Textos, conversões, datas e arquivos](#textos-conversões-datas-e-arquivos) acrescenta 102 casos à base de 8.264. [IMPORT no editor](#import-no-editor) acrescenta 8 casos à base de 8.256. [Bibliotecas compiladas](#bibliotecas-compiladas) acrescentam 93 casos à base de 8.163. [LIB e IMPORT_LIB](#lib-e-import_lib) acrescentam 81 casos à base de 8.082. [IMPORT](#import) acrescenta 135 casos à base de 7.947. [Nomes de função](#nomes-de-função) acrescentam 21 casos à base de 7.926. [FBACK](#fback) acrescenta 106 casos à base de 7.820. [REF](#ref) acrescenta 130 casos à base de 7.690. [Arrays](#arrays) acrescentam 179 casos à base de 7.511. [ASSERT](#assert) acrescenta 77 casos à base de 7.434. [LIVE STRUCT](#live-struct) acrescenta 141 casos à base de 7.293. [STRUCT](#struct) acrescenta 133 casos à base de 7.160. [Conversões](#sprint-02--conversões) acrescentam 167 casos à base de 6.993. [Sprint 02](#sprint-02) acrescenta 146 casos à base de 6.847. [Sprint 03](#sprint-03) acrescenta 102 casos à base de 6.745. [CORE-005](#core-005) acrescenta 4 casos à base de 6.741. [O4](#o4) acrescenta 150 casos à base de 6.591. [O3](#o3) acrescenta 156 casos à base de 6.435. [DEFINITION](#definition) acrescenta 92 casos à base de 6.343. [NULL](#null) acrescenta 46 casos à base de 6.297. [VOID](#void) acrescenta 68 casos à base de 6.229. [Char](#char) acrescenta 176 casos à base de 6.053. [Byte](#byte) acrescenta 162 casos à base de 5.891. [Bool](#bool) acrescenta 479 casos à base de 5.412. [Gauss](#aksolver--gauss) acrescenta 39 casos de `34482f4` à campanha histórica abaixo. A [auditoria de compatibilidade](gauss-compatibilidade.md) adiciona 18 casos de `96fb1c2`. [Gauss-Jordan](#gauss-jordan) adiciona 44 casos de `b5a23f2`. [LU](#decomposição-lu) adiciona 63 casos de `f9d9db3`. [Jacobi](#jacobi) adiciona 68 casos de `26ce0f7`. Use o commit indicado em cada ficha.
 
 ## Referência inicial
 
@@ -911,3 +911,48 @@ Revisão local `2791824a99af3b0d80c55d680a056c01f677f9f0`. [Contrato](../CORE-00
 
 - [CEN-532 · AKMATH · funções Gamma, Beta e erro](scenarios/CEN-532.md) · 20
 - [CEN-533 · AKMATH · funções de Bessel, zeta de Riemann e W de Lambert](scenarios/CEN-533.md) · 19
+
+## AKMAG · Teoria dos números e combinatória
+
+[Relatório](akmag-inteiros.md) · [Capturas](evidence/akmag-inteiros.jsonl)
+
+- [CEN-534 · AKMAG · primos, múltiplo comum, aritmética modular e raiz inteira com BigInt](scenarios/CEN-534.md) · 31
+- [CEN-535 · AKMAG · Fibonacci, Catalan, combinações e permutações exatas, com limite de tamanho](scenarios/CEN-535.md) · 33
+
+## AKMAG · Limite antes da conta
+
+[Relatório](akmag-limites.md) · [Capturas](evidence/akmag-limites.jsonl)
+
+- [CEN-536 · AKMAG · tamanho recusado antes dos produtos ou a cada fator, com ASan e UBSan](scenarios/CEN-536.md) · 1
+
+## Memória · Limites configuráveis
+
+[Relatório](memoria-limites.md) · [Capturas](evidence/memoria-limites.jsonl)
+
+- [CEN-537 · Memória · limites padrão, AKDLANG_MEMORY e lixo perto do limite](scenarios/CEN-537.md) · 32
+
+## Listas · List com índice e ordenação
+
+[Relatório](listas.md) · [Capturas](evidence/listas.jsonl)
+
+- [CEN-538 · Listas · operações, índice e atribuição](scenarios/CEN-538.md) · 15
+- [CEN-539 · Listas · tipos dos itens, lugares aceitos e nomes já usados](scenarios/CEN-539.md) · 23
+- [CEN-540 · Listas · ordenação estável e função de comparação](scenarios/CEN-540.md) · 15
+- [CEN-541 · Listas · erros de compilação e de execução](scenarios/CEN-541.md) · 66
+- [CEN-542 · Listas · coletor e limite de memória](scenarios/CEN-542.md) · 8
+- [CEN-543 · Listas · operações sorteadas, comparadas com o Python](scenarios/CEN-543.md) · 12
+- [CEN-544 · Listas · diagnósticos, autocompletar e depurador no editor](scenarios/CEN-544.md) · 9
+
+## Erros · TRY, CATCH e THROW
+
+[Relatório](erros.md) · [Capturas](evidence/erros.jsonl)
+
+- [CEN-545 · TRY · erros da linguagem capturados, com mensagem, linha e código, e o mesmo erro sem TRY](scenarios/CEN-545.md) · 91
+- [CEN-546 · TRY · THROW: textos, uso fora de TRY e retorno obrigatório](scenarios/CEN-546.md) · 9
+- [CEN-547 · TRY · saídas por ret, BREAK e CONTINUE, aninhamento e erro que atravessa funções](scenarios/CEN-547.md) · 25
+- [CEN-548 · TRY · nomes já usados pelos programas](scenarios/CEN-548.md) · 23
+- [CEN-549 · TRY · erros de compilação](scenarios/CEN-549.md) · 21
+- [CEN-550 · TRY · funções chamadas por AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY e Fcc_SORT](scenarios/CEN-550.md) · 46
+- [CEN-551 · TRY · memória, coletor e o que é desfeito](scenarios/CEN-551.md) · 6
+- [CEN-552 · TRY · programas sorteados, comparados com exceções do Python](scenarios/CEN-552.md) · 60
+- [CEN-553 · TRY · diagnósticos, autocompletar e depurador no editor](scenarios/CEN-553.md) · 9
