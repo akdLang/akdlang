@@ -1,6 +1,6 @@
 # AKMAG
 
-Exakte ganze Zahlen und Brüche mit bis zu 16384 Bit unter Verwendung von GMP. Siehe auch das [README (Original)](../../../README.md#akmag--números-exatos).
+Exakte ganze Zahlen und Brüche mit bis zu 16384 Bit unter Verwendung von GMP. Siehe auch das [API-Übersicht](../libraries.md#akmag).
 
 [Ausführbares Beispiel](../../../examples/precisao.akdl) · [Alle Bibliotheken](../libraries.md)
 

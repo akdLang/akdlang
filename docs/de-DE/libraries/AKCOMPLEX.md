@@ -1,6 +1,6 @@
 # AKCOMPLEX
 
-Komplexe Zahlen in Double-Genauigkeit. Siehe auch das [README (Original)](../../../README.md#akcomplex--números-complexos). AKFFT tauscht Werte mit dieser Bibliothek über `FFTBIN` und `FFTSETBIN` aus.
+Komplexe Zahlen in Double-Genauigkeit. Siehe auch das [API-Übersicht](../libraries.md#akcomplex). AKFFT tauscht Werte mit dieser Bibliothek über `FFTBIN` und `FFTSETBIN` aus.
 
 [Ausführbares Beispiel](../../../examples/complexos.akdl) · [Alle Bibliotheken](../libraries.md)
 
