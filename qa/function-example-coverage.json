@@ -3755,155 +3755,195 @@
       "library": "AKOPT",
       "name": "Fcc_MINIMIZE1",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_MAXIMIZE1",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_GOLDEN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_MINIMIZE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_MAXIMIZE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_GRADMIN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_GRADMINWITH",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_GRADIENT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_OPTCONVERGED",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_OPTITER",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_OPTVALUE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKOPT",
       "name": "Fcc_OPTSTATUS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODEEULER",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODEHEUN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODERK4",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODEEULERSYS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODEHEUNSYS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODERK4SYS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODEPATH",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODEADAPT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODESTEPS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKODE",
       "name": "Fcc_ODEREFUSED",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52802869567,
+        "commit": "b6676d1498175a843d93829c8330947f3f72e568"
+      }
     },
     {
       "library": "AKFFT",
