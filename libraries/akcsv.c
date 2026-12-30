@@ -138,7 +138,7 @@ static uint64_t csv_number(const uint64_t*a,uint64_t r,uint64_t k,int type){
  const uint64_t probe[1]={text};
  int64_t v;
  if(type?!cv_can_double(probe):parse_int(str(text),10,&v)!=0)failf("celula CSV nao numerica: linha %" PRIu64 ", coluna %" PRIu64,r,k);
- return ak_str_num(text,(uint64_t)type);
+ return str_num(text,(uint64_t)type,fail);
 }
 LIB(csv_int){return csv_number(a,A(1),A(2),0);}
 LIB(csv_double){return csv_number(a,A(1),A(2),2);}

@@ -979,6 +979,16 @@
    "de-DE": "Schreiben Sie List<Typ> mit einem zulässigen Elementtyp. Lesen oder ersetzen Sie jeweils ein Element; REF akzeptiert die Liste, nicht das Element. Fcc_SORT für Objekte, ENUM und Bool erhält den Namen einer Funktion Int(Typ, Typ).",
    "ja-JP": "使用できる要素の型を指定して List<型> と書いてください。要素の読み書きは 1 つずつ行います。REF はリストを受け付けますが、要素は受け付けません。オブジェクト、ENUM、Bool の Fcc_SORT には関数 Int(型, 型) の名前を渡します。",
    "zh-CN": "请写成 List<类型>，并使用可接受的元素类型。每次读取或替换一个元素；REF 接受列表，但不接受元素。对象、ENUM 和 Bool 的 Fcc_SORT 需要传入函数 Int(类型, 类型) 的名称。"
+  },
+  "Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro.": {
+   "id": "E099",
+   "en-US": "Close TRY with ::ETRY and then write CATCH Error $VR_NAME :: ... ::ECATCH. Use THROW with a Str text to create an error.",
+   "pt-BR": "Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro.",
+   "es-ES": "Cierre TRY con ::ETRY y escriba después CATCH Error $VR_NOMBRE :: ... ::ECATCH. Use THROW con un texto Str para crear un error.",
+   "fr-FR": "Fermez TRY avec ::ETRY, puis écrivez CATCH Error $VR_NOM :: ... ::ECATCH. Utilisez THROW avec un texte Str pour créer une erreur.",
+   "de-DE": "Schließen Sie TRY mit ::ETRY und schreiben Sie danach CATCH Error $VR_NAME :: ... ::ECATCH. Mit THROW und einem Str-Text erzeugen Sie einen Fehler.",
+   "ja-JP": "TRY を ::ETRY で閉じ、続けて CATCH Error $VR_NAME :: ... ::ECATCH と書いてください。エラーを作成するには Str のテキストを付けて THROW を使います。",
+   "zh-CN": "请用 ::ETRY 结束 TRY，然后编写 CATCH Error $VR_NAME :: ... ::ECATCH。使用 THROW 和 Str 文本创建错误。"
   }
  },
  "functions": {

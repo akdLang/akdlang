@@ -18,6 +18,7 @@ La version publiée est une préversion alpha. Le projet est en phase de test b�
 - Linux x86-64 uniquement. Le paquet a été testé sur Ubuntu 24.04.
 - Un seul fil d’exécution. Aucune garantie de temps réel.
 - Les programmes compilés sont statiques, mais les bibliothèques qui utilisent SQLite, HTTP, les images, la cryptographie ou les expressions régulières nécessitent les paquets du système.
+- `TRY` n’intercepte ni les erreurs des bibliothèques, ni le manque de mémoire, ni `ASSERT` : le programme se termine avec le code 2. `FINALLY` n’existe pas.
 
 **Tailles**
 

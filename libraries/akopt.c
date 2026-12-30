@@ -39,7 +39,7 @@ static void slope(const Goal*g,double*x,double*out){
 static double*start_of(uint64_t h,size_t*n){
  Mat*m=finite_mat(h,"AKOPT");
  if(m->c!=1||m->r>100)fail("AKOPT: Vector inicial de 1 a 100 componentes obrigatorio");
- double*x=memory(m->r*sizeof(double));*n=m->r;
+ double*x=borrow(m->r*sizeof(double));*n=m->r;
  for(size_t i=0;i<m->r;i++)x[i]=vg(m,i);
  return x;
 }
@@ -80,7 +80,7 @@ static uint64_t simplex(const uint64_t*a,double sign){
  Goal g={A(0),0,sign,0};opt_check(A(2),A(3));
  double*start=start_of(A(1),&g.n),tol=DBL(2);size_t n=g.n,m=n+1;int64_t limit=INT(3),i=0;int done=0;
  double k=(double)n,expand=n>1?1+2/k:2,contract=n>1?0.75-1/(2*k):0.5,shrink=n>1?1-1/k:0.5;
- double*p=memory((m*n+m+3*n)*sizeof(double)),*f=p+m*n,*c=f+m,*r=c+n,*e=r+n;
+ double*p=borrow((m*n+m+3*n)*sizeof(double)),*f=p+m*n,*c=f+m,*r=c+n,*e=r+n;
  for(size_t j=0;j<m;j++){memcpy(p+j*n,start,n*sizeof(double));if(j)p[j*n+j-1]+=start[j-1]?0.05*start[j-1]:0.00025;f[j]=sample(&g,p+j*n);}
  for(;i<limit;i++){
   size_t best=0,worst=0,second=0;
@@ -106,7 +106,7 @@ static uint64_t simplex(const uint64_t*a,double sign){
  size_t best=0;for(size_t j=1;j<m;j++)if(f[j]<f[best])best=j;
  opt_status(done,i,sign*f[best],done?"convergiu":"limite de iteracoes atingido");
  uint64_t result=opt_result(p+best*n,n);
- free(start);free(p);
+ give_back(start);give_back(p);
  return result;
 }
 LIB(opt_min){return simplex(a,1);}
@@ -116,7 +116,7 @@ LIB(opt_max){return simplex(a,-1);}
 static uint64_t descent(uint64_t function,uint64_t gradient,uint64_t start,uint64_t tolerance,uint64_t limit){
  Goal g={function,gradient,1,0};opt_check(tolerance,limit);
  double*x=start_of(start,&g.n),tol=d(tolerance);size_t n=g.n;int64_t i=0;
- double*h=memory((n*n+5*n)*sizeof(double)),*s=h+n*n,*y=s+n,*q=y+n,*u=q+n,*z=u+n,fx=sample(&g,x);
+ double*h=borrow((n*n+5*n)*sizeof(double)),*s=h+n*n,*y=s+n,*q=y+n,*u=q+n,*z=u+n,fx=sample(&g,x);
  const char*status="limite de iteracoes atingido";int done=0,fresh=1;
  slope(&g,x,q);
  for(;i<(int64_t)limit;i++){
@@ -154,15 +154,15 @@ static uint64_t descent(uint64_t function,uint64_t gradient,uint64_t start,uint6
  }
  opt_status(done,i,fx,status);
  uint64_t result=opt_result(x,n);
- free(x);free(h);
+ give_back(x);give_back(h);
  return result;
 }
 LIB(opt_descent){return descent(A(0),0,A(1),A(2),A(3));}
 LIB(opt_descent_with){return descent(A(0),A(1),A(2),A(3),A(4));}
 LIB(opt_gradient){
- Goal g={A(0),0,1,0};double*x=start_of(A(1),&g.n),*out=memory(g.n*sizeof(double));
+ Goal g={A(0),0,1,0};double*x=start_of(A(1),&g.n),*out=borrow(g.n*sizeof(double));
  slope(&g,x,out);
- uint64_t r=opt_result(out,g.n);free(x);free(out);
+ uint64_t r=opt_result(out,g.n);give_back(x);give_back(out);
  return finite_out(mat(r),"AKOPT");
 }
 LIB(opt_converged){(void)a;return (uint64_t)opt.converged;}

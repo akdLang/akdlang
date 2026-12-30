@@ -163,14 +163,14 @@ LIB(net_recv_line){
 }
 LIB(net_send_bytes){
  const uint64_t*x=ARR(1),*v=(uint64_t*)(uintptr_t)x[0];uint64_t n=A(5);
- if(n>ak_array_len(x))fail("quantidade de bytes acima do array");
+ if(n>array_len(x))fail("quantidade de bytes acima do array");
  Socket*s=socket_stream(A(0));char*b=memory(n);
  for(uint64_t i=0;i<n;i++){if(v[i]>255)fail("byte fora de 0 a 255");b[i]=(char)v[i];}
  int ok=net_send(s,b,n);free(b);
  return (uint64_t)ok;
 }
 LIB(net_recv_bytes){
- Socket*s=socket_stream(A(0));const uint64_t*x=ARR(1);uint64_t*v=(uint64_t*)(uintptr_t)x[0];size_t n=net_size(ak_array_len(x));unsigned char*b=memory(n);
+ Socket*s=socket_stream(A(0));const uint64_t*x=ARR(1);uint64_t*v=(uint64_t*)(uintptr_t)x[0];size_t n=net_size(array_len(x));unsigned char*b=memory(n);
  ssize_t k=net_recv(s,b,n,0,clock_ms()+s->ms);
  for(ssize_t i=0;i<k;i++)v[i]=b[i];
  free(b);

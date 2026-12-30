@@ -40,6 +40,7 @@
 | AKD317 | 模块 | 路径相对于本文件所在文件夹。普通源文件用 IMPORT,含 LIB 的文件用 IMPORT_LIB。每个文件直接导入所用内容,不得循环或重名。 |
 | AKD318 | 语义 | CLASS 成员使用 PUBLIC、PRIVATE 或 PROTECTED。构造函数需要 PUBLIC。外部访问请使用公共方法。 |
 | AKD319 | 语义 | 请写成 List&lt;类型>，并使用可接受的元素类型。每次读取或替换一个元素；REF 接受列表，但不接受元素。对象、ENUM 和 Bool 的 Fcc_SORT 需要传入函数 Int(类型, 类型) 的名称。 |
+| AKD320 | 语法 | 请用 ::ETRY 结束 TRY，然后编写 CATCH Error $VR_NAME :: ... ::ECATCH。使用 THROW 和 Str 文本创建错误。 |
 | AKD900 | 编辑器 | 无法运行编译器。 |
 
 ## 编译器
@@ -364,6 +365,8 @@
 | C320 | {0} 的索引过多 |
 | C321 | {0} 的 Fcc_SORT 需要比较函数：Int Fcc_X({1}, {1}) |
 | C322 | List 需要指定元素类型：List&lt;Int> |
+| C323 | TRY 需要在 ::ETRY 之后使用 CATCH Error $VR_NAME :: |
+| C324 | CATCH 只能在 ::ETRY 之后使用一次 |
 
 ## 运行中的程序与库
 

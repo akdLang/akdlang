@@ -18,6 +18,7 @@ The published version is an alpha pre-release. The project is in beta testing; d
 - Linux x86-64 only. The package was tested on Ubuntu 24.04.
 - One thread. There is no guarantee of real time.
 - The compiled programs are static, but the libraries that use SQLite, HTTP, images, cryptography or regular expressions need the packages of the system.
+- `TRY` does not catch errors of the libraries, lack of memory or `ASSERT`: the program ends with code 2. There is no `FINALLY`.
 
 **Sizes**
 

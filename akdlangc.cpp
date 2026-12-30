@@ -15,6 +15,7 @@
 #include "compiler/frontend/expressions.cpp"
 #include "compiler/frontend/lexer.cpp"
 #include "compiler/frontend/parser.cpp"
+#include "compiler/frontend/errors.cpp"
 #include "compiler/frontend/statements.cpp"
 #include "compiler/modules/imports.cpp"
 #include "compiler/modules/libraries.cpp"

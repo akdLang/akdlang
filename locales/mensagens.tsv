@@ -838,3 +838,5 @@ C319	List requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS ou LIVE 
 C320	indice a mais para {0}
 C321	Fcc_SORT de {0} requer funcao de comparacao: Int Fcc_X({1}, {1})
 C322	List requer o tipo dos itens: List<Int>
+C323	TRY requer CATCH Error $VR_NOME :: depois de ::ETRY
+C324	CATCH apenas uma vez, depois de ::ETRY

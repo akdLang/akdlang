@@ -4,16 +4,17 @@
 
    Fcc_SORT works on a copy and may call a function of the program. While busy,
    the list refuses every use, and the collector still sees its n items. The
-   length read by the generated code is zero then, so an index ends here. */
+   length read by the generated code is zero then, so an index ends here. An
+   error of that function that TRY catches gives the items back unsorted. */
 
 static List*list_open(uint64_t h){
- if(!h)fail("List nao inicializada");
+ if(!h)language_error("List nao inicializada");
  List*l=(List*)(uintptr_t)h;
- if(l->busy)fail("List nao pode ser usada durante Fcc_SORT");
+ if(l->busy)language_error("List nao pode ser usada durante Fcc_SORT");
  return l;
 }
 // The generated code compares the index and calls this only when it is wrong.
-void ak_list_bad(uint64_t h){list_open(h);fail("indice de List fora dos limites");}
+void ak_list_bad(uint64_t h){list_open(h);language_error("indice de List fora dos limites");}
 
 // Room for n items. low is the end of the stack of the program, which holds
 // every list and item in use, so that garbage is collected before an error.
@@ -50,12 +51,12 @@ void ak_list_add(uint64_t h,uint64_t x,uintptr_t low){List*l=list_open(h);list_i
 // The position after the last item is accepted, as in Fcc_ADD.
 void ak_list_insert(uint64_t h,uint64_t at,uint64_t x,uintptr_t low){
  List*l=list_open(h);
- if(at>l->n)fail("indice de List fora dos limites");
+ if(at>l->n)language_error("indice de List fora dos limites");
  list_insert(l,at,x,low);
 }
 uint64_t ak_list_remove(uint64_t h,uint64_t at){
  List*l=list_open(h);
- if(at>=l->n)fail("indice de List fora dos limites");
+ if(at>=l->n)language_error("indice de List fora dos limites");
  const uint64_t x=l->items[at];
  l->n--;
  memmove(l->items+at,l->items+at+1,8*(l->n-at));
@@ -113,17 +114,16 @@ void ak_list_sort(uint64_t h,uint64_t function,uint64_t tracked){
  List*l=list_open(h);
  const size_t n=l->n;
  if(n<2)return;
- uint64_t*work=malloc(16*n);
- if(!work)fail("memoria insuficiente");
+ uint64_t*work=borrow(16*n);
  memcpy(work,l->items,8*n);
  const Order order={l->type,function};
  const int outer=lib_tracked,marked=lib_mark;
  lib_tracked=tracked!=0;lib_mark=0;
- l->busy=n;l->n=0;
+ l->busy=n;l->n=0;borrowed->list=l;
  const uint64_t*sorted=list_merge(&order,work,work+n,n);
  l->n=n;l->busy=0;
  if(lib_mark)ak_guard(); // the order would depend on an underflow
  lib_tracked=outer;lib_mark=marked;
  memcpy(l->items,sorted,8*n);
- free(work);
+ give_back(work);
 }

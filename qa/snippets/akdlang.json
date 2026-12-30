@@ -192,6 +192,21 @@
     ],
     "description": "Seleção por constantes Int, Char ou ENUM"
   },
+  "akdLang try": {
+    "prefix": [
+      "try",
+      "TRY"
+    ],
+    "body": [
+      "TRY ::",
+      "    $0",
+      "::ETRY",
+      "CATCH Error \\$VR_${1:ERRO} ::",
+      "    Psh >> \\$VR_${1:ERRO}.\\$VR_MESSAGE \\\\L;",
+      "::ECATCH"
+    ],
+    "description": "Tratamento de erros"
+  },
   "akdLang const": {
     "prefix": [
       "const",

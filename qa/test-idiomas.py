@@ -212,6 +212,15 @@ p = write('programas/gatilho.akdl', main(''' Database $VR_D=Fcc_DBOPEN("sqlite",
  Psh >> Fcc_DBEXEC($VR_D,"INSERT INTO T VALUES(1)",NULL) >> Fcc_DBERR();''', 'CALL_LIB AKDB;\n'))
 for code in LANGUAGES:
     check(f'texto do banco intacto em {code}', compiler('--lang', code, 'exec', p), (0, '-1AK-7 recusado', ''))
+# What CATCH receives is in the language of the user, with the same code in all.
+# The text of THROW stays as written, even when it is also a message.
+p = write('programas/captura.akdl', main(''' Int $VR_Z=0; Str $VR_S;
+ TRY :: $VR_Z=1/$VR_Z; ::ETRY CATCH Error $VR_E :: Psh >> $VR_E.$VR_MESSAGE >> "|" >> $VR_E.$VR_CODE \\L; ::ECATCH
+ TRY :: THROW "divisao Int por zero"; ::ETRY CATCH Error $VR_E :: Psh >> $VR_E.$VR_MESSAGE >> "|" >> $VR_E.$VR_CODE \\L; ::ECATCH
+ THROW "divisao Int por zero";'''))
+for code in LANGUAGES:
+    rc, out, err = compiler('--lang', code, 'exec', p)
+    check(f'erro capturado em {code}', (rc, out, err.split('\n')[0]), (2, f"{TEXTS[code][IDS['R', 'divisao Int por zero']]}|{IDS['R', 'divisao Int por zero']}\ndivisao Int por zero|\n", 'akdLang runtime: divisao Int por zero'))
 program = TMP/'programas/divisao'
 wanted = lambda code: f"akdLang runtime: {TEXTS[code][IDS['R', 'divisao Int por zero']]}\n"
 compiler('config', 'set', 'language', 'ja-JP')

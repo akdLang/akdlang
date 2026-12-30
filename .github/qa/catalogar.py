@@ -65,7 +65,12 @@ SCENARIOS = {
     537: ('Memória', 'limites padrão, AKDLANG_MEMORY e lixo perto do limite'),
     538: ('Listas', 'operações, índice e atribuição'), 539: ('Listas', 'tipos dos itens, lugares aceitos e nomes já usados'), 540: ('Listas', 'ordenação estável e função de comparação'),
     541: ('Listas', 'erros de compilação e de execução'), 542: ('Listas', 'coletor e limite de memória'), 543: ('Listas', 'operações sorteadas, comparadas com o Python'),
-    544: ('Listas', 'diagnósticos, autocompletar e depurador no editor')}
+    544: ('Listas', 'diagnósticos, autocompletar e depurador no editor'),
+    545: ('TRY', 'erros da linguagem capturados, com mensagem, linha e código, e o mesmo erro sem TRY'), 546: ('TRY', 'THROW: textos, uso fora de TRY e retorno obrigatório'),
+    547: ('TRY', 'saídas por ret, BREAK e CONTINUE, aninhamento e erro que atravessa funções'), 548: ('TRY', 'nomes já usados pelos programas'),
+    549: ('TRY', 'erros de compilação'), 550: ('TRY', 'funções chamadas por AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY e Fcc_SORT'),
+    551: ('TRY', 'memória, coletor e o que é desfeito'), 552: ('TRY', 'programas sorteados, comparados com exceções do Python'),
+    553: ('TRY', 'diagnósticos, autocompletar e depurador no editor')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
@@ -230,6 +235,8 @@ for log in RUN:
             number = 537 if 'recusado pelo SQLite' in label or 'array Json' in label else 542 if 'FALHAS listas' in label else 511 if 'instrucao com erro' in label else 512 if 'SUPER atrasado' in label else 510 if 'polimorfismo' in label else 463 if 'objetos de CLASS' in label else 479 if 'metodos de CLASS' in label else 494 if 'heranca' in label else failure(label)[0]
         elif label.startswith('PASS IDIOMAS '):
             number = 508 if 'polimorfismo' in label else 453 if 'CLASS' in label else 464 if 'objetos' in label else 477 if 'metodos' in label else 492 if 'heranca' in label else 446
+        elif log == 'editor' and re.search(r'\bTRY |akdLang try$', label):
+            number = 553
         elif log == 'editor' and re.search(r'\bLIST ', label):
             number = 544
         elif log == 'editor' and re.search(r'\bE?CLASS |akdLang class$', label):
@@ -248,6 +255,8 @@ for log in RUN:
             number = 537
         elif label.startswith('PASS GEN542 '):
             number = 542
+        elif label.startswith('PASS GEN551 '):
+            number = 551
         elif label.startswith('PASS CLASS463 '):
             number = 463
         else:
@@ -284,7 +293,7 @@ for number in sorted(groups):
             code = memory_line(record['name'])
             given, wanted, got, margin = memory_card(record)
         else:
-            if number in (452, 462, 476, 491, 507, 544):
+            if number in (452, 462, 476, 491, 507, 544, 553):
                 code, source = editor_class(short)
                 given = 'Trecho do teste:\n\n'+fence(source, 'js')
             elif log == 'editor':
@@ -300,7 +309,7 @@ for number in sorted(groups):
                 key = re.sub(r'^PASS IDIOMAS | \(\d+ verificacoes\)$', '', label)
                 code, source = block(file, f"group('{key}')", r'^group\(')
                 given = 'Trecho do teste, com o compilador instrumentado com ASan e UBSan:\n\n'+fence(source, 'python')
-            elif number in (463, 537, 542):
+            elif number in (463, 537, 542, 551):
                 file = Path('qa/test-memory-sanitized.c')
                 code, source = block(file, label.removeprefix('PASS '), r'puts\(')
                 given = 'Trecho do teste, compilado com ASan e UBSan:\n\n'+fence(source, 'c')

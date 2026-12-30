@@ -470,6 +470,56 @@ Escreva `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` e `::ECLASS` em maiúsculas
 
 Consulte os contratos em português [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-04](../POO-04.md), [POO-05](../POO-05.md), [POO-06](../POO-06.md), [POO-07](../POO-07.md), [POO-08](../POO-08.md), [POO-09](../POO-09.md), [POO-10](../POO-10.md), [POO-11](../POO-11.md), [POO-12](../POO-12.md), [POO-13](../POO-13.md) e [POO-15 a 18](../POO-15-18.md).
 
+## Tratamento de erros
+
+`TRY` executa um bloco. Se ocorre um erro, o restante do bloco não é executado e o programa continua em `CATCH`. Sem erro, `CATCH` é ignorado.
+
+```akdlang
+Int Fcc_SACAR(Int $VR_SALDO, Int $VR_VALOR) ::
+    IF $VR_VALOR > $VR_SALDO :: THROW "saldo insuficiente"; ::EIF
+    ret $VR_SALDO - $VR_VALOR;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "12x";
+    TRY ::
+        Int $VR_N = Int($VR_TEXTO);
+        Psh >> 100 / $VR_N \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_LINE >> " " >> $VR_E.$VR_CODE \L;
+    ::ECATCH
+
+    TRY ::
+        Psh >> Fcc_SACAR(50, 80) \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_MESSAGE \L;
+    ::ECATCH
+    ret 0;
+::EFcc
+```
+```output
+9 R039
+saldo insuficiente
+```
+
+| Campo | Conteúdo |
+|---|---|
+| `$VR_E.$VR_MESSAGE` | A mensagem, no idioma do programa em execução |
+| `$VR_E.$VR_LINE` | A linha do código-fonte em que o erro ocorreu |
+| `$VR_E.$VR_CODE` | O identificador da [mensagem](errors.md), igual nos sete idiomas. Vazio em `THROW` |
+
+`THROW` cria um erro com um texto do programa. Fora de `TRY`, um erro ou um `THROW` encerra o programa com código de saída 2.
+
+`TRY` captura os erros da linguagem: divisão de `Int` por zero, overflow de `Int`, índice fora de array, `List`, `Matrix` ou `Vector`, conversão ou entrada de `Scn` inválida, uso de `NULL` e tamanho de array inválido. O erro também pode vir de uma função chamada no bloco, mesmo por meio de AKSOLVER, AKFLUX, AKOPT, AKODE ou `Fcc_SORT`.
+
+**Ainda encerram o programa, mesmo dentro de `TRY`:** erros das bibliotecas (como AKMATH, AKTRIX, AKFILE e AKDB), falta de memória, limites de memória, `ASSERT` e underflow em função protegida pela AKSOLVER.
+
+O que o bloco já mudou permanece mudado, e arquivos abertos continuam abertos. `ret`, `BREAK` e `CONTINUE` podem sair de `TRY` e de `CATCH`. Um `TRY` pode ficar dentro de outro, e um erro dentro de `CATCH` vai para o `TRY` de fora.
+
+`Error` só é um tipo depois de `CATCH`. Dois `CATCH` da mesma função podem usar o mesmo nome de variável, se um não estiver dentro do outro. Um programa que já usa `TRY`, `CATCH`, `THROW` ou `Error` como nome continua compilando.
+
 ## Verificações
 
 `ASSERT condition, "message";` interrompe o programa com código de saída 2 quando a condição é falsa. A mensagem é um literal de texto.

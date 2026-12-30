@@ -451,6 +451,56 @@ square, a shape: 16
 
 `CLASS`、`EXTENDS`、`PUBLIC`、`PROTECTED`、`PRIVATE`、`NEW`、`SUPER`、`::ECLASS` は大文字で記述します。属性には `Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`STRUCT`、`LIVE STRUCT`、クラス（後に宣言されるクラスを含む）に加え、`Vector`、`Matrix`、`Complex`、`BigInt`、`BigRat` などの科学計算用の型も使用できます。クラス型とインターフェース型の配列は 1 次元または 2 次元のローカル変数とパラメータで使用できますが、フィールドには使用できません。`CLASS`、`ECLASS`、`PUBLIC`、`NEW` は予約語です。仕様の詳細（原文）は [POO-01](../POO-01.md)、[POO-02](../POO-02.md)、[POO-03](../POO-03.md)、[POO-04](../POO-04.md)、[POO-05](../POO-05.md)、[POO-06](../POO-06.md)、[POO-07](../POO-07.md)、[POO-08](../POO-08.md)、[POO-09](../POO-09.md)、[POO-10](../POO-10.md)、[POO-11](../POO-11.md)、[POO-12](../POO-12.md)、[POO-13](../POO-13.md)、[POO-15-18](../POO-15-18.md) にあります。
 
+## エラー処理
+
+`TRY` はブロックを実行します。エラーが発生すると、ブロックの残りは実行されず、プログラムは `CATCH` に進みます。エラーがなければ `CATCH` は実行されません。
+
+```akdlang
+Int Fcc_SACAR(Int $VR_SALDO, Int $VR_VALOR) ::
+    IF $VR_VALOR > $VR_SALDO :: THROW "saldo insuficiente"; ::EIF
+    ret $VR_SALDO - $VR_VALOR;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "12x";
+    TRY ::
+        Int $VR_N = Int($VR_TEXTO);
+        Psh >> 100 / $VR_N \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_LINE >> " " >> $VR_E.$VR_CODE \L;
+    ::ECATCH
+
+    TRY ::
+        Psh >> Fcc_SACAR(50, 80) \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_MESSAGE \L;
+    ::ECATCH
+    ret 0;
+::EFcc
+```
+```output
+9 R039
+saldo insuficiente
+```
+
+| フィールド | 内容 |
+|---|---|
+| `$VR_E.$VR_MESSAGE` | 実行中のプログラムの言語で書かれたメッセージ |
+| `$VR_E.$VR_LINE` | エラーが発生したソースの行 |
+| `$VR_E.$VR_CODE` | [メッセージ](errors.md)の識別子。7 言語で共通。`THROW` では空 |
+
+`THROW` はプログラムのテキストからエラーを作成します。`TRY` の外でエラーまたは `THROW` が発生すると、プログラムは終了コード 2 で終了します。
+
+`TRY` は言語のエラーを捕捉します。対象は、`Int` のゼロ除算、`Int` のオーバーフロー、配列・`List`・`Matrix`・`Vector` の範囲外の添字、無効な変換または `Scn` 入力、`NULL` の使用、無効な配列サイズです。ブロック内で呼び出した関数のエラーも対象で、AKSOLVER、AKFLUX、AKOPT、AKODE、`Fcc_SORT` を経由した場合も同様です。
+
+**次のものは `TRY` の中でもプログラムを終了させます：** ライブラリのエラー（AKMATH、AKTRIX、AKFILE、AKDB など）、メモリ不足、メモリの上限、`ASSERT`、AKSOLVER が保護する関数でのアンダーフロー。
+
+ブロックがすでに変更した内容はそのまま残り、開いたファイルは開いたままです。`ret`、`BREAK`、`CONTINUE` で `TRY` と `CATCH` から抜けられます。`TRY` は入れ子にでき、`CATCH` の中のエラーは外側の `TRY` に渡されます。
+
+`Error` が型になるのは `CATCH` の後だけです。同じ関数の 2 つの `CATCH` は、一方が他方の中になければ同じ変数名を使えます。`TRY`、`CATCH`、`THROW`、`Error` をすでに名前として使っているプログラムも、そのままコンパイルできます。
+
 ## チェック
 
 `ASSERT condition, "message";` は、条件が偽の場合に終了コード 2 でプログラムを停止します。メッセージは文字列リテラルです。

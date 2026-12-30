@@ -18,6 +18,7 @@ A versão publicada é um pré-lançamento alpha. O projeto está em testes beta
 - Apenas Linux x86-64. O pacote foi testado no Ubuntu 24.04.
 - Execução em uma única thread. Não há garantia de tempo real.
 - Os programas compilados são estáticos, mas as bibliotecas que utilizam SQLite, HTTP, imagens, criptografia ou expressões regulares precisam dos pacotes do sistema.
+- `TRY` não captura erros das bibliotecas, falta de memória nem `ASSERT`: o programa termina com código 2. Não há `FINALLY`.
 
 **Tamanhos**
 

@@ -461,6 +461,56 @@ square, a shape: 16
 
 Class keywords are uppercase. Each attribute and method needs an explicit access modifier; constructors are public. Scientific fields can also use `Vector`, `Matrix`, `Complex`, `BigInt` and `BigRat`. Local arrays and parameters may contain class or interface references in one or two dimensions; arrays as fields are not supported. Ordinary methods and constructors are overloaded by argument count, not by different types at the same count. See [encapsulation](../POO-04.md), [interfaces](../POO-07.md), [arrays](../POO-08.md), [scientific fields](../POO-09.md), [static members](../POO-10.md), [type tests and casts](../POO-11.md), [method calls](../POO-12.md) and [metadata](../POO-13.md) for the detailed contracts (Portuguese).
 
+## Error handling
+
+`TRY` runs a block. If an error happens, the rest of the block does not run and the program continues in `CATCH`. Without an error, `CATCH` is skipped.
+
+```akdlang
+Int Fcc_SACAR(Int $VR_SALDO, Int $VR_VALOR) ::
+    IF $VR_VALOR > $VR_SALDO :: THROW "saldo insuficiente"; ::EIF
+    ret $VR_SALDO - $VR_VALOR;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "12x";
+    TRY ::
+        Int $VR_N = Int($VR_TEXTO);
+        Psh >> 100 / $VR_N \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_LINE >> " " >> $VR_E.$VR_CODE \L;
+    ::ECATCH
+
+    TRY ::
+        Psh >> Fcc_SACAR(50, 80) \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_MESSAGE \L;
+    ::ECATCH
+    ret 0;
+::EFcc
+```
+```output
+9 R039
+saldo insuficiente
+```
+
+| Field | Content |
+|---|---|
+| `$VR_E.$VR_MESSAGE` | The message, in the language of the running program |
+| `$VR_E.$VR_LINE` | The source line where the error happened |
+| `$VR_E.$VR_CODE` | The identifier of the [message](errors.md), the same in the seven languages. Empty for `THROW` |
+
+`THROW` creates an error with a text of the program. Outside `TRY`, an error or a `THROW` ends the program with exit code 2.
+
+`TRY` catches the errors of the language: `Int` division by zero, `Int` overflow, an index out of an array, `List`, `Matrix` or `Vector`, an invalid conversion or `Scn` input, use of `NULL` and an invalid array size. The error can also come from a function called in the block, even through AKSOLVER, AKFLUX, AKOPT, AKODE or `Fcc_SORT`.
+
+**These still end the program, even inside `TRY`:** errors of the libraries (such as AKMATH, AKTRIX, AKFILE and AKDB), lack of memory, memory limits, `ASSERT` and underflow in a function protected by AKSOLVER.
+
+What the block has already changed stays changed, and open files stay open. `ret`, `BREAK` and `CONTINUE` can leave `TRY` and `CATCH`. A `TRY` can be inside another one, and an error inside `CATCH` goes to the outer `TRY`.
+
+`Error` is a type only after `CATCH`. Two `CATCH` blocks of a function can use the same variable name, if one is not inside the other. A program that already uses `TRY`, `CATCH`, `THROW` or `Error` as a name still compiles.
+
 ## Checks
 
 `ASSERT condition, "message";` stops the program with exit code 2 when the condition is false. The message is a literal text.

@@ -106,7 +106,7 @@ auto Compiler::assignment(bool forInit,bool allowMultiple) -> void {
  }
 
 auto Compiler::loopBody(int next,int end,const string& close,bool* jumps) -> bool {
-  loops.push_back({next,end});
+  loops.push_back({next,end,false,tries.size()});
   bool returns=block(close);
   if(jumps)*jumps=loops.back().jumps;
   loops.pop_back();
@@ -118,6 +118,7 @@ auto Compiler::loopJump() -> void {
   if(loops.empty())err({"{0} fora de laco",{name}});
   ++p;need(";");
   loops.back().jumps=true;
+  leaveTries(loops.back().tries);
   a.jmp(name=="BREAK"?loops.back().end:loops.back().next);
  }
 
@@ -219,12 +220,12 @@ auto Compiler::switchBody() -> bool {
 
 auto Compiler::compound() -> bool {
   static const set<string> words={"IF","WHILE","FOR","DO","SWITCH"};
-  return word(words);
+  return word(words)||tryAhead();
  }
 
 auto Compiler::simple() -> bool {
   static const set<string> words={"Psh","Scn","ret","BREAK","CONTINUE","CONST","ASSERT"};
-  return word(words);
+  return word(words)||throwAhead();
  }
 
 // Parse unreachable statements too. WHILE and FOR may execute zero times.
@@ -272,6 +273,8 @@ auto Compiler::stmtImpl() -> bool {const Level level(*this);rejectDeclaration();
   if(take("SWITCH"))return switchBody();
   if(is("BREAK")||is("CONTINUE")){loopJump();return false;}
   if(take("ASSERT")){assertion();return false;}
+  if(tryAhead())return tryBlock();
+  if(throwAhead()){throwing();return true;}
   if(take("Psh")){need(">>");do{if(take("\\L"))textout("\n");else{Ty x=promoted(expr());if(x==H||x==N)err("Psh nao imprime File ou NULL");if(isList(x))err({"Psh nao imprime List: {0}",{tyName(x)}});if(isClass(x))classErr({"Psh nao imprime objeto de CLASS: {0}",{tyName(x)}});if(x>=ENUM)err({isOpaque(x)?"Psh nao imprime objeto de biblioteca: {0}":isLive(x)?"Psh nao imprime LIVE STRUCT: {0}":isStruct(x)?"Psh nao imprime STRUCT: {0}":"Psh nao imprime ENUM: {0}",{tyName(x)}});rdi();arg(6,x);rt(x==CHAR?AK_CHAR_PRINT:x>=C?AK_ADVPRINT:aggregate(x)?AK_MATPRINT:AK_PRINT);}}while(take(">>"));if(take("\\L"))textout("\n");need(";");return false;}
   if(take("Scn")){need("<<");do{thisSpelling();auto v=field(writable(varIdent()));const bool item=itemAhead(v);if(item){itemPlace(v);itemLoad(true);v.ty=lists[v.ty-LIST];if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");}
    bool cell=!item&&aggregate(v.ty)&&is("[");if(!item){v.ty=address(v);if(!numeric(v.ty)&&v.ty!=CHAR)err("Scn requer variavel numerica ou Char");
@@ -288,6 +291,7 @@ auto Compiler::stmtImpl() -> bool {const Level level(*this);rejectDeclaration();
     size_t pos=p;
     Ty x=expr();convert(x,retTy,pos,funcs.at(functionName).returnAt);need(";");if(isStruct(x))returnStruct(x);else getTag();
    }
+   leaveTries(0);
    a.emit({0xc9,0xc3});
    return true;
   }
@@ -319,5 +323,7 @@ auto Compiler::stmtImpl() -> bool {const Level level(*this);rejectDeclaration();
    classErrAt(at,{"objeto criado por NEW precisa ser guardado: {0}",{tyName(result)}});
   }
   rejectObjectWords();
+  if(is("CATCH"))err("CATCH apenas uma vez, depois de ::ETRY");
+  if(blockWord("FINALLY"))err({"{0} ainda nao e aceito nesta versao",{"FINALLY"}});
   err("instrucao nao suportada");
  }

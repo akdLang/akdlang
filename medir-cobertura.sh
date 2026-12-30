@@ -163,6 +163,24 @@ for shown in 'X\t20\t<nulo>' 'I\t20\t[2] {4, 3}' 'T\t20\t[2] {4, 3}' 'I\t20\t[2]
  grep -Fxq "$(printf 'VAR\t$VR_%b' "$shown")" qa-results/coverage/list-debug.events
 done
 grep -Fxq 'VAR	$VR_S	20	[2] {"a\"b\x0a", "01234567890123456789012345678901234567890123456789012345678901234567890123456789..."}' qa-results/coverage/list-debug.events
+# The debugger stops at CATCH, with the error.
+cat > "$tmp/try-debug.akdl" <<'EOF'
+Int Fcc_X() :: ret Int("x"); ::EFcc
+Int Fcc_MAIN() ::
+ TRY ::
+  Fcc_X();
+ ::ETRY
+ CATCH Error $VR_E ::
+  Psh >> 1;
+ ::ECATCH
+ ret 0;
+::EFcc
+EOF
+"$tmp/akdlangc-cov" --debug "$tmp/try-debug.akdl" -o "$tmp/try-debug" > qa-results/coverage/try-debug.log
+yes go | head -50 | "$tmp/try-debug" 3<&0 4>qa-results/coverage/try-debug.events
+for shown in 'MESSAGE\t3\t"texto Int invalido"' 'LINE\t0\t1' 'CODE\t3\t"R039"'; do
+ grep -Fxq "$(printf 'VAR\t$VR_E.$VR_%b' "$shown")" qa-results/coverage/try-debug.events
+done
 # A REF parameter shows the value of the argument, and a STRUCT its fields.
 cat > "$tmp/ref-debug.akdl" <<'EOF'
 STRUCT P :: Int $VR_X; Int $VR_Y; ::ESTRUCT

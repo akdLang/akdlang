@@ -13,6 +13,7 @@ uint64_t ak_interplin(uint64_t,uint64_t,uint64_t),ak_lagrange(uint64_t,uint64_t,
 Tagged ak_mat_tagged(uint64_t,uint64_t,uint64_t),ak_sci_tagged(uint64_t,uint64_t,uint64_t,uint64_t),ak_interplin_tagged(uint64_t,uint64_t,uint64_t),ak_lagrange_tagged(uint64_t,uint64_t,uint64_t);
 uint64_t ak_list_new(uint64_t,uintptr_t),ak_list_len(uint64_t),ak_list_copy(uint64_t,uintptr_t);
 void ak_list_add(uint64_t,uint64_t,uintptr_t),ak_list_sort(uint64_t,uint64_t,uint64_t);
+void ak_throw(uint64_t);
 uint64_t ak_live_new(const unsigned char*);void ak_live_null(const char*);
 uint64_t ak_object_new(const unsigned char*);void ak_object_null(const char*),ak_method_null(const char*);
 void ak_array_new(int64_t,int64_t,uintptr_t,uint64_t*,uint64_t);
@@ -71,6 +72,7 @@ static void lists(void){
  STOPS("memoria insuficiente",uint64_t l=ak_list_new(0,(uintptr_t)roots);roots[0]=l;fault(realloc,1,ENOMEM);ak_list_add(l,2,(uintptr_t)roots));
  STOPS("memoria insuficiente",LIST();fault(malloc,1,ENOMEM);ak_list_sort(l,0,0));
  STOPS("memoria insuficiente",LIST();fault(realloc,1,ENOMEM);ak_list_copy(l,(uintptr_t)roots));
+ STOPS("sem saldo",ak_throw(T("sem saldo")));
  STOPS("limite de memoria de List excedido",LIST();ak_memory_limit=80;ak_list_new(0,(uintptr_t)roots));
  STOPS("limite de memoria de List excedido",LIST();for(;;)ak_list_add(l,1,(uintptr_t)roots));
 #undef LIST

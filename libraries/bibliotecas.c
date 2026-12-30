@@ -64,6 +64,22 @@ static void*object_get(uint64_t h,int kind,const char*name){
  return o;
 }
 static void*memory(size_t n){void*p=malloc(n?n:1);if(!p)fail("memoria insuficiente");return p;}
+/* Memory of a library that calls functions of the program. If TRY catches an
+   error of one of them, the library does not continue, and library_undo gives
+   back what it borrowed. */
+typedef struct Borrowed { struct Borrowed*next; List*list; double data[]; } Borrowed;
+static Borrowed*borrowed;
+static void*borrow(size_t n){
+ Borrowed*b=memory(sizeof*b+n);
+ b->next=borrowed;b->list=NULL;borrowed=b;
+ return b->data;
+}
+static void give_back(void*p){
+ Borrowed**link=&borrowed;
+ while((void*)(*link)->data!=p)link=&(*link)->next;
+ Borrowed*b=*link;
+ *link=b->next;free(b);
+}
 
 // Text under construction, released by text_done.
 typedef struct { char*p; size_t n,cap; } Text;
@@ -159,6 +175,18 @@ __asm__(
  " leave\n ret\n");
 static int lib_mark; // some callback of the current library call returned a mark
 static int lib_tracked;
+static void library_undo(const Catch*c){
+ while(borrowed!=c->borrowed){
+  if(borrowed->list){borrowed->list->n=borrowed->list->busy;borrowed->list->busy=0;}
+  give_back(borrowed->data);
+ }
+ lib_tracked=c->tracked;lib_mark=c->mark;
+}
+void ak_try_enter(Catch*c){
+ c->outer=ak_catcher;c->scope=sample_scope;c->borrowed=borrowed;c->depth=flux_depth;
+ c->tracked=lib_tracked;c->mark=lib_mark;
+ ak_catcher=c;
+}
 static uint64_t lib_call(uint64_t function,const uint64_t*args,size_t count){
  uint64_t line=ak_line,mark=0;
  const char*source=ak_source;

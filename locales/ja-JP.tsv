@@ -838,3 +838,5 @@ C319	List には Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS�
 C320	{0} に余分なインデックスがあります
 C321	{0} の Fcc_SORT には比較関数が必要です: Int Fcc_X({1}, {1})
 C322	List には要素の型が必要です: List<Int>
+C323	TRY には ::ETRY の後に CATCH Error $VR_NAME :: が必要です
+C324	CATCH は ::ETRY の後に 1 回だけ使用できます

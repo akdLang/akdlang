@@ -51,7 +51,8 @@ for pid in $a $b $c $d; do wait "$pid" || status=1; done
   python3 "$root/qa/inheritance.py" "$dir/inheritance"
   python3 "$root/qa/polymorphism.py" "$dir/polymorphism"
   python3 "$root/qa/listas.py" "$dir/listas"
-  for source in "$root"/examples/*.akdl "$root"/examples/libraries/*.akdl "$root"/examples/oop/*.akdl "$root"/examples/collections/*.akdl "$dir"/classes/*.akdl "$dir"/objects/*.akdl "$dir"/methods/*.akdl "$dir"/inheritance/*.akdl "$dir"/polymorphism/*.akdl "$dir"/listas/*.akdl; do set -- "$@" "o:$source"; done
+  python3 "$root/qa/erros.py" "$dir/erros"
+  for source in "$root"/examples/*.akdl "$root"/examples/libraries/*.akdl "$root"/examples/oop/*.akdl "$root"/examples/collections/*.akdl "$root"/examples/errors/*.akdl "$dir"/classes/*.akdl "$dir"/objects/*.akdl "$dir"/methods/*.akdl "$dir"/inheritance/*.akdl "$dir"/polymorphism/*.akdl "$dir"/listas/*.akdl "$dir"/erros/*.akdl; do set -- "$@" "o:$source"; done
   for language in C de-DE ja-JP; do
     for words in --help --libs --version '--lang xx' --nada 'config set language pt-BR' 'config set language xx' 'config get language' 'config reset language' "exec $root/examples/primos.akdl" "--check-all $dir/fontes/0001/case.akdl" "$root/examples/libraries/"nada.akdl; do
       if [ $language != C ]; then words="--lang $language $words"; fi
