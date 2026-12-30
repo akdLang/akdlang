@@ -33,4 +33,4 @@ Int Fcc_MAIN() ::
 
 相关函数：`Fcc_LOG2`（底数为 2）、`Fcc_LOGBASE`（指定底数）和 `Fcc_LOG1P`（1 + x 的自然对数，适用于接近零的 x）。
 
-[🇨🇳 简体中文](README.md) · [AKMATH — API reference](../en/libraries.md#akmath) · [AKMATH — current technical contract (Português)](../libraries/AKMATH.md)
+[🇨🇳 简体中文](README.md) · [AKMATH — API 参考](libraries.md#akmath) · [AKMATH — 详细技术规范](libraries/AKMATH.md)

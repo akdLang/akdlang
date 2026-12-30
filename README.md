@@ -3,9 +3,11 @@
 <h1 align="center">akdLang Standard Edition</h1>
 <p align="center"><strong>Academic Knowledge Development Language</strong><br>SE · Native compiler · Linux x86-64</p>
 
+[🇺🇸 English](docs/en/README.md) · [🇧🇷 Português (Brasil)](docs/pt-BR/README.md) · [🇪🇸 Español](docs/es-ES/README.md) · [🇫🇷 Français](docs/fr-FR/README.md) · [🇩🇪 Deutsch](docs/de-DE/README.md) · [🇯🇵 日本語](docs/ja-JP/README.md) · [🇨🇳 简体中文](docs/zh-CN/README.md)
+
 [Documentation (English)](docs/en/README.md) · [Quick start](#quick-start) · [Libraries](docs/en/libraries.md) · [Applications](applications/README.md) · [Quality](QA.md)
 
-[Documentation languages](docs/en/README.md) · [Ecosystem roadmap](docs/ECOSYSTEM.md)
+[Ecosystem roadmap](docs/ECOSYSTEM.md)
 
 ## About
 
@@ -13,7 +15,7 @@ akdLang is a statically typed language supporting procedural and object-oriented
 
 - **31 standard libraries, 700 functions:** numerical methods, exact arithmetic, matrices, statistics, physics, signals, images, files, databases, networks and software testing.
 - **Language features:** functions, modules, callbacks, `REF`, `STRUCT`, `LIVE STRUCT` and automatic memory management.
-- **Developer tools:** [VS Code extension and debugger](extension/README.md), command-line diagnostics and [AKQUALY](docs/libraries/AKQUALY.md) for native tests and JSON/JUnit reports.
+- **Developer tools:** [VS Code extension and debugger](extension/README.md), command-line diagnostics and [AKQUALY](docs/en/libraries/AKQUALY.md) for native tests and JSON/JUnit reports.
 - **Diagnostics in seven languages:** English, Português, Español, Français, Deutsch, 日本語 and 简体中文. The programming syntax is the same in all seven.
 
 ## Release status
@@ -71,7 +73,7 @@ Expected output: `1.414214`. For installation with a Debian package, see the [in
 | Area | Start here |
 |---|---|
 | Getting started | [First steps](docs/en/first-steps.md) · [Language reference](docs/en/language.md) |
-| Standard libraries | [API reference](docs/en/libraries.md) · [Detailed contracts (PT)](docs/libraries/README.md) |
+| Standard libraries | [API reference](docs/en/libraries.md) · [Detailed library contracts](docs/en/libraries/README.md) |
 | Practical projects | [Examples](examples/README.md) · [Nine complete applications](applications/README.md) |
 | Development tools | [CLI](docs/en/cli.md) · [Debugging](docs/en/debugging.md) · [Diagnostics](docs/en/errors.md) |
 | Quality | [Test guide and historical reports](QA.md) · [Contributing](CONTRIBUTING.md) |

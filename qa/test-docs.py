@@ -66,6 +66,19 @@ check('fenced example parser regression',
 fences = r'(?m)^```[^\n]*\n[\s\S]*?^```[ \t]*$'
 LANGUAGE_LABELS = ('🇺🇸 English', '🇧🇷 Português (Brasil)', '🇪🇸 Español',
                    '🇫🇷 Français', '🇩🇪 Deutsch', '🇯🇵 日本語', '🇨🇳 简体中文')
+# The seven locale entry points must be visible on the repository landing page.
+root_selector = ' · '.join(f'[{label}](docs/{locale}/README.md)'
+                           for locale, label in zip(LOCALES, LANGUAGE_LABELS))
+root_intro = (ROOT/'README.md').read_text().split('\n## About', 1)[0]
+check('landing page seven-language selector',
+      root_selector in root_intro.splitlines()
+      and all((ROOT/'docs'/locale/'README.md').is_file() for locale in LOCALES))
+for locale in LOCALES:
+    pilot = (ROOT/'docs'/locale/'akmath-logarithms.md').read_text()
+    localized_contract = '../libraries/AKMATH.md' if locale == 'pt-BR' else 'libraries/AKMATH.md'
+    check(f'{locale} logarithms local links',
+          '](libraries.md#akmath)' in pilot and f']({localized_contract})' in pilot
+          and (ROOT/'docs'/locale/localized_contract).is_file())
 for filename in MANUAL:
     english = ROOT/'docs/en'/filename
     canonical_fences = re.findall(fences, english.read_text())
