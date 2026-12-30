@@ -133,6 +133,36 @@ for directory in ('examples', 'applications', 'extension'):
             if not target.exists() or anchor and anchor not in anchors(target):
                 bad.append(link)
         check(f'{locale}/{directory} public page links', not bad, ', '.join(bad))
+# Shared public release and ecosystem documents preserve commands and structure.
+for stem in ('RELEASE-1.0.0-alpha.2', 'ECOSYSTEM'):
+    filenames = (f'{stem}.md',) + tuple(f'{stem}.{locale}.md' for locale in LOCALES[1:])
+    selector = ' · '.join(f'[{label}]({filename})'
+                          for filename, label in zip(filenames, LANGUAGE_LABELS))
+    canonical = (ROOT/'docs'/filenames[0]).read_text()
+    for locale, filename, root_filename in zip(LOCALES, filenames, root_pages):
+        page = ROOT/'docs'/filename
+        text = page.read_text()
+        check(f'{locale}/{stem} public page parity',
+              selector in text.splitlines()
+              and re.findall(fences, text) == re.findall(fences, canonical)
+              and re.findall(r'\x60([^\x60\n]+)\x60', text) == re.findall(r'\x60([^\x60\n]+)\x60', canonical)
+              and len(re.findall(r'^## .+$', text, re.M)) == len(re.findall(r'^## .+$', canonical, re.M))
+              and len(re.findall(r'^\|.*\|$', text, re.M)) == len(re.findall(r'^\|.*\|$', canonical, re.M)))
+        manual = (ROOT/'docs'/locale/'README.md').read_text()
+        root = (ROOT/root_filename).read_text()
+        check(f'{locale}/{stem} public page local navigation',
+              f'](../{filename})' in manual
+              and (stem != 'ECOSYSTEM' or f'](docs/{filename})' in root))
+        bad = []
+        for link in re.findall(r'\]\(([^)#\s]*(?:#[^)]*)?)\)',
+                               re.sub(r'(?s)\x60\x60\x60.*?\x60\x60\x60|\x60[^\x60\n]*\x60', '', text)):
+            file, _, anchor = link.partition('#')
+            if '://' in link:
+                continue
+            target = (page.parent/file).resolve() if file else page
+            if not target.exists() or anchor and anchor not in anchors(target):
+                bad.append(link)
+        check(f'{locale}/{stem} public page links', not bad, ', '.join(bad))
 for locale in LOCALES:
     landing = (ROOT/'docs'/locale/'README.md').read_text()
     local_contract = '../libraries/README.md' if locale == 'pt-BR' else 'libraries/README.md'
