@@ -5,7 +5,7 @@ Conversion d’unités avec vérification des dimensions.
 - Une unité est un produit de symboles avec des puissances entières : `kg*m/s^2`, `km/h`, `m^-1`.
 - `m/s/s` équivaut à `m/s^2` : chaque barre ne divise que par le symbole suivant.
 - Les préfixes du SI, de `y` à `Y`, s’appliquent aux unités du SI. Un symbole exact a priorité sur un préfixe : `min` est la minute, et `cd` la candela.
-- `degC` et `degF` ont leur propre origine et ne peuvent être utilisés seuls qu’en tant qu’unités. Pour les différences de température, utilisez `K` ou `degR`.
+- `degC` et `degF` ont leur propre origine et ne peuvent être combinés avec d’autres unités. Pour les différences de température, utilisez `K` ou `degR`.
 - Le radian et le tour sont sans dimension ; `rad/s` et `Hz` sont donc compatibles. Vérifiez le sens physique.
 - `kn` désigne le nœud. Les facteurs sont les facteurs exacts du SI, du CODATA 2022 et de l’IAU.
 

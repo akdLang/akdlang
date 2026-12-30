@@ -11,7 +11,7 @@ Minima et maxima des fonctions du programme.
 | `GRADMINWITH` | BFGS avec gradient du programme | Fonction lisse, précision accrue |
 
 - La fonction est passée par son nom, comme `Fcc_CUSTO`, ou par un paramètre FBACK.
-- Elles trouvent toutes un minimum **local**. Dans un intervalle qui en compte plusieurs, le résultat peut être n’importe lequel d’entre eux.
+- Ces méthodes trouvent un extremum **local**, minimum ou maximum selon la fonction appelée. Dans un intervalle qui en compte plusieurs, le résultat peut être n’importe lequel d’entre eux.
 - **Vérifiez `OPTCONVERGED` après chaque recherche.** Si cette valeur est fausse, le résultat est le meilleur point trouvé, et `OPTSTATUS` indique pourquoi la recherche s’est arrêtée.
 - Dans `GRADMIN`, la tolérance porte sur le gradient. Le gradient numérique permet rarement d’atteindre moins de 1e-7.
 

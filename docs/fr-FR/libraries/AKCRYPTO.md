@@ -1,6 +1,6 @@
 # AKCRYPTO
 
-Empreintes, authentification, dérivation de clés et chiffrement par libcrypto d’OpenSSL 3. Aucune primitive n’a été réimplémentée ici.
+Empreintes cryptographiques, authentification, dérivation de clés et chiffrement via libcrypto d’OpenSSL 3. Aucune primitive n’a été réimplémentée ici.
 
 - Les clés, les sels et les résultats sont des textes hexadécimaux. Le contenu est Str.
 - `RANDOMHEX` utilise le générateur d’OpenSSL et convient aux clés et sels.

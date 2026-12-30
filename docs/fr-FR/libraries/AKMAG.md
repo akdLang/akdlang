@@ -6,7 +6,7 @@ Entiers et fractions exacts jusqu’à 16384 bits grâce à GMP. Consultez égal
 
 ## Limite de taille
 
-Un BigInt contient jusqu’à 16384 bits, soit au maximum 4933 chiffres. Un résultat plus grand arrête le programme avec le diagnostic `limite de precisao AKMAG excedido` (exemple du message portugais). Les fonctions de théorie des nombres et de combinatoire vérifient la taille avant le calcul ou, lorsque le résultat est un produit de nombreux facteurs, à chaque facteur. Ainsi, un argument énorme ne consomme pas de mémoire inutilement : `Fcc_BIGPERMUTATION(9223372036854775807, 9223372036854775807)` s’arrête en environ une milliseconde (mesure du contrat d’origine).
+Un BigInt représente un entier sur au plus 16384 bits, soit au maximum 4933 chiffres. Un résultat plus grand arrête le programme avec le diagnostic `limite de precisao AKMAG excedido` (exemple du message portugais). Les fonctions de théorie des nombres et de combinatoire vérifient la taille avant le calcul ou, lorsque le résultat est un produit de nombreux facteurs, à chaque facteur. Ainsi, un argument énorme n’entraîne pas une consommation de mémoire excessive : `Fcc_BIGPERMUTATION(9223372036854775807, 9223372036854775807)` s’arrête en environ une milliseconde (mesure du contrat d’origine).
 
 Les dix fonctions à partir de `BIGFIBONACCI` ne réservent pas leur nom. Un programme qui possède déjà une fonction `Fcc_BIGSQRT` continue d’utiliser la sienne.
 
@@ -22,7 +22,7 @@ Un argument hors du domaine arrête le programme avec une erreur.
 | `Fcc_BIGLCM` | Tous | Signe ignoré. Avec zéro, le résultat vaut 0 |
 | `Fcc_BIGSQRT` | N à partir de 0 | Arrondit vers le bas : la racine de 10 vaut 3 |
 | `Fcc_BIGMODPOW` | Exposant à partir de 0 et module strictement positif | Base négative acceptée. Le module 1 donne 0. La base 0 avec l’exposant 0 donne 1 |
-| `Fcc_BIGMODINV` | Module supérieur à 1, sans facteur commun avec N | N négatif accepté |
+| `Fcc_BIGMODINV` | Module supérieur à 1, premier avec N | N négatif accepté |
 | `Fcc_BIGISPRIME` | Tous | Les nombres négatifs, 0 et 1 donnent 0 |
 | `Fcc_BIGNEXTPRIME` | Tous | Pour N inférieur à 2, le résultat vaut 2 |
 

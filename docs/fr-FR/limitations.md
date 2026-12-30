@@ -16,7 +16,7 @@ La version publiée est une préversion alpha. Le projet est en phase de test b�
 **Plateforme**
 
 - Linux x86-64 uniquement. Le paquet a été testé sur Ubuntu 24.04.
-- Un seul fil d’exécution. Aucune garantie de fonctionnement en temps réel.
+- Un seul fil d’exécution. Aucune garantie de temps réel.
 - Les programmes compilés sont statiques, mais les bibliothèques qui utilisent SQLite, HTTP, les images, la cryptographie ou les expressions régulières nécessitent les paquets du système.
 
 **Tailles**

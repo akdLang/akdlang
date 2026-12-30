@@ -7,7 +7,7 @@ Astronomie et mécanique orbitale. Réutilise AKGEOMATH et la constante G d’AK
 **Hypothèses et limites**
 
 - Deux corps, sans perturbations, sans traînée ni pression de radiation.
-- **Orbites elliptiques uniquement**, avec une excentricité comprise entre 0 et 1 exclu. `VISVIVA` accepte aussi les hyperboles, avec un demi-grand axe négatif.
+- **Orbites elliptiques uniquement**, avec une excentricité comprise entre 0 inclus et 1 exclu. `VISVIVA` accepte aussi les hyperboles, avec un demi-grand axe négatif.
 - Les coordonnées sont équatoriales J2000. **Aucune précession, nutation ni aberration** n’est prise en compte, ce qui représente environ 50 secondes d’arc par an à partir de 2000.
 - Le temps sidéral est le temps sidéral moyen de Greenwich (IAU 1982), avec UTC au lieu de UT1. L’écart atteint au plus 0,9 s.
 - Les coordonnées horizontales ne tiennent pas compte de la réfraction. L’azimut va du nord vers l’est.
@@ -15,7 +15,7 @@ Astronomie et mécanique orbitale. Réutilise AKGEOMATH et la constante G d’AK
 - `HOHMANN` suppose des orbites circulaires dans le même plan. `ROCHE` est la limite du satellite rigide.
 - `REDSHIFTSPEED` utilise l’effet Doppler relativiste, sans expansion de l’espace.
 
-**Éléments orbitaux.** `[a, e, i, nodo, argumento do periastro, anomalia verdadeira]` : demi-grand axe, excentricité, inclinaison, nœud, argument du périastre et anomalie vraie. Sans inclinaison, le nœud vaut 0. En orbite circulaire, l’argument vaut 0.
+**Éléments orbitaux.** `[a, e, i, nodo, argumento do periastro, anomalia verdadeira]` : demi-grand axe, excentricité, inclinaison, nœud, argument du périastre et anomalie vraie. Sans inclinaison, le nœud est fixé à 0. En orbite circulaire, l’argument vaut 0.
 
 Ne pas utiliser pour la navigation, le lancement ou la prévision du rapprochement d’objets.
 

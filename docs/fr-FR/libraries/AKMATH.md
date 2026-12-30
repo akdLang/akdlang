@@ -28,14 +28,14 @@ Une fonction renvoyant Double n’arrête pas le programme à cause de la valeur
 |---|---|---|
 | `Fcc_CBRT` | Jamais, sauf si elle reçoit NaN | Accepte les négatifs : -8 donne -2 |
 | `Fcc_NROOT` | Ordre inférieur à 1, ou valeur négative avec un ordre pair | Un ordre impair accepte les négatifs : la racine cinquième de -32 est -2 |
-| `Fcc_LOG2` | Valeur négative | Zéro donne -l’infini, comme dans `Fcc_LN` |
-| `Fcc_LOGBASE` | Valeur négative, ou base inférieure ou égale à 0, égale à 1 ou infinie | Zéro donne -l’infini avec une base supérieure à 1 et +l’infini avec une base inférieure à 1 |
-| `Fcc_LOG1P` | Valeur inférieure à -1 | -1 donne -l’infini |
+| `Fcc_LOG2` | Valeur négative | Zéro donne −∞, comme dans `Fcc_LN` |
+| `Fcc_LOGBASE` | Valeur négative, ou base inférieure ou égale à 0, égale à 1 ou infinie | Zéro donne −∞ avec une base supérieure à 1 et +∞ avec une base inférieure à 1 |
+| `Fcc_LOG1P` | Valeur inférieure à -1 | -1 donne −∞ |
 | `Fcc_FRAC` | Valeur infinie | Conserve le signe : -2.75 donne -0.75 |
 | `Fcc_HYPOT` | Un côté vaut NaN et l’autre n’est pas infini | Un côté infini donne l’infini |
 | `Fcc_SINH`, `Fcc_COSH`, `Fcc_EXPM1` | Jamais, sauf si elles reçoivent NaN | L’infini lorsque le résultat n’est pas représentable en Double |
 | `Fcc_ACOSH` | Valeur inférieure à 1 | 1 donne 0 |
-| `Fcc_ATANH` | Valeur hors de l’intervalle de -1 à 1 | -1 et 1 donnent respectivement -l’infini et +l’infini |
+| `Fcc_ATANH` | Valeur hors de l’intervalle de -1 à 1 | -1 et 1 donnent respectivement −∞ et +∞ |
 | `Fcc_HARMONIC` | N négatif | 0 donne 0 |
 
 **Précision :** près de zéro, préférez `Fcc_LOG1P(X)` à `Fcc_LN(1+X)`, `Fcc_EXPM1(X)` à `Fcc_EXP(X)-1` et les fonctions hyperboliques aux formules utilisant `Fcc_EXP`. Ces dernières perdent des chiffres par annulation numérique. Les tests vérifient les fonctions avec une tolérance relative de 1e-15 par rapport à des valeurs calculées à 60 chiffres.
@@ -115,18 +115,18 @@ Elles suivent la règle des fonctions renvoyant Double : NaN hors du domaine, in
 
 | Fonction | NaN lorsque | Aux limites |
 |---|---|---|
-| `Fcc_GAMMA` | Zéro, entier négatif ou -l’infini | À partir de 171,63, donne l’infini. Utilisez `Fcc_LGAMMA` |
+| `Fcc_GAMMA` | Zéro, entier négatif ou −∞ | À partir de 171,63, donne l’infini. Utilisez `Fcc_LGAMMA` |
 | `Fcc_LGAMMA` | Jamais, sauf si elle reçoit NaN | Zéro, entier négatif et infini donnent l’infini. Le signe de Gamma est perdu |
 | `Fcc_BETA` | Un argument négatif, ou zéro avec l’infini | Zéro donne l’infini et l’infini donne 0 |
 | `Fcc_ERF`, `Fcc_ERFC` | Jamais, sauf si elles reçoivent NaN | `Fcc_ERFC` donne 0 à partir de 27,3 |
 | `Fcc_BESSELJ` | Ordre négatif ou supérieur à 1000000 | X négatif accepté. L’infini donne 0 |
-| `Fcc_BESSELY` | Même ordre, ou X négatif | Zéro donne -l’infini. L’infini donne 0 |
+| `Fcc_BESSELY` | Même ordre, ou X négatif | Zéro donne −∞. L’infini donne 0 |
 | `Fcc_ZETA` | X inférieur à 1 | 1 donne l’infini et l’infini donne 1 |
 | `Fcc_LAMBERTW` | X inférieur à -1/e | -1/e donne -1 |
 
 Le Double le plus proche de -1/e est légèrement inférieur à la valeur exacte. `Fcc_LAMBERTW` accepte ce Double comme -1/e, afin que `Fcc_LAMBERTW(-1.0/Fcc_EXP(1.0))` donne -1.
 
-**Précision :** pour X grand, préférez `Fcc_ERFC(X)` à `1-Fcc_ERF(X)`, et `Fcc_BETA(X, Y)` à la formule avec `Fcc_GAMMA`, qui n’est pas représentable en Double, ou avec `Fcc_LGAMMA`, qui perd des chiffres. Le calcul utilise une précision étendue et l’erreur est de l’ordre d’une unité du dernier chiffre. Les exceptions sont `Fcc_BESSELJ` et `Fcc_BESSELY` très proches d’un zéro : l’erreur relative augmente alors, mais l’erreur absolue reste inférieure à 1e-16 pour des résultats allant jusqu’à 1.
+**Précision :** pour X grand, préférez `Fcc_ERFC(X)` à `1-Fcc_ERF(X)`, et `Fcc_BETA(X, Y)` à la formule avec `Fcc_GAMMA`, qui n’est pas représentable en Double, ou avec `Fcc_LGAMMA`, qui perd des chiffres. Le calcul utilise une précision étendue et l’erreur est de l’ordre d’une unité à la dernière place représentée. Les exceptions sont `Fcc_BESSELJ` et `Fcc_BESSELY` très proches d’un zéro : l’erreur relative augmente alors, mais l’erreur absolue reste inférieure à 1e-16 pour des résultats allant jusqu’à 1.
 
 **Temps :** pour `Fcc_BESSELJ` et `Fcc_BESSELY`, le temps croît avec l’ordre. À l’ordre 1000000, un appel dure quelques millisecondes.
 

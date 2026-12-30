@@ -2,7 +2,7 @@
 
 Dates, heures et durées.
 
-- Un instant est un Int : nombre de secondes écoulées depuis 1970-01-01 en UTC, sans secondes intercalaires. Le calendrier est grégorien, de l’an 1 à 9999.
+- Un instant est un Int : nombre de secondes depuis le 1er janvier 1970 en UTC, sans secondes intercalaires. Le calendrier est grégorien, de l’an 1 à 9999.
 - `DATEUTC` est indépendant de la machine. `DATELOCAL` utilise le fuseau horaire du système (`TZ`).
 - `TIMEFORMAT` accepte `%Y %m %d %H %M %S %j %w %z`. `TIMEPARSE` accepte les mêmes sauf `%j` et `%w`, et exige l’année, le mois et le jour.
 - `ADDMONTHS` conserve le jour ou utilise le dernier du mois : le 31 janvier plus un mois donne le 28 ou le 29 février.
