@@ -75,7 +75,7 @@ Int Fcc_MAIN() ::
 5.00
 ```
 
-`Psh` muestra un `Double` con todos los dígitos necesarios para volver a leerlo con exactitud. Utilice `Fcc_FMTFIXED` para elegir las posiciones decimales.
+`Psh` muestra un `Double` con todos los dígitos necesarios para recuperar exactamente su valor original. Utilice `Fcc_FMTFIXED` para elegir las posiciones decimales.
 
 ## Vectores y matrices
 

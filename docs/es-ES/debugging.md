@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/debugging.md) · [🇧🇷 Português (Brasil)](../pt-BR/debugging.md) · [🇪🇸 Español](../es-ES/debugging.md) · [🇫🇷 Français](../fr-FR/debugging.md) · [🇩🇪 Deutsch](../de-DE/debugging.md) · [🇯🇵 日本語](../ja-JP/debugging.md) · [🇨🇳 简体中文](../zh-CN/debugging.md)
 
-Instale el VSIX correspondiente a su compilador; para el candidato alpha.2, obténgalo junto con el paquete Debian desde la [guía de instalación](install.md). También se puede compilar con `extension/empacotar.sh`:
+Instale el VSIX correspondiente a su compilador; para el candidato alpha.2, obténgalo junto con el paquete Debian desde la [guía de instalación](install.md). También puede generar el VSIX mediante `extension/empacotar.sh`:
 
 ```bash
 code --install-extension akdlang-0.9.102.vsix
@@ -10,7 +10,7 @@ code --install-extension akdlang-0.9.102.vsix
 
 La extensión alpha.1 (`0.9.101`) es anterior. Vuelva a instalar el VSIX correspondiente después de actualizar el compilador y ejecute **Developer: Reload Window** en VS Code.
 
-La extensión busca el binario compatible del compilador `akdlangc` en `PATH`. Para utilizar el compilador que acaba de compilar en la raíz del repositorio, configure `akdlang.compilerPath` en el archivo `.vscode/settings.json` del espacio de trabajo:
+La extensión busca el binario compatible del compilador `akdlangc` en `PATH`. Para utilizar el compilador recién generado en la raíz del repositorio, configure `akdlang.compilerPath` en el archivo `.vscode/settings.json` del espacio de trabajo:
 
 ```json
 {

@@ -2,13 +2,13 @@
 
 [🇺🇸 English](../en/README.md) · [🇧🇷 Português (Brasil)](../pt-BR/README.md) · [🇪🇸 Español](../es-ES/README.md) · [🇫🇷 Français](../fr-FR/README.md) · [🇩🇪 Deutsch](../de-DE/README.md) · [🇯🇵 日本語](../ja-JP/README.md) · [🇨🇳 简体中文](../zh-CN/README.md)
 
-El inglés es el idioma de referencia del manual. Esta edición española presenta las guías del usuario y las referencias del catálogo; los registros técnicos enlazados y los contratos detallados aún pueden estar en otro idioma. Está pendiente la revisión por hablantes nativos.
+El inglés es el idioma de referencia del manual. Esta edición española presenta las guías del usuario y las referencias del catálogo; los registros técnicos externos al manual todavía pueden estar en otro idioma. Está pendiente la revisión por hablantes nativos.
 
 **Academic Knowledge Development Language (SE)** para Linux x86-64. La versión actual del código fuente es `1.0.0-alpha.2`; el proyecto está en pruebas beta tras la congelación de funcionalidades y no se ha publicado ningún paquete beta. Utilice el comando `akdlang` y archivos fuente `.akdl` para esta revisión. El inglés es el idioma de referencia del manual del usuario. Los [registros técnicos](../README.md) están principalmente en portugués.
 
 ## Empezar a programar
 
-[Clases y funciones de retorno de llamada de instancia](objects.md)
+[Clases y callbacks de instancia](objects.md)
 
 - [Instalación](install.md): paquete candidato probado, compilación desde el código fuente y verificación en una máquina limpia.
 - [Notas de la versión candidata alpha.2](../RELEASE-1.0.0-alpha.2.md) (documento original).

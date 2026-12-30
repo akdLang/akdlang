@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/install.md) · [🇧🇷 Português (Brasil)](../pt-BR/install.md) · [🇪🇸 Español](../es-ES/install.md) · [🇫🇷 Français](../fr-FR/install.md) · [🇩🇪 Deutsch](../de-DE/install.md) · [🇯🇵 日本語](../ja-JP/install.md) · [🇨🇳 简体中文](../zh-CN/install.md)
 
-akdLang Standard Edition es un compilador nativo para Linux x86-64. El paquete Debian se ha probado en Ubuntu 24.04 LTS (amd64). No necesita un compilador C/C++ ni una copia del repositorio de desarrollo para utilizar el paquete.
+akdLang Standard Edition es un compilador nativo para Linux x86-64. El paquete Debian se ha probado en Ubuntu 24.04 LTS (amd64). No necesita un compilador C/C++ ni una copia local del repositorio de desarrollo para utilizar el paquete.
 
 ## Elija su versión
 
@@ -28,9 +28,9 @@ sudo apt update
 sudo apt install ./akdlang_1.0.0-alpha.2_amd64.deb
 ```
 
-La arquitectura debe ser `x86_64` y ambas sumas de comprobación deben indicar OK antes de instalar. Si compiló el paquete localmente, utilice el nombre de archivo de `dist/` (con `~alpha.2` en lugar de `-alpha.2`) y compruebe el manifiesto generado.
+La arquitectura debe ser `x86_64` y ambas sumas de comprobación deben indicar OK antes de instalar. Si ha compilado el paquete localmente, utilice el nombre de archivo de `dist/` (con `~alpha.2` en lugar de `-alpha.2`) y compruebe el manifiesto generado.
 
-El instalador solicita en inglés el idioma de los diagnósticos; el inglés está seleccionado de forma predeterminada. Una instalación desatendida también utiliza el inglés:
+El instalador solicita que elija el idioma de los diagnósticos mediante un mensaje en inglés; el inglés está seleccionado de forma predeterminada. Una instalación desatendida también utiliza el inglés:
 
 ```bash
 sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0-alpha.2_amd64.deb
@@ -107,7 +107,7 @@ Consulte la [depuración y configuración del editor](debugging.md).
 
 ## Dependencias
 
-SQLite viene con el paquete. Las bibliotecas de HTTP, imágenes, criptografía y expresiones regulares son paquetes recomendados, que `apt` instala de forma predeterminada. Los clientes de otras bases de datos son solo sugeridos: instale el que utilice. **No se instala ningún servidor de bases de datos.**
+SQLite viene con el paquete. Las bibliotecas de HTTP, imágenes, criptografía y expresiones regulares son paquetes recomendados, que `apt` instala de forma predeterminada. Los clientes de otras bases de datos son paquetes sugeridos, no obligatorios: instale el que utilice. **No se instala ningún servidor de bases de datos.**
 
 | Biblioteca | Necesita |
 |---|---|
@@ -131,7 +131,7 @@ cd akdlang
 ./akdlang --version
 ```
 
-Esto escribe `akdlangc` en la misma carpeta. Ejecute programas con `./akdlang exec program.akdl`. Vuelva a compilar después de incorporar cambios; puede que un compilador que ya esté en `PATH` o en la copia del repositorio sea anterior al código fuente.
+Esto escribe `akdlangc` en la misma carpeta. Ejecute programas con `./akdlang exec program.akdl`. Vuelva a compilar después de incorporar cambios al repositorio; puede que un compilador que ya esté en `PATH` o en la copia del repositorio sea anterior al código fuente.
 
 Para compilar e instalar el paquete Debian propiamente dicho:
 

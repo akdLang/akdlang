@@ -25,7 +25,7 @@ Los comentarios son `// to the end of the line` y `/* in a block */`. Los bloque
 
 Literales: `42`, `0xFF`, `0b1010`, `3.14`, `1.2e-3`, `"text"`, `'c'`, `TRUE`, `FALSE`, `NULL`, `PI` y `E`. En los textos, utilice `\n`, `\t`, `\"` y `\\`; `\L` después de `Psh` termina la línea.
 
-Convierta utilizando el nombre del tipo: `Int(3.0)`, `Double("2.5")`, `Str(7)`, `Byte(255)`. Una conversión que no cabe detiene el programa. **Al almacenar un `Double` en un `Int`, se descarta la parte decimal sin advertencia**: `Int $VR_X = 2.7;` almacena 2.
+Convierta utilizando el nombre del tipo: `Int(3.0)`, `Double("2.5")`, `Str(7)`, `Byte(255)`. Una conversión cuyo resultado queda fuera de rango detiene el programa. **Al almacenar un `Double` en un `Int`, se descarta la parte decimal sin advertencia**: `Int $VR_X = 2.7;` almacena 2.
 
 `CONST` da un nombre a un literal, dentro de una función. `DEFINITION` da otro nombre a un tipo.
 
@@ -231,7 +231,7 @@ Int Fcc_MAIN() ::
 
 ## Clases
 
-Esta versión admite clases, atributos y métodos con acceso explícito `PUBLIC`, `PROTECTED` o `PRIVATE`, constructores públicos, herencia simple, interfaces (`INTF` y `IMPL`), métodos virtuales sobrescritos y objetos creados con `NEW`. También admite arrays locales y parámetros de clase o interfaz, de una o dos dimensiones (no campos de array). Consulte [clases y funciones de retorno de llamada de instancia](objects.md).
+Esta versión admite clases, atributos y métodos con acceso explícito `PUBLIC`, `PROTECTED` o `PRIVATE`, constructores públicos, herencia simple, interfaces (`INTF` y `IMPL`), métodos virtuales sobrescritos y objetos creados con `NEW`. También admite arrays locales y parámetros de clase o interfaz, de una o dos dimensiones (no campos de array). Consulte [clases y callbacks de instancia](objects.md).
 
 ```akdlang
 CLASS Person ::
@@ -336,8 +336,8 @@ Ana Physics
 ```
 
 - **Base.** Una clase tiene una base, declarada antes que ella, en el mismo archivo o en uno que importe. La base puede tener su propia base.
-- **Nombres.** Una clase derivada no puede repetir el nombre de un atributo heredado, ni el de un método sin `VIRT` o `ABSTRACT`.
-- **Compatibilidad.** Se admite un objeto de la clase derivada donde se espera uno de un antepasado, sin copia. Se rechaza lo contrario, y `REF` requiere la misma clase.
+- **Nombres.** Una clase derivada no puede volver a declarar un atributo heredado ni sobrescribir un método que no esté marcado como `VIRT` o `ABSTRACT`.
+- **Compatibilidad.** Se admite un objeto de la clase derivada donde se espera uno de una clase antecesora, sin copia. Se rechaza lo contrario, y `REF` requiere la misma clase.
 - **`SUPER(...)`** ejecuta el constructor de la base, como primera instrucción del constructor. Puede omitirse cuando la base no necesita argumentos.
 
 `VIRT` marca un método que una clase derivada puede sobrescribir con `OVRD`. El objeto decide qué versión se ejecuta, no el tipo de la variable:
