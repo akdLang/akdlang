@@ -14,7 +14,7 @@ El inglés es la referencia. El manual de usuario, las referencias de la API y d
 - [Notas de la versión candidata alpha.2](../RELEASE-1.0.0-alpha.2.md) (documento original).
 - [Primeros pasos](first-steps.md): su primer programa, funciones, vectores y matrices.
 - [Referencia del lenguaje](language.md): tipos, operadores, flujo de control, módulos, estructuras y memoria.
-- [Ejemplos](../../examples/README.md) y [nueve aplicaciones](../../applications/README.md) (documentos originales).
+- [Ejemplos](../../examples/README.es-ES.md) y [nueve aplicaciones](../../applications/README.es-ES.md).
 
 ## Referencias y herramientas
 
@@ -23,7 +23,7 @@ El inglés es la referencia. El manual de usuario, las referencias de la API y d
 - [Contratos detallados](libraries/README.md)
 - [AKMATH: logaritmos (ejemplos resueltos)](akmath-logarithms.md)
 - [Norma de documentación](../DOCUMENTATION-STANDARD.md) y [plan de evolución del ecosistema](../ECOSYSTEM.md) (documentos originales).
-- [Depuración y VS Code](debugging.md)
+- [Depuración y VS Code](debugging.md) · [Guía de la extensión de VS Code](../../extension/README.es-ES.md)
 - [Errores y mensajes](errors.md) e [idiomas de los mensajes](languages.md)
 - [Calidad y pruebas](../../QA.md), incluida [AKQUALY](libraries/AKQUALY.md) (documentos originales).
 

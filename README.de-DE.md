@@ -5,7 +5,7 @@
 
 [🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
 
-[Dokumentation](docs/de-DE/README.md) · [Schnellstart](#schnellstart) · [Bibliotheken](docs/de-DE/libraries.md) · [Anwendungen (Original)](applications/README.md) · [Qualität (Original)](QA.md)
+[Dokumentation](docs/de-DE/README.md) · [Schnellstart](#schnellstart) · [Bibliotheken](docs/de-DE/libraries.md) · [Anwendungen](applications/README.de-DE.md) · [Qualität (Original)](QA.md)
 
 [Entwicklungsplan des Ökosystems (Original)](docs/ECOSYSTEM.md)
 
@@ -15,7 +15,7 @@ akdLang ist eine statisch typisierte Sprache, die prozedurale und objektorientie
 
 - **31 Standardbibliotheken, 700 Funktionen:** numerische Methoden, exakte Arithmetik, Matrizen, Statistik, Physik, Signale, Bilder, Dateien, Datenbanken, Netzwerke und Softwaretests.
 - **Sprachfunktionen:** Funktionen, Module, Callbacks, `REF`, `STRUCT`, `LIVE STRUCT` und automatische Speicherverwaltung.
-- **Entwicklungswerkzeuge:** [VS-Code-Erweiterung und Debugger](docs/de-DE/debugging.md), Befehlszeilendiagnosen und [AKQUALY](docs/de-DE/libraries/AKQUALY.md) für native Tests sowie JSON/JUnit-Berichte.
+- **Entwicklungswerkzeuge:** [VS-Code-Erweiterung und Debugger](extension/README.de-DE.md), Befehlszeilendiagnosen und [AKQUALY](docs/de-DE/libraries/AKQUALY.md) für native Tests sowie JSON/JUnit-Berichte.
 - **Diagnosen in sieben Sprachen:** English, Português, Español, Français, Deutsch, 日本語 und 简体中文. Die Programmiersyntax ist in allen sieben Sprachen gleich.
 
 ## Versionsstatus
@@ -74,7 +74,7 @@ Erwartete Ausgabe: `1.414214`. Für die Installation mit einem Debian-Paket sieh
 |---|---|
 | Erste Schritte | [Erste Schritte](docs/de-DE/first-steps.md) · [Sprachreferenz](docs/de-DE/language.md) |
 | Standardbibliotheken | [API-Referenz](docs/de-DE/libraries.md) · [Detaillierte Bibliotheksverträge](docs/de-DE/libraries/README.md) |
-| Praxisprojekte | [Beispiele (Original)](examples/README.md) · [Neun vollständige Anwendungen (Original)](applications/README.md) |
+| Praxisprojekte | [Beispiele](examples/README.de-DE.md) · [Neun vollständige Anwendungen](applications/README.de-DE.md) |
 | Entwicklungswerkzeuge | [Befehlszeile](docs/de-DE/cli.md) · [Debugging](docs/de-DE/debugging.md) · [Diagnosen](docs/de-DE/errors.md) |
 | Qualität | [Testleitfaden und historische Berichte (Original)](QA.md) · [Mitwirken (Original)](CONTRIBUTING.md) |
 | Projektinternes | [Repository-Übersicht und technische Aufzeichnungen (Original)](docs/README.md) |

@@ -1,5 +1,7 @@
 # Examples
 
+[🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
+
 Run these commands from the repository root using a freshly built compiler (`./build.sh`), or replace `./akdlang` with your installed command.
 
 | Topic | Example |
@@ -24,4 +26,4 @@ Run these commands from the repository root using a freshly built compiler (`./b
 ./teste-akqualy
 ```
 
-The AKQUALY example writes JSON and JUnit reports. See the [AKQUALY contract](../docs/libraries/AKQUALY.md) and the [complete applications](../applications/README.md) for larger projects.
+The AKQUALY example writes JSON and JUnit reports. See the [AKQUALY contract](../docs/en/libraries/AKQUALY.md) and the [complete applications](../applications/README.md) for larger projects.

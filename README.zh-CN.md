@@ -5,7 +5,7 @@
 
 [🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
 
-[文档](docs/zh-CN/README.md) · [快速入门](#快速入门) · [库](docs/zh-CN/libraries.md) · [应用程序（原文）](applications/README.md) · [质量（原文）](QA.md)
+[文档](docs/zh-CN/README.md) · [快速入门](#快速入门) · [库](docs/zh-CN/libraries.md) · [应用程序](applications/README.zh-CN.md) · [质量（原文）](QA.md)
 
 [生态系统路线图（原文）](docs/ECOSYSTEM.md)
 
@@ -15,7 +15,7 @@ akdLang 是一种静态类型编程语言，支持过程式编程和面向对象
 
 - **31 个标准库，700 个函数：** 数值方法、精确算术、矩阵、统计、物理、信号、图像、文件、数据库、网络和软件测试。
 - **语言特性：** 函数、模块、回调、`REF`、`STRUCT`、`LIVE STRUCT` 和自动内存管理。
-- **开发工具：** [VS Code 扩展与调试器](docs/zh-CN/debugging.md)、命令行诊断，以及用于原生测试和 JSON/JUnit 报告的 [AKQUALY](docs/zh-CN/libraries/AKQUALY.md)。
+- **开发工具：** [VS Code 扩展与调试器](extension/README.zh-CN.md)、命令行诊断，以及用于原生测试和 JSON/JUnit 报告的 [AKQUALY](docs/zh-CN/libraries/AKQUALY.md)。
 - **七种语言的诊断消息：** English、Português、Español、Français、Deutsch、日本語和简体中文。七种语言使用相同的编程语法。
 
 ## 发布状态
@@ -74,7 +74,7 @@ Int Fcc_MAIN() ::
 |---|---|
 | 入门 | [第一步](docs/zh-CN/first-steps.md) · [语言参考](docs/zh-CN/language.md) |
 | 标准库 | [API 参考](docs/zh-CN/libraries.md) · [库的详细技术规范](docs/zh-CN/libraries/README.md) |
-| 实践项目 | [示例（原文）](examples/README.md) · [九个完整应用程序（原文）](applications/README.md) |
+| 实践项目 | [示例](examples/README.zh-CN.md) · [九个完整应用程序](applications/README.zh-CN.md) |
 | 开发工具 | [命令行](docs/zh-CN/cli.md) · [调试](docs/zh-CN/debugging.md) · [诊断](docs/zh-CN/errors.md) |
 | 质量 | [测试指南与历史报告（原文）](QA.md) · [贡献指南（原文）](CONTRIBUTING.md) |
 | 项目内部结构 | [仓库结构与技术记录（原文）](docs/README.md) |

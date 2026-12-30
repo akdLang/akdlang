@@ -5,7 +5,7 @@
 
 [🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
 
-[Documentación](docs/es-ES/README.md) · [Inicio rápido](#inicio-rápido) · [Bibliotecas](docs/es-ES/libraries.md) · [Aplicaciones (original)](applications/README.md) · [Calidad (original)](QA.md)
+[Documentación](docs/es-ES/README.md) · [Inicio rápido](#inicio-rápido) · [Bibliotecas](docs/es-ES/libraries.md) · [Aplicaciones](applications/README.es-ES.md) · [Calidad (original)](QA.md)
 
 [Plan de evolución del ecosistema (original)](docs/ECOSYSTEM.md)
 
@@ -15,7 +15,7 @@ akdLang es un lenguaje de tipado estático que admite programación procedural y
 
 - **31 bibliotecas estándar, 700 funciones:** métodos numéricos, aritmética exacta, matrices, estadística, física, señales, imágenes, archivos, bases de datos, redes y pruebas de software.
 - **Características del lenguaje:** funciones, módulos, callbacks, `REF`, `STRUCT`, `LIVE STRUCT` y gestión automática de memoria.
-- **Herramientas de desarrollo:** [extensión y depurador de VS Code](docs/es-ES/debugging.md), diagnósticos de línea de comandos y [AKQUALY](docs/es-ES/libraries/AKQUALY.md) para pruebas nativas e informes JSON/JUnit.
+- **Herramientas de desarrollo:** [extensión y depurador de VS Code](extension/README.es-ES.md), diagnósticos de línea de comandos y [AKQUALY](docs/es-ES/libraries/AKQUALY.md) para pruebas nativas e informes JSON/JUnit.
 - **Diagnósticos en siete idiomas:** English, Português, Español, Français, Deutsch, 日本語 y 简体中文. La sintaxis del lenguaje es la misma en los siete idiomas.
 
 ## Estado de la versión
@@ -74,7 +74,7 @@ Salida esperada: `1.414214`. Para instalar mediante un paquete Debian, consulte 
 |---|---|
 | Primeros pasos | [Primeros pasos](docs/es-ES/first-steps.md) · [Referencia del lenguaje](docs/es-ES/language.md) |
 | Bibliotecas estándar | [Referencia de la API](docs/es-ES/libraries.md) · [Contratos detallados de las bibliotecas](docs/es-ES/libraries/README.md) |
-| Proyectos prácticos | [Ejemplos (original)](examples/README.md) · [Nueve aplicaciones completas (original)](applications/README.md) |
+| Proyectos prácticos | [Ejemplos](examples/README.es-ES.md) · [Nueve aplicaciones completas](applications/README.es-ES.md) |
 | Herramientas de desarrollo | [Línea de comandos](docs/es-ES/cli.md) · [Depuración](docs/es-ES/debugging.md) · [Diagnósticos](docs/es-ES/errors.md) |
 | Calidad | [Guía de pruebas e informes históricos (original)](QA.md) · [Contribuir (original)](CONTRIBUTING.md) |
 | Estructura interna del proyecto | [Mapa del repositorio y registros técnicos (original)](docs/README.md) |

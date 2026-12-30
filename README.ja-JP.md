@@ -5,7 +5,7 @@
 
 [🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
 
-[ドキュメント](docs/ja-JP/README.md) · [クイックスタート](#クイックスタート) · [ライブラリ](docs/ja-JP/libraries.md) · [アプリケーション（原文）](applications/README.md) · [品質（原文）](QA.md)
+[ドキュメント](docs/ja-JP/README.md) · [クイックスタート](#クイックスタート) · [ライブラリ](docs/ja-JP/libraries.md) · [アプリケーション](applications/README.ja-JP.md) · [品質（原文）](QA.md)
 
 [エコシステムのロードマップ（原文）](docs/ECOSYSTEM.md)
 
@@ -15,7 +15,7 @@ akdLang は、科学技術計算、工学、教育を目的として設計され
 
 - **31 の標準ライブラリ、700 の関数：** 数値計算法、厳密演算、行列、統計、物理、信号、画像、ファイル、データベース、ネットワーク、ソフトウェアテスト。
 - **言語機能：** 関数、モジュール、コールバック、`REF`、`STRUCT`、`LIVE STRUCT`、自動メモリ管理。
-- **開発ツール：** [VS Code 拡張機能とデバッガ](docs/ja-JP/debugging.md)、コマンドラインの診断メッセージ、ネイティブテストと JSON/JUnit レポート用の [AKQUALY](docs/ja-JP/libraries/AKQUALY.md)。
+- **開発ツール：** [VS Code 拡張機能とデバッガ](extension/README.ja-JP.md)、コマンドラインの診断メッセージ、ネイティブテストと JSON/JUnit レポート用の [AKQUALY](docs/ja-JP/libraries/AKQUALY.md)。
 - **7 言語の診断メッセージ：** English、Português、Español、Français、Deutsch、日本語、简体中文。プログラミング言語の構文はすべての言語で共通です。
 
 ## リリース状況
@@ -74,7 +74,7 @@ Int Fcc_MAIN() ::
 |---|---|
 | 入門 | [はじめの一歩](docs/ja-JP/first-steps.md) · [言語リファレンス](docs/ja-JP/language.md) |
 | 標準ライブラリ | [API リファレンス](docs/ja-JP/libraries.md) · [ライブラリの詳細仕様](docs/ja-JP/libraries/README.md) |
-| 実践プロジェクト | [サンプル（原文）](examples/README.md) · [9 種類の完全なアプリケーション（原文）](applications/README.md) |
+| 実践プロジェクト | [サンプル](examples/README.ja-JP.md) · [9 種類の完全なアプリケーション](applications/README.ja-JP.md) |
 | 開発ツール | [コマンドライン](docs/ja-JP/cli.md) · [デバッグ](docs/ja-JP/debugging.md) · [診断メッセージ](docs/ja-JP/errors.md) |
 | 品質 | [テストガイドと過去のレポート（原文）](QA.md) · [開発への参加（原文）](CONTRIBUTING.md) |
 | プロジェクトの内部構成 | [リポジトリの構成と技術記録（原文）](docs/README.md) |

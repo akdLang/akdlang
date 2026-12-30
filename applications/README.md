@@ -1,50 +1,52 @@
-# Aplicações reais em akdLang
+# Real applications in akdLang
 
-Nove programas completos. Toda a lógica principal está em akdLang. O Python aparece só em `testar.py`, que compila cada programa e confere os resultados.
+[🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
+
+Nine complete programs. All main application logic is in akdLang. Python is used only in `testar.py`, which compiles each program and checks its results.
 
 ```bash
 akdlang orbital/orbital.akdl -o orbital-app
 ./orbital-app terra 400 35786 200 orbita.csv
 ```
 
-Em todas: código de saída 0 em caso de sucesso, 1 para erro previsto (com a mensagem na saída) e a forma de uso quando faltam argumentos.
+All applications return exit code 0 on success, 1 for an anticipated error (with a message in the output), and usage information if required arguments are missing.
 
-| Aplicação | O que faz | Bibliotecas principais |
+| Application | What it does | Main libraries |
 |---|---|---|
-| [orbital](orbital/orbital.akdl) | Órbita de um satélite, conferida com a solução de Kepler | AKODE, AKASTRO |
-| [circuitos](circuits/circuitos.akdl) | Tensões e correntes, e carga de capacitores no tempo | AKSOLVER, AKCSV |
-| [cadastro](registration/cadastro.akdl) | Clientes em SQLite: criar, listar, alterar, excluir e transferir | AKDB, AKJSON |
-| [financeira](finance/financeira.akdl) | Juros, Price, SAC e TIR, com dinheiro exato | AKMAG |
-| [cliente-rest](rest-client/rest.akdl) | Tarefas em um servidor HTTP com JSON | AKNET, AKJSON |
-| [imagens](images/imagens.akdl) | Filtros, recorte, giro e troca de formato | AKPIXEL |
-| [sinais](signals/sinais.akdl) | Medidas, frequências mais fortes e filtro passa-baixas | AKFFT, AKSIGNAL |
-| [relatorios](reports/relatorio.akdl) | Agrupa um CSV e grava uma tabela em Markdown | AKCSV, AKSTAT |
-| [biblioteca-propria](custom-library/boletim.akdl) | Boletim que usa uma biblioteca escrita com `LIB` | `IMPORT_LIB` |
+| [orbital](orbital/orbital.akdl) | Satellite orbit, checked against the Kepler solution | AKODE, AKASTRO |
+| [circuitos](circuits/circuitos.akdl) | Voltages, currents and capacitor charging over time | AKSOLVER, AKCSV |
+| [cadastro](registration/cadastro.akdl) | SQLite customers: create, list, update, delete and transfer | AKDB, AKJSON |
+| [financeira](finance/financeira.akdl) | Interest, Price and SAC amortization and IRR, with exact monetary amounts | AKMAG |
+| [cliente-rest](rest-client/rest.akdl) | Tasks on an HTTP server using JSON | AKNET, AKJSON |
+| [imagens](images/imagens.akdl) | Filters, cropping, rotation and format conversion | AKPIXEL |
+| [sinais](signals/sinais.akdl) | Measurements, strongest frequencies and low-pass filtering | AKFFT, AKSIGNAL |
+| [relatorios](reports/relatorio.akdl) | Groups a CSV and writes a Markdown table | AKCSV, AKSTAT |
+| [biblioteca-propria](custom-library/boletim.akdl) | Grade report using a library written with `LIB` | `IMPORT_LIB` |
 
-## Como usar e o que esperar
+## Usage and expected results
 
-**orbital** — `orbital CORPO PERIGEU_KM APOGEU_KM PASSOS [saida.csv]`. Corpos: mercurio, venus, terra, lua, marte, jupiter, saturno. Com `terra 400 35786 200`, o período é 634,675 min e a velocidade no perigeu, 10071,94 m/s. Código 3 se a integração não conferir com Kepler. Dois corpos, sem atrito e sem perturbações.
+**orbital**: `orbital CORPO PERIGEU_KM APOGEU_KM PASSOS [saida.csv]`. Bodies: mercurio, venus, terra, lua, marte, jupiter, saturno. With `terra 400 35786 200`, the period is 634.675 min and the perigee speed is 10,071.94 m/s. Exit code 3 if integration does not agree with Kepler. Two bodies, without drag or perturbations.
 
-**circuitos** — `circuitos circuito.csv [tempo_s passos no]`. O arquivo tem as colunas `tipo,a,b,valor`, com tipos R, C, V e I, e o nó 0 é o terra. `divisor.csv` dá 3,333333 V no nó 2. `rc.csv 0.005 1000 2` mostra a carga do capacitor. Limite de 40 incógnitas.
+**circuitos**: `circuitos circuito.csv [tempo_s passos no]`. The file contains columns `tipo,a,b,valor`, with types R, C, V and I; node 0 is ground. `divisor.csv` yields 3.333333 V at node 2. `rc.csv 0.005 1000 2` shows capacitor charging. Limit: 40 unknowns.
 
-**cadastro** — `cadastro banco.db criar NOME EMAIL CENTAVOS`, `listar [TRECHO]`, `alterar CODIGO NOME EMAIL CENTAVOS`, `transferir ORIGEM DESTINO CENTAVOS`, `excluir CODIGO`. O saldo é um inteiro em centavos. A transferência é uma transação: as duas contas mudam ou nenhuma muda.
+**cadastro**: `cadastro banco.db criar NOME EMAIL CENTAVOS`, `listar [TRECHO]`, `alterar CODIGO NOME EMAIL CENTAVOS`, `transferir ORIGEM DESTINO CENTAVOS`, `excluir CODIGO`. The balance is an integer in cents. A transfer is a transaction: both accounts change or neither does.
 
-**financeira** — `financeira juros|price|sac VALOR TAXA_POR_CENTO MESES` e `financeira tir FLUXO0 FLUXO1 ...`. Use ponto decimal. `price 10000 1.5 6` tem parcela de R$ 1.755,25. Meio centavo sobe, e a última parcela ajusta os centavos. Não substitui o cálculo oficial de um contrato.
+**financeira**: `financeira juros|price|sac VALOR TAXA_POR_CENTO MESES`; `financeira tir FLUXO0 FLUXO1 ...`. Use a decimal point. `price 10000 1.5 6` yields a payment of R$1,755.25. A half-cent rounds up; the last payment adjusts the cents. This does not replace official contract calculations.
 
-**cliente-rest** — `rest URL listar|criar TITULO|concluir CODIGO|excluir CODIGO`. O servidor deve atender `/tarefas` e `/tarefas/CODIGO`, com `id`, `titulo` e `feita`. O token vem da variável `API_TOKEN` e nunca é mostrado. Só a leitura é repetida em falhas passageiras. `testar.py` tem um servidor de exemplo.
+**cliente-rest**: `rest URL listar|criar TITULO|concluir CODIGO|excluir CODIGO`. The server must provide `/tarefas` and `/tarefas/CODIGO`, with `id`, `titulo` and `feita`. The token comes from `API_TOKEN` and is never displayed. Only reads are retried after transient failures. `testar.py` includes an example server.
 
-**imagens** — `imagens entrada saida OPERACAO ...` ou `imagens --teste saida`. PNG e JPEG. Operações, na ordem dada: `cinza inverter bordas nitidez espelhar virar girar=1 brilho=20 contraste=1.2 limiar=128 desfocar=1.5 tamanho=48x32 recortar=X,Y,L,A`.
+**imagens**: `imagens entrada saida OPERACAO ...`; `imagens --teste saida`. PNG and JPEG. Operations are applied in the order provided: `cinza inverter bordas nitidez espelhar virar girar=1 brilho=20 contraste=1.2 limiar=128 desfocar=1.5 tamanho=48x32 recortar=X,Y,L,A`.
 
-**sinais** — `sinais dados.csv COLUNA TAXA_HZ [CORTE_HZ filtrado.csv]`. De 8 a 4096 amostras. O filtro tem 101 coeficientes e atrasa o sinal em 50 amostras.
+**sinais**: `sinais dados.csv COLUNA TAXA_HZ [CORTE_HZ filtrado.csv]`. 8 to 4096 samples. The filter has 101 coefficients and delays the signal by 50 samples.
 
-**relatorios** — `relatorio dados.csv COLUNA_GRUPO COLUNA_VALOR saida.md [SEPARADOR]`. Com `vendas.csv regiao valor`, há 3 grupos e soma 1.850,25. Até 8192 linhas.
+**relatorios**: `relatorio dados.csv COLUNA_GRUPO COLUNA_VALOR saida.md [SEPARADOR]`. With `vendas.csv regiao valor`, there are three groups and the sum is 1,850.25. Up to 8192 rows.
 
-**biblioteca-propria** — `boletim NOME NOTA1 NOTA2 NOTA3`, com pesos 2, 3 e 5. `boletim "maria DA silva" 7 8.5 9` dá média 8.45 e conceito B. A biblioteca está em [estatistica-escolar.akdl](custom-library/estatistica-escolar.akdl).
+**biblioteca-propria**: `boletim NOME NOTA1 NOTA2 NOTA3`. Weights are 2, 3 and 5. `boletim "maria DA silva" 7 8.5 9` gives average 8.45 and grade B. The library is [estatistica-escolar.akdl](custom-library/estatistica-escolar.akdl).
 
-## Testes
+## Tests
 
 ```bash
 python3 applications/testar.py
 ```
 
-São 145 verificações. O valor esperado vem de uma fórmula, do `decimal`, do `sqlite3` ou do `statistics` do Python, e de um leitor de PNG próprio, nunca da saída anterior do programa.
+There are 145 checks. Expected values come from a formula, Python's `decimal`, `sqlite3` or `statistics`, or a custom PNG reader, never from a prior output of the program.

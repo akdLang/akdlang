@@ -5,7 +5,7 @@
 
 [🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
 
-[Documentation](docs/fr-FR/README.md) · [Démarrage rapide](#démarrage-rapide) · [Bibliothèques](docs/fr-FR/libraries.md) · [Applications (original)](applications/README.md) · [Qualité (original)](QA.md)
+[Documentation](docs/fr-FR/README.md) · [Démarrage rapide](#démarrage-rapide) · [Bibliothèques](docs/fr-FR/libraries.md) · [Applications](applications/README.fr-FR.md) · [Qualité (original)](QA.md)
 
 [Feuille de route de l’écosystème (original)](docs/ECOSYSTEM.md)
 
@@ -15,7 +15,7 @@ akdLang est un langage à typage statique qui prend en charge la programmation p
 
 - **31 bibliothèques standard, 700 fonctions :** méthodes numériques, arithmétique exacte, matrices, statistiques, physique, signaux, images, fichiers, bases de données, réseaux et tests logiciels.
 - **Fonctionnalités du langage :** fonctions, modules, fonctions de rappel, `REF`, `STRUCT`, `LIVE STRUCT` et gestion automatique de la mémoire.
-- **Outils de développement :** [extension et débogueur VS Code](docs/fr-FR/debugging.md), diagnostics en ligne de commande et [AKQUALY](docs/fr-FR/libraries/AKQUALY.md) pour les tests natifs et les rapports JSON/JUnit.
+- **Outils de développement :** [extension et débogueur VS Code](extension/README.fr-FR.md), diagnostics en ligne de commande et [AKQUALY](docs/fr-FR/libraries/AKQUALY.md) pour les tests natifs et les rapports JSON/JUnit.
 - **Diagnostics en sept langues :** English, Português, Español, Français, Deutsch, 日本語 et 简体中文. La syntaxe du langage est identique dans les sept langues.
 
 ## État de la version
@@ -74,7 +74,7 @@ Sortie attendue : `1.414214`. Pour une installation à partir d’un paquet Debi
 |---|---|
 | Premiers pas | [Premiers pas](docs/fr-FR/first-steps.md) · [Référence du langage](docs/fr-FR/language.md) |
 | Bibliothèques standard | [Référence de l’API](docs/fr-FR/libraries.md) · [Contrats détaillés des bibliothèques](docs/fr-FR/libraries/README.md) |
-| Projets pratiques | [Exemples (original)](examples/README.md) · [Neuf applications complètes (original)](applications/README.md) |
+| Projets pratiques | [Exemples](examples/README.fr-FR.md) · [Neuf applications complètes](applications/README.fr-FR.md) |
 | Outils de développement | [Ligne de commande](docs/fr-FR/cli.md) · [Débogage](docs/fr-FR/debugging.md) · [Diagnostics](docs/fr-FR/errors.md) |
 | Qualité | [Guide de test et rapports historiques (original)](QA.md) · [Contribuer (original)](CONTRIBUTING.md) |
 | Structure interne du projet | [Plan du dépôt et documents techniques (original)](docs/README.md) |
