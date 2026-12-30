@@ -62,15 +62,19 @@ static void memory(void){
  STOPS("acesso a campo de LIVE STRUCT NULL: $VR_A.$VR_B",ak_live_null("$VR_A.$VR_B"));
  STOPS("limite de memoria de arrays excedido",uint64_t a[8]={0};for(int i=0;i<2;i++){ak_array_new(5000000,1,(uintptr_t)roots,a,0);roots[i]=a[0];});
  WORKS(uint64_t a[8]={0};for(int i=0;i<4;i++){ak_array_new(5000000,1,(uintptr_t)roots,a,0);CHECK(a[1]==5000000&&a[2]==1&&!a[3]);}); // collects the previous one
- #define LIST() uint64_t l=ak_list_new(0,(uintptr_t)roots);roots[0]=l;ak_list_add(l,2,(uintptr_t)roots);ak_list_add(l,1,(uintptr_t)roots)
+ STOPS("limite de objetos AKMAG/AKCOMPLEX excedido",for(int i=0;i<=262144;i++)GMP("7"));
+ done("memoria e coletor");
+}
+// A List grows outside the collected block.
+static void lists(void){
+#define LIST() uint64_t l=ak_list_new(0,(uintptr_t)roots);roots[0]=l;ak_list_add(l,2,(uintptr_t)roots);ak_list_add(l,1,(uintptr_t)roots)
  STOPS("memoria insuficiente",uint64_t l=ak_list_new(0,(uintptr_t)roots);roots[0]=l;fault(realloc,1,ENOMEM);ak_list_add(l,2,(uintptr_t)roots));
  STOPS("memoria insuficiente",LIST();fault(malloc,1,ENOMEM);ak_list_sort(l,0,0));
  STOPS("memoria insuficiente",LIST();fault(realloc,1,ENOMEM);ak_list_copy(l,(uintptr_t)roots));
  STOPS("limite de memoria de List excedido",LIST();ak_memory_limit=80;ak_list_new(0,(uintptr_t)roots));
  STOPS("limite de memoria de List excedido",LIST();for(;;)ak_list_add(l,1,(uintptr_t)roots));
- #undef LIST
- STOPS("limite de objetos AKMAG/AKCOMPLEX excedido",for(int i=0;i<=262144;i++)GMP("7"));
- done("memoria e coletor");
+#undef LIST
+ done("listas");
 }
 // Objects of a CLASS share the limit of LIVE STRUCT. The descriptor is the same.
 static void objects(void){
@@ -466,6 +470,6 @@ static void algebra(void){
  done("AKTRIX, LU e interpolacao");
 }
 int __wrap_main(void){
- memory();objects();methods();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();
+ memory();lists();objects();methods();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();
  return failures!=0;
 }
