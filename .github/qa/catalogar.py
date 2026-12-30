@@ -60,7 +60,8 @@ SCENARIOS = {
     528: ('Código gerado', 'aritmética Int, índices, coletor e linha do erro'), 529: ('Código gerado', 'aritmética e comparações Double e Float'),
     530: ('AKMATH', 'sequências de Fibonacci, por índice e por valor'), 531: ('AKMATH', 'sequências de Lucas, Tribonacci, Pell, Catalan e Bell, números triangulares e harmônicos'),
     532: ('AKMATH', 'funções Gamma, Beta e erro'), 533: ('AKMATH', 'funções de Bessel, zeta de Riemann e W de Lambert'),
-    534: ('AKMAG', 'primos, múltiplo comum, aritmética modular e raiz inteira com BigInt'), 535: ('AKMAG', 'Fibonacci, Catalan, combinações e permutações exatas, com limite de tamanho')}
+    534: ('AKMAG', 'primos, múltiplo comum, aritmética modular e raiz inteira com BigInt'), 535: ('AKMAG', 'Fibonacci, Catalan, combinações e permutações exatas, com limite de tamanho'),
+    536: ('AKMAG', 'tamanho recusado antes dos produtos ou a cada fator, com ASan e UBSan')}
 # Where each check of CLASS in the editor is, and what starts its code.
 EDITOR = {'qa/test-diagnostics.js': r'^cases\.push', 'qa/test-tools.js': r"pass\('"}
 # Harnesses of simulated failures, by scenario.
@@ -235,6 +236,8 @@ for log in RUN:
             number = 491
         elif log == 'editor' and re.search(r'\bVIRTUAL |akdLang abstract class$', label):
             number = 507
+        elif label == 'PASS LIBS AKMAG':
+            number = 536
         elif label.startswith('PASS CLASS463 '):
             number = 463
         else:

@@ -10,7 +10,7 @@
 - [AKRAND](#akrand): Random numbers
 - [AKPROB](#akprob): Probability
 - [AKCOMPLEX](#akcomplex): Complex numbers
-- [AKMAG](#akmag): Exact numbers of any size
+- [AKMAG](#akmag): Exact integers and fractions
 - [AKFLUX](#akflux): Interpolation, derivatives and integrals
 - [AKSTR](#akstr): Texts and lists of texts
 - [AKCONVERT](#akconvert): Conversions
@@ -263,7 +263,7 @@ Complex numbers. [Contract and limits](../libraries/AKCOMPLEX.md) (in Portuguese
 
 ## AKMAG
 
-Exact numbers of any size. [Contract and limits](../libraries/AKMAG.md) (in Portuguese).
+Exact integers and fractions. [Contract and limits](../libraries/AKMAG.md) (in Portuguese).
 
 | Function | Returns | Description |
 |---|---|---|
