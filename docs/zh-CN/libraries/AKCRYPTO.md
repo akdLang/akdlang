@@ -6,7 +6,7 @@
 - `RANDOMHEX` 使用 OpenSSL 生成器，适用于生成密钥及盐值。
 - 保存密码时，请使用 `SCRYPT` 或 `PBKDF2`，为每个密码使用新的盐值。单独使用 `SHA256` 不适用于此目的。
 - `AESENCRYPT` 使用 AES-GCM，为每条消息使用一个随机唯一数。上下文不加密，但会进行认证。
-- `AESDECRYPT` 仅在验证认证后返回文本。内容被篡改、密钥错误或上下文不同都会停止程序。可先使用 `AESVERIFY`：它会返回 `FALSE`，并在 `CRYPTOERR` 中给出原因。
+- `AESDECRYPT` 仅在认证验证通过后返回文本。内容被篡改、密钥错误或上下文不同都会停止程序。可先使用 `AESVERIFY`：它会返回 `FALSE`，并在 `CRYPTOERR` 中给出原因。
 - `HASHEQUAL` 以恒定时间进行比较。
 
 **限制。** `SCRYPT` 最多使用 256 MiB。使用同一密钥时，至多加密 2³² 条消息。不支持签名或公钥。

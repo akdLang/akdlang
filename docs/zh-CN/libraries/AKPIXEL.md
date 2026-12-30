@@ -4,7 +4,7 @@
 
 - 颜色表示为 Int `0xRRGGBBAA`，由 `RGB` 和 `RGBA` 构造。
 - 每次变换均返回新图像。只有 `IMGSET` 修改传入的图像。
-- `IMGRESIZE` 放大时使用插值，缩小时使用区域平均值。`IMGNEAREST` 复制相邻像素。
+- `IMGRESIZE` 放大时使用插值，缩小时使用区域平均值。`IMGNEAREST` 使用最近邻方法重复像素。
 - `IMGROTATE` 以 90 度的整数倍进行无损旋转。`IMGTURN` 按任意角度顺时针旋转，图像尺寸不变。
 - `IMGFILTER` 接受最大 63 × 63 的奇数尺寸卷积核。
 - `IMGMATRIX` 和 `IMGFROMMATRIX` 将图像连接到 AKTRIX，可处理最多 8192 个像素。

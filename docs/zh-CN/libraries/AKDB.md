@@ -12,7 +12,7 @@
 
 **查询**
 
-- SQL 数据库使用 `DBEXEC` 和 `DBQUERY`。数值通过 Json 数组传入，与命令分开，绝不会被解释为 SQL。占位符为 `?`，PostgreSQL 则使用 `$1`、`$2`。
+- SQL 数据库使用 `DBEXEC` 和 `DBQUERY`。参数值通过 Json 数组传入，与命令分开，绝不会被解释为 SQL。占位符为 `?`，PostgreSQL 则使用 `$1`、`$2`。
 - 每次调用接受一条命令。
 - MongoDB 和 Redis 使用 `DBCOMMAND`，接收与返回 Json：`{"find":"produto","filter":{}}` 或 `["SET","chave","valor"]`。
 - `DBBEGIN`、`DBCOMMIT` 和 `DBROLLBACK` 支持五种数据库；MongoDB 需要副本集。

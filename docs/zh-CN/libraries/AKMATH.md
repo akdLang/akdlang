@@ -74,7 +74,7 @@ Int Fcc_MAIN() ::
 | `Fcc_MODPOW` | 指数不小于 0，模数大于 0。接受负底数 |
 | `Fcc_MODINV` | 模数大于 1，且整数与模数互素 |
 
-**安全：** `Fcc_MODPOW` 和 `Fcc_MODINV` 不适用于密码学。运行时间依赖参数值，可能泄露密钥，而且 63 位的位数太小。请使用 [AKCRYPTO](../../libraries/AKCRYPTO.md)（葡萄牙语技术合同）。
+**安全：** `Fcc_MODPOW` 和 `Fcc_MODINV` 不适用于密码学。运行时间依赖参数值，可能泄露密钥，而且 63 位的位数太小。请使用 [AKCRYPTO](AKCRYPTO.md)。
 
 ## 数列
 
@@ -126,7 +126,7 @@ Int Fcc_MAIN() ::
 
 最接近 -1/e 的 Double 数值略低于精确值。`Fcc_LAMBERTW` 将这个 Double 当作 -1/e，以便 `Fcc_LAMBERTW(-1.0/Fcc_EXP(1.0))` 得到 -1。
 
-**精度：** X 较大时，优先使用 `Fcc_ERFC(X)` 而非 `1-Fcc_ERF(X)`，并使用 `Fcc_BETA(X, Y)` 而非使用 `Fcc_GAMMA` 或 `Fcc_LGAMMA` 的公式：前者会超出 Double 范围，后者会损失有效数字。计算使用扩展精度，误差约为最后一位的一个单位。例外是 `Fcc_BESSELJ` 和 `Fcc_BESSELY` 非常接近零点时；相对误差会增大，但对于不大于 1 的结果，绝对误差仍小于 1e-16。
+**精度：** X 较大时，优先使用 `Fcc_ERFC(X)` 而非 `1-Fcc_ERF(X)`，并使用 `Fcc_BETA(X, Y)` 而非使用 `Fcc_GAMMA` 或 `Fcc_LGAMMA` 的公式：前者会超出 Double 范围，后者会损失有效数字。计算使用扩展精度，误差约为最后一位的一个单位。例外是 `Fcc_BESSELJ` 和 `Fcc_BESSELY` 非常接近零点时；相对误差会增大，但对于绝对值不超过 1 的结果，绝对误差仍小于 1e-16。
 
 **时间：** 对 `Fcc_BESSELJ` 和 `Fcc_BESSELY`，运行时间随阶数增长。阶数为 1000000 时，一次调用需数毫秒。
 
