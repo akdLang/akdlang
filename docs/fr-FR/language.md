@@ -229,9 +229,7 @@ Int Fcc_MAIN() ::
 
 ## Classes
 
-> Cette section décrit des étapes antérieures de l’orientation objet. Pour l’évolution des modificateurs d’accès, des interfaces et des rappels d’instance, consultez la page [Classes et rappels de méthode d’instance](objects.md). La référence anglaise de cette révision doit encore être mise en cohérence sur ces points.
-
-L’orientation objet est introduite par étapes. Cette section présente les classes avec des attributs publics, des méthodes et un constructeur, l’héritage simple, les méthodes redéfinissables par une classe dérivée et les objets créés par `NEW`. À l’étape initiale décrite ici, `PRIVATE` et les interfaces étaient refusés avec indication du fichier et de la ligne.
+Cette version prend en charge les classes avec des attributs et méthodes dont l’accès est explicitement déclaré, l’héritage simple, les constructeurs, les méthodes redéfinissables par une classe dérivée et les objets créés par `NEW`. Les interfaces sont déclarées avec `INTF` et `::EINTF`, et les classes déclarent leurs contrats avec `IMPL`. Voir [Classes et rappels de méthode d’instance](objects.md) pour les rappels d’instance et les contrats détaillés ci-dessous.
 
 ```akdlang
 CLASS Person ::
@@ -263,7 +261,7 @@ Bia
 - **`NULL`.** Lire ou écrire un attribut de `NULL` arrête le programme avec le code de sortie 2 et la ligne.
 - **Mémoire.** Un objet que le programme ne peut plus atteindre est récupéré automatiquement, cycles inclus. Les objets et les instances de `LIVE STRUCT` partagent une limite de 64 Mio.
 
-Une classe peut aussi avoir des méthodes, qui sont des fonctions écrites dans celle-ci, ainsi qu’un constructeur qui porte le nom de la classe et n’a pas de type de retour :
+Une classe peut aussi avoir des méthodes, qui sont des fonctions écrites dans celle-ci, ainsi que des constructeurs qui portent le nom de la classe et n’ont pas de type de retour. Les constructeurs doivent être `PUBLIC`. Les méthodes ordinaires et les constructeurs peuvent être surchargés selon le nombre d’arguments, mais pas selon des types différents pour un même nombre d’arguments :
 
 ```akdl
 CLASS Account ::
@@ -292,7 +290,7 @@ Ana 150
 ```
 
 - **`this`** est l’objet sur lequel porte l’appel, uniquement dans une méthode ou un constructeur. Un attribut s’écrit toujours `this.$VR_X`, et une autre méthode `this.Fcc_X()`. Il est impossible d’affecter `this`.
-- **Appels.** Ils partent d’une variable ou de `this`. `NEW Account("Ana", 0).Fcc_X()` et `$VR_A.Fcc_X().Fcc_Y()` sont refusés. Appeler une méthode sur `NULL` arrête le programme avec le code de sortie 2 et la ligne.
+- **Appels.** Ils peuvent partir d’une variable, de `this` ou d’un objet temporaire. Les appels de méthodes chaînés sont pris en charge lorsque leurs types le permettent. Pour accéder à un champ d’un objet temporaire, affectez d’abord cet objet à une variable. Appeler une méthode sur `NULL` arrête le programme avec le code de sortie 2 et la ligne.
 - **Constructeur.** `NEW` crée l’objet avec les valeurs par défaut, puis exécute le constructeur. Une classe sans constructeur ne prend aucun argument.
 
 `EXTENDS` désigne la classe de base. La classe dérivée possède les attributs et méthodes de la classe de base et y ajoute les siens :
@@ -387,7 +385,7 @@ square, a shape: 16
 - **`SUPER.Fcc_NAME()`** appelle la version de la base dans toute méthode ou tout constructeur de la classe dérivée.
 - **Constructeurs.** Une méthode virtuelle appelée dans le constructeur de la base exécute déjà la version de l’objet. À ce stade, les attributs de la classe dérivée ont encore leur valeur par défaut.
 
-Écrivez `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` et `::ECLASS` en majuscules. À l’étape initiale décrite ici, chaque attribut, méthode et constructeur exigeait `PUBLIC`. Le type d’un attribut était l’un des types acceptés dans un champ `STRUCT` : `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` ou une classe, même déclarée plus loin. Un attribut n’a pas de valeur initiale explicite et n’est pas un tableau dans cette étape. `CLASS`, `ECLASS`, `PUBLIC` et `NEW` sont des mots réservés. Les contrats détaillés originaux, en portugais, sont [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) et [POO-06](../POO-06.md).
+Écrivez `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` et `::ECLASS` en majuscules. Chaque attribut et chaque méthode doit comporter explicitement un modificateur d’accès : `PUBLIC`, `PROTECTED` ou `PRIVATE`. Les constructeurs doivent être `PUBLIC`. Un attribut peut avoir l’un des types acceptés dans un champ `STRUCT` (`Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` ou une classe, même déclarée plus loin), ou un type scientifique `Vector`, `Matrix`, `Complex`, `BigInt` ou `BigRat`. Les tableaux de classes ou d’interfaces sont autorisés en tant que variables locales ou paramètres à une ou deux dimensions, mais pas comme champs d’une classe. `CLASS`, `ECLASS`, `PUBLIC` et `NEW` sont des mots réservés. Les contrats détaillés originaux, en portugais, sont [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-05](../POO-05.md) [POO-06](../POO-06.md), [POO-04](../POO-04.md), [POO-07](../POO-07.md), [POO-08](../POO-08.md), [POO-09](../POO-09.md), [POO-10](../POO-10.md), [POO-11](../POO-11.md), [POO-12](../POO-12.md), [POO-13](../POO-13.md) et [POO-15-18](../POO-15-18.md).
 
 ## Vérifications
 

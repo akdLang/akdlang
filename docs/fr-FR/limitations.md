@@ -10,7 +10,7 @@ La version publiée est une préversion alpha. Le projet est en phase de test b�
 
 **Langage**
 
-- La section de référence historique décrivait uniquement des attributs et méthodes publics, [sans `PRIVATE`, interface, surcharge de méthode](language.md#classes), ni tableaux d’objets. Pour l’évolution de ces fonctionnalités, consultez la page [Classes et rappels de méthode d’instance](objects.md) ; ce point de la référence anglaise doit être mis en cohérence avec la version actuelle.
+- Les classes et les interfaces prennent en charge les [modificateurs d’accès, les surcharges et les tableaux d’objets](language.md#classes), dans les limites documentées. Les constructeurs sont `PUBLIC`. La surcharge de méthodes ordinaires et de constructeurs se fait par nombre d’arguments, et non par type à arité identique. Les tableaux de classe ou d’interface peuvent être des variables locales ou des paramètres à une ou deux dimensions, mais pas des champs. Consultez aussi [Classes et rappels de méthode d’instance](objects.md).
 - Les blocs, les parenthèses, les signes, les appels et les méthodes chaînées peuvent être imbriqués jusqu’à 256 niveaux au total. Une longue chaîne `ELSE IF` ou une longue somme n’est pas une imbrication. Les blocs `NAMESPACE` sont comptés séparément, également jusqu’à 256 niveaux.
 
 **Plateforme**
