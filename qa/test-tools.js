@@ -379,6 +379,10 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  assert.deepEqual(listSymbols.methodsOf('List<Str>').map(m=>[m.name,m.type,m.args]).slice(0,3),[['Fcc_ADD','Void','Str $VR_X'],['Fcc_INSERT','Void','Int $VR_I, Str $VR_X'],['Fcc_REMOVE','Str','Int $VR_I']]);
  for(const [before,names] of [['$VR_L.',['Fcc_ADD','Fcc_INSERT','Fcc_REMOVE','Fcc_CLEAR','Fcc_LEN','Fcc_FIND','Fcc_SORT','Fcc_COPY']],['$VR_P[0].',['$VR_N','$VR_F']],['$VR_P[$VR_L.Fcc_LEN()-1].$VR_F[0].',['$VR_N','$VR_F']],['$VR_P[$VR_L[$VR_L[0]]].',['$VR_N','$VR_F']],['P.$VR_G[0].',['$VR_N','$VR_F']],['P.$VR_G[0].$VR_F[0].',['$VR_N','$VR_F']],['P.$VR_G.',listSymbols.methodsOf('List<P>').map(x=>x.name)]])
   assert.deepEqual(pathFields(listSymbols,before).map(x=>x.name),names);
+ // Comments are spaces here. The time cannot grow with the square of their size: it was 4 s.
+ const started=Date.now();
+ assert.deepEqual(pathFields(listSymbols,' '.repeat(75000)+'$VR_P[0].').map(x=>x.name),['$VR_N','$VR_F']);
+ assert(Date.now()-started<1000);
  const listPath=path.join(tmp,'list.akdl');
  await fs.writeFile(listPath,listSource);
  init();

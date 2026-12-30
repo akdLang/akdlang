@@ -207,8 +207,9 @@ function pathFields(s,before){
  // SUPER. reaches the methods of the base that have a body.
  if(/\bSUPER\s*\.\s*$/.test(before))return s.methodsOf(s.parentOf(s.variables.find(v=>v.name==='this')?.type)).filter(x=>x.type&&!x.abstract&&!x.shared&&allowed(x));
  // Each index becomes #, from the inside out, since it can have others.
+ // Comments are spaces here: each run of them is read only once.
  let plain=before;
- for(let next;(next=plain.replace(/\s*\[[^[\]]*\]/g,'#'))!==plain;)plain=next;
+ for(let next;(next=plain.replace(/(?<!\s)\s*\[[^[\]]*\]/g,'#'))!==plain;)plain=next;
  const [,owner,chain]=plain.match(/(?:(?<![\w$])([A-Z]\w*)\s*\.\s*)?((?:\$VR_\w+|\bthis)#*\s*\.\s*(?:\$VR_\w+#*\s*\.\s*)*)$/)||[];
  if(!chain)return null;
  const path=chain.match(/\$VR_\w+#*|this/g);

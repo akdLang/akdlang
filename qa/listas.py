@@ -122,9 +122,9 @@ def register(case):
           helper='Double Fcc_F(Double $VR_X) :: List<Double> $VR_L; $VR_L.Fcc_ADD(1.0e-200); $VR_L.Fcc_ADD(1.0e-201); $VR_L.Fcc_SORT(Fcc_G); ret $VR_X-1; ::EFcc\nInt Fcc_G(Double $VR_A, Double $VR_B) :: ret Int($VR_A*$VR_B); ::EFcc\n')
     stops('underflow-na-gravacao', 'Psh >> Fcc_BISECTION(Fcc_F,0.5,3.0,0.000000001,100);', 'AKSOLVER: underflow em dependencia numerica', header=root,
           helper='Double Fcc_F(Double $VR_X) :: List<Double> $VR_L; $VR_L.Fcc_ADD(1); $VR_L[0]=$VR_X*1.0e-200*1.0e-200; ret $VR_L[0]+$VR_X-1; ::EFcc\n')
-    # The mark stays in the cell of the Vector or Matrix, whatever the path to it.
-    header = root+'LIVE STRUCT N :: Vector $VT_V; Matrix $VT_M; ::ESTRUCT\nCLASS X :: PUBLIC STATIC List<N> $VR_G; ::ECLASS\n'
-    for cell in ('$VT_V[0]', '$VT_M[0][1]'):
+    # The mark stays in the field, or in the cell of the Vector or Matrix, whatever the path to it.
+    header = root+'LIVE STRUCT N :: Vector $VT_V; Matrix $VT_M; Double $VR_D; ::ESTRUCT\nCLASS X :: PUBLIC STATIC List<N> $VR_G; ::ECLASS\n'
+    for cell in ('$VT_V[0]', '$VT_M[0][1]', '$VR_D'):
         for name, start in (('static', 'X.$VR_G[0]'), ('local', '$VR_L[0]')):
             stops(f'underflow-na-celula-{name}-{cell[4].lower()}', 'Vector $VT_A[2]; Matrix $VT_B[1][2]; N $VR_N; $VR_N.$VT_V=$VT_A; $VR_N.$VT_M=$VT_B; X.$VR_G.Fcc_ADD($VR_N); Psh >> Fcc_BISECTION(Fcc_F,0.5,3.0,0.000000001,100);', 'AKSOLVER: underflow na amostra', header=header,
                   helper=f'Double Fcc_F(Double $VR_X) :: List<N> $VR_L=X.$VR_G; $VR_L[0].{cell}=$VR_X*1.0e-200*1.0e-200; ret {start}.{cell}+$VR_X-1; ::EFcc\n')
