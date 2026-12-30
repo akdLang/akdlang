@@ -3,7 +3,7 @@
 <h1 align="center">akdLang Standard Edition</h1>
 <p align="center"><strong>Academic Knowledge Development Language</strong><br>SE · Native compiler · Linux x86-64</p>
 
-[🇺🇸 English](docs/en/README.md) · [🇧🇷 Português (Brasil)](docs/pt-BR/README.md) · [🇪🇸 Español](docs/es-ES/README.md) · [🇫🇷 Français](docs/fr-FR/README.md) · [🇩🇪 Deutsch](docs/de-DE/README.md) · [🇯🇵 日本語](docs/ja-JP/README.md) · [🇨🇳 简体中文](docs/zh-CN/README.md)
+[🇺🇸 English](README.md) · [🇧🇷 Português (Brasil)](README.pt-BR.md) · [🇪🇸 Español](README.es-ES.md) · [🇫🇷 Français](README.fr-FR.md) · [🇩🇪 Deutsch](README.de-DE.md) · [🇯🇵 日本語](README.ja-JP.md) · [🇨🇳 简体中文](README.zh-CN.md)
 
 [Documentation](docs/en/README.md) · [Quick start](#quick-start) · [Libraries](docs/en/libraries.md) · [Applications](applications/README.md) · [Quality](QA.md)
 
