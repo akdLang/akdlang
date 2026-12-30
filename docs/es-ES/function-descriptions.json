@@ -1,0 +1,16 @@
+{
+  "Fcc_GAMMA": "Función Gamma. Para enteros positivos, es el factorial de X-1",
+  "Fcc_BIGPERMUTATION": "Variaciones exactas sin repetición de N elementos tomados de K en K, con 0<=K<=N",
+  "Fcc_BIGDECIMAL": "Decimal con decimales explícitos y redondeo de empates al par",
+  "Fcc_TESTEXIT": "Cero si hay al menos un caso aprobado y ninguno fallido; uno en otro caso",
+  "Fcc_HYPOT": "Hipotenusa, sin desbordamiento ni subdesbordamiento intermedios",
+  "Fcc_MODPOW": "Resto de Base elevada a Expoente, sin desbordamiento. El resultado va de 0 a Modulo-1",
+  "Fcc_LINEPLANE": "Intersección de la recta con el plano",
+  "Fcc_LINECROSS": "Intersección de las rectas AB y CD en el plano",
+  "Fcc_CIRCLEHITS": "Número de intersecciones de la recta con la circunferencia o la esfera",
+  "Fcc_LINECIRCLE": "Intersecciones de la recta con la circunferencia o la esfera, una por fila",
+  "Fcc_PLATECAP": "Capacitancia de placas paralelas",
+  "Fcc_PARALLAX": "Distancia en pársecs a partir del paralaje en segundos de arco",
+  "Fcc_ODEADAPT": "Sistema con paso adaptativo (Dormand-Prince 5(4))",
+  "Fcc_BIGMODPOW": "Resto de Base elevada a Expoente, de 0 a Modulo-1. No utilizar con claves secretas"
+}
