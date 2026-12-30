@@ -11,7 +11,7 @@
 |---|---|---|
 | `Fcc_SEED(Int)` | Int | 设置种子;返回 Int 0 |
 | `Fcc_RANDOM()` | Double | [0,1) 上的均匀 Double |
-| `Fcc_RANDINT(Int, Int)` | Int | [a,b](含端点)上的均匀 Int,可覆盖整个 Int64 |
+| `Fcc_RANDINT(Int, Int)` | Int | [a,b]（含端点）上的均匀 Int,可覆盖整个 Int64 |
 | `Fcc_UNIFORM(Double, Double)` | Double | [a,b) 上的 Double;若相等则返回 a |
 | `Fcc_NORMAL(Double, Double)` | Double | 正态样本;偏差 >=0,为零时返回均值 |
 | `Fcc_SHUFFLE(Vector)` | Vector | 返回打乱后的新向量,不改变原向量 |
