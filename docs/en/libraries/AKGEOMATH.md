@@ -581,3 +581,253 @@ Int Fcc_MAIN() ::
 ```output
 59.217626
 ```
+
+### Fcc_POINT2
+
+$$
+P=(x,y),\quad P(2,3)=(2,3)
+$$
+
+- **Domain and units:** Two Cartesian coordinates in the same length unit; returns a two-component vector.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_POINT2(2, 3);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 3.000000
+```
+
+### Fcc_POINT3
+
+$$
+P=(x,y,z),\quad P(2,3,4)=(2,3,4)
+$$
+
+- **Domain and units:** Three Cartesian coordinates in the same length unit; returns a three-component vector.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_POINT3(2, 3, 4);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 3.000000 4.000000
+```
+
+### Fcc_DISTANCE
+
+$$
+\begin{gathered}d(A,B)=\|B-A\|_2\\d((1,2),(4,6))=\sqrt{3^2+4^2}=5\end{gathered}
+$$
+
+- **Domain and units:** Both points must have the same dimension (2 or 3); identical points give zero. Returns a length.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_DISTANCE(Fcc_POINT2(1, 2), Fcc_POINT2(4, 6)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_MIDPOINT
+
+$$
+\begin{gathered}M=\frac{A+B}{2}\\M=\frac{(1,2)+(5,6)}{2}=(3,4)\end{gathered}
+$$
+
+- **Domain and units:** Both points must have the same dimension (2 or 3); the result uses the original coordinate units.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_MIDPOINT(Fcc_POINT2(1, 2), Fcc_POINT2(5, 6));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000 4.000000
+```
+
+### Fcc_ANGLEBETWEEN
+
+$$
+\begin{gathered}\theta=2\operatorname{atan2}(\|\hat u-\hat v\|,\|\hat u+\hat v\|),\quad \hat u=\frac{u}{\|u\|},\quad\hat v=\frac{v}{\|v\|}\\u=(1,0),\ v=(0,1)\Rightarrow\theta=\frac{\pi}{2}\end{gathered}
+$$
+
+- **Domain and units:** Nonzero vectors of the same dimension (2 or 3); the angle is in radians from 0 to π. The formula uses normalized directions.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ANGLEBETWEEN(Fcc_POINT2(1, 0), Fcc_POINT2(0, 1)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.570796
+```
+
+### Fcc_LINEDIST
+
+$$
+\begin{gathered}d(P,AB)=\frac{\|(P-A)\times(B-A)\|}{\|B-A\|}\\P=(2,3,0),\ A=(0,0,0),\ B=(4,0,0)\Rightarrow d=3\end{gathered}
+$$
+
+- **Domain and units:** Points of the same dimension (2 or 3); A and B must differ. Distance to the infinite line, not the segment. For 2D, use zero z coordinates in the formula.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LINEDIST(Fcc_POINT3(2, 3, 0), Fcc_POINT3(0, 0, 0), Fcc_POINT3(4, 0, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_SEGMENTDIST
+
+$$
+\begin{gathered}u=B-A,\quad t=\min(1,\max(0,\frac{(P-A)\cdot u}{u\cdot u})),\quad d=\|P-(A+tu)\|\\P=(5,3),\ A=(0,0),\ B=(1,0)\Rightarrow t=1,\ d=5\end{gathered}
+$$
+
+- **Domain and units:** Points of the same dimension (2 or 3). If A=B, use t=0 and return the distance to A. The projection is restricted to the segment.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SEGMENTDIST(Fcc_POINT2(5, 3), Fcc_POINT2(0, 0), Fcc_POINT2(1, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_PLANE
+
+$$
+\begin{gathered}u=(B-A)\times(C-A),\quad n=\frac{u}{\|u\|},\quad k=n\cdot A\\A=(0,0,2),\ B=(1,0,2),\ C=(0,1,2)\Rightarrow(n,k)=(0,0,1,2)\end{gathered}
+$$
+
+- **Domain and units:** Three non-collinear 3D points. Near-collinear directions are rejected using a relative threshold of 1e-14. Returns the unit normal and offset of n·x=k; the offset has length units.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_PLANE(Fcc_POINT3(0, 0, 2), Fcc_POINT3(1, 0, 2), Fcc_POINT3(0, 1, 2));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) >> " " >> Fcc_FMTFIXED($VT_R[3], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.000000 0.000000 1.000000 2.000000
+```
+
+### Fcc_PLANEDIST
+
+$$
+\begin{gathered}d(P,\Pi)=\frac{|n\cdot P-k|}{\|n\|}\\n=(0,0,1),\ k=2,\ P=(1,1,5)\Rightarrow d=3\end{gathered}
+$$
+
+- **Domain and units:** A 3D point and a four-component plane vector with nonzero normal. Returns the unsigned perpendicular distance; normalizing both n and k preserves the plane.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_PLANEDIST(Fcc_POINT3(1, 1, 5), Fcc_PLANE(Fcc_POINT3(0, 0, 2), Fcc_POINT3(1, 0, 2), Fcc_POINT3(0, 1, 2))), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_LINEPLANE
+
+$$
+\begin{gathered}u=B-A,\quad X=A+\frac{k-n\cdot A}{n\cdot u}u\\A=(1,1,0),\ B=(1,1,4),\ n=(0,0,1),\ k=2\Rightarrow X=(1,1,2)\end{gathered}
+$$
+
+- **Domain and units:** Two distinct 3D points and a plane with nonzero normal. The line must not be parallel to the plane; the absolute dot product of the normalized directions must be at least 1e-14. Returns the intersection of the infinite line.
+
+Expected output:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_LINEPLANE(Fcc_POINT3(1, 1, 0), Fcc_POINT3(1, 1, 4), Fcc_PLANE(Fcc_POINT3(0, 0, 2), Fcc_POINT3(1, 0, 2), Fcc_POINT3(0, 1, 2)));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000 1.000000 2.000000
+```

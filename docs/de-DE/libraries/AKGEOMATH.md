@@ -580,3 +580,253 @@ Int Fcc_MAIN() ::
 ```output
 59.217626
 ```
+
+### Fcc_POINT2
+
+$$
+P=(x,y),\quad P(2,3)=(2,3)
+$$
+
+- **Definitionsbereich und Einheiten:** Zwei kartesische Koordinaten in derselben Längeneinheit; gibt einen Vektor mit zwei Komponenten zurück.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_POINT2(2, 3);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 3.000000
+```
+
+### Fcc_POINT3
+
+$$
+P=(x,y,z),\quad P(2,3,4)=(2,3,4)
+$$
+
+- **Definitionsbereich und Einheiten:** Drei kartesische Koordinaten in derselben Längeneinheit; gibt einen Vektor mit drei Komponenten zurück.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_POINT3(2, 3, 4);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 3.000000 4.000000
+```
+
+### Fcc_DISTANCE
+
+$$
+\begin{gathered}d(A,B)=\|B-A\|_2\\d((1,2),(4,6))=\sqrt{3^2+4^2}=5\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Beide Punkte müssen dieselbe Dimension (2 oder 3) haben; identische Punkte ergeben null. Gibt eine Länge zurück.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_DISTANCE(Fcc_POINT2(1, 2), Fcc_POINT2(4, 6)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_MIDPOINT
+
+$$
+\begin{gathered}M=\frac{A+B}{2}\\M=\frac{(1,2)+(5,6)}{2}=(3,4)\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Beide Punkte müssen dieselbe Dimension (2 oder 3) haben; das Ergebnis verwendet die ursprünglichen Koordinateneinheiten.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_MIDPOINT(Fcc_POINT2(1, 2), Fcc_POINT2(5, 6));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000 4.000000
+```
+
+### Fcc_ANGLEBETWEEN
+
+$$
+\begin{gathered}\theta=2\operatorname{atan2}(\|\hat u-\hat v\|,\|\hat u+\hat v\|),\quad \hat u=\frac{u}{\|u\|},\quad\hat v=\frac{v}{\|v\|}\\u=(1,0),\ v=(0,1)\Rightarrow\theta=\frac{\pi}{2}\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Von null verschiedene Vektoren gleicher Dimension (2 oder 3); der Winkel liegt im Bogenmaß zwischen 0 und π. Die Formel verwendet normierte Richtungsvektoren.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ANGLEBETWEEN(Fcc_POINT2(1, 0), Fcc_POINT2(0, 1)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.570796
+```
+
+### Fcc_LINEDIST
+
+$$
+\begin{gathered}d(P,AB)=\frac{\|(P-A)\times(B-A)\|}{\|B-A\|}\\P=(2,3,0),\ A=(0,0,0),\ B=(4,0,0)\Rightarrow d=3\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Punkte gleicher Dimension (2 oder 3); A und B müssen verschieden sein. Abstand zur unendlichen Geraden, nicht zur Strecke. In 2D sind die z-Koordinaten in der Formel null.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LINEDIST(Fcc_POINT3(2, 3, 0), Fcc_POINT3(0, 0, 0), Fcc_POINT3(4, 0, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_SEGMENTDIST
+
+$$
+\begin{gathered}u=B-A,\quad t=\min(1,\max(0,\frac{(P-A)\cdot u}{u\cdot u})),\quad d=\|P-(A+tu)\|\\P=(5,3),\ A=(0,0),\ B=(1,0)\Rightarrow t=1,\ d=5\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Punkte gleicher Dimension (2 oder 3). Für A=B gilt t=0; zurückgegeben wird der Abstand zu A. Die Projektion ist auf die Strecke beschränkt.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SEGMENTDIST(Fcc_POINT2(5, 3), Fcc_POINT2(0, 0), Fcc_POINT2(1, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_PLANE
+
+$$
+\begin{gathered}u=(B-A)\times(C-A),\quad n=\frac{u}{\|u\|},\quad k=n\cdot A\\A=(0,0,2),\ B=(1,0,2),\ C=(0,1,2)\Rightarrow(n,k)=(0,0,1,2)\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Drei nicht kollineare 3D-Punkte. Nahezu kollineare Richtungen werden mit einer relativen Schwelle von 1e-14 abgelehnt. Gibt die Einheitsnormale und den Offset von n·x=k zurück; der Offset hat eine Längeneinheit.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_PLANE(Fcc_POINT3(0, 0, 2), Fcc_POINT3(1, 0, 2), Fcc_POINT3(0, 1, 2));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) >> " " >> Fcc_FMTFIXED($VT_R[3], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.000000 0.000000 1.000000 2.000000
+```
+
+### Fcc_PLANEDIST
+
+$$
+\begin{gathered}d(P,\Pi)=\frac{|n\cdot P-k|}{\|n\|}\\n=(0,0,1),\ k=2,\ P=(1,1,5)\Rightarrow d=3\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Ein 3D-Punkt und ein Ebenenvektor mit vier Komponenten und von null verschiedener Normale. Gibt den vorzeichenlosen senkrechten Abstand zurück; die Normierung von n zusammen mit k erhält die Ebene.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_PLANEDIST(Fcc_POINT3(1, 1, 5), Fcc_PLANE(Fcc_POINT3(0, 0, 2), Fcc_POINT3(1, 0, 2), Fcc_POINT3(0, 1, 2))), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_LINEPLANE
+
+$$
+\begin{gathered}u=B-A,\quad X=A+\frac{k-n\cdot A}{n\cdot u}u\\A=(1,1,0),\ B=(1,1,4),\ n=(0,0,1),\ k=2\Rightarrow X=(1,1,2)\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Zwei verschiedene 3D-Punkte und eine Ebene mit von null verschiedener Normale. Die Gerade darf nicht parallel zur Ebene sein; der Betrag des Skalarprodukts der normierten Richtungen muss mindestens 1e-14 betragen. Gibt den Schnittpunkt der unendlichen Geraden zurück.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_LINEPLANE(Fcc_POINT3(1, 1, 0), Fcc_POINT3(1, 1, 4), Fcc_PLANE(Fcc_POINT3(0, 0, 2), Fcc_POINT3(1, 0, 2), Fcc_POINT3(0, 1, 2)));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000 1.000000 2.000000
+```
