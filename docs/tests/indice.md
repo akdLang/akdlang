@@ -10633,3 +10633,35 @@
 | [CT-10628](scenarios/CEN-535.md#ct-10628) | CEN-535 | ampliada | `rejeita-tipo` |
 | [CT-10629](scenarios/CEN-535.md#ct-10629) | CEN-535 | ampliada | `em-metodo` |
 | [CT-10630](scenarios/CEN-536.md#ct-10630) | CEN-536 | sanitizers | `LIBS AKMAG` |
+| [CT-10631](scenarios/CEN-537.md#ct-10631) | CEN-537 | ampliada | `texto-acima-de-64-mib` |
+| [CT-10632](scenarios/CEN-537.md#ct-10632) | CEN-537 | ampliada | `array-acima-de-64-mib` |
+| [CT-10633](scenarios/CEN-537.md#ct-10633) | CEN-537 | ampliada | `lista-acima-de-256-mib` |
+| [CT-10634](scenarios/CEN-537.md#ct-10634) | CEN-537 | ampliada | `objetos-acima-de-64-mib` |
+| [CT-10635](scenarios/CEN-537.md#ct-10635) | CEN-537 | ampliada | `objetos-no-limite-menor` |
+| [CT-10636](scenarios/CEN-537.md#ct-10636) | CEN-537 | ampliada | `vetores-acima-de-64-mib` |
+| [CT-10637](scenarios/CEN-537.md#ct-10637) | CEN-537 | ampliada | `vetores-no-limite-menor` |
+| [CT-10638](scenarios/CEN-537.md#ct-10638) | CEN-537 | ampliada | `nove-mil-bigint` |
+| [CT-10639](scenarios/CEN-537.md#ct-10639) | CEN-537 | ampliada | `lixo-com-pouca-memoria` |
+| [CT-10640](scenarios/CEN-537.md#ct-10640) | CEN-537 | ampliada | `lixo-com-muito-vivo` |
+| [CT-10641](scenarios/CEN-537.md#ct-10641) | CEN-537 | ampliada | `lixo-de-biblioteca` |
+| [CT-10642](scenarios/CEN-537.md#ct-10642) | CEN-537 | ampliada | `biblioteca-quatro-vezes` |
+| [CT-10643](scenarios/CEN-537.md#ct-10643) | CEN-537 | ampliada | `biblioteca-acima-de-quatro-vezes` |
+| [CT-10644](scenarios/CEN-537.md#ct-10644) | CEN-537 | ampliada | `um-mib-exato` |
+| [CT-10645](scenarios/CEN-537.md#ct-10645) | CEN-537 | ampliada | `um-mib-excedido` |
+| [CT-10646](scenarios/CEN-537.md#ct-10646) | CEN-537 | ampliada | `acima-do-padrao` |
+| [CT-10647](scenarios/CEN-537.md#ct-10647) | CEN-537 | ampliada | `padrao-excedido` |
+| [CT-10648](scenarios/CEN-537.md#ct-10648) | CEN-537 | ampliada | `padrao-exato` |
+| [CT-10649](scenarios/CEN-537.md#ct-10649) | CEN-537 | ampliada | `texto-de-um-gib` |
+| [CT-10650](scenarios/CEN-537.md#ct-10650) | CEN-537 | ampliada | `variavel-vazia` |
+| [CT-10651](scenarios/CEN-537.md#ct-10651) | CEN-537 | ampliada | `maior-valor` |
+| [CT-10652](scenarios/CEN-537.md#ct-10652) | CEN-537 | ampliada | `rejeita-zero` |
+| [CT-10653](scenarios/CEN-537.md#ct-10653) | CEN-537 | ampliada | `rejeita-negativo` |
+| [CT-10654](scenarios/CEN-537.md#ct-10654) | CEN-537 | ampliada | `rejeita-texto` |
+| [CT-10655](scenarios/CEN-537.md#ct-10655) | CEN-537 | ampliada | `rejeita-unidade` |
+| [CT-10656](scenarios/CEN-537.md#ct-10656) | CEN-537 | ampliada | `rejeita-fracao` |
+| [CT-10657](scenarios/CEN-537.md#ct-10657) | CEN-537 | ampliada | `rejeita-acima` |
+| [CT-10658](scenarios/CEN-537.md#ct-10658) | CEN-537 | ampliada | `rejeita-enorme` |
+| [CT-10659](scenarios/CEN-537.md#ct-10659) | CEN-537 | ampliada | `rejeita-sinal` |
+| [CT-10660](scenarios/CEN-537.md#ct-10660) | CEN-537 | sanitizers | `GEN537 when a collection is asked for` |
+| [CT-10661](scenarios/CEN-537.md#ct-10661) | CEN-537 | sanitizers | `FALHAS array Json de 2^31 itens (1 verificacoes)` |
+| [CT-10662](scenarios/CEN-537.md#ct-10662) | CEN-537 | sanitizers | `FALHAS texto recusado pelo SQLite (1 verificacoes)` |
