@@ -832,3 +832,288 @@ Int Fcc_MAIN() ::
 ```output
 1.000000 1.000000 2.000000
 ```
+
+### Fcc_PARALLEL
+
+$$
+\begin{gathered}\|\hat u\times\hat v\|<10^{-14},\quad \hat u=u/\|u\|,\ \hat v=v/\|v\|\\u=(2,0,0),\ v=(-3,0,0)\Rightarrow0<10^{-14}\end{gathered}
+$$
+
+- **定义域与单位:** 同维（2 或 3）非零向量；反向也视为平行。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    IF Fcc_PARALLEL(Fcc_POINT3(2, 0, 0), Fcc_POINT3(-3, 0, 0)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_LINECROSS
+
+$$
+\begin{gathered}u=B-A,\ v=D-C,\quad X=A+\frac{\det(C-A,v)}{\det(u,v)}u\\A=(0,0),\ B=(4,4),\ C=(0,4),\ D=(4,0)\Rightarrow X=(2,2)\end{gathered}
+$$
+
+- **定义域与单位:** 四个二维点确定两条无限直线，每对点必须不同。拒绝平行或近乎平行的方向（归一化行列式绝对值小于 1e-14）。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_LINECROSS(Fcc_POINT2(0, 0), Fcc_POINT2(4, 4), Fcc_POINT2(0, 4), Fcc_POINT2(4, 0));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 2.000000
+```
+
+### Fcc_SEGMENTCROSS
+
+$$
+\begin{gathered}o(P,Q,R)=\det(Q-P,R-P)\\o(A,B,C)o(A,B,D)<0,\quad o(C,D,A)o(C,D,B)<0\\A=(0,0),\ B=(4,4),\ C=(0,4),\ D=(4,0)\\o(A,B,C)o(A,B,D)=-256,\quad o(C,D,A)o(C,D,B)=-256\end{gathered}
+$$
+
+- **定义域与单位:** 四个二维点；相反的方向符号表示严格相交。共线重叠和端点接触也视为相交，通过检查共线点是否在另一线段上判断。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    IF Fcc_SEGMENTCROSS(Fcc_POINT2(0, 0), Fcc_POINT2(4, 4), Fcc_POINT2(0, 4), Fcc_POINT2(4, 0)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_CIRCLEHITS
+
+$$
+\begin{gathered}h=\frac{\|(O-A)\times(B-A)\|}{\|B-A\|},\quad N=\begin{cases}0&h>r\\1&h=r\\2&h<r\end{cases}\\O=(0,0,0),\ A=(-3,0,0),\ B=(3,0,0),\ r=2\Rightarrow h=0,\ N=2\end{gathered}
+$$
+
+- **定义域与单位:** 各点维数相同（2 或 3），直线两点不同，半径≥0。计算无限直线与圆周或球面的交点数；相切判断受浮点舍入影响。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_CIRCLEHITS(Fcc_POINT3(-3, 0, 0), Fcc_POINT3(3, 0, 0), Fcc_POINT3(0, 0, 0), 2) \L;
+    ret 0;
+::EFcc
+```
+```output
+2
+```
+
+### Fcc_LINECIRCLE
+
+$$
+\begin{gathered}u=(B-A)/\|B-A\|,\quad c=(O-A)\cdot u,\quad h=\|(O-A)\times u\|\\X_{\pm}=A+(c\pm\sqrt{r^2-h^2})u\\A=(-3,0,0),\ B=(3,0,0),\ O=(0,0,0),\ r=2\\X_-=(-2,0,0),\quad X_+=(2,0,0)\end{gathered}
+$$
+
+- **定义域与单位:** 定义域同 CIRCLEHITS。相切时返回一行，否则沿 A 到 B 的方向返回两行；无交点则报错。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_R[1][1];
+    $VT_R = Fcc_LINECIRCLE(Fcc_POINT3(-3, 0, 0), Fcc_POINT3(3, 0, 0), Fcc_POINT3(0, 0, 0), 2);
+    Psh >> Fcc_FMTFIXED($VT_R[0][0], 6) >> " " >> Fcc_FMTFIXED($VT_R[0][1], 6) >> " " >> Fcc_FMTFIXED($VT_R[0][2], 6) \L;
+    Psh >> Fcc_FMTFIXED($VT_R[1][0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1][1], 6) >> " " >> Fcc_FMTFIXED($VT_R[1][2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000 0.000000 0.000000
+2.000000 0.000000 0.000000
+```
+
+### Fcc_TRIANGLEAREA
+
+$$
+\begin{gathered}S=\tfrac12\|(B-A)\times(C-A)\|\\A=(0,0,0),\ B=(4,0,0),\ C=(0,3,0)\Rightarrow S=\tfrac12(12)=6\end{gathered}
+$$
+
+- **定义域与单位:** 三个同维（2 或 3）点；共线点的面积为零。结果采用长度单位的平方。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TRIANGLEAREA(Fcc_POINT3(0, 0, 0), Fcc_POINT3(4, 0, 0), Fcc_POINT3(0, 3, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+6.000000
+```
+
+### Fcc_POLYGONAREA
+
+$$
+\begin{gathered}S=\frac12\left|\sum_{i=1}^{n}(x_i y_{i+1}-x_{i+1}y_i)\right|,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow S=12\end{gathered}
+$$
+
+- **定义域与单位:** 简单平面多边形，至少三个有序顶点，以两列矩阵每行表示一个顶点。返回无符号面积；有符号和为零时结果为零。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Psh >> Fcc_FMTFIXED(Fcc_POLYGONAREA($VT_P), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+12.000000
+```
+
+### Fcc_POLYGONLENGTH
+
+$$
+\begin{gathered}L=\sum_{i=1}^{n}\|P_{i+1}-P_i\|,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow L=4+3+4+3=14\end{gathered}
+$$
+
+- **定义域与单位:** 矩阵布局同 POLYGONAREA。计入从最后一个顶点到第一个顶点的闭合边；结果采用长度单位。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Psh >> Fcc_FMTFIXED(Fcc_POLYGONLENGTH($VT_P), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+14.000000
+```
+
+### Fcc_POLYGONCENTER
+
+$$
+\begin{gathered}q_i=x_i y_{i+1}-x_{i+1}y_i,\quad S_s=\tfrac12\sum_i q_i\\C=\frac{1}{6S_s}\sum_i(P_i+P_{i+1})q_i,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow S_s=12,\ C=(2,1.5)\end{gathered}
+$$
+
+- **定义域与单位:** 有符号面积非零的简单多边形，矩阵布局同 POLYGONAREA。返回面积形心，而非顶点的算术平均值。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Vector $VT_R[1];
+    $VT_R = Fcc_POLYGONCENTER($VT_P);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 1.500000
+```
+
+### Fcc_INPOLYGON
+
+$$
+\begin{gathered}P\in\Omega\iff P\in\partial\Omega\ \lor\ N_{\mathrm{ray}}(P)\equiv1\pmod2\\\Omega=[0,4]\times[0,3],\quad P=(2,1),\quad N_{\mathrm{ray}}=1\end{gathered}
+$$
+
+- **定义域与单位:** 输入简单多边形和二维点。边界点计为内部；否则按半开边规则（一个端点严格位于射线上方，另一个位于射线上或下方）统计水平射线交叉次数。奇数表示内部。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    IF Fcc_INPOLYGON($VT_P, Fcc_POINT2(2, 1)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_TETRAVOLUME
+
+$$
+\begin{gathered}V=\frac{|(B-A)\cdot((C-A)\times(D-A))|}{6}\\A=(0,0,0),\ B=(2,0,0),\ C=(0,3,0),\ D=(0,0,4)\Rightarrow V=4\end{gathered}
+$$
+
+- **定义域与单位:** 四个三维点；共面点的体积为零。返回采用长度单位立方的无符号体积。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TETRAVOLUME(Fcc_POINT3(0, 0, 0), Fcc_POINT3(2, 0, 0), Fcc_POINT3(0, 3, 0), Fcc_POINT3(0, 0, 4)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```

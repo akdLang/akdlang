@@ -830,3 +830,288 @@ Int Fcc_MAIN() ::
 ```output
 1.000000 1.000000 2.000000
 ```
+
+### Fcc_PARALLEL
+
+$$
+\begin{gathered}\|\hat u\times\hat v\|<10^{-14},\quad \hat u=u/\|u\|,\ \hat v=v/\|v\|\\u=(2,0,0),\ v=(-3,0,0)\Rightarrow0<10^{-14}\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Von null verschiedene Vektoren gleicher Dimension (2 oder 3); entgegengesetzte Richtungen gelten ebenfalls als parallel.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    IF Fcc_PARALLEL(Fcc_POINT3(2, 0, 0), Fcc_POINT3(-3, 0, 0)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_LINECROSS
+
+$$
+\begin{gathered}u=B-A,\ v=D-C,\quad X=A+\frac{\det(C-A,v)}{\det(u,v)}u\\A=(0,0),\ B=(4,4),\ C=(0,4),\ D=(4,0)\Rightarrow X=(2,2)\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Vier 2D-Punkte bestimmen zwei unendliche Geraden; die Punkte jedes Paars müssen verschieden sein. Parallele oder nahezu parallele Richtungen (Betrag der normierten Determinante unter 1e-14) werden abgelehnt.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_LINECROSS(Fcc_POINT2(0, 0), Fcc_POINT2(4, 4), Fcc_POINT2(0, 4), Fcc_POINT2(4, 0));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 2.000000
+```
+
+### Fcc_SEGMENTCROSS
+
+$$
+\begin{gathered}o(P,Q,R)=\det(Q-P,R-P)\\o(A,B,C)o(A,B,D)<0,\quad o(C,D,A)o(C,D,B)<0\\A=(0,0),\ B=(4,4),\ C=(0,4),\ D=(4,0)\\o(A,B,C)o(A,B,D)=-256,\quad o(C,D,A)o(C,D,B)=-256\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Vier 2D-Punkte; entgegengesetzte Orientierungszeichen kennzeichnen eine echte Kreuzung. Kollineare Überlappung und Berührung an Endpunkten zählen ebenfalls, sofern ein kollinearer Punkt auf der anderen Strecke liegt.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    IF Fcc_SEGMENTCROSS(Fcc_POINT2(0, 0), Fcc_POINT2(4, 4), Fcc_POINT2(0, 4), Fcc_POINT2(4, 0)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_CIRCLEHITS
+
+$$
+\begin{gathered}h=\frac{\|(O-A)\times(B-A)\|}{\|B-A\|},\quad N=\begin{cases}0&h>r\\1&h=r\\2&h<r\end{cases}\\O=(0,0,0),\ A=(-3,0,0),\ B=(3,0,0),\ r=2\Rightarrow h=0,\ N=2\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Punkte gleicher Dimension (2 oder 3), verschiedene Geradenpunkte und Radius ≥ 0. Zählt die Schnittpunkte der unendlichen Geraden mit Kreislinie oder Kugeloberfläche; Tangentialität unterliegt Gleitkommarundung.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_CIRCLEHITS(Fcc_POINT3(-3, 0, 0), Fcc_POINT3(3, 0, 0), Fcc_POINT3(0, 0, 0), 2) \L;
+    ret 0;
+::EFcc
+```
+```output
+2
+```
+
+### Fcc_LINECIRCLE
+
+$$
+\begin{gathered}u=(B-A)/\|B-A\|,\quad c=(O-A)\cdot u,\quad h=\|(O-A)\times u\|\\X_{\pm}=A+(c\pm\sqrt{r^2-h^2})u\\A=(-3,0,0),\ B=(3,0,0),\ O=(0,0,0),\ r=2\\X_-=(-2,0,0),\quad X_+=(2,0,0)\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Gleicher Definitionsbereich wie CIRCLEHITS. Gibt bei Tangentialität eine Zeile oder zwei Zeilen in Richtung A nach B zurück; ohne Schnittpunkt tritt ein Fehler auf.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_R[1][1];
+    $VT_R = Fcc_LINECIRCLE(Fcc_POINT3(-3, 0, 0), Fcc_POINT3(3, 0, 0), Fcc_POINT3(0, 0, 0), 2);
+    Psh >> Fcc_FMTFIXED($VT_R[0][0], 6) >> " " >> Fcc_FMTFIXED($VT_R[0][1], 6) >> " " >> Fcc_FMTFIXED($VT_R[0][2], 6) \L;
+    Psh >> Fcc_FMTFIXED($VT_R[1][0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1][1], 6) >> " " >> Fcc_FMTFIXED($VT_R[1][2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000 0.000000 0.000000
+2.000000 0.000000 0.000000
+```
+
+### Fcc_TRIANGLEAREA
+
+$$
+\begin{gathered}S=\tfrac12\|(B-A)\times(C-A)\|\\A=(0,0,0),\ B=(4,0,0),\ C=(0,3,0)\Rightarrow S=\tfrac12(12)=6\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Drei Punkte gleicher Dimension (2 oder 3); kollineare Punkte ergeben null. Ergebnis in Quadrat-Längeneinheiten.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TRIANGLEAREA(Fcc_POINT3(0, 0, 0), Fcc_POINT3(4, 0, 0), Fcc_POINT3(0, 3, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+6.000000
+```
+
+### Fcc_POLYGONAREA
+
+$$
+\begin{gathered}S=\frac12\left|\sum_{i=1}^{n}(x_i y_{i+1}-x_{i+1}y_i)\right|,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow S=12\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Einfaches ebenes Polygon mit mindestens drei geordneten Eckpunkten, je einer pro Zeile einer Matrix mit zwei Spalten. Gibt den vorzeichenlosen Flächeninhalt zurück; eine vorzeichenbehaftete Summe von null ergibt null.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Psh >> Fcc_FMTFIXED(Fcc_POLYGONAREA($VT_P), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+12.000000
+```
+
+### Fcc_POLYGONLENGTH
+
+$$
+\begin{gathered}L=\sum_{i=1}^{n}\|P_{i+1}-P_i\|,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow L=4+3+4+3=14\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Gleicher Matrixaufbau wie POLYGONAREA. Enthält die Schlusskante vom letzten zum ersten Eckpunkt; Ergebnis in Längeneinheiten.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Psh >> Fcc_FMTFIXED(Fcc_POLYGONLENGTH($VT_P), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+14.000000
+```
+
+### Fcc_POLYGONCENTER
+
+$$
+\begin{gathered}q_i=x_i y_{i+1}-x_{i+1}y_i,\quad S_s=\tfrac12\sum_i q_i\\C=\frac{1}{6S_s}\sum_i(P_i+P_{i+1})q_i,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow S_s=12,\ C=(2,1.5)\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Einfaches Polygon mit von null verschiedener vorzeichenbehafteter Fläche, gleicher Matrixaufbau wie POLYGONAREA. Gibt den Flächenschwerpunkt zurück, nicht den arithmetischen Mittelwert der Eckpunkte.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Vector $VT_R[1];
+    $VT_R = Fcc_POLYGONCENTER($VT_P);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 1.500000
+```
+
+### Fcc_INPOLYGON
+
+$$
+\begin{gathered}P\in\Omega\iff P\in\partial\Omega\ \lor\ N_{\mathrm{ray}}(P)\equiv1\pmod2\\\Omega=[0,4]\times[0,3],\quad P=(2,1),\quad N_{\mathrm{ray}}=1\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Einfaches Polygon und ein 2D-Punkt. Randpunkte sind enthalten; andernfalls werden Kreuzungen des horizontalen Strahls nach der halboffenen Kantenregel gezählt (ein Endpunkt strikt oberhalb, der andere auf oder unterhalb des Strahls). Ungerade Parität bedeutet innen.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    IF Fcc_INPOLYGON($VT_P, Fcc_POINT2(2, 1)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_TETRAVOLUME
+
+$$
+\begin{gathered}V=\frac{|(B-A)\cdot((C-A)\times(D-A))|}{6}\\A=(0,0,0),\ B=(2,0,0),\ C=(0,3,0),\ D=(0,0,4)\Rightarrow V=4\end{gathered}
+$$
+
+- **Definitionsbereich und Einheiten:** Vier 3D-Punkte; koplanare Punkte ergeben null. Gibt das vorzeichenlose Volumen in kubischen Längeneinheiten zurück.
+
+Erwartete Ausgabe:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TETRAVOLUME(Fcc_POINT3(0, 0, 0), Fcc_POINT3(2, 0, 0), Fcc_POINT3(0, 3, 0), Fcc_POINT3(0, 0, 4)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```

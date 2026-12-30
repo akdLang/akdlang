@@ -2365,105 +2365,145 @@
       "name": "Fcc_POINT2",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_POINT3",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_DISTANCE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_MIDPOINT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_ANGLEBETWEEN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_LINEDIST",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_SEGMENTDIST",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_PLANE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_PLANEDIST",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_LINEPLANE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52693668859,
+        "commit": "fa8534a82111d2cb16fd5266c84be8a0020db70a"
+      }
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_PARALLEL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_LINECROSS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_SEGMENTCROSS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_CIRCLEHITS",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_LINECIRCLE",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
@@ -2535,36 +2575,36 @@
       "library": "AKGEOMATH",
       "name": "Fcc_TRIANGLEAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_POLYGONAREA",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_POLYGONLENGTH",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_POLYGONCENTER",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
       "name": "Fcc_INPOLYGON",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",
@@ -2669,8 +2709,8 @@
       "library": "AKGEOMATH",
       "name": "Fcc_TETRAVOLUME",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKGEOMATH",

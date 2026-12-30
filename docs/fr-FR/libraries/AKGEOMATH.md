@@ -832,3 +832,288 @@ Int Fcc_MAIN() ::
 ```output
 1.000000 1.000000 2.000000
 ```
+
+### Fcc_PARALLEL
+
+$$
+\begin{gathered}\|\hat u\times\hat v\|<10^{-14},\quad \hat u=u/\|u\|,\ \hat v=v/\|v\|\\u=(2,0,0),\ v=(-3,0,0)\Rightarrow0<10^{-14}\end{gathered}
+$$
+
+- **Domaine et unités:** Vecteurs non nuls de même dimension (2 ou 3) ; les directions opposées sont également parallèles.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    IF Fcc_PARALLEL(Fcc_POINT3(2, 0, 0), Fcc_POINT3(-3, 0, 0)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_LINECROSS
+
+$$
+\begin{gathered}u=B-A,\ v=D-C,\quad X=A+\frac{\det(C-A,v)}{\det(u,v)}u\\A=(0,0),\ B=(4,4),\ C=(0,4),\ D=(4,0)\Rightarrow X=(2,2)\end{gathered}
+$$
+
+- **Domaine et unités:** Quatre points 2D définissent deux droites infinies ; les points de chaque paire doivent être distincts. Les directions parallèles ou presque parallèles (valeur absolue du déterminant normalisé inférieure à 1e-14) sont rejetées.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_LINECROSS(Fcc_POINT2(0, 0), Fcc_POINT2(4, 4), Fcc_POINT2(0, 4), Fcc_POINT2(4, 0));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 2.000000
+```
+
+### Fcc_SEGMENTCROSS
+
+$$
+\begin{gathered}o(P,Q,R)=\det(Q-P,R-P)\\o(A,B,C)o(A,B,D)<0,\quad o(C,D,A)o(C,D,B)<0\\A=(0,0),\ B=(4,4),\ C=(0,4),\ D=(4,0)\\o(A,B,C)o(A,B,D)=-256,\quad o(C,D,A)o(C,D,B)=-256\end{gathered}
+$$
+
+- **Domaine et unités:** Quatre points 2D ; des signes d’orientation opposés indiquent un croisement strict. Le recouvrement colinéaire et le contact aux extrémités comptent également, en vérifiant si un point colinéaire appartient à l’autre segment.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    IF Fcc_SEGMENTCROSS(Fcc_POINT2(0, 0), Fcc_POINT2(4, 4), Fcc_POINT2(0, 4), Fcc_POINT2(4, 0)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_CIRCLEHITS
+
+$$
+\begin{gathered}h=\frac{\|(O-A)\times(B-A)\|}{\|B-A\|},\quad N=\begin{cases}0&h>r\\1&h=r\\2&h<r\end{cases}\\O=(0,0,0),\ A=(-3,0,0),\ B=(3,0,0),\ r=2\Rightarrow h=0,\ N=2\end{gathered}
+$$
+
+- **Domaine et unités:** Points de même dimension (2 ou 3), deux points distincts pour la droite et rayon ≥ 0. Compte les intersections de la droite infinie avec le cercle ou la surface sphérique ; la tangence est soumise aux arrondis en virgule flottante.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_CIRCLEHITS(Fcc_POINT3(-3, 0, 0), Fcc_POINT3(3, 0, 0), Fcc_POINT3(0, 0, 0), 2) \L;
+    ret 0;
+::EFcc
+```
+```output
+2
+```
+
+### Fcc_LINECIRCLE
+
+$$
+\begin{gathered}u=(B-A)/\|B-A\|,\quad c=(O-A)\cdot u,\quad h=\|(O-A)\times u\|\\X_{\pm}=A+(c\pm\sqrt{r^2-h^2})u\\A=(-3,0,0),\ B=(3,0,0),\ O=(0,0,0),\ r=2\\X_-=(-2,0,0),\quad X_+=(2,0,0)\end{gathered}
+$$
+
+- **Domaine et unités:** Même domaine que CIRCLEHITS. Renvoie une ligne en cas de tangence ou deux lignes ordonnées dans le sens de A vers B ; l’absence d’intersection provoque une erreur.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_R[1][1];
+    $VT_R = Fcc_LINECIRCLE(Fcc_POINT3(-3, 0, 0), Fcc_POINT3(3, 0, 0), Fcc_POINT3(0, 0, 0), 2);
+    Psh >> Fcc_FMTFIXED($VT_R[0][0], 6) >> " " >> Fcc_FMTFIXED($VT_R[0][1], 6) >> " " >> Fcc_FMTFIXED($VT_R[0][2], 6) \L;
+    Psh >> Fcc_FMTFIXED($VT_R[1][0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1][1], 6) >> " " >> Fcc_FMTFIXED($VT_R[1][2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000 0.000000 0.000000
+2.000000 0.000000 0.000000
+```
+
+### Fcc_TRIANGLEAREA
+
+$$
+\begin{gathered}S=\tfrac12\|(B-A)\times(C-A)\|\\A=(0,0,0),\ B=(4,0,0),\ C=(0,3,0)\Rightarrow S=\tfrac12(12)=6\end{gathered}
+$$
+
+- **Domaine et unités:** Trois points de même dimension (2 ou 3) ; des points alignés donnent zéro. Résultat en unités de longueur au carré.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TRIANGLEAREA(Fcc_POINT3(0, 0, 0), Fcc_POINT3(4, 0, 0), Fcc_POINT3(0, 3, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+6.000000
+```
+
+### Fcc_POLYGONAREA
+
+$$
+\begin{gathered}S=\frac12\left|\sum_{i=1}^{n}(x_i y_{i+1}-x_{i+1}y_i)\right|,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow S=12\end{gathered}
+$$
+
+- **Domaine et unités:** Polygone plan simple d’au moins trois sommets ordonnés, un par ligne d’une matrice à deux colonnes. Renvoie l’aire non signée ; une somme algébrique nulle donne zéro.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Psh >> Fcc_FMTFIXED(Fcc_POLYGONAREA($VT_P), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+12.000000
+```
+
+### Fcc_POLYGONLENGTH
+
+$$
+\begin{gathered}L=\sum_{i=1}^{n}\|P_{i+1}-P_i\|,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow L=4+3+4+3=14\end{gathered}
+$$
+
+- **Domaine et unités:** Même disposition matricielle que POLYGONAREA. Inclut le côté de fermeture du dernier sommet au premier ; résultat en unités de longueur.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Psh >> Fcc_FMTFIXED(Fcc_POLYGONLENGTH($VT_P), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+14.000000
+```
+
+### Fcc_POLYGONCENTER
+
+$$
+\begin{gathered}q_i=x_i y_{i+1}-x_{i+1}y_i,\quad S_s=\tfrac12\sum_i q_i\\C=\frac{1}{6S_s}\sum_i(P_i+P_{i+1})q_i,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow S_s=12,\ C=(2,1.5)\end{gathered}
+$$
+
+- **Domaine et unités:** Polygone simple d’aire algébrique non nulle, même disposition matricielle que POLYGONAREA. Renvoie le centroïde de l’aire, et non la moyenne arithmétique des sommets.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Vector $VT_R[1];
+    $VT_R = Fcc_POLYGONCENTER($VT_P);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 1.500000
+```
+
+### Fcc_INPOLYGON
+
+$$
+\begin{gathered}P\in\Omega\iff P\in\partial\Omega\ \lor\ N_{\mathrm{ray}}(P)\equiv1\pmod2\\\Omega=[0,4]\times[0,3],\quad P=(2,1),\quad N_{\mathrm{ray}}=1\end{gathered}
+$$
+
+- **Domaine et unités:** Polygone simple et point 2D. Les points du bord sont inclus ; sinon, compter les intersections du rayon horizontal selon la règle semi-ouverte (une extrémité strictement au-dessus du rayon, l’autre sur celui-ci ou en dessous). Une parité impaire indique l’intérieur.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    IF Fcc_INPOLYGON($VT_P, Fcc_POINT2(2, 1)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_TETRAVOLUME
+
+$$
+\begin{gathered}V=\frac{|(B-A)\cdot((C-A)\times(D-A))|}{6}\\A=(0,0,0),\ B=(2,0,0),\ C=(0,3,0),\ D=(0,0,4)\Rightarrow V=4\end{gathered}
+$$
+
+- **Domaine et unités:** Quatre points 3D ; des points coplanaires donnent zéro. Renvoie le volume non signé en unités de longueur au cube.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TETRAVOLUME(Fcc_POINT3(0, 0, 0), Fcc_POINT3(2, 0, 0), Fcc_POINT3(0, 3, 0), Fcc_POINT3(0, 0, 4)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```

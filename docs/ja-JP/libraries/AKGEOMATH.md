@@ -832,3 +832,288 @@ Int Fcc_MAIN() ::
 ```output
 1.000000 1.000000 2.000000
 ```
+
+### Fcc_PARALLEL
+
+$$
+\begin{gathered}\|\hat u\times\hat v\|<10^{-14},\quad \hat u=u/\|u\|,\ \hat v=v/\|v\|\\u=(2,0,0),\ v=(-3,0,0)\Rightarrow0<10^{-14}\end{gathered}
+$$
+
+- **定義域と単位:** 同じ次元（2または3）の非零ベクトル。反対方向も平行と判定する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    IF Fcc_PARALLEL(Fcc_POINT3(2, 0, 0), Fcc_POINT3(-3, 0, 0)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_LINECROSS
+
+$$
+\begin{gathered}u=B-A,\ v=D-C,\quad X=A+\frac{\det(C-A,v)}{\det(u,v)}u\\A=(0,0),\ B=(4,4),\ C=(0,4),\ D=(4,0)\Rightarrow X=(2,2)\end{gathered}
+$$
+
+- **定義域と単位:** 4つの2次元点で2本の無限直線を定義する。各組の点は異なるものとする。平行またはほぼ平行な方向（正規化した行列式の絶対値が1e-14未満）は拒否する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_LINECROSS(Fcc_POINT2(0, 0), Fcc_POINT2(4, 4), Fcc_POINT2(0, 4), Fcc_POINT2(4, 0));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 2.000000
+```
+
+### Fcc_SEGMENTCROSS
+
+$$
+\begin{gathered}o(P,Q,R)=\det(Q-P,R-P)\\o(A,B,C)o(A,B,D)<0,\quad o(C,D,A)o(C,D,B)<0\\A=(0,0),\ B=(4,4),\ C=(0,4),\ D=(4,0)\\o(A,B,C)o(A,B,D)=-256,\quad o(C,D,A)o(C,D,B)=-256\end{gathered}
+$$
+
+- **定義域と単位:** 4つの2次元点を指定する。向きの符号が互いに逆なら厳密な交差となる。同一直線上の重なりや端点での接触も、共線点が相手の線分上にあるかを調べて判定する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    IF Fcc_SEGMENTCROSS(Fcc_POINT2(0, 0), Fcc_POINT2(4, 4), Fcc_POINT2(0, 4), Fcc_POINT2(4, 0)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_CIRCLEHITS
+
+$$
+\begin{gathered}h=\frac{\|(O-A)\times(B-A)\|}{\|B-A\|},\quad N=\begin{cases}0&h>r\\1&h=r\\2&h<r\end{cases}\\O=(0,0,0),\ A=(-3,0,0),\ B=(3,0,0),\ r=2\Rightarrow h=0,\ N=2\end{gathered}
+$$
+
+- **定義域と単位:** 同じ次元（2または3）の点、直線上の異なる2点、半径≥0を指定する。無限直線と円周または球面の交点数を返す。接線の判定には浮動小数点の丸めが影響する。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_CIRCLEHITS(Fcc_POINT3(-3, 0, 0), Fcc_POINT3(3, 0, 0), Fcc_POINT3(0, 0, 0), 2) \L;
+    ret 0;
+::EFcc
+```
+```output
+2
+```
+
+### Fcc_LINECIRCLE
+
+$$
+\begin{gathered}u=(B-A)/\|B-A\|,\quad c=(O-A)\cdot u,\quad h=\|(O-A)\times u\|\\X_{\pm}=A+(c\pm\sqrt{r^2-h^2})u\\A=(-3,0,0),\ B=(3,0,0),\ O=(0,0,0),\ r=2\\X_-=(-2,0,0),\quad X_+=(2,0,0)\end{gathered}
+$$
+
+- **定義域と単位:** CIRCLEHITSと同じ定義域。接する場合は1行、2交点の場合はAからBの順に2行を返す。交点がなければエラーとなる。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_R[1][1];
+    $VT_R = Fcc_LINECIRCLE(Fcc_POINT3(-3, 0, 0), Fcc_POINT3(3, 0, 0), Fcc_POINT3(0, 0, 0), 2);
+    Psh >> Fcc_FMTFIXED($VT_R[0][0], 6) >> " " >> Fcc_FMTFIXED($VT_R[0][1], 6) >> " " >> Fcc_FMTFIXED($VT_R[0][2], 6) \L;
+    Psh >> Fcc_FMTFIXED($VT_R[1][0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1][1], 6) >> " " >> Fcc_FMTFIXED($VT_R[1][2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000 0.000000 0.000000
+2.000000 0.000000 0.000000
+```
+
+### Fcc_TRIANGLEAREA
+
+$$
+\begin{gathered}S=\tfrac12\|(B-A)\times(C-A)\|\\A=(0,0,0),\ B=(4,0,0),\ C=(0,3,0)\Rightarrow S=\tfrac12(12)=6\end{gathered}
+$$
+
+- **定義域と単位:** 同じ次元（2または3）の3点を指定する。共線点の場合は0。結果は長さの単位の2乗。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TRIANGLEAREA(Fcc_POINT3(0, 0, 0), Fcc_POINT3(4, 0, 0), Fcc_POINT3(0, 3, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+6.000000
+```
+
+### Fcc_POLYGONAREA
+
+$$
+\begin{gathered}S=\frac12\left|\sum_{i=1}^{n}(x_i y_{i+1}-x_{i+1}y_i)\right|,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow S=12\end{gathered}
+$$
+
+- **定義域と単位:** 3頂点以上の単純平面多角形を、順序付き頂点1つにつき1行、2列の行列で指定する。符号なし面積を返す。符号付き和が0なら面積は0。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Psh >> Fcc_FMTFIXED(Fcc_POLYGONAREA($VT_P), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+12.000000
+```
+
+### Fcc_POLYGONLENGTH
+
+$$
+\begin{gathered}L=\sum_{i=1}^{n}\|P_{i+1}-P_i\|,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow L=4+3+4+3=14\end{gathered}
+$$
+
+- **定義域と単位:** POLYGONAREAと同じ行列形式。最後の頂点から最初の頂点への辺も含む。結果の単位は長さ。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Psh >> Fcc_FMTFIXED(Fcc_POLYGONLENGTH($VT_P), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+14.000000
+```
+
+### Fcc_POLYGONCENTER
+
+$$
+\begin{gathered}q_i=x_i y_{i+1}-x_{i+1}y_i,\quad S_s=\tfrac12\sum_i q_i\\C=\frac{1}{6S_s}\sum_i(P_i+P_{i+1})q_i,\quad P_{n+1}=P_1\\P=((0,0),(4,0),(4,3),(0,3))\Rightarrow S_s=12,\ C=(2,1.5)\end{gathered}
+$$
+
+- **定義域と単位:** 符号付き面積が零でない単純多角形をPOLYGONAREAと同じ行列形式で指定する。頂点の算術平均ではなく面積重心を返す。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    Vector $VT_R[1];
+    $VT_R = Fcc_POLYGONCENTER($VT_P);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 1.500000
+```
+
+### Fcc_INPOLYGON
+
+$$
+\begin{gathered}P\in\Omega\iff P\in\partial\Omega\ \lor\ N_{\mathrm{ray}}(P)\equiv1\pmod2\\\Omega=[0,4]\times[0,3],\quad P=(2,1),\quad N_{\mathrm{ray}}=1\end{gathered}
+$$
+
+- **定義域と単位:** 単純多角形と2次元点を指定する。境界上の点は内側とみなす。それ以外では水平半直線との交差を半開辺規則（一方の端点は半直線より厳密に上、他方は同じ高さか下）で数える。奇数なら内部にある。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Matrix $VT_P[4][2] = {{0,0},{4,0},{4,3},{0,3}};
+    IF Fcc_INPOLYGON($VT_P, Fcc_POINT2(2, 1)) ::
+        Psh >> 1 \L;
+    ::EIF
+
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_TETRAVOLUME
+
+$$
+\begin{gathered}V=\frac{|(B-A)\cdot((C-A)\times(D-A))|}{6}\\A=(0,0,0),\ B=(2,0,0),\ C=(0,3,0),\ D=(0,0,4)\Rightarrow V=4\end{gathered}
+$$
+
+- **定義域と単位:** 4つの3次元点を指定する。同一平面上の点の場合は0。符号なし体積を長さの単位の3乗で返す。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TETRAVOLUME(Fcc_POINT3(0, 0, 0), Fcc_POINT3(2, 0, 0), Fcc_POINT3(0, 3, 0), Fcc_POINT3(0, 0, 4)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```
