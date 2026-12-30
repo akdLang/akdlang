@@ -16,7 +16,7 @@ A versão publicada é um pré-lançamento alpha. O projeto está em testes beta
 **Plataforma**
 
 - Apenas Linux x86-64. O pacote foi testado no Ubuntu 24.04.
-- Uma thread. Não há garantia de tempo real.
+- Execução em uma única thread. Não há garantia de tempo real.
 - Os programas compilados são estáticos, mas as bibliotecas que utilizam SQLite, HTTP, imagens, criptografia ou expressões regulares precisam dos pacotes do sistema.
 
 **Tamanhos**
@@ -33,10 +33,10 @@ A versão publicada é um pré-lançamento alpha. O projeto está em testes beta
 
 **Bibliotecas**
 
-- AKODE não tem método para problemas rígidos.
-- AKASTRO é limitada a dois corpos e órbitas elípticas. É destinada a estudos, não à navegação.
-- AKNET atende uma conexão por vez. IPv6 não foi testado em uma rede real.
-- AKDB lê todo o resultado na memória, e Redis não tem TLS.
+- A AKODE não oferece métodos para problemas rígidos.
+- A AKASTRO limita-se a dois corpos e órbitas elípticas. É destinada a estudos, não à navegação.
+- A AKNET atende uma conexão por vez. IPv6 não foi testado em uma rede real.
+- A AKDB lê todo o resultado na memória, e Redis não tem TLS.
 
 **Ferramentas**
 

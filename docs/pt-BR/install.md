@@ -6,14 +6,14 @@ akdLang Standard Edition é um compilador nativo para Linux x86-64. O pacote Deb
 
 ## Escolha sua versão
 
-- **Candidata SE 1.0.0-alpha.2:** use o artefato da candidata à versão de uma execução bem-sucedida do [GitHub Actions](https://github.com/akdLang/akdlang/actions) para o PR correspondente ou gere o pacote a partir do código-fonte, conforme indicado abaixo. Trata-se de uma candidata pré-lançamento, não de uma versão oficial publicada.
+- **Candidata SE 1.0.0-alpha.2:** use o artefato de pré-lançamento de uma execução bem-sucedida do [GitHub Actions](https://github.com/akdLang/akdlang/actions) para o PR correspondente ou gere o pacote a partir do código-fonte, conforme indicado abaixo. Trata-se de uma versão candidata de pré-lançamento, não de uma versão oficial publicada.
 - **Versão anterior publicada:** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Seu pacote e extensão têm números de versão diferentes. Não misture as duas versões.
 
 O repositório é privado: você precisa de acesso para baixar os arquivos. Nenhum PPA foi publicado.
 
 ## Instale a candidata alpha.2
 
-Extraia o arquivo compactado da candidata à versão ou coloque os arquivos equivalentes de distribuição em uma única pasta:
+Extraia o arquivo compactado da versão candidata ou coloque os arquivos equivalentes de distribuição em uma única pasta:
 
 - `akdlang_1.0.0-alpha.2_amd64.deb`
 - `akdlang-0.9.102.vsix` (extensão opcional do VS Code)
@@ -28,7 +28,7 @@ sudo apt update
 sudo apt install ./akdlang_1.0.0-alpha.2_amd64.deb
 ```
 
-A arquitetura deve ser `x86_64` e ambas as somas de verificação devem retornar OK antes da instalação. Se você gerou o pacote localmente, use o nome do arquivo em `dist/` (com `~alpha.2` em vez de `-alpha.2`) e verifique o manifesto gerado.
+A arquitetura deve ser `x86_64` e ambas as somas de verificação devem retornar OK antes de instalar. Se você gerou o pacote localmente, use o nome do arquivo em `dist/` (com `~alpha.2` em vez de `-alpha.2`) e verifique o manifesto gerado.
 
 O instalador solicita em inglês o idioma dos diagnósticos; o inglês é selecionado por padrão. Uma instalação não interativa também usa inglês:
 
@@ -131,7 +131,7 @@ cd akdlang
 ./akdlang --version
 ```
 
-Isso grava `akdlangc` na mesma pasta. Execute programas com `./akdlang exec program.akdl`. Recompile após trazer alterações do repositório; um compilador já presente no PATH ou na cópia local pode ser mais antigo que o código-fonte.
+O processo gera `akdlangc` na mesma pasta. Execute programas com `./akdlang exec program.akdl`. Recompile após trazer alterações do repositório; um compilador já presente no PATH ou na cópia local pode ser mais antigo que o código-fonte.
 
 Para gerar e instalar o próprio pacote Debian:
 
@@ -158,4 +158,4 @@ Isso remove o compilador e os arquivos instalados pelo pacote, mas mantém a con
 sudo apt purge akdlang
 ```
 
-O purge remove `/etc/akdlang`, mas mantém intactos os projetos, os programas compilados, a extensão do VS Code e a configuração do usuário em `~/.config/akdlang`. Para uma preferência de idioma completamente nova na reinstalação, use uma nova conta de usuário (ou faça uma cópia de segurança da configuração anterior separadamente).
+O purge remove `/etc/akdlang`, mas mantém intactos os projetos, os programas compilados, a extensão do VS Code e a configuração do usuário em `~/.config/akdlang`. Para redefinir completamente a preferência de idioma ao reinstalar, use uma nova conta de usuário (ou faça uma cópia de segurança da configuração anterior separadamente).

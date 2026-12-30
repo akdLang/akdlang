@@ -2,13 +2,13 @@
 
 [🇺🇸 English](../en/languages.md) · [🇧🇷 Português (Brasil)](../pt-BR/languages.md) · [🇪🇸 Español](../es-ES/languages.md) · [🇫🇷 Français](../fr-FR/languages.md) · [🇩🇪 Deutsch](../de-DE/languages.md) · [🇯🇵 日本語](../ja-JP/languages.md) · [🇨🇳 简体中文](../zh-CN/languages.md)
 
-Os erros e as mensagens do compilador, dos programas compilados e da extensão existem em sete idiomas: `en-US`, `pt-BR`, `es-ES`, `fr-FR`, `de-DE`, `ja-JP` e `zh-CN`.
+Os diagnósticos e as mensagens do compilador, dos programas compilados e da extensão estão disponíveis em sete idiomas: `en-US`, `pt-BR`, `es-ES`, `fr-FR`, `de-DE`, `ja-JP` e `zh-CN`.
 
 **O idioma em que você programa não muda.** Palavras-chave, tipos, funções, bibliotecas e textos do seu próprio código permanecem os mesmos. O mesmo código-fonte gera o mesmo executável e os mesmos resultados em todos os idiomas.
 
 ## Qual idioma é usado
 
-O primeiro disponível, nesta ordem:
+É usada a primeira configuração disponível, nesta ordem:
 
 1. `--lang`, para um único comando. A extensão também utiliza este nível.
 2. A escolha do usuário: `akdlang config set language de-DE`.

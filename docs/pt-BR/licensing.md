@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/licensing.md) · [🇧🇷 Português (Brasil)](../pt-BR/licensing.md) · [🇪🇸 Español](../es-ES/licensing.md) · [🇫🇷 Français](../fr-FR/licensing.md) · [🇩🇪 Deutsch](../de-DE/licensing.md) · [🇯🇵 日本語](../ja-JP/licensing.md) · [🇨🇳 简体中文](../zh-CN/licensing.md)
 
-Copyright 2026 Thiago Alan. A akdLang está sob a [licença Apache 2.0 com a exceção LLVM](../../LICENSE), incluindo a documentação e os exemplos. Você pode usá-la, modificá-la e distribuí-la, inclusive em produtos comerciais. Esta página é um resumo, não uma orientação jurídica.
+Copyright 2026 Thiago Alan. A akdLang está sob a [licença Apache 2.0 com a exceção LLVM](../../LICENSE), incluindo a documentação e os exemplos. Você pode usar, modificar e distribuir a akdLang, inclusive em produtos comerciais. Esta página é um resumo, não uma orientação jurídica.
 
 ## Seus programas
 

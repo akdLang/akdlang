@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/README.md) · [🇧🇷 Português (Brasil)](../pt-BR/README.md) · [🇪🇸 Español](../es-ES/README.md) · [🇫🇷 Français](../fr-FR/README.md) · [🇩🇪 Deutsch](../de-DE/README.md) · [🇯🇵 日本語](../ja-JP/README.md) · [🇨🇳 简体中文](../zh-CN/README.md)
 
-O inglês é o manual de referência. Esta edição em português foi traduzida a partir dele e está sujeita a revisão técnica e linguística. As demais traduções seguem o mesmo contrato.
+O inglês é o manual de referência. Esta edição em português é uma tradução desse manual e ainda precisa de revisão técnica e linguística independente. As demais traduções seguem o mesmo contrato.
 
 **Academic Knowledge Development Language (SE)** para Linux x86-64. A versão atual do código-fonte é `1.0.0-alpha.2`; o projeto está em testes beta após o congelamento de funcionalidades, e ainda não foi publicado um pacote beta. Use o comando `akdlang` e os arquivos-fonte `.akdl` nesta revisão. O inglês é o idioma de referência do manual do usuário. Os [registros técnicos](../README.md) estão principalmente em português.
 
@@ -11,7 +11,7 @@ O inglês é o manual de referência. Esta edição em português foi traduzida 
 [Classes e callbacks de instância](objects.md)
 
 - [Instalação](install.md): pacote candidato testado, compilação a partir do código-fonte e verificação em máquina limpa
-- [Notas de lançamento da candidata Alpha.2](../RELEASE-1.0.0-alpha.2.md)
+- [Notas de lançamento da candidata alpha.2](../RELEASE-1.0.0-alpha.2.md)
 - [Primeiros passos](first-steps.md): seu primeiro programa, funções, vetores e matrizes
 - [Referência da linguagem](language.md): tipos, operadores, fluxo de controle, módulos, estruturas e memória
 - [Exemplos](../../examples/README.md) e [nove aplicações](../../applications/README.md)
