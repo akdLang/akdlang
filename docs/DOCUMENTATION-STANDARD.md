@@ -12,7 +12,7 @@ For every exposed standard-library function, including aliases:
 4. Defined edge cases, limits, error behavior and relevant precision or resource caveats. Avoid unsubstantiated accuracy, performance or safety claims.
 5. Where needed, cite the versioned source, authoritative specification or mathematical reference. No invented references or historical explanations.
 
-See the [logarithms pilot](en/akmath-logarithms.md). The seven-language user manuals and the generated library and diagnostic references share a single versioned source. The detailed per-library contracts and per-function worked examples are a separate coverage milestone. Technical and native-speaker review of translations is still required.
+See the [logarithms pilot](en/akmath-logarithms.md). The seven-language user manuals and the generated library and diagnostic references share a single versioned source. The 31 detailed library contracts are available in all seven languages. Individual worked examples remain a separate coverage milestone. AI-assisted language review does not constitute native-speaker human approval; technical validation and native-speaker review remain distinct.
 
 ## Acceptance criteria
 
@@ -24,4 +24,4 @@ See the [logarithms pilot](en/akmath-logarithms.md). The seven-language user man
 
 ## Layout during migration
 
-Keep `docs/en/` as the English master, with `docs/pt-BR/`, `docs/es-ES/`, `docs/fr-FR/`, `docs/de-DE/`, `docs/ja-JP/` and `docs/zh-CN/` mirroring stable relative filenames. The generated API and diagnostic references use the compiler/editor message catalogs in all seven languages. Detailed contracts retain the Portuguese originals as historical source material and link to translated versions as each becomes available. The current user manual covers installation, first steps, language, classes, CLI, editor/debugging, diagnostics, library catalog, limitations and licensing. Each release must track the separate completeness of those manual pages, individual library contracts and executable per-function examples; do not present unfinished technical coverage as complete.
+Keep `docs/en/` as the English master, with `docs/pt-BR/`, `docs/es-ES/`, `docs/fr-FR/`, `docs/de-DE/`, `docs/ja-JP/` and `docs/zh-CN/` mirroring stable relative filenames. The generated API and diagnostic references use the compiler/editor message catalogs in all seven languages. Detailed contracts retain the Portuguese originals and link to all six translated versions. The API indexes use the reviewed contract descriptions while verifying each signature and return type against the versioned registry. The current user manual covers installation, first steps, language, classes, CLI, editor/debugging, diagnostics, library catalog, limitations and licensing. Each release must track the separate completeness of those manual pages, individual library contracts and executable per-function examples; do not present unfinished technical coverage as complete.

@@ -118,3 +118,7 @@ CT-10527 a CT-10565. [Capturas individuais](akmath-especiais.jsonl), uma linha J
 ## AKMAG · Teoria dos números e combinatória
 
 CT-10566 a CT-10629. [Capturas individuais](akmag-inteiros.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmag-inteiros.md).
+
+## AKMAG · Limite antes da conta
+
+CT-10630. [Captura](akmag-limites.jsonl), uma linha JSON, gerada por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../akmag-limites.md).

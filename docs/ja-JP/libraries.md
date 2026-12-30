@@ -38,22 +38,22 @@
 
 ## AKMATH
 
-数学. [仕様と制限（ポルトガル語）](../libraries/AKMATH.md).
+数学. [仕様と制限](libraries/AKMATH.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
 | `Fcc_SQRT(Number)` | Double | 平方根 |
-| `Fcc_SIN(Number)` | Double | ラジアン角の正弦 |
-| `Fcc_COS(Number)` | Double | ラジアン角の余弦 |
-| `Fcc_TAN(Number)` | Double | ラジアン角の正接 |
+| `Fcc_SIN(Number)` | Double | ラジアンで指定した角度の正弦 |
+| `Fcc_COS(Number)` | Double | ラジアンで指定した角度の余弦 |
+| `Fcc_TAN(Number)` | Double | ラジアンで指定した角度の正接 |
 | `Fcc_LN(Number)` | Double | 自然対数 |
 | `Fcc_LOG(Number)` | Double | 常用対数(底10) |
 | `Fcc_LOG10(Number)` | Double | 常用対数(底10) |
 | `Fcc_EXP(Number)` | Double | 自然指数関数 |
 | `Fcc_ABS(Number)` | Int/Double | 絶対値(Int はそのまま、他は Double を返す) |
 | `Fcc_POW(Number, Number)` | Double | Double のべき乗 |
-| `Fcc_FLOOR(Number)` | Double | 切り捨て(Double) |
-| `Fcc_CEIL(Number)` | Double | 切り上げ(Double) |
+| `Fcc_FLOOR(Number)` | Double | 負の無限大方向へ丸める（Double） |
+| `Fcc_CEIL(Number)` | Double | 正の無限大方向へ丸める（Double） |
 | `Fcc_ISFINITE(Number)` | Int | 値が有限かどうか |
 | `Fcc_ISNAN(Number)` | Int | 値が NaN かどうか |
 | `Fcc_ROUND(Double Valor, Int Casas)` | Double | 指定した小数桁数に最も近い Double。Fcc_FMTFIXED と同じ規則 |
@@ -104,7 +104,7 @@
 | `Fcc_PELL(Int N)` | Int | ペル数列(0, 1, 2, 5...)の第 N 項(N は 0 から 50) |
 | `Fcc_TRIANGULAR(Int N)` | Int | 1 から N までの整数の和(N は 0 から 4294967295) |
 | `Fcc_HARMONIC(Int N)` | Double | K が 1 から N までの 1/K の和。0 は 0、負数は NaN |
-| `Fcc_GAMMA(Double X)` | Double | ガンマ関数。整数では X-1 の階乗 |
+| `Fcc_GAMMA(Double X)` | Double | ガンマ関数。正の整数 X に対して (X-1)! |
 | `Fcc_LGAMMA(Double X)` | Double | ガンマ関数の絶対値の自然対数 |
 | `Fcc_BETA(Double X, Double Y)` | Double | 正の数のベータ関数 |
 | `Fcc_ERF(Double X)` | Double | 誤差関数 |
@@ -116,7 +116,7 @@
 
 ## AKFILE
 
-ファイルとフォルダー. [仕様と制限（ポルトガル語）](../libraries/AKFILE.md).
+ファイルとフォルダー. [仕様と制限](libraries/AKFILE.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -151,7 +151,7 @@
 
 ## AKTRIX
 
-行列とベクトル. [仕様と制限（ポルトガル語）](../libraries/AKTRIX.md).
+行列とベクトル. [仕様と制限](libraries/AKTRIX.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -173,7 +173,7 @@
 
 ## AKSOLVER
 
-連立一次方程式と方程式の根. [仕様と制限（ポルトガル語）](../libraries/AKSOLVER.md).
+連立一次方程式と方程式の根. [仕様と制限](libraries/AKSOLVER.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -192,7 +192,7 @@
 
 ## AKSTAT
 
-統計. [仕様と制限（ポルトガル語）](../libraries/AKSTAT.md).
+統計. [仕様と制限](libraries/AKSTAT.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -216,20 +216,20 @@
 
 ## AKRAND
 
-乱数. [仕様と制限（ポルトガル語）](../libraries/AKRAND.md).
+乱数. [仕様と制限](libraries/AKRAND.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
 | `Fcc_SEED(Int)` | Int | シードを設定し、Int 0 を返す |
 | `Fcc_RANDOM()` | Double | [0,1) の一様な Double |
-| `Fcc_RANDINT(Int, Int)` | Int | [a,b] (両端を含む)の一様な Int。Int64 全域も可 |
+| `Fcc_RANDINT(Int, Int)` | Int | 区間 [a,b] の一様乱数（両端を含む Int）。Int64 の全範囲に対応 |
 | `Fcc_UNIFORM(Double, Double)` | Double | [a,b) の Double。等しければ a |
-| `Fcc_NORMAL(Double, Double)` | Double | 正規乱数。偏差 >=0、0 なら平均を返す |
+| `Fcc_NORMAL(Double, Double)` | Double | 正規乱数。標準偏差 >= 0、0 の場合は平均を返す |
 | `Fcc_SHUFFLE(Vector)` | Vector | シャッフルした新しいベクトル。元は変わらない |
 
 ## AKPROB
 
-確率. [仕様と制限（ポルトガル語）](../libraries/AKPROB.md).
+確率. [仕様と制限](libraries/AKPROB.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -238,11 +238,11 @@
 | `Fcc_PERMUTATION(Int, Int)` | Int | 正確な Int64 の P(n,k)、0&lt;=k&lt;=n。オーバーフローは拒否 |
 | `Fcc_BINOMIAL(Int, Int, Double)` | Double | 二項分布の P(X=k)、0&lt;=n&lt;=1000000、0&lt;=k&lt;=n、0&lt;=p&lt;=1 |
 | `Fcc_POISSON(Double, Int)` | Double | ポアソン分布の P(X=k)、lambda>=0、0&lt;=k&lt;=1000000 |
-| `Fcc_GAUSSIAN(Double, Double, Double)` | Double | 正規分布の密度(CDF ではない)、偏差>0 |
+| `Fcc_GAUSSIAN(Double, Double, Double)` | Double | 正規分布の確率密度（累積分布関数ではない）。標準偏差 > 0 |
 
 ## AKCOMPLEX
 
-複素数. [仕様と制限（ポルトガル語）](../libraries/AKCOMPLEX.md).
+複素数. [仕様と制限](libraries/AKCOMPLEX.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -265,7 +265,7 @@
 
 ## AKMAG
 
-任意精度の厳密数. [仕様と制限（ポルトガル語）](../libraries/AKMAG.md).
+任意精度の厳密数. [仕様と制限](libraries/AKMAG.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -286,13 +286,13 @@
 | `Fcc_RATMUL(BigRat, BigRat)` | BigRat | 正確な有理数の積 |
 | `Fcc_RATDIV(BigRat, BigRat)` | BigRat | 正確な有理数の商 |
 | `Fcc_RATCMP(BigRat, BigRat)` | Int | 有理数の比較 -1、0、1 |
-| `Fcc_BIGDECIMAL(BigRat, Int)` | Str | 桁数を指定した小数。ちょうど半分は偶数へ丸める |
+| `Fcc_BIGDECIMAL(BigRat, Int)` | Str | 小数点以下の桁数を指定した小数表記。中間値は偶数丸め |
 | `Fcc_RATNUM(BigRat)` | BigInt | 約分後の分子 |
 | `Fcc_RATDEN(BigRat)` | BigInt | 約分後の正の分母 |
 | `Fcc_BIGFIBONACCI(Int N)` | BigInt | フィボナッチ数列の正確な第 N 項(N は 0 から 23601) |
 | `Fcc_BIGLCM(BigInt A, BigInt B)` | BigInt | 最小公倍数(負にならない)。ゼロを含む場合はゼロ |
 | `Fcc_BIGISPRIME(BigInt N)` | Int | N が合成数または 2 未満なら 0、おそらく素数なら 1、証明済みの素数なら 2 |
-| `Fcc_BIGNEXTPRIME(BigInt N)` | BigInt | N より大きい次の確率的素数 |
+| `Fcc_BIGNEXTPRIME(BigInt N)` | BigInt | N より大きい次の確率的に素数と判定された数 |
 | `Fcc_BIGMODPOW(BigInt Base, BigInt Expoente, BigInt Modulo)` | BigInt | Base の Expoente 乗の剰余(0 から Modulo-1)。秘密鍵には使わないこと |
 | `Fcc_BIGMODINV(BigInt N, BigInt Modulo)` | BigInt | 法における N の逆元(1 から Modulo-1)。互いに素であることが必要 |
 | `Fcc_BIGSQRT(BigInt N)` | BigInt | 整数の平方根(切り捨て) |
@@ -302,7 +302,7 @@
 
 ## AKFLUX
 
-補間・微分・積分. [仕様と制限（ポルトガル語）](../libraries/AKFLUX.md).
+補間・微分・積分. [仕様と制限](libraries/AKFLUX.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -314,7 +314,7 @@
 
 ## AKSTR
 
-文字列と文字列リスト. [仕様と制限（ポルトガル語）](../libraries/AKSTR.md).
+文字列と文字列リスト. [仕様と制限](libraries/AKSTR.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -349,7 +349,7 @@
 
 ## AKCONVERT
 
-変換. [仕様と制限（ポルトガル語）](../libraries/AKCONVERT.md).
+変換. [仕様と制限](libraries/AKCONVERT.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -375,7 +375,7 @@
 
 ## AKFORMAT
 
-書式設定. [仕様と制限（ポルトガル語）](../libraries/AKFORMAT.md).
+書式設定. [仕様と制限](libraries/AKFORMAT.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -392,7 +392,7 @@
 
 ## AKTIME
 
-日付と時刻. [仕様と制限（ポルトガル語）](../libraries/AKTIME.md).
+日付と時刻. [仕様と制限](libraries/AKTIME.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -417,7 +417,7 @@
 
 ## AKJSON
 
-JSON. [仕様と制限（ポルトガル語）](../libraries/AKJSON.md).
+JSON. [仕様と制限](libraries/AKJSON.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -456,7 +456,7 @@ JSON. [仕様と制限（ポルトガル語）](../libraries/AKJSON.md).
 
 ## AKCSV
 
-CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.md).
+CSV テーブル. [仕様と制限](libraries/AKCSV.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -480,7 +480,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKSYS
 
-オペレーティングシステム. [仕様と制限（ポルトガル語）](../libraries/AKSYS.md).
+オペレーティングシステム. [仕様と制限](libraries/AKSYS.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -511,7 +511,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKGEOMATH
 
-幾何学. [仕様と制限（ポルトガル語）](../libraries/AKGEOMATH.md).
+幾何学. [仕様と制限](libraries/AKGEOMATH.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -576,7 +576,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKUNIT
 
-計量単位. [仕様と制限（ポルトガル語）](../libraries/AKUNIT.md).
+計量単位. [仕様と制限](libraries/AKUNIT.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -589,7 +589,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKPHYS
 
-物理学. [仕様と制限（ポルトガル語）](../libraries/AKPHYS.md).
+物理学. [仕様と制限](libraries/AKPHYS.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -631,7 +631,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 | `Fcc_CARNOT(Double Quente, Double Fria)` | Double | 絶対温度間の最大効率 |
 | `Fcc_CONDUCTION(Double Condutividade, Double Area, Double Variacao, Double Espessura)` | Double | 熱流量 |
 | `Fcc_RADIATION(Double Emissividade, Double Area, Double Temperatura)` | Double | 放射パワー |
-| `Fcc_GASSPEED(Double Temperatura, Double MassaMolar)` | Double | 二乗平均速度 |
+| `Fcc_GASSPEED(Double Temperatura, Double MassaMolar)` | Double | 二乗平均平方根速度 |
 | `Fcc_ADIABATIC(Double P1, Double V1, Double V2, Double Gama)` | Double | 断熱変化後の圧力 |
 | `Fcc_ISOTHERMALWORK(Double Mols, Double Temperatura, Double V1, Double V2)` | Double | 等温変化で気体がする仕事 |
 | `Fcc_ENTROPY(Double Calor, Double Temperatura)` | Double | エントロピー変化 |
@@ -655,7 +655,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKASTRO
 
-天文学. [仕様と制限（ポルトガル語）](../libraries/AKASTRO.md).
+天文学. [仕様と制限](libraries/AKASTRO.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -682,8 +682,8 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 | `Fcc_TRUEANOMALY(Double AnomaliaExcentrica, Double Excentricidade)` | Double | 真近点角 |
 | `Fcc_MEANANOMALY(Double Tempo, Double Periodo)` | Double | 近点通過からの平均近点角 |
 | `Fcc_ORBITRADIUS(Double Semieixo, Double Excentricidade, Double AnomaliaVerdadeira)` | Double | 焦点までの距離 |
-| `Fcc_HOHMANN(Double R1, Double R2, Double GM)` | Vector | 2回の速度変化と遷移時間 |
-| `Fcc_ORBITSTATE(Vector Elementos, Double GM)` | Vector | [a, e, i, 昇交点, 引数, 近点角] から求めた位置と速度 |
+| `Fcc_HOHMANN(Double R1, Double R2, Double GM)` | Vector | 2 回の速度変化と軌道遷移時間 |
+| `Fcc_ORBITSTATE(Vector Elementos, Double GM)` | Vector | [a, e, i, 昇交点, 近点引数, 真近点離角] から求めた位置と速度 |
 | `Fcc_ORBITELEMENTS(Vector Estado, Double GM)` | Vector | 位置と速度から求めた軌道要素 |
 | `Fcc_JULIANDATE(Double SegundosUnix)` | Double | ユリウス日 |
 | `Fcc_SIDEREAL(Double DataJuliana, Double Longitude)` | Double | 地方平均恒星時(ラジアン) |
@@ -699,7 +699,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKOPT
 
-最適化. [仕様と制限（ポルトガル語）](../libraries/AKOPT.md).
+最適化. [仕様と制限](libraries/AKOPT.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -718,7 +718,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKODE
 
-微分方程式. [仕様と制限（ポルトガル語）](../libraries/AKODE.md).
+微分方程式. [仕様と制限](libraries/AKODE.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -735,7 +735,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKFFT
 
-フーリエ変換. [仕様と制限（ポルトガル語）](../libraries/AKFFT.md).
+フーリエ変換. [仕様と制限](libraries/AKFFT.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -754,7 +754,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKSIGNAL
 
-信号とフィルター. [仕様と制限（ポルトガル語）](../libraries/AKSIGNAL.md).
+信号とフィルター. [仕様と制限](libraries/AKSIGNAL.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -787,7 +787,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKPIXEL
 
-画像. [仕様と制限（ポルトガル語）](../libraries/AKPIXEL.md).
+画像. [仕様と制限](libraries/AKPIXEL.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -824,7 +824,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKQUALY
 
-テストと品質レポート. [仕様と制限（ポルトガル語）](../libraries/AKQUALY.md).
+テストと品質レポート. [仕様と制限](libraries/AKQUALY.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -853,7 +853,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKREGEX
 
-正規表現. [仕様と制限（ポルトガル語）](../libraries/AKREGEX.md).
+正規表現. [仕様と制限](libraries/AKREGEX.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -868,7 +868,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKCRYPTO
 
-暗号技術. [仕様と制限（ポルトガル語）](../libraries/AKCRYPTO.md).
+暗号技術. [仕様と制限](libraries/AKCRYPTO.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -890,7 +890,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKDB
 
-データベース. [仕様と制限（ポルトガル語）](../libraries/AKDB.md).
+データベース. [仕様と制限](libraries/AKDB.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|
@@ -916,7 +916,7 @@ CSV テーブル. [仕様と制限（ポルトガル語）](../libraries/AKCSV.m
 
 ## AKNET
 
-ネットワークと HTTP. [仕様と制限（ポルトガル語）](../libraries/AKNET.md).
+ネットワークと HTTP. [仕様と制限](libraries/AKNET.md).
 
 | 関数 | 戻り値 | 説明 |
 |---|---|---|

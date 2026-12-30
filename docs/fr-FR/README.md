@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/README.md) · [🇧🇷 Português (Brasil)](../pt-BR/README.md) · [🇪🇸 Español](../es-ES/README.md) · [🇫🇷 Français](../fr-FR/README.md) · [🇩🇪 Deutsch](../de-DE/README.md) · [🇯🇵 日本語](../ja-JP/README.md) · [🇨🇳 简体中文](../zh-CN/README.md)
 
-L’anglais est la langue de référence du manuel. Cette version française repose sur le manuel anglais ; la révision linguistique native et la localisation des contrats détaillés restent à effectuer.
+L’anglais est la langue de référence. Le manuel d’utilisation, les références de l’API et des diagnostics ainsi que les contrats détaillés des bibliothèques sont disponibles dans les sept langues. Les traductions ont été relues à l’aide de l’IA, sans validation par des réviseurs humains de langue maternelle. Toutes les fonctions ne disposent pas encore d’exemples détaillés ; les archives du développement sont distinctes.
 
 **Academic Knowledge Development Language (SE)** pour Linux x86-64. La version actuelle des sources est `1.0.0-alpha.2`. Le projet est en phase de test bêta après le gel des fonctionnalités et aucun paquet bêta n’a été publié. Utilisez la commande `akdlang` et les fichiers sources `.akdl` pour cette révision. Les [documents techniques](../README.md) sont principalement en portugais.
 
@@ -19,12 +19,12 @@ L’anglais est la langue de référence du manuel. Cette version française rep
 ## Référence et outils
 
 - [Ligne de commande](cli.md)
-- [API de la bibliothèque standard](libraries.md) : 31 bibliothèques, 700 fonctions
+- [API de la bibliothèque standard](libraries.md) : 31 bibliothèques, 700 fonctions ; [contrats détaillés](libraries/README.md)
 - [AKMATH : logarithmes (exemples détaillés)](akmath-logarithms.md)
 - [Norme de documentation](../DOCUMENTATION-STANDARD.md) et [feuille de route de l’écosystème](../ECOSYSTEM.md) (en anglais)
 - [Débogage et VS Code](debugging.md)
 - [Erreurs et messages](errors.md) et [langues des messages](languages.md)
-- [Qualité et tests](../../QA.md), dont [AKQUALY](../libraries/AKQUALY.md) (documents originaux)
+- [Qualité et tests](../../QA.md) (document original), dont [AKQUALY](libraries/AKQUALY.md)
 
 ## Distribution et limites
 

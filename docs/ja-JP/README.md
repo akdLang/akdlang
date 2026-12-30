@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/README.md) · [🇧🇷 Português (Brasil)](../pt-BR/README.md) · [🇪🇸 Español](../es-ES/README.md) · [🇫🇷 Français](../fr-FR/README.md) · [🇩🇪 Deutsch](../de-DE/README.md) · [🇯🇵 日本語](../ja-JP/README.md) · [🇨🇳 简体中文](../zh-CN/README.md)
 
-英語版は参照用の原本です。この日本語版ではユーザーマニュアルと API 一覧、診断メッセージを提供します。個別のライブラリの詳細仕様や開発記録には、まだポルトガル語の原文があります。翻訳については、技術面および母語話者によるレビューがまだ必要です。
+英語版を正式な参照文書とします。ユーザーマニュアル、API リファレンス、診断メッセージ一覧、各ライブラリの詳細仕様を 7 言語で提供しています。翻訳は AI を用いてレビューしていますが、母語話者による承認は受けていません。すべての関数について個別の計算例や実行例がそろっているわけではありません。開発履歴は別に管理しています。
 
 Linux x86-64 向けの **Academic Knowledge Development Language (SE)** です。現在のソースバージョンは `1.0.0-alpha.2` です。機能凍結後のベータテスト中であり、ベータ版パッケージはまだ公開されていません。このリビジョンでは `akdlang` コマンドと拡張子 `.akdl` のソースファイルを使います。ユーザーマニュアルの参照言語は英語です。[技術記録](../README.md) の大半はポルトガル語です。
 
@@ -20,11 +20,12 @@ Linux x86-64 向けの **Academic Knowledge Development Language (SE)** です�
 
 - [コマンドライン](cli.md)
 - [標準ライブラリ API](libraries.md)：31 ライブラリ、700 関数
+- [ライブラリの詳細仕様](libraries/README.md)
 - [AKMATH：対数（計算例）](akmath-logarithms.md)
 - [ドキュメント作成基準（英語）](../DOCUMENTATION-STANDARD.md) と [エコシステムのロードマップ（英語）](../ECOSYSTEM.md)
 - [デバッグと VS Code](debugging.md)
 - [エラーとメッセージ](errors.md) と [メッセージの言語](languages.md)
-- [品質とテスト（原文）](../../QA.md)：[AKQUALY（ポルトガル語）](../libraries/AKQUALY.md) を含みます
+- [品質とテスト（原文）](../../QA.md)：[AKQUALY](libraries/AKQUALY.md) を含みます
 
 ## 配布と制限事項
 

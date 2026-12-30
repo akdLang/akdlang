@@ -1,5 +1,7 @@
 # AKGEOMATH
 
+[🇺🇸 English](../en/libraries/AKGEOMATH.md) · [🇧🇷 Português (Brasil)](AKGEOMATH.md) · [🇪🇸 Español](../es-ES/libraries/AKGEOMATH.md) · [🇫🇷 Français](../fr-FR/libraries/AKGEOMATH.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKGEOMATH.md) · [🇯🇵 日本語](../ja-JP/libraries/AKGEOMATH.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKGEOMATH.md)
+
 Geometria plana e espacial. Usa Vector e Matrix da AKTRIX.
 
 **Convenções**

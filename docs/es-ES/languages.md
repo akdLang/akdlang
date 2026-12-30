@@ -8,7 +8,7 @@ Los errores y mensajes del compilador, de los programas compilados y de la exten
 
 ## Qué idioma se utiliza
 
-El primero que exista:
+La primera opción disponible en este orden:
 
 1. `--lang`, para un solo comando. La extensión también utiliza este nivel.
 2. La elección del usuario: `akdlang config set language de-DE`.

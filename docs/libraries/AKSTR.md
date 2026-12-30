@@ -1,5 +1,7 @@
 # AKSTR
 
+[🇺🇸 English](../en/libraries/AKSTR.md) · [🇧🇷 Português (Brasil)](AKSTR.md) · [🇪🇸 Español](../es-ES/libraries/AKSTR.md) · [🇫🇷 Français](../fr-FR/libraries/AKSTR.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKSTR.md) · [🇯🇵 日本語](../ja-JP/libraries/AKSTR.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKSTR.md)
+
 Texto como sequência de caracteres Unicode em UTF-8, e listas de textos (`StrList`).
 
 - Posições começam em 0 e contam caracteres, não bytes. `STRBYTES` dá o tamanho em bytes.

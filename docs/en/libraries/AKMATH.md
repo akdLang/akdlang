@@ -1,0 +1,210 @@
+# AKMATH
+
+[🇺🇸 English](AKMATH.md) · [🇧🇷 Português (Brasil)](../../libraries/AKMATH.md) · [🇪🇸 Español](../../es-ES/libraries/AKMATH.md) · [🇫🇷 Français](../../fr-FR/libraries/AKMATH.md) · [🇩🇪 Deutsch](../../de-DE/libraries/AKMATH.md) · [🇯🇵 日本語](../../ja-JP/libraries/AKMATH.md) · [🇨🇳 简体中文](../../zh-CN/libraries/AKMATH.md)
+
+Elementary mathematical functions on Int and Double. Angles are in radians, and `PI` is a language constant.
+
+[Executable example](../../../examples/calculo.akdl) · [All libraries](README.md)
+
+## Rounding and truncation
+
+| I need | Use |
+|---|---|
+| A number with N decimal places, to continue calculating | `Fcc_ROUND(Valor, N)` |
+| Text with N decimal places, for display | `Fcc_FMTFIXED(Valor, N)`, from AKFORMAT |
+| Nearest integer | `Fcc_ROUNDINT(Valor)`, from AKCONVERT |
+| Remove the fractional part | `Int(Valor)` |
+| Remove the fractional part while retaining Double, including outside the Int range | `Fcc_TRUNC(Valor)` |
+| Only the fractional part | `Fcc_FRAC(Valor)` |
+| Exact monetary amounts | Cents in Int and `Fcc_FMTMONEY`, or BigRat |
+
+`Fcc_ROUND` decides according to the exact binary value, like `Fcc_FMTFIXED`. Thus 2.675 becomes 2.67: the closest representable Double to 2.675 is slightly below it.
+
+The functions added after the first 14, starting from `ROUND`, do not reserve their names. A program that already defines `Fcc_ROUND` continues to use its own function.
+
+## Domains and special values
+
+A function that returns Double does not stop the program because of the value: outside the domain, its result is NaN; a result that is too large is infinite. `Fcc_SIGN` returns Int, which cannot represent NaN, so it stops with an error when given one. Within an AKSOLVER or AKFLUX method, the method's rules on underflow and finite values also apply.
+
+| Function | NaN when | At the boundaries |
+|---|---|---|
+| `Fcc_CBRT` | Never, except for NaN input | Accepts negatives: -8 gives -2 |
+| `Fcc_NROOT` | Order less than 1, or a negative value with even order | Odd orders accept negatives: the fifth root of -32 is -2 |
+| `Fcc_LOG2` | Negative value | Zero gives -infinity, as in `Fcc_LN` |
+| `Fcc_LOGBASE` | Negative value, or base less than or equal to 0, equal to 1 or infinite | Zero gives -infinity with a base greater than 1 and +infinity with a smaller base |
+| `Fcc_LOG1P` | Value less than -1 | -1 gives -infinity |
+| `Fcc_FRAC` | Infinite value | Preserves the sign: -2.75 gives -0.75 |
+| `Fcc_HYPOT` | One argument is NaN and the other is not infinite | An infinite argument gives infinity |
+| `Fcc_SINH`, `Fcc_COSH`, `Fcc_EXPM1` | Never, except for NaN input | Infinity when the result exceeds the Double range |
+| `Fcc_ACOSH` | Value less than 1 | 1 gives 0 |
+| `Fcc_ATANH` | Value outside -1 to 1 | -1 and 1 give -infinity and +infinity |
+| `Fcc_HARMONIC` | Negative N | 0 gives 0 |
+
+**Accuracy:** near zero, prefer `Fcc_LOG1P(X)` to `Fcc_LN(1+X)`, `Fcc_EXPM1(X)` to `Fcc_EXP(X)-1`, and the hyperbolic functions to formulas using `Fcc_EXP`. The formulas lose digits due to cancellation. Tests compare the functions against values calculated with 60 digits, using a relative tolerance of 1e-15.
+
+## Integers
+
+The number-theory functions work with Int and are exact. An Int has no value that means "outside the domain", so an invalid argument or a result that does not fit stops the program with an error. Functions that return Bool respond with FALSE.
+
+`Fcc_PRIMES`, `Fcc_DIVISORS` and `Fcc_PRIMEFACTORS` fill an Int array of the program and return the count. The remaining positions are unchanged. If the results do not fit, the program stops with an error that reports how many there are. A partial list is never returned.
+
+```akdl
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_F[62];
+    Int $VR_N = Fcc_PRIMEFACTORS(360, $VR_F);
+    FOR Int $VR_I = 0; $VR_I < $VR_N; $VR_I++ ::
+        Psh >> $VR_F[$VR_I] >> " ";
+    ::EFOR
+    ret 0;
+::EFcc
+```
+
+| Function | Size that is always sufficient |
+|---|---|
+| `Fcc_PRIMEFACTORS` | 62 |
+| `Fcc_DIVISORS` | 103680 for any Int; 1344 for numbers up to 1 billion |
+| `Fcc_PRIMES` | The count of numbers in the interval. There are 78,498 primes from 1 to 1,000,000 |
+
+| Function | Limits |
+|---|---|
+| `Fcc_ISPRIME` | Miller-Rabin with bases that prove the result for every Int. It is not probabilistic |
+| `Fcc_PRIMES` | Up to 10,000,000 numbers per call, with Inicio less than or equal to Fim. Split a larger interval into parts |
+| `Fcc_PRIMEFACTORS`, `Fcc_DIVISORS`, `Fcc_TOTIENT` | Number greater than zero |
+| `Fcc_GCD`, `Fcc_LCM` | The result is never negative. `Fcc_GCD(0, 0)` is 0 |
+| `Fcc_MODPOW` | Exponent at least 0 and modulus greater than 0. Accepts a negative base |
+| `Fcc_MODINV` | Modulus greater than 1 and coprime numbers |
+
+**Security:** `Fcc_MODPOW` and `Fcc_MODINV` are not suitable for cryptography. Execution time depends on the values and may reveal a key, and 63 bits are too few. Use [AKCRYPTO](AKCRYPTO.md).
+
+## Sequences
+
+The sequences start at index 0. Those returning Int are exact. A negative index or a term that does not fit in Int stops the program with an error.
+
+| Function | First terms | Highest index |
+|---|---|---:|
+| `Fcc_FIBONACCI` | 0, 1, 1, 2, 3, 5 | 92 |
+| `Fcc_LUCAS` | 2, 1, 3, 4, 7, 11 | 90 |
+| `Fcc_TRIBONACCI` | 0, 0, 1, 1, 2, 4 | 74 |
+| `Fcc_PELL` | 0, 1, 2, 5, 12, 29 | 50 |
+| `Fcc_CATALAN` | 1, 1, 2, 5, 14, 42 | 35 |
+| `Fcc_BELL` | 1, 1, 2, 5, 15, 52 | 25 |
+| `Fcc_TRIANGULAR` | 0, 1, 3, 6, 10, 15 | 4294967295 |
+
+`Fcc_FIBONACCI_RANGE` selects terms by **value** and `Fcc_FIBONACCI_TERMS` by **index**. Both include the endpoints, fill an Int array of the program and return the count, like `Fcc_PRIMES`. An array of 93 positions is always sufficient. If it is too small, the program stops with an error that reports how many terms there are. The first bound must be less than or equal to the second; a reversed interval also stops the program with an error.
+
+```akdl
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_F[93];
+    Int $VR_N = Fcc_FIBONACCI_RANGE(0, 1000, $VR_F);
+    FOR Int $VR_I = 0; $VR_I < $VR_N; $VR_I++ ::
+        Psh >> $VR_F[$VR_I] >> " ";
+    ::EFOR
+    ret 0;
+::EFcc
+```
+
+The term 1 appears twice, at indices 1 and 2, and `Fcc_FIBONACCI_RANGE` preserves both occurrences. The value interval can start at a negative value and may contain no terms; in that case the count is 0. `Fcc_ISFIBONACCI` responds with FALSE for negatives.
+
+`Fcc_HARMONIC` returns Double and accepts any N from 0, in constant time. Up to 64 it sums the terms; above that it uses the Euler-Maclaurin series.
+
+## Special functions
+
+These follow the rule for functions returning Double: NaN outside the domain and infinity when the function tends to infinity or the result does not fit. NaN input gives NaN.
+
+| Function | NaN when | At the boundaries |
+|---|---|---|
+| `Fcc_GAMMA` | Zero, negative integer or -infinity | From 171.63 gives infinity. Use `Fcc_LGAMMA` |
+| `Fcc_LGAMMA` | Never, except for NaN input | Zero, negative integers and infinity give infinity. The sign of Gamma is lost |
+| `Fcc_BETA` | Either argument is negative, or zero with infinity | Zero gives infinity and infinity gives 0 |
+| `Fcc_ERF`, `Fcc_ERFC` | Never, except for NaN input | `Fcc_ERFC` gives 0 from 27.3 |
+| `Fcc_BESSELJ` | Negative order or order greater than 1000000 | Accepts negative X. Infinity gives 0 |
+| `Fcc_BESSELY` | Same order constraints, or negative X | Zero gives -infinity. Infinity gives 0 |
+| `Fcc_ZETA` | X less than 1 | 1 gives infinity and infinity gives 1 |
+| `Fcc_LAMBERTW` | X less than -1/e | -1/e gives -1 |
+
+The nearest Double to -1/e is slightly below the exact value. `Fcc_LAMBERTW` accepts this Double as -1/e, so that `Fcc_LAMBERTW(-1.0/Fcc_EXP(1.0))` gives -1.
+
+**Accuracy:** for large X, prefer `Fcc_ERFC(X)` to `1-Fcc_ERF(X)`, and `Fcc_BETA(X, Y)` to the formula with `Fcc_GAMMA`, which does not fit in Double, or with `Fcc_LGAMMA`, which loses digits. The calculation uses extended precision and the error is around one unit in the last digit. The exception is `Fcc_BESSELJ` and `Fcc_BESSELY` very close to a zero: there the relative error grows, but the absolute error remains below 1e-16 for results up to 1.
+
+**Time:** for `Fcc_BESSELJ` and `Fcc_BESSELY`, execution time grows with the order. At order 1000000, the source contract reports a few milliseconds per call; actual timing depends on the environment.
+
+## Functions
+
+<!-- funcoes -->
+| Function | Returns | Description |
+|---|---|---|
+| `Fcc_SQRT(Number)` | Double | Square root |
+| `Fcc_SIN(Number)` | Double | Sine of an angle in radians |
+| `Fcc_COS(Number)` | Double | Cosine of an angle in radians |
+| `Fcc_TAN(Number)` | Double | Tangent of an angle in radians |
+| `Fcc_LN(Number)` | Double | Natural logarithm |
+| `Fcc_LOG(Number)` | Double | Base-10 logarithm |
+| `Fcc_LOG10(Number)` | Double | Base-10 logarithm |
+| `Fcc_EXP(Number)` | Double | Natural exponential |
+| `Fcc_ABS(Number)` | Int/Double | Absolute value (Int is preserved; other types return Double) |
+| `Fcc_POW(Number, Number)` | Double | Double power |
+| `Fcc_FLOOR(Number)` | Double | Rounds down (Double) |
+| `Fcc_CEIL(Number)` | Double | Rounds up (Double) |
+| `Fcc_ISFINITE(Number)` | Int | Tells whether the value is finite |
+| `Fcc_ISNAN(Number)` | Int | Tells whether the value is NaN |
+| `Fcc_ROUND(Double Valor, Int Casas)` | Double | Double nearest to the value with the given decimal places, as in Fcc_FMTFIXED |
+| `Fcc_ASIN(Double Valor)` | Double | Arc sine in radians, from -PI/2 to PI/2 |
+| `Fcc_ACOS(Double Valor)` | Double | Arc cosine in radians, from 0 to PI |
+| `Fcc_ATAN(Double Valor)` | Double | Arc tangent in radians, from -PI/2 to PI/2 |
+| `Fcc_ATAN2(Double Y, Double X)` | Double | Angle of the point (X, Y) in radians, from -PI to PI |
+| `Fcc_CBRT(Double Valor)` | Double | Real cube root, also of negative numbers |
+| `Fcc_NROOT(Double Valor, Int Ordem)` | Double | Real root of order 1 or greater. Negative numbers only with an odd order |
+| `Fcc_LOG2(Double Valor)` | Double | Base-2 logarithm |
+| `Fcc_LOGBASE(Double Valor, Double Base)` | Double | Logarithm in a positive base other than 1 |
+| `Fcc_LOG1P(Double Valor)` | Double | Natural logarithm of 1 + Valor, accurate near zero |
+| `Fcc_EXPM1(Double Valor)` | Double | Natural exponential minus 1, accurate near zero |
+| `Fcc_SIGN(Double Valor)` | Int | Sign of the value: -1, 0 or 1. NaN stops the program |
+| `Fcc_TRUNC(Double Valor)` | Double | Removes the fractional part, towards zero (Double) |
+| `Fcc_FRAC(Double Valor)` | Double | Fractional part, with the sign of the value |
+| `Fcc_HYPOT(Double A, Double B)` | Double | Hypotenuse, without intermediate overflow or underflow |
+| `Fcc_ISINF(Double Valor)` | Bool | Tells whether the value is infinite, positive or negative |
+| `Fcc_SINH(Double Valor)` | Double | Hyperbolic sine |
+| `Fcc_COSH(Double Valor)` | Double | Hyperbolic cosine |
+| `Fcc_TANH(Double Valor)` | Double | Hyperbolic tangent |
+| `Fcc_ASINH(Double Valor)` | Double | Inverse hyperbolic sine |
+| `Fcc_ACOSH(Double Valor)` | Double | Inverse hyperbolic cosine, for values from 1 |
+| `Fcc_ATANH(Double Valor)` | Double | Inverse hyperbolic tangent, from -1 to 1 |
+| `Fcc_ISPRIME(Int N)` | Bool | Tells whether N is prime, with proof for every Int |
+| `Fcc_PRIMES(Int Inicio, Int Fim, Int[] Primos)` | Int | Fills the array with the primes from Inicio to Fim, in order. Returns the count |
+| `Fcc_NEXTPRIME(Int N)` | Int | Smallest prime greater than N |
+| `Fcc_GCD(Int A, Int B)` | Int | Greatest common divisor |
+| `Fcc_LCM(Int A, Int B)` | Int | Least common multiple. With zero, the result is zero |
+| `Fcc_DIVISORS(Int N, Int[] Divisores)` | Int | Fills the array with the positive divisors, in order. Returns the count |
+| `Fcc_PRIMEFACTORS(Int N, Int[] Fatores)` | Int | Fills the array with the prime factors, in order and with repetition. Returns the count |
+| `Fcc_TOTIENT(Int N)` | Int | Count of integers from 1 to N coprime with N (Euler) |
+| `Fcc_ISEVEN(Int N)` | Bool | Tells whether N is even |
+| `Fcc_ISODD(Int N)` | Bool | Tells whether N is odd |
+| `Fcc_ISPERFECT(Int N)` | Bool | Tells whether N equals the sum of its proper divisors |
+| `Fcc_ISPERFECTSQUARE(Int N)` | Bool | Tells whether N is the square of an integer |
+| `Fcc_MODPOW(Int Base, Int Expoente, Int Modulo)` | Int | Remainder of Base raised to Expoente, without overflow. The result goes from 0 to Modulo-1 |
+| `Fcc_MODINV(Int N, Int Modulo)` | Int | Inverse of N in the modulus, from 1 to Modulo-1. Requires coprime numbers |
+| `Fcc_ISQRT(Int N)` | Int | Integer square root, rounded down |
+| `Fcc_FIBONACCI(Int N)` | Int | Term N of the Fibonacci sequence, with N from 0 to 92 |
+| `Fcc_FIBONACCI_RANGE(Int Inicio, Int Fim, Int[] Termos)` | Int | Fills the array with the Fibonacci terms whose value is from Inicio to Fim. Returns the count |
+| `Fcc_FIBONACCI_TERMS(Int Primeiro, Int Ultimo, Int[] Termos)` | Int | Fills the array with the Fibonacci terms from index Primeiro to Ultimo. Returns the count |
+| `Fcc_ISFIBONACCI(Int N)` | Bool | Tells whether N belongs to the Fibonacci sequence |
+| `Fcc_LUCAS(Int N)` | Int | Term N of the Lucas sequence (2, 1, 3, 4...), with N from 0 to 90 |
+| `Fcc_TRIBONACCI(Int N)` | Int | Term N of the Tribonacci sequence (0, 0, 1, 1, 2...), with N from 0 to 74 |
+| `Fcc_CATALAN(Int N)` | Int | Catalan number of order N, from 0 to 35 |
+| `Fcc_BELL(Int N)` | Int | Number of partitions of a set of N elements, with N from 0 to 25 |
+| `Fcc_PELL(Int N)` | Int | Term N of the Pell sequence (0, 1, 2, 5...), with N from 0 to 50 |
+| `Fcc_TRIANGULAR(Int N)` | Int | Sum of the integers from 1 to N, with N from 0 to 4294967295 |
+| `Fcc_HARMONIC(Int N)` | Double | Sum of 1/K for K from 1 to N. Zero gives 0 and a negative gives NaN |
+| `Fcc_GAMMA(Double X)` | Double | Gamma function. For positive integers, the factorial of X-1 |
+| `Fcc_LGAMMA(Double X)` | Double | Natural logarithm of the absolute value of the Gamma function |
+| `Fcc_BETA(Double X, Double Y)` | Double | Beta function of positive numbers |
+| `Fcc_ERF(Double X)` | Double | Error function |
+| `Fcc_ERFC(Double X)` | Double | Complementary error function, 1 - erf(X), also accurate for large X |
+| `Fcc_BESSELJ(Int Ordem, Double X)` | Double | Bessel function of the first kind, of order 0 to 1000000 |
+| `Fcc_BESSELY(Int Ordem, Double X)` | Double | Bessel function of the second kind, of order 0 to 1000000, for positive X |
+| `Fcc_ZETA(Double X)` | Double | Riemann zeta function, for X from 1 |
+| `Fcc_LAMBERTW(Double X)` | Double | Principal branch of the Lambert W function: W with W*exp(W) = X, for X from -1/e |

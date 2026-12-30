@@ -38,7 +38,7 @@
 
 ## AKMATH
 
-Matemáticas. [Contrato y límites (portugués)](../libraries/AKMATH.md).
+Matemáticas. [Contrato y límites](libraries/AKMATH.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -70,7 +70,7 @@ Matemáticas. [Contrato y límites (portugués)](../libraries/AKMATH.md).
 | `Fcc_SIGN(Double Valor)` | Int | Signo del valor: -1, 0 o 1. NaN termina el programa |
 | `Fcc_TRUNC(Double Valor)` | Double | Quita la parte fraccionaria, hacia cero (Double) |
 | `Fcc_FRAC(Double Valor)` | Double | Parte fraccionaria, con el signo del valor |
-| `Fcc_HYPOT(Double A, Double B)` | Double | Hipotenusa, sin overflow ni underflow intermedio |
+| `Fcc_HYPOT(Double A, Double B)` | Double | Hipotenusa, sin desbordamiento ni subdesbordamiento intermedios |
 | `Fcc_ISINF(Double Valor)` | Bool | Indica si el valor es infinito, positivo o negativo |
 | `Fcc_SINH(Double Valor)` | Double | Seno hiperbólico |
 | `Fcc_COSH(Double Valor)` | Double | Coseno hiperbólico |
@@ -90,7 +90,7 @@ Matemáticas. [Contrato y límites (portugués)](../libraries/AKMATH.md).
 | `Fcc_ISODD(Int N)` | Bool | Indica si N es impar |
 | `Fcc_ISPERFECT(Int N)` | Bool | Indica si N es igual a la suma de sus divisores propios |
 | `Fcc_ISPERFECTSQUARE(Int N)` | Bool | Indica si N es el cuadrado de un entero |
-| `Fcc_MODPOW(Int Base, Int Expoente, Int Modulo)` | Int | Resto de Base elevada a Expoente, sin overflow. El resultado va de 0 a Modulo-1 |
+| `Fcc_MODPOW(Int Base, Int Expoente, Int Modulo)` | Int | Resto de Base elevada a Expoente, sin desbordamiento. El resultado va de 0 a Modulo-1 |
 | `Fcc_MODINV(Int N, Int Modulo)` | Int | Inverso de N en el módulo, de 1 a Modulo-1. Exige números coprimos |
 | `Fcc_ISQRT(Int N)` | Int | Raíz cuadrada entera, redondeada hacia abajo |
 | `Fcc_FIBONACCI(Int N)` | Int | Término N de la sucesión de Fibonacci, con N de 0 a 92 |
@@ -104,7 +104,7 @@ Matemáticas. [Contrato y límites (portugués)](../libraries/AKMATH.md).
 | `Fcc_PELL(Int N)` | Int | Término N de la sucesión de Pell (0, 1, 2, 5...), con N de 0 a 50 |
 | `Fcc_TRIANGULAR(Int N)` | Int | Suma de los enteros de 1 a N, con N de 0 a 4294967295 |
 | `Fcc_HARMONIC(Int N)` | Double | Suma de 1/K para K de 1 a N. Cero da 0 y un negativo da NaN |
-| `Fcc_GAMMA(Double X)` | Double | Función Gamma. Para enteros, es el factorial de X-1 |
+| `Fcc_GAMMA(Double X)` | Double | Función Gamma. Para enteros positivos, es el factorial de X-1 |
 | `Fcc_LGAMMA(Double X)` | Double | Logaritmo natural del valor absoluto de la función Gamma |
 | `Fcc_BETA(Double X, Double Y)` | Double | Función Beta de números positivos |
 | `Fcc_ERF(Double X)` | Double | Función error |
@@ -116,7 +116,7 @@ Matemáticas. [Contrato y límites (portugués)](../libraries/AKMATH.md).
 
 ## AKFILE
 
-Archivos y carpetas. [Contrato y límites (portugués)](../libraries/AKFILE.md).
+Archivos y carpetas. [Contrato y límites](libraries/AKFILE.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -151,7 +151,7 @@ Archivos y carpetas. [Contrato y límites (portugués)](../libraries/AKFILE.md).
 
 ## AKTRIX
 
-Matrices y vectores. [Contrato y límites (portugués)](../libraries/AKTRIX.md).
+Matrices y vectores. [Contrato y límites](libraries/AKTRIX.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -173,7 +173,7 @@ Matrices y vectores. [Contrato y límites (portugués)](../libraries/AKTRIX.md).
 
 ## AKSOLVER
 
-Sistemas lineales y raíces. [Contrato y límites (portugués)](../libraries/AKSOLVER.md).
+Sistemas lineales y raíces. [Contrato y límites](libraries/AKSOLVER.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -192,7 +192,7 @@ Sistemas lineales y raíces. [Contrato y límites (portugués)](../libraries/AKS
 
 ## AKSTAT
 
-Estadística. [Contrato y límites (portugués)](../libraries/AKSTAT.md).
+Estadística. [Contrato y límites](libraries/AKSTAT.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -216,7 +216,7 @@ Estadística. [Contrato y límites (portugués)](../libraries/AKSTAT.md).
 
 ## AKRAND
 
-Números aleatorios. [Contrato y límites (portugués)](../libraries/AKRAND.md).
+Números aleatorios. [Contrato y límites](libraries/AKRAND.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -229,7 +229,7 @@ Números aleatorios. [Contrato y límites (portugués)](../libraries/AKRAND.md).
 
 ## AKPROB
 
-Probabilidad. [Contrato y límites (portugués)](../libraries/AKPROB.md).
+Probabilidad. [Contrato y límites](libraries/AKPROB.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -242,7 +242,7 @@ Probabilidad. [Contrato y límites (portugués)](../libraries/AKPROB.md).
 
 ## AKCOMPLEX
 
-Números complejos. [Contrato y límites (portugués)](../libraries/AKCOMPLEX.md).
+Números complejos. [Contrato y límites](libraries/AKCOMPLEX.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -265,7 +265,7 @@ Números complejos. [Contrato y límites (portugués)](../libraries/AKCOMPLEX.md
 
 ## AKMAG
 
-Números exactos de precisión arbitraria. [Contrato y límites (portugués)](../libraries/AKMAG.md).
+Números exactos de precisión arbitraria. [Contrato y límites](libraries/AKMAG.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -286,23 +286,23 @@ Números exactos de precisión arbitraria. [Contrato y límites (portugués)](..
 | `Fcc_RATMUL(BigRat, BigRat)` | BigRat | Producto racional exacto |
 | `Fcc_RATDIV(BigRat, BigRat)` | BigRat | División racional exacta |
 | `Fcc_RATCMP(BigRat, BigRat)` | Int | Comparación racional -1, 0, 1 |
-| `Fcc_BIGDECIMAL(BigRat, Int)` | Str | Decimal con decimales explícitos, redondeo de la mitad al par |
+| `Fcc_BIGDECIMAL(BigRat, Int)` | Str | Decimal con decimales explícitos y redondeo de empates al par |
 | `Fcc_RATNUM(BigRat)` | BigInt | Numerador reducido |
 | `Fcc_RATDEN(BigRat)` | BigInt | Denominador positivo reducido |
 | `Fcc_BIGFIBONACCI(Int N)` | BigInt | Término N exacto de la sucesión de Fibonacci, con N de 0 a 23601 |
 | `Fcc_BIGLCM(BigInt A, BigInt B)` | BigInt | Mínimo común múltiplo, nunca negativo. Con cero, da cero |
 | `Fcc_BIGISPRIME(BigInt N)` | Int | 0 si N es compuesto o menor que 2, 1 si es probablemente primo, 2 si está demostrado que es primo |
 | `Fcc_BIGNEXTPRIME(BigInt N)` | BigInt | Siguiente primo probable, mayor que N |
-| `Fcc_BIGMODPOW(BigInt Base, BigInt Expoente, BigInt Modulo)` | BigInt | Resto de Base elevada a Expoente, de 0 a Modulo-1. No la use con claves secretas |
+| `Fcc_BIGMODPOW(BigInt Base, BigInt Expoente, BigInt Modulo)` | BigInt | Resto de Base elevada a Expoente, de 0 a Modulo-1. No utilizar con claves secretas |
 | `Fcc_BIGMODINV(BigInt N, BigInt Modulo)` | BigInt | Inverso de N en el módulo, de 1 a Modulo-1. Exige números coprimos |
 | `Fcc_BIGSQRT(BigInt N)` | BigInt | Raíz cuadrada entera, redondeada hacia abajo |
 | `Fcc_BIGCOMBINATION(Int N, Int K)` | BigInt | Combinaciones exactas de N elementos tomados de K en K, con 0&lt;=K&lt;=N |
-| `Fcc_BIGPERMUTATION(Int N, Int K)` | BigInt | Permutaciones exactas de N elementos tomados de K en K, con 0&lt;=K&lt;=N |
+| `Fcc_BIGPERMUTATION(Int N, Int K)` | BigInt | Variaciones exactas sin repetición de N elementos tomados de K en K, con 0&lt;=K&lt;=N |
 | `Fcc_BIGCATALAN(Int N)` | BigInt | Número de Catalan exacto de orden N, con N de 0 a 8202 |
 
 ## AKFLUX
 
-Interpolación, derivadas e integrales. [Contrato y límites (portugués)](../libraries/AKFLUX.md).
+Interpolación, derivadas e integrales. [Contrato y límites](libraries/AKFLUX.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -314,7 +314,7 @@ Interpolación, derivadas e integrales. [Contrato y límites (portugués)](../li
 
 ## AKSTR
 
-Textos y listas de textos. [Contrato y límites (portugués)](../libraries/AKSTR.md).
+Textos y listas de textos. [Contrato y límites](libraries/AKSTR.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -349,7 +349,7 @@ Textos y listas de textos. [Contrato y límites (portugués)](../libraries/AKSTR
 
 ## AKCONVERT
 
-Conversiones. [Contrato y límites (portugués)](../libraries/AKCONVERT.md).
+Conversiones. [Contrato y límites](libraries/AKCONVERT.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -375,7 +375,7 @@ Conversiones. [Contrato y límites (portugués)](../libraries/AKCONVERT.md).
 
 ## AKFORMAT
 
-Formato. [Contrato y límites (portugués)](../libraries/AKFORMAT.md).
+Formato. [Contrato y límites](libraries/AKFORMAT.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -392,7 +392,7 @@ Formato. [Contrato y límites (portugués)](../libraries/AKFORMAT.md).
 
 ## AKTIME
 
-Fechas y horas. [Contrato y límites (portugués)](../libraries/AKTIME.md).
+Fechas y horas. [Contrato y límites](libraries/AKTIME.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -417,7 +417,7 @@ Fechas y horas. [Contrato y límites (portugués)](../libraries/AKTIME.md).
 
 ## AKJSON
 
-JSON. [Contrato y límites (portugués)](../libraries/AKJSON.md).
+JSON. [Contrato y límites](libraries/AKJSON.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -456,7 +456,7 @@ JSON. [Contrato y límites (portugués)](../libraries/AKJSON.md).
 
 ## AKCSV
 
-Tablas CSV. [Contrato y límites (portugués)](../libraries/AKCSV.md).
+Tablas CSV. [Contrato y límites](libraries/AKCSV.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -480,7 +480,7 @@ Tablas CSV. [Contrato y límites (portugués)](../libraries/AKCSV.md).
 
 ## AKSYS
 
-Sistema operativo. [Contrato y límites (portugués)](../libraries/AKSYS.md).
+Sistema operativo. [Contrato y límites](libraries/AKSYS.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -511,7 +511,7 @@ Sistema operativo. [Contrato y límites (portugués)](../libraries/AKSYS.md).
 
 ## AKGEOMATH
 
-Geometría. [Contrato y límites (portugués)](../libraries/AKGEOMATH.md).
+Geometría. [Contrato y límites](libraries/AKGEOMATH.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -527,12 +527,12 @@ Geometría. [Contrato y límites (portugués)](../libraries/AKGEOMATH.md).
 | `Fcc_SEGMENTDIST(Vector Ponto, Vector A, Vector B)` | Double | Distancia al segmento de A a B |
 | `Fcc_PLANE(Vector A, Vector B, Vector C)` | Vector | Plano por tres puntos: normal unitaria y desplazamiento |
 | `Fcc_PLANEDIST(Vector Ponto, Vector Plano)` | Double | Distancia al plano |
-| `Fcc_LINEPLANE(Vector A, Vector B, Vector Plano)` | Vector | Encuentro de la recta con el plano |
+| `Fcc_LINEPLANE(Vector A, Vector B, Vector Plano)` | Vector | Intersección de la recta con el plano |
 | `Fcc_PARALLEL(Vector U, Vector V)` | Bool | Indica si los vectores son paralelos |
-| `Fcc_LINECROSS(Vector A, Vector B, Vector C, Vector D)` | Vector | Encuentro de las rectas AB y CD en el plano |
+| `Fcc_LINECROSS(Vector A, Vector B, Vector C, Vector D)` | Vector | Intersección de las rectas AB y CD en el plano |
 | `Fcc_SEGMENTCROSS(Vector A, Vector B, Vector C, Vector D)` | Bool | Indica si los segmentos AB y CD se tocan |
-| `Fcc_CIRCLEHITS(Vector A, Vector B, Vector Centro, Double Raio)` | Int | Cantidad de encuentros de la recta con la circunferencia o esfera |
-| `Fcc_LINECIRCLE(Vector A, Vector B, Vector Centro, Double Raio)` | Matrix | Encuentros de la recta con la circunferencia o esfera, uno por fila |
+| `Fcc_CIRCLEHITS(Vector A, Vector B, Vector Centro, Double Raio)` | Int | Número de intersecciones de la recta con la circunferencia o la esfera |
+| `Fcc_LINECIRCLE(Vector A, Vector B, Vector Centro, Double Raio)` | Matrix | Intersecciones de la recta con la circunferencia o la esfera, una por fila |
 | `Fcc_CIRCLEAREA(Double Raio)` | Double | Área del círculo |
 | `Fcc_CIRCLELENGTH(Double Raio)` | Double | Longitud de la circunferencia |
 | `Fcc_SECTORAREA(Double Raio, Double Angulo)` | Double | Área del sector circular |
@@ -576,7 +576,7 @@ Geometría. [Contrato y límites (portugués)](../libraries/AKGEOMATH.md).
 
 ## AKUNIT
 
-Unidades de medida. [Contrato y límites (portugués)](../libraries/AKUNIT.md).
+Unidades de medida. [Contrato y límites](libraries/AKUNIT.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -589,7 +589,7 @@ Unidades de medida. [Contrato y límites (portugués)](../libraries/AKUNIT.md).
 
 ## AKPHYS
 
-Física. [Contrato y límites (portugués)](../libraries/AKPHYS.md).
+Física. [Contrato y límites](libraries/AKPHYS.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -643,7 +643,7 @@ Física. [Contrato y límites (portugués)](../libraries/AKPHYS.md).
 | `Fcc_RSERIES(Vector Resistencias)` | Double | Resistencia en serie |
 | `Fcc_RPARALLEL(Vector Resistencias)` | Double | Resistencia en paralelo |
 | `Fcc_CAPENERGY(Double Capacitancia, Double Tensao)` | Double | Energía del condensador |
-| `Fcc_PLATECAP(Double Permissividade, Double Area, Double Distancia)` | Double | Capacidad de placas paralelas |
+| `Fcc_PLATECAP(Double Permissividade, Double Area, Double Distancia)` | Double | Capacitancia de placas paralelas |
 | `Fcc_CAPCHARGE(Double R, Double C, Double Tensao, Double T)` | Double | Tensión del condensador en carga |
 | `Fcc_WIREFIELD(Double Corrente, Double Distancia)` | Double | Campo magnético del hilo recto |
 | `Fcc_SOLENOIDFIELD(Double EspirasPorMetro, Double Corrente)` | Double | Campo magnético del solenoide |
@@ -655,7 +655,7 @@ Física. [Contrato y límites (portugués)](../libraries/AKPHYS.md).
 
 ## AKASTRO
 
-Astronomía. [Contrato y límites (portugués)](../libraries/AKASTRO.md).
+Astronomía. [Contrato y límites](libraries/AKASTRO.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -663,7 +663,7 @@ Astronomía. [Contrato y límites (portugués)](../libraries/AKASTRO.md).
 | `Fcc_BODYMASS(Str Corpo)` | Double | Masa |
 | `Fcc_BODYRADIUS(Str Corpo)` | Double | Radio medio |
 | `Fcc_BODYAXIS(Str Corpo)` | Double | Semieje mayor de la órbita |
-| `Fcc_PARALLAX(Double Segundos)` | Double | Distancia en pársecs por la paralaje en segundos de arco |
+| `Fcc_PARALLAX(Double Segundos)` | Double | Distancia en pársecs a partir del paralaje en segundos de arco |
 | `Fcc_MAGDIST(Double Aparente, Double Absoluta)` | Double | Distancia en pársecs por las magnitudes |
 | `Fcc_ABSMAG(Double Aparente, Double Parsecs)` | Double | Magnitud absoluta |
 | `Fcc_REDSHIFTSPEED(Double Z)` | Double | Velocidad radial relativista |
@@ -699,7 +699,7 @@ Astronomía. [Contrato y límites (portugués)](../libraries/AKASTRO.md).
 
 ## AKOPT
 
-Optimización. [Contrato y límites (portugués)](../libraries/AKOPT.md).
+Optimización. [Contrato y límites](libraries/AKOPT.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -718,7 +718,7 @@ Optimización. [Contrato y límites (portugués)](../libraries/AKOPT.md).
 
 ## AKODE
 
-Ecuaciones diferenciales. [Contrato y límites (portugués)](../libraries/AKODE.md).
+Ecuaciones diferenciales. [Contrato y límites](libraries/AKODE.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -729,13 +729,13 @@ Ecuaciones diferenciales. [Contrato y límites (portugués)](../libraries/AKODE.
 | `Fcc_ODEHEUNSYS(FBACK Vector(Double, Vector) Funcao, Double T0, Vector Y0, Double T1, Int Passos)` | Vector | Sistema por el método de Euler mejorado |
 | `Fcc_ODERK4SYS(FBACK Vector(Double, Vector) Funcao, Double T0, Vector Y0, Double T1, Int Passos)` | Vector | Sistema por Runge-Kutta de cuarto orden |
 | `Fcc_ODEPATH(FBACK Vector(Double, Vector) Funcao, Double T0, Vector Y0, Double T1, Int Passos)` | Matrix | Trayectoria por Runge-Kutta: t y estado en cada fila |
-| `Fcc_ODEADAPT(FBACK Vector(Double, Vector) Funcao, Double T0, Vector Y0, Double T1, Double Tolerancia, Int Limite)` | Vector | Sistema con paso automático (Dormand-Prince 5(4)) |
+| `Fcc_ODEADAPT(FBACK Vector(Double, Vector) Funcao, Double T0, Vector Y0, Double T1, Double Tolerancia, Int Limite)` | Vector | Sistema con paso adaptativo (Dormand-Prince 5(4)) |
 | `Fcc_ODESTEPS()` | Int | Pasos aceptados en la última solución |
 | `Fcc_ODEREFUSED()` | Int | Pasos repetidos por la última solución adaptativa |
 
 ## AKFFT
 
-Transformada de Fourier. [Contrato y límites (portugués)](../libraries/AKFFT.md).
+Transformada de Fourier. [Contrato y límites](libraries/AKFFT.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -754,7 +754,7 @@ Transformada de Fourier. [Contrato y límites (portugués)](../libraries/AKFFT.m
 
 ## AKSIGNAL
 
-Señales y filtros. [Contrato y límites (portugués)](../libraries/AKSIGNAL.md).
+Señales y filtros. [Contrato y límites](libraries/AKSIGNAL.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -787,7 +787,7 @@ Señales y filtros. [Contrato y límites (portugués)](../libraries/AKSIGNAL.md)
 
 ## AKPIXEL
 
-Imágenes. [Contrato y límites (portugués)](../libraries/AKPIXEL.md).
+Imágenes. [Contrato y límites](libraries/AKPIXEL.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -824,7 +824,7 @@ Imágenes. [Contrato y límites (portugués)](../libraries/AKPIXEL.md).
 
 ## AKQUALY
 
-Pruebas e informes de calidad. [Contrato y límites (portugués)](../libraries/AKQUALY.md).
+Pruebas e informes de calidad. [Contrato y límites](libraries/AKQUALY.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -837,7 +837,7 @@ Pruebas e informes de calidad. [Contrato y límites (portugués)](../libraries/A
 | `Fcc_TESTPASSED(Qualy Suite)` | Int | Número de casos aprobados |
 | `Fcc_TESTFAILED(Qualy Suite)` | Int | Número de casos fallidos |
 | `Fcc_TESTSKIPPED(Qualy Suite)` | Int | Número de casos omitidos |
-| `Fcc_TESTEXIT(Qualy Suite)` | Int | Cero con un aprobado y sin fallos; uno en otro caso |
+| `Fcc_TESTEXIT(Qualy Suite)` | Int | Cero si hay al menos un caso aprobado y ninguno fallido; uno en otro caso |
 | `Fcc_TESTDURATION(Qualy Suite)` | Int | Duración total en nanosegundos |
 | `Fcc_ASSERTEQUALINT(Int Obtido, Int Esperado)` | Bool | Compara enteros exactamente |
 | `Fcc_ASSERTNOTEQUALINT(Int Obtido, Int Esperado)` | Bool | Comprueba desigualdad de enteros |
@@ -853,7 +853,7 @@ Pruebas e informes de calidad. [Contrato y límites (portugués)](../libraries/A
 
 ## AKREGEX
 
-Expresiones regulares. [Contrato y límites (portugués)](../libraries/AKREGEX.md).
+Expresiones regulares. [Contrato y límites](libraries/AKREGEX.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -864,11 +864,11 @@ Expresiones regulares. [Contrato y límites (portugués)](../libraries/AKREGEX.m
 | `Fcc_REGEXFIND(Str Expressao, Str Texto, Int Inicio)` | Int | Posición de la primera aparición, o -1 |
 | `Fcc_REGEXGROUPS(Str Expressao, Str Texto)` | StrList | Coincidencia completa y sus grupos, o NULL |
 | `Fcc_REGEXALL(Str Expressao, Str Texto)` | StrList | Todas las apariciones |
-| `Fcc_REGEXREPLACE(Str Expressao, Str Texto, Str Novo)` | Str | Sustituye las apariciones. $1 es el primer grupo y $$ un signo de dólar |
+| `Fcc_REGEXREPLACE(Str Expressao, Str Texto, Str Novo)` | Str | Sustituye las apariciones. $1 es el primer grupo y $ un signo de dólar |
 
 ## AKCRYPTO
 
-Criptografía. [Contrato y límites (portugués)](../libraries/AKCRYPTO.md).
+Criptografía. [Contrato y límites](libraries/AKCRYPTO.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -890,7 +890,7 @@ Criptografía. [Contrato y límites (portugués)](../libraries/AKCRYPTO.md).
 
 ## AKDB
 
-Bases de datos. [Contrato y límites (portugués)](../libraries/AKDB.md).
+Bases de datos. [Contrato y límites](libraries/AKDB.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|
@@ -916,7 +916,7 @@ Bases de datos. [Contrato y límites (portugués)](../libraries/AKDB.md).
 
 ## AKNET
 
-Red y HTTP. [Contrato y límites (portugués)](../libraries/AKNET.md).
+Red y HTTP. [Contrato y límites](libraries/AKNET.md).
 
 | Función | Retorno | Descripción |
 |---|---|---|

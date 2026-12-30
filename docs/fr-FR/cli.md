@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/cli.md) · [🇧🇷 Português (Brasil)](../pt-BR/cli.md) · [🇪🇸 Español](../es-ES/cli.md) · [🇫🇷 Français](../fr-FR/cli.md) · [🇩🇪 Deutsch](../de-DE/cli.md) · [🇯🇵 日本語](../ja-JP/cli.md) · [🇨🇳 简体中文](../zh-CN/cli.md)
 
-Utilisez `akdlang` pour les opérations courantes ; `akdlangc` demeure la commande compatible d’accès au compilateur. Après compilation, le dépôt de sources fournit `./akdlang`, et le paquet Debian installe les deux commandes.
+Utilisez `akdlang` pour les opérations courantes ; `akdlangc` demeure la point d’entrée compatible du compilateur. Après compilation, le dépôt de sources fournit `./akdlang`, et le paquet Debian installe les deux commandes.
 
 | Commande | Fonction |
 |---|---|

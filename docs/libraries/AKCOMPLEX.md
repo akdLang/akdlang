@@ -1,6 +1,8 @@
 # AKCOMPLEX
 
-Números complexos de precisão Double. Consulte também o [README](../../README.md#akcomplex--números-complexos). A AKFFT troca valores com esta biblioteca por `FFTBIN` e `FFTSETBIN`.
+[🇺🇸 English](../en/libraries/AKCOMPLEX.md) · [🇧🇷 Português (Brasil)](AKCOMPLEX.md) · [🇪🇸 Español](../es-ES/libraries/AKCOMPLEX.md) · [🇫🇷 Français](../fr-FR/libraries/AKCOMPLEX.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKCOMPLEX.md) · [🇯🇵 日本語](../ja-JP/libraries/AKCOMPLEX.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKCOMPLEX.md)
+
+Números complexos de precisão Double. Consulte também o [README](../pt-BR/libraries.md#akcomplex). A AKFFT troca valores com esta biblioteca por `FFTBIN` e `FFTSETBIN`.
 
 [Exemplo executável](../../examples/complexos.akdl) · [Todas as bibliotecas](README.md)
 

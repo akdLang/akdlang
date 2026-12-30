@@ -38,7 +38,7 @@
 
 ## AKMATH
 
-数学. [契约和限制（葡萄牙语）](../libraries/AKMATH.md).
+数学. [契约和限制](libraries/AKMATH.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -104,7 +104,7 @@
 | `Fcc_PELL(Int N)` | Int | 佩尔数列(0, 1, 2, 5...)的第 N 项,N 为 0 到 50 |
 | `Fcc_TRIANGULAR(Int N)` | Int | 1 到 N 的整数之和,N 为 0 到 4294967295 |
 | `Fcc_HARMONIC(Int N)` | Double | K 从 1 到 N 的 1/K 之和。零得 0,负数得 NaN |
-| `Fcc_GAMMA(Double X)` | Double | 伽马函数。对整数为 X-1 的阶乘 |
+| `Fcc_GAMMA(Double X)` | Double | 伽马函数。对于正整数 X，结果为 (X-1)! |
 | `Fcc_LGAMMA(Double X)` | Double | 伽马函数绝对值的自然对数 |
 | `Fcc_BETA(Double X, Double Y)` | Double | 正数的贝塔函数 |
 | `Fcc_ERF(Double X)` | Double | 误差函数 |
@@ -116,7 +116,7 @@
 
 ## AKFILE
 
-文件与文件夹. [契约和限制（葡萄牙语）](../libraries/AKFILE.md).
+文件与文件夹. [契约和限制](libraries/AKFILE.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -151,7 +151,7 @@
 
 ## AKTRIX
 
-矩阵与向量. [契约和限制（葡萄牙语）](../libraries/AKTRIX.md).
+矩阵与向量. [契约和限制](libraries/AKTRIX.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -173,7 +173,7 @@
 
 ## AKSOLVER
 
-线性方程组与方程求根. [契约和限制（葡萄牙语）](../libraries/AKSOLVER.md).
+线性方程组与方程求根. [契约和限制](libraries/AKSOLVER.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -192,7 +192,7 @@
 
 ## AKSTAT
 
-统计. [契约和限制（葡萄牙语）](../libraries/AKSTAT.md).
+统计. [契约和限制](libraries/AKSTAT.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -216,20 +216,20 @@
 
 ## AKRAND
 
-随机数. [契约和限制（葡萄牙语）](../libraries/AKRAND.md).
+随机数. [契约和限制](libraries/AKRAND.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
 | `Fcc_SEED(Int)` | Int | 设置种子;返回 Int 0 |
 | `Fcc_RANDOM()` | Double | [0,1) 上的均匀 Double |
-| `Fcc_RANDINT(Int, Int)` | Int | [a,b] (含端点)上的均匀 Int,可覆盖整个 Int64 |
+| `Fcc_RANDINT(Int, Int)` | Int | [a,b]（含端点）上的均匀 Int,可覆盖整个 Int64 |
 | `Fcc_UNIFORM(Double, Double)` | Double | [a,b) 上的 Double;若相等则返回 a |
 | `Fcc_NORMAL(Double, Double)` | Double | 正态样本;偏差 >=0,为零时返回均值 |
 | `Fcc_SHUFFLE(Vector)` | Vector | 返回打乱后的新向量,不改变原向量 |
 
 ## AKPROB
 
-概率. [契约和限制（葡萄牙语）](../libraries/AKPROB.md).
+概率. [契约和限制](libraries/AKPROB.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -242,7 +242,7 @@
 
 ## AKCOMPLEX
 
-复数. [契约和限制（葡萄牙语）](../libraries/AKCOMPLEX.md).
+复数. [契约和限制](libraries/AKCOMPLEX.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -265,7 +265,7 @@
 
 ## AKMAG
 
-任意精度精确数. [契约和限制（葡萄牙语）](../libraries/AKMAG.md).
+任意精度精确数. [契约和限制](libraries/AKMAG.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -302,7 +302,7 @@
 
 ## AKFLUX
 
-插值、导数与积分. [契约和限制（葡萄牙语）](../libraries/AKFLUX.md).
+插值、导数与积分. [契约和限制](libraries/AKFLUX.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -314,7 +314,7 @@
 
 ## AKSTR
 
-文本与文本列表. [契约和限制（葡萄牙语）](../libraries/AKSTR.md).
+文本与文本列表. [契约和限制](libraries/AKSTR.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -349,7 +349,7 @@
 
 ## AKCONVERT
 
-转换. [契约和限制（葡萄牙语）](../libraries/AKCONVERT.md).
+转换. [契约和限制](libraries/AKCONVERT.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -375,7 +375,7 @@
 
 ## AKFORMAT
 
-格式化. [契约和限制（葡萄牙语）](../libraries/AKFORMAT.md).
+格式化. [契约和限制](libraries/AKFORMAT.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -392,13 +392,13 @@
 
 ## AKTIME
 
-日期与时间. [契约和限制（葡萄牙语）](../libraries/AKTIME.md).
+日期与时间. [契约和限制](libraries/AKTIME.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
 | `Fcc_NOW()` | Int | 当前 Unix 秒 |
 | `Fcc_NOWMS()` | Int | 当前 Unix 毫秒 |
-| `Fcc_MONOTONIC()` | Int | 单调时钟(纳秒),用于测量间隔 |
+| `Fcc_MONOTONIC()` | Int | 单调时钟（纳秒），用于测量持续时间 |
 | `Fcc_DATEUTC(Int Ano, Int Mes, Int Dia, Int Hora, Int Minuto, Int Segundo)` | Int | UTC 日期对应的时刻 |
 | `Fcc_DATELOCAL(Int Ano, Int Mes, Int Dia, Int Hora, Int Minuto, Int Segundo)` | Int | 本地时区日期对应的时刻 |
 | `Fcc_TIMEPART(Int Instante, Str Parte, Bool Utc)` | Int | year、month、day、hour、minute、second、weekday(0 为星期日)或 yearday |
@@ -417,7 +417,7 @@
 
 ## AKJSON
 
-JSON. [契约和限制（葡萄牙语）](../libraries/AKJSON.md).
+JSON. [契约和限制](libraries/AKJSON.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -456,7 +456,7 @@ JSON. [契约和限制（葡萄牙语）](../libraries/AKJSON.md).
 
 ## AKCSV
 
-CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
+CSV 表格. [契约和限制](libraries/AKCSV.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -480,7 +480,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKSYS
 
-操作系统. [契约和限制（葡萄牙语）](../libraries/AKSYS.md).
+操作系统. [契约和限制](libraries/AKSYS.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -511,7 +511,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKGEOMATH
 
-几何. [契约和限制（葡萄牙语）](../libraries/AKGEOMATH.md).
+几何. [契约和限制](libraries/AKGEOMATH.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -576,7 +576,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKUNIT
 
-计量单位. [契约和限制（葡萄牙语）](../libraries/AKUNIT.md).
+计量单位. [契约和限制](libraries/AKUNIT.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -589,7 +589,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKPHYS
 
-物理学. [契约和限制（葡萄牙语）](../libraries/AKPHYS.md).
+物理学. [契约和限制](libraries/AKPHYS.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -655,7 +655,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKASTRO
 
-天文学. [契约和限制（葡萄牙语）](../libraries/AKASTRO.md).
+天文学. [契约和限制](libraries/AKASTRO.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -699,7 +699,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKOPT
 
-优化. [契约和限制（葡萄牙语）](../libraries/AKOPT.md).
+优化. [契约和限制](libraries/AKOPT.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -718,7 +718,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKODE
 
-微分方程. [契约和限制（葡萄牙语）](../libraries/AKODE.md).
+微分方程. [契约和限制](libraries/AKODE.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -735,7 +735,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKFFT
 
-傅里叶变换. [契约和限制（葡萄牙语）](../libraries/AKFFT.md).
+傅里叶变换. [契约和限制](libraries/AKFFT.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -754,7 +754,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKSIGNAL
 
-信号与滤波器. [契约和限制（葡萄牙语）](../libraries/AKSIGNAL.md).
+信号与滤波器. [契约和限制](libraries/AKSIGNAL.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -787,7 +787,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKPIXEL
 
-图像. [契约和限制（葡萄牙语）](../libraries/AKPIXEL.md).
+图像. [契约和限制](libraries/AKPIXEL.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -824,7 +824,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKQUALY
 
-测试与质量报告. [契约和限制（葡萄牙语）](../libraries/AKQUALY.md).
+测试与质量报告. [契约和限制](libraries/AKQUALY.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -853,7 +853,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKREGEX
 
-正则表达式. [契约和限制（葡萄牙语）](../libraries/AKREGEX.md).
+正则表达式. [契约和限制](libraries/AKREGEX.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -868,7 +868,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKCRYPTO
 
-密码学. [契约和限制（葡萄牙语）](../libraries/AKCRYPTO.md).
+密码学. [契约和限制](libraries/AKCRYPTO.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -890,7 +890,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKDB
 
-数据库. [契约和限制（葡萄牙语）](../libraries/AKDB.md).
+数据库. [契约和限制](libraries/AKDB.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|
@@ -916,7 +916,7 @@ CSV 表格. [契约和限制（葡萄牙语）](../libraries/AKCSV.md).
 
 ## AKNET
 
-网络与 HTTP. [契约和限制（葡萄牙语）](../libraries/AKNET.md).
+网络与 HTTP. [契约和限制](libraries/AKNET.md).
 
 | 函数 | 返回值 | 说明 |
 |---|---|---|

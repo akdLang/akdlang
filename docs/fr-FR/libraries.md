@@ -38,7 +38,7 @@
 
 ## AKMATH
 
-Mathématiques. [Contrat et limites (portugais)](../libraries/AKMATH.md).
+Mathématiques. [Contrat et limites](libraries/AKMATH.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -104,7 +104,7 @@ Mathématiques. [Contrat et limites (portugais)](../libraries/AKMATH.md).
 | `Fcc_PELL(Int N)` | Int | Terme N de la suite de Pell (0, 1, 2, 5...), avec N de 0 à 50 |
 | `Fcc_TRIANGULAR(Int N)` | Int | Somme des entiers de 1 à N, avec N de 0 à 4294967295 |
 | `Fcc_HARMONIC(Int N)` | Double | Somme de 1/K pour K de 1 à N. Zéro donne 0 et un négatif donne NaN |
-| `Fcc_GAMMA(Double X)` | Double | Fonction Gamma. Pour les entiers, la factorielle de X-1 |
+| `Fcc_GAMMA(Double X)` | Double | Fonction Gamma. Pour les entiers strictement positifs, la factorielle de X-1 |
 | `Fcc_LGAMMA(Double X)` | Double | Logarithme naturel de la valeur absolue de la fonction Gamma |
 | `Fcc_BETA(Double X, Double Y)` | Double | Fonction Bêta de nombres positifs |
 | `Fcc_ERF(Double X)` | Double | Fonction d'erreur |
@@ -116,7 +116,7 @@ Mathématiques. [Contrat et limites (portugais)](../libraries/AKMATH.md).
 
 ## AKFILE
 
-Fichiers et dossiers. [Contrat et limites (portugais)](../libraries/AKFILE.md).
+Fichiers et dossiers. [Contrat et limites](libraries/AKFILE.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -151,7 +151,7 @@ Fichiers et dossiers. [Contrat et limites (portugais)](../libraries/AKFILE.md).
 
 ## AKTRIX
 
-Matrices et vecteurs. [Contrat et limites (portugais)](../libraries/AKTRIX.md).
+Matrices et vecteurs. [Contrat et limites](libraries/AKTRIX.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -173,7 +173,7 @@ Matrices et vecteurs. [Contrat et limites (portugais)](../libraries/AKTRIX.md).
 
 ## AKSOLVER
 
-Systèmes linéaires et racines. [Contrat et limites (portugais)](../libraries/AKSOLVER.md).
+Systèmes linéaires et racines. [Contrat et limites](libraries/AKSOLVER.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -192,7 +192,7 @@ Systèmes linéaires et racines. [Contrat et limites (portugais)](../libraries/A
 
 ## AKSTAT
 
-Statistiques. [Contrat et limites (portugais)](../libraries/AKSTAT.md).
+Statistiques. [Contrat et limites](libraries/AKSTAT.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -216,7 +216,7 @@ Statistiques. [Contrat et limites (portugais)](../libraries/AKSTAT.md).
 
 ## AKRAND
 
-Nombres aléatoires. [Contrat et limites (portugais)](../libraries/AKRAND.md).
+Nombres aléatoires. [Contrat et limites](libraries/AKRAND.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -229,7 +229,7 @@ Nombres aléatoires. [Contrat et limites (portugais)](../libraries/AKRAND.md).
 
 ## AKPROB
 
-Probabilités. [Contrat et limites (portugais)](../libraries/AKPROB.md).
+Probabilités. [Contrat et limites](libraries/AKPROB.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -242,7 +242,7 @@ Probabilités. [Contrat et limites (portugais)](../libraries/AKPROB.md).
 
 ## AKCOMPLEX
 
-Nombres complexes. [Contrat et limites (portugais)](../libraries/AKCOMPLEX.md).
+Nombres complexes. [Contrat et limites](libraries/AKCOMPLEX.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -265,7 +265,7 @@ Nombres complexes. [Contrat et limites (portugais)](../libraries/AKCOMPLEX.md).
 
 ## AKMAG
 
-Nombres exacts à précision arbitraire. [Contrat et limites (portugais)](../libraries/AKMAG.md).
+Nombres exacts à précision arbitraire. [Contrat et limites](libraries/AKMAG.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -286,7 +286,7 @@ Nombres exacts à précision arbitraire. [Contrat et limites (portugais)](../lib
 | `Fcc_RATMUL(BigRat, BigRat)` | BigRat | Produit rationnel exact |
 | `Fcc_RATDIV(BigRat, BigRat)` | BigRat | Division rationnelle exacte |
 | `Fcc_RATCMP(BigRat, BigRat)` | Int | Comparaison rationnelle -1, 0, 1 |
-| `Fcc_BIGDECIMAL(BigRat, Int)` | Str | Décimal avec nombre de décimales explicite, arrondi du demi au pair |
+| `Fcc_BIGDECIMAL(BigRat, Int)` | Str | Nombre décimal avec un nombre explicite de décimales, arrondi des valeurs à mi-chemin vers le chiffre pair |
 | `Fcc_RATNUM(BigRat)` | BigInt | Numérateur réduit |
 | `Fcc_RATDEN(BigRat)` | BigInt | Dénominateur positif réduit |
 | `Fcc_BIGFIBONACCI(Int N)` | BigInt | Terme N exact de la suite de Fibonacci, avec N de 0 à 23601 |
@@ -302,7 +302,7 @@ Nombres exacts à précision arbitraire. [Contrat et limites (portugais)](../lib
 
 ## AKFLUX
 
-Interpolation, dérivées et intégrales. [Contrat et limites (portugais)](../libraries/AKFLUX.md).
+Interpolation, dérivées et intégrales. [Contrat et limites](libraries/AKFLUX.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -314,7 +314,7 @@ Interpolation, dérivées et intégrales. [Contrat et limites (portugais)](../li
 
 ## AKSTR
 
-Textes et listes de textes. [Contrat et limites (portugais)](../libraries/AKSTR.md).
+Textes et listes de textes. [Contrat et limites](libraries/AKSTR.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -349,7 +349,7 @@ Textes et listes de textes. [Contrat et limites (portugais)](../libraries/AKSTR.
 
 ## AKCONVERT
 
-Conversions. [Contrat et limites (portugais)](../libraries/AKCONVERT.md).
+Conversions. [Contrat et limites](libraries/AKCONVERT.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -375,7 +375,7 @@ Conversions. [Contrat et limites (portugais)](../libraries/AKCONVERT.md).
 
 ## AKFORMAT
 
-Formatage. [Contrat et limites (portugais)](../libraries/AKFORMAT.md).
+Formatage. [Contrat et limites](libraries/AKFORMAT.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -392,7 +392,7 @@ Formatage. [Contrat et limites (portugais)](../libraries/AKFORMAT.md).
 
 ## AKTIME
 
-Dates et heures. [Contrat et limites (portugais)](../libraries/AKTIME.md).
+Dates et heures. [Contrat et limites](libraries/AKTIME.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -417,7 +417,7 @@ Dates et heures. [Contrat et limites (portugais)](../libraries/AKTIME.md).
 
 ## AKJSON
 
-JSON. [Contrat et limites (portugais)](../libraries/AKJSON.md).
+JSON. [Contrat et limites](libraries/AKJSON.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -456,7 +456,7 @@ JSON. [Contrat et limites (portugais)](../libraries/AKJSON.md).
 
 ## AKCSV
 
-Tableaux CSV. [Contrat et limites (portugais)](../libraries/AKCSV.md).
+Tableaux CSV. [Contrat et limites](libraries/AKCSV.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -480,7 +480,7 @@ Tableaux CSV. [Contrat et limites (portugais)](../libraries/AKCSV.md).
 
 ## AKSYS
 
-Système d’exploitation. [Contrat et limites (portugais)](../libraries/AKSYS.md).
+Système d’exploitation. [Contrat et limites](libraries/AKSYS.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -511,7 +511,7 @@ Système d’exploitation. [Contrat et limites (portugais)](../libraries/AKSYS.m
 
 ## AKGEOMATH
 
-Géométrie. [Contrat et limites (portugais)](../libraries/AKGEOMATH.md).
+Géométrie. [Contrat et limites](libraries/AKGEOMATH.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -576,7 +576,7 @@ Géométrie. [Contrat et limites (portugais)](../libraries/AKGEOMATH.md).
 
 ## AKUNIT
 
-Unités de mesure. [Contrat et limites (portugais)](../libraries/AKUNIT.md).
+Unités de mesure. [Contrat et limites](libraries/AKUNIT.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -589,7 +589,7 @@ Unités de mesure. [Contrat et limites (portugais)](../libraries/AKUNIT.md).
 
 ## AKPHYS
 
-Physique. [Contrat et limites (portugais)](../libraries/AKPHYS.md).
+Physique. [Contrat et limites](libraries/AKPHYS.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -655,7 +655,7 @@ Physique. [Contrat et limites (portugais)](../libraries/AKPHYS.md).
 
 ## AKASTRO
 
-Astronomie. [Contrat et limites (portugais)](../libraries/AKASTRO.md).
+Astronomie. [Contrat et limites](libraries/AKASTRO.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -699,7 +699,7 @@ Astronomie. [Contrat et limites (portugais)](../libraries/AKASTRO.md).
 
 ## AKOPT
 
-Optimisation. [Contrat et limites (portugais)](../libraries/AKOPT.md).
+Optimisation. [Contrat et limites](libraries/AKOPT.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -718,7 +718,7 @@ Optimisation. [Contrat et limites (portugais)](../libraries/AKOPT.md).
 
 ## AKODE
 
-Équations différentielles. [Contrat et limites (portugais)](../libraries/AKODE.md).
+Équations différentielles. [Contrat et limites](libraries/AKODE.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -735,7 +735,7 @@ Optimisation. [Contrat et limites (portugais)](../libraries/AKOPT.md).
 
 ## AKFFT
 
-Transformée de Fourier. [Contrat et limites (portugais)](../libraries/AKFFT.md).
+Transformée de Fourier. [Contrat et limites](libraries/AKFFT.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -754,7 +754,7 @@ Transformée de Fourier. [Contrat et limites (portugais)](../libraries/AKFFT.md)
 
 ## AKSIGNAL
 
-Signaux et filtres. [Contrat et limites (portugais)](../libraries/AKSIGNAL.md).
+Signaux et filtres. [Contrat et limites](libraries/AKSIGNAL.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -787,7 +787,7 @@ Signaux et filtres. [Contrat et limites (portugais)](../libraries/AKSIGNAL.md).
 
 ## AKPIXEL
 
-Images. [Contrat et limites (portugais)](../libraries/AKPIXEL.md).
+Images. [Contrat et limites](libraries/AKPIXEL.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -824,7 +824,7 @@ Images. [Contrat et limites (portugais)](../libraries/AKPIXEL.md).
 
 ## AKQUALY
 
-Tests et rapports de qualité. [Contrat et limites (portugais)](../libraries/AKQUALY.md).
+Tests et rapports de qualité. [Contrat et limites](libraries/AKQUALY.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -837,7 +837,7 @@ Tests et rapports de qualité. [Contrat et limites (portugais)](../libraries/AKQ
 | `Fcc_TESTPASSED(Qualy Suite)` | Int | Nombre de cas réussis |
 | `Fcc_TESTFAILED(Qualy Suite)` | Int | Nombre de cas échoués |
 | `Fcc_TESTSKIPPED(Qualy Suite)` | Int | Nombre de cas ignorés |
-| `Fcc_TESTEXIT(Qualy Suite)` | Int | Zéro avec un succès et aucun échec, sinon un |
+| `Fcc_TESTEXIT(Qualy Suite)` | Int | Zéro si au moins un cas a réussi et qu’aucun n’a échoué ; un sinon |
 | `Fcc_TESTDURATION(Qualy Suite)` | Int | Durée totale en nanosecondes |
 | `Fcc_ASSERTEQUALINT(Int Obtido, Int Esperado)` | Bool | Compare exactement des entiers |
 | `Fcc_ASSERTNOTEQUALINT(Int Obtido, Int Esperado)` | Bool | Vérifie l’inégalité des entiers |
@@ -853,7 +853,7 @@ Tests et rapports de qualité. [Contrat et limites (portugais)](../libraries/AKQ
 
 ## AKREGEX
 
-Expressions régulières. [Contrat et limites (portugais)](../libraries/AKREGEX.md).
+Expressions régulières. [Contrat et limites](libraries/AKREGEX.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -868,7 +868,7 @@ Expressions régulières. [Contrat et limites (portugais)](../libraries/AKREGEX.
 
 ## AKCRYPTO
 
-Cryptographie. [Contrat et limites (portugais)](../libraries/AKCRYPTO.md).
+Cryptographie. [Contrat et limites](libraries/AKCRYPTO.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -890,7 +890,7 @@ Cryptographie. [Contrat et limites (portugais)](../libraries/AKCRYPTO.md).
 
 ## AKDB
 
-Bases de données. [Contrat et limites (portugais)](../libraries/AKDB.md).
+Bases de données. [Contrat et limites](libraries/AKDB.md).
 
 | Fonction | Retour | Description |
 |---|---|---|
@@ -898,7 +898,7 @@ Bases de données. [Contrat et limites (portugais)](../libraries/AKDB.md).
 | `Fcc_DBCLOSE(Database Banco)` | Void | Ferme la connexion et annule la transaction ouverte |
 | `Fcc_DBAVAILABLE(Str Banco)` | Bool | Indique si le client de la base est installé |
 | `Fcc_DBERR()` | Str | Motif du dernier échec |
-| `Fcc_DBEXEC(Database Banco, Str Sql, Json Parametros)` | Int | Exécute une commande SQL et renvoie les lignes modifiées, ou -1 |
+| `Fcc_DBEXEC(Database Banco, Str Sql, Json Parametros)` | Int | Exécute une commande SQL et renvoie le nombre de lignes modifiées, ou -1 |
 | `Fcc_DBQUERY(Database Banco, Str Sql, Json Parametros)` | DbResult | Exécute une requête SQL, ou renvoie NULL |
 | `Fcc_DBCOMMAND(Database Banco, Json Comando)` | Json | Commande MongoDB en objet ou Redis en tableau, ou NULL en cas d'échec |
 | `Fcc_DBBEGIN(Database Banco)` | Bool | Démarre une transaction |
@@ -916,7 +916,7 @@ Bases de données. [Contrat et limites (portugais)](../libraries/AKDB.md).
 
 ## AKNET
 
-Réseau et HTTP. [Contrat et limites (portugais)](../libraries/AKNET.md).
+Réseau et HTTP. [Contrat et limites](libraries/AKNET.md).
 
 | Fonction | Retour | Description |
 |---|---|---|

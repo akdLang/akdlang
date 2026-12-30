@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/README.md) · [🇧🇷 Português (Brasil)](../pt-BR/README.md) · [🇪🇸 Español](../es-ES/README.md) · [🇫🇷 Français](../fr-FR/README.md) · [🇩🇪 Deutsch](../de-DE/README.md) · [🇯🇵 日本語](../ja-JP/README.md) · [🇨🇳 简体中文](../zh-CN/README.md)
 
-英语是用户手册的基准版本。本中文版包含用户手册及本地化 API 和诊断参考；各库的详细技术合同及逐函数实测示例的完善工作另行跟踪。未本地化的技术记录主要以葡萄牙语编写。
+英语版是基准文档。用户手册、API 参考、诊断参考及各库的详细技术规范均提供七种语言版本。译文已经过人工智能辅助审校，但尚未由母语人士审核确认。并非所有函数都已有独立的详细示例；历史开发记录另行维护。
 
 **Academic Knowledge Development Language (SE)** 面向 Linux x86-64。当前源代码版本为 `1.0.0-alpha.2`；项目已进入功能冻结后的 beta 测试阶段，尚未发布 beta 软件包。此版本请使用 `akdlang` 命令和 `.akdl` 源文件。[技术记录](../README.md) 目前主要以葡萄牙语编写。
 
@@ -20,11 +20,12 @@
 
 - [命令行](cli.md)
 - [标准库 API](libraries.md)：31 个库，700 个函数
+- [库的详细技术规范](libraries/README.md)
 - [AKMATH：对数（计算示例）](akmath-logarithms.md)
 - [文档规范（英语）](../DOCUMENTATION-STANDARD.md) 和 [生态系统路线图（英语）](../ECOSYSTEM.md)
 - [调试及 VS Code](debugging.md)
 - [错误与消息](errors.md) 和 [消息语言](languages.md)
-- [质量与测试（原文）](../../QA.md)，包括 [AKQUALY（葡萄牙语技术合同）](../libraries/AKQUALY.md)
+- [质量与测试（原文）](../../QA.md)，包括 [AKQUALY](libraries/AKQUALY.md)
 
 ## 分发与限制
 

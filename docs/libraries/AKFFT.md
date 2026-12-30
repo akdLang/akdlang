@@ -1,5 +1,7 @@
 # AKFFT
 
+[🇺🇸 English](../en/libraries/AKFFT.md) · [🇧🇷 Português (Brasil)](AKFFT.md) · [🇪🇸 Español](../es-ES/libraries/AKFFT.md) · [🇫🇷 Français](../fr-FR/libraries/AKFFT.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKFFT.md) · [🇯🇵 日本語](../ja-JP/libraries/AKFFT.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKFFT.md)
+
 Transformada discreta de Fourier.
 
 - **Até 4.096 amostras**, de qualquer quantidade, não só potências de 2. O limite vem da Matrix, que tem até 8.192 elementos.

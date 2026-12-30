@@ -10,7 +10,7 @@ code --install-extension akdlang-0.9.102.vsix
 
 A extensão alpha.1 (`0.9.101`) é mais antiga. Reinstale o VSIX correspondente após atualizar o compilador e execute **Developer: Reload Window** no VS Code.
 
-A extensão procura o executável compatível do compilador `akdlangc` no `PATH`. Para usar o compilador que acabou de compilar na raiz do repositório, defina `akdlang.compilerPath` no arquivo `.vscode/settings.json` da área de trabalho:
+A extensão procura o executável compatível do compilador `akdlangc` no `PATH`. Para usar o compilador recém-gerado na raiz do repositório, defina `akdlang.compilerPath` no arquivo `.vscode/settings.json` da área de trabalho:
 
 ```json
 {
@@ -18,7 +18,7 @@ A extensão procura o executável compatível do compilador `akdlangc` no `PATH`
 }
 ```
 
-Se o caminho da configuração não for resolvido na área de trabalho, use o caminho absoluto do compilador recém-compilado. Recarregue a janela do VS Code após alterá-lo. Recompile e reinstale a extensão quando o catálogo mudar.
+Se o VS Code não localizar o arquivo pelo caminho configurado na área de trabalho, use o caminho absoluto do compilador recém-compilado. Recarregue a janela do VS Code após alterá-lo. Recompile e reinstale a extensão quando o catálogo mudar.
 
 ## Enquanto você escreve
 
@@ -30,7 +30,7 @@ Se o caminho da configuração não for resolvido na área de trabalho, use o ca
 
 **Run File** e **Debug File** ficam no canto superior direito do editor. Para depurar:
 
-1. Clique à esquerda de um número de linha, ou pressione **F9**, para definir um breakpoint.
+1. Clique à esquerda de um número de linha ou pressione **F9**, para definir um breakpoint.
 2. Escolha **akdLang: Debug File**. O programa para na primeira instrução.
 3. **F5** continua, **F10** executa uma linha, **F11** entra em uma função e **Shift+F11** sai dela.
 4. As variáveis locais aparecem em **Variables**.

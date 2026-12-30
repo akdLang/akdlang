@@ -1,5 +1,7 @@
 # AKRAND
 
+[🇺🇸 English](../en/libraries/AKRAND.md) · [🇧🇷 Português (Brasil)](AKRAND.md) · [🇪🇸 Español](../es-ES/libraries/AKRAND.md) · [🇫🇷 Français](../fr-FR/libraries/AKRAND.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKRAND.md) · [🇯🇵 日本語](../ja-JP/libraries/AKRAND.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKRAND.md)
+
 Números pseudoaleatórios reproduzíveis a partir de uma semente. Não servem para segurança: use `RANDOMHEX`, da [AKCRYPTO](AKCRYPTO.md).
 
 [Exemplo executável](../../examples/montecarlo.akdl) · [Todas as bibliotecas](README.md)

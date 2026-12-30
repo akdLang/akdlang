@@ -32,7 +32,7 @@ Les commandes **Run File** et **Debug File** se trouvent en haut à droite de l�
 
 1. Cliquez à gauche d’un numéro de ligne ou appuyez sur **F9** pour placer un point d’arrêt.
 2. Choisissez **akdLang: Debug File**. Le programme s’arrête à la première instruction.
-3. **F5** continue, **F10** exécute une ligne, **F11** entre dans une fonction et **Shift+F11** en sort.
+3. **F5** continue, **F10** exécute une ligne, **F11** entre dans la fonction appelée et **Shift+F11** en sort.
 4. Les variables locales se trouvent dans **Variables**.
 
 Si le programme lit avec `Scn`, saisissez `input 42` dans la console de débogage pendant son exécution ou utilisez **akdLang: Send Input to Scn**.

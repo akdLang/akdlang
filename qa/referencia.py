@@ -1,6 +1,7 @@
 """Generate seven-language library and diagnostic references from the
-versioned compiler/editor catalogs. --check verifies generated pages."""
+versioned compiler/editor catalogs and reviewed library contracts. --check verifies generated pages."""
 import json
+from functools import lru_cache
 from pathlib import Path
 import re
 import sys
@@ -17,15 +18,26 @@ catalog = json.loads((ROOT/'qa/catalog.json').read_text())
 texts = json.loads((ROOT/'qa/textos.json').read_text())
 cell = lambda t: t.replace('|', '\\|').replace('\n', ' ').replace('<', '&lt;').replace('](', '] (')
 libs = list(dict.fromkeys(x['lib'] for x in catalog))
+@lru_cache(maxsize=None)
+def contract_rows(locale, lib):
+    path = ROOT/'docs'/('libraries' if locale == 'pt-BR' else locale+'/libraries')/f'{lib}.md'
+    rows = re.findall(r'^\| `(Fcc_\w+\([^\n]*?\))` \| ([^|]+?) \| (.*?) \|$', path.read_text(), re.M)
+    expected = [(f'{x["name"]}({", ".join(x["args"])})',x["ret"]) for x in catalog if x['lib']==lib]
+    assert [(sig, ret) for sig,ret,_ in rows] == expected, (locale, lib)
+    return {sig: desc.replace('\\|','|') for sig,_,desc in rows}
+
+def doc_description(locale, x):
+    return contract_rows(locale,x['lib'])[f'{x["name"]}({", ".join(x["args"])})']
+
 assert set(libs) == set(ABOUT), set(libs) ^ set(ABOUT)
-page = [f'# Libraries\n\n{len(libs)} libraries, {len(catalog)} functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. Consult each linked contract for limits and assumptions; untranslated contracts remain labelled in Portuguese.\n']
+page = [f'# Libraries\n\n{len(libs)} libraries, {len(catalog)} functions. Write `CALL_LIB NAME;` at the top of the file. Names of parameters are in Portuguese, as in the compiler. Consult each linked contract for limits and assumptions.\n']
 page += [f'- [{lib}](#{lib.lower()}): {ABOUT[lib]}' for lib in libs]
 for lib in libs:
     local_contract = ROOT/'docs/en/libraries'/f'{lib}.md'
     contract_link = (f'[Contract and limits](libraries/{lib}.md)' if local_contract.exists()
                      else f'[Contract and limits (Portuguese)](../libraries/{lib}.md)')
     page += [f'\n## {lib}\n\n{ABOUT[lib]}. {contract_link}.\n', '| Function | Returns | Description |', '|---|---|---|']
-    page += [f'| `{x["name"]}({", ".join(x["args"])})` | {x["ret"]} | {cell(texts["functions"][x["name"]]["en-US"])} |' for x in catalog if x['lib'] == lib]
+    page += [f'| `{x["name"]}({", ".join(x["args"])})` | {x["ret"]} | {cell(doc_description("en", x))} |' for x in catalog if x['lib'] == lib]
 
 script = (ROOT/'qa/diagnostics.js').read_text()
 say = lambda t: texts['texts'].get(re.sub(r'\\(.)', r'\1', t), {}).get('en-US')
@@ -78,14 +90,14 @@ for locale, spec in localized.items():
     localpage += [f'- [{lib}](#{lib.lower()}): {about[lib]}' for lib in libs]
     for lib in libs:
         local_contract = ROOT/'docs'/locale/'libraries'/f'{lib}.md'
-        label = contract.split(' (', 1)[0].split('（', 1)[0] if local_contract.exists() else contract
+        label = contract.split(' (', 1)[0].split('（', 1)[0]
         destination = f'libraries/{lib}.md' if local_contract.exists() else f'../libraries/{lib}.md'
         localpage += [f'\n## {lib}\n\n{about[lib]}. [{label}]({destination}).\n',
                       f'| {function} | {returns} | {description} |', '|---|---|---|']
         for x in catalog:
             if x['lib'] != lib:
                 continue
-            desc = x['description'] if locale == 'pt-BR' else texts['functions'][x['name']][locale]
+            desc = doc_description(locale, x)
             assert desc, (locale, x['name'])
             localpage.append(f'| `{x["name"]}({", ".join(x["args"])})` | {x["ret"]} | {cell(desc)} |')
     def localized_text(t):

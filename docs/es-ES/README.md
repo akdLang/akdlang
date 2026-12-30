@@ -2,13 +2,13 @@
 
 [🇺🇸 English](../en/README.md) · [🇧🇷 Português (Brasil)](../pt-BR/README.md) · [🇪🇸 Español](../es-ES/README.md) · [🇫🇷 Français](../fr-FR/README.md) · [🇩🇪 Deutsch](../de-DE/README.md) · [🇯🇵 日本語](../ja-JP/README.md) · [🇨🇳 简体中文](../zh-CN/README.md)
 
-El inglés es el idioma de referencia del manual. Esta edición española presenta las guías del usuario y las referencias del catálogo; los registros técnicos enlazados y los contratos detallados aún pueden estar en otro idioma. Está pendiente la revisión por hablantes nativos.
+El inglés es la referencia. El manual de usuario, las referencias de la API y de los diagnósticos y los contratos detallados de las bibliotecas están disponibles en los siete idiomas. Las traducciones se han revisado con ayuda de IA, pero no han sido validadas por revisores humanos nativos. Todavía no hay ejemplos resueltos individuales para todas las funciones; los registros históricos de desarrollo se mantienen por separado.
 
 **Academic Knowledge Development Language (SE)** para Linux x86-64. La versión actual del código fuente es `1.0.0-alpha.2`; el proyecto está en pruebas beta tras la congelación de funcionalidades y no se ha publicado ningún paquete beta. Utilice el comando `akdlang` y archivos fuente `.akdl` para esta revisión. El inglés es el idioma de referencia del manual del usuario. Los [registros técnicos](../README.md) están principalmente en portugués.
 
 ## Empezar a programar
 
-[Clases y funciones de retorno de llamada de instancia](objects.md)
+[Clases y callbacks de instancia](objects.md)
 
 - [Instalación](install.md): paquete candidato probado, compilación desde el código fuente y verificación en una máquina limpia.
 - [Notas de la versión candidata alpha.2](../RELEASE-1.0.0-alpha.2.md) (documento original).
@@ -20,11 +20,12 @@ El inglés es el idioma de referencia del manual. Esta edición española presen
 
 - [Línea de comandos](cli.md)
 - [API de la biblioteca estándar](libraries.md): 31 bibliotecas, 700 funciones.
+- [Contratos detallados](libraries/README.md)
 - [AKMATH: logaritmos (ejemplos resueltos)](akmath-logarithms.md)
 - [Norma de documentación](../DOCUMENTATION-STANDARD.md) y [plan de evolución del ecosistema](../ECOSYSTEM.md) (documentos originales).
 - [Depuración y VS Code](debugging.md)
 - [Errores y mensajes](errors.md) e [idiomas de los mensajes](languages.md)
-- [Calidad y pruebas](../../QA.md), incluida [AKQUALY](../libraries/AKQUALY.md) (documentos originales).
+- [Calidad y pruebas](../../QA.md), incluida [AKQUALY](libraries/AKQUALY.md) (documentos originales).
 
 ## Distribución y limitaciones
 

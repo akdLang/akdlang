@@ -2,6 +2,7 @@
 """Compiles and runs localized documentation programs and checks links.
 Usage: test-docs.py COMPILER"""
 import os
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -48,7 +49,27 @@ for filename in MANUAL:
         check(f'{locale}/{filename} code block parity',
               page.is_file() and re.findall(fences, page.read_text()) == canonical_fences)
 
-for page in sorted(p for locale in LOCALES for p in (ROOT/'docs'/locale).glob('*.md')):
+catalog = json.loads((ROOT/'qa/catalog.json').read_text())
+libraries = sorted({x['lib'] for x in catalog})
+contract_names = [f'{lib}.md' for lib in libraries] + ['README.md']
+def contract_path(locale, filename):
+    return ROOT/'docs'/('libraries' if locale == 'pt-BR' else locale+'/libraries')/filename
+
+contract_pages = []
+for filename in contract_names:
+    canonical = contract_path('pt-BR', filename)
+    canonical_fences = re.findall(fences, canonical.read_text())
+    for locale in LOCALES:
+        page = contract_path(locale, filename)
+        selector = ' · '.join(f'[{label}]({os.path.relpath(contract_path(target, filename), page.parent)})'
+                              for target, label in zip(LOCALES, LANGUAGE_LABELS))
+        check(f'{locale}/libraries/{filename} language navigation',
+              page.is_file() and selector in page.read_text().splitlines())
+        check(f'{locale}/libraries/{filename} code block parity',
+              page.is_file() and re.findall(fences, page.read_text()) == canonical_fences)
+        contract_pages.append(page)
+
+for page in sorted(set(contract_pages + [p for locale in LOCALES for p in (ROOT/'docs'/locale).glob('*.md')])):
     text = page.read_text()
     for i, (source, expected) in enumerate(re.findall(example_pattern, text, re.S) + re.findall(full_akdl_pattern, text, re.S), 1):
         with tempfile.TemporaryDirectory() as d:

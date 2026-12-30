@@ -1,5 +1,7 @@
 # AKFORMAT
 
+[🇺🇸 English](../en/libraries/AKFORMAT.md) · [🇧🇷 Português (Brasil)](AKFORMAT.md) · [🇪🇸 Español](../es-ES/libraries/AKFORMAT.md) · [🇫🇷 Français](../fr-FR/libraries/AKFORMAT.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKFORMAT.md) · [🇯🇵 日本語](../ja-JP/libraries/AKFORMAT.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKFORMAT.md)
+
 Números e textos para exibição.
 
 - Os separadores são sempre informados. O idioma do sistema não interfere.

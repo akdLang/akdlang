@@ -37,7 +37,7 @@ Medida local, para referência, com a GMP 6.3.0:
 | `Fcc_BIGNEXTPRIME` com 2048 bits | 0,25 s |
 | `Fcc_BIGMODPOW` com três números de 16384 bits | 0,43 s |
 
-`Fcc_BIGNEXTPRIME` perto de 16384 bits não foi medida. Pelo intervalo médio entre primos, a estimativa é de minutos.
+Na revisão cruzada, `Fcc_BIGNEXTPRIME` a partir de um número aleatório de 16384 bits levou 876 s, com outros testes em paralelo. A partir de 2^16384-1, levou 43,8 s até o erro de limite.
 
 ## Contrato
 

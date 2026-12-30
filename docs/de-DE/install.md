@@ -158,4 +158,4 @@ Dadurch werden der Compiler und die installierten Paketdateien entfernt, die Sys
 sudo apt purge akdlang
 ```
 
-Purge entfernt `/etc/akdlang`, lässt aber Projekte, kompilierte Programme, die VS-Code-Erweiterung und die persönliche Konfiguration in `~/.config/akdlang` unverändert. Um bei einer Neuinstallation die Spracheinstellung vollständig neu vorzunehmen, verwenden Sie ein neues Benutzerkonto (oder sichern Sie zuvor die bestehende Benutzerkonfiguration separat).
+Bei der vollständigen Deinstallation mit `purge` wird `/etc/akdlang` entfernt; Projekte, kompilierte Programme, die VS-Code-Erweiterung und die persönliche Konfiguration in `~/.config/akdlang` bleiben hingegen unverändert. Um bei einer Neuinstallation die Spracheinstellung vollständig neu vorzunehmen, verwenden Sie ein neues Benutzerkonto (oder sichern Sie zuvor die bestehende Benutzerkonfiguration separat).

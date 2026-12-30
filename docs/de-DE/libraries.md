@@ -38,7 +38,7 @@
 
 ## AKMATH
 
-Mathematik. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKMATH.md).
+Mathematik. [Vertrag und Grenzen](libraries/AKMATH.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -104,7 +104,7 @@ Mathematik. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKMATH.md).
 | `Fcc_PELL(Int N)` | Int | Glied N der Pell-Folge (0, 1, 2, 5...), mit N von 0 bis 50 |
 | `Fcc_TRIANGULAR(Int N)` | Int | Summe der ganzen Zahlen von 1 bis N, mit N von 0 bis 4294967295 |
 | `Fcc_HARMONIC(Int N)` | Double | Summe von 1/K für K von 1 bis N. Null ergibt 0, eine negative Zahl NaN |
-| `Fcc_GAMMA(Double X)` | Double | Gammafunktion. Für ganze Zahlen die Fakultät von X-1 |
+| `Fcc_GAMMA(Double X)` | Double | Gammafunktion. Für positive ganze Zahlen die Fakultät von X-1 |
 | `Fcc_LGAMMA(Double X)` | Double | Natürlicher Logarithmus des Betrags der Gammafunktion |
 | `Fcc_BETA(Double X, Double Y)` | Double | Betafunktion positiver Zahlen |
 | `Fcc_ERF(Double X)` | Double | Fehlerfunktion |
@@ -116,7 +116,7 @@ Mathematik. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKMATH.md).
 
 ## AKFILE
 
-Dateien und Ordner. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKFILE.md).
+Dateien und Ordner. [Vertrag und Grenzen](libraries/AKFILE.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -151,7 +151,7 @@ Dateien und Ordner. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKFILE.md
 
 ## AKTRIX
 
-Matrizen und Vektoren. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKTRIX.md).
+Matrizen und Vektoren. [Vertrag und Grenzen](libraries/AKTRIX.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -173,7 +173,7 @@ Matrizen und Vektoren. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKTRIX
 
 ## AKSOLVER
 
-Lineare Gleichungssysteme und Nullstellen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKSOLVER.md).
+Lineare Gleichungssysteme und Nullstellen. [Vertrag und Grenzen](libraries/AKSOLVER.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -192,7 +192,7 @@ Lineare Gleichungssysteme und Nullstellen. [Vertrag und Grenzen (Portugiesisch)]
 
 ## AKSTAT
 
-Statistik. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKSTAT.md).
+Statistik. [Vertrag und Grenzen](libraries/AKSTAT.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -216,7 +216,7 @@ Statistik. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKSTAT.md).
 
 ## AKRAND
 
-Zufallszahlen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKRAND.md).
+Zufallszahlen. [Vertrag und Grenzen](libraries/AKRAND.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -229,7 +229,7 @@ Zufallszahlen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKRAND.md).
 
 ## AKPROB
 
-Wahrscheinlichkeit. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKPROB.md).
+Wahrscheinlichkeit. [Vertrag und Grenzen](libraries/AKPROB.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -242,7 +242,7 @@ Wahrscheinlichkeit. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKPROB.md
 
 ## AKCOMPLEX
 
-Komplexe Zahlen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKCOMPLEX.md).
+Komplexe Zahlen. [Vertrag und Grenzen](libraries/AKCOMPLEX.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -265,7 +265,7 @@ Komplexe Zahlen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKCOMPLEX.md
 
 ## AKMAG
 
-Exakte Zahlen mit beliebiger Genauigkeit. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKMAG.md).
+Exakte Zahlen mit beliebiger Genauigkeit. [Vertrag und Grenzen](libraries/AKMAG.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -286,7 +286,7 @@ Exakte Zahlen mit beliebiger Genauigkeit. [Vertrag und Grenzen (Portugiesisch)](
 | `Fcc_RATMUL(BigRat, BigRat)` | BigRat | Exaktes rationales Produkt |
 | `Fcc_RATDIV(BigRat, BigRat)` | BigRat | Exakte rationale Division |
 | `Fcc_RATCMP(BigRat, BigRat)` | Int | Rationaler Vergleich -1, 0, 1 |
-| `Fcc_BIGDECIMAL(BigRat, Int)` | Str | Dezimalzahl mit festen Stellen, Rundung der Hälfte zur geraden Ziffer |
+| `Fcc_BIGDECIMAL(BigRat, Int)` | Str | Dezimalzahl mit expliziter Anzahl an Nachkommastellen; Rundung bei Gleichstand zur geraden Ziffer |
 | `Fcc_RATNUM(BigRat)` | BigInt | Gekürzter Zähler |
 | `Fcc_RATDEN(BigRat)` | BigInt | Gekürzter positiver Nenner |
 | `Fcc_BIGFIBONACCI(Int N)` | BigInt | Exaktes Glied N der Fibonacci-Folge, mit N von 0 bis 23601 |
@@ -302,7 +302,7 @@ Exakte Zahlen mit beliebiger Genauigkeit. [Vertrag und Grenzen (Portugiesisch)](
 
 ## AKFLUX
 
-Interpolation, Ableitungen und Integrale. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKFLUX.md).
+Interpolation, Ableitungen und Integrale. [Vertrag und Grenzen](libraries/AKFLUX.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -314,7 +314,7 @@ Interpolation, Ableitungen und Integrale. [Vertrag und Grenzen (Portugiesisch)](
 
 ## AKSTR
 
-Texte und Textlisten. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKSTR.md).
+Texte und Textlisten. [Vertrag und Grenzen](libraries/AKSTR.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -349,7 +349,7 @@ Texte und Textlisten. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKSTR.m
 
 ## AKCONVERT
 
-Konvertierungen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKCONVERT.md).
+Konvertierungen. [Vertrag und Grenzen](libraries/AKCONVERT.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -375,7 +375,7 @@ Konvertierungen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKCONVERT.md
 
 ## AKFORMAT
 
-Formatierung. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKFORMAT.md).
+Formatierung. [Vertrag und Grenzen](libraries/AKFORMAT.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -392,7 +392,7 @@ Formatierung. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKFORMAT.md).
 
 ## AKTIME
 
-Datum und Uhrzeit. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKTIME.md).
+Datum und Uhrzeit. [Vertrag und Grenzen](libraries/AKTIME.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -417,7 +417,7 @@ Datum und Uhrzeit. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKTIME.md)
 
 ## AKJSON
 
-JSON. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKJSON.md).
+JSON. [Vertrag und Grenzen](libraries/AKJSON.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -456,7 +456,7 @@ JSON. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKJSON.md).
 
 ## AKCSV
 
-CSV-Tabellen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKCSV.md).
+CSV-Tabellen. [Vertrag und Grenzen](libraries/AKCSV.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -480,7 +480,7 @@ CSV-Tabellen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKCSV.md).
 
 ## AKSYS
 
-Betriebssystem. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKSYS.md).
+Betriebssystem. [Vertrag und Grenzen](libraries/AKSYS.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -511,7 +511,7 @@ Betriebssystem. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKSYS.md).
 
 ## AKGEOMATH
 
-Geometrie. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKGEOMATH.md).
+Geometrie. [Vertrag und Grenzen](libraries/AKGEOMATH.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -576,7 +576,7 @@ Geometrie. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKGEOMATH.md).
 
 ## AKUNIT
 
-Maßeinheiten. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKUNIT.md).
+Maßeinheiten. [Vertrag und Grenzen](libraries/AKUNIT.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -589,7 +589,7 @@ Maßeinheiten. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKUNIT.md).
 
 ## AKPHYS
 
-Physik. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKPHYS.md).
+Physik. [Vertrag und Grenzen](libraries/AKPHYS.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -655,7 +655,7 @@ Physik. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKPHYS.md).
 
 ## AKASTRO
 
-Astronomie. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKASTRO.md).
+Astronomie. [Vertrag und Grenzen](libraries/AKASTRO.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -699,7 +699,7 @@ Astronomie. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKASTRO.md).
 
 ## AKOPT
 
-Optimierung. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKOPT.md).
+Optimierung. [Vertrag und Grenzen](libraries/AKOPT.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -718,7 +718,7 @@ Optimierung. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKOPT.md).
 
 ## AKODE
 
-Differentialgleichungen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKODE.md).
+Differentialgleichungen. [Vertrag und Grenzen](libraries/AKODE.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -735,7 +735,7 @@ Differentialgleichungen. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKOD
 
 ## AKFFT
 
-Fouriertransformation. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKFFT.md).
+Fouriertransformation. [Vertrag und Grenzen](libraries/AKFFT.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -754,7 +754,7 @@ Fouriertransformation. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKFFT.
 
 ## AKSIGNAL
 
-Signale und Filter. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKSIGNAL.md).
+Signale und Filter. [Vertrag und Grenzen](libraries/AKSIGNAL.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -787,7 +787,7 @@ Signale und Filter. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKSIGNAL.
 
 ## AKPIXEL
 
-Bilder. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKPIXEL.md).
+Bilder. [Vertrag und Grenzen](libraries/AKPIXEL.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -824,7 +824,7 @@ Bilder. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKPIXEL.md).
 
 ## AKQUALY
 
-Tests und Qualitätsberichte. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKQUALY.md).
+Tests und Qualitätsberichte. [Vertrag und Grenzen](libraries/AKQUALY.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -837,7 +837,7 @@ Tests und Qualitätsberichte. [Vertrag und Grenzen (Portugiesisch)](../libraries
 | `Fcc_TESTPASSED(Qualy Suite)` | Int | Anzahl bestandener Testfälle |
 | `Fcc_TESTFAILED(Qualy Suite)` | Int | Anzahl fehlgeschlagener Testfälle |
 | `Fcc_TESTSKIPPED(Qualy Suite)` | Int | Anzahl übersprungener Testfälle |
-| `Fcc_TESTEXIT(Qualy Suite)` | Int | Null bei Erfolg ohne Fehlschlag, sonst eins |
+| `Fcc_TESTEXIT(Qualy Suite)` | Int | 0, wenn mindestens ein Testfall bestanden wurde und keiner fehlgeschlagen ist, sonst 1 |
 | `Fcc_TESTDURATION(Qualy Suite)` | Int | Gesamtdauer in Nanosekunden |
 | `Fcc_ASSERTEQUALINT(Int Obtido, Int Esperado)` | Bool | Vergleicht Ganzzahlen exakt |
 | `Fcc_ASSERTNOTEQUALINT(Int Obtido, Int Esperado)` | Bool | Prüft Ganzzahlen auf Ungleichheit |
@@ -853,7 +853,7 @@ Tests und Qualitätsberichte. [Vertrag und Grenzen (Portugiesisch)](../libraries
 
 ## AKREGEX
 
-Reguläre Ausdrücke. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKREGEX.md).
+Reguläre Ausdrücke. [Vertrag und Grenzen](libraries/AKREGEX.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -868,7 +868,7 @@ Reguläre Ausdrücke. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKREGEX
 
 ## AKCRYPTO
 
-Kryptografie. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKCRYPTO.md).
+Kryptografie. [Vertrag und Grenzen](libraries/AKCRYPTO.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -890,7 +890,7 @@ Kryptografie. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKCRYPTO.md).
 
 ## AKDB
 
-Datenbanken. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKDB.md).
+Datenbanken. [Vertrag und Grenzen](libraries/AKDB.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|
@@ -898,7 +898,7 @@ Datenbanken. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKDB.md).
 | `Fcc_DBCLOSE(Database Banco)` | Void | Schließt die Verbindung und macht die offene Transaktion rückgängig |
 | `Fcc_DBAVAILABLE(Str Banco)` | Bool | Gibt an, ob der Datenbankclient installiert ist |
 | `Fcc_DBERR()` | Str | Grund des letzten Fehlers |
-| `Fcc_DBEXEC(Database Banco, Str Sql, Json Parametros)` | Int | Führt einen SQL-Befehl aus und liefert die geänderten Zeilen oder -1 |
+| `Fcc_DBEXEC(Database Banco, Str Sql, Json Parametros)` | Int | Führt einen SQL-Befehl aus und gibt die Anzahl der geänderten Zeilen oder -1 zurück |
 | `Fcc_DBQUERY(Database Banco, Str Sql, Json Parametros)` | DbResult | Führt eine SQL-Abfrage aus oder liefert NULL |
 | `Fcc_DBCOMMAND(Database Banco, Json Comando)` | Json | MongoDB-Befehl als Objekt oder Redis-Befehl als Array oder NULL bei Fehler |
 | `Fcc_DBBEGIN(Database Banco)` | Bool | Beginnt eine Transaktion |
@@ -916,7 +916,7 @@ Datenbanken. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKDB.md).
 
 ## AKNET
 
-Netzwerk und HTTP. [Vertrag und Grenzen (Portugiesisch)](../libraries/AKNET.md).
+Netzwerk und HTTP. [Vertrag und Grenzen](libraries/AKNET.md).
 
 | Funktion | Rückgabe | Beschreibung |
 |---|---|---|

@@ -38,7 +38,7 @@
 
 ## AKMATH
 
-Matemática. [Contrato e limites (português)](../libraries/AKMATH.md).
+Matemática. [Contrato e limites](../libraries/AKMATH.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -104,7 +104,7 @@ Matemática. [Contrato e limites (português)](../libraries/AKMATH.md).
 | `Fcc_PELL(Int N)` | Int | Termo N da sequência de Pell (0, 1, 2, 5...), com N de 0 a 50 |
 | `Fcc_TRIANGULAR(Int N)` | Int | Soma dos inteiros de 1 a N, com N de 0 a 4294967295 |
 | `Fcc_HARMONIC(Int N)` | Double | Soma de 1/K para K de 1 a N. Zero dá 0 e negativo dá NaN |
-| `Fcc_GAMMA(Double X)` | Double | Função Gamma. Para inteiros, é o fatorial de X-1 |
+| `Fcc_GAMMA(Double X)` | Double | Função Gamma. Para inteiros positivos, é o fatorial de X-1 |
 | `Fcc_LGAMMA(Double X)` | Double | Logaritmo natural do módulo da função Gamma |
 | `Fcc_BETA(Double X, Double Y)` | Double | Função Beta de números positivos |
 | `Fcc_ERF(Double X)` | Double | Função erro |
@@ -116,7 +116,7 @@ Matemática. [Contrato e limites (português)](../libraries/AKMATH.md).
 
 ## AKFILE
 
-Arquivos e pastas. [Contrato e limites (português)](../libraries/AKFILE.md).
+Arquivos e pastas. [Contrato e limites](../libraries/AKFILE.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -151,7 +151,7 @@ Arquivos e pastas. [Contrato e limites (português)](../libraries/AKFILE.md).
 
 ## AKTRIX
 
-Matrizes e vetores. [Contrato e limites (português)](../libraries/AKTRIX.md).
+Matrizes e vetores. [Contrato e limites](../libraries/AKTRIX.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -173,7 +173,7 @@ Matrizes e vetores. [Contrato e limites (português)](../libraries/AKTRIX.md).
 
 ## AKSOLVER
 
-Sistemas lineares e raízes. [Contrato e limites (português)](../libraries/AKSOLVER.md).
+Sistemas lineares e raízes. [Contrato e limites](../libraries/AKSOLVER.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -192,7 +192,7 @@ Sistemas lineares e raízes. [Contrato e limites (português)](../libraries/AKSO
 
 ## AKSTAT
 
-Estatística. [Contrato e limites (português)](../libraries/AKSTAT.md).
+Estatística. [Contrato e limites](../libraries/AKSTAT.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -216,7 +216,7 @@ Estatística. [Contrato e limites (português)](../libraries/AKSTAT.md).
 
 ## AKRAND
 
-Números aleatórios. [Contrato e limites (português)](../libraries/AKRAND.md).
+Números aleatórios. [Contrato e limites](../libraries/AKRAND.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -229,7 +229,7 @@ Números aleatórios. [Contrato e limites (português)](../libraries/AKRAND.md).
 
 ## AKPROB
 
-Probabilidade. [Contrato e limites (português)](../libraries/AKPROB.md).
+Probabilidade. [Contrato e limites](../libraries/AKPROB.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -242,7 +242,7 @@ Probabilidade. [Contrato e limites (português)](../libraries/AKPROB.md).
 
 ## AKCOMPLEX
 
-Números complexos. [Contrato e limites (português)](../libraries/AKCOMPLEX.md).
+Números complexos. [Contrato e limites](../libraries/AKCOMPLEX.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -265,7 +265,7 @@ Números complexos. [Contrato e limites (português)](../libraries/AKCOMPLEX.md)
 
 ## AKMAG
 
-Números exatos de precisão arbitrária. [Contrato e limites (português)](../libraries/AKMAG.md).
+Números exatos de precisão arbitrária. [Contrato e limites](../libraries/AKMAG.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -302,7 +302,7 @@ Números exatos de precisão arbitrária. [Contrato e limites (português)](../l
 
 ## AKFLUX
 
-Interpolação, derivadas e integrais. [Contrato e limites (português)](../libraries/AKFLUX.md).
+Interpolação, derivadas e integrais. [Contrato e limites](../libraries/AKFLUX.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -314,7 +314,7 @@ Interpolação, derivadas e integrais. [Contrato e limites (português)](../libr
 
 ## AKSTR
 
-Textos e listas de textos. [Contrato e limites (português)](../libraries/AKSTR.md).
+Textos e listas de textos. [Contrato e limites](../libraries/AKSTR.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -349,7 +349,7 @@ Textos e listas de textos. [Contrato e limites (português)](../libraries/AKSTR.
 
 ## AKCONVERT
 
-Conversões. [Contrato e limites (português)](../libraries/AKCONVERT.md).
+Conversões. [Contrato e limites](../libraries/AKCONVERT.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -375,7 +375,7 @@ Conversões. [Contrato e limites (português)](../libraries/AKCONVERT.md).
 
 ## AKFORMAT
 
-Formatação. [Contrato e limites (português)](../libraries/AKFORMAT.md).
+Formatação. [Contrato e limites](../libraries/AKFORMAT.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -392,7 +392,7 @@ Formatação. [Contrato e limites (português)](../libraries/AKFORMAT.md).
 
 ## AKTIME
 
-Datas e horários. [Contrato e limites (português)](../libraries/AKTIME.md).
+Datas e horários. [Contrato e limites](../libraries/AKTIME.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -417,7 +417,7 @@ Datas e horários. [Contrato e limites (português)](../libraries/AKTIME.md).
 
 ## AKJSON
 
-JSON. [Contrato e limites (português)](../libraries/AKJSON.md).
+JSON. [Contrato e limites](../libraries/AKJSON.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -456,7 +456,7 @@ JSON. [Contrato e limites (português)](../libraries/AKJSON.md).
 
 ## AKCSV
 
-Tabelas CSV. [Contrato e limites (português)](../libraries/AKCSV.md).
+Tabelas CSV. [Contrato e limites](../libraries/AKCSV.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -480,7 +480,7 @@ Tabelas CSV. [Contrato e limites (português)](../libraries/AKCSV.md).
 
 ## AKSYS
 
-Sistema operacional. [Contrato e limites (português)](../libraries/AKSYS.md).
+Sistema operacional. [Contrato e limites](../libraries/AKSYS.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -511,7 +511,7 @@ Sistema operacional. [Contrato e limites (português)](../libraries/AKSYS.md).
 
 ## AKGEOMATH
 
-Geometria. [Contrato e limites (português)](../libraries/AKGEOMATH.md).
+Geometria. [Contrato e limites](../libraries/AKGEOMATH.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -576,7 +576,7 @@ Geometria. [Contrato e limites (português)](../libraries/AKGEOMATH.md).
 
 ## AKUNIT
 
-Unidades de medida. [Contrato e limites (português)](../libraries/AKUNIT.md).
+Unidades de medida. [Contrato e limites](../libraries/AKUNIT.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -589,7 +589,7 @@ Unidades de medida. [Contrato e limites (português)](../libraries/AKUNIT.md).
 
 ## AKPHYS
 
-Física. [Contrato e limites (português)](../libraries/AKPHYS.md).
+Física. [Contrato e limites](../libraries/AKPHYS.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -655,7 +655,7 @@ Física. [Contrato e limites (português)](../libraries/AKPHYS.md).
 
 ## AKASTRO
 
-Astronomia. [Contrato e limites (português)](../libraries/AKASTRO.md).
+Astronomia. [Contrato e limites](../libraries/AKASTRO.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -699,7 +699,7 @@ Astronomia. [Contrato e limites (português)](../libraries/AKASTRO.md).
 
 ## AKOPT
 
-Otimização. [Contrato e limites (português)](../libraries/AKOPT.md).
+Otimização. [Contrato e limites](../libraries/AKOPT.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -718,7 +718,7 @@ Otimização. [Contrato e limites (português)](../libraries/AKOPT.md).
 
 ## AKODE
 
-Equações diferenciais. [Contrato e limites (português)](../libraries/AKODE.md).
+Equações diferenciais. [Contrato e limites](../libraries/AKODE.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -735,7 +735,7 @@ Equações diferenciais. [Contrato e limites (português)](../libraries/AKODE.md
 
 ## AKFFT
 
-Transformada de Fourier. [Contrato e limites (português)](../libraries/AKFFT.md).
+Transformada de Fourier. [Contrato e limites](../libraries/AKFFT.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -754,7 +754,7 @@ Transformada de Fourier. [Contrato e limites (português)](../libraries/AKFFT.md
 
 ## AKSIGNAL
 
-Sinais e filtros. [Contrato e limites (português)](../libraries/AKSIGNAL.md).
+Sinais e filtros. [Contrato e limites](../libraries/AKSIGNAL.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -787,7 +787,7 @@ Sinais e filtros. [Contrato e limites (português)](../libraries/AKSIGNAL.md).
 
 ## AKPIXEL
 
-Imagens. [Contrato e limites (português)](../libraries/AKPIXEL.md).
+Imagens. [Contrato e limites](../libraries/AKPIXEL.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -824,7 +824,7 @@ Imagens. [Contrato e limites (português)](../libraries/AKPIXEL.md).
 
 ## AKQUALY
 
-Testes e relatórios de qualidade. [Contrato e limites (português)](../libraries/AKQUALY.md).
+Testes e relatórios de qualidade. [Contrato e limites](../libraries/AKQUALY.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -853,7 +853,7 @@ Testes e relatórios de qualidade. [Contrato e limites (português)](../librarie
 
 ## AKREGEX
 
-Expressões regulares. [Contrato e limites (português)](../libraries/AKREGEX.md).
+Expressões regulares. [Contrato e limites](../libraries/AKREGEX.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -868,7 +868,7 @@ Expressões regulares. [Contrato e limites (português)](../libraries/AKREGEX.md
 
 ## AKCRYPTO
 
-Criptografia. [Contrato e limites (português)](../libraries/AKCRYPTO.md).
+Criptografia. [Contrato e limites](../libraries/AKCRYPTO.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -890,7 +890,7 @@ Criptografia. [Contrato e limites (português)](../libraries/AKCRYPTO.md).
 
 ## AKDB
 
-Bancos de dados. [Contrato e limites (português)](../libraries/AKDB.md).
+Bancos de dados. [Contrato e limites](../libraries/AKDB.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|
@@ -916,7 +916,7 @@ Bancos de dados. [Contrato e limites (português)](../libraries/AKDB.md).
 
 ## AKNET
 
-Rede e HTTP. [Contrato e limites (português)](../libraries/AKNET.md).
+Rede e HTTP. [Contrato e limites](../libraries/AKNET.md).
 
 | Função | Retorno | Descrição |
 |---|---|---|

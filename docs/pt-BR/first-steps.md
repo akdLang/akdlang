@@ -23,7 +23,7 @@ akdlang exec hello.akdl
 akdlang hello.akdl -o hello
 ```
 
-O que cada parte significa:
+Veja o significado de cada parte:
 
 - Todo programa começa em `Int Fcc_MAIN()`. O valor de `ret` é o código de saída; 0 significa sucesso.
 - `::` abre um bloco e uma palavra como `::EFcc` o encerra.
@@ -75,7 +75,7 @@ Int Fcc_MAIN() ::
 5.00
 ```
 
-`Psh` exibe um `Double` com todos os dígitos necessários para que seja possível lê-lo novamente com exatidão. Use `Fcc_FMTFIXED` para escolher o número de casas decimais.
+`Psh` exibe um `Double` com os dígitos necessários para recuperar o mesmo valor binário ao ler o texto novamente. Use `Fcc_FMTFIXED` para escolher o número de casas decimais.
 
 ## Vetores e matrizes
 

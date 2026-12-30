@@ -25,7 +25,7 @@ Les commentaires sont `// to the end of the line` pour commenter jusqu’à la f
 
 Littéraux : `42`, `0xFF`, `0b1010`, `3.14`, `1.2e-3`, `"text"`, `'c'`, `TRUE`, `FALSE`, `NULL`, `PI` et `E`. Dans les textes, utilisez `\n`, `\t`, `\"` et `\\` ; `\L` après `Psh` termine la ligne.
 
-Convertissez une valeur avec le nom du type : `Int(3.0)`, `Double("2.5")`, `Str(7)`, `Byte(255)`. Une conversion qui dépasse les possibilités du type arrête le programme. **Stocker un `Double` dans un `Int` supprime la partie décimale sans avertissement** : `Int $VR_X = 2.7;` stocke 2.
+Convertissez une valeur avec le nom du type : `Int(3.0)`, `Double("2.5")`, `Str(7)`, `Byte(255)`. Une conversion produisant une valeur non représentable dans le type cible arrête le programme. **Stocker un `Double` dans un `Int` supprime la partie décimale sans avertissement** : `Int $VR_X = 2.7;` stocke 2.
 
 `CONST` donne un nom à un littéral au sein d’une fonction. `DEFINITION` attribue un autre nom à un type.
 
@@ -289,7 +289,7 @@ Int Fcc_MAIN() ::
 Ana 150
 ```
 
-- **`this`** est l’objet sur lequel porte l’appel, uniquement dans une méthode ou un constructeur. Un attribut s’écrit toujours `this.$VR_X`, et une autre méthode `this.Fcc_X()`. Il est impossible d’affecter `this`.
+- **`this`** est l’objet sur lequel porte l’appel, uniquement dans une méthode ou un constructeur. L’accès à un attribut de l’objet courant s’écrit `this.$VR_X`, et une autre méthode `this.Fcc_X()`. Il est impossible d’affecter `this`.
 - **Appels.** Ils peuvent partir d’une variable, de `this` ou d’un objet temporaire. Les appels de méthodes chaînés sont pris en charge lorsque leurs types le permettent. Pour accéder à un champ d’un objet temporaire, affectez d’abord cet objet à une variable. Appeler une méthode sur `NULL` arrête le programme avec le code de sortie 2 et la ligne.
 - **Constructeur.** `NEW` crée l’objet avec les valeurs par défaut, puis exécute le constructeur. Une classe sans constructeur ne prend aucun argument.
 

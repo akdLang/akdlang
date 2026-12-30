@@ -1,5 +1,7 @@
 # AKASTRO
 
+[🇺🇸 English](../en/libraries/AKASTRO.md) · [🇧🇷 Português (Brasil)](AKASTRO.md) · [🇪🇸 Español](../es-ES/libraries/AKASTRO.md) · [🇫🇷 Français](../fr-FR/libraries/AKASTRO.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKASTRO.md) · [🇯🇵 日本語](../ja-JP/libraries/AKASTRO.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKASTRO.md)
+
 Astronomia e mecânica orbital. Reutiliza a AKGEOMATH e a constante G da AKPHYS.
 
 **Unidades.** SI e radianos. A paralaxe é em segundos de arco e as distâncias de `PARALLAX` e `MAGDIST`, em parsecs.

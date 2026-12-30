@@ -20,7 +20,7 @@ Use `akdlang` nas operações comuns; `akdlangc` continua sendo a entrada compat
 | `akdlang config reset language` | Retorna ao idioma da instalação |
 | `akdlang --lang pt-BR …` | Usa o idioma somente neste comando |
 
-No pacote candidato alpha.2 ou após uma compilação do código-fonte atual, `akdlang --version` informa:
+Com o pacote candidato alpha.2 ou após compilar o código-fonte atual, `akdlang --version` informa:
 
 ```text
 akdLang SE 1.0.0-alpha.2
@@ -43,4 +43,4 @@ Com `exec`, o código de saída é o do seu programa. Se um sinal o encerrou, o 
 
 ## Para ferramentas
 
-Os erros de compilação também são exibidos como uma linha que começa com `AKD_DIAG`, seguida de JSON: `line`, `offset`, `length`, `token` e `message`, que é um texto técnico estável. Nos sete idiomas, `id` é o identificador da mensagem e `text` é a tradução. Os erros em tempo de execução são exibidos como `AKD_RUNTIME file:line: message`.
+Os erros de compilação também são apresentados em uma linha que começa com `AKD_DIAG`, seguida de JSON: `line`, `offset`, `length`, `token` e `message`. Este último contém um texto técnico estável. Nos sete idiomas, `id` é o identificador da mensagem e `text` é a tradução. Os erros em tempo de execução são exibidos como `AKD_RUNTIME file:line: message`.

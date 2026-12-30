@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/language.md) · [🇧🇷 Português (Brasil)](../pt-BR/language.md) · [🇪🇸 Español](../es-ES/language.md) · [🇫🇷 Français](../fr-FR/language.md) · [🇩🇪 Deutsch](../de-DE/language.md) · [🇯🇵 日本語](../ja-JP/language.md) · [🇨🇳 简体中文](../zh-CN/language.md)
 
-A akdLang é procedural, compilada e possui tipagem estática. Distingue maiúsculas de minúsculas. Os arquivos-fonte são UTF-8, somente com extensão `.akdl`. Renomeie os arquivos-fonte antigos e atualize as importações antes de recompilar.
+A akdLang é uma linguagem procedural, compilada e de tipagem estática. Distingue maiúsculas de minúsculas. Os arquivos-fonte são UTF-8, somente com extensão `.akdl`. Renomeie os arquivos-fonte antigos e atualize as importações antes de recompilar.
 
 ## Estrutura de um arquivo
 
@@ -179,7 +179,7 @@ Int Fcc_MAIN() ::
 21 60
 ```
 
-`FBACK` declara o formato de uma função que outra função recebe:
+`FBACK` declara a assinatura de uma função que outra função recebe:
 
 ```akdlang
 FBACK Double Rule(Double $VR_X);
@@ -207,7 +207,7 @@ Int Fcc_MAIN() ::
 
 ## Estruturas
 
-Uma variável de `STRUCT` é um valor: uma atribuição faz uma cópia. Uma variável de `LIVE STRUCT` é uma referência: uma atribuição compartilha o mesmo objeto. Declarar a variável cria o objeto; para iniciar sem objeto, escreva `= NULL`.
+Uma variável do tipo `STRUCT` tem semântica de valor: uma atribuição faz uma cópia. Uma variável do tipo `LIVE STRUCT` tem semântica de referência: uma atribuição compartilha o mesmo objeto. Declarar a variável cria o objeto; para iniciar sem objeto, escreva `= NULL`.
 
 ```akdlang
 STRUCT Point ::
@@ -267,7 +267,7 @@ Bia
 ```
 
 - **Criação.** Somente `NEW Person()` cria um objeto. `Person $VR_P;` começa como `NULL`, ao contrário de uma `LIVE STRUCT`. Os atributos começam com o valor padrão do tipo, e os que armazenam referências começam como `NULL`.
-- **Referências.** Atribuição, argumento e `ret` compartilham o objeto. `==` e `!=` comparam identidade, não os atributos.
+- **Referências.** Atribuições, argumentos e valores devolvidos com `ret` compartilham a referência ao objeto. `==` e `!=` comparam identidade, não os atributos.
 - **`NULL`.** Ler ou escrever um atributo de `NULL` interrompe o programa com código de saída 2 e indicação da linha.
 - **Memória.** Um objeto que o programa não consegue mais alcançar é coletado, inclusive ciclos. Objetos e instâncias de `LIVE STRUCT` compartilham o limite de 64 MiB.
 
@@ -348,7 +348,7 @@ Ana Physics
 - **Compatibilidade.** Um objeto da classe derivada é aceito onde se espera um objeto de uma classe ancestral, sem cópia. O contrário é recusado, e `REF` exige a mesma classe.
 - **`SUPER(...)`** executa o construtor da base, como a primeira instrução do construtor. Pode ser omitido quando a base não precisa de argumentos.
 
-`VIRT` marca um método que uma classe derivada pode sobrescrever com `OVRD`. O objeto decide qual versão será executada, não o tipo da variável:
+`VIRT` marca um método que uma classe derivada pode sobrescrever com `OVRD`. A classe real do objeto determina qual versão será executada, não o tipo da variável:
 
 ```akdlang
 ABSTRACT CLASS Shape ::

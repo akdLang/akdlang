@@ -1,5 +1,7 @@
 # AKFILE
 
+[🇺🇸 English](../en/libraries/AKFILE.md) · [🇧🇷 Português (Brasil)](AKFILE.md) · [🇪🇸 Español](../es-ES/libraries/AKFILE.md) · [🇫🇷 Français](../fr-FR/libraries/AKFILE.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKFILE.md) · [🇯🇵 日本語](../ja-JP/libraries/AKFILE.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKFILE.md)
+
 Expansão da AKFILE. As oito funções anteriores não mudaram.
 
 - Falha do sistema devolve `FALSE`, -1 ou `NULL`, e `FILEERR` diz o motivo.
