@@ -7,98 +7,154 @@
       "name": "Fcc_SQRT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_SIN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_COS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_TAN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LOG",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LOG10",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_EXP",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ABS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_POW",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_FLOOR",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_CEIL",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISFINITE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISNAN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKFILE",
@@ -636,141 +692,141 @@
       "library": "AKMAG",
       "name": "Fcc_BIGINT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGADD",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGSUB",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGMUL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGQUOT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGMOD",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGPOW",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGGCD",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGCMP",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGFACT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGRAT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATFROM",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATADD",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATSUB",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATMUL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATDIV",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATCMP",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGDECIMAL",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATNUM",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_RATDEN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKFLUX",
@@ -3752,469 +3808,697 @@
       "name": "Fcc_ROUND",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ASIN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ACOS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ATAN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ATAN2",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_CBRT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_NROOT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LOG2",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LOGBASE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LOG1P",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_EXPM1",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_SIGN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_TRUNC",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_FRAC",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_HYPOT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISINF",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_SINH",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_COSH",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_TANH",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ASINH",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ACOSH",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ATANH",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISPRIME",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_PRIMES",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_NEXTPRIME",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_GCD",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LCM",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_DIVISORS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_PRIMEFACTORS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_TOTIENT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISEVEN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISODD",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISPERFECT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISPERFECTSQUARE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_MODPOW",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_MODINV",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISQRT",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_FIBONACCI",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_FIBONACCI_RANGE",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_FIBONACCI_TERMS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ISFIBONACCI",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LUCAS",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_TRIBONACCI",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_CATALAN",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_BELL",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_PELL",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_TRIANGULAR",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_HARMONIC",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_GAMMA",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LGAMMA",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_BETA",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ERF",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ERFC",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_BESSELJ",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_BESSELY",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_ZETA",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMATH",
       "name": "Fcc_LAMBERTW",
       "contract_documented": true,
       "worked_example": "written",
-      "execution": "pending_ci"
+      "execution": "validated_ci",
+      "evidence": {
+        "run": 52657112668,
+        "commit": "600addd3df918cd301930dbfc457a1b3cb916291"
+      }
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGFIBONACCI",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGLCM",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGISPRIME",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGNEXTPRIME",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGMODPOW",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGMODINV",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGSQRT",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGCOMBINATION",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGPERMUTATION",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKMAG",
       "name": "Fcc_BIGCATALAN",
       "contract_documented": true,
-      "worked_example": "pending",
-      "execution": "pending"
+      "worked_example": "written",
+      "execution": "pending_ci"
     },
     {
       "library": "AKQUALY",

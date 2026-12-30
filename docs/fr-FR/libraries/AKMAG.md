@@ -97,3 +97,577 @@ Ces fonctions sont destinées à l’étude, aux données publiques et aux calcu
 | `Fcc_BIGPERMUTATION(Int N, Int K)` | BigInt | Arrangements exacts de N éléments pris K à K, avec 0&lt;=K&lt;=N |
 | `Fcc_BIGCATALAN(Int N)` | BigInt | Nombre de Catalan exact d'ordre N, avec N de 0 à 8202 |
 <!-- fim -->
+
+## Exemples détaillés
+
+Ces exemples couvrent les 30 fonctions d’AKMAG. Chaque programme est autonome et utilise une arithmétique entière ou rationnelle exacte, sans unité. La valeur absolue de BigInt ainsi que le numérateur réduit et le dénominateur positif de BigRat sont limités à 16 384 bits chacun. Les valeurs non initialisées, les entrées non valides, la division par zéro et les résultats dépassant la taille autorisée provoquent une erreur d’exécution. Fcc_BIGDECIMAL renvoie du texte arrondi au nombre de décimales demandé, et non une fraction exacte lorsqu’un arrondi est nécessaire. Les tests de primalité présentent les degrés de certitude décrits ci-dessus. L’arithmétique modulaire utilise ici uniquement des valeurs publiques, pas de clés secrètes. Les sorties attendues découlent des calculs présentés.
+
+### Fcc_BIGINT
+
+- **Calcul:** 2⁶³ = 9223372036854775808.
+- **Domaine et limites:** Texte représentant un entier décimal, avec signe facultatif, sans espace ni notation exponentielle.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGINT("9223372036854775808") \L;
+    ret 0;
+::EFcc
+```
+```output
+9223372036854775808
+```
+
+### Fcc_BIGADD
+
+- **Calcul:** (2⁶³ − 1) + 1 = 2⁶³.
+- **Domaine et limites:** a,b ∈ ℤ.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGADD(Fcc_BIGINT("9223372036854775807"), Fcc_BIGINT("1")) \L;
+    ret 0;
+::EFcc
+```
+```output
+9223372036854775808
+```
+
+### Fcc_BIGSUB
+
+- **Calcul:** 10²⁰ − 1 = 99999999999999999999.
+- **Domaine et limites:** a,b ∈ ℤ.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGSUB(Fcc_BIGINT("100000000000000000000"), Fcc_BIGINT("1")) \L;
+    ret 0;
+::EFcc
+```
+```output
+99999999999999999999
+```
+
+### Fcc_BIGMUL
+
+- **Calcul:** 10¹⁰ · 10¹⁰ = 10²⁰.
+- **Domaine et limites:** a,b ∈ ℤ.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMUL(Fcc_BIGINT("10000000000"), Fcc_BIGINT("10000000000")) \L;
+    ret 0;
+::EFcc
+```
+```output
+100000000000000000000
+```
+
+### Fcc_BIGQUOT
+
+- **Calcul:** trunc(−17/5) = −3.
+- **Domaine et limites:** a,b ∈ ℤ; b ≠ 0. Quotient tronqué vers zéro.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGQUOT(Fcc_BIGINT("-17"), Fcc_BIGINT("5")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3
+```
+
+### Fcc_BIGMOD
+
+- **Calcul:** −17 − 5·(−3) = −2.
+- **Domaine et limites:** a,b ∈ ℤ; b ≠ 0. Reste de la division tronquée, de même signe que le dividende s’il est non nul.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMOD(Fcc_BIGINT("-17"), Fcc_BIGINT("5")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2
+```
+
+### Fcc_BIGPOW
+
+- **Calcul:** 2⁶⁴ = 18446744073709551616.
+- **Domaine et limites:** a ∈ ℤ; e ∈ ℤ; 0 ≤ e ≤ 16384.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGPOW(Fcc_BIGINT("2"), 64) \L;
+    ret 0;
+::EFcc
+```
+```output
+18446744073709551616
+```
+
+### Fcc_BIGGCD
+
+- **Calcul:** gcd(48,18) = gcd(18,12) = gcd(12,6) = 6.
+- **Domaine et limites:** a,b ∈ ℤ.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGGCD(Fcc_BIGINT("48"), Fcc_BIGINT("18")) \L;
+    ret 0;
+::EFcc
+```
+```output
+6
+```
+
+### Fcc_BIGCMP
+
+- **Calcul:** 10 < 20 ⇒ −1.
+- **Domaine et limites:** a,b ∈ ℤ. Résultat −1, 0 ou 1 selon l’ordre des valeurs.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGCMP(Fcc_BIGINT("10"), Fcc_BIGINT("20")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-1
+```
+
+### Fcc_BIGFACT
+
+- **Calcul:** 30! = ∏ₖ₌₁³⁰ k = 265252859812191058636308480000000.
+- **Domaine et limites:** 0 ≤ n ≤ 1754 est représentable ; 1755! dépasse la limite de bits. Le contrôle d’entrée rejette n hors de 0…2000.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGFACT(30) \L;
+    ret 0;
+::EFcc
+```
+```output
+265252859812191058636308480000000
+```
+
+### Fcc_BIGRAT
+
+- **Calcul:** 0.125 = 125/1000 = 1/8.
+- **Domaine et limites:** Texte représentant un entier, un décimal fini ou une fraction, avec signe facultatif et point décimal '.' ; dénominateur non nul.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGRAT("0.125") \L;
+    ret 0;
+::EFcc
+```
+```output
+1/8
+```
+
+### Fcc_RATFROM
+
+- **Calcul:** 6/(−8) = −3/4.
+- **Domaine et limites:** a,b ∈ ℤ; b ≠ 0.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATFROM(Fcc_BIGINT("6"), Fcc_BIGINT("-8")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3/4
+```
+
+### Fcc_RATADD
+
+- **Calcul:** 1/3 + 1/6 = 3/6 = 1/2.
+- **Domaine et limites:** a,b ∈ ℚ.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATADD(Fcc_BIGRAT("1/3"), Fcc_BIGRAT("1/6")) \L;
+    ret 0;
+::EFcc
+```
+```output
+1/2
+```
+
+### Fcc_RATSUB
+
+- **Calcul:** 5/6 − 1/4 = (10−3)/12 = 7/12.
+- **Domaine et limites:** a,b ∈ ℚ.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATSUB(Fcc_BIGRAT("5/6"), Fcc_BIGRAT("1/4")) \L;
+    ret 0;
+::EFcc
+```
+```output
+7/12
+```
+
+### Fcc_RATMUL
+
+- **Calcul:** (2/3)·(9/10) = 18/30 = 3/5.
+- **Domaine et limites:** a,b ∈ ℚ.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATMUL(Fcc_BIGRAT("2/3"), Fcc_BIGRAT("9/10")) \L;
+    ret 0;
+::EFcc
+```
+```output
+3/5
+```
+
+### Fcc_RATDIV
+
+- **Calcul:** (3/4)/(2/5) = (3/4)·(5/2) = 15/8.
+- **Domaine et limites:** a,b ∈ ℚ; b ≠ 0.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATDIV(Fcc_BIGRAT("3/4"), Fcc_BIGRAT("2/5")) \L;
+    ret 0;
+::EFcc
+```
+```output
+15/8
+```
+
+### Fcc_RATCMP
+
+- **Calcul:** 2·4 = 8 < 9 = 3·3 ⇒ −1.
+- **Domaine et limites:** a,b ∈ ℚ. Résultat −1, 0 ou 1 selon l’ordre des valeurs.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATCMP(Fcc_BIGRAT("2/3"), Fcc_BIGRAT("3/4")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-1
+```
+
+### Fcc_BIGDECIMAL
+
+- **Calcul:** 1/8 = 0.125 → 0.12.
+- **Domaine et limites:** x ∈ ℚ; d ∈ ℤ. 0 ≤ d ≤ 4096 décimales ; en cas d’égalité, l’arrondi retient le dernier chiffre pair le plus proche, ici 2.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGDECIMAL(Fcc_BIGRAT("1/8"), 2) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.12
+```
+
+### Fcc_RATNUM
+
+- **Calcul:** −6/8 = −3/4 ⇒ −3.
+- **Domaine et limites:** x ∈ ℚ.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATNUM(Fcc_BIGRAT("-6/8")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3
+```
+
+### Fcc_RATDEN
+
+- **Calcul:** −6/8 = −3/4 ⇒ 4.
+- **Domaine et limites:** x ∈ ℚ.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATDEN(Fcc_BIGRAT("-6/8")) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_BIGFIBONACCI
+
+- **Calcul:** F₀=0, F₁=1, Fₙ=Fₙ₋₁+Fₙ₋₂ ⇒ F₁₀=55.
+- **Domaine et limites:** n ∈ ℤ; 0 ≤ n ≤ 23601.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGFIBONACCI(10) \L;
+    ret 0;
+::EFcc
+```
+```output
+55
+```
+
+### Fcc_BIGLCM
+
+- **Calcul:** lcm(12,18) = |12·18|/gcd(12,18) = 36.
+- **Domaine et limites:** a,b ∈ ℤ. Si l’un des arguments vaut zéro, le résultat vaut 0 ; sinon, le plus petit commun multiple est non négatif.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGLCM(Fcc_BIGINT("12"), Fcc_BIGINT("18")) \L;
+    ret 0;
+::EFcc
+```
+```output
+36
+```
+
+### Fcc_BIGISPRIME
+
+- **Calcul:** √97 < 10; 97 mod 2 = 1, mod 3 = 1, mod 5 = 2, mod 7 = 6 ⇒ 2.
+- **Domaine et limites:** n ∈ ℤ. Pour n ≤ 1, le résultat vaut 0 ; 2 indique un nombre premier avéré et 1, un nombre probablement premier.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGISPRIME(Fcc_BIGINT("97")) \L;
+    ret 0;
+::EFcc
+```
+```output
+2
+```
+
+### Fcc_BIGNEXTPRIME
+
+- **Calcul:** 13 < 14 < 15 < 16 < 17; 14=2·7, 15=3·5, 16=2⁴; 17.
+- **Domaine et limites:** n ∈ ℤ. Le candidat premier suivant est strictement supérieur à n ; pour n < 2, le résultat vaut 2. Pour les grandes valeurs, voir la réserve relative à la certitude ci-dessus.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGNEXTPRIME(Fcc_BIGINT("13")) \L;
+    ret 0;
+::EFcc
+```
+```output
+17
+```
+
+### Fcc_BIGMODPOW
+
+- **Calcul:** 2¹⁰ mod 1000 = 1024 mod 1000 = 24.
+- **Domaine et limites:** a,e,m ∈ ℤ; e ≥ 0; m > 0.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMODPOW(Fcc_BIGINT("2"), Fcc_BIGINT("10"), Fcc_BIGINT("1000")) \L;
+    ret 0;
+::EFcc
+```
+```output
+24
+```
+
+### Fcc_BIGMODINV
+
+- **Calcul:** 3·4 = 12 ≡ 1 (mod 11).
+- **Domaine et limites:** a,m ∈ ℤ; m > 1; gcd(a,m)=1.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMODINV(Fcc_BIGINT("3"), Fcc_BIGINT("11")) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_BIGSQRT
+
+- **Calcul:** 3² ≤ 10 < 4² ⇒ ⌊√10⌋ = 3.
+- **Domaine et limites:** n ∈ ℤ; n ≥ 0.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGSQRT(Fcc_BIGINT("10")) \L;
+    ret 0;
+::EFcc
+```
+```output
+3
+```
+
+### Fcc_BIGCOMBINATION
+
+- **Calcul:** C(10,3) = 10!/(3!·7!) = 120.
+- **Domaine et limites:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGCOMBINATION(10, 3) \L;
+    ret 0;
+::EFcc
+```
+```output
+120
+```
+
+### Fcc_BIGPERMUTATION
+
+- **Calcul:** P(10,3) = 10!/7! = 10·9·8 = 720.
+- **Domaine et limites:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGPERMUTATION(10, 3) \L;
+    ret 0;
+::EFcc
+```
+```output
+720
+```
+
+### Fcc_BIGCATALAN
+
+- **Calcul:** C₄ = (1/5)·C(8,4) = 70/5 = 14.
+- **Domaine et limites:** n ∈ ℤ; 0 ≤ n ≤ 8202.
+
+Sortie attendue:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGCATALAN(4) \L;
+    ret 0;
+::EFcc
+```
+```output
+14
+```

@@ -97,3 +97,577 @@ Int Fcc_MAIN() ::
 | `Fcc_BIGPERMUTATION(Int N, Int K)` | BigInt | 从 N 个元素中取 K 个的精确排列数,0<=K<=N |
 | `Fcc_BIGCATALAN(Int N)` | BigInt | 精确的第 N 个卡特兰数,N 为 0 到 8202 |
 <!-- fim -->
+
+## 计算示例
+
+以下示例涵盖 AKMAG 的全部 30 个函数。每个程序均可独立运行，使用无单位的精确整数或有理数运算。BigInt 的绝对值以及 BigRat 约分后的分子和正分母分别限制为 16,384 位。未初始化的值、无效输入、除以零以及超出大小限制的结果都会引发运行时错误。Fcc_BIGDECIMAL 返回按指定小数位数舍入的文本；需要舍入时，该文本并不表示精确的有理数。素数判定的确定性参见上文。此处的模运算仅使用公开数值，不用于秘密密钥。预期输出由所示计算推导得出。
+
+### Fcc_BIGINT
+
+- **计算:** 2⁶³ = 9223372036854775808.
+- **定义域和限制:** 带可选符号的十进制整数字符串，不允许空白或指数表示法。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGINT("9223372036854775808") \L;
+    ret 0;
+::EFcc
+```
+```output
+9223372036854775808
+```
+
+### Fcc_BIGADD
+
+- **计算:** (2⁶³ − 1) + 1 = 2⁶³.
+- **定义域和限制:** a,b ∈ ℤ.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGADD(Fcc_BIGINT("9223372036854775807"), Fcc_BIGINT("1")) \L;
+    ret 0;
+::EFcc
+```
+```output
+9223372036854775808
+```
+
+### Fcc_BIGSUB
+
+- **计算:** 10²⁰ − 1 = 99999999999999999999.
+- **定义域和限制:** a,b ∈ ℤ.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGSUB(Fcc_BIGINT("100000000000000000000"), Fcc_BIGINT("1")) \L;
+    ret 0;
+::EFcc
+```
+```output
+99999999999999999999
+```
+
+### Fcc_BIGMUL
+
+- **计算:** 10¹⁰ · 10¹⁰ = 10²⁰.
+- **定义域和限制:** a,b ∈ ℤ.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMUL(Fcc_BIGINT("10000000000"), Fcc_BIGINT("10000000000")) \L;
+    ret 0;
+::EFcc
+```
+```output
+100000000000000000000
+```
+
+### Fcc_BIGQUOT
+
+- **计算:** trunc(−17/5) = −3.
+- **定义域和限制:** a,b ∈ ℤ; b ≠ 0. 商向零截断。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGQUOT(Fcc_BIGINT("-17"), Fcc_BIGINT("5")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3
+```
+
+### Fcc_BIGMOD
+
+- **计算:** −17 − 5·(−3) = −2.
+- **定义域和限制:** a,b ∈ ℤ; b ≠ 0. 向零截断除法的余数；余数非零时，其符号与被除数相同。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMOD(Fcc_BIGINT("-17"), Fcc_BIGINT("5")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2
+```
+
+### Fcc_BIGPOW
+
+- **计算:** 2⁶⁴ = 18446744073709551616.
+- **定义域和限制:** a ∈ ℤ; e ∈ ℤ; 0 ≤ e ≤ 16384.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGPOW(Fcc_BIGINT("2"), 64) \L;
+    ret 0;
+::EFcc
+```
+```output
+18446744073709551616
+```
+
+### Fcc_BIGGCD
+
+- **计算:** gcd(48,18) = gcd(18,12) = gcd(12,6) = 6.
+- **定义域和限制:** a,b ∈ ℤ.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGGCD(Fcc_BIGINT("48"), Fcc_BIGINT("18")) \L;
+    ret 0;
+::EFcc
+```
+```output
+6
+```
+
+### Fcc_BIGCMP
+
+- **计算:** 10 < 20 ⇒ −1.
+- **定义域和限制:** a,b ∈ ℤ. 根据数值的大小关系返回 −1、0 或 1。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGCMP(Fcc_BIGINT("10"), Fcc_BIGINT("20")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-1
+```
+
+### Fcc_BIGFACT
+
+- **计算:** 30! = ∏ₖ₌₁³⁰ k = 265252859812191058636308480000000.
+- **定义域和限制:** 0 ≤ n ≤ 1754 可表示；1755! 超出位数上限。输入检查拒绝 0…2000 范围之外的 n。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGFACT(30) \L;
+    ret 0;
+::EFcc
+```
+```output
+265252859812191058636308480000000
+```
+
+### Fcc_BIGRAT
+
+- **计算:** 0.125 = 125/1000 = 1/8.
+- **定义域和限制:** 带可选符号的十进制整数、有限小数或分数字符串；小数点为 '.'，分母不得为零。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGRAT("0.125") \L;
+    ret 0;
+::EFcc
+```
+```output
+1/8
+```
+
+### Fcc_RATFROM
+
+- **计算:** 6/(−8) = −3/4.
+- **定义域和限制:** a,b ∈ ℤ; b ≠ 0.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATFROM(Fcc_BIGINT("6"), Fcc_BIGINT("-8")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3/4
+```
+
+### Fcc_RATADD
+
+- **计算:** 1/3 + 1/6 = 3/6 = 1/2.
+- **定义域和限制:** a,b ∈ ℚ.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATADD(Fcc_BIGRAT("1/3"), Fcc_BIGRAT("1/6")) \L;
+    ret 0;
+::EFcc
+```
+```output
+1/2
+```
+
+### Fcc_RATSUB
+
+- **计算:** 5/6 − 1/4 = (10−3)/12 = 7/12.
+- **定义域和限制:** a,b ∈ ℚ.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATSUB(Fcc_BIGRAT("5/6"), Fcc_BIGRAT("1/4")) \L;
+    ret 0;
+::EFcc
+```
+```output
+7/12
+```
+
+### Fcc_RATMUL
+
+- **计算:** (2/3)·(9/10) = 18/30 = 3/5.
+- **定义域和限制:** a,b ∈ ℚ.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATMUL(Fcc_BIGRAT("2/3"), Fcc_BIGRAT("9/10")) \L;
+    ret 0;
+::EFcc
+```
+```output
+3/5
+```
+
+### Fcc_RATDIV
+
+- **计算:** (3/4)/(2/5) = (3/4)·(5/2) = 15/8.
+- **定义域和限制:** a,b ∈ ℚ; b ≠ 0.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATDIV(Fcc_BIGRAT("3/4"), Fcc_BIGRAT("2/5")) \L;
+    ret 0;
+::EFcc
+```
+```output
+15/8
+```
+
+### Fcc_RATCMP
+
+- **计算:** 2·4 = 8 < 9 = 3·3 ⇒ −1.
+- **定义域和限制:** a,b ∈ ℚ. 根据数值的大小关系返回 −1、0 或 1。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATCMP(Fcc_BIGRAT("2/3"), Fcc_BIGRAT("3/4")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-1
+```
+
+### Fcc_BIGDECIMAL
+
+- **计算:** 1/8 = 0.125 → 0.12.
+- **定义域和限制:** x ∈ ℚ; d ∈ ℤ. 小数位数为 0 ≤ d ≤ 4096；恰好处于中间值时，舍入到末位为偶数的相邻值，本例为 2。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGDECIMAL(Fcc_BIGRAT("1/8"), 2) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.12
+```
+
+### Fcc_RATNUM
+
+- **计算:** −6/8 = −3/4 ⇒ −3.
+- **定义域和限制:** x ∈ ℚ.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATNUM(Fcc_BIGRAT("-6/8")) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3
+```
+
+### Fcc_RATDEN
+
+- **计算:** −6/8 = −3/4 ⇒ 4.
+- **定义域和限制:** x ∈ ℚ.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_RATDEN(Fcc_BIGRAT("-6/8")) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_BIGFIBONACCI
+
+- **计算:** F₀=0, F₁=1, Fₙ=Fₙ₋₁+Fₙ₋₂ ⇒ F₁₀=55.
+- **定义域和限制:** n ∈ ℤ; 0 ≤ n ≤ 23601.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGFIBONACCI(10) \L;
+    ret 0;
+::EFcc
+```
+```output
+55
+```
+
+### Fcc_BIGLCM
+
+- **计算:** lcm(12,18) = |12·18|/gcd(12,18) = 36.
+- **定义域和限制:** a,b ∈ ℤ. 任一参数为零时，结果为 0；否则最小公倍数为非负数。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGLCM(Fcc_BIGINT("12"), Fcc_BIGINT("18")) \L;
+    ret 0;
+::EFcc
+```
+```output
+36
+```
+
+### Fcc_BIGISPRIME
+
+- **计算:** √97 < 10; 97 mod 2 = 1, mod 3 = 1, mod 5 = 2, mod 7 = 6 ⇒ 2.
+- **定义域和限制:** n ∈ ℤ. n ≤ 1 时返回 0；2 表示已确定为素数，1 表示可能为素数。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGISPRIME(Fcc_BIGINT("97")) \L;
+    ret 0;
+::EFcc
+```
+```output
+2
+```
+
+### Fcc_BIGNEXTPRIME
+
+- **计算:** 13 < 14 < 15 < 16 < 17; 14=2·7, 15=3·5, 16=2⁴; 17.
+- **定义域和限制:** n ∈ ℤ. 下一个素数候选值严格大于 n；n < 2 时返回 2。对于较大的数值，请参见上文有关确定性的说明。
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGNEXTPRIME(Fcc_BIGINT("13")) \L;
+    ret 0;
+::EFcc
+```
+```output
+17
+```
+
+### Fcc_BIGMODPOW
+
+- **计算:** 2¹⁰ mod 1000 = 1024 mod 1000 = 24.
+- **定义域和限制:** a,e,m ∈ ℤ; e ≥ 0; m > 0.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMODPOW(Fcc_BIGINT("2"), Fcc_BIGINT("10"), Fcc_BIGINT("1000")) \L;
+    ret 0;
+::EFcc
+```
+```output
+24
+```
+
+### Fcc_BIGMODINV
+
+- **计算:** 3·4 = 12 ≡ 1 (mod 11).
+- **定义域和限制:** a,m ∈ ℤ; m > 1; gcd(a,m)=1.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGMODINV(Fcc_BIGINT("3"), Fcc_BIGINT("11")) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_BIGSQRT
+
+- **计算:** 3² ≤ 10 < 4² ⇒ ⌊√10⌋ = 3.
+- **定义域和限制:** n ∈ ℤ; n ≥ 0.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGSQRT(Fcc_BIGINT("10")) \L;
+    ret 0;
+::EFcc
+```
+```output
+3
+```
+
+### Fcc_BIGCOMBINATION
+
+- **计算:** C(10,3) = 10!/(3!·7!) = 120.
+- **定义域和限制:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGCOMBINATION(10, 3) \L;
+    ret 0;
+::EFcc
+```
+```output
+120
+```
+
+### Fcc_BIGPERMUTATION
+
+- **计算:** P(10,3) = 10!/7! = 10·9·8 = 720.
+- **定义域和限制:** n,k ∈ ℤ; 0 ≤ k ≤ n ≤ 2⁶³−1.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGPERMUTATION(10, 3) \L;
+    ret 0;
+::EFcc
+```
+```output
+720
+```
+
+### Fcc_BIGCATALAN
+
+- **计算:** C₄ = (1/5)·C(8,4) = 70/5 = 14.
+- **定义域和限制:** n ∈ ℤ; 0 ≤ n ≤ 8202.
+
+预期输出:
+
+```akdlang
+CALL_LIB AKMAG;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BIGCATALAN(4) \L;
+    ret 0;
+::EFcc
+```
+```output
+14
+```
