@@ -10285,6 +10285,9 @@ PASS: GEN541/falta-argumento
 PASS: GEN541/for-composto
 PASS: GEN541/assinatura
 PASS: GEN541/new
+PASS: GEN541/item-seguido-de-texto
+PASS: GEN541/item-seguido-de-numero
+PASS: GEN541/item-seguido-de-nada
 PASS: GEN541/texto-composto
 PASS: GEN541/texto-incremento
 PASS: GEN541/texto-scn

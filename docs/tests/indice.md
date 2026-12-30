@@ -10774,39 +10774,42 @@
 | [CT-10769](scenarios/CEN-541.md#ct-10769) | CEN-541 | ampliada | `for-composto` |
 | [CT-10770](scenarios/CEN-541.md#ct-10770) | CEN-541 | ampliada | `assinatura` |
 | [CT-10771](scenarios/CEN-541.md#ct-10771) | CEN-541 | ampliada | `new` |
-| [CT-10772](scenarios/CEN-541.md#ct-10772) | CEN-541 | ampliada | `texto-composto` |
-| [CT-10773](scenarios/CEN-541.md#ct-10773) | CEN-541 | ampliada | `texto-incremento` |
-| [CT-10774](scenarios/CEN-541.md#ct-10774) | CEN-541 | ampliada | `texto-scn` |
-| [CT-10775](scenarios/CEN-541.md#ct-10775) | CEN-541 | ampliada | `readline` |
-| [CT-10776](scenarios/CEN-541.md#ct-10776) | CEN-541 | ampliada | `ordena-objetos` |
-| [CT-10777](scenarios/CEN-541.md#ct-10777) | CEN-541 | ampliada | `array-de-listas` |
-| [CT-10778](scenarios/CEN-541.md#ct-10778) | CEN-541 | ampliada | `sem-ret` |
-| [CT-10779](scenarios/CEN-542.md#ct-10779) | CEN-542 | ampliada | `mil-objetos-em-anel` |
-| [CT-10780](scenarios/CEN-542.md#ct-10780) | CEN-542 | ampliada | `live-struct-so-na-lista` |
-| [CT-10781](scenarios/CEN-542.md#ct-10781) | CEN-542 | ampliada | `listas-abandonadas` |
-| [CT-10782](scenarios/CEN-542.md#ct-10782) | CEN-542 | ampliada | `quase-no-limite` |
-| [CT-10783](scenarios/CEN-542.md#ct-10783) | CEN-542 | ampliada | `limite` |
-| [CT-10784](scenarios/CEN-542.md#ct-10784) | CEN-542 | ampliada | `limite-na-copia` |
-| [CT-10785](scenarios/CEN-542.md#ct-10785) | CEN-542 | sanitizers | `GEN542 list items order and bytes` |
-| [CT-10786](scenarios/CEN-542.md#ct-10786) | CEN-542 | sanitizers | `FALHAS listas (5 verificacoes)` |
-| [CT-10787](scenarios/CEN-543.md#ct-10787) | CEN-543 | ampliada | `Int-0` |
-| [CT-10788](scenarios/CEN-543.md#ct-10788) | CEN-543 | ampliada | `Int-1` |
-| [CT-10789](scenarios/CEN-543.md#ct-10789) | CEN-543 | ampliada | `Int-2` |
-| [CT-10790](scenarios/CEN-543.md#ct-10790) | CEN-543 | ampliada | `Int-3` |
-| [CT-10791](scenarios/CEN-543.md#ct-10791) | CEN-543 | ampliada | `Int-4` |
-| [CT-10792](scenarios/CEN-543.md#ct-10792) | CEN-543 | ampliada | `Int-5` |
-| [CT-10793](scenarios/CEN-543.md#ct-10793) | CEN-543 | ampliada | `Str-0` |
-| [CT-10794](scenarios/CEN-543.md#ct-10794) | CEN-543 | ampliada | `Str-1` |
-| [CT-10795](scenarios/CEN-543.md#ct-10795) | CEN-543 | ampliada | `Str-2` |
-| [CT-10796](scenarios/CEN-543.md#ct-10796) | CEN-543 | ampliada | `Str-3` |
-| [CT-10797](scenarios/CEN-543.md#ct-10797) | CEN-543 | ampliada | `Str-4` |
-| [CT-10798](scenarios/CEN-543.md#ct-10798) | CEN-543 | ampliada | `Str-5` |
-| [CT-10799](scenarios/CEN-544.md#ct-10799) | CEN-544 | editor | `LIST valid` |
-| [CT-10800](scenarios/CEN-544.md#ct-10800) | CEN-544 | editor | `LIST without type` |
-| [CT-10801](scenarios/CEN-544.md#ct-10801) | CEN-544 | editor | `LIST item type` |
-| [CT-10802](scenarios/CEN-544.md#ct-10802) | CEN-544 | editor | `LIST printed` |
-| [CT-10803](scenarios/CEN-544.md#ct-10803) | CEN-544 | editor | `LIST unknown method` |
-| [CT-10804](scenarios/CEN-544.md#ct-10804) | CEN-544 | editor | `LIST extra index` |
-| [CT-10805](scenarios/CEN-544.md#ct-10805) | CEN-544 | editor | `LIST sort without function` |
-| [CT-10806](scenarios/CEN-544.md#ct-10806) | CEN-544 | editor | `LIST value` |
-| [CT-10807](scenarios/CEN-544.md#ct-10807) | CEN-544 | editor | `LIST symbols and native debug preview` |
+| [CT-10772](scenarios/CEN-541.md#ct-10772) | CEN-541 | ampliada | `item-seguido-de-texto` |
+| [CT-10773](scenarios/CEN-541.md#ct-10773) | CEN-541 | ampliada | `item-seguido-de-numero` |
+| [CT-10774](scenarios/CEN-541.md#ct-10774) | CEN-541 | ampliada | `item-seguido-de-nada` |
+| [CT-10775](scenarios/CEN-541.md#ct-10775) | CEN-541 | ampliada | `texto-composto` |
+| [CT-10776](scenarios/CEN-541.md#ct-10776) | CEN-541 | ampliada | `texto-incremento` |
+| [CT-10777](scenarios/CEN-541.md#ct-10777) | CEN-541 | ampliada | `texto-scn` |
+| [CT-10778](scenarios/CEN-541.md#ct-10778) | CEN-541 | ampliada | `readline` |
+| [CT-10779](scenarios/CEN-541.md#ct-10779) | CEN-541 | ampliada | `ordena-objetos` |
+| [CT-10780](scenarios/CEN-541.md#ct-10780) | CEN-541 | ampliada | `array-de-listas` |
+| [CT-10781](scenarios/CEN-541.md#ct-10781) | CEN-541 | ampliada | `sem-ret` |
+| [CT-10782](scenarios/CEN-542.md#ct-10782) | CEN-542 | ampliada | `mil-objetos-em-anel` |
+| [CT-10783](scenarios/CEN-542.md#ct-10783) | CEN-542 | ampliada | `live-struct-so-na-lista` |
+| [CT-10784](scenarios/CEN-542.md#ct-10784) | CEN-542 | ampliada | `listas-abandonadas` |
+| [CT-10785](scenarios/CEN-542.md#ct-10785) | CEN-542 | ampliada | `quase-no-limite` |
+| [CT-10786](scenarios/CEN-542.md#ct-10786) | CEN-542 | ampliada | `limite` |
+| [CT-10787](scenarios/CEN-542.md#ct-10787) | CEN-542 | ampliada | `limite-na-copia` |
+| [CT-10788](scenarios/CEN-542.md#ct-10788) | CEN-542 | sanitizers | `GEN542 list items order and bytes` |
+| [CT-10789](scenarios/CEN-542.md#ct-10789) | CEN-542 | sanitizers | `FALHAS listas (5 verificacoes)` |
+| [CT-10790](scenarios/CEN-543.md#ct-10790) | CEN-543 | ampliada | `Int-0` |
+| [CT-10791](scenarios/CEN-543.md#ct-10791) | CEN-543 | ampliada | `Int-1` |
+| [CT-10792](scenarios/CEN-543.md#ct-10792) | CEN-543 | ampliada | `Int-2` |
+| [CT-10793](scenarios/CEN-543.md#ct-10793) | CEN-543 | ampliada | `Int-3` |
+| [CT-10794](scenarios/CEN-543.md#ct-10794) | CEN-543 | ampliada | `Int-4` |
+| [CT-10795](scenarios/CEN-543.md#ct-10795) | CEN-543 | ampliada | `Int-5` |
+| [CT-10796](scenarios/CEN-543.md#ct-10796) | CEN-543 | ampliada | `Str-0` |
+| [CT-10797](scenarios/CEN-543.md#ct-10797) | CEN-543 | ampliada | `Str-1` |
+| [CT-10798](scenarios/CEN-543.md#ct-10798) | CEN-543 | ampliada | `Str-2` |
+| [CT-10799](scenarios/CEN-543.md#ct-10799) | CEN-543 | ampliada | `Str-3` |
+| [CT-10800](scenarios/CEN-543.md#ct-10800) | CEN-543 | ampliada | `Str-4` |
+| [CT-10801](scenarios/CEN-543.md#ct-10801) | CEN-543 | ampliada | `Str-5` |
+| [CT-10802](scenarios/CEN-544.md#ct-10802) | CEN-544 | editor | `LIST valid` |
+| [CT-10803](scenarios/CEN-544.md#ct-10803) | CEN-544 | editor | `LIST without type` |
+| [CT-10804](scenarios/CEN-544.md#ct-10804) | CEN-544 | editor | `LIST item type` |
+| [CT-10805](scenarios/CEN-544.md#ct-10805) | CEN-544 | editor | `LIST printed` |
+| [CT-10806](scenarios/CEN-544.md#ct-10806) | CEN-544 | editor | `LIST unknown method` |
+| [CT-10807](scenarios/CEN-544.md#ct-10807) | CEN-544 | editor | `LIST extra index` |
+| [CT-10808](scenarios/CEN-544.md#ct-10808) | CEN-544 | editor | `LIST sort without function` |
+| [CT-10809](scenarios/CEN-544.md#ct-10809) | CEN-544 | editor | `LIST value` |
+| [CT-10810](scenarios/CEN-544.md#ct-10810) | CEN-544 | editor | `LIST symbols and native debug preview` |
