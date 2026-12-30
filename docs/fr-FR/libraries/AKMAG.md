@@ -1,8 +1,8 @@
 # AKMAG
 
-Entiers et fractions exacts jusqu’à 16384 bits grâce à GMP. Consultez également le [README](../../../README.md#akmag--números-exatos) (document original).
+Entiers et fractions exacts jusqu’à 16384 bits grâce à GMP. Consultez également le [README](../../../README.md) (document original).
 
-[Exemple exécutable](../../../examples/precisao.akdl) · [Toutes les bibliothèques](../libraries.md)
+[Exemple exécutable](../../../examples/precisao.akdl) · [Toutes les bibliothèques](README.md)
 
 ## Limite de taille
 
@@ -57,7 +57,7 @@ Le temps croît rapidement avec la taille. `Fcc_BIGNEXTPRIME` teste plusieurs ca
 
 **N’utilisez pas `Fcc_BIGMODPOW` avec des clés secrètes.** Le temps de calcul dépend de l’exposant et des autres nombres ; quelqu’un qui mesure ce temps peut découvrir la clé. La même précaution vaut pour `Fcc_BIGMODINV` et pour les autres fonctions d’AKMAG, qui ne sont pas non plus à temps constant. De plus, les valeurs demeurent en mémoire jusqu’à la récupération automatique et ne sont pas effacées.
 
-Ces fonctions sont destinées à l’étude, aux données publiques et aux calculs dont le temps ne révèle rien. Pour protéger les données, utilisez [AKCRYPTO](../../libraries/AKCRYPTO.md) (contrat original en portugais).
+Ces fonctions sont destinées à l’étude, aux données publiques et aux calculs dont le temps ne révèle rien. Pour protéger les données, utilisez [AKCRYPTO](AKCRYPTO.md).
 
 ## Fonctions
 

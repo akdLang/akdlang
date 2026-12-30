@@ -2,7 +2,7 @@
 
 Fonctions mathématiques élémentaires sur Int et Double. Les angles sont exprimés en radians, et `PI` est une constante du langage.
 
-[Exemple exécutable](../../../examples/calculo.akdl) · [Toutes les bibliothèques](../libraries.md)
+[Exemple exécutable](../../../examples/calculo.akdl) · [Toutes les bibliothèques](README.md)
 
 ## Arrondir et tronquer
 
@@ -74,7 +74,7 @@ Int Fcc_MAIN() ::
 | `Fcc_MODPOW` | Exposant à partir de 0 et module strictement positif. Base négative acceptée |
 | `Fcc_MODINV` | Module supérieur à 1 et nombres premiers entre eux |
 
-**Sécurité :** `Fcc_MODPOW` et `Fcc_MODINV` ne sont pas destinées à la cryptographie. Le temps d’exécution dépend des valeurs et peut révéler une clé ; de plus, 63 bits sont insuffisants. Utilisez [AKCRYPTO](../../libraries/AKCRYPTO.md) (contrat original en portugais).
+**Sécurité :** `Fcc_MODPOW` et `Fcc_MODINV` ne sont pas destinées à la cryptographie. Le temps d’exécution dépend des valeurs et peut révéler une clé ; de plus, 63 bits sont insuffisants. Utilisez [AKCRYPTO](AKCRYPTO.md).
 
 ## Suites
 
