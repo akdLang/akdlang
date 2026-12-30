@@ -1,6 +1,6 @@
 # AKASTRO
 
-Astronomy and orbital mechanics. Reuses AKGEOMATH and the constant G from AKPHYS.
+Astronomy and orbital mechanics using AKGEOMATH and the gravitational constant G from AKPHYS.
 
 **Units.** SI and radians. Parallax is in arcseconds, and distances in `PARALLAX` and `MAGDIST` are in parsecs.
 
@@ -13,7 +13,7 @@ Astronomy and orbital mechanics. Reuses AKGEOMATH and the constant G from AKPHYS
 - Horizontal coordinates do not include refraction. Azimuth is measured from north toward east.
 - `BODYAXIS` provides J2000 mean semi-major axes. They are suitable for periods, not ephemerides.
 - `HOHMANN` assumes coplanar circular orbits. `ROCHE` is the limit for a rigid satellite.
-- `REDSHIFTSPEED` uses the relativistic Doppler effect, without expansion of space.
+- `REDSHIFTSPEED` uses the relativistic Doppler effect, without accounting for the expansion of space.
 
 **Orbital elements.** `[a, e, i, nodo, argumento do periastro, anomalia verdadeira]` (a, e, i, ascending node, argument of periapsis, true anomaly). Without inclination, the node is 0. In a circular orbit, the argument is 0.
 

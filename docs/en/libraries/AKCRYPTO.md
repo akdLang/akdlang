@@ -1,10 +1,10 @@
 # AKCRYPTO
 
-Digests, authentication, key derivation and encryption using libcrypto from OpenSSL 3. No primitives were written here.
+Hashing, authentication, key derivation and encryption using libcrypto from OpenSSL 3. These cryptographic primitives are not reimplemented in akdLang.
 
-- Keys, salts and results are hexadecimal text. The content is Str.
+- Keys, salts and results are hexadecimal text. Message content uses Str.
 - `RANDOMHEX` uses the OpenSSL generator and is suitable for keys and salts.
-- For storing passwords, use `SCRYPT` or `PBKDF2` with a new salt per password. Plain `SHA256` is not suitable for this purpose.
+- For storing passwords, use `SCRYPT` or `PBKDF2` with a fresh salt for each password. Plain `SHA256` is not suitable for this purpose.
 - `AESENCRYPT` uses AES-GCM with a random nonce per message. The context is not encrypted, but is authenticated.
 - `AESDECRYPT` returns text only after checking authentication. Modified content, a wrong key or a different context stops the program. Use `AESVERIFY` first: it returns `FALSE`, with the reason in `CRYPTOERR`.
 - `HASHEQUAL` compares in constant time.

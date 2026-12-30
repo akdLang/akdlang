@@ -1,6 +1,6 @@
 # AKDB
 
-Access to SQLite, PostgreSQL, MySQL/MariaDB, MongoDB and Redis via each database's client. No protocols have been reimplemented.
+Access to SQLite, PostgreSQL, MySQL/MariaDB, MongoDB and Redis through their respective database clients. No protocols have been reimplemented.
 
 | Database | Name in `DBOPEN` | Connection | Component |
 |---|---|---|---|
@@ -13,9 +13,9 @@ Access to SQLite, PostgreSQL, MySQL/MariaDB, MongoDB and Redis via each database
 **Queries**
 
 - SQL databases use `DBEXEC` and `DBQUERY`. Values go in a Json array, separate from the command, and are never read as SQL. The placeholder is `?`, or `$1`, `$2` in PostgreSQL.
-- Each call accepts one command.
+- Each call accepts a single command.
 - MongoDB and Redis use `DBCOMMAND`, which receives and returns Json: `{"find":"produto","filter":{}}` or `["SET","chave","valor"]`.
-- `DBBEGIN`, `DBCOMMIT` and `DBROLLBACK` serve all five. In MongoDB they require a replica set.
+- `DBBEGIN`, `DBCOMMIT` and `DBROLLBACK` support all five databases. In MongoDB they require a replica set.
 - Decimal numbers from the database arrive as text in `DBTEXT`, without losing digits. Binary content arrives in hexadecimal.
 
 **Failures.** `DBOPEN` and `DBQUERY` return `NULL`, and `DBEXEC` returns -1. `DBERR` reports the reason and never repeats the connection text. The timeout, in milliseconds, applies to the connection and every command.

@@ -1,6 +1,6 @@
 # AKOPT
 
-Minima and maxima of program functions.
+Finding minima and maxima of functions defined by the program.
 
 | Function | Method | When to use |
 |---|---|---|
@@ -11,7 +11,7 @@ Minima and maxima of program functions.
 | `GRADMINWITH` | BFGS with gradient from the program | Smooth function, greater accuracy |
 
 - The function is passed by name, such as `Fcc_CUSTO`, or through an FBACK parameter.
-- All methods find a **local** optimum. In an interval with several, the result may be any one of them.
+- These methods search for a **local** optimum. In an interval with several local optima, the result may be any one of them.
 - **Check `OPTCONVERGED` after every search.** If false, the result is the best point found and `OPTSTATUS` reports why the search stopped.
 - In `GRADMIN`, the tolerance applies to the gradient. A numerical gradient rarely permits less than 1e-7.
 

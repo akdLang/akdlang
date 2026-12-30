@@ -1,13 +1,13 @@
 # AKPHYS
 
-Classical physics formulas and CODATA 2022 constants.
+Formulas from classical physics and CODATA 2022 constants.
 
 - All values are in SI units and radians. Use AKUNIT for conversion.
 - `PHYSCONST` accepts `c G h hbar e k NA R F eps0 mu0 me mp mn u alpha sigma a0 Rinf wien g atm`.
 
 **Assumptions**
 
-- Projectile motion without air resistance, with launch and landing at the same height and constant gravity.
+- Projectile motion assumes no air resistance, constant gravity, and launch and landing at equal heights.
 - `DRAG` and `TERMINALSPEED` use quadratic drag with a constant coefficient.
 - `PENDULUMPERIOD` applies to small oscillations.
 - `ELASTIC` and `INELASTIC` are one-dimensional collisions.

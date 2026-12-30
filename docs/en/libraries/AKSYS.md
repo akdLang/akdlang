@@ -2,7 +2,7 @@
 
 System and process information.
 
-- No function executes another program. `SETENV` and `CHDIR` only change the process.
+- No function starts another program. `SETENV` and `CHDIR` affect only the current process.
 - `ARG(0)` is the first argument. The program name does not count: use `PROGRAMPATH`.
 - `ENV` for an absent variable returns empty text. `HASENV` distinguishes an absent variable from an empty one.
 - Memory and disk values are in bytes, `UPTIME` in seconds and `CPUTIME` in processor seconds.

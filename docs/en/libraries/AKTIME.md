@@ -2,7 +2,7 @@
 
 Dates, times and durations.
 
-- An instant is an Int: seconds since 1970-01-01 in UTC, without leap seconds. The calendar is Gregorian, from year 1 to 9999.
+- An instant is an Int: seconds since 1970-01-01 in UTC, without leap seconds. The calendar is Gregorian, from year 1 through 9999.
 - `DATEUTC` is machine-independent. `DATELOCAL` uses the system time zone (`TZ`).
 - `TIMEFORMAT` accepts `%Y %m %d %H %M %S %j %w %z`. `TIMEPARSE` accepts the same, except `%j` and `%w`, and requires year, month and day.
 - `ADDMONTHS` keeps the day, or uses the last day of the month: January 31 plus one month is February 28 or 29.

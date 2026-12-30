@@ -3,13 +3,13 @@
 Digital signals as Vectors with up to 8,192 samples. Rates are in samples per second.
 
 - `CONVOLVE` and `CORRELATE` return the entire result, with N + M - 1 samples.
-- `FIRLOW`, `FIRHIGH` and `FIRBAND` calculate coefficients, with a Hamming window, and `FILTERFIR` applies them. The coefficient count is odd. The filtered signal is delayed by (N - 1)/2 samples.
+- `FIRLOW`, `FIRHIGH` and `FIRBAND` calculate coefficients, with a Hamming window, and `FILTERFIR` applies them. The number of coefficients is odd. The filtered signal is delayed by (N - 1)/2 samples.
 - `BIQUADLOW` and `BIQUADHIGH` return a second-order section, and `FILTERBIQUAD` applies it. Q = 0.7071 gives the Butterworth response.
 - `FILTERIIR` accepts any coefficients. An unstable filter stops with an error when it exceeds the Double range.
 - `RESAMPLE` uses linear interpolation and does not filter. Before reducing the rate with `RESAMPLE` or `DECIMATE`, use a low-pass filter.
 - `SAMPLE` samples a program function.
 
-**Limitations.** Audio and long signals need to be processed in blocks.
+**Limitations.** Audio and long signals must be processed in blocks.
 
 [Executable example](../../../examples/libraries/aksignal.akdl) · [All libraries](README.md)
 

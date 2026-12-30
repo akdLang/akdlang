@@ -16,7 +16,7 @@ Elementary mathematical functions on Int and Double. Angles are in radians, and 
 | Only the fractional part | `Fcc_FRAC(Valor)` |
 | Exact monetary amounts | Cents in Int and `Fcc_FMTMONEY`, or BigRat |
 
-`Fcc_ROUND` decides according to the exact binary value, like `Fcc_FMTFIXED`. Thus 2.675 becomes 2.67: the nearest Double to 2.675 is slightly below it.
+`Fcc_ROUND` decides according to the exact binary value, like `Fcc_FMTFIXED`. Thus 2.675 becomes 2.67: the closest representable Double to 2.675 is slightly below it.
 
 The functions added after the first 14, starting from `ROUND`, do not reserve their names. A program that already defines `Fcc_ROUND` continues to use its own function.
 
@@ -38,7 +38,7 @@ A function that returns Double does not stop the program because of the value: o
 | `Fcc_ATANH` | Value outside -1 to 1 | -1 and 1 give -infinity and +infinity |
 | `Fcc_HARMONIC` | Negative N | 0 gives 0 |
 
-**Accuracy:** near zero, prefer `Fcc_LOG1P(X)` to `Fcc_LN(1+X)`, `Fcc_EXPM1(X)` to `Fcc_EXP(X)-1`, and the hyperbolic functions to formulas using `Fcc_EXP`. The formulas lose digits due to cancellation. The tests check the functions with a relative margin of 1e-15 against values calculated with 60 digits.
+**Accuracy:** near zero, prefer `Fcc_LOG1P(X)` to `Fcc_LN(1+X)`, `Fcc_EXPM1(X)` to `Fcc_EXP(X)-1`, and the hyperbolic functions to formulas using `Fcc_EXP`. The formulas lose digits due to cancellation. Tests compare the functions against values calculated with 60 digits, using a relative tolerance of 1e-15.
 
 ## Integers
 
@@ -128,7 +128,7 @@ The nearest Double to -1/e is slightly below the exact value. `Fcc_LAMBERTW` acc
 
 **Accuracy:** for large X, prefer `Fcc_ERFC(X)` to `1-Fcc_ERF(X)`, and `Fcc_BETA(X, Y)` to the formula with `Fcc_GAMMA`, which does not fit in Double, or with `Fcc_LGAMMA`, which loses digits. The calculation uses extended precision and the error is around one unit in the last digit. The exception is `Fcc_BESSELJ` and `Fcc_BESSELY` very close to a zero: there the relative error grows, but the absolute error remains below 1e-16 for results up to 1.
 
-**Time:** for `Fcc_BESSELJ` and `Fcc_BESSELY`, execution time grows with the order. At order 1000000, one call takes a few milliseconds.
+**Time:** for `Fcc_BESSELJ` and `Fcc_BESSELY`, execution time grows with the order. At order 1000000, the source contract reports a few milliseconds per call; actual timing depends on the environment.
 
 ## Functions
 
@@ -197,7 +197,7 @@ The nearest Double to -1/e is slightly below the exact value. `Fcc_LAMBERTW` acc
 | `Fcc_PELL(Int N)` | Int | Term N of the Pell sequence (0, 1, 2, 5...), with N from 0 to 50 |
 | `Fcc_TRIANGULAR(Int N)` | Int | Sum of the integers from 1 to N, with N from 0 to 4294967295 |
 | `Fcc_HARMONIC(Int N)` | Double | Sum of 1/K for K from 1 to N. Zero gives 0 and a negative gives NaN |
-| `Fcc_GAMMA(Double X)` | Double | Gamma function. For integers, the factorial of X-1 |
+| `Fcc_GAMMA(Double X)` | Double | Gamma function. For positive integers, the factorial of X-1 |
 | `Fcc_LGAMMA(Double X)` | Double | Natural logarithm of the absolute value of the Gamma function |
 | `Fcc_BETA(Double X, Double Y)` | Double | Beta function of positive numbers |
 | `Fcc_ERF(Double X)` | Double | Error function |

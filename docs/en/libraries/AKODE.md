@@ -1,6 +1,6 @@
 # AKODE
 
-Initial value problems, y' = f(t, y).
+Initial-value problems of the form y' = f(t, y).
 
 | Method | One equation | System | Order |
 |---|---|---|---:|
@@ -9,14 +9,14 @@ Initial value problems, y' = f(t, y).
 | Classical Runge-Kutta | `ODERK4` | `ODERK4SYS` | 4 |
 | Dormand-Prince with adaptive step size | – | `ODEADAPT` | 5 |
 
-- Final time may be earlier than initial time.
+- The final time may precede the initial time.
 - `ODEPATH` returns the entire trajectory, with time in the first column. A Matrix has up to 8,192 elements, so (steps + 1) × (components + 1) cannot exceed that.
 - In `ODEADAPT`, the tolerance is the error per step, relative to max(1, |y|). Accumulated error may be greater.
 - `ODESTEPS` reports the accepted steps, and `ODEREFUSED` reports the retried steps.
 
 **Limitations.** The methods are explicit. Stiff problems require very small steps and may stop at the limit.
 
-**Errors.** Solution outside the Double range, step smaller than the precision of time, step limit reached, and derivative of another dimension.
+**Errors.** Solution outside the Double range, step smaller than the precision of the time variable, step limit reached, and derivative of another dimension.
 
 [Executable example](../../../examples/libraries/akode.akdl) · [All libraries](README.md)
 

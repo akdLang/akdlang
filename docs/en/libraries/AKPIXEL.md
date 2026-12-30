@@ -3,7 +3,7 @@
 RGBA images with 8 bits per channel, with the origin at the upper-left corner.
 
 - A color is an Int `0xRRGGBBAA`, assembled by `RGB` and `RGBA`.
-- Every transformation returns a different image. Only `IMGSET` modifies the input image.
+- Each transformation returns a new image. Only `IMGSET` modifies the input image.
 - `IMGRESIZE` interpolates when enlarging and computes an area average when shrinking. `IMGNEAREST` repeats pixels.
 - `IMGROTATE` rotates by quarter-turns without loss. `IMGTURN` rotates by any angle, clockwise and with the same size.
 - `IMGFILTER` accepts odd-sized kernels up to 63 × 63.

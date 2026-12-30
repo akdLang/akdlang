@@ -3,11 +3,11 @@
 Regular expressions using PCRE2, with Unicode.
 
 - `REGEXTEST` searches anywhere. `REGEXMATCH` requires the entire text to match.
-- `REGEXGROUPS` returns the match and groups. A group that did not participate is empty.
+- `REGEXGROUPS` returns the match and groups. A capture group that did not participate in the match is empty.
 - `REGEXREPLACE` substitutes every occurrence. In the replacement, `$1` is a group, `${nome}` is a named group and `$$` is a dollar sign.
 - In akdLang, a backslash is written twice: `"\\d+"`.
 
-**Limits.** An expression exceeding 1,000,000 steps stops with an error, which protects against expressions whose computation explodes.
+**Limits.** An expression exceeding 1,000,000 steps stops with an error, which protects against runaway regular-expression computation.
 
 **Depends on** `libpcre2-8.so.0`.
 

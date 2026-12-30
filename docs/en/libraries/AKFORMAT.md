@@ -1,8 +1,8 @@
 # AKFORMAT
 
-Numbers and text for display.
+Formatting numbers and text for display.
 
-- Separators are always specified. The system locale has no effect.
+- Separators must always be specified. The system locale has no effect.
 - `FMTMONEY` takes the value in cents as Int and is therefore exact.
 - Halfway cases are decided using the exact binary value, as in `printf`: 2.675 with two decimal places gives 2.67, because the Double is below 2.675.
 - `PADLEFT`, `PADRIGHT` and `CENTER` count characters and never truncate the text.

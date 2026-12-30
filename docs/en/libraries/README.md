@@ -1,6 +1,6 @@
 # akdLang libraries
 
-There are 31 libraries. Import each with `CALL_LIB NOME;` at the top of the file. The libraries marked ● are from Sprint 09, as is the expansion of AKFILE.
+The standard library consists of 31 libraries. Import each with `CALL_LIB NOME;` at the top of the file. The libraries marked ● are from Sprint 09, as is the expansion of AKFILE.
 
 | Area | Libraries |
 |---|---|

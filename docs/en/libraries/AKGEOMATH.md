@@ -1,18 +1,18 @@
 # AKGEOMATH
 
-Plane and solid geometry. Uses AKTRIX Vector and Matrix.
+Plane and solid geometry using Vector and Matrix from AKTRIX.
 
 **Conventions**
 
 - Angles are in radians. Points are Vectors with 2 or 3 coordinates, created by `POINT2` and `POINT3`.
-- Positive rotation is counterclockwise, viewed with the axis pointing toward the observer.
+- A positive rotation is counterclockwise when viewed with its axis pointing toward the observer.
 - Spherical coordinates: radius, angle from +Z and azimuth from +X.
 - `ROTEULER` applies roll about X, pitch about Y and yaw about Z, in that order.
 - Quaternions are `[w, x, y, z]`.
 - A plane is `[nx, ny, nz, k]`, with a unit normal.
 - `AFFINE` combines rotation and translation in a 4x4 Matrix, which `MATMUL` composes and `TRANSFORM` applies.
 
-**Accuracy.** `HERON` uses Kahan's form, stable for nearly flat triangles. Parallelism and coincidence are determined with a relative tolerance of 1e-14.
+**Accuracy.** `HERON` uses Kahan's form, stable for nearly flat triangles. Parallelism and coincidence are tested using a relative tolerance of 1e-14.
 
 **Errors.** Non-finite values, negative measurements, collinear points, parallel lines and polygons with no area. The boundary belongs to the polygon in `INPOLYGON`.
 

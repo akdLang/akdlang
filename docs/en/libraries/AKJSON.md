@@ -3,9 +3,9 @@
 JSON according to RFC 8259.
 
 - `JSONPARSE` and `JSONREAD` return `NULL` on error, and `JSONERR` reports the line and reason.
-- A `Json` owns everything that it contains. Reading a part or inserting a value makes a copy, so modifying the copy does not modify the document.
+- A `Json` owns all nested values that it contains. Reading a part or inserting a value makes a copy, so modifying the copy does not modify the document.
 - An integer that fits in Int stays exact. A larger integer becomes Double.
-- Property order is preserved. A repeated name keeps the last value.
+- Property order is preserved. When a name appears more than once, the last value is retained.
 - `JSONFIND` uses paths from RFC 6901, such as `/itens/0/nome`.
 
 **Limits.** 256 levels of nesting and 256 MiB combined across all library objects.

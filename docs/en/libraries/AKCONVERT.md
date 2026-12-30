@@ -2,7 +2,7 @@
 
 Explicit conversions between text, numbers and Bool.
 
-- Every conversion that may fail has a function that checks beforehand: `CANINT`, `CANDOUBLE`, `CANBOOL`, `FITSINT`, `FITSBYTE`, `FITSCHAR` and `ISEXACT`.
+- Each conversion that can fail has a function for checking its validity before execution: `CANINT`, `CANDOUBLE`, `CANBOOL`, `FITSINT`, `FITSBYTE`, `FITSCHAR` and `ISEXACT`.
 - `PARSEINT` accepts bases from 2 to 36, a sign and the prefix `0x`, `0b` or `0o` of the corresponding base.
 - `ROUNDINT` rounds halfway cases away from zero.
 - `DOUBLESTR` with 0 digits writes the shortest text that reads back to the same value.

@@ -4,7 +4,7 @@ TCP, UDP, DNS and HTTP/HTTPS.
 
 **TCP and UDP**
 
-- `TCPLISTEN` with port 0 selects an available port, which `NETPORT` reports. The server serves one connection at a time.
+- `TCPLISTEN` with port 0 selects an available port, which `NETPORT` reports. The server handles one connection at a time.
 - Each `Socket` has a timeout in milliseconds, which `NETTIMEOUT` changes.
 - `NETRECV` returns what arrived, without splitting characters. `NETRECVLINE` reads a line. `NETRECVBYTES` reads bytes, including NUL.
 - Empty text can mean the end of the connection or a failure: `NETEOF` and `NETERR` distinguish them.
@@ -16,7 +16,7 @@ TCP, UDP, DNS and HTTP/HTTPS.
 - **The certificate is always verified**, with TLS 1.2 or later. No function disables this. `HTTPCA` specifies another certificate authority, for example one for an internal server.
 - Redirects are not followed unless `HTTPREDIRECTS` allows them, and only for HTTP and HTTPS.
 - The body has a 16 MiB limit, which `HTTPLIMIT` can change up to 128 MiB. `HTTPSAVE` writes binary content.
-- The environment's proxy variables (`https_proxy`, `no_proxy`) are respected.
+- The proxy environment variables (`https_proxy`, `no_proxy`) are respected.
 
 **Failures.** `NULL`, `FALSE` or -1, with the reason in `NETERR`.
 

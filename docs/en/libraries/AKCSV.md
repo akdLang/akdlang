@@ -2,10 +2,10 @@
 
 CSV according to RFC 4180, with any single ASCII character as a separator.
 
-- Every row has the same number of columns. A mismatch is an error, with its line number.
+- Every row must have the same number of columns. A mismatch results in an error with the row's line number.
 - The header is optional and is excluded from the rows. `CSVCOLUMN` returns the position by name, or -1.
 - `CSVSTR` and `CSVWRITE` add quotation marks only where needed.
-- `CSVVECTOR` supplies a numeric column to AKSTAT and others. A Vector has up to 8,192 elements.
+- `CSVVECTOR` supplies a numeric column to AKSTAT and other libraries. A Vector has up to 8,192 elements.
 - Text is read as it is. It must be UTF-8 for use with AKSTR.
 
 **Errors.** A cell outside the table, and a nonnumeric cell in `CSVINT`, `CSVDOUBLE` and `CSVVECTOR`.

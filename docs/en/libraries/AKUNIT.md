@@ -2,7 +2,7 @@
 
 Unit conversion with dimensional checks.
 
-- A unit is a product of symbols with integer powers: `kg*m/s^2`, `km/h`, `m^-1`.
+- A unit is expressed as a product of symbols raised to integer powers: `kg*m/s^2`, `km/h`, `m^-1`.
 - `m/s/s` is the same as `m/s^2`: each slash divides only by the next symbol.
 - SI prefixes apply to SI units, from `y` to `Y`. An exact symbol takes precedence over a prefix: `min` is minute, and `cd` is candela.
 - `degC` and `degF` have their own zero and are valid only by themselves. For differences in temperature, use `K` or `degR`.

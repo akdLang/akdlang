@@ -3,11 +3,11 @@
 Discrete Fourier transform.
 
 - **Up to 4,096 samples**, of any count, not only powers of 2. The limit comes from Matrix, which has up to 8,192 elements.
-- A spectrum is a Matrix with one row per frequency and two columns, real and imaginary. `FFTBIN` and `FFTSETBIN` exchange a row for a Complex from AKCOMPLEX.
+- A spectrum is a Matrix with one row per frequency and two columns for the real and imaginary parts. `FFTBIN` and `FFTSETBIN` exchange a row for a Complex from AKCOMPLEX.
 - The forward transform does not divide by N, and the inverse does. `IFFTREAL(FFT(x))` returns x.
 - `FFTFREQ` gives the frequency of each row. Those in the second half are negative.
 - `IFFTREAL` rejects a spectrum that is not that of a real signal.
-- `DFT` computes the result according to the definition and is useful for verification.
+- `DFT` computes the direct transform from its definition and can be used for verification.
 
 **Accuracy.** Relative error is near 1e-15 for powers of 2 and 1e-14 for other sizes.
 

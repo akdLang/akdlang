@@ -1,12 +1,12 @@
 # AKFILE
 
-Expansion of AKFILE. The previous eight functions have not changed.
+This expanded AKFILE preserves the previous eight functions unchanged.
 
 - A system failure returns `FALSE`, -1 or `NULL`, and `FILEERR` reports the reason.
-- `FILECOPY` and `FILEMOVE` only replace the destination after all content has been written. `FILEMOVE` also works across disks.
+- `FILECOPY` and `FILEMOVE` only replace the destination after all content has been written. `FILEMOVE` also works across filesystems.
 - `RMDIR` only removes an empty directory. There is no recursive deletion.
 - `READBYTES` and `WRITEBYTES` use `Int[]`, one byte per position, and accept NUL.
-- `CHMOD` receives permissions as Int. The octal literal can come from `Fcc_PARSEINT("644", 8)`.
+- `CHMOD` receives the permission bits as Int. The octal literal can come from `Fcc_PARSEINT("644", 8)`.
 
 **Errors.** Invalid opening mode, byte outside 0 to 255, and negative position.
 

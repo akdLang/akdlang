@@ -1,12 +1,12 @@
 # AKMAG
 
-Exact integers and fractions, with up to 16384 bits, using GMP. See also the [standard library API](../libraries.md#akmag).
+Exact integers and fractions, with up to 16384 bits, implemented using GMP. See also the [standard library API](../libraries.md#akmag).
 
 [Executable example](../../../examples/precisao.akdl) · [All libraries](README.md)
 
 ## Size limit
 
-A BigInt has up to 16384 bits, at most 4933 digits. A larger result stops the program with `limite de precisao AKMAG excedido`. The number-theory and combinatorics functions check the size before calculation or, when the result is the product of many factors, after each factor. Thus a huge argument does not consume excessive memory: `Fcc_BIGPERMUTATION(9223372036854775807, 9223372036854775807)` stops in about one millisecond.
+A BigInt has up to 16384 bits, at most 4933 digits. A larger result stops the program with `limite de precisao AKMAG excedido`. The number-theory and combinatorics functions check the size before calculation or, when the result is the product of many factors, after each factor. Thus a huge argument does not consume excessive memory: `Fcc_BIGPERMUTATION(9223372036854775807, 9223372036854775807)` is reported to stop in about one millisecond in the source contract; this is not a universal timing guarantee.
 
 The ten functions from `BIGFIBONACCI` onward do not reserve their names. A program that already defines `Fcc_BIGSQRT` continues to use its own function.
 
@@ -49,9 +49,9 @@ Int Fcc_MAIN() ::
 
 From 2^64 onward, the test is Baillie-PSW, followed by one round of Miller-Rabin with a random base. No composite is known to pass Baillie-PSW, but there is also no proof that none exists. This is why the result is 1. To check simply whether it is considered prime, compare with `> 0`, not with `== 1`.
 
-`Fcc_BIGNEXTPRIME` uses the same kind of test: a result less than 2^64 is certainly prime, and above it is probably prime. Every skipped number is composite.
+`Fcc_BIGNEXTPRIME` uses the same kind of test: a result less than 2^64 is certainly prime, and above it is probably prime. Every skipped integer greater than 1 is composite.
 
-Time grows rapidly with size. `Fcc_BIGNEXTPRIME` tests multiple candidates: it takes fractions of a second with 2048 bits, but may take minutes near 16384 bits. There the search may also stop with a size-limit error if no further prime fits.
+Time grows rapidly with size. `Fcc_BIGNEXTPRIME` tests multiple candidates: the source contract describes fractions of a second with 2048 bits and potentially minutes near 16384 bits, depending on the input and environment. There the search may also stop with a size-limit error if no further prime fits.
 
 ## Cryptography
 
