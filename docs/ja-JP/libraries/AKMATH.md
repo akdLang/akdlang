@@ -209,3 +209,1473 @@ Double を返す関数の規則に従います。定義域外は NaN、関数が
 | `Fcc_ZETA(Double X)` | Double | リーマンのゼータ関数(1 以上の X) |
 | `Fcc_LAMBERTW(Double X)` | Double | ランベルトの W 関数の主枝。W*exp(W) = X となる W(X は -1/e 以上) |
 <!-- fim -->
+
+## 計算例
+
+以下の例は、別名を含む AKMATH のすべての関数を対象とします。各プログラムは単独で実行できます。定義域には通常の数学的な定義域、または例で使用する部分集合を示します。実装上の制限や特殊値の扱いについては、上記の仕様を参照してください。三角関数の引数と逆三角関数の戻り値の単位はラジアンです。その他の例は無次元であり、HYPOT の結果は両入力と同じ単位になります。Double 型の結果は小数点以下6桁で表示します。これは表示形式であり、数値精度を保証するものではありません。期待される出力は、示した数式から独立に求めた値であり、ドキュメントのテストで検証されます。
+
+### Fcc_SQRT
+
+- **計算:** √16 = 4.
+- **定義域:** x ≥ 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SQRT(16), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```
+
+### Fcc_SIN
+
+- **計算:** sin(π/6) = 1/2.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SIN(PI/6.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.500000
+```
+
+### Fcc_COS
+
+- **計算:** cos(π/3) = 1/2.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_COS(PI/3.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.500000
+```
+
+### Fcc_TAN
+
+- **計算:** tan(π/4) = 1.
+- **定義域:** x ∉ {π/2 + kπ}.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TAN(PI/4.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000
+```
+
+### Fcc_LN
+
+- **計算:** ln(10).
+- **定義域:** x > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LN(10), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.302585
+```
+
+### Fcc_LOG
+
+- **計算:** log₁₀(1000) = 3.
+- **定義域:** x > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOG(1000), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_LOG10
+
+- **計算:** log₁₀(1000) = 3.
+- **定義域:** x > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOG10(1000), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_EXP
+
+- **計算:** e¹ = e.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_EXP(1), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.718282
+```
+
+### Fcc_ABS
+
+- **計算:** abs(−7) = 7.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_ABS(-7) \L;
+    ret 0;
+::EFcc
+```
+```output
+7
+```
+
+### Fcc_POW
+
+- **計算:** 2¹⁰ = 1024.
+- **定義域:** x > 0; y ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_POW(2, 10), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1024.000000
+```
+
+### Fcc_FLOOR
+
+- **計算:** ⌊−2.25⌋ = −3.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_FLOOR(-2.25), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-3.000000
+```
+
+### Fcc_CEIL
+
+- **計算:** ⌈−2.25⌉ = −2.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CEIL(-2.25), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000
+```
+
+### Fcc_ISFINITE
+
+- **計算:** 1 ∈ ℝ.
+- **定義域:** x ∈ Double.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_ISFINITE(1.0) \L;
+    ret 0;
+::EFcc
+```
+```output
+1
+```
+
+### Fcc_ISNAN
+
+- **計算:** 1 ≠ NaN.
+- **定義域:** x ∈ Double.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_ISNAN(1.0) \L;
+    ret 0;
+::EFcc
+```
+```output
+0
+```
+
+### Fcc_ROUND
+
+- **計算:** 2.375 → 2.38.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ROUND(2.375, 2), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.380000
+```
+
+### Fcc_ASIN
+
+- **計算:** arcsin(1/2) = π/6.
+- **定義域:** −1 ≤ x ≤ 1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ASIN(0.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.523599
+```
+
+### Fcc_ACOS
+
+- **計算:** arccos(1/2) = π/3.
+- **定義域:** −1 ≤ x ≤ 1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ACOS(0.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.047198
+```
+
+### Fcc_ATAN
+
+- **計算:** arctan(1) = π/4.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ATAN(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.785398
+```
+
+### Fcc_ATAN2
+
+- **計算:** arg(−1+i) = 3π/4.
+- **定義域:** (x,y) ≠ (0,0).
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ATAN2(1.0, -1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.356194
+```
+
+### Fcc_CBRT
+
+- **計算:** ∛(−8) = −2.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CBRT(-8.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000
+```
+
+### Fcc_NROOT
+
+- **計算:** ⁵√(−32) = −2.
+- **定義域:** n ≥ 1; x ≥ 0 ∨ n ≡ 1 (mod 2).
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_NROOT(-32.0, 5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000
+```
+
+### Fcc_LOG2
+
+- **計算:** log₂(32) = 5.
+- **定義域:** x > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOG2(32.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_LOGBASE
+
+- **計算:** log₃(81) = 4.
+- **定義域:** x > 0; b > 0; b ≠ 1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOGBASE(81.0, 3.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+4.000000
+```
+
+### Fcc_LOG1P
+
+- **計算:** ln(1+1/2) = ln(1.5).
+- **定義域:** x > −1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LOG1P(0.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.405465
+```
+
+### Fcc_EXPM1
+
+- **計算:** e¹−1.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_EXPM1(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.718282
+```
+
+### Fcc_SIGN
+
+- **計算:** sgn(−3) = −1.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_SIGN(-3.0) \L;
+    ret 0;
+::EFcc
+```
+```output
+-1
+```
+
+### Fcc_TRUNC
+
+- **計算:** trunc(−2.75) = −2.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TRUNC(-2.75), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.000000
+```
+
+### Fcc_FRAC
+
+- **計算:** −2.75 − (−2) = −0.75.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_FRAC(-2.75), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-0.750000
+```
+
+### Fcc_HYPOT
+
+- **計算:** √(3²+4²) = 5.
+- **定義域:** a,b ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_HYPOT(3.0, 4.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_ISINF
+
+- **計算:** 1 ≠ ±∞.
+- **定義域:** x ∈ Double.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISINF(1.0) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+FALSE
+```
+
+### Fcc_SINH
+
+- **計算:** (e−1/e)/2.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SINH(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.175201
+```
+
+### Fcc_COSH
+
+- **計算:** (e+1/e)/2.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_COSH(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.543081
+```
+
+### Fcc_TANH
+
+- **計算:** (e−1/e)/(e+1/e).
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TANH(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.761594
+```
+
+### Fcc_ASINH
+
+- **計算:** ln(1+√2).
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ASINH(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.881374
+```
+
+### Fcc_ACOSH
+
+- **計算:** ln(2+√3).
+- **定義域:** x ≥ 1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ACOSH(2.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.316958
+```
+
+### Fcc_ATANH
+
+- **計算:** ln(3)/2.
+- **定義域:** −1 &lt; x &lt; 1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ATANH(0.5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.549306
+```
+
+### Fcc_ISPRIME
+
+- **計算:** 17: {1,17}.
+- **定義域:** n ∈ Int.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISPRIME(17) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_PRIMES
+
+- **計算:** {2,3,5,7}.
+- **定義域:** a ≤ b; b−a+1 ≤ 10⁷.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_PRIMES[93];
+    Int $VR_COUNT = Fcc_PRIMES(2, 10, $VR_PRIMES);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_PRIMES[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+4
+2
+3
+5
+7
+```
+
+### Fcc_NEXTPRIME
+
+- **計算:** 19 > 17; 19 ∈ ℙ; 18 ∉ ℙ.
+- **定義域:** n ∈ Int.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_NEXTPRIME(17) \L;
+    ret 0;
+::EFcc
+```
+```output
+19
+```
+
+### Fcc_GCD
+
+- **計算:** gcd(18,24) = 6.
+- **定義域:** a,b ∈ Int.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_GCD(18, 24) \L;
+    ret 0;
+::EFcc
+```
+```output
+6
+```
+
+### Fcc_LCM
+
+- **計算:** lcm(18,24) = 72.
+- **定義域:** a,b ∈ Int.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_LCM(18, 24) \L;
+    ret 0;
+::EFcc
+```
+```output
+72
+```
+
+### Fcc_DIVISORS
+
+- **計算:** {1,2,3,4,6,12}.
+- **定義域:** n > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_DIVISORS[93];
+    Int $VR_COUNT = Fcc_DIVISORS(12, $VR_DIVISORS);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_DIVISORS[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+6
+1
+2
+3
+4
+6
+12
+```
+
+### Fcc_PRIMEFACTORS
+
+- **計算:** 60 = 2·2·3·5.
+- **定義域:** n > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_PRIMEFACTORS[93];
+    Int $VR_COUNT = Fcc_PRIMEFACTORS(60, $VR_PRIMEFACTORS);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_PRIMEFACTORS[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+4
+2
+2
+3
+5
+```
+
+### Fcc_TOTIENT
+
+- **計算:** φ(12) = #{1,5,7,11} = 4.
+- **定義域:** n > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_TOTIENT(12) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_ISEVEN
+
+- **計算:** 8 = 2·4.
+- **定義域:** n ∈ Int.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISEVEN(8) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_ISODD
+
+- **計算:** 7 = 2·3+1.
+- **定義域:** n ∈ Int.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISODD(7) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_ISPERFECT
+
+- **計算:** 28 = 1+2+4+7+14.
+- **定義域:** n ∈ Int.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISPERFECT(28) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_ISPERFECTSQUARE
+
+- **計算:** 49 = 7².
+- **定義域:** n ∈ Int.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISPERFECTSQUARE(49) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_MODPOW
+
+- **計算:** 1024 mod 7 = 2.
+- **定義域:** e ≥ 0; m > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_MODPOW(2, 10, 7) \L;
+    ret 0;
+::EFcc
+```
+```output
+2
+```
+
+### Fcc_MODINV
+
+- **計算:** 3·4 ≡ 1 (mod 11).
+- **定義域:** m > 1; gcd(n,m) = 1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_MODINV(3, 11) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_ISQRT
+
+- **計算:** ⌊√20⌋ = 4.
+- **定義域:** n ≥ 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_ISQRT(20) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_FIBONACCI
+
+- **計算:** F₇ = 8+5 = 13.
+- **定義域:** 0 ≤ n ≤ 92.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FIBONACCI(7) \L;
+    ret 0;
+::EFcc
+```
+```output
+13
+```
+
+### Fcc_FIBONACCI_RANGE
+
+- **計算:** (F₁,F₂,F₃,F₄,F₅) = (1,1,2,3,5).
+- **定義域:** a ≤ b.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_FIBONACCI_RANGE[93];
+    Int $VR_COUNT = Fcc_FIBONACCI_RANGE(1, 5, $VR_FIBONACCI_RANGE);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_FIBONACCI_RANGE[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+5
+1
+1
+2
+3
+5
+```
+
+### Fcc_FIBONACCI_TERMS
+
+- **計算:** (F₂,F₃,F₄,F₅) = (1,2,3,5).
+- **定義域:** 0 ≤ a ≤ b ≤ 92.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Int $VR_FIBONACCI_TERMS[93];
+    Int $VR_COUNT = Fcc_FIBONACCI_TERMS(2, 5, $VR_FIBONACCI_TERMS);
+    Psh >> $VR_COUNT \L;
+    FOR Int $VR_I = 0; $VR_I < $VR_COUNT; $VR_I++ ::
+        Psh >> $VR_FIBONACCI_TERMS[$VR_I] \L;
+    ::EFOR
+    ret 0;
+::EFcc
+```
+```output
+4
+1
+2
+3
+5
+```
+
+### Fcc_ISFIBONACCI
+
+- **計算:** 13 = F₇.
+- **定義域:** n ∈ Int.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Str $VR_RESULT = "FALSE";
+    IF Fcc_ISFIBONACCI(13) ::
+        $VR_RESULT = "TRUE";
+    ::EIF
+    Psh >> $VR_RESULT \L;
+    ret 0;
+::EFcc
+```
+```output
+TRUE
+```
+
+### Fcc_LUCAS
+
+- **計算:** L₅ = 7+4 = 11.
+- **定義域:** 0 ≤ n ≤ 90.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_LUCAS(5) \L;
+    ret 0;
+::EFcc
+```
+```output
+11
+```
+
+### Fcc_TRIBONACCI
+
+- **計算:** T₅ = 2+1+1 = 4.
+- **定義域:** 0 ≤ n ≤ 74.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_TRIBONACCI(5) \L;
+    ret 0;
+::EFcc
+```
+```output
+4
+```
+
+### Fcc_CATALAN
+
+- **計算:** C₄ = (8!/(4!·4!))/5 = 14.
+- **定義域:** 0 ≤ n ≤ 35.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_CATALAN(4) \L;
+    ret 0;
+::EFcc
+```
+```output
+14
+```
+
+### Fcc_BELL
+
+- **計算:** B₃ = 1+3+1 = 5.
+- **定義域:** 0 ≤ n ≤ 25.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_BELL(3) \L;
+    ret 0;
+::EFcc
+```
+```output
+5
+```
+
+### Fcc_PELL
+
+- **計算:** P₅ = 2·12+5 = 29.
+- **定義域:** 0 ≤ n ≤ 50.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_PELL(5) \L;
+    ret 0;
+::EFcc
+```
+```output
+29
+```
+
+### Fcc_TRIANGULAR
+
+- **計算:** 6·7/2 = 21.
+- **定義域:** 0 ≤ n ≤ 4294967295.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_TRIANGULAR(6) \L;
+    ret 0;
+::EFcc
+```
+```output
+21
+```
+
+### Fcc_HARMONIC
+
+- **計算:** 1+1/2+1/3+1/4 = 25/12.
+- **定義域:** n ≥ 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_HARMONIC(4), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.083333
+```
+
+### Fcc_GAMMA
+
+- **計算:** Γ(5) = 4! = 24.
+- **定義域:** x ∉ {0,−1,−2,…}.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_GAMMA(5.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+24.000000
+```
+
+### Fcc_LGAMMA
+
+- **計算:** ln(abs(Γ(5))) = ln(24).
+- **定義域:** x ∉ {0,−1,−2,…}.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LGAMMA(5.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.178054
+```
+
+### Fcc_BETA
+
+- **計算:** B(2,3) = 1!·2!/4! = 1/12.
+- **定義域:** x,y > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_BETA(2.0, 3.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.083333
+```
+
+### Fcc_ERF
+
+- **計算:** (2/√π) ∫₀¹ exp(−t²) dt.
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ERF(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.842701
+```
+
+### Fcc_ERFC
+
+- **計算:** 1−erf(1).
+- **定義域:** x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ERFC(1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.157299
+```
+
+### Fcc_BESSELJ
+
+- **計算:** J₀(0) = 1.
+- **定義域:** 0 ≤ n ≤ 10⁶; x ∈ ℝ.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_BESSELJ(0, 0.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000
+```
+
+### Fcc_BESSELY
+
+- **計算:** Y₀(1) ≈ 0.088256964.
+- **定義域:** 0 ≤ n ≤ 10⁶; x > 0.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_BESSELY(0, 1.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.088257
+```
+
+### Fcc_ZETA
+
+- **計算:** ζ(2) = π²/6.
+- **定義域:** x > 1.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ZETA(2.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.644934
+```
+
+### Fcc_LAMBERTW
+
+- **計算:** W₀(0) = 0; 0·exp(0) = 0.
+- **定義域:** x ≥ −1/e.
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LAMBERTW(0.0), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.000000
+```

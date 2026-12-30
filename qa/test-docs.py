@@ -30,8 +30,39 @@ MANUAL = ('README.md', 'akmath-logarithms.md', 'cli.md', 'debugging.md',
           'errors.md', 'first-steps.md', 'install.md', 'language.md',
           'languages.md', 'libraries.md', 'licensing.md', 'limitations.md',
           'objects.md')
-example_pattern = r'```akdlang\n(.*?)```\n(?:```output\n(.*?)```)?'
-full_akdl_pattern = r'```akdl\n(.*?)```\n```output\n(.*?)```'
+# Parse each complete fenced block before pairing code and output. A bare
+# historical akdl snippet must never consume a later example's closing fence
+# or output. The previous cross-fence regex did exactly that.
+fenced_block = re.compile(r'^```([^\n]*)\n(.*?)^```[ \t]*$', re.M | re.S)
+
+
+def executable_examples(text):
+    blocks = list(fenced_block.finditer(text))
+    for i, block in enumerate(blocks):
+        language, source = block.groups()
+        if language not in ('akdlang', 'akdl'):
+            continue
+        following = blocks[i+1] if i+1 < len(blocks) else None
+        expected = None
+        if (following is not None and following.group(1) == 'output'
+                and not text[block.end():following.start()].strip()):
+            expected = following.group(2)
+        # akdlang explicitly marks an executable example (possibly silent).
+        # Legacy akdl snippets are executable only with adjacent output.
+        if language == 'akdlang' or expected is not None:
+            yield source, expected if expected is not None else ''
+
+
+fixture = (
+    '```akdl\nlegacy snippet\n```\n\nProse\n\n'
+    '```akdlang\nfirst program\n```\n```output\nfirst result\n```\n\n'
+    '```akdl\nsecond program\n```\n```output\nsecond result\n```\n\n'
+    '```akdlang\nsilent program\n```\n'
+)
+check('fenced example parser regression',
+      list(executable_examples(fixture)) ==
+      [('first program\n', 'first result\n'),
+       ('second program\n', 'second result\n'), ('silent program\n', '')])
 fences = r'(?m)^```[^\n]*\n[\s\S]*?^```[ \t]*$'
 LANGUAGE_LABELS = ('🇺🇸 English', '🇧🇷 Português (Brasil)', '🇪🇸 Español',
                    '🇫🇷 Français', '🇩🇪 Deutsch', '🇯🇵 日本語', '🇨🇳 简体中文')
@@ -71,7 +102,7 @@ for filename in contract_names:
 
 for page in sorted(set(contract_pages + [p for locale in LOCALES for p in (ROOT/'docs'/locale).glob('*.md')])):
     text = page.read_text()
-    for i, (source, expected) in enumerate(re.findall(example_pattern, text, re.S) + re.findall(full_akdl_pattern, text, re.S), 1):
+    for i, (source, expected) in enumerate(list(executable_examples(text)), 1):
         with tempfile.TemporaryDirectory() as d:
             (Path(d)/'p.akdl').write_text(source)
             p = subprocess.run([compiler, 'exec', 'p.akdl'], cwd=d, capture_output=True, text=True)
@@ -85,6 +116,32 @@ for page in sorted(set(contract_pages + [p for locale in LOCALES for p in (ROOT/
         if not target.exists() or anchor and anchor not in anchors(target):
             bad.append(link)
     check(f'{page.parent.name}/{page.name} links', not bad, ', '.join(bad))
+# Worked-example coverage is separate from API contract coverage.
+coverage = json.loads((ROOT/'qa/function-example-coverage.json').read_text())['functions']
+check('worked-example matrix matches API registry',
+      [(x['library'], x['name']) for x in coverage] ==
+      [(x['lib'], x['name']) for x in catalog])
+for lib in libraries:
+    names = [x['name'] for x in coverage
+             if x['library'] == lib and x['worked_example'] == 'written']
+    if not names:
+        continue
+    for locale in LOCALES:
+        path = contract_path(locale, lib+'.md')
+        text = path.read_text()
+        sections = re.split(r'(?m)^### (Fcc_\w+)[ \t]*$', text)
+        documented = {}
+        for i in range(1, len(sections), 2):
+            name, section = sections[i:i+2]
+            examples = list(executable_examples(section))
+            if examples and examples[0][1]:
+                documented[name] = examples
+        check(f'{locale}/{lib} worked examples',
+              set(documented) >= set(names)
+              and all(len(documented[n]) == 1 and re.search(r'\b'+re.escape(n)+r'\(', documented[n][0][0])
+                      for n in names if n in documented),
+              str(sorted(set(names)-set(documented))))
+
 check('paginas geradas em dia', subprocess.run([sys.executable, ROOT/'qa/referencia.py', '--check']).returncode == 0)
 print(f'RESULTADO DOCS {sum(results)}/{len(results)}')
 sys.exit(not all(results))
