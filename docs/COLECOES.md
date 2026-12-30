@@ -18,6 +18,29 @@ Aprovado em 2026-12-30 na [proposta de coleções e erros](PROPOSTA-COLECOES-E-E
 | Underflow em função protegida | Interrompe o programa ao gravar na lista, que não guarda a marca |
 | Memória | Itens somam com os arrays de tamanho calculado no limite de `AKDLANG_MEMORY`. Lixo é coletado antes do erro. `Fcc_SORT` usa mais 16 bytes por item enquanto ordena, fora desse limite |
 
+## Etapa 3: `Map` e `FOREACH`
+
+Uso: [capítulo de mapas](pt-BR/language.md#mapas).
+
+| Assunto | Regra |
+|---|---|
+| Sintaxe | `Map<Chave, Valor>` e `FOREACH Tipo $VR_X IN colecao :: … ::EFOREACH`. `Map`, `FOREACH` e `IN` não são reservadas |
+| Chaves | `Str`, `Int`, `Char`, `Byte`, `Bool` e `ENUM`. `Str` compara o texto |
+| Valores | Os mesmos tipos dos itens de `List` |
+| Referência, declaração, `NULL`, `==` e `Psh` | Como em `List` |
+| Leitura, `+=` e `++` de chave ausente | Erro `R526`, com a chave no texto. Um `Char` aparece como caractere, um `ENUM` pelo ordinal, e um texto com mais de 255 bytes é cortado entre dois caracteres |
+| `=` e `Scn` | Trocam o valor ou acrescentam a chave. O lugar é procurado depois de calcular o valor |
+| Métodos | `Fcc_HAS`, `Fcc_REMOVE`, que devolve o valor, `Fcc_CLEAR`, `Fcc_LEN`, `Fcc_KEYS` e `Fcc_COPY` |
+| Ordem | A de inserção. Trocar o valor mantém o lugar; retirar e inserir de novo leva ao fim |
+| Tabela | SipHash-1-3 com semente sorteada em cada execução. A ordem não depende dela. Quem fornece as chaves não consegue escolher textos que tornem o mapa lento |
+| `FOREACH` | Itens de `List` ou chaves de `Map`. A coleção é calculada uma vez e continua viva até o fim do laço |
+| Variável do `FOREACH` | Cópia do item, com as conversões de uma atribuição. Vale na função inteira. Outro `FOREACH` com o mesmo tipo pode reusar o nome, se não estiver dentro do primeiro |
+| Mudar o tamanho durante o `FOREACH` | Erro `R528` na volta seguinte, inclusive depois do último item e se o tamanho voltou ao anterior. Trocar valores e ordenar é permitido, e `BREAK` antes da volta seguinte evita o erro |
+| Underflow em função protegida | Interrompe o programa ao gravar um valor ou ao usar uma chave calculada com perda |
+| Memória | 40 bytes por lugar, no mesmo limite de `List`. Os lugares dobram quando faltam e não diminuem, exceto em `Fcc_CLEAR` |
+
+`FOREACH` sobre `Map` entrega só as chaves. A proposta não dizia o que ele entregaria.
+
 ## Etapas seguintes
 
-`TRY`/`CATCH`/`THROW` ([contrato](ERROS.md)); `Map` e `FOREACH`; erros das bibliotecas e `FINALLY`; demais tipos e coleções dentro de coleções; `Matrix` e `Vector` maiores.
+A etapa 2, `TRY`/`CATCH`/`THROW`, tem [contrato próprio](ERROS.md). Faltam: erros das bibliotecas e `FINALLY`; demais tipos e coleções dentro de coleções; `Matrix` e `Vector` maiores.
