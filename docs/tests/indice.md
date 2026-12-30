@@ -10632,3 +10632,4 @@
 | [CT-10627](scenarios/CEN-535.md#ct-10627) | CEN-535 | ampliada | `rejeita-sem-importar` |
 | [CT-10628](scenarios/CEN-535.md#ct-10628) | CEN-535 | ampliada | `rejeita-tipo` |
 | [CT-10629](scenarios/CEN-535.md#ct-10629) | CEN-535 | ampliada | `em-metodo` |
+| [CT-10630](scenarios/CEN-536.md#ct-10630) | CEN-536 | sanitizers | `LIBS AKMAG` |

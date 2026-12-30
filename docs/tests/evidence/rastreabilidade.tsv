@@ -10628,3 +10628,4 @@ CEN-535	CT-10626	scenarios/CEN-535.md#ct-10626	qa/libraries/exatos.py#L116	ampli
 CEN-535	CT-10627	scenarios/CEN-535.md#ct-10627	qa/libraries/exatos.py#L117	ampliada.txt#L10147	akmag-inteiros.jsonl#L62
 CEN-535	CT-10628	scenarios/CEN-535.md#ct-10628	qa/libraries/exatos.py#L118	ampliada.txt#L10148	akmag-inteiros.jsonl#L63
 CEN-535	CT-10629	scenarios/CEN-535.md#ct-10629	qa/libraries/exatos.py#L120	ampliada.txt#L10149	akmag-inteiros.jsonl#L64
+CEN-536	CT-10630	scenarios/CEN-536.md#ct-10630	qa/test-libraries-sanitized.c#L260	sanitizers.txt#L150	akmag-limites.jsonl#L1
