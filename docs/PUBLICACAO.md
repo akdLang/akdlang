@@ -3,7 +3,8 @@
 | Canal | Situação |
 |---|---|
 | GitHub Releases | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1), publicada pelo responsável em 2026-12-24 como pré-lançamento. O repositório é privado, e só quem tem acesso a ele consegue baixar |
-| Candidata alpha.2 | Em homologação; notas de versão em [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md) e artefato de instalação no CI, ainda sem tag publicada |
+| Candidata beta.1 | Em homologação; notas em [RELEASE-1.0.0-beta.1.md](RELEASE-1.0.0-beta.1.md). Ainda sem tag publicada. |
+| Candidata alpha.2 | Histórico de homologação: [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md); não publicada. |
 | PPA | **Não publicado.** Os passos estão prontos |
 
 Quem publica é o responsável, com a própria conta e a própria chave.
@@ -13,7 +14,7 @@ Quem publica é o responsável, com a própria conta e a própria chave.
 - [x] Licença Apache 2.0 com a exceção do LLVM e titular do copyright: [LICENCIAMENTO.md](LICENCIAMENTO.md).
 - [ ] Nome e e-mail do mantenedor. Hoje `debian/control` e `debian/changelog` usam `noreply@akdlang.invalid`, que o Launchpad recusa.
 - [ ] Conta no Launchpad, com a chave GPG registrada.
-- [ ] Nome da equipe. `ppa:akdlang/alpha` e `ppa:akdlang/stable` exigem que `akdlang` esteja livre no Launchpad.
+- [ ] Nome da equipe. `ppa:akdlang/testing` e `ppa:akdlang/stable` exigem que `akdlang` esteja livre no Launchpad.
 - [ ] Autorização para publicar no PPA.
 
 ## Preparar
@@ -29,7 +30,7 @@ sudo apt install git build-essential binutils libgmp-dev python3 debhelper po-de
 Grava em `dist/` o `.deb` e `SHA256SUMS`. Dois builds do mesmo commit, em pastas diferentes, geram arquivos idênticos. Teste em contêineres limpos do Ubuntu 24.04:
 
 ```bash
-sh qa/test-pacote.sh dist/akdlang_1.0.0~alpha.2_amd64.deb
+sh qa/test-pacote.sh dist/akdlang_1.0.0~beta.1_amd64.deb
 ```
 
 ## PPA
@@ -41,24 +42,24 @@ O Launchpad recebe só o pacote-fonte, assinado, e compila lá.
 ```
 
 ```bash
-debsign -k SUA_CHAVE dist/akdlang_1.0.0~alpha.2_source.changes
+debsign -k SUA_CHAVE dist/akdlang_1.0.0~beta.1_source.changes
 ```
 
 ```bash
-dput ppa:akdlang/alpha dist/akdlang_1.0.0~alpha.2_source.changes
+dput ppa:akdlang/testing dist/akdlang_1.0.0~beta.1_source.changes
 ```
 
 Depois da publicação, a instalação será:
 
 ```bash
-sudo add-apt-repository ppa:akdlang/alpha
+sudo add-apt-repository ppa:akdlang/testing
 ```
 
 ```bash
 sudo apt install akdlang
 ```
 
-Uma versão enviada não pode ser substituída. Para corrigir, aumente a versão, por exemplo `1.0.0~alpha.2+ppa2`.
+Uma versão enviada não pode ser substituída. Para corrigir, aumente a versão, por exemplo `1.0.0~beta.1+ppa2`.
 
 ## Artefato de homologação (GitHub Actions)
 

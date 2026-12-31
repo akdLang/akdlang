@@ -4,7 +4,7 @@
 
 Syntaxhervorhebung, Snippets, Codevervollständigung, Signaturhilfe, Dokumentation beim Überfahren mit der Maus, Navigation zu Definitionen, Live-Diagnosen mit Schnellkorrekturen und Debugging mit Haltepunkten, schrittweiser Ausführung und lokalen Variablen für `.akdl`-Dateien.
 
-Installieren Sie das zur Compilerversion passende VSIX (alpha.2 verwendet die Erweiterung 0.9.102). Siehe die [offizielle Installationsdokumentation](../docs/de-DE/install.md).
+Installieren Sie das zur Compilerversion passende VSIX (beta.1 verwendet die Erweiterung 0.9.201). Siehe die [offizielle Installationsdokumentation](../docs/de-DE/install.md).
 
 Benötigt den akdLang-Compiler `akdlangc` unter Linux x86-64. Installieren Sie das Paket `akdlang` oder geben Sie den Pfad in der Einstellung `akdlang.compilerPath` an.
 

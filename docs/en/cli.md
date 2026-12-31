@@ -20,10 +20,10 @@ Use `akdlang` for normal operation; `akdlangc` remains the compatible compiler e
 | `akdlang config reset language` | Goes back to the language of the installation |
 | `akdlang --lang pt-BR …` | Uses a language in this command only |
 
-For the alpha.2 candidate package or a fresh build from the current source, `akdlang --version` reports:
+For the beta.1 candidate package or a fresh build from the current source, `akdlang --version` reports:
 
 ```text
-akdLang SE 1.0.0-alpha.2
+akdLang SE 1.0.0-beta.1
 Standard Edition
 Academic Knowledge Development Language
 Target: x86_64-linux

@@ -2,10 +2,10 @@
 
 [🇺🇸 English](../en/debugging.md) · [🇧🇷 Português (Brasil)](../pt-BR/debugging.md) · [🇪🇸 Español](../es-ES/debugging.md) · [🇫🇷 Français](../fr-FR/debugging.md) · [🇩🇪 Deutsch](../de-DE/debugging.md) · [🇯🇵 日本語](../ja-JP/debugging.md) · [🇨🇳 简体中文](../zh-CN/debugging.md)
 
-Installieren Sie die zu Ihrem Compiler passende VSIX-Datei. Für den Kandidaten alpha.2 finden Sie diese zusammen mit dem Debian-Paket in der [Installationsanleitung](install.md). Sie kann auch mit `extension/empacotar.sh` erstellt werden:
+Installieren Sie die zu Ihrem Compiler passende VSIX-Datei. Für den Kandidaten beta.1 finden Sie diese zusammen mit dem Debian-Paket in der [Installationsanleitung](install.md). Sie kann auch mit `extension/empacotar.sh` erstellt werden:
 
 ```bash
-code --install-extension akdlang-0.9.102.vsix
+code --install-extension akdlang-0.9.201.vsix
 ```
 
 Die alpha.1-Erweiterung (`0.9.101`) ist älter. Installieren Sie nach einer Compiler-Aktualisierung die passende VSIX-Datei erneut und führen Sie dann in VS Code **Developer: Reload Window** aus.

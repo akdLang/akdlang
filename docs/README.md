@@ -30,7 +30,8 @@ The language is **akdLang Standard Edition (SE)**. The [English user manual](en/
 | [POO-06.md](POO-06.md) | Object orientation, part 6: polymorphism with `VIRT`, `OVRD`, `ABSTRACT` and `FINAL` |
 | [REVIEW-BETA.md](REVIEW-BETA.md) | Proposed syntax and organization review before the official release |
 | [PUBLICACAO.md](PUBLICACAO.md) | Release process |
-| [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md) | Candidate release notes and acceptance checklist |
+| [RELEASE-1.0.0-beta.1.md](RELEASE-1.0.0-beta.1.md) | Beta candidate, feature freeze and acceptance checklist |
+| [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md) | Historical candidate release notes and acceptance checklist |
 | [LICENCIAMENTO.md](LICENCIAMENTO.md) | Licensing decisions |
 | [RENOMEACAO.md](RENOMEACAO.md) | Previous Akade → akdLang migration |
 | [SPRINT-10.md](SPRINT-10.md) | Alpha completion and links to delivery records |

@@ -6,17 +6,17 @@ akdLang Standard Edition ist ein nativer Compiler für Linux x86-64. Das Debian-
 
 ## Auswahl der Version
 
-- **SE 1.0.0-alpha.2-Kandidat:** Verwenden Sie das Artefakt `release-candidate` aus einem erfolgreichen [GitHub-Actions](https://github.com/akdLang/akdlang/actions)-Lauf für den betreffenden PR, oder erstellen Sie unten das Paket aus dem Quellcode. Es handelt sich um einen Vorabversionskandidaten, nicht um eine offiziell veröffentlichte Version.
+- **SE 1.0.0-beta.1-Kandidat:** Verwenden Sie das Artefakt `release-candidate` aus einem erfolgreichen [GitHub-Actions](https://github.com/akdLang/akdlang/actions)-Lauf für den betreffenden PR, oder erstellen Sie unten das Paket aus dem Quellcode. Es handelt sich um einen Vorabversionskandidaten, nicht um eine offiziell veröffentlichte Version.
 - **Ältere veröffentlichte Version:** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Ihr Paket und ihre Erweiterung haben andere Versionsnummern. Mischen Sie die beiden Versionen nicht.
 
 Das Repository ist privat: Zum Herunterladen der Dateien benötigen Sie Zugriff. Es wurde noch kein PPA veröffentlicht.
 
-## Installation des alpha.2-Kandidaten
+## Installation des beta.1-Kandidaten
 
 Entpacken Sie das Archiv `release-candidate` oder legen Sie die entsprechenden Release-Dateien in einem Ordner ab:
 
-- `akdlang_1.0.0-alpha.2_amd64.deb`
-- `akdlang-0.9.102.vsix` (optionale VS-Code-Erweiterung)
+- `akdlang_1.0.0-beta.1_amd64.deb`
+- `akdlang-0.9.201.vsix` (optionale VS-Code-Erweiterung)
 - `SHA256SUMS` (Prüfsummen für beide Dateien)
 
 Lassen Sie beide Dateien bei der Überprüfung des Manifests im Ordner. Öffnen Sie dort ein Terminal:
@@ -25,15 +25,15 @@ Lassen Sie beide Dateien bei der Überprüfung des Manifests im Ordner. Öffnen 
 uname -m
 sha256sum -c SHA256SUMS
 sudo apt update
-sudo apt install ./akdlang_1.0.0-alpha.2_amd64.deb
+sudo apt install ./akdlang_1.0.0-beta.1_amd64.deb
 ```
 
-Die Architektur muss `x86_64` sein und beide Prüfsummen müssen vor der Installation OK melden. Wenn Sie das Paket lokal erstellt haben, verwenden Sie den Dateinamen unter `dist/` (mit `~alpha.2` statt `-alpha.2`) und überprüfen Sie das generierte Manifest.
+Die Architektur muss `x86_64` sein und beide Prüfsummen müssen vor der Installation OK melden. Wenn Sie das Paket lokal erstellt haben, verwenden Sie den Dateinamen unter `dist/` (mit `~beta.1` statt `-beta.1`) und überprüfen Sie das generierte Manifest.
 
 Das Installationsprogramm fragt auf Englisch nach der Diagnosesprache; Englisch ist vorausgewählt. Bei unbeaufsichtigter Installation wird ebenfalls Englisch verwendet:
 
 ```bash
-sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0-alpha.2_amd64.deb
+sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0-beta.1_amd64.deb
 ```
 
 Die sieben Auswahlmöglichkeiten bleiben in ihrer jeweiligen Originalsprache benannt. Die Auswahl bestimmt die akdLang-Diagnosen, nicht die Sprache des Betriebssystems. Die umgebende Oberfläche der Paketverwaltung richtet sich nach der Systemsprache.
@@ -48,10 +48,10 @@ akdlang config get language
 dpkg-query -W akdlang
 ```
 
-Beide Befehle sollten sich in `/usr/bin/` befinden. Die alpha.2-Version lautet:
+Beide Befehle sollten sich in `/usr/bin/` befinden. Die beta.1-Version lautet:
 
 ```text
-akdLang SE 1.0.0-alpha.2
+akdLang SE 1.0.0-beta.1
 Standard Edition
 Academic Knowledge Development Language
 Target: x86_64-linux
@@ -100,7 +100,7 @@ akdlang config get language
 Für VS Code (falls installiert) verwenden Sie die passende Erweiterung:
 
 ```bash
-code --install-extension akdlang-0.9.102.vsix
+code --install-extension akdlang-0.9.201.vsix
 ```
 
 Siehe [Debugging und Editor-Einrichtung](debugging.md).
@@ -139,14 +139,14 @@ So erstellen und installieren Sie stattdessen das eigentliche Debian-Paket:
 sudo apt install debhelper po-debconf fakeroot
 ./empacotar.sh
 (cd dist && sha256sum -c SHA256SUMS)
-sudo apt install ./dist/akdlang_1.0.0~alpha.2_amd64.deb
+sudo apt install ./dist/akdlang_1.0.0~beta.1_amd64.deb
 ```
 
-Für automatisierte Tests auf einem frisch eingerichteten Ubuntu-System mit verfügbarem Docker führen Sie `sh qa/test-pacote.sh dist/akdlang_1.0.0~alpha.2_amd64.deb` aus. Siehe [Veröffentlichungsverfahren (Original)](../PUBLICACAO.md).
+Für automatisierte Tests auf einem frisch eingerichteten Ubuntu-System mit verfügbarem Docker führen Sie `sh qa/test-pacote.sh dist/akdlang_1.0.0~beta.1_amd64.deb` aus. Siehe [Veröffentlichungsverfahren (Original)](../PUBLICACAO.md).
 
 ## Aktualisierung und Deinstallation
 
-Installieren Sie zur Aktualisierung einer früheren Alpha-Version das neuere lokale Paket mit `sudo apt install ./akdlang_1.0.0-alpha.2_amd64.deb`. Eine Aktualisierung erhält die gewählte Sprache.
+Installieren Sie zur Aktualisierung einer früheren Alpha-Version das neuere lokale Paket mit `sudo apt install ./akdlang_1.0.0-beta.1_amd64.deb`. Eine Aktualisierung erhält die gewählte Sprache.
 
 ```bash
 sudo apt remove akdlang

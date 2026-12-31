@@ -4,13 +4,14 @@
 
 L’anglais est la langue de référence. Le manuel d’utilisation, les références de l’API et des diagnostics ainsi que les contrats détaillés des bibliothèques sont disponibles dans les sept langues. Les traductions ont été relues à l’aide de l’IA, sans validation par des réviseurs humains de langue maternelle. Toutes les fonctions ne disposent pas encore d’exemples détaillés ; les archives du développement sont distinctes.
 
-**Academic Knowledge Development Language (SE)** pour Linux x86-64. La version actuelle des sources est `1.0.0-alpha.2`. Le projet est en phase alpha : les fonctionnalités approuvées du langage arrivent encore avant la bêta. Utilisez la commande `akdlang` et les fichiers sources `.akdl` pour cette révision. Les [documents techniques](../README.md) sont principalement en portugais.
+**Academic Knowledge Development Language (SE)** pour Linux x86-64. La version actuelle des sources est `1.0.0-beta.1`. Les fonctionnalités sont gelées pour les tests d’acceptation de la bêta ; seules les corrections, les tests, la documentation et l’empaquetage sont prévus. Utilisez la commande `akdlang` et les fichiers sources `.akdl` pour cette révision. Les [documents techniques](../README.md) sont principalement en portugais.
 
 ## Commencer à programmer
 
 [Classes et rappels de méthode d’instance](objects.md)
 
 - [Installation](install.md) : paquet candidat testé, compilation des sources et vérification sur une machine vierge
+- [Notes de version du candidat bêta.1](../RELEASE-1.0.0-beta.1.fr-FR.md)
 - [Notes de version du candidat alpha.2](../RELEASE-1.0.0-alpha.2.fr-FR.md)
 - [Premiers pas](first-steps.md) : votre premier programme, fonctions, vecteurs et matrices
 - [Référence du langage](language.md) : types, opérateurs, flux de contrôle, modules, structures et mémoire
