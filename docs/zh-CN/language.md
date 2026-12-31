@@ -20,6 +20,8 @@ akdLang 是支持过程式编程的编译型静态类型语言，区分大小写
 | `Byte` | 0 至 255 |
 | `Char` | 一个 Unicode 字符，例如 `'ç'` |
 | `Str`、`String` | UTF-8 文本。两种写法表示同一类型，且支持同样的转换 |
+| `List<类型>` | 可增长的列表，元素类型相同。参见[列表](#列表) |
+| `Map<键, 值>` | 映射：每个键对应一个值。参见[映射](#映射) |
 | `Vector`、`Matrix` | `Double` 元素，最多 8192 个 |
 | `File`、`Complex`、`BigInt`、`BigRat` 等 | 由库创建 |
 
@@ -193,6 +195,126 @@ Int Fcc_MAIN() ::
 ## 数组
 
 `Int $VR_A[10];` 和 `Double $VR_T[3][4];` 分别保存一维和二维数值，索引从 0 开始。大小可为 `Int` 表达式。索引越界会停止程序。
+
+## 列表
+
+`List<类型>` 保存同一类型的元素，并按需增长。类型可以是 `Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`CLASS`、接口或 `LIVE STRUCT`。不带值的声明会创建空列表。
+
+| 用法 | 作用 |
+|---|---|
+| `$VR_L[i]` | 元素，从 0 开始。索引超出列表时程序停止 |
+| `$VR_L.Fcc_ADD(x)` | 添加到末尾 |
+| `$VR_L.Fcc_INSERT(i, x)` | 插入到位置 `i` 之前。`i` 可以等于列表长度 |
+| `$VR_L.Fcc_REMOVE(i)` | 移除元素并返回它 |
+| `$VR_L.Fcc_CLEAR()` | 清空列表 |
+| `$VR_L.Fcc_LEN()` | 元素数量 |
+| `$VR_L.Fcc_FIND(x)` | 第一个等于 `x` 的元素的位置，没有则为 -1 |
+| `$VR_L.Fcc_SORT()` | 将数字、`Byte`、`Char` 和 `Str` 按升序排序 |
+| `$VR_L.Fcc_SORT(Fcc_F)` | 使用函数 `Int(类型, 类型)` 排序：第一个参数在前时为负，顺序无所谓时为 0 |
+| `$VR_L.Fcc_COPY()` | 包含相同元素的另一个列表 |
+
+```akdlang
+CLASS Aluno ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Double $VR_NOTA;
+    PUBLIC Aluno(Str $VR_N, Double $VR_X) ::
+        this.$VR_NOME = $VR_N;
+        this.$VR_NOTA = $VR_X;
+    ::EFcc
+::ECLASS
+
+Int Fcc_NOTA(Aluno $VR_A, Aluno $VR_B) ::
+    IF $VR_A.$VR_NOTA > $VR_B.$VR_NOTA :: ret -1; ::EIF
+    IF $VR_A.$VR_NOTA < $VR_B.$VR_NOTA :: ret 1; ::EIF
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    List<Str> $VR_L;
+    $VR_L.Fcc_ADD("Caio");
+    $VR_L.Fcc_ADD("Ana");
+    $VR_L.Fcc_INSERT(0, "Bia");
+    $VR_L.Fcc_SORT();
+    $VR_L[2] = $VR_L[2] + "!";
+    Psh >> $VR_L[0] >> " " >> $VR_L[2] >> " " >> $VR_L.Fcc_FIND("Bia") \L;
+
+    List<Aluno> $VR_T;
+    $VR_T.Fcc_ADD(NEW Aluno("Ana", 7.5));
+    $VR_T.Fcc_ADD(NEW Aluno("Bia", 9.0));
+    $VR_T.Fcc_SORT(Fcc_NOTA);
+    Psh >> $VR_T[0].$VR_NOME >> " " >> $VR_T.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+Ana Caio! 1
+Bia 2
+```
+
+赋值会共享列表，与对象相同。`Fcc_COPY` 创建另一个列表；其中的对象仍然共享。
+
+排序是稳定的：相等的元素保持原来的顺序。`Str` 按 Unicode 码位而非某种语言的字母表排序，`NaN` 排在最后。`Fcc_SORT` 执行期间，比较函数不能使用同一个列表。
+
+列表可以是变量、参数、返回值、`CLASS` 的属性和 `STRUCT` 的字段。列表不能比较，不能整体输出，也不能包含其他列表、`STRUCT`、`Matrix` 或库对象。`REF` 接受列表，但不接受元素。
+
+`List` 仅在 `<` 之前才是语言的单词。已经有同名类型的程序仍可编译。
+
+## 映射
+
+`Map<键, 值>` 为每个键保存一个值。键可以是 `Str`、`Int`、`Char`、`Byte`、`Bool` 或 `ENUM`。值可使用与[列表](#列表)元素相同的类型。不带值的声明会创建空映射。
+
+| 用法 | 作用 |
+|---|---|
+| `$VR_M[k]` | 键对应的值。键不存在时程序停止，`+=` 和 `++` 也是如此 |
+| `$VR_M[k] = x` | 替换值；如果键不存在，则添加该键 |
+| `$VR_M.Fcc_HAS(k)` | 键是否存在 |
+| `$VR_M.Fcc_REMOVE(k)` | 移除键并返回其值。键不存在时程序停止 |
+| `$VR_M.Fcc_CLEAR()` | 清空映射 |
+| `$VR_M.Fcc_LEN()` | 键的数量 |
+| `$VR_M.Fcc_KEYS()` | 包含所有键的 `List` |
+| `$VR_M.Fcc_COPY()` | 具有相同键和值的另一个映射 |
+
+```akdlang
+Int Fcc_MAIN() ::
+    Map<Str, Int> $VR_M;
+    $VR_M["caneta"] = 10;
+    $VR_M["lapis"] = 4;
+    $VR_M["caneta"] -= 1;
+    IF $VR_M.Fcc_HAS("lapis") :: $VR_M["lapis"]++; ::EIF
+
+    FOREACH Str $VR_K IN $VR_M ::
+        Psh >> $VR_K >> ": " >> $VR_M[$VR_K] \L;
+    ::EFOREACH
+
+    List<Str> $VR_L = $VR_M.Fcc_KEYS();
+    $VR_L.Fcc_ADD("borracha");
+    $VR_L.Fcc_SORT();
+    FOREACH Str $VR_N IN $VR_L ::
+        Psh >> $VR_N >> " ";
+    ::EFOREACH
+    Psh >> $VR_L.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+caneta: 9
+lapis: 5
+borracha caneta lapis 3
+```
+
+键按插入顺序排列。替换值不会改变顺序；移除键后再次插入，该键会移到末尾。
+
+与列表一样，赋值会共享映射；`REF` 接受映射，但不接受元素；映射可以是变量、参数、返回值、`CLASS` 属性和 `STRUCT` 字段。映射不能比较，不能整体输出，也不能包含列表或其他映射。
+
+## 使用 FOREACH 遍历
+
+`FOREACH 类型 $VR_X IN 集合 :: ... ::EFOREACH` 按顺序遍历 `List` 的每个元素或 `Map` 的每个键。集合只计算一次。`BREAK` 和 `CONTINUE` 的行为与其他循环相同。
+
+变量接收元素的副本，并进行与赋值相同的转换，在整个函数内有效。类型相同的另一个 `FOREACH` 只要不在第一个的内部，就可以重用该名称。
+
+循环期间向集合添加或移除元素会使程序在下一次迭代时停止。允许替换值。要在遍历时移除键，请使用 `FOREACH Str $VR_K IN $VR_M.Fcc_KEYS()`。
+
+`FOREACH` 不接受数组。`Map`、`FOREACH` 和 `IN` 不是保留字：已经使用这些名称的程序仍可编译。
 
 ## 结构
 
@@ -385,6 +507,56 @@ square, a shape: 16
 - **构造函数。** 在基类构造函数中调用虚方法时，会运行对象的实际方法版本。此时派生类的属性仍保留默认值。
 
 使用大写书写 `CLASS`、`EXTENDS`、`PUBLIC`、`NEW`、`SUPER` 和 `::ECLASS`。属性和方法声明显式使用 `PUBLIC`、`PROTECTED` 或 `PRIVATE`，构造函数使用 `PUBLIC`。属性以 `STRUCT` 字段支持的类型为基础：`Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`STRUCT`、`LIVE STRUCT` 或类（包括稍后声明的类），也支持科学类型 `Vector`、`Matrix`、`Complex`、`BigInt` 和 `BigRat`。局部变量和参数支持一维、二维的类或接口对象数组，但不支持将此类数组声明为对象字段。`CLASS`、`ECLASS`、`PUBLIC` 和 `NEW` 为保留关键字。葡萄牙语的原始技术合同位于 [POO-01](../POO-01.md)、[POO-02](../POO-02.md)、[POO-03](../POO-03.md)、[POO-05](../POO-05.md) 和 [POO-06](../POO-06.md)。进一步查阅[类与实例方法回调](objects.md)、[POO-04](../POO-04.md)、[POO-07](../POO-07.md)、[POO-08](../POO-08.md)、[POO-09](../POO-09.md)、[POO-10](../POO-10.md)、[POO-11](../POO-11.md)、[POO-12](../POO-12.md)、[POO-13](../POO-13.md)及[POO-15-18](../POO-15-18.md)，了解扩展后的面向对象功能。
+
+## 错误处理
+
+`TRY` 执行一个代码块。如果发生错误，代码块的其余部分不再执行，程序转到 `CATCH` 继续。没有错误时跳过 `CATCH`。
+
+```akdlang
+Int Fcc_SACAR(Int $VR_SALDO, Int $VR_VALOR) ::
+    IF $VR_VALOR > $VR_SALDO :: THROW "saldo insuficiente"; ::EIF
+    ret $VR_SALDO - $VR_VALOR;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "12x";
+    TRY ::
+        Int $VR_N = Int($VR_TEXTO);
+        Psh >> 100 / $VR_N \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_LINE >> " " >> $VR_E.$VR_CODE \L;
+    ::ECATCH
+
+    TRY ::
+        Psh >> Fcc_SACAR(50, 80) \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_MESSAGE \L;
+    ::ECATCH
+    ret 0;
+::EFcc
+```
+```output
+9 R039
+saldo insuficiente
+```
+
+| 字段 | 内容 |
+|---|---|
+| `$VR_E.$VR_MESSAGE` | 消息，使用运行中程序的语言 |
+| `$VR_E.$VR_LINE` | 发生错误的源代码行 |
+| `$VR_E.$VR_CODE` | [消息](errors.md)的标识符，七种语言相同。`THROW` 时为空 |
+
+`THROW` 用程序中的文本创建错误。在 `TRY` 之外，错误或 `THROW` 会以退出码 2 结束程序。
+
+`TRY` 捕获语言本身的错误：`Int` 除以零、`Int` 溢出、数组、`List`、`Matrix` 或 `Vector` 的索引越界、`Map` 中不存在的键、`FOREACH` 期间更改集合、无效的转换或 `Scn` 输入、使用 `NULL` 以及无效的数组大小。错误也可以来自代码块中调用的函数，即使经由 AKSOLVER、AKFLUX、AKOPT、AKODE、AKSIGNAL、AKQUALY 或 `Fcc_SORT` 调用。
+
+**以下情况即使在 `TRY` 中仍会结束程序：** 库的错误（如 AKMATH、AKTRIX、AKFILE 和 AKDB）、内存不足、内存限制、`ASSERT`，以及受 AKSOLVER 保护的函数中的下溢。
+
+代码块已做的更改会保留，已打开的文件保持打开。`ret`、`BREAK` 和 `CONTINUE` 可以离开 `TRY` 和 `CATCH`。`TRY` 可以嵌套，`CATCH` 中的错误会传给外层的 `TRY`。
+
+`Error` 只有在 `CATCH` 之后才是类型。同一函数的两个 `CATCH` 可以使用相同的变量名，只要其中一个不在另一个之内。已将 `TRY`、`CATCH`、`THROW` 或 `Error` 用作名称的程序仍可编译。
 
 ## 断言检查
 

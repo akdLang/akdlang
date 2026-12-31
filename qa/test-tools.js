@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict');const fs=require('fs').promises;const path=require('path');const os=require('os');const {execFileSync}=require('child_process');const {validate}=require('./diagnostics');const {symbols,catalog}=require('./intellisense');const {Adapter}=require('./debugger');
+const assert=require('node:assert/strict');const fs=require('fs').promises;const path=require('path');const os=require('os');const {execFileSync}=require('child_process');const {validate}=require('./diagnostics');const {symbols,catalog,pathFields}=require('./intellisense');const {Adapter}=require('./debugger');
 const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function pass(name){console.log('PASS:',name);passed++;}
 (async()=>{const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'akdlang-tools-test-'));try{
  const src=path.join(tmp,'program.akdl');const text='Int Fcc_DOUBLE(Int $VR_ARG) ::\n ret $VR_ARG * 2;\n::EFcc\nInt Fcc_MAIN () ::\n Int $VR_X = 2;\n $VR_X = Fcc_DOUBLE($VR_X);\n Psh >> $VR_X \\L;\n ret 0;\n::EFcc\n';await fs.writeFile(src,text);
@@ -368,6 +368,77 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  vars=await req('variables',{variablesReference:1});
  assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_X','Int','[2] {3, 4}'],['$VR_Y','Double','[3 x 4] {0.5, 0, 0, 0, 0, 0, 0, 0, ...}'],['$VR_Z','Int','[1] {0}']]);
  pass('ARRAY symbols and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
+ // A List shows its first items. The editor knows its methods and its items.
+ const listSource='CLASS P :: PUBLIC Int $VR_N; PUBLIC List<P> $VR_F; PUBLIC STATIC List<P> $VR_G; ::ECLASS\nInt Fcc_MAIN() ::\n List <Int> $VR_L; List<Str> $VR_S; List<Double> $VR_D; List<P> $VR_P; List< Char > $VR_C;\n $VR_L.Fcc_ADD(3); $VR_L.Fcc_ADD(4); $VR_S.Fcc_ADD("a\\"b"); $VR_D.Fcc_ADD(0.5); $VR_P.Fcc_ADD(NEW P()); $VR_P.Fcc_ADD(NULL); $VR_C.Fcc_ADD(\'ç\');\n WHILE $VR_D.Fcc_LEN()<9 :: $VR_D.Fcc_ADD(1); ::EWHILE\n ret 0;\n::EFcc\nList<Str> Fcc_X(List<Int> $VR_A) :: List<Str> $VR_Z; ret $VR_Z; ::EFcc\n';
+ let listSymbols=symbols(listSource,listSource.indexOf(' ret 0'));
+ assert.deepEqual(listSymbols.variables.map(v=>[v.name,v.type]),[['$VR_L','List<Int>'],['$VR_S','List<Str>'],['$VR_D','List<Double>'],['$VR_P','List<P>'],['$VR_C','List<Char>']]);
+ assert.deepEqual(listSymbols.fieldsOf('P').map(v=>[v.name,v.type]),[['$VR_N','Int'],['$VR_F','List<P>'],['$VR_G','List<P>']]);
+ assert.deepEqual(listSymbols.functions.map(f=>[f.name,f.type,f.args]).at(-1),['Fcc_X','List<Str>','List<Int> $VR_A']);
+ assert.deepEqual(listSymbols.methodsOf('List<Str>').map(m=>[m.name,m.type,m.args]).slice(0,3),[['Fcc_ADD','Void','Str $VR_X'],['Fcc_INSERT','Void','Int $VR_I, Str $VR_X'],['Fcc_REMOVE','Str','Int $VR_I']]);
+ for(const [before,names] of [['$VR_L.',['Fcc_ADD','Fcc_INSERT','Fcc_REMOVE','Fcc_CLEAR','Fcc_LEN','Fcc_FIND','Fcc_SORT','Fcc_COPY']],['$VR_P[0].',['$VR_N','$VR_F']],['$VR_P[$VR_L.Fcc_LEN()-1].$VR_F[0].',['$VR_N','$VR_F']],['$VR_P[$VR_L[$VR_L[0]]].',['$VR_N','$VR_F']],['P.$VR_G[0].',['$VR_N','$VR_F']],['P.$VR_G[0].$VR_F[0].',['$VR_N','$VR_F']],['P.$VR_G.',listSymbols.methodsOf('List<P>').map(x=>x.name)]])
+  assert.deepEqual(pathFields(listSymbols,before).map(x=>x.name),names);
+ // Comments are spaces here. The time cannot grow with the square of their size: it was 4 s.
+ const started=Date.now();
+ assert.deepEqual(pathFields(listSymbols,' '.repeat(75000)+'$VR_P[0].').map(x=>x.name),['$VR_N','$VR_F']);
+ assert(Date.now()-started<1000);
+ const listPath=path.join(tmp,'list.akdl');
+ await fs.writeFile(listPath,listSource);
+ init();
+ await req('launch',{program:listPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:listPath},breakpoints:[{line:4},{line:6}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_C','List','[0] {}'],['$VR_D','List','[0] {}'],['$VR_L','List','[0] {}'],['$VR_P','List','[0] {}'],['$VR_S','List','[0] {}']]);
+ await req('setBreakpoints',{source:{path:listPath},breakpoints:[{line:6}]});
+ i=messages.length;
+ await req('continue');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>v.value),['[1] {U+00E7}','[9] {0.5, 1, 1, 1, 1, 1, 1, 1, ...}','[2] {3, 4}','[2] {<referencia>, <nulo>}','[1] {"a\\"b"}']);
+ pass('LIST symbols and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
+ // The same for a Map, whose index gives the value. FOREACH declares a variable.
+ const mapSource='CLASS P :: PUBLIC Int $VR_N; PUBLIC Map<Str, P> $VR_F; ::ECLASS\nInt Fcc_MAIN() ::\n Map <Str , Int> $VR_M; Map<Int,P> $VR_P; Map<Char, Str> $VR_C; Map<Byte, Double> $VR_D;\n $VR_M["b"]=3; $VR_M["a"]=4; $VR_M.Fcc_REMOVE("b"); $VR_P[7]=NULL; $VR_C[\'ç\']="x"; Int $VR_I; FOR $VR_I=0; $VR_I<9; $VR_I++ :: $VR_D[Byte($VR_I)]=0.5; ::EFOR\n FOREACH Str $VR_K IN $VR_M ::\n  Psh >> $VR_K;\n ::EFOREACH\n ret 0;\n::EFcc\nMap<Str, Int> Fcc_X(Map<Int, Str> $VR_A, Int $VR_B) :: ret NULL; ::EFcc\n';
+ const mapSymbols=symbols(mapSource,mapSource.indexOf(' ret 0'));
+ assert.deepEqual(mapSymbols.variables.map(v=>[v.name,v.type]),[['$VR_M','Map<Str, Int>'],['$VR_P','Map<Int, P>'],['$VR_C','Map<Char, Str>'],['$VR_D','Map<Byte, Double>'],['$VR_I','Int'],['$VR_K','Str']]);
+ assert.deepEqual(mapSymbols.functions.map(f=>[f.name,f.type,f.args]).at(-1),['Fcc_X','Map<Str, Int>','Map<Int, Str> $VR_A, Int $VR_B']);
+ assert.deepEqual(mapSymbols.methodsOf('Map<Int, Str>').map(m=>[m.name,m.type,m.args]),[['Fcc_HAS','Bool','Int $VR_K'],['Fcc_REMOVE','Str','Int $VR_K'],['Fcc_CLEAR','Void',''],['Fcc_LEN','Int',''],['Fcc_KEYS','List<Int>',''],['Fcc_COPY','Map<Int, Str>','']]);
+ for(const [before,names] of [['$VR_M.',['Fcc_HAS','Fcc_REMOVE','Fcc_CLEAR','Fcc_LEN','Fcc_KEYS','Fcc_COPY']],['$VR_P[7].',['$VR_N','$VR_F']],['$VR_P[$VR_M[   ]].$VR_F[   ].',['$VR_N','$VR_F']]])
+  assert.deepEqual(pathFields(mapSymbols,before).map(x=>x.name),names);
+ const mapPath=path.join(tmp,'map.akdl');
+ await fs.writeFile(mapPath,mapSource.replace('ret NULL','Map<Str, Int> $VR_R; ret $VR_R'));
+ init();
+ await req('launch',{program:mapPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:mapPath},breakpoints:[{line:6}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_C','Map','[1] {U+00E7: "x"}'],['$VR_D','Map','[9] {0: 0.5, 1: 0.5, 2: 0.5, 3: 0.5, 4: 0.5, 5: 0.5, 6: 0.5, 7: 0.5, ...}'],['$VR_I','Int','9'],['$VR_K','Str','"a"'],['$VR_M','Map','[1] {"a": 4}'],['$VR_P','Map','[1] {7: <nulo>}']]);
+ pass('MAP and FOREACH symbols and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
+ // The debugger stops at CATCH with the error, as a STRUCT.
+ const trySource='Int Fcc_X() :: ret Int("x"); ::EFcc\nInt Fcc_MAIN() ::\n TRY ::\n  Fcc_X();\n ::ETRY\n CATCH Error $VR_E ::\n  Psh >> 1;\n ::ECATCH\n ret 0;\n::EFcc\n';
+ const trySymbols=symbols(trySource,trySource.indexOf('Psh'));
+ assert.deepEqual(pathFields(trySymbols,'$VR_E.').map(x=>[x.name,x.type]),[['$VR_MESSAGE','Str'],['$VR_LINE','Int'],['$VR_CODE','Str']]);
+ assert.deepEqual(symbols('CLASS Error :: PUBLIC Int $VR_N; ::ECLASS\n'+trySource,99).fieldsOf('Error').map(x=>x.name),['$VR_N']);
+ const tryPath=path.join(tmp,'try.akdl');
+ await fs.writeFile(tryPath,trySource);
+ init();
+ await req('launch',{program:tryPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:tryPath},breakpoints:[{line:6}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_E.$VR_MESSAGE','Str','"texto Int invalido"'],['$VR_E.$VR_LINE','Int','1'],['$VR_E.$VR_CODE','Str','"R039"']]);
+ pass('TRY symbols and native debug stop at CATCH');
  await req('disconnect');
  adapter.dispose();
  // A REF parameter shows the value of the argument, before and after a change.

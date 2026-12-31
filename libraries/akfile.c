@@ -72,7 +72,7 @@ LIB(file_open){
 }
 // Between a read and a write on the same stream, C requires a new position.
 LIB(file_read_bytes){
- FILE*f=stream(A(0));const uint64_t*x=ARR(1);uint64_t*v=(uint64_t*)(uintptr_t)x[0],n=ak_array_len(x),i=0;
+ FILE*f=stream(A(0));const uint64_t*x=ARR(1);uint64_t*v=(uint64_t*)(uintptr_t)x[0],n=array_len(x),i=0;
  fseeko(f,0,SEEK_CUR);clearerr(f);
  for(int c;i<n&&(c=fgetc(f))!=EOF;i++)v[i]=(uint64_t)c;
  if(ferror(f)){file_result(0);return UINT64_MAX;}
@@ -80,7 +80,7 @@ LIB(file_read_bytes){
 }
 LIB(file_write_bytes){
  FILE*f=stream(A(0));const uint64_t*x=ARR(1);const uint64_t*v=(const uint64_t*)(uintptr_t)x[0];uint64_t n=A(5);
- if(n>ak_array_len(x))fail("quantidade de bytes maior que o array");
+ if(n>array_len(x))fail("quantidade de bytes maior que o array");
  for(uint64_t i=0;i<n;i++)if(v[i]>255)fail("Byte fora do intervalo 0..255");
  fseeko(f,0,SEEK_CUR);
  for(uint64_t i=0;i<n;i++)if(fputc((int)v[i],f)==EOF)return file_number(0,0);

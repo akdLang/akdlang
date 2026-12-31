@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-La versión publicada es una versión preliminar alpha. El proyecto se encuentra en pruebas beta; no lo utilice en producción.
+La versión publicada es una versión preliminar alpha. El proyecto se encuentra en fase alpha; no lo utilice en producción.
 
 **Archivos fuente**
 
@@ -18,12 +18,15 @@ La versión publicada es una versión preliminar alpha. El proyecto se encuentra
 - Solo Linux x86-64. El paquete se ha probado en Ubuntu 24.04.
 - Un solo hilo. No hay garantía de tiempo real.
 - Los programas compilados son estáticos, pero las bibliotecas que utilizan SQLite, HTTP, imágenes, criptografía o expresiones regulares necesitan los paquetes del sistema.
+- `TRY` no captura los errores de las bibliotecas, la falta de memoria ni `ASSERT`: el programa termina con el código 2. No existe `FINALLY`.
 
 **Tamaños**
 
 - `Matrix`, `Vector` y arrays con tamaño literal: 8192 elementos. Un espectro tiene hasta 4096 muestras.
 - Textos: 1 GiB en uso simultáneo. Matrices y vectores: lo mismo.
 - `AKDLANG_MEMORY`, una variable de entorno del programa compilado, cambia estos límites, en MiB: `AKDLANG_MEMORY=4096 ./programa` da 4 GiB a cada grupo. Los objetos de las bibliotecas tienen cuatro veces más. Un texto tiene hasta 1 GiB. Cerca del límite, un texto u objeto muy grande puede rechazarse aunque haya memoria que el programa ya no usa y que aún no se ha liberado.
+- `List`: 1 GiB de elementos, junto con los arrays de tamaño calculado. `AKDLANG_MEMORY` también cambia este límite. `Fcc_SORT` usa 16 bytes más por elemento mientras ordena, fuera del límite.
+- `Map`: usa el mismo límite que `List`, con 40 bytes por lugar. Los lugares se duplican cuando faltan, por lo que el límite predeterminado admite 16.777.216 claves. Cerca del límite, el mapa aún aprovecha los lugares de las claves quitadas.
 - `BigInt`, `BigRat` y `Complex`: 262144 objetos simultáneos. `BigInt`: 16384 bits.
 
 **Números**

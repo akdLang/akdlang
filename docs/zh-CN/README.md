@@ -4,7 +4,7 @@
 
 英语版是基准文档。用户手册、API 参考、诊断参考及各库的详细技术规范均提供七种语言版本。译文已经过人工智能辅助审校，但尚未由母语人士审核确认。并非所有函数都已有独立的详细示例；历史开发记录另行维护。
 
-**Academic Knowledge Development Language (SE)** 面向 Linux x86-64。当前源代码版本为 `1.0.0-alpha.2`；项目已进入功能冻结后的 beta 测试阶段，尚未发布 beta 软件包。此版本请使用 `akdlang` 命令和 `.akdl` 源文件。[技术记录](../README.md) 目前主要以葡萄牙语编写。
+**Academic Knowledge Development Language (SE)** 面向 Linux x86-64。当前源代码版本为 `1.0.0-alpha.2`；项目处于 alpha 阶段，已批准的语言功能仍会在 beta 之前加入。此版本请使用 `akdlang` 命令和 `.akdl` 源文件。[技术记录](../README.md) 目前主要以葡萄牙语编写。
 
 ## 开始编程
 

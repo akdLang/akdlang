@@ -192,6 +192,33 @@
     ],
     "description": "Seleção por constantes Int, Char ou ENUM"
   },
+  "akdLang foreach": {
+    "prefix": [
+      "foreach",
+      "FOREACH"
+    ],
+    "body": [
+      "FOREACH ${1:Str} \\$VR_${2:ITEM} IN \\$VR_${3:LISTA} ::",
+      "    $0",
+      "::EFOREACH"
+    ],
+    "description": "Laço pelos itens de List ou pelas chaves de Map"
+  },
+  "akdLang try": {
+    "prefix": [
+      "try",
+      "TRY"
+    ],
+    "body": [
+      "TRY ::",
+      "    $0",
+      "::ETRY",
+      "CATCH Error \\$VR_${1:ERRO} ::",
+      "    Psh >> \\$VR_${1:ERRO}.\\$VR_MESSAGE \\\\L;",
+      "::ECATCH"
+    ],
+    "description": "Tratamento de erros"
+  },
   "akdLang const": {
     "prefix": [
       "const",

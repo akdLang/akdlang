@@ -80,7 +80,7 @@ static size_t int_factors(uint64_t n,uint64_t*out){
 }
 // The array of the program that receives a list. It never receives a part of it.
 static uint64_t*int_output(const uint64_t*x,uint64_t needed,const char*name){
- if(needed>ak_array_len(x))failf("%s: array menor que os %" PRIu64 " resultados",name,needed);
+ if(needed>array_len(x))failf("%s: array menor que os %" PRIu64 " resultados",name,needed);
  return (uint64_t*)(uintptr_t)x[0];
 }
 

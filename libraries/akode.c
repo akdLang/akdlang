@@ -37,7 +37,7 @@ static void ode_range(double t0,double t1){finite_arg(t0,"AKODE");finite_arg(t1,
 static double*ode_start(uint64_t h,size_t*n){
  Mat*m=finite_mat(h,"AKODE");
  if(m->c!=1||m->r>1000)fail("AKODE: estado inicial de 1 a 1000 componentes obrigatorio");
- double*y=memory(7*8*m->r*sizeof(double));*n=m->r;
+ double*y=borrow(7*8*m->r*sizeof(double));*n=m->r;
  for(size_t i=0;i<m->r;i++)y[i]=vg(m,i);
  return y;
 }
@@ -65,7 +65,7 @@ static uint64_t ode_system(const uint64_t*a,int method){
  Flow f={A(0),0,0};uint64_t steps=ode_count(A(4));ode_range(DBL(1),DBL(3));
  double*y=ode_start(A(2),&f.n);
  ode_fixed(&f,method,DBL(1),DBL(3),steps,y,NULL);
- uint64_t r=opt_result(y,f.n);free(y);
+ uint64_t r=opt_result(y,f.n);give_back(y);
  return r;
 }
 LIB(ode_euler_system){return ode_system(a,ODE_EULER);}
@@ -76,7 +76,7 @@ LIB(ode_path){
  if(DBL(1)==DBL(3))fail("AKODE: trajetoria requer instantes diferentes");
  double*y=ode_start(A(2),&f.n);Mat*path=mat_new(steps+1,f.n+1);
  ode_fixed(&f,ODE_RK4,DBL(1),DBL(3),steps,y,path);
- free(y);
+ give_back(y);
  return mh(path);
 }
 // Dormand-Prince 5(4) with local error control relative to max(1, |y|).
@@ -87,7 +87,7 @@ LIB(ode_adaptive){
  Flow f={A(0),0,0};double t=DBL(1),end=DBL(3),tol=DBL(4);int64_t limit=(int64_t)ode_count(A(5));ode_range(t,end);
  if(!(isfinite(tol)&&tol>=1e-14&&tol<1))fail("AKODE: tolerancia entre 1e-14 e 1 obrigatoria");
  double*y=ode_start(A(2),&f.n);size_t n=f.n;double*k=y+n,*z=k+6*n; // the seventh slope reuses z afterwards
- double*last=memory(n*sizeof(double)),h=(end-t)/100;
+ double*last=borrow(n*sizeof(double)),h=(end-t)/100;
  ode_steps_done=ode_steps_refused=0;
  while(t!=end){
   if(ode_steps_done+ode_steps_refused>=limit)fail("AKODE: limite de passos atingido antes do fim do intervalo");
@@ -105,7 +105,7 @@ LIB(ode_adaptive){
   double scale=error>0?0.9*pow(error,-0.2):5;
   h*=fmin(5,fmax(0.2,scale));
  }
- uint64_t r=opt_result(y,n);free(y);free(last);
+ uint64_t r=opt_result(y,n);give_back(y);give_back(last);
  return r;
 }
 LIB(ode_steps){(void)a;return (uint64_t)ode_steps_done;}

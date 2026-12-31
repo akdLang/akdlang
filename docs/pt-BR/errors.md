@@ -39,6 +39,9 @@ A extensão agrupa os erros de compilação nestes códigos.
 | AKD316 | Semântica | Declare FBACK Tipo Nome(parâmetros); antes das funções e use Nome só em parâmetro. Passe o nome de uma função de mesma assinatura, sem aspas nem parênteses. O parâmetro só pode ser chamado ou repassado. |
 | AKD317 | Módulos | O caminho é relativo à pasta deste arquivo. Use IMPORT para fonte comum e IMPORT_LIB para arquivo com LIB. Cada arquivo importa diretamente o que usa, sem ciclos nem nomes repetidos. |
 | AKD318 | Semântica | Declare os membros da CLASS com PUBLIC, PRIVATE ou PROTECTED. O construtor exige PUBLIC. Confira a classe que declarou o membro e use um método público para acesso externo. |
+| AKD319 | Semântica | Escreva List&lt;Tipo>, com um tipo de item aceito. Leia ou troque um item por vez; REF aceita a lista, não o item. Fcc_SORT de objetos, ENUM e Bool recebe o nome de uma função Int(Tipo, Tipo). |
+| AKD320 | Sintaxe | Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro. |
+| AKD321 | Semântica | Escreva Map&lt;Chave, Valor>, com chave Str, Int, Char, Byte, Bool ou ENUM, e percorra List ou Map com FOREACH Tipo $VR_NOME IN coleção :: ... ::EFOREACH. Num Map, FOREACH dá as chaves. REF aceita o mapa, não o item. |
 | AKD900 | Editor | Não foi possível executar o compilador. |
 
 ## Compilador
@@ -356,6 +359,21 @@ Código de saída 1. `{0}` é substituído por um nome do seu programa. O identi
 | C311 | {0} exige método público para {1} |
 | C312 | assinatura incompatível com {0} |
 | C315 | aninhamento acima do limite de {0} níveis |
+| C316 | REF não aceita item de {0} |
+| C317 | item de {0} não é aceito aqui; use uma variável |
+| C318 | Psh não imprime List: {0} |
+| C319 | List requer Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS ou LIVE STRUCT, recebido {0} |
+| C320 | índice a mais para {0} |
+| C321 | Fcc_SORT de {0} requer função de comparação: Int Fcc_X({1}, {1}) |
+| C322 | List requer o tipo dos itens: List&lt;Int> |
+| C323 | TRY requer CATCH Error $VR_NOME :: depois de ::ETRY |
+| C324 | CATCH apenas uma vez, depois de ::ETRY |
+| C325 | Map requer chave Str, Int, Char, Byte, Bool ou ENUM, recebido {0} |
+| C326 | Map requer valor Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS ou LIVE STRUCT, recebido {0} |
+| C327 | Map requer os tipos da chave e do valor: Map&lt;Str, Int> |
+| C328 | Psh não imprime Map: {0} |
+| C329 | FOREACH requer List ou Map, recebido {0} |
+| C330 | FOREACH requer Tipo $VR_NOME IN coleção |
 
 ## Programa em execução e bibliotecas
 
@@ -883,3 +901,11 @@ Código de saída 2 quando a mensagem interrompe o programa. As demais são reto
 | R518 | Fcc_BIGMODINV requer módulo maior que 1 |
 | R519 | Fcc_BIGMODINV requer números primos entre si |
 | R520 | AKDLANG_MEMORY requer MiB entre 1 e 1048576 |
+| R521 | List não inicializada |
+| R522 | List não pode ser usada durante Fcc_SORT |
+| R523 | índice de List fora dos limites |
+| R524 | limite de memória de List excedido |
+| R525 | Map não inicializado |
+| R526 | chave ausente em Map: %.255s |
+| R527 | limite de memória de Map excedido |
+| R528 | coleção alterada durante FOREACH |

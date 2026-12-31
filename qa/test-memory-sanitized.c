@@ -25,6 +25,44 @@ static uint64_t flag_zero(uint64_t value){
  assert(!fetestexcept(FE_UNDERFLOW));
  return bits(0);
 }
+// TRY as the generated code does it, but an error continues at a longjmp.
+#include <setjmp.h>
+void ak_try(Catch*);
+static jmp_buf landing;
+// Below every frame in use, where the generated code would be.
+static __attribute__((always_inline)) inline uintptr_t below(void){uintptr_t x;__asm__("mov %%rsp,%0":"=r"(x));return ((x-32768)&~(uintptr_t)15)+8;}
+static void land(void){longjmp(landing,1);}
+#define CATCHES(record,...) (setjmp(landing)?1:((record).resume=(uintptr_t)land,(record).rsp=below(),ak_try(&(record)),(void)(__VA_ARGS__),ak_catcher=(record).outer,0))
+// Every register that a C caller keeps comes back: 1 when all have their values.
+__attribute__((used)) Catch registers_record;
+__asm__(".text\nregisters_kept:\n push %rbx\n push %rbp\n push %r12\n push %r13\n push %r14\n push %r15\n sub $8,%rsp\n"
+ " mov $1,%ebx\n mov $2,%ebp\n mov $3,%r12d\n mov $4,%r13d\n mov $5,%r14d\n mov $6,%r15d\n"
+ " mov $registers_record,%edi\n movq $1f,8(%rdi)\n mov %rsp,16(%rdi)\n call ak_try\n"
+ " xor %ebx,%ebx\n xor %ebp,%ebp\n xor %r12d,%r12d\n xor %r13d,%r13d\n xor %r14d,%r14d\n xor %r15d,%r15d\n push %rax\n push %rax\n call ak_index\n"
+ "1: xor %eax,%eax\n cmp $1,%rbx\n jne 2f\n cmp $2,%rbp\n jne 2f\n cmp $3,%r12\n jne 2f\n cmp $4,%r13\n jne 2f\n cmp $5,%r14\n jne 2f\n cmp $6,%r15\n jne 2f\n inc %eax\n"
+ "2: add $8,%rsp\n pop %r15\n pop %r14\n pop %r13\n pop %r12\n pop %rbp\n pop %rbx\n ret\n");
+int registers_kept(void);
+static uint64_t bad_number(uint64_t x){(void)x;return ak_intop(1,0,3);}
+static uint64_t nested_number(uint64_t x){return ak_flux(bad_number,x,bits(1),4,1);}
+static uint64_t bad_callback(void){return ak_intop(1,0,3);} // the arguments are on the stack
+static uint64_t bad_order(void){return ak_string(0,0,1)?(ak_throw((uintptr_t)"order"),0):0;}
+static uint64_t bad_underflow(uint64_t x){
+ (void)x;
+ volatile double tiny=1e-300;tiny=tiny*tiny; // seen by the sample, and cleared by the method inside it
+ return ak_solver(bad_number,bits(1),bits(1e-9),9,0,0);
+}
+static Catch inner;
+static int lost_seen;
+static uint64_t catches_inside(uint64_t x){
+ jmp_buf outer;memcpy(outer,landing,sizeof outer);
+ volatile uint64_t value=x;
+ assert(CATCHES(inner,bad_underflow(value)));
+ lost_seen=sample_scope && sample_scope->protected && ak_lost;
+ feclearexcept(FE_UNDERFLOW);
+ memcpy(landing,outer,sizeof outer);
+ return ak_publish(bits(d(value)-2),0);
+}
+
 int main(void){
  double sec=d(ak_solver(solver_poly,bits(0),bits(2),100,2,bits(1e-12)));
  assert(fabs(sec-sqrt(2))<1e-12 && fabs(sec*sec-2)<1e-12 && !flux_depth);
@@ -372,9 +410,9 @@ int main(void){
   a=NEW_LIVE();a->v[0]=live_roots[0]*(i>0);live_roots[0]=(uintptr_t)a;
   if(!i)COLLECT();else ak_gc_point((uintptr_t)live_roots);
  }
- COLLECT();assert(gc_count==200000 && gc_live_kept==200000);
+ COLLECT();assert(gc_count==200000 && gc_survivors==200000);
  live_roots[0]=0;
- COLLECT();assert(!gc_count && !live_bytes && !gc_live_kept);
+ COLLECT();assert(!gc_count && !live_bytes && !gc_survivors);
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS LIVE365 long list without recursion");
  // Objects of a CLASS. The marks end at a multiple of 8, and the last byte of
@@ -442,11 +480,171 @@ int main(void){
  gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
  puts("PASS ARR377 shapes marks and release before allocation");
  }
+ // A List: growth, the items seen by the collector and the bytes of each list.
+ {
+ static uint64_t frame[4];
+ const uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+4);
+ uint64_t l=frame[0]=ak_list_new(LIST_STR,low);
+ for(int i=0;i<1000;i++){char text[8];snprintf(text,sizeof text,"%d",999-i);ak_list_add(l,str_copy(text,strlen(text)),low);}
+ COLLECT_FROM(low);assert(gc_count==1001 && ak_list_len(l)==1000);
+ ak_list_sort(l,0,0);
+ const List*x=(const List*)(uintptr_t)l;
+ for(size_t i=1;i<1000;i++)assert(strcmp((char*)(uintptr_t)x->items[i-1],(char*)(uintptr_t)x->items[i])<0);
+ const uint64_t c=frame[1]=ak_list_copy(l,low);
+ assert(array_bytes==2*sizeof(List)+8*(x->cap+1000));
+ ak_list_insert(c,0,ak_list_remove(l,999),low);
+ ak_list_insert(c,1001,ak_list_remove(l,0),low);
+ assert(ak_list_len(c)==1002 && ak_list_find(c,((List*)(uintptr_t)c)->items[1001])==1);
+ ak_list_clear(l);ak_list_clear(l);
+ COLLECT_FROM(low);assert(gc_count==1002 && array_bytes==2*sizeof(List)+8*((List*)(uintptr_t)c)->cap);
+ frame[1]=0;
+ COLLECT_FROM(low);assert(gc_count==1 && array_bytes==sizeof(List));
+ // Numbers are not references, even when they look like one.
+ l=frame[0]=ak_list_new(0,low);
+ ak_list_add(l,str_copy("number",6),low);
+ COLLECT_FROM(low);assert(gc_count==1);
+ for(uint64_t i=0;i<9;i++)ak_list_add(l,-i*7%5,low);
+ ak_list_remove(l,0);
+ ak_list_sort(l,0,0);
+ for(size_t i=1;i<9;i++)assert((int64_t)((List*)(uintptr_t)l)->items[i-1]<=(int64_t)((List*)(uintptr_t)l)->items[i]);
+ frame[0]=0;
+ // Growing near the limit first releases what nobody uses.
+ for(int i=0;i<3;i++){
+  l=frame[0]=ak_list_new(0,low);
+  while(ak_list_len(l)<ARRAY_LIMIT/8/3*2)ak_list_add(l,1,low);
+ }
+ frame[0]=0;
+ gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
+ puts("PASS GEN542 list items order and bytes");
+ }
+ // A Map: the hash, the entries seen by the collector and the bytes of each map.
+ {
+ // The same function in CPython with PYTHONHASHSEED=0: hash(b"a") and so on.
+ static const struct { const char*text; uint64_t hash; } known[]={{"a",0x407448d2b89b1813},{"abcdefg",0x6db12aae9070f506},{"abcdefgh",0x3f7b849c0b8e35ea},{"abcdefghi",0xf89b34a3d11eb6e5},{"ação 😀 e mais texto",0xc9af77a5f1fc0f05}};
+ for(size_t i=0;i<5;i++)assert(sip_hash((const uint64_t[2]){0},known[i].text,strlen(known[i].text))==known[i].hash);
+ static uint64_t frame[8];
+ const uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+8);
+ // Key and value are references only here.
+ const uint64_t m=frame[0]=ak_map_new(LIST_STR,LIST_STR,low);
+ for(int i=0;i<1000;i++){
+  char text[8];snprintf(text,sizeof text,"k%d",i);frame[1]=str_copy(text,strlen(text));
+  text[0]='v';ak_map_put(m,frame[1],str_copy(text,strlen(text)),low);
+ }
+ frame[1]=0;
+ COLLECT_FROM(low);assert(gc_count==2001 && ak_map_len(m)==1000);
+ const Map*x=(const Map*)(uintptr_t)m;
+ assert(array_bytes==sizeof(Map)+MAP_BYTES*1024 && x->cap==1024);
+ // What was removed is released, and the copy has no place for it.
+ for(int i=0;i<990;i++){char text[8];snprintf(text,sizeof text,"k%d",i);assert(!strcmp(str(ak_map_remove(m,(uintptr_t)text))+1,text+1));}
+ COLLECT_FROM(low);assert(gc_count==21);
+ const uint64_t c=frame[1]=ak_map_copy(m,low);
+ assert(((const Map*)(uintptr_t)c)->cap==16 && ak_map_len(c)==10 && ak_map_has(c,(uintptr_t)"k990") && !ak_map_has(c,(uintptr_t)"k989"));
+ const uint64_t keys=frame[2]=ak_map_keys(m,low);
+ assert(ak_list_len(keys)==10 && !strcmp(str(((List*)(uintptr_t)keys)->items[9]),"k999"));
+ frame[3]=m;frame[4]=frame[5]=0;
+ for(int i=990;i<1000;i++){char text[8];snprintf(text,sizeof text,"k%d",i);assert(ak_map_each(frame+3) && !strcmp(str(frame[6]),text));}
+ assert(!ak_map_each(frame+3) && !ak_map_each(frame+3));
+ frame[3]=frame[4]=frame[5]=frame[6]=0;
+ ak_map_clear(m);ak_map_clear(m);
+ COLLECT_FROM(low);assert(gc_count==23 && array_bytes==2*sizeof(Map)+MAP_BYTES*16+sizeof(List)+8*((List*)(uintptr_t)keys)->cap);
+ frame[1]=0;
+ COLLECT_FROM(low);assert(gc_count==12); // the keys, still in the List
+ frame[2]=0;
+ COLLECT_FROM(low);assert(gc_count==1 && array_bytes==sizeof(Map));
+ // Only the key, only the value, and none.
+ for(int i=0;i<4;i++){
+  const uint64_t n=frame[0]=ak_map_new(i&1?LIST_STR:0,i&2?LIST_STR:0,low);
+  frame[1]=str_copy("key",3);ak_map_put(n,frame[1],str_copy("value",5),low);frame[1]=0;
+  COLLECT_FROM(low);assert(gc_count==1u+(i&1)+(i>>1));
+ }
+ // Removing as much as it inserts keeps the size. The order is that of insertion.
+ const uint64_t q=frame[0]=ak_map_new(0,0,low);
+ for(uint64_t i=0;i<100000;i++){ak_map_put(q,i,i*3,low);if(i>=20)assert(ak_map_remove(q,i-20)==(i-20)*3);}
+ assert(ak_map_len(q)==20 && ((Map*)(uintptr_t)q)->cap==32);
+ // Growing near the limit first releases what nobody uses.
+ const uint64_t limit=ak_memory_limit;
+ ak_memory_limit=1<<20;
+ for(int i=0;i<9;i++){
+  const uint64_t n=frame[0]=ak_map_new(0,0,low);
+  for(uint64_t k=0;((Map*)(uintptr_t)n)->cap<=ARRAY_LIMIT/MAP_BYTES/4;k++)ak_map_put(n,k,1,low);
+ }
+ frame[0]=0;
+ for(size_t i=0;i<=ARRAY_LIMIT/sizeof(Map);i++)ak_map_new(0,0,low);
+ ak_memory_limit=limit;
+ gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
+ puts("PASS GEN558 map hash entries order and bytes");
+ }
+ // An error that TRY catches gives back what the interrupted functions had.
+ {
+ static uint64_t frame[2];
+ const uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+2);
+ Catch c,outer;
+ uint64_t error[3];
+ ak_line=77;
+ assert(!CATCHES(c,ak_intop(4,2,3)) && !ak_catcher);
+ assert(CATCHES(c,ak_intop(4,0,3)) && !ak_catcher);
+ ak_caught(error);
+ assert(!strcmp(str(error[0]),"divisao Int por zero") && error[1]==77 && !strcmp(str(error[2]),"R009"));
+ assert(CATCHES(c,ak_live_null("$VR_X")));
+ ak_caught(error);frame[0]=error[0];
+ COLLECT_FROM(low);
+ assert(!strcmp(str(frame[0]),"acesso a campo de LIVE STRUCT NULL: $VR_X") && str(error[2])[0]=='R');
+ frame[0]=0;
+ assert(CATCHES(c,ak_throw((uintptr_t)"texto")));
+ ak_caught(error);assert(!strcmp(str(error[0]),"texto") && !*str(error[2]));
+ assert(registers_kept() && !ak_catcher);
+ // Input that is not a whole character.
+ {
+ char*const inputs[]={"\xff","\xe2\x82",""},*const messages[]={"UTF-8 invalido em Scn Char","UTF-8 truncado em Scn Char","EOF em Scn Char"};
+ FILE*const terminal=stdin;
+ for(int i=0;i<3;i++){
+  char empty[1];
+  stdin=*inputs[i]?fmemopen(inputs[i],strlen(inputs[i]),"r"):fmemopen(empty,1,"w+");
+  assert(stdin && CATCHES(c,ak_char_input()));
+  ak_caught(error);assert(!strcmp(str(error[0]),messages[i]) && str(error[2])[0]=='R');
+  fclose(stdin);
+ }
+ stdin=terminal;
+ }
+ // The one outside stays.
+ assert(!CATCHES(outer,({assert(CATCHES(c,ak_index()));assert(ak_catcher==&outer);})));
+ // Numerical methods, one inside the other.
+ const size_t matrices=mat_bytes;
+ assert(CATCHES(c,ak_solver(bad_number,bits(1),bits(1e-9),9,0,0)) && !flux_depth && !sample_scope);
+ assert(CATCHES(c,ak_solver(nested_number,bits(3),bits(1e-9),9,0,0)) && !flux_depth && !flux_mark[1]);
+ frame[0]=mh(mat_new(1,1));ms(mat(frame[0]),0,0,1);
+ assert(CATCHES(c,ak_newtonsystem(bad_number,frame[0],bits(1e-9),9)) && !flux_depth && !system_frames[0] && !system_inputs[0]);
+ COLLECT_FROM(low);assert(mat_bytes==matrices+sizeof(Mat)+8);
+ // The underflow of a sample is still known after an inner method failed.
+ assert(d(ak_solver(catches_inside,bits(3),bits(1e-9),50,0,0))==2 && lost_seen);
+ // Libraries: borrowed memory, and the list that was being sorted.
+ // The first argument has the highest address, as in the native stack.
+ uint64_t a[4]={50,bits(1e-9),frame[0],(uintptr_t)bad_callback};
+ assert(CATCHES(c,opt_min(a+3)) && !borrowed);
+ assert(CATCHES(c,opt_descent(a+3)) && !borrowed);
+ uint64_t o[6]={50,bits(1e-6),bits(1),frame[0],0,(uintptr_t)bad_callback};
+ assert(CATCHES(c,ode_adaptive(o+5)) && !borrowed);
+ frame[1]=ak_list_new(0,low);
+ for(int i=0;i<9;i++)ak_list_add(frame[1],9-i,low);
+ double*kept=borrow(8); // of a library that called the function with the TRY
+ lib_tracked=lib_mark=1; // of that library too
+ assert(CATCHES(c,ak_list_sort(frame[1],(uintptr_t)bad_order,0)) && borrowed->data==kept);
+ assert(lib_tracked==1 && lib_mark==1);
+ lib_tracked=lib_mark=0;
+ assert(ak_list_len(frame[1])==9 && ((List*)(uintptr_t)frame[1])->items[0]==9);
+ double*second=borrow(8);
+ give_back(kept);give_back(second);assert(!borrowed); // in any order
+ frame[0]=frame[1]=0;
+ gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
+ puts("PASS GEN551 errors caught by TRY");
+ }
  // When a collection is asked for. The groups are only counted here.
  {
  const size_t limit=ak_memory_limit;
- #define ASKS(...) (gc_debt=gc_new=ak_gc_pending=gc_kept=str_bytes=mat_bytes=live_bytes=array_bytes=object_bytes=adv_count=gc_survived=0,(__VA_ARGS__),gc_pace(),ak_gc_pending)
- #define gc_survived gc_live_kept
+ #define ASKS(...) (gc_debt=gc_new=ak_gc_pending=gc_kept=str_bytes=mat_bytes=live_bytes=array_bytes=object_bytes=adv_count=gc_survivors=0,(__VA_ARGS__),gc_pace(),ak_gc_pending)
  const size_t big=1024*MIB;
  ak_memory_limit=big;
  // At least 1 MiB, and half of what survived.
@@ -464,15 +662,15 @@ int main(void){
  assert(ASKS(gc_kept=4*big,object_bytes=4*big-40*MIB,gc_debt=10*MIB) && !ASKS(gc_kept=4*big,object_bytes=4*big-40*MIB,gc_debt=10*MIB-1));
  // As many allocations as survivors, but fewer near the limit of numbers.
  assert(!ASKS(gc_new=255) && ASKS(gc_new=256));
- assert(!ASKS(gc_survived=100000,gc_new=99999) && ASKS(gc_survived=100000,gc_new=100000));
- assert(ASKS(gc_survived=100000,adv_count=ADV_MAX-1000,gc_new=500) && !ASKS(gc_survived=100000,adv_count=ADV_MAX-1000,gc_new=499));
+ assert(!ASKS(gc_survivors=100000,gc_new=99999) && ASKS(gc_survivors=100000,gc_new=100000));
+ assert(ASKS(gc_survivors=100000,adv_count=ADV_MAX-1000,gc_new=500) && !ASKS(gc_survivors=100000,adv_count=ADV_MAX-1000,gc_new=499));
  // One text has up to 1 GiB, and all of them the limit of the group.
  ak_memory_limit=4*big;
  assert(STR_LIMIT==big && MAT_LIMIT==4*big && LIVE_LIMIT==4*big && ARRAY_LIMIT==4*big && OBJECT_LIMIT==16*big);
  (void)ASKS(str_bytes=big-5);
  str_alloc(10);
  (void)ASKS(0);
- gc_survived=0;ak_gc_pending=0;str_bytes=10;ak_memory_limit=limit;
+ gc_survivors=0;ak_gc_pending=0;str_bytes=10;ak_memory_limit=limit;
  // What survives a collection is what the next one waits for.
  static uint64_t frame[1];
  const uintptr_t low=(uintptr_t)frame;
@@ -480,8 +678,10 @@ int main(void){
  COLLECT_FROM(low);assert(!gc_count && !gc_kept);
  frame[0]=(uintptr_t)str_alloc(5000);
  COLLECT_FROM(low);assert(gc_count==1 && gc_kept==5000);
+ object_bytes+=7000; // The bytes of the libraries count too.
+ COLLECT_FROM(low);assert(gc_count==1 && gc_kept==12000);
+ object_bytes-=7000;
  #undef ASKS
- #undef gc_survived
  gc_finish();assert(!gc_bytes && gc_allocated==gc_freed);
  puts("PASS GEN537 when a collection is asked for");
  }

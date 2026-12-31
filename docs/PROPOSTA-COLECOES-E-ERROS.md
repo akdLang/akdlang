@@ -1,6 +1,6 @@
 # Proposta: coleções e tratamento de erros
 
-**Para decisão do responsável. Nada desta página está implementado.** As duas mudanças criam palavras e sintaxe, por isso o contrato vem antes do código. A terceira prioridade, a memória, já tem os [limites configuráveis](pt-BR/limitations.md).
+**Aprovada pelo responsável em 2026-12-30, com as quatro recomendações.** As etapas 1 e 3 estão no [contrato das coleções](COLECOES.md) e a etapa 2 no [contrato dos erros](ERROS.md); as demais ainda não foram implementadas. As duas mudanças criam palavras e sintaxe, por isso o contrato vem antes do código. A terceira prioridade, a memória, já tem os [limites configuráveis](pt-BR/limitations.md).
 
 ## 1. Coleções
 

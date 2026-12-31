@@ -271,3 +271,35 @@ PASS: VIRTUAL definition by the class of the variable
 PASS: VIRTUAL signature of abstract and replaced methods
 PASS: VIRTUAL version of the object in native debug preview
 PASS akdLang abstract class
+PASS: LIST valid
+PASS: LIST without type
+PASS: LIST item type
+PASS: LIST printed
+PASS: LIST unknown method
+PASS: LIST extra index
+PASS: LIST sort without function
+PASS: LIST value
+PASS: LIST symbols and native debug preview
+PASS: TRY valid
+PASS: TRY without CATCH
+PASS: TRY CATCH alone
+PASS: TRY FINALLY
+PASS: TRY THROW type
+PASS: TRY CATCH field
+PASS: TRY delimiter
+PASS: TRY symbols and native debug stop at CATCH
+PASS akdLang try
+PASS: MAP valid
+PASS: MAP without types
+PASS: MAP key type
+PASS: MAP value type
+PASS: MAP printed
+PASS: MAP unknown method
+PASS: MAP extra index
+PASS: MAP item by REF
+PASS: MAP key value
+PASS: FOREACH type
+PASS: FOREACH without type
+PASS: FOREACH delimiter
+PASS: MAP and FOREACH symbols and native debug preview
+PASS akdLang foreach

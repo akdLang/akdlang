@@ -4,7 +4,7 @@
 
 O inglês é a referência. O manual do usuário, as referências da API e dos diagnósticos e os contratos detalhados das bibliotecas estão disponíveis nos sete idiomas. As traduções passaram por revisão com auxílio de IA, sem homologação por revisores humanos nativos. Ainda não há exemplos resolvidos individuais para todas as funções; os registros históricos de desenvolvimento são separados.
 
-**Academic Knowledge Development Language (SE)** para Linux x86-64. A versão atual do código-fonte é `1.0.0-alpha.2`; o projeto está em testes beta após o congelamento de funcionalidades, e ainda não foi publicado um pacote beta. Use o comando `akdlang` e os arquivos-fonte `.akdl` nesta revisão. O inglês é o idioma de referência do manual do usuário. Os [registros técnicos](../README.md) estão principalmente em português.
+**Academic Knowledge Development Language (SE)** para Linux x86-64. A versão atual do código-fonte é `1.0.0-alpha.2`; o projeto está na fase alpha: funcionalidades aprovadas da linguagem ainda entram antes da beta. Use o comando `akdlang` e os arquivos-fonte `.akdl` nesta revisão. O inglês é o idioma de referência do manual do usuário. Os [registros técnicos](../README.md) estão principalmente em português.
 
 ## Comece a programar
 

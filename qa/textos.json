@@ -969,6 +969,36 @@
    "de-DE": "Ausführen und Kompilieren erfordern einen vertrauenswürdigen Arbeitsbereich.",
    "ja-JP": "実行とビルドには信頼されたワークスペースが必要です。",
    "zh-CN": "运行和编译需要受信任的工作区。"
+  },
+  "Escreva List<Tipo>, com um tipo de item aceito. Leia ou troque um item por vez; REF aceita a lista, nao o item. Fcc_SORT de objetos, ENUM e Bool recebe o nome de uma funcao Int(Tipo, Tipo).": {
+   "id": "E098",
+   "en-US": "Write List<Type>, with an accepted item type. Read or replace one item at a time; REF accepts the list, not the item. Fcc_SORT of objects, ENUM and Bool takes the name of an Int(Type, Type) function.",
+   "pt-BR": "Escreva List<Tipo>, com um tipo de item aceito. Leia ou troque um item por vez; REF aceita a lista, não o item. Fcc_SORT de objetos, ENUM e Bool recebe o nome de uma função Int(Tipo, Tipo).",
+   "es-ES": "Escriba List<Tipo>, con un tipo de elemento aceptado. Lea o cambie un elemento cada vez; REF acepta la lista, no el elemento. Fcc_SORT de objetos, ENUM y Bool recibe el nombre de una función Int(Tipo, Tipo).",
+   "fr-FR": "Écrivez List<Type>, avec un type d’élément accepté. Lisez ou remplacez un élément à la fois ; REF accepte la liste, pas l’élément. Fcc_SORT d’objets, d’ENUM et de Bool reçoit le nom d’une fonction Int(Type, Type).",
+   "de-DE": "Schreiben Sie List<Typ> mit einem zulässigen Elementtyp. Lesen oder ersetzen Sie jeweils ein Element; REF akzeptiert die Liste, nicht das Element. Fcc_SORT für Objekte, ENUM und Bool erhält den Namen einer Funktion Int(Typ, Typ).",
+   "ja-JP": "使用できる要素の型を指定して List<型> と書いてください。要素の読み書きは 1 つずつ行います。REF はリストを受け付けますが、要素は受け付けません。オブジェクト、ENUM、Bool の Fcc_SORT には関数 Int(型, 型) の名前を渡します。",
+   "zh-CN": "请写成 List<类型>，并使用可接受的元素类型。每次读取或替换一个元素；REF 接受列表，但不接受元素。对象、ENUM 和 Bool 的 Fcc_SORT 需要传入函数 Int(类型, 类型) 的名称。"
+  },
+  "Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro.": {
+   "id": "E099",
+   "en-US": "Close TRY with ::ETRY and then write CATCH Error $VR_NAME :: ... ::ECATCH. Use THROW with a Str text to create an error.",
+   "pt-BR": "Feche TRY com ::ETRY e escreva depois CATCH Error $VR_NOME :: ... ::ECATCH. Use THROW com um texto Str para criar um erro.",
+   "es-ES": "Cierre TRY con ::ETRY y escriba después CATCH Error $VR_NOMBRE :: ... ::ECATCH. Use THROW con un texto Str para crear un error.",
+   "fr-FR": "Fermez TRY avec ::ETRY, puis écrivez CATCH Error $VR_NOM :: ... ::ECATCH. Utilisez THROW avec un texte Str pour créer une erreur.",
+   "de-DE": "Schließen Sie TRY mit ::ETRY und schreiben Sie danach CATCH Error $VR_NAME :: ... ::ECATCH. Mit THROW und einem Str-Text erzeugen Sie einen Fehler.",
+   "ja-JP": "TRY を ::ETRY で閉じ、続けて CATCH Error $VR_NAME :: ... ::ECATCH と書いてください。エラーを作成するには Str のテキストを付けて THROW を使います。",
+   "zh-CN": "请用 ::ETRY 结束 TRY，然后编写 CATCH Error $VR_NAME :: ... ::ECATCH。使用 THROW 和 Str 文本创建错误。"
+  },
+  "Escreva Map<Chave, Valor>, com chave Str, Int, Char, Byte, Bool ou ENUM, e percorra List ou Map com FOREACH Tipo $VR_NOME IN colecao :: ... ::EFOREACH. Num Map, FOREACH da as chaves. REF aceita o mapa, nao o item.": {
+   "id": "E100",
+   "en-US": "Write Map<Key, Value>, with a Str, Int, Char, Byte, Bool or ENUM key, and go through a List or Map with FOREACH Type $VR_NAME IN collection :: ... ::EFOREACH. In a Map, FOREACH gives the keys. REF accepts the map, not the item.",
+   "pt-BR": "Escreva Map<Chave, Valor>, com chave Str, Int, Char, Byte, Bool ou ENUM, e percorra List ou Map com FOREACH Tipo $VR_NOME IN coleção :: ... ::EFOREACH. Num Map, FOREACH dá as chaves. REF aceita o mapa, não o item.",
+   "es-ES": "Escriba Map<Clave, Valor>, con una clave Str, Int, Char, Byte, Bool o ENUM, y recorra List o Map con FOREACH Tipo $VR_NOMBRE IN colección :: ... ::EFOREACH. En un Map, FOREACH da las claves. REF acepta el mapa, no el elemento.",
+   "fr-FR": "Écrivez Map<Clé, Valeur>, avec une clé Str, Int, Char, Byte, Bool ou ENUM, et parcourez List ou Map avec FOREACH Type $VR_NOM IN collection :: ... ::EFOREACH. Pour une Map, FOREACH donne les clés. REF accepte la map, pas l’élément.",
+   "de-DE": "Schreiben Sie Map<Schlüssel, Wert> mit einem Schlüssel vom Typ Str, Int, Char, Byte, Bool oder ENUM und durchlaufen Sie List oder Map mit FOREACH Typ $VR_NAME IN Sammlung :: ... ::EFOREACH. Bei einer Map liefert FOREACH die Schlüssel. REF akzeptiert die Map, nicht das Element.",
+   "ja-JP": "キーに Str、Int、Char、Byte、Bool、ENUM のいずれかを指定して Map<キー, 値> と書き、List や Map は FOREACH 型 $VR_NAME IN コレクション :: ... ::EFOREACH で順に処理してください。Map では FOREACH はキーを返します。REF はマップを受け付けますが、要素は受け付けません。",
+   "zh-CN": "请写成 Map<键, 值>，键的类型为 Str、Int、Char、Byte、Bool 或 ENUM，并使用 FOREACH 类型 $VR_NAME IN 集合 :: ... ::EFOREACH 遍历 List 或 Map。对于 Map，FOREACH 给出键。REF 接受映射，不接受元素。"
   }
  },
  "functions": {

@@ -461,5 +461,23 @@ for i, (header, line, message, arguments) in enumerate(POLYMORPHISM):
 check('exemplo de polimorfismo nos 7 idiomas', same(ROOT/'examples/oop/polimorfismo.akdl')[1], (1, 1))
 check('exemplo de polimorfismo', compiler('exec', ROOT/'examples/oop/polimorfismo.akdl')[:2], (0, 'retangulo: 6\nquadrado, um retangulo: 16\nforma: 3.1415926535897931\n7.1415926535897931\n'))
 group('erros de polimorfismo')
+
+# What CATCH receives is in the language of the user, with the same code in all.
+# The text of THROW stays as written, even when it is also a message.
+p = write('programas/captura.akdl', main(''' Int $VR_Z=0; Str $VR_S;
+ TRY :: $VR_Z=1/$VR_Z; ::ETRY CATCH Error $VR_E :: Psh >> $VR_E.$VR_MESSAGE >> "|" >> $VR_E.$VR_CODE \\L; ::ECATCH
+ TRY :: THROW "divisao Int por zero"; ::ETRY CATCH Error $VR_E :: Psh >> $VR_E.$VR_MESSAGE >> "|" >> $VR_E.$VR_CODE \\L; ::ECATCH
+ THROW "divisao Int por zero";'''))
+for code in LANGUAGES:
+    rc, out, err = compiler('--lang', code, 'exec', p)
+    check(f'erro capturado em {code}', (rc, out, err.split('\n')[0]), (2, f"{TEXTS[code][IDS['R', 'divisao Int por zero']]}|{IDS['R', 'divisao Int por zero']}\ndivisao Int por zero|\n", 'akdLang runtime: divisao Int por zero'))
+group('erros capturados por TRY')
+
+# The key keeps its text in every language.
+p = write('programas/mapa.akdl', main(' Map<Str, Int> $VR_M; Psh >> $VR_M["ação"];'))
+for code in LANGUAGES:
+    rc, out, err = compiler('--lang', code, 'exec', p)
+    check(f'chave ausente em {code}', (rc, out, err.split('\n')[0]), (2, '', 'akdLang runtime: '+TEXTS[code][IDS['R', 'chave ausente em Map: %.255s']].replace('%.255s', 'ação')))
+group('chave ausente em Map')
 print(f'{checks - failures}/{checks} verificacoes de idiomas e comando')
 sys.exit(failures != 0)
