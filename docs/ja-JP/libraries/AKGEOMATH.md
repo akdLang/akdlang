@@ -84,3 +84,751 @@
 | `Fcc_QUATMUL(Vector P, Vector Q)` | Vector | 四元数の積:先に Q、次に P |
 | `Fcc_QUATROTATE(Vector Quaternion, Vector Ponto)` | Vector | 点を回転する |
 <!-- fim -->
+
+## 計算例
+
+すべての入力値は有限でなければなりません。同じ計算では長さの単位を統一し、面積と体積はそれぞれその二乗および三乗の単位で表します。出力は小数点以下6桁で表示され、有限でない結果はエラーになります。
+
+### Fcc_DEG2RAD
+
+$$
+\begin{gathered}
+\theta_{rad}=\theta_{deg}\frac{\pi}{180}\\
+180\frac{\pi}{180}=\pi
+\end{gathered}
+$$
+
+- **定義域と単位:** 度をラジアンに変換します。任意の有限な角度を指定できます。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_DEG2RAD(180), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.141593
+```
+
+### Fcc_RAD2DEG
+
+$$
+\begin{gathered}
+\theta_{deg}=\theta_{rad}\frac{180}{\pi}\\
+\pi\frac{180}{\pi}=180
+\end{gathered}
+$$
+
+- **定義域と単位:** ラジアンを度に変換します。任意の有限な角度を指定できます。プログラムでは円周率の Double 型の近似値を使用します。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_RAD2DEG(3.141592653589793), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+180.000000
+```
+
+### Fcc_WRAPANGLE
+
+$$
+\begin{gathered}
+\theta'=\theta-2\pi\left\lfloor\frac{\theta+\pi}{2\pi}\right\rfloor\\
+4-2\pi\approx-2.283185
+\end{gathered}
+$$
+
+- **定義域と単位:** −π 以上 π 未満の区間にある等価な角度をラジアンで返します。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_WRAPANGLE(4), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+-2.283185
+```
+
+### Fcc_CIRCLEAREA
+
+$$
+\begin{gathered}
+A=\pi r^2\\
+A=\pi(2)^2=4\pi
+\end{gathered}
+$$
+
+- **定義域と単位:** 半径 r ≥ 0。円の面積です。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CIRCLEAREA(2), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+12.566371
+```
+
+### Fcc_CIRCLELENGTH
+
+$$
+\begin{gathered}
+L=2\pi r\\
+L=2\pi(2)=4\pi
+\end{gathered}
+$$
+
+- **定義域と単位:** 半径 r ≥ 0。円周の長さです。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CIRCLELENGTH(2), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+12.566371
+```
+
+### Fcc_SECTORAREA
+
+$$
+\begin{gathered}
+A=\frac{r^2\theta}{2}\\
+A=\frac{2^2\cdot1}{2}=2
+\end{gathered}
+$$
+
+- **定義域と単位:** 半径 r ≥ 0、角度 θ はラジアンで 0 以上 2π 以下です。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SECTORAREA(2, 1), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000
+```
+
+### Fcc_ELLIPSEAREA
+
+$$
+\begin{gathered}
+A=\pi ab\\
+A=\pi\cdot2\cdot3=6\pi
+\end{gathered}
+$$
+
+- **定義域と単位:** 半軸の長さ a、b ≥ 0。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ELLIPSEAREA(2, 3), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+18.849556
+```
+
+### Fcc_TRAPAREA
+
+$$
+\begin{gathered}
+A=\frac{(a+b)h}{2}\\
+A=\frac{(5+3)4}{2}=16
+\end{gathered}
+$$
+
+- **定義域と単位:** 平行な二つの底辺 a、b と垂直な高さ h はすべて非負です。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TRAPAREA(5, 3, 4), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+16.000000
+```
+
+### Fcc_HERON
+
+$$
+\begin{gathered}
+s=\frac{a+b+c}{2},\quad A=\sqrt{s(s-a)(s-b)(s-c)}\\
+s=6,\quad A=\sqrt{6\cdot3\cdot2\cdot1}=6
+\end{gathered}
+$$
+
+- **定義域と単位:** 辺 a、b、c は非負で三角不等式を満たす必要があります（等号も可）。実装ではヘロンの公式をカハンの形に変形して評価します。退化した三角形の面積は 0 です。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_HERON(3, 4, 5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+6.000000
+```
+
+### Fcc_SPHEREAREA
+
+$$
+\begin{gathered}
+A=4\pi r^2\\
+A=4\pi\cdot2^2=16\pi
+\end{gathered}
+$$
+
+- **定義域と単位:** 半径 r ≥ 0。球の表面積です。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SPHEREAREA(2), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+50.265482
+```
+
+### Fcc_SPHEREVOLUME
+
+$$
+\begin{gathered}
+V=\frac{4\pi r^3}{3}\\
+V=\frac{4\pi\cdot2^3}{3}=\frac{32\pi}{3}
+\end{gathered}
+$$
+
+- **定義域と単位:** 半径 r ≥ 0。球の体積です。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SPHEREVOLUME(2), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+33.510322
+```
+
+### Fcc_CYLINDERAREA
+
+$$
+\begin{gathered}
+A=2\pi r(r+h)\\
+A=2\pi\cdot2(2+3)=20\pi
+\end{gathered}
+$$
+
+- **定義域と単位:** 半径 r、高さ h ≥ 0。上下の円形の底面を含みます。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CYLINDERAREA(2, 3), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+62.831853
+```
+
+### Fcc_CYLINDERVOLUME
+
+$$
+\begin{gathered}
+V=\pi r^2h\\
+V=\pi\cdot2^2\cdot3=12\pi
+\end{gathered}
+$$
+
+- **定義域と単位:** 半径 r、高さ h ≥ 0。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CYLINDERVOLUME(2, 3), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+37.699112
+```
+
+### Fcc_CONEAREA
+
+$$
+\begin{gathered}
+A=\pi r(r+\sqrt{r^2+h^2})\\
+A=3\pi(3+5)=24\pi
+\end{gathered}
+$$
+
+- **定義域と単位:** 半径 r、垂直な高さ h ≥ 0。底面を含む全表面積です。母線の長さは √(r²+h²) です。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CONEAREA(3, 4), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+75.398224
+```
+
+### Fcc_CONEVOLUME
+
+$$
+\begin{gathered}
+V=\frac{\pi r^2 h}{3}\\
+V=\frac{\pi\cdot3^2\cdot4}{3}=12\pi
+\end{gathered}
+$$
+
+- **定義域と単位:** 半径 r、垂直な高さ h ≥ 0。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_CONEVOLUME(3, 4), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+37.699112
+```
+
+### Fcc_BOXAREA
+
+$$
+\begin{gathered}
+A=2(ab+bc+ac)\\
+A=2(6+12+8)=52
+\end{gathered}
+$$
+
+- **定義域と単位:** 辺の長さ a、b、c ≥ 0 の直方体。6面すべてを含みます。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_BOXAREA(2, 3, 4), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+52.000000
+```
+
+### Fcc_BOXVOLUME
+
+$$
+\begin{gathered}
+V=abc\\
+V=2\cdot3\cdot4=24
+\end{gathered}
+$$
+
+- **定義域と単位:** 辺の長さ a、b、c ≥ 0 の直方体。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_BOXVOLUME(2, 3, 4), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+24.000000
+```
+
+### Fcc_PYRAMIDVOLUME
+
+$$
+\begin{gathered}
+V=\frac{Bh}{3}\\
+V=\frac{12\cdot5}{3}=20
+\end{gathered}
+$$
+
+- **定義域と単位:** 底面積 B、垂直な高さ h ≥ 0。B はすでに面積の単位で表されています。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_PYRAMIDVOLUME(12, 5), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+20.000000
+```
+
+### Fcc_TORUSVOLUME
+
+$$
+\begin{gathered}
+V=2\pi^2 Rr^2\\
+V=2\pi^2\cdot3\cdot1^2=6\pi^2
+\end{gathered}
+$$
+
+- **定義域と単位:** 大半径 R と管の半径 r は 0 ≤ r ≤ R を満たす必要があります。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_TORUSVOLUME(3, 1), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+59.217626
+```
+
+### Fcc_POINT2
+
+$$
+P=(x,y),\quad P(2,3)=(2,3)
+$$
+
+- **定義域と単位:** 同じ長さの単位で表した2つの直交座標を受け取り、2成分のベクトルを返す。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_POINT2(2, 3);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 3.000000
+```
+
+### Fcc_POINT3
+
+$$
+P=(x,y,z),\quad P(2,3,4)=(2,3,4)
+$$
+
+- **定義域と単位:** 同じ長さの単位で表した3つの直交座標を受け取り、3成分のベクトルを返す。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_POINT3(2, 3, 4);
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+2.000000 3.000000 4.000000
+```
+
+### Fcc_DISTANCE
+
+$$
+\begin{gathered}d(A,B)=\|B-A\|_2\\d((1,2),(4,6))=\sqrt{3^2+4^2}=5\end{gathered}
+$$
+
+- **定義域と単位:** 2点の次元は同じ（2または3）でなければならない。同一点の距離は0。戻り値は長さ。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_DISTANCE(Fcc_POINT2(1, 2), Fcc_POINT2(4, 6)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_MIDPOINT
+
+$$
+\begin{gathered}M=\frac{A+B}{2}\\M=\frac{(1,2)+(5,6)}{2}=(3,4)\end{gathered}
+$$
+
+- **定義域と単位:** 2点の次元は同じ（2または3）でなければならない。結果の座標は元の単位で表される。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_MIDPOINT(Fcc_POINT2(1, 2), Fcc_POINT2(5, 6));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000 4.000000
+```
+
+### Fcc_ANGLEBETWEEN
+
+$$
+\begin{gathered}\theta=2\operatorname{atan2}(\|\hat u-\hat v\|,\|\hat u+\hat v\|),\quad \hat u=\frac{u}{\|u\|},\quad\hat v=\frac{v}{\|v\|}\\u=(1,0),\ v=(0,1)\Rightarrow\theta=\frac{\pi}{2}\end{gathered}
+$$
+
+- **定義域と単位:** 同じ次元（2または3）の非零ベクトルを指定する。角度は0からπまでのラジアン値。式では正規化した方向を用いる。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_ANGLEBETWEEN(Fcc_POINT2(1, 0), Fcc_POINT2(0, 1)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.570796
+```
+
+### Fcc_LINEDIST
+
+$$
+\begin{gathered}d(P,AB)=\frac{\|(P-A)\times(B-A)\|}{\|B-A\|}\\P=(2,3,0),\ A=(0,0,0),\ B=(4,0,0)\Rightarrow d=3\end{gathered}
+$$
+
+- **定義域と単位:** 同じ次元（2または3）の点を指定し、AとBは異なる点とする。線分ではなく無限直線までの距離。2次元では式のz座標を0とする。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_LINEDIST(Fcc_POINT3(2, 3, 0), Fcc_POINT3(0, 0, 0), Fcc_POINT3(4, 0, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_SEGMENTDIST
+
+$$
+\begin{gathered}u=B-A,\quad t=\min(1,\max(0,\frac{(P-A)\cdot u}{u\cdot u})),\quad d=\|P-(A+tu)\|\\P=(5,3),\ A=(0,0),\ B=(1,0)\Rightarrow t=1,\ d=5\end{gathered}
+$$
+
+- **定義域と単位:** 同じ次元（2または3）の点を指定する。A=Bの場合はt=0とし、Aまでの距離を返す。射影は線分上に制限される。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_SEGMENTDIST(Fcc_POINT2(5, 3), Fcc_POINT2(0, 0), Fcc_POINT2(1, 0)), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+5.000000
+```
+
+### Fcc_PLANE
+
+$$
+\begin{gathered}u=(B-A)\times(C-A),\quad n=\frac{u}{\|u\|},\quad k=n\cdot A\\A=(0,0,2),\ B=(1,0,2),\ C=(0,1,2)\Rightarrow(n,k)=(0,0,1,2)\end{gathered}
+$$
+
+- **定義域と単位:** 同一直線上にない3つの3次元点を指定する。相対しきい値1e-14でほぼ平行な方向も拒否する。n·x=kの単位法線とオフセットを返す。オフセットの単位は長さ。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_PLANE(Fcc_POINT3(0, 0, 2), Fcc_POINT3(1, 0, 2), Fcc_POINT3(0, 1, 2));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) >> " " >> Fcc_FMTFIXED($VT_R[3], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+0.000000 0.000000 1.000000 2.000000
+```
+
+### Fcc_PLANEDIST
+
+$$
+\begin{gathered}d(P,\Pi)=\frac{|n\cdot P-k|}{\|n\|}\\n=(0,0,1),\ k=2,\ P=(1,1,5)\Rightarrow d=3\end{gathered}
+$$
+
+- **定義域と単位:** 3次元点と、非零の法線を持つ4成分の平面ベクトルを指定する。符号なしの垂直距離を返す。nとkを同じ係数で正規化しても平面は変わらない。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Psh >> Fcc_FMTFIXED(Fcc_PLANEDIST(Fcc_POINT3(1, 1, 5), Fcc_PLANE(Fcc_POINT3(0, 0, 2), Fcc_POINT3(1, 0, 2), Fcc_POINT3(0, 1, 2))), 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+3.000000
+```
+
+### Fcc_LINEPLANE
+
+$$
+\begin{gathered}u=B-A,\quad X=A+\frac{k-n\cdot A}{n\cdot u}u\\A=(1,1,0),\ B=(1,1,4),\ n=(0,0,1),\ k=2\Rightarrow X=(1,1,2)\end{gathered}
+$$
+
+- **定義域と単位:** 異なる2つの3次元点と、非零の法線を持つ平面を指定する。直線は平面と平行であってはならず、正規化した方向の内積の絶対値が1e-14以上でなければならない。無限直線と平面の交点を返す。
+
+期待される出力:
+
+```akdlang
+CALL_LIB AKGEOMATH;
+CALL_LIB AKFORMAT;
+CALL_LIB AKTRIX;
+
+Int Fcc_MAIN() ::
+    Vector $VT_R[1];
+    $VT_R = Fcc_LINEPLANE(Fcc_POINT3(1, 1, 0), Fcc_POINT3(1, 1, 4), Fcc_PLANE(Fcc_POINT3(0, 0, 2), Fcc_POINT3(1, 0, 2), Fcc_POINT3(0, 1, 2)));
+    Psh >> Fcc_FMTFIXED($VT_R[0], 6) >> " " >> Fcc_FMTFIXED($VT_R[1], 6) >> " " >> Fcc_FMTFIXED($VT_R[2], 6) \L;
+    ret 0;
+::EFcc
+```
+```output
+1.000000 1.000000 2.000000
+```
