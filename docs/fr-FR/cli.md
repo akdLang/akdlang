@@ -20,10 +20,10 @@ Utilisez `akdlang` pour les opérations courantes ; `akdlangc` demeure la point 
 | `akdlang config reset language` | Rétablit la langue de l’installation |
 | `akdlang --lang pt-BR …` | Utilise une langue uniquement pour cette commande |
 
-Pour le paquet candidat alpha.2 ou une nouvelle compilation des sources actuelles, `akdlang --version` affiche :
+Pour le paquet candidat beta.1 ou une nouvelle compilation des sources actuelles, `akdlang --version` affiche :
 
 ```text
-akdLang SE 1.0.0-alpha.2
+akdLang SE 1.0.0-beta.1
 Standard Edition
 Academic Knowledge Development Language
 Target: x86_64-linux

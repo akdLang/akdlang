@@ -4,13 +4,14 @@
 
 英语版是基准文档。用户手册、API 参考、诊断参考及各库的详细技术规范均提供七种语言版本。译文已经过人工智能辅助审校，但尚未由母语人士审核确认。并非所有函数都已有独立的详细示例；历史开发记录另行维护。
 
-**Academic Knowledge Development Language (SE)** 面向 Linux x86-64。当前源代码版本为 `1.0.0-alpha.2`；项目处于 alpha 阶段，已批准的语言功能仍会在 beta 之前加入。此版本请使用 `akdlang` 命令和 `.akdl` 源文件。[技术记录](../README.md) 目前主要以葡萄牙语编写。
+**Academic Knowledge Development Language (SE)** 面向 Linux x86-64。当前源代码版本为 `1.0.0-beta.1`；功能范围已冻结，以开展 Beta 验收测试；仅计划进行修复、测试、文档和打包工作。此版本请使用 `akdlang` 命令和 `.akdl` 源文件。[技术记录](../README.md) 目前主要以葡萄牙语编写。
 
 ## 开始编程
 
 [类与实例方法回调](objects.md)
 
 - [安装](install.md)：经过测试的候选软件包、从源代码构建及全新机器验证
+- [Beta.1 候选版本发布说明](../RELEASE-1.0.0-beta.1.zh-CN.md)
 - [Alpha.2 候选版本发布说明](../RELEASE-1.0.0-alpha.2.zh-CN.md)
 - [入门](first-steps.md)：第一个程序、函数、向量和矩阵
 - [语言参考](language.md)：类型、运算符、控制流、模块、结构和内存

@@ -4,7 +4,7 @@
 
 为 `.akdl` 文件提供语法高亮、代码片段、补全、签名帮助、悬停文档、跳转到定义、支持快速修复的实时诊断，以及带断点、单步执行和局部变量的调试功能。
 
-安装与编译器版本匹配的 VSIX（alpha.2 使用扩展版本 0.9.102）。请参阅[官方安装文档](../docs/zh-CN/install.md)。
+安装与编译器版本匹配的 VSIX（beta.1 使用扩展版本 0.9.201）。请参阅[官方安装文档](../docs/zh-CN/install.md)。
 
 需要 Linux x86-64 上的 akdLang 编译器 `akdlangc`。请安装 `akdlang` 软件包，或在 `akdlang.compilerPath` 设置中指定其路径。
 

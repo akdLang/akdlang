@@ -12,7 +12,7 @@ temporary = tempfile.TemporaryDirectory(prefix='akd-comando-')
 ROOT = kept or pathlib.Path(temporary.name)
 ROOT.mkdir(parents=True, exist_ok=True)
 failures = checks = folders = 0
-VERSION = 'akdLang SE 1.0.0-alpha.2\nStandard Edition\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n'
+VERSION = 'akdLang SE 1.0.0-beta.1\nStandard Edition\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n'
 
 
 def compiler(*words, text=b'', cwd=None, **kw):
@@ -227,7 +227,7 @@ def version_on_terminal(no_colour):
         if slave != -1:
             os.close(slave)
 
-check('versao terminal em cores', version_on_terminal(False), (0, '\x1b[1;38;5;93makdLang SE 1.0.0-alpha.2\x1b[0m\n\x1b[38;5;250mStandard Edition\x1b[0m\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n', ''))
+check('versao terminal em cores', version_on_terminal(False), (0, '\x1b[1;38;5;93makdLang SE 1.0.0-beta.1\x1b[0m\n\x1b[38;5;250mStandard Edition\x1b[0m\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n', ''))
 check('versao terminal NO_COLOR', version_on_terminal(True), (0, VERSION, ''))
 
 legacy = valid.with_suffix('.akd')

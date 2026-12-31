@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-已发布的版本是 alpha 预发布版本。项目处于 alpha 阶段，请勿用于生产环境。
+最新已发布版本为 alpha.1；beta.1 是尚未发布的验收候选版本。请勿用于生产环境。
 
 **源文件**
 
