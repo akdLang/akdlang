@@ -2,10 +2,10 @@
 
 [🇺🇸 English](../en/debugging.md) · [🇧🇷 Português (Brasil)](../pt-BR/debugging.md) · [🇪🇸 Español](../es-ES/debugging.md) · [🇫🇷 Français](../fr-FR/debugging.md) · [🇩🇪 Deutsch](../de-DE/debugging.md) · [🇯🇵 日本語](../ja-JP/debugging.md) · [🇨🇳 简体中文](../zh-CN/debugging.md)
 
-安装与编译器匹配的 VSIX；对于 alpha.2 候选版本，请根据[安装指南](install.md)将扩展和 Debian 软件包一并获取。也可以使用 `extension/empacotar.sh` 构建扩展：
+安装与编译器匹配的 VSIX；对于 beta.1 候选版本，请根据[安装指南](install.md)将扩展和 Debian 软件包一并获取。也可以使用 `extension/empacotar.sh` 构建扩展：
 
 ```bash
-code --install-extension akdlang-0.9.102.vsix
+code --install-extension akdlang-0.9.201.vsix
 ```
 
 alpha.1 的扩展（`0.9.101`）较旧。编译器升级后，请重新安装与其匹配的 VSIX，然后在 VS Code 中执行 **Developer: Reload Window**（开发人员：重新加载窗口）。

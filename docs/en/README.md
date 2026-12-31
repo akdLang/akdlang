@@ -4,13 +4,14 @@
 
 English is the canonical reference. The user manual, API and diagnostic references, and detailed library contracts are available in all seven languages. The translations have been reviewed with AI assistance, not approved by native human reviewers. Individual worked examples are not yet available for every function; the historical development records are separate.
 
-**Academic Knowledge Development Language (SE)** for Linux x86-64. The current source version is `1.0.0-alpha.2`; the project is in the alpha phase: approved language features still arrive before the beta. Use the `akdlang` command and `.akdl` source files for this revision. English is the reference language for the user manual. [Technical records](../README.md) are mostly in Portuguese.
+**Academic Knowledge Development Language (SE)** for Linux x86-64. The current source version is `1.0.0-beta.1`; the feature set is frozen for beta acceptance testing; only fixes, tests, documentation and packaging are planned. Use the `akdlang` command and `.akdl` source files for this revision. English is the reference language for the user manual. [Technical records](../README.md) are mostly in Portuguese.
 
 ## Start programming
 
 [Classes and instance callbacks](objects.md)
 
 - [Installation](install.md): tested candidate package, source build and clean-machine verification
+- [Beta.1 candidate release notes](../RELEASE-1.0.0-beta.1.md)
 - [Alpha.2 candidate release notes](../RELEASE-1.0.0-alpha.2.md)
 - [First steps](first-steps.md): your first program, functions, vectors and matrices
 - [Language reference](language.md): types, operators, flow control, modules, structures and memory

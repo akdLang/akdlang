@@ -20,10 +20,10 @@ Use `akdlang` nas operações comuns; `akdlangc` continua sendo a entrada compat
 | `akdlang config reset language` | Retorna ao idioma da instalação |
 | `akdlang --lang pt-BR …` | Usa o idioma somente neste comando |
 
-Com o pacote candidato alpha.2 ou após compilar o código-fonte atual, `akdlang --version` informa:
+Com o pacote candidato beta.1 ou após compilar o código-fonte atual, `akdlang --version` informa:
 
 ```text
-akdLang SE 1.0.0-alpha.2
+akdLang SE 1.0.0-beta.1
 Standard Edition
 Academic Knowledge Development Language
 Target: x86_64-linux

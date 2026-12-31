@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-La version publiée est une préversion alpha. Le projet est en phase alpha ; ne l’utilisez pas en production.
+La dernière version publiée est alpha.1 ; bêta.1 est une candidate aux tests d’acceptation qui n’est pas encore publiée. Ne l’utilisez pas en production.
 
 **Fichiers sources**
 

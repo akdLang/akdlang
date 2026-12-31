@@ -2,10 +2,10 @@
 
 [🇺🇸 English](../en/debugging.md) · [🇧🇷 Português (Brasil)](../pt-BR/debugging.md) · [🇪🇸 Español](../es-ES/debugging.md) · [🇫🇷 Français](../fr-FR/debugging.md) · [🇩🇪 Deutsch](../de-DE/debugging.md) · [🇯🇵 日本語](../ja-JP/debugging.md) · [🇨🇳 简体中文](../zh-CN/debugging.md)
 
-Instale o VSIX correspondente ao seu compilador; para a versão candidata alpha.2, obtenha-o junto ao pacote Debian conforme o [guia de instalação](install.md). Também é possível compilá-lo com `extension/empacotar.sh`:
+Instale o VSIX correspondente ao seu compilador; para a versão candidata beta.1, obtenha-o junto ao pacote Debian conforme o [guia de instalação](install.md). Também é possível compilá-lo com `extension/empacotar.sh`:
 
 ```bash
-code --install-extension akdlang-0.9.102.vsix
+code --install-extension akdlang-0.9.201.vsix
 ```
 
 A extensão alpha.1 (`0.9.101`) é mais antiga. Reinstale o VSIX correspondente após atualizar o compilador e execute **Developer: Reload Window** no VS Code.

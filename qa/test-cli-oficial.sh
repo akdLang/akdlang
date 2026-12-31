@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 version=$(./akdlangc --version)
-test "$version" = "$(printf '%s\n' "akdLang SE 1.0.0-alpha.2" "Standard Edition" "Academic Knowledge Development Language" "Target: x86_64-linux")"
+test "$version" = "$(printf '%s\n' "akdLang SE 1.0.0-beta.1" "Standard Edition" "Academic Knowledge Development Language" "Target: x86_64-linux")"
 test "$version" = "$(./akdlang --version)"
 test "$version" = "$(PATH="$PWD:$PATH" akdlang --version)"
 cat > "$tmp/case.akdl" <<'EOF'

@@ -134,7 +134,7 @@ for directory in ('examples', 'applications', 'extension'):
                 bad.append(link)
         check(f'{locale}/{directory} public page links', not bad, ', '.join(bad))
 # Shared public release and ecosystem documents preserve commands and structure.
-for stem in ('RELEASE-1.0.0-alpha.2', 'ECOSYSTEM'):
+for stem in ('RELEASE-1.0.0-alpha.2', 'RELEASE-1.0.0-beta.1', 'ECOSYSTEM'):
     filenames = (f'{stem}.md',) + tuple(f'{stem}.{locale}.md' for locale in LOCALES[1:])
     selector = ' · '.join(f'[{label}]({filename})'
                           for filename, label in zip(filenames, LANGUAGE_LABELS))

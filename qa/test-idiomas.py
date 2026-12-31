@@ -136,7 +136,7 @@ for code in LANGUAGES:
         check(f'ajuda {words}', (rc, err, say('Comandos:') in out, all(n in out for n in LANGUAGES + ['日本語', 'Português (Brasil)', 'exec', '--check', '--libs'])), (0, '', True, True))
     rc, out, err = compiler('--lang', code, '--libs')
     check(f'bibliotecas {code}', (rc, err, len(out.splitlines()), say('matrizes e vetores') in out, say('estatística') in out), (0, '', 31, True, True))
-    check(f'versao {code}', compiler('--lang', code, '--version'), (0, 'akdLang SE 1.0.0-alpha.2\nStandard Edition\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n', ''))
+    check(f'versao {code}', compiler('--lang', code, '--version'), (0, 'akdLang SE 1.0.0-beta.1\nStandard Edition\nAcademic Knowledge Development Language\nTarget: x86_64-linux\n', ''))
     check(f'extensao legada {code}', compiler('--lang', code, 'exec', 'legado.akd'), (2, '', say('akdLang: erro: {0}').format(T['C241'].format('legado.akd'))+'\n'))
 check('--lang sem valor', compiler('--lang')[0], 2)
 check('--lang invalido', compiler('--lang', 'xx', '--version'), (2, '', f'akdLang: error: unknown language: xx; accepted: {codes}\n'))
