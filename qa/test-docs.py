@@ -213,6 +213,13 @@ for filename in contract_names:
 
 for page in sorted(set(contract_pages + [p for locale in LOCALES for p in (ROOT/'docs'/locale).glob('*.md')])):
     text = page.read_text()
+    # GitHub restricts macros that generic MathJax/KaTeX accepts.
+    prose = re.sub(r'(?ms)^```[^\n]*\n.*?^```[ \t]*$', '', text)
+    # Keep GitHub's $`...`$ inline-math syntax, but omit literal code.
+    prose = re.sub(r'(?<!\$)`[^`\n]*`(?!\$)', '', prose)
+    blocked = sorted(set(re.findall(r'\\(operatorname|hbox|tag|rm)\b', prose)))
+    check(f'{page.parent.name}/{page.name} GitHub math macro compatibility',
+          not blocked, ', '.join(blocked))
     for i, (source, expected) in enumerate(list(executable_examples(text)), 1):
         with tempfile.TemporaryDirectory() as d:
             (Path(d)/'p.akdl').write_text(source)
@@ -237,7 +244,7 @@ check('worked-example matrix matches API registry',
 math_libraries = {
     'AKMATH', 'AKMAG', 'AKCOMPLEX', 'AKPROB', 'AKSTAT', 'AKRAND',
     'AKTRIX', 'AKSOLVER', 'AKFLUX', 'AKGEOMATH', 'AKUNIT', 'AKPHYS',
-    'AKASTRO', 'AKOPT', 'AKODE', 'AKFFT'
+    'AKASTRO', 'AKOPT', 'AKODE', 'AKFFT', 'AKSIGNAL'
 }
 display_math = re.compile(r'(?ms)^\$\$[ \t]*\n(.+?)\n\$\$[ \t]*$')
 for lib in libraries:
