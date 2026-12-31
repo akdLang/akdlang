@@ -402,6 +402,27 @@ const compiler=path.resolve(process.argv[2]||'./akdlangc');let passed=0;function
  pass('LIST symbols and native debug preview');
  await req('disconnect');
  adapter.dispose();
+ // The same for a Map, whose index gives the value. FOREACH declares a variable.
+ const mapSource='CLASS P :: PUBLIC Int $VR_N; PUBLIC Map<Str, P> $VR_F; ::ECLASS\nInt Fcc_MAIN() ::\n Map <Str , Int> $VR_M; Map<Int,P> $VR_P; Map<Char, Str> $VR_C; Map<Byte, Double> $VR_D;\n $VR_M["b"]=3; $VR_M["a"]=4; $VR_M.Fcc_REMOVE("b"); $VR_P[7]=NULL; $VR_C[\'ç\']="x"; Int $VR_I; FOR $VR_I=0; $VR_I<9; $VR_I++ :: $VR_D[Byte($VR_I)]=0.5; ::EFOR\n FOREACH Str $VR_K IN $VR_M ::\n  Psh >> $VR_K;\n ::EFOREACH\n ret 0;\n::EFcc\nMap<Str, Int> Fcc_X(Map<Int, Str> $VR_A, Int $VR_B) :: ret NULL; ::EFcc\n';
+ const mapSymbols=symbols(mapSource,mapSource.indexOf(' ret 0'));
+ assert.deepEqual(mapSymbols.variables.map(v=>[v.name,v.type]),[['$VR_M','Map<Str, Int>'],['$VR_P','Map<Int, P>'],['$VR_C','Map<Char, Str>'],['$VR_D','Map<Byte, Double>'],['$VR_I','Int'],['$VR_K','Str']]);
+ assert.deepEqual(mapSymbols.functions.map(f=>[f.name,f.type,f.args]).at(-1),['Fcc_X','Map<Str, Int>','Map<Int, Str> $VR_A, Int $VR_B']);
+ assert.deepEqual(mapSymbols.methodsOf('Map<Int, Str>').map(m=>[m.name,m.type,m.args]),[['Fcc_HAS','Bool','Int $VR_K'],['Fcc_REMOVE','Str','Int $VR_K'],['Fcc_CLEAR','Void',''],['Fcc_LEN','Int',''],['Fcc_KEYS','List<Int>',''],['Fcc_COPY','Map<Int, Str>','']]);
+ for(const [before,names] of [['$VR_M.',['Fcc_HAS','Fcc_REMOVE','Fcc_CLEAR','Fcc_LEN','Fcc_KEYS','Fcc_COPY']],['$VR_P[7].',['$VR_N','$VR_F']],['$VR_P[$VR_M[   ]].$VR_F[   ].',['$VR_N','$VR_F']]])
+  assert.deepEqual(pathFields(mapSymbols,before).map(x=>x.name),names);
+ const mapPath=path.join(tmp,'map.akdl');
+ await fs.writeFile(mapPath,mapSource.replace('ret NULL','Map<Str, Int> $VR_R; ret $VR_R'));
+ init();
+ await req('launch',{program:mapPath,stopOnEntry:false});
+ await req('setBreakpoints',{source:{path:mapPath},breakpoints:[{line:6}]});
+ i=messages.length;
+ await req('configurationDone');
+ await stoppedAfter(i);
+ vars=await req('variables',{variablesReference:1});
+ assert.deepEqual(vars.variables.map(v=>[v.name,v.type,v.value]),[['$VR_C','Map','[1] {U+00E7: "x"}'],['$VR_D','Map','[9] {0: 0.5, 1: 0.5, 2: 0.5, 3: 0.5, 4: 0.5, 5: 0.5, 6: 0.5, 7: 0.5, ...}'],['$VR_I','Int','9'],['$VR_K','Str','"a"'],['$VR_M','Map','[1] {"a": 4}'],['$VR_P','Map','[1] {7: <nulo>}']]);
+ pass('MAP and FOREACH symbols and native debug preview');
+ await req('disconnect');
+ adapter.dispose();
  // The debugger stops at CATCH with the error, as a STRUCT.
  const trySource='Int Fcc_X() :: ret Int("x"); ::EFcc\nInt Fcc_MAIN() ::\n TRY ::\n  Fcc_X();\n ::ETRY\n CATCH Error $VR_E ::\n  Psh >> 1;\n ::ECATCH\n ret 0;\n::EFcc\n';
  const trySymbols=symbols(trySource,trySource.indexOf('Psh'));

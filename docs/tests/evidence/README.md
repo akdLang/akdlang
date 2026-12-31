@@ -134,3 +134,7 @@ CT-10663 a CT-10810. [Capturas individuais](listas.jsonl), uma linha JSON por ca
 ## Erros · TRY, CATCH e THROW
 
 CT-10811 a CT-11100. [Capturas individuais](erros.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../erros.md).
+
+## Coleções · Map e FOREACH
+
+CT-11101 a CT-11305. [Capturas individuais](mapas.jsonl), uma linha JSON por caso, geradas por `.github/qa/catalogar.py` a partir da campanha registrada no [relatório](../mapas.md).

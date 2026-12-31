@@ -21,6 +21,7 @@ Kommentare werden als `// to the end of the line` (bis zum Zeilenende) oder `/* 
 | `Char` | Ein Unicode-Zeichen, z. B. `'ç'` |
 | `Str`, `String` | UTF-8-Text. Beide Schreibweisen bezeichnen denselben Typ und unterstützen dieselben Konvertierungen. |
 | `List<Typ>` | Wachsende Liste mit Elementen eines Typs. Siehe [Listen](#listen) |
+| `Map<Schlüssel, Wert>` | Ein Wert für jeden Schlüssel. Siehe [Maps](#maps) |
 | `Vector`, `Matrix` | `Double`-Elemente, bis zu 8192 |
 | `File`, `Complex`, `BigInt`, `BigRat` und andere | Werden von den Bibliotheken erzeugt |
 
@@ -261,6 +262,63 @@ Eine Liste kann Variable, Parameter, Rückgabewert, Attribut einer `CLASS` und F
 
 `List` ist nur vor `<` ein Wort der Sprache. Ein Programm, das bereits einen Typ mit diesem Namen hat, lässt sich weiterhin kompilieren.
 
+## Maps
+
+`Map<Schlüssel, Wert>` speichert einen Wert für jeden Schlüssel. Der Schlüssel kann `Str`, `Int`, `Char`, `Byte`, `Bool` oder ein `ENUM` sein. Für den Wert gelten dieselben Typen wie für die Elemente einer [Liste](#listen). Eine Deklaration ohne Wert erzeugt eine leere Map.
+
+| Verwendung | Wirkung |
+|---|---|
+| `$VR_M[k]` | Der Wert des Schlüssels. Ein fehlender Schlüssel beendet das Programm, auch bei `+=` und `++` |
+| `$VR_M[k] = x` | Ersetzt den Wert oder fügt den Schlüssel hinzu, wenn er fehlt |
+| `$VR_M.Fcc_HAS(k)` | Ob der Schlüssel vorhanden ist |
+| `$VR_M.Fcc_REMOVE(k)` | Entfernt den Schlüssel und gibt seinen Wert zurück. Ein fehlender Schlüssel beendet das Programm |
+| `$VR_M.Fcc_CLEAR()` | Leert die Map |
+| `$VR_M.Fcc_LEN()` | Anzahl der Schlüssel |
+| `$VR_M.Fcc_KEYS()` | `List` mit den Schlüsseln |
+| `$VR_M.Fcc_COPY()` | Eine weitere Map mit denselben Schlüsseln und Werten |
+
+```akdlang
+Int Fcc_MAIN() ::
+    Map<Str, Int> $VR_M;
+    $VR_M["caneta"] = 10;
+    $VR_M["lapis"] = 4;
+    $VR_M["caneta"] -= 1;
+    IF $VR_M.Fcc_HAS("lapis") :: $VR_M["lapis"]++; ::EIF
+
+    FOREACH Str $VR_K IN $VR_M ::
+        Psh >> $VR_K >> ": " >> $VR_M[$VR_K] \L;
+    ::EFOREACH
+
+    List<Str> $VR_L = $VR_M.Fcc_KEYS();
+    $VR_L.Fcc_ADD("borracha");
+    $VR_L.Fcc_SORT();
+    FOREACH Str $VR_N IN $VR_L ::
+        Psh >> $VR_N >> " ";
+    ::EFOREACH
+    Psh >> $VR_L.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+caneta: 9
+lapis: 5
+borracha caneta lapis 3
+```
+
+Die Schlüssel behalten die Reihenfolge, in der sie eingefügt wurden. Das Ersetzen eines Werts ändert sie nicht; ein entfernter und erneut eingefügter Schlüssel steht am Ende.
+
+Wie bei Listen teilt eine Zuweisung die Map, `REF` akzeptiert die Map, aber kein Element, und eine Map kann Variable, Parameter, Rückgabewert, Attribut einer `CLASS` und Feld eines `STRUCT` sein. Maps lassen sich nicht vergleichen oder als Ganzes ausgeben und können keine Listen oder anderen Maps enthalten.
+
+## Durchlaufen mit FOREACH
+
+`FOREACH Typ $VR_X IN sammlung :: ... ::EFOREACH` durchläuft der Reihe nach jedes Element einer `List` oder jeden Schlüssel einer `Map`. Die Sammlung wird einmal ausgewertet. `BREAK` und `CONTINUE` wirken wie in den anderen Schleifen.
+
+Die Variable erhält eine Kopie des Elements, mit den Umwandlungen einer Zuweisung, und gilt in der ganzen Funktion. Ein weiteres `FOREACH` mit demselben Typ darf den Namen wiederverwenden, wenn es nicht innerhalb des ersten steht.
+
+Werden der Sammlung während der Schleife Elemente hinzugefügt oder entnommen, endet das Programm beim nächsten Durchgang. Werte zu ersetzen ist erlaubt. Um beim Durchlaufen Schlüssel zu entfernen, verwenden Sie `FOREACH Str $VR_K IN $VR_M.Fcc_KEYS()`.
+
+`FOREACH` akzeptiert keine Arrays. `Map`, `FOREACH` und `IN` sind nicht reserviert: Ein Programm, das diese Namen bereits verwendet, lässt sich weiterhin kompilieren.
+
 ## Strukturen
 
 Eine Variable eines `STRUCT` ist ein Wert: Eine Zuweisung kopiert ihn. Eine Variable eines `LIVE STRUCT` ist eine Referenz: Eine Zuweisung teilt dasselbe Objekt. Bei der Deklaration der Variablen wird das Objekt erzeugt; um ohne Objekt zu beginnen, schreiben Sie `= NULL`.
@@ -495,7 +553,7 @@ saldo insuficiente
 
 `THROW` erzeugt einen Fehler mit einem Text des Programms. Außerhalb von `TRY` beendet ein Fehler oder ein `THROW` das Programm mit Exitcode 2.
 
-`TRY` fängt die Fehler der Sprache ab: `Int`-Division durch null, `Int`-Überlauf, Index außerhalb von Array, `List`, `Matrix` oder `Vector`, ungültige Umwandlung oder `Scn`-Eingabe, Verwendung von `NULL` und ungültige Arraygröße. Der Fehler kann auch aus einer im Block aufgerufenen Funktion kommen, selbst über AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY oder `Fcc_SORT`.
+`TRY` fängt die Fehler der Sprache ab: `Int`-Division durch null, `Int`-Überlauf, Index außerhalb von Array, `List`, `Matrix` oder `Vector`, fehlender Schlüssel in einer `Map`, während `FOREACH` geänderte Sammlung, ungültige Umwandlung oder `Scn`-Eingabe, Verwendung von `NULL` und ungültige Arraygröße. Der Fehler kann auch aus einer im Block aufgerufenen Funktion kommen, selbst über AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY oder `Fcc_SORT`.
 
 **Diese beenden das Programm weiterhin, auch innerhalb von `TRY`:** Fehler der Bibliotheken (etwa AKMATH, AKTRIX, AKFILE und AKDB), Speichermangel, Speichergrenzen, `ASSERT` und Unterlauf in einer durch AKSOLVER geschützten Funktion.
 

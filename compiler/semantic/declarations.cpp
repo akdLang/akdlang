@@ -46,7 +46,7 @@ auto Compiler::fieldDeclaration(StructType& record,bool live,bool object,const F
   Ty ty;
   if(later){ty=*later;++p;}
   else ty=type();
-  if(!isLive(ty)&&!isList(ty)&&!(object&&(isClass(ty)||scientific(ty)||isOpaque(ty)))&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
+  if(!isLive(ty)&&!isCollection(ty)&&!(object&&(isClass(ty)||scientific(ty)||isOpaque(ty)))&&!(live&&(aggregate(ty)||isOpaque(ty)))&&!numeric(ty)&&ty!=S&&ty!=BOOL&&ty!=BYTE&&ty!=CHAR&&!isEnum(ty)&&!isStruct(ty))
    errAt(at,{texts.type,{displayType(ty,at)}});
   string name=typedIdent(ty);
   for(auto& field:record.fields)if(field.name==name)errAt(p-1,{texts.repeated,{name}});

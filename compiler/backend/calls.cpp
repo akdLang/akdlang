@@ -124,7 +124,7 @@ auto Compiler::methodAhead() -> size_t {
 // After the path to the object, at the dot. The object is checked before the
  // arguments are evaluated, and stays on the stack during the call.
 auto Compiler::chain(Ty ty) -> Ty {
-  if((isClass(ty)||isList(ty))&&is(".")&&functionToken(p+1)){
+  if((isClass(ty)||isCollection(ty))&&is(".")&&functionToken(p+1)){
    int off=reserve(1);
    a.store(off);
    return methodCall(Var{off,ty});
@@ -134,7 +134,7 @@ auto Compiler::chain(Ty ty) -> Ty {
 
 auto Compiler::methodCall(const Var& v) -> Ty {
   const Level level(*this);
-  if(isList(v.ty))return listCall(v);
+  if(isCollection(v.ty))return collectionCall(v);
   const bool self=t[p-1].s=="this";
   ++p;
   const string name=t[p].s;

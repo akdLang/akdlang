@@ -41,6 +41,7 @@
 | AKD318 | 语义 | CLASS 成员使用 PUBLIC、PRIVATE 或 PROTECTED。构造函数需要 PUBLIC。外部访问请使用公共方法。 |
 | AKD319 | 语义 | 请写成 List&lt;类型>，并使用可接受的元素类型。每次读取或替换一个元素；REF 接受列表，但不接受元素。对象、ENUM 和 Bool 的 Fcc_SORT 需要传入函数 Int(类型, 类型) 的名称。 |
 | AKD320 | 语法 | 请用 ::ETRY 结束 TRY，然后编写 CATCH Error $VR_NAME :: ... ::ECATCH。使用 THROW 和 Str 文本创建错误。 |
+| AKD321 | 语义 | 请写成 Map&lt;键, 值>，键的类型为 Str、Int、Char、Byte、Bool 或 ENUM，并使用 FOREACH 类型 $VR_NAME IN 集合 :: ... ::EFOREACH 遍历 List 或 Map。对于 Map，FOREACH 给出键。REF 接受映射，不接受元素。 |
 | AKD900 | 编辑器 | 无法运行编译器。 |
 
 ## 编译器
@@ -358,8 +359,8 @@
 | C311 | {0} 需要为 {1} 提供公共方法 |
 | C312 | 签名与 {0} 不兼容 |
 | C315 | 嵌套超过 {0} 层的上限 |
-| C316 | REF 不接受 List 的元素 |
-| C317 | 此处不接受 List 的元素；请使用变量 |
+| C316 | REF 不接受 {0} 的元素 |
+| C317 | 此处不接受 {0} 的元素；请使用变量 |
 | C318 | Psh 不输出 List：{0} |
 | C319 | List 要求 Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS 或 LIVE STRUCT，实际为 {0} |
 | C320 | {0} 的索引过多 |
@@ -367,6 +368,12 @@
 | C322 | List 需要指定元素类型：List&lt;Int> |
 | C323 | TRY 需要在 ::ETRY 之后使用 CATCH Error $VR_NAME :: |
 | C324 | CATCH 只能在 ::ETRY 之后使用一次 |
+| C325 | Map 的键必须是 Str、Int、Char、Byte、Bool 或 ENUM，收到 {0} |
+| C326 | Map 的值必须是 Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS 或 LIVE STRUCT，收到 {0} |
+| C327 | Map 需要指定键和值的类型：Map&lt;Str, Int> |
+| C328 | Psh 不能输出 Map：{0} |
+| C329 | FOREACH 需要 List 或 Map，收到 {0} |
+| C330 | FOREACH 需要写成 类型 $VR_NAME IN 集合 |
 
 ## 运行中的程序与库
 
@@ -898,3 +905,7 @@
 | R522 | Fcc_SORT 执行期间不能使用 List |
 | R523 | List 索引越界 |
 | R524 | 超出 List 的内存限制 |
+| R525 | Map 未初始化 |
+| R526 | Map 中不存在该键：%.255s |
+| R527 | 超出 Map 的内存限制 |
+| R528 | 集合在 FOREACH 期间被更改 |

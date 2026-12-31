@@ -8,6 +8,7 @@
 #undef __GLIBC_USE_C23_STRTOL
 #define __GLIBC_USE_C23_STRTOL 0
 #include <stdint.h>
+#include <sys/auxv.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <stdio.h>
@@ -66,13 +67,18 @@ typedef struct { size_t r,c; uint64_t v[]; } Mat;
    Only LIVE STRUCT instances hold akdLang heap references, at the words that
    their descriptor lists. GMP owns its internal limbs.
    Interior roots keep a matrix alive during nested indexed assignments. */
-enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY, GC_REFS, GC_MARKED_REFS, GC_OBJECT, GC_LIST };
+enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY, GC_REFS, GC_MARKED_REFS, GC_OBJECT, GC_LIST, GC_MAP };
 // The type of the items has the numbers of the debugger. Up to ENUM, only Str
 // is a reference.
 enum { LIST_FLOAT=1, LIST_DOUBLE=2, LIST_STR=3, LIST_ENUM=15 };
-typedef struct { uint64_t*items; size_t n,cap,busy; uint64_t type; } List;
-static int list_refs(const List*l){return l->type==LIST_STR||l->type>LIST_ENUM;}
+// changes counts what changed the size, for FOREACH.
+typedef struct { uint64_t*items; size_t n,cap,busy; uint64_t type,changes; } List;
+typedef struct { uint64_t hash,key,value; } MapEntry;
+// n entries are in use, among the first ones, of the room for cap.
+typedef struct { MapEntry*entries; size_t n,used,cap; uint64_t key,value,changes; } Map;
+static int item_refs(uint64_t type){return type==LIST_STR||type>LIST_ENUM;}
 static void list_free(List*l);
+static void map_free(Map*m);
 /* Bytes that each group may have in use: Str, Matrix and Vector, arrays, and
    objects with LIVE STRUCT. The objects of the libraries have four times as
    much. AKDLANG_MEMORY changes it, in MiB. */
@@ -131,7 +137,7 @@ static void *gc_alloc(size_t n,unsigned kind){
  return p;
 }
 static int gc_compare(const void*a,const void*b){uintptr_t x=((const GcObject*)a)->base,y=((const GcObject*)b)->base;return (x>y)-(x<y);}
-static void gc_mark(uintptr_t v){size_t l=0,r=gc_count;while(l<r){size_t m=l+(r-l)/2;if(gc_objects[m].base<=v)l=m+1;else r=m;}if(l){GcObject*o=&gc_objects[l-1];if(v-o->base<o->size&&!o->mark){o->mark=1;if(o->kind==GC_LIVE||o->kind==GC_REFS||o->kind==GC_MARKED_REFS||(o->kind==GC_LIST&&list_refs((const List*)o->base))){o->next=gc_work;gc_work=l-1;}}}}
+static void gc_mark(uintptr_t v){size_t l=0,r=gc_count;while(l<r){size_t m=l+(r-l)/2;if(gc_objects[m].base<=v)l=m+1;else r=m;}if(l){GcObject*o=&gc_objects[l-1];if(v-o->base<o->size&&!o->mark){o->mark=1;if(o->kind==GC_LIVE||o->kind==GC_REFS||o->kind==GC_MARKED_REFS||(o->kind==GC_LIST&&item_refs(((const List*)o->base)->type))||(o->kind==GC_MAP&&(item_refs(((const Map*)o->base)->key)||item_refs(((const Map*)o->base)->value)))){o->next=gc_work;gc_work=l-1;}}}}
 // Layout: descriptor address, words, one underflow mark byte per word. The
 // descriptor has the word count, the reference count and their positions.
 // It lies in the generated image without alignment.
@@ -151,6 +157,14 @@ static void gc_trace(void){
   if(o->kind==GC_LIST){
    const List*l=(const List*)o->base;
    for(size_t i=0,n=l->busy?l->busy:l->n;i<n;i++)gc_mark(l->items[i]);
+   continue;
+  }
+  if(o->kind==GC_MAP){
+   const Map*m=(const Map*)o->base;
+   for(size_t i=0;i<m->used;i++){
+    if(item_refs(m->key))gc_mark(m->entries[i].key);
+    if(item_refs(m->value))gc_mark(m->entries[i].value);
+   }
    continue;
   }
   const Live*x=(const Live*)o->base;
@@ -184,18 +198,31 @@ static void debug_text(FILE*out,uint64_t v){
  if(q&&i==80&&q[i])fputs("...",out);
  fputc('"',out);
 }
+// An item of a List or of an array.
+static void debug_item(FILE*out,uint64_t x,int type){
+ if(type==LIST_STR)debug_text(out,x);
+ else if(type==13)fprintf(out,"U+%04" PRIX64,x);
+ else if(type>LIST_ENUM)fputs(x?"<referencia>":"<nulo>",out);
+ else debug_number(out,x,type==LIST_FLOAT||type==LIST_DOUBLE?2:0);
+}
 static void debug_list(FILE*out,const List*l){
  const size_t n=l->busy?l->busy:l->n;
  fprintf(out,"[%zu] {",n);
  for(size_t i=0;i<n&&i<8;i++){
   const uint64_t x=l->items[i];
   if(i)fputs(", ",out);
-  if(l->type==LIST_STR)debug_text(out,x);
-  else if(l->type==13)fprintf(out,"U+%04" PRIX64,x);
-  else if(l->type>LIST_ENUM)fputs(x?"<referencia>":"<nulo>",out);
-  else debug_number(out,x,l->type==LIST_FLOAT||l->type==LIST_DOUBLE?2:0);
+  debug_item(out,x,(int)l->type);
  }
  fputs(n>8?", ...}":"}",out);
+}
+static void debug_map(FILE*out,const Map*m){
+ fprintf(out,"[%zu] {",m->n);
+ size_t shown=0;
+ for(size_t i=0;i<m->used&&shown<8;i++)if(m->entries[i].hash){
+  if(shown++)fputs(", ",out);
+  debug_item(out,m->entries[i].key,(int)m->key);fputs(": ",out);debug_item(out,m->entries[i].value,(int)m->value);
+ }
+ fputs(m->n>8?", ...}":"}",out);
 }
 /* Native statement-boundary debugger: private pipes 3 (commands), 4 (events). */
 uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
@@ -211,13 +238,14 @@ uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
   uint64_t a[3];memcpy(a,(const void*)(frame+off),sizeof a);const uint64_t* x=(const uint64_t*)(uintptr_t)a[0];size_t n=a[1]*a[2];
   if(!x)fputs("<nulo>",evt);
   else if(count==-1)fprintf(evt,"[%" PRIu64 "] {",a[1]);else fprintf(evt,"[%" PRIu64 " x %" PRIu64 "] {",a[1],a[2]);
-  for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,x[i],ty);}if(x)fputs(n>8?", ...}":"}",evt);}
- else if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
+  for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_item(evt,x[i],ty);}if(x)fputs(n>8?", ...}":"}",evt);}
+ else if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_item(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
  else if(ty==13)fprintf(evt,"U+%04" PRIX64,v); /* Char */
  else if(ty==11||ty==12||ty==15)debug_number(evt,v,0); /* Bool, Byte, ENUM ordinal */
  else if(ty<=2)debug_number(evt,v,ty);
  else if(ty==3)debug_text(evt,v);
  else if(ty==20&&v)debug_list(evt,(const List*)(uintptr_t)v);
+ else if(ty==21&&v)debug_map(evt,(const Map*)(uintptr_t)v);
  else if(v&&(ty==6||ty==7)){const Mat* m=(const Mat*)(uintptr_t)v;size_t n=m->r*m->c;fprintf(evt,"[%zu x %zu] {",m->r,m->c);for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,m->v[i],2);}fputs(n>8?", ...}":"}",evt);}
  else if(ty>=8&&ty<=10)adv_show(evt,v,ty);else fprintf(evt,"%s",v?"<referencia>":"<nulo>");fputc('\n',evt);p=strchr(p,'\n');if(!p)break;p++;}
  fputs("END\n",evt);if(fflush(evt))exit(2);char buf[64];if(!fgets(buf,sizeof buf,cmd))exit(0);if(strcmp(buf,"go\n"))exit(0);return 0;
@@ -1022,7 +1050,7 @@ typedef struct { mpq_t q; } AkRat;
 static void object_release(void*p);
 static void gc_destroy(GcObject*o){
  void*p=(void*)o->base;
- switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_REFS:case GC_MARKED_REFS:case GC_ARRAY:array_bytes-=o->size;break;case GC_LIST:list_free(p);array_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;case GC_OBJECT:object_release(p);break;default:fail("tipo GC invalido");}
+ switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_REFS:case GC_MARKED_REFS:case GC_ARRAY:array_bytes-=o->size;break;case GC_LIST:list_free(p);array_bytes-=o->size;break;case GC_MAP:map_free(p);array_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;case GC_OBJECT:object_release(p);break;default:fail("tipo GC invalido");}
  gc_bytes-=o->size;gc_freed++;free(p);
 }
 static void* adv_alloc(size_t n,unsigned kind){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=gc_alloc(n,kind);adv_count++;return p;}

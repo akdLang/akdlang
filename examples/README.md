@@ -8,6 +8,7 @@ Run these commands from the repository root using a freshly built compiler (`./b
 |---|---|
 | Basic statements and arithmetic | [calculo.akdl](calculo.akdl), [fatorial.akdl](fatorial.akdl) |
 | Control flow and arrays | [controle-fluxo.akdl](controle-fluxo.akdl), [arrays-dinamicos.akdl](arrays-dinamicos.akdl) |
+| Maps: `Map<Key, Value>` and `FOREACH` | [collections/mapas.akdl](collections/mapas.akdl) |
 | Error handling: `TRY`, `CATCH` and `THROW` | [errors/erros.akdl](errors/erros.akdl) |
 | Lists: `List<Type>`, sorting and comparison | [collections/listas.akdl](collections/listas.akdl) |
 | Types and structures | [struct.akdl](struct.akdl), [live-struct.akdl](live-struct.akdl), [definition.akdl](definition.akdl) |

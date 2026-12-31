@@ -21,6 +21,7 @@ Les commentaires sont `// to the end of the line` pour commenter jusqu’à la f
 | `Char` | Un caractère Unicode, par exemple `'ç'` |
 | `Str`, `String` | Texte UTF-8. Les deux graphies désignent le même type et prennent en charge les mêmes conversions. |
 | `List<Type>` | Liste extensible dont les éléments ont le même type. Voir [Listes](#listes) |
+| `Map<Clé, Valeur>` | Une valeur pour chaque clé. Voir [Maps](#maps) |
 | `Vector`, `Matrix` | Éléments `Double`, jusqu’à 8192 |
 | `File`, `Complex`, `BigInt`, `BigRat` et autres | Créés par les bibliothèques |
 
@@ -259,6 +260,63 @@ Une liste peut être une variable, un paramètre, une valeur de retour, un attri
 
 `List` n’est un mot du langage qu’avant `<`. Un programme qui a déjà un type de ce nom compile toujours.
 
+## Maps
+
+`Map<Clé, Valeur>` conserve une valeur pour chaque clé. La clé peut être `Str`, `Int`, `Char`, `Byte`, `Bool` ou un `ENUM`. La valeur accepte les mêmes types que les éléments d’une [liste](#listes). Une déclaration sans valeur crée une map vide.
+
+| Utilisation | Effet |
+|---|---|
+| `$VR_M[k]` | La valeur de la clé. Une clé absente arrête le programme, aussi dans `+=` et `++` |
+| `$VR_M[k] = x` | Remplace la valeur ou, si la clé n’existe pas, l’ajoute |
+| `$VR_M.Fcc_HAS(k)` | Indique si la clé existe |
+| `$VR_M.Fcc_REMOVE(k)` | Retire la clé et renvoie sa valeur. Une clé absente arrête le programme |
+| `$VR_M.Fcc_CLEAR()` | Vide la map |
+| `$VR_M.Fcc_LEN()` | Nombre de clés |
+| `$VR_M.Fcc_KEYS()` | `List` contenant les clés |
+| `$VR_M.Fcc_COPY()` | Une autre map avec les mêmes clés et valeurs |
+
+```akdlang
+Int Fcc_MAIN() ::
+    Map<Str, Int> $VR_M;
+    $VR_M["caneta"] = 10;
+    $VR_M["lapis"] = 4;
+    $VR_M["caneta"] -= 1;
+    IF $VR_M.Fcc_HAS("lapis") :: $VR_M["lapis"]++; ::EIF
+
+    FOREACH Str $VR_K IN $VR_M ::
+        Psh >> $VR_K >> ": " >> $VR_M[$VR_K] \L;
+    ::EFOREACH
+
+    List<Str> $VR_L = $VR_M.Fcc_KEYS();
+    $VR_L.Fcc_ADD("borracha");
+    $VR_L.Fcc_SORT();
+    FOREACH Str $VR_N IN $VR_L ::
+        Psh >> $VR_N >> " ";
+    ::EFOREACH
+    Psh >> $VR_L.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+caneta: 9
+lapis: 5
+borracha caneta lapis 3
+```
+
+Les clés restent dans l’ordre d’insertion. Remplacer une valeur ne change pas l’ordre ; retirer une clé puis l’insérer de nouveau la place à la fin.
+
+Comme pour les listes, une affectation partage la map, `REF` accepte la map, mais pas un élément, et une map peut être une variable, un paramètre, une valeur de retour, un attribut de `CLASS` et un champ de `STRUCT`. Les maps ne peuvent être ni comparées, ni affichées en entier, ni contenir des listes ou d’autres maps.
+
+## Parcourir avec FOREACH
+
+`FOREACH Type $VR_X IN collection :: ... ::EFOREACH` parcourt dans l’ordre chaque élément d’une `List` ou chaque clé d’une `Map`. La collection est évaluée une seule fois. `BREAK` et `CONTINUE` fonctionnent comme dans les autres boucles.
+
+La variable reçoit une copie de l’élément, avec les conversions d’une affectation, et reste valable dans toute la fonction. Un autre `FOREACH` du même type peut réutiliser le nom s’il n’est pas à l’intérieur du premier.
+
+Ajouter ou retirer des éléments de la collection pendant la boucle arrête le programme au tour suivant. Remplacer des valeurs est permis. Pour retirer des clés pendant le parcours, utilisez `FOREACH Str $VR_K IN $VR_M.Fcc_KEYS()`.
+
+`FOREACH` n’accepte pas les tableaux. `Map`, `FOREACH` et `IN` ne sont pas réservés : un programme qui utilise déjà ces noms compile toujours.
+
 ## Structures
 
 Une variable de type `STRUCT` est une valeur : une affectation la copie. Une variable de type `LIVE STRUCT` est une référence : une affectation partage le même objet. Déclarer la variable crée l’objet ; pour commencer sans objet, écrivez `= NULL`.
@@ -493,7 +551,7 @@ saldo insuficiente
 
 `THROW` crée une erreur avec un texte du programme. En dehors de `TRY`, une erreur ou un `THROW` termine le programme avec le code de sortie 2.
 
-`TRY` intercepte les erreurs du langage : division de `Int` par zéro, dépassement de `Int`, indice hors d’un tableau, d’une `List`, d’une `Matrix` ou d’un `Vector`, conversion ou entrée `Scn` invalide, utilisation de `NULL` et taille de tableau invalide. L’erreur peut aussi venir d’une fonction appelée dans le bloc, même à travers AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY ou `Fcc_SORT`.
+`TRY` intercepte les erreurs du langage : division de `Int` par zéro, dépassement de `Int`, indice hors d’un tableau, d’une `List`, d’une `Matrix` ou d’un `Vector`, clé absente d’une `Map`, collection modifiée pendant `FOREACH`, conversion ou entrée `Scn` invalide, utilisation de `NULL` et taille de tableau invalide. L’erreur peut aussi venir d’une fonction appelée dans le bloc, même à travers AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY ou `Fcc_SORT`.
 
 **Terminent encore le programme, même dans `TRY` :** les erreurs des bibliothèques (comme AKMATH, AKTRIX, AKFILE et AKDB), le manque de mémoire, les limites de mémoire, `ASSERT` et l’underflow dans une fonction protégée par AKSOLVER.
 

@@ -124,7 +124,7 @@ auto Compiler::pushReference(Ty expected,size_t expectedAt) -> void {
   if(!varToken()){rejectObjectWords();err(accepted);}
   Var v=field(writable(varIdent()));
   if(aggregate(v.ty)&&is("["))err("REF nao aceita elemento de Matrix ou Vector");
-  if(itemAhead(v))err("REF nao aceita item de List");
+  if(itemAhead(v))err({"REF nao aceita item de {0}",{isMap(v.ty)?"Map":"List"}});
   if(v.array()&&!is("["))errAt(start,"REF requer elemento do array. O array inteiro ja e compartilhado");
   Ty actual=address(v);
   if(!is(",")&&!is(")"))err(accepted);

@@ -12,7 +12,7 @@ O [PR #26](https://github.com/thiagoalanjs/akade-lang/pull/26) integrou [DEFINIT
 
 ## Base de referência
 
-Referência de compatibilidade em `267554f`, versão `0.1-alpha.6.1`. Aplicam-se o [aceite do CORE-001](CORE-001-ACEITE.md), os [tipos observados](specification/TYPE_SYSTEM.md) e os IDs do [inventário](LANGUAGE_FEATURE_INVENTORY.tsv). Mantêm-se a nomenclatura akdLang, `.akdl` e akdLangc como alvo. A migração de nomes e os demais COREs ficam fora desta entrega.
+Referência de compatibilidade em `267554f`, versão `0.1-alpha.6.1`. Aplicam-se o aceite do CORE-001, os tipos observados e os IDs do inventário. Mantêm-se a nomenclatura akdLang, `.akdl` e akdLangc como alvo. A migração de nomes e os demais COREs ficam fora desta entrega.
 
 ## Decisão humana em bloco
 
@@ -208,4 +208,4 @@ Após aprovação do conjunto, separar as entregas abaixo. Cada uma começa pelo
 5. **NULL e ausência.** Homologar a restrição a File e os controles negativos de EMPTY sem ampliar APIs.
 6. **DEFINITION.** Conferir equivalência com cada base, nomes e diagnósticos. Manter STRONG DEFINITION indisponível conforme T07.
 
-Preservar integralmente as [5.412 verificações em 262 cenários](QUALITY_GATE.md) e os 20 controles adicionais. Confrontar IDs e fontes com o catálogo antes de somar novos casos. Exigir 100% das verificações obrigatórias, zero falhas, ignorados ou regressões conhecidas. Manter GC sob estresse, ASan, UBSan, LSan, cobertura de linhas e branches, análise de qualquer redução e benchmarks comparáveis de condições, conversões e callbacks. Aplicar [CONTRIBUTING](../CONTRIBUTING.md) e [critérios de aceite](tests/aceite.md), com revisão técnica e autorização humana. Registrar por caso o ID, cenário, objetivo, pré-condições, fonte, entradas, reprodução, esperado independente, obtido, tolerância, diagnóstico, status, código automatizado, commit e evidência verificável. Não alterar expectativas para obter aprovação.
+Preservar integralmente as 5.412 verificações em 262 cenários e os 20 controles adicionais. Confrontar IDs e fontes com o catálogo antes de somar novos casos. Exigir 100% das verificações obrigatórias, zero falhas, ignorados ou regressões conhecidas. Manter GC sob estresse, ASan, UBSan, LSan, cobertura de linhas e branches, análise de qualquer redução e benchmarks comparáveis de condições, conversões e callbacks. Aplicar [CONTRIBUTING](../CONTRIBUTING.md) e [critérios de aceite](tests/aceite.md), com revisão técnica e autorização humana. Registrar por caso o ID, cenário, objetivo, pré-condições, fonte, entradas, reprodução, esperado independente, obtido, tolerância, diagnóstico, status, código automatizado, commit e evidência verificável. Não alterar expectativas para obter aprovação.

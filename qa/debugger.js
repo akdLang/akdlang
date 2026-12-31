@@ -9,7 +9,7 @@ const exec=promisify(execFile);
 const {say,environment,language}=require('./textos');
 // Without a language, the environment stays as it is.
 const env=()=>language()==='C'?process.env:environment();
-const types=['Int','Float','Double','Str','File','NULL','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char','Void','ENUM','LIVE STRUCT','FBACK','Objeto','CLASS','List'];
+const types=['Int','Float','Double','Str','File','NULL','Matrix','Vector','Complex','BigInt','BigRat','Bool','Byte','Char','Void','ENUM','LIVE STRUCT','FBACK','Objeto','CLASS','List','Map'];
 // In-process DAP adapter. Native debug executable talks over two private pipes;
 // program stdin/stdout/stderr remain separate.
 class Adapter {

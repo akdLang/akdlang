@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-Die veröffentlichte Version ist eine Alpha-Vorabversion. Das Projekt befindet sich in Betatests; setzen Sie es nicht produktiv ein.
+Die veröffentlichte Version ist eine Alpha-Vorabversion. Das Projekt befindet sich in der Alphaphase; setzen Sie es nicht produktiv ein.
 
 **Quelldateien**
 
@@ -26,6 +26,7 @@ Die veröffentlichte Version ist eine Alpha-Vorabversion. Das Projekt befindet s
 - Texte: gleichzeitig 1 GiB in Benutzung. Matrizen und Vektoren: ebenso.
 - `AKDLANG_MEMORY`, eine Umgebungsvariable des kompilierten Programms, ändert diese Grenzen, in MiB: `AKDLANG_MEMORY=4096 ./programm` gibt jeder Gruppe 4 GiB. Die Bibliotheksobjekte erhalten das Vierfache. Ein Text umfasst höchstens 1 GiB. Nahe der Grenze kann ein sehr großer Text oder ein sehr großes Objekt abgelehnt werden, obwohl es Speicher gibt, den das Programm nicht mehr benutzt und der noch nicht freigegeben wurde.
 - `List`: 1 GiB an Elementen, gemeinsam mit Arrays berechneter Größe. `AKDLANG_MEMORY` ändert auch diese Grenze. `Fcc_SORT` belegt beim Sortieren zusätzlich 16 Byte pro Element, außerhalb dieser Grenze.
+- `Map`: teilt sich die Grenze mit `List`, mit 40 Byte pro Platz. Reichen die Plätze nicht, verdoppeln sie sich; die Standardgrenze fasst daher 16.777.216 Schlüssel. Nahe der Grenze nutzt die Map weiterhin die Plätze entfernter Schlüssel.
 - `BigInt`, `BigRat` und `Complex`: gleichzeitig 262144 Objekte. `BigInt`: 16384 Bit.
 
 **Zahlen**

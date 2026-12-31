@@ -155,3 +155,6 @@ PASS GEN542 list items order and bytes
 PASS FALHAS listas (5 verificacoes)
 PASS IDIOMAS erros capturados por TRY (7 verificacoes)
 PASS GEN551 errors caught by TRY
+PASS IDIOMAS chave ausente em Map (7 verificacoes)
+PASS GEN558 map hash entries order and bytes
+PASS FALHAS mapas (6 verificacoes)

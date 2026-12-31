@@ -21,7 +21,7 @@ auto Compiler::newInstance(Ty ty) -> void {
   int descriptor=descriptorLabel(ty);
   a.emit({0x48,0x8d,0x3d});a.rel(descriptor); // rdi=descriptor
   rt(isClass(ty)?AK_OBJECT_NEW:AK_LIVE_NEW);
-  instanceLists(ty);
+  instanceCollections(ty);
  }
 
 // The runtime adds the marks to the number of words, for a single block. The
@@ -40,7 +40,7 @@ auto Compiler::references(Ty ty,int at,vector<uint64_t>& refs) -> void {
   at+=record(ty).start;
   for(auto& f:record(ty).fields){
    if(isStruct(f.ty))references(f.ty,at+f.offset,refs);
-   else if(f.ty==S||scientific(f.ty)||isInstance(f.ty)||isOpaque(f.ty)||isList(f.ty))refs.push_back(at+f.offset);
+   else if(f.ty==S||scientific(f.ty)||isInstance(f.ty)||isOpaque(f.ty)||isCollection(f.ty))refs.push_back(at+f.offset);
   }
  }
 
@@ -165,8 +165,8 @@ auto Compiler::clearStruct(const Var& v) -> void {
   a.emit({0x5f,0x31,0xc0,0xb9});a.u32(n);a.emit({0xf3,0x48,0xab});
   if(tracked){localTags(true,v.off);a.emit({0xb9});a.u32(n);a.emit({0xf3,0xaa});}
   vector<pair<int,Ty>> found;
-  listWords(v.ty,0,found);
-  for(auto [at,list]:found){newList(list);a.store(v.off+8*at);}
+  collectionWords(v.ty,0,found);
+  for(auto [at,ty]:found){newCollection(ty);a.store(v.off+8*at);}
  }
 
 // Push the words in ascending order, and their marks in expression slots.
