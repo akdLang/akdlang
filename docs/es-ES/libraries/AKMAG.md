@@ -207,8 +207,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-q=\operatorname{trunc}(a/b) \\
-\operatorname{trunc}(-17/5)=-3 
+q=\mathrm{trunc}(a/b) \\
+\mathrm{trunc}(-17/5)=-3 
 \end{gathered}
 $$
 
@@ -233,7 +233,7 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-r=a-b\operatorname{trunc}(a/b) \\
+r=a-b\mathrm{trunc}(a/b) \\
 -17-5(-3)=-2 
 \end{gathered}
 $$
@@ -311,8 +311,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{cmp}(a,b)=\operatorname{sgn}(a-b) \\
-\operatorname{cmp}(10,20)=-1 
+\mathrm{cmp}(a,b)=\mathrm{sgn}(a-b) \\
+\mathrm{cmp}(10,20)=-1 
 \end{gathered}
 $$
 
@@ -516,8 +516,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{cmp}(a/b,c/d)=\operatorname{sgn}(ad-bc),\quad b,d>0 \\
-\operatorname{cmp}(2/3,3/4)=-1 
+\mathrm{cmp}(a/b,c/d)=\mathrm{sgn}(ad-bc),\quad b,d>0 \\
+\mathrm{cmp}(2/3,3/4)=-1 
 \end{gathered}
 $$
 
@@ -542,7 +542,7 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-q_d(x)=10^{-d}\operatorname{round}_{\mathrm{even}}(10^d x) \\
+q_d(x)=10^{-d}\mathrm{round}_{\mathrm{even}}(10^d x) \\
  q_2(1/8)=0.12 
 \end{gathered}
 $$
@@ -646,8 +646,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)},\ ab\ne0 \\
-\operatorname{lcm}(12,18)=36 
+\mathrm{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)},\ ab\ne0 \\
+\mathrm{lcm}(12,18)=36 
 \end{gathered}
 $$
 
