@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-公開済みバージョンは alpha プレリリースです。このプロジェクトはベータテスト中であり、本番環境での使用は避けてください。
+公開済みバージョンは alpha プレリリースです。このプロジェクトはアルファ段階であり、本番環境での使用は避けてください。
 
 **ソースファイル**
 

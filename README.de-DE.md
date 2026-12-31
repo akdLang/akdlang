@@ -24,12 +24,12 @@ akdLang ist eine statisch typisierte Sprache, die prozedurale und objektorientie
 |---|---|
 | Edition | Standard Edition (SE) |
 | Aktuelle Quellcodeversion | `1.0.0-alpha.2` |
-| Entwicklungsphase | Betatests nach dem Einfrieren des Funktionsumfangs am 2026-12-24 |
+| Entwicklungsphase | Alpha: genehmigte Sprachfunktionen kommen noch vor der Beta hinzu |
 | Zuletzt veröffentlichtes Paket | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (Vorabversion) |
 | Release-Kandidat | `1.0.0-alpha.2` (noch nicht veröffentlicht; siehe [Installation](docs/de-DE/install.md)) |
 | Zielplattform | Linux x86-64; Paket für Ubuntu 24.04 |
 
-Die Betatestphase bedeutet nicht, dass ein Betapaket veröffentlicht wurde. Die Versionsfolge bleibt `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Noch nicht für den Produktiveinsatz geeignet.** Siehe [bekannte Einschränkungen](docs/de-DE/limitations.md).
+Die Versionsfolge bleibt `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Noch nicht für den Produktiveinsatz geeignet.** Siehe [bekannte Einschränkungen](docs/de-DE/limitations.md).
 
 ## Schnellstart
 

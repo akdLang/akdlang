@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-A versão publicada é um pré-lançamento alpha. O projeto está em testes beta; não o utilize em produção.
+A versão publicada é um pré-lançamento alpha. O projeto está na fase alpha; não o utilize em produção.
 
 **Arquivos-fonte**
 
@@ -10,7 +10,7 @@ A versão publicada é um pré-lançamento alpha. O projeto está em testes beta
 
 **Linguagem**
 
-- O [capítulo de classes](language.md#classes) descreve `PUBLIC`, `PROTECTED`, `PRIVATE` e interfaces `INTF`/`IMPL`. Os construtores são públicos; a sobrecarga de métodos comuns e construtores é por aridade, não por tipos de mesma aridade. Não há herança entre interfaces nem sobrecarga de métodos virtuais ou de contratos. Arrays de referências a classes e interfaces são admitidos localmente e como parâmetros de uma ou duas dimensões, mas não como campos; não há coleções redimensionáveis. O acesso direto a campos de temporários exige uma variável. Consulte [classes e callbacks de instância](objects.md) e os contratos da POO.
+- O [capítulo de classes](language.md#classes) descreve `PUBLIC`, `PROTECTED`, `PRIVATE` e interfaces `INTF`/`IMPL`. Os construtores são públicos; a sobrecarga de métodos comuns e construtores é por aridade, não por tipos de mesma aridade. Não há herança entre interfaces nem sobrecarga de métodos virtuais ou de contratos. Arrays de referências a classes e interfaces são admitidos localmente e como parâmetros de uma ou duas dimensões, mas não como campos. Para um campo que cresce, use [`List`](language.md#listas). O acesso direto a campos de temporários exige uma variável. Consulte [classes e callbacks de instância](objects.md) e os contratos da POO.
 - Blocos, parênteses, sinais, chamadas e métodos encadeados podem ser aninhados até 256 níveis no total. Uma cadeia longa de `ELSE IF` ou uma soma longa não constitui aninhamento. Os blocos de `NAMESPACE` são contados separadamente, também até 256 níveis.
 
 **Plataforma**
