@@ -1,0 +1,37 @@
+// Tratamento de erros com TRY, CATCH e THROW.
+Int Fcc_SACAR(Int $VR_SALDO, Int $VR_VALOR) ::
+    IF $VR_VALOR <= 0 :: THROW "valor invalido"; ::EIF
+    IF $VR_VALOR > $VR_SALDO :: THROW "saldo insuficiente"; ::EIF
+    ret $VR_SALDO - $VR_VALOR;
+::EFcc
+
+// Um texto que nao e numero vale zero.
+Int Fcc_NUMERO(Str $VR_TEXTO) ::
+    TRY ::
+        ret Int($VR_TEXTO);
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> "ignorado: " >> $VR_TEXTO >> " (" >> $VR_E.$VR_CODE >> ")" \L;
+        ret 0;
+    ::ECATCH
+::EFcc
+
+Int Fcc_MAIN() ::
+    List<Str> $VR_PEDIDOS;
+    $VR_PEDIDOS.Fcc_ADD("30");
+    $VR_PEDIDOS.Fcc_ADD("abc");
+    $VR_PEDIDOS.Fcc_ADD("90");
+    $VR_PEDIDOS.Fcc_ADD("20");
+
+    Int $VR_SALDO = 100;
+    FOR Int $VR_I = 0; $VR_I < $VR_PEDIDOS.Fcc_LEN(); $VR_I++ ::
+        TRY ::
+            $VR_SALDO = Fcc_SACAR($VR_SALDO, Fcc_NUMERO($VR_PEDIDOS[$VR_I]));
+            Psh >> "saldo: " >> $VR_SALDO \L;
+        ::ETRY
+        CATCH Error $VR_E ::
+            Psh >> "recusado: " >> $VR_E.$VR_MESSAGE \L;
+        ::ECATCH
+    ::EFOR
+    ret 0;
+::EFcc

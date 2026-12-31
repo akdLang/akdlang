@@ -99,7 +99,7 @@ $$
 
 - **Domain and units:** Converts degrees to radians; any finite angle.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -125,7 +125,7 @@ $$
 
 - **Domain and units:** Converts radians to degrees; any finite angle. The program uses a Double approximation of pi.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -151,7 +151,7 @@ $$
 
 - **Domain and units:** Returns an equivalent angle in the interval from −π (inclusive) to π (exclusive); radians.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -177,7 +177,7 @@ $$
 
 - **Domain and units:** Radius r ≥ 0; area of the disk.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -203,7 +203,7 @@ $$
 
 - **Domain and units:** Radius r ≥ 0; circumference, in length units.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -229,7 +229,7 @@ $$
 
 - **Domain and units:** Radius r ≥ 0 and angle θ between 0 and 2π inclusive, in radians.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -255,7 +255,7 @@ $$
 
 - **Domain and units:** Semiaxes a and b ≥ 0.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -281,7 +281,7 @@ $$
 
 - **Domain and units:** Parallel bases a and b and perpendicular height h, all nonnegative.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -307,7 +307,7 @@ $$
 
 - **Domain and units:** Nonnegative sides a, b and c satisfying the triangle inequalities, equality allowed. The implementation evaluates Kahan’s rearrangement of Heron’s formula; a degenerate triangle has zero area.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -333,7 +333,7 @@ $$
 
 - **Domain and units:** Radius r ≥ 0; total spherical surface.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -359,7 +359,7 @@ $$
 
 - **Domain and units:** Radius r ≥ 0; enclosed volume.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -385,7 +385,7 @@ $$
 
 - **Domain and units:** Radius r and height h ≥ 0; includes both circular bases.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -411,7 +411,7 @@ $$
 
 - **Domain and units:** Radius r and height h ≥ 0.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -437,7 +437,7 @@ $$
 
 - **Domain and units:** Radius r and perpendicular height h ≥ 0; total surface including the base. The slant height is √(r²+h²).
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -463,7 +463,7 @@ $$
 
 - **Domain and units:** Radius r and perpendicular height h ≥ 0.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -489,7 +489,7 @@ $$
 
 - **Domain and units:** Rectangular box with side lengths a, b and c ≥ 0; all six faces.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -515,7 +515,7 @@ $$
 
 - **Domain and units:** Rectangular box with side lengths a, b and c ≥ 0.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -541,7 +541,7 @@ $$
 
 - **Domain and units:** Base area B and perpendicular height h ≥ 0; B is already in square units.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -567,7 +567,7 @@ $$
 
 - **Domain and units:** Major radius R and tube radius r with 0 ≤ r ≤ R.
 
-Expected output:
+Example and expected output:
 
 ```akdlang
 CALL_LIB AKGEOMATH;

@@ -147,7 +147,7 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\arg(x+iy)=\operatorname{atan2}(y,x) \\
+\arg(x+iy)=\mathrm{atan2}(y,x) \\
 \arg(3+4i)\approx0.927295 
 \end{gathered}
 $$
@@ -384,8 +384,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{Log}z=\ln|z|+i\arg z \\
-\operatorname{Log}(2i)=\ln2+i\frac\pi2 
+\mathrm{Log}\,z=\ln|z|+i\arg z \\
+\mathrm{Log}(2i)=\ln2+i\frac\pi2 
 \end{gathered}
 $$
 
@@ -474,7 +474,7 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-z^w=e^{w\operatorname{Log}z} \\
+z^w=e^{w\mathrm{Log}\,z} \\
 (2+i)^2=3+4i 
 \end{gathered}
 $$

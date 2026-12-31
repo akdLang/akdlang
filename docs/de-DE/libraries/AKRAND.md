@@ -182,7 +182,7 @@ Int Fcc_MAIN() ::
 $$
 \begin{gathered}
 Y=(x_{\pi(1)},\ldots,x_{\pi(n)}),\quad\pi\in S_n \\
- \operatorname{sort}(Y)=(1,2,3) 
+ \mathrm{sort}(Y)=(1,2,3) 
 \end{gathered}
 $$
 

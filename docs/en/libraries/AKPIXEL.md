@@ -20,7 +20,7 @@ RGBA images with 8 bits per channel, with the origin at the upper-left corner.
 
 `IMGLOAD` recognizes the format from the content, and `IMGSAVE` from the extension. On failure, they return `NULL` or `FALSE`, with the reason in `IMGERR`.
 
-**Limits.** 32,768 pixels per side and 67,108,864 pixels per image, within the combined limit of 256 MiB for objects. EXIF orientation and color profiles are ignored.
+**Limits.** 32,768 pixels per side and 67,108,864 pixels per image, within the combined limit of 4 GiB for objects. EXIF orientation and color profiles are ignored.
 
 [Executable example](../../../examples/libraries/akpixel.akdl) · [All libraries](README.md)
 

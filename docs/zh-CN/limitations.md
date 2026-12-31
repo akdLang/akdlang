@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-已发布的版本是 alpha 预发布版本。项目处于 beta 测试阶段，请勿用于生产环境。
+已发布的版本是 alpha 预发布版本。项目处于 alpha 阶段，请勿用于生产环境。
 
 **源文件**
 
@@ -18,12 +18,16 @@
 - 仅支持 Linux x86-64。软件包已在 Ubuntu 24.04 上测试。
 - 单线程，不保证实时性。
 - 编译后的程序采用静态方式，但使用 SQLite、HTTP、图像、密码学或正则表达式的库需要系统软件包。
+- `TRY` 不捕获库的错误、内存不足或 `ASSERT`：程序以代码 2 结束。没有 `FINALLY`。
 
 **容量**
 
 - `Matrix`、`Vector` 及使用字面量大小的数组：8192 个元素。一个频谱最多 4096 个采样点。
-- 文本：同时使用的容量为 64 MiB。矩阵和向量的限制相同。
-- `BigInt`、`BigRat` 和 `Complex`：同时最多 8192 个对象。`BigInt`：16384 位。
+- 文本：同时使用的容量为 1 GiB。矩阵和向量的限制相同。
+- 已编译程序的环境变量 `AKDLANG_MEMORY` 可更改这些限制，单位为 MiB：`AKDLANG_MEMORY=4096 ./program` 为每组提供 4 GiB。库对象的限制是其四倍。单个文本最多 1 GiB。接近限制时，即使存在程序已不再使用但尚未释放的内存，非常大的文本或对象也可能被拒绝。
+- `List`：元素共 1 GiB，与计算大小的数组共用。`AKDLANG_MEMORY` 也会改变此限制。`Fcc_SORT` 在排序期间每个元素额外使用 16 字节，不计入此限制。
+- `Map`：与 `List` 共用限制，每个位置占 40 字节。位置不足时容量加倍，因此默认限制可容纳 16,777,216 个键。接近限制时，映射仍会重用已移除键的位置。
+- `BigInt`、`BigRat` 和 `Complex`：同时最多 262144 个对象。`BigInt`：16384 位。
 
 **数值**
 

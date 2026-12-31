@@ -817,6 +817,15 @@ R516	%s exige un nombre non négatif
 R517	Fcc_BIGMODPOW exige un exposant non négatif et un module supérieur à zéro
 R518	Fcc_BIGMODINV exige un module supérieur à 1
 R519	Fcc_BIGMODINV exige des nombres premiers entre eux
+R520	AKDLANG_MEMORY exige des MiB entre 1 et 1048576
+R521	List non initialisée
+R522	une List ne peut pas être utilisée pendant Fcc_SORT
+R523	indice de List hors limites
+R524	limite de mémoire de List dépassée
+R525	Map non initialisé
+R526	clé absente de Map : %.255s
+R527	limite de mémoire de Map dépassée
+R528	collection modifiée pendant FOREACH
 C313	le constructeur de CLASS exige PUBLIC
 C314	OVRD ne peut pas réduire la visibilité : {0}
 C307	accès refusé au membre {0} : {1}.{2}
@@ -826,3 +835,18 @@ C310	NEW refuse INTF : {0}
 C311	{0} exige une méthode publique pour {1}
 C312	signature incompatible avec {0}
 C315	imbrication au-delà de la limite de {0} niveaux
+C316	REF n’accepte pas un élément de {0}
+C317	un élément de {0} n’est pas accepté ici ; utilisez une variable
+C318	Psh n’affiche pas une List : {0}
+C319	List exige Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS ou LIVE STRUCT, reçu {0}
+C320	indice en trop pour {0}
+C321	Fcc_SORT de {0} exige une fonction de comparaison : Int Fcc_X({1}, {1})
+C322	List exige le type de ses éléments : List<Int>
+C323	TRY exige CATCH Error $VR_NOM :: après ::ETRY
+C324	CATCH une seule fois, après ::ETRY
+C325	Map exige une clé Str, Int, Char, Byte, Bool ou ENUM, reçu {0}
+C326	Map exige une valeur Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS ou LIVE STRUCT, reçu {0}
+C327	Map exige les types de la clé et de la valeur : Map<Str, Int>
+C328	Psh n’affiche pas une Map : {0}
+C329	FOREACH exige une List ou une Map, reçu {0}
+C330	FOREACH exige Type $VR_NOM IN collection

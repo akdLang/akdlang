@@ -19,7 +19,7 @@ São 31. Importe cada uma com `CALL_LIB NOME;` no início do arquivo. As marcada
 - **Falha que depende do ambiente ou dos dados** (arquivo ausente, JSON inválido, banco fora do ar) devolve `NULL`, `FALSE`, -1 ou texto vazio. A função terminada em `ERR` diz o motivo.
 - Ângulos são em radianos.
 - `Csv`, `Database`, `DbResult`, `HttpResponse`, `Image`, `Json`, `Socket` e `StrList` são tipos das bibliotecas. O nome só existe em um arquivo que importa uma delas.
-- Esses objetos são liberados pelo coletor. Juntos, têm limite de 256 MiB. Feche conexões com `DBCLOSE` e `NETCLOSE` para não depender da coleta.
+- Esses objetos são liberados pelo coletor. Juntos, têm limite de 4 GiB. Feche conexões com `DBCLOSE` e `NETCLOSE` para não depender da coleta.
 - Um callback é o nome de uma função do programa ou um parâmetro FBACK.
 - Matrix e Vector têm até 8.192 elementos. Esse limite é anterior e vale para AKFFT, AKSIGNAL, AKODE, `CSVVECTOR` e `IMGMATRIX`.
 

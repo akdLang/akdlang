@@ -100,7 +100,7 @@ $$
 
 - **Domaine et unités:** Convertit des degrés en radians ; tout angle fini.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -126,7 +126,7 @@ $$
 
 - **Domaine et unités:** Convertit des radians en degrés ; tout angle fini. Le programme utilise une approximation de pi de type Double.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -152,7 +152,7 @@ $$
 
 - **Domaine et unités:** Renvoie un angle équivalent dans l'intervalle de −π inclus à π exclu, en radians.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -178,7 +178,7 @@ $$
 
 - **Domaine et unités:** Rayon r ≥ 0 ; aire du disque.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -204,7 +204,7 @@ $$
 
 - **Domaine et unités:** Rayon r ≥ 0 ; longueur de la circonférence.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -230,7 +230,7 @@ $$
 
 - **Domaine et unités:** Rayon r ≥ 0 et angle θ compris entre 0 et 2π inclus, en radians.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -256,7 +256,7 @@ $$
 
 - **Domaine et unités:** Demi-axes a et b ≥ 0.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -282,7 +282,7 @@ $$
 
 - **Domaine et unités:** Bases parallèles a et b et hauteur perpendiculaire h, toutes non négatives.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -308,7 +308,7 @@ $$
 
 - **Domaine et unités:** Côtés a, b et c non négatifs satisfaisant les inégalités triangulaires, égalité admise. L'implémentation utilise la reformulation de Kahan de la formule de Héron ; un triangle dégénéré a une aire nulle.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -334,7 +334,7 @@ $$
 
 - **Domaine et unités:** Rayon r ≥ 0 ; aire totale de la surface sphérique.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -360,7 +360,7 @@ $$
 
 - **Domaine et unités:** Rayon r ≥ 0 ; volume intérieur.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -386,7 +386,7 @@ $$
 
 - **Domaine et unités:** Rayon r et hauteur h ≥ 0 ; comprend les deux bases circulaires.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -412,7 +412,7 @@ $$
 
 - **Domaine et unités:** Rayon r et hauteur h ≥ 0.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -438,7 +438,7 @@ $$
 
 - **Domaine et unités:** Rayon r et hauteur perpendiculaire h ≥ 0 ; aire totale, base comprise. La génératrice vaut √(r²+h²).
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -464,7 +464,7 @@ $$
 
 - **Domaine et unités:** Rayon r et hauteur perpendiculaire h ≥ 0.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -490,7 +490,7 @@ $$
 
 - **Domaine et unités:** Pavé droit d'arêtes a, b et c ≥ 0 ; comprend les six faces.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -516,7 +516,7 @@ $$
 
 - **Domaine et unités:** Pavé droit d'arêtes a, b et c ≥ 0.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -542,7 +542,7 @@ $$
 
 - **Domaine et unités:** Aire de base B et hauteur perpendiculaire h ≥ 0 ; B est déjà en unités carrées.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -568,7 +568,7 @@ $$
 
 - **Domaine et unités:** Rayon majeur R et rayon du tube r, avec 0 ≤ r ≤ R.
 
-Sortie attendue:
+Exemple et sortie attendue:
 
 ```akdlang
 CALL_LIB AKGEOMATH;

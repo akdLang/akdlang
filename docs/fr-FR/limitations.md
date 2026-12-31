@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-La version publiée est une préversion alpha. Le projet est en phase de test bêta ; ne l’utilisez pas en production.
+La version publiée est une préversion alpha. Le projet est en phase alpha ; ne l’utilisez pas en production.
 
 **Fichiers sources**
 
@@ -18,12 +18,16 @@ La version publiée est une préversion alpha. Le projet est en phase de test b�
 - Linux x86-64 uniquement. Le paquet a été testé sur Ubuntu 24.04.
 - Un seul fil d’exécution. Aucune garantie de temps réel.
 - Les programmes compilés sont statiques, mais les bibliothèques qui utilisent SQLite, HTTP, les images, la cryptographie ou les expressions régulières nécessitent les paquets du système.
+- `TRY` n’intercepte ni les erreurs des bibliothèques, ni le manque de mémoire, ni `ASSERT` : le programme se termine avec le code 2. `FINALLY` n’existe pas.
 
 **Tailles**
 
 - `Matrix`, `Vector` et tableaux dont la taille est un littéral : 8192 éléments. Un spectre contient jusqu’à 4096 échantillons.
-- Textes : 64 Mio utilisés simultanément. Même limite pour les matrices et vecteurs.
-- `BigInt`, `BigRat` et `Complex` : 8192 objets simultanément. `BigInt` : 16384 bits.
+- Textes : 1 Gio utilisés simultanément. Même limite pour les matrices et vecteurs.
+- `AKDLANG_MEMORY`, une variable d’environnement du programme compilé, modifie ces limites, en Mio : `AKDLANG_MEMORY=4096 ./programme` donne 4 Gio à chaque groupe. Les objets des bibliothèques disposent de quatre fois plus. Un texte occupe au plus 1 Gio. Près de la limite, un texte ou un objet très grand peut être refusé même s’il reste de la mémoire que le programme n’utilise plus et qui n’est pas encore libérée.
+- `List` : 1 Gio d’éléments, avec les tableaux de taille calculée. `AKDLANG_MEMORY` change aussi cette limite. `Fcc_SORT` utilise 16 octets de plus par élément pendant le tri, hors de cette limite.
+- `Map` : partage la limite de `List`, avec 40 octets par emplacement. Les emplacements doublent quand ils manquent ; la limite par défaut permet donc 16 777 216 clés. Près de la limite, la map réutilise encore les emplacements des clés retirées.
+- `BigInt`, `BigRat` et `Complex` : 262144 objets simultanément. `BigInt` : 16384 bits.
 
 **Nombres**
 

@@ -10,7 +10,7 @@ JSON gemäß RFC 8259.
 - Die Reihenfolge der Eigenschaften bleibt erhalten. Ein wiederholter Name erhält den letzten Wert.
 - `JSONFIND` verwendet Pfade nach RFC 6901, etwa `/itens/0/nome`.
 
-**Grenzen.** 256 Ebenen Verschachtelungstiefe und insgesamt 256 MiB für alle Bibliotheksobjekte.
+**Grenzen.** 256 Ebenen Verschachtelungstiefe und insgesamt 4 GiB für alle Bibliotheksobjekte.
 
 **Fehler.** Lesen eines Wertes mit einer Funktion für einen anderen Typ. `JSONTYPE` gibt den Typ vorab an.
 

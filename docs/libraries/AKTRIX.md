@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/libraries/AKTRIX.md) · [🇧🇷 Português (Brasil)](AKTRIX.md) · [🇪🇸 Español](../es-ES/libraries/AKTRIX.md) · [🇫🇷 Français](../fr-FR/libraries/AKTRIX.md) · [🇩🇪 Deutsch](../de-DE/libraries/AKTRIX.md) · [🇯🇵 日本語](../ja-JP/libraries/AKTRIX.md) · [🇨🇳 简体中文](../zh-CN/libraries/AKTRIX.md)
 
-Matrix e Vector de Double, com até 8.192 elementos por objeto e 64 MiB somados.
+Matrix e Vector de Double, com até 8.192 elementos por objeto e 1 GiB somados.
 
 [Exemplo executável](../../examples/matrizes.akdl) · [Todas as bibliotecas](README.md)
 
@@ -225,8 +225,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{tr}(A)=\sum_{i=1}^n a_{ii}\\
-\operatorname{tr}(A)=1+4=5
+\mathrm{tr}(A)=\sum_{i=1}^n a_{ii}\\
+\mathrm{tr}(A)=1+4=5
 \end{gathered}
 $$
 
@@ -363,8 +363,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-A\in\mathbb R^{m\times n}\implies \operatorname{rows}(A)=m\\
-\operatorname{rows}\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}=2
+A\in\mathbb R^{m\times n}\implies \mathrm{rows}(A)=m\\
+\mathrm{rows}\,\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}=2
 \end{gathered}
 $$
 
@@ -390,8 +390,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-A\in\mathbb R^{m\times n}\implies \operatorname{cols}(A)=n\\
-\operatorname{cols}\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}=3
+A\in\mathbb R^{m\times n}\implies \mathrm{cols}(A)=n\\
+\mathrm{cols}\,\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}=3
 \end{gathered}
 $$
 
@@ -417,8 +417,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-x=(x_1,\ldots,x_n)\implies\operatorname{len}(x)=n\\
-\operatorname{len}(1,2,3)=3
+x=(x_1,\ldots,x_n)\implies\mathrm{len}(x)=n\\
+\mathrm{len}(1,2,3)=3
 \end{gathered}
 $$
 

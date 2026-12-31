@@ -8,6 +8,7 @@
 #undef __GLIBC_USE_C23_STRTOL
 #define __GLIBC_USE_C23_STRTOL 0
 #include <stdint.h>
+#include <sys/auxv.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <stdio.h>
@@ -57,26 +58,48 @@ static const char*tr(const char*s){
  }
  return s;
 }
-static void fail(const char*s){s=tr(s);system_cleanup();fprintf(stderr,"akdLang runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
+static _Noreturn void stop(const char*s){system_cleanup();fprintf(stderr,"akdLang runtime: %s\n",s);if(ak_source&&ak_line)fprintf(stderr,"AKD_RUNTIME %s:%" PRIu64 ": %s\n",ak_source,ak_line,s);exit(2);}
+static _Noreturn void fail(const char*s){stop(tr(s));}
+static _Noreturn void language_error(const char*s);
+static _Noreturn void language_error_of(const char*s,const char*part);
 typedef struct { size_t r,c; uint64_t v[]; } Mat;
 /* Non-moving collector, conservative for the generated akdLang frames only.
    Only LIVE STRUCT instances hold akdLang heap references, at the words that
    their descriptor lists. GMP owns its internal limbs.
    Interior roots keep a matrix alive during nested indexed assignments. */
-enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY, GC_REFS, GC_MARKED_REFS, GC_OBJECT };
-#define STR_LIMIT (64UL*1024*1024)
-#define MAT_LIMIT (64UL*1024*1024)
-#define ADV_MAX 8192u
-#define LIVE_LIMIT (64UL*1024*1024)
-#define ARRAY_LIMIT (64UL*1024*1024)
-static size_t str_bytes,mat_bytes,adv_count,live_bytes,array_bytes;
+enum { GC_STR, GC_MAT, GC_COMPLEX, GC_BIG, GC_RAT, GC_LU, GC_LIVE, GC_ARRAY, GC_REFS, GC_MARKED_REFS, GC_OBJECT, GC_LIST, GC_MAP };
+// The type of the items has the numbers of the debugger. Up to ENUM, only Str
+// is a reference.
+enum { LIST_FLOAT=1, LIST_DOUBLE=2, LIST_STR=3, LIST_ENUM=15 };
+// changes counts what changed the size, for FOREACH.
+typedef struct { uint64_t*items; size_t n,cap,busy; uint64_t type,changes; } List;
+typedef struct { uint64_t hash,key,value; } MapEntry;
+// n entries are in use, among the first ones, of the room for cap.
+typedef struct { MapEntry*entries; size_t n,used,cap; uint64_t key,value,changes; } Map;
+static int item_refs(uint64_t type){return type==LIST_STR||type>LIST_ENUM;}
+static void list_free(List*l);
+static void map_free(Map*m);
+/* Bytes that each group may have in use: Str, Matrix and Vector, arrays, and
+   objects with LIVE STRUCT. The objects of the libraries have four times as
+   much. AKDLANG_MEMORY changes it, in MiB. */
+#define MIB ((size_t)1024*1024)
+size_t ak_memory_limit=1024*MIB;
+// One text has up to 1 GiB, so that its length fits in the int of the C libraries.
+#define STR_LIMIT (ak_memory_limit<1024*MIB?ak_memory_limit:1024*MIB)
+#define MAT_LIMIT ak_memory_limit
+#define ADV_MAX 262144u
+#define LIVE_LIMIT ak_memory_limit
+#define ARRAY_LIMIT ak_memory_limit
+#define OBJECT_LIMIT (4*ak_memory_limit)
+static size_t str_bytes,mat_bytes,adv_count,live_bytes,array_bytes,object_bytes;
 typedef struct { uintptr_t base; size_t size,next; unsigned kind,mark; } GcObject;
 // Marked instances whose fields were not followed yet, linked by table index.
 #define GC_NONE SIZE_MAX
-static size_t gc_work=GC_NONE,gc_live_kept;
+static size_t gc_work=GC_NONE,gc_survivors;
 static GcObject *gc_objects;
 static size_t gc_count,gc_cap,gc_debt,gc_new,gc_bytes,gc_peak,gc_allocated,gc_freed,gc_cycles;
 static int gc_stress;
+static size_t gc_kept; // bytes in use after the last collection
 // Explicit roots for callback arguments, including nested numerical calls.
 #define NUMERICAL_DEPTH 32
 static uintptr_t system_inputs[NUMERICAL_DEPTH];
@@ -85,18 +108,36 @@ uint64_t ak_class_statics[8192], ak_static_count;
 unsigned char ak_static_tags[8192];
 uint64_t ak_gc_pending;
 static void gc_destroy(GcObject *o);
+/* Asks for a collection when enough was allocated since the last one: half of
+   what survived, so that the work stays proportional to the allocations, but
+   never more than a quarter of the room left in the fullest group, so that
+   garbage alone rarely reaches a limit. Arrays collect before their own limit
+   is an error, so they do not count. */
+static void gc_pace(void){
+ size_t full=str_bytes>mat_bytes?str_bytes:mat_bytes;
+ if(full<live_bytes)full=live_bytes;
+ size_t due=gc_kept/2,language=(ak_memory_limit-full)/4,library=(OBJECT_LIMIT-object_bytes)/4;
+ if(due>language)due=language;
+ if(due>library)due=library;
+ if(due<MIB)due=MIB;
+ // Wait for as many allocations as objects survived, so that building a
+ // large structure does not mark all of it again every 256 allocations.
+ // The numbers of AKMAG and AKCOMPLEX have a limit of their own.
+ size_t fresh=gc_survivors;
+ if(adv_count&&fresh>(ADV_MAX-adv_count)/2)fresh=(ADV_MAX-adv_count)/2;
+ if(fresh<256)fresh=256;
+ if(gc_stress||gc_new>=fresh||gc_debt>=due)ak_gc_pending=1;
+}
 static void *gc_alloc(size_t n,unsigned kind){
  if(gc_count==gc_cap){size_t cap=gc_cap?gc_cap*2:256;if(cap<gc_cap||cap>SIZE_MAX/sizeof(GcObject))fail("limite de metadados GC");void*p=realloc(gc_objects,cap*sizeof(GcObject));if(!p)fail("memoria GC insuficiente");gc_objects=p;gc_cap=cap;}
  void*p=calloc(1,n);if(!p)fail("memoria GC insuficiente");
  gc_objects[gc_count++]=(GcObject){(uintptr_t)p,n,GC_NONE,kind,0};
  gc_bytes+=n;if(gc_bytes>gc_peak)gc_peak=gc_bytes;gc_allocated++;gc_debt+=n;gc_new++;
- // Wait for as many allocations as instances survived, so that building a
- // large structure does not mark all of it again every 256 allocations.
- if(gc_stress||gc_new>=(gc_live_kept>256?gc_live_kept:256)||gc_debt>=1024*1024)ak_gc_pending=1;
+ gc_pace();
  return p;
 }
 static int gc_compare(const void*a,const void*b){uintptr_t x=((const GcObject*)a)->base,y=((const GcObject*)b)->base;return (x>y)-(x<y);}
-static void gc_mark(uintptr_t v){size_t l=0,r=gc_count;while(l<r){size_t m=l+(r-l)/2;if(gc_objects[m].base<=v)l=m+1;else r=m;}if(l){GcObject*o=&gc_objects[l-1];if(v-o->base<o->size&&!o->mark){o->mark=1;if(o->kind==GC_LIVE||o->kind==GC_REFS||o->kind==GC_MARKED_REFS){o->next=gc_work;gc_work=l-1;}}}}
+static void gc_mark(uintptr_t v){size_t l=0,r=gc_count;while(l<r){size_t m=l+(r-l)/2;if(gc_objects[m].base<=v)l=m+1;else r=m;}if(l){GcObject*o=&gc_objects[l-1];if(v-o->base<o->size&&!o->mark){o->mark=1;if(o->kind==GC_LIVE||o->kind==GC_REFS||o->kind==GC_MARKED_REFS||(o->kind==GC_LIST&&item_refs(((const List*)o->base)->type))||(o->kind==GC_MAP&&(item_refs(((const Map*)o->base)->key)||item_refs(((const Map*)o->base)->value)))){o->next=gc_work;gc_work=l-1;}}}}
 // Layout: descriptor address, words, one underflow mark byte per word. The
 // descriptor has the word count, the reference count and their positions.
 // It lies in the generated image without alignment.
@@ -113,6 +154,19 @@ static void gc_trace(void){
    for(size_t i=0;i<count;i++)gc_mark(items[i]);
    continue;
   }
+  if(o->kind==GC_LIST){
+   const List*l=(const List*)o->base;
+   for(size_t i=0,n=l->busy?l->busy:l->n;i<n;i++)gc_mark(l->items[i]);
+   continue;
+  }
+  if(o->kind==GC_MAP){
+   const Map*m=(const Map*)o->base;
+   for(size_t i=0;i<m->used;i++){
+    if(item_refs(m->key))gc_mark(m->entries[i].key);
+    if(item_refs(m->value))gc_mark(m->entries[i].value);
+   }
+   continue;
+  }
   const Live*x=(const Live*)o->base;
   for(size_t i=0,n=live_type(x->type,1);i<n;i++)gc_mark(x->v[live_type(x->type,2+i)]);
  }
@@ -124,9 +178,9 @@ static void gc_collect(uintptr_t low){
  /* Scan active frames (including native AKFLUX bridges), including pushed expression operands. */
  for(uintptr_t p=low;p<ak_stack_top;p+=sizeof(uintptr_t)){uintptr_t v;memcpy(&v,(const void*)p,sizeof v);gc_mark(v);}
  for(size_t i=0;i<ak_static_count;i++)gc_mark(ak_class_statics[i]);
- gc_trace();gc_live_kept=0;
- size_t keep=0;for(size_t i=0;i<gc_count;i++){GcObject*o=&gc_objects[i];if(o->mark){o->mark=0;gc_live_kept+=o->kind==GC_LIVE;gc_objects[keep++]=*o;}else gc_destroy(o);}
- gc_count=keep;gc_cycles++;gc_debt=gc_new=0;ak_gc_pending=0;
+ gc_trace();
+ size_t keep=0;for(size_t i=0;i<gc_count;i++){GcObject*o=&gc_objects[i];if(o->mark){o->mark=0;gc_objects[keep++]=*o;}else gc_destroy(o);}
+ gc_count=gc_survivors=keep;gc_cycles++;gc_debt=gc_new=0;gc_kept=gc_bytes+object_bytes;ak_gc_pending=0;
 }
 uint64_t ak_gc_point(uintptr_t low){if(ak_gc_pending)gc_collect(low);return 0;}
 static void gc_finish(void){
@@ -136,6 +190,40 @@ static void gc_finish(void){
 }
 static void adv_show(FILE*,uint64_t,uint64_t);
 static void debug_number(FILE* out,uint64_t v,int ty){if(ty==0)fprintf(out,"%" PRId64,(int64_t)v);else fprintf(out,"%.17g",d(v));}
+static void debug_text(FILE*out,uint64_t v){
+ const unsigned char*q=(const unsigned char*)(uintptr_t)v;
+ int i=0;
+ fputc('"',out);
+ if(q)for(;i<80&&q[i];i++){unsigned char c=q[i];if(c=='"'||c=='\\')fprintf(out,"\\%c",c);else if(c<32||c>=127)fprintf(out,"\\x%02x",c);else fputc(c,out);}
+ if(q&&i==80&&q[i])fputs("...",out);
+ fputc('"',out);
+}
+// An item of a List or of an array.
+static void debug_item(FILE*out,uint64_t x,int type){
+ if(type==LIST_STR)debug_text(out,x);
+ else if(type==13)fprintf(out,"U+%04" PRIX64,x);
+ else if(type>LIST_ENUM)fputs(x?"<referencia>":"<nulo>",out);
+ else debug_number(out,x,type==LIST_FLOAT||type==LIST_DOUBLE?2:0);
+}
+static void debug_list(FILE*out,const List*l){
+ const size_t n=l->busy?l->busy:l->n;
+ fprintf(out,"[%zu] {",n);
+ for(size_t i=0;i<n&&i<8;i++){
+  const uint64_t x=l->items[i];
+  if(i)fputs(", ",out);
+  debug_item(out,x,(int)l->type);
+ }
+ fputs(n>8?", ...}":"}",out);
+}
+static void debug_map(FILE*out,const Map*m){
+ fprintf(out,"[%zu] {",m->n);
+ size_t shown=0;
+ for(size_t i=0;i<m->used&&shown<8;i++)if(m->entries[i].hash){
+  if(shown++)fputs(", ",out);
+  debug_item(out,m->entries[i].key,(int)m->key);fputs(": ",out);debug_item(out,m->entries[i].value,(int)m->value);
+ }
+ fputs(m->n>8?", ...}":"}",out);
+}
 /* Native statement-boundary debugger: private pipes 3 (commands), 4 (events). */
 uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
  static FILE *cmd,*evt; static int init;
@@ -150,25 +238,27 @@ uint64_t ak_debug_point(uint64_t line,const char* desc,uintptr_t frame){
   uint64_t a[3];memcpy(a,(const void*)(frame+off),sizeof a);const uint64_t* x=(const uint64_t*)(uintptr_t)a[0];size_t n=a[1]*a[2];
   if(!x)fputs("<nulo>",evt);
   else if(count==-1)fprintf(evt,"[%" PRIu64 "] {",a[1]);else fprintf(evt,"[%" PRIu64 " x %" PRIu64 "] {",a[1],a[2]);
-  for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,x[i],ty);}if(x)fputs(n>8?", ...}":"}",evt);}
- else if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_number(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
+  for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_item(evt,x[i],ty);}if(x)fputs(n>8?", ...}":"}",evt);}
+ else if(count){fprintf(evt,"[%d] {",count);for(int i=0;i<count&&i<8;i++){uint64_t x;memcpy(&x,(const void*)(frame+off+8*i),8);if(i)fputs(", ",evt);debug_item(evt,x,ty);}fputs(count>8?", ...}":"}",evt);}
  else if(ty==13)fprintf(evt,"U+%04" PRIX64,v); /* Char */
  else if(ty==11||ty==12||ty==15)debug_number(evt,v,0); /* Bool, Byte, ENUM ordinal */
  else if(ty<=2)debug_number(evt,v,ty);
- else if(ty==3){const unsigned char* q=(const unsigned char*)(uintptr_t)v;fputc('"',evt);int i=0;if(q)for(;i<80&&q[i];i++){unsigned char c=q[i];if(c=='"'||c=='\\')fprintf(evt,"\\%c",c);else if(c<32||c>=127)fprintf(evt,"\\x%02x",c);else fputc(c,evt);}if(q&&i==80&&q[i])fputs("...",evt);fputc('"',evt);}
+ else if(ty==3)debug_text(evt,v);
+ else if(ty==20&&v)debug_list(evt,(const List*)(uintptr_t)v);
+ else if(ty==21&&v)debug_map(evt,(const Map*)(uintptr_t)v);
  else if(v&&(ty==6||ty==7)){const Mat* m=(const Mat*)(uintptr_t)v;size_t n=m->r*m->c;fprintf(evt,"[%zu x %zu] {",m->r,m->c);for(size_t i=0;i<n&&i<8;i++){if(i)fputs(", ",evt);debug_number(evt,m->v[i],2);}fputs(n>8?", ...}":"}",evt);}
  else if(ty>=8&&ty<=10)adv_show(evt,v,ty);else fprintf(evt,"%s",v?"<referencia>":"<nulo>");fputc('\n',evt);p=strchr(p,'\n');if(!p)break;p++;}
  fputs("END\n",evt);if(fflush(evt))exit(2);char buf[64];if(!fgets(buf,sizeof buf,cmd))exit(0);if(strcmp(buf,"go\n"))exit(0);return 0;
 }
-uint64_t ak_convert(uint64_t x,uint64_t from,uint64_t to){if(from==to)return x; if(to==0){double v=d(x);if(!isfinite(v)||v>=0x1p63||v< -0x1p63)fail("conversao para Int fora do intervalo");return (uint64_t)(int64_t)v;}double v=from==0?(double)(int64_t)x:d(x);return bits(to==1?(double)(float)v:v);}
+uint64_t ak_convert(uint64_t x,uint64_t from,uint64_t to){if(from==to)return x; if(to==0){double v=d(x);if(!isfinite(v)||v>=0x1p63||v< -0x1p63)language_error("conversao para Int fora do intervalo");return (uint64_t)(int64_t)v;}double v=from==0?(double)(int64_t)x:d(x);return bits(to==1?(double)(float)v:v);}
 uint64_t ak_binary(uint64_t x,uint64_t y,uint64_t op,uint64_t type){double a=d(x),b=d(y),v=0;switch(op){case 0:v=a+b;break;case 1:v=a-b;break;case 2:v=a*b;break;case 3:v=a/b;break;case 4:v=pow(a,b);break;case 5:return a==b;case 6:return a!=b;case 7:return a<b;case 8:return a<=b;case 9:return a>b;case 10:return a>=b;default:fail("operador invalido");}return bits(type==1?(double)(float)v:v);}
-uint64_t ak_intop(uint64_t ux,uint64_t uy,uint64_t op){int64_t x=(int64_t)ux,y=(int64_t)uy,r=0;int bad=0;switch(op){case 0:bad=__builtin_add_overflow(x,y,&r);break;case 1:bad=__builtin_sub_overflow(x,y,&r);break;case 2:bad=__builtin_mul_overflow(x,y,&r);break;case 3:case 4:if(!y)fail("divisao Int por zero");if(x==INT64_MIN&&y==-1)fail("overflow Int");r=op==3?x/y:x%y;break;default:fail("operador Int invalido");}if(bad)fail("overflow Int");return (uint64_t)r;}
+uint64_t ak_intop(uint64_t ux,uint64_t uy,uint64_t op){int64_t x=(int64_t)ux,y=(int64_t)uy,r=0;int bad=0;switch(op){case 0:bad=__builtin_add_overflow(x,y,&r);break;case 1:bad=__builtin_sub_overflow(x,y,&r);break;case 2:bad=__builtin_mul_overflow(x,y,&r);break;case 3:case 4:if(!y)language_error("divisao Int por zero");if(x==INT64_MIN&&y==-1)language_error("overflow Int");r=op==3?x/y:x%y;break;default:fail("operador Int invalido");}if(bad)language_error("overflow Int");return (uint64_t)r;}
 uint64_t ak_ineg(uint64_t x){return ak_intop(0,x,1);}
-uint64_t ak_iabs(uint64_t x){return (int64_t)x<0?ak_ineg(x):x;}
-uint64_t ak_ipow(uint64_t x,uint64_t y){if((int64_t)y<0)fail("expoente Int negativo; use Double");uint64_t r=1;while(y){if(y&1)r=ak_intop(r,x,2);y>>=1;if(y)x=ak_intop(x,x,2);}return r;}
+uint64_t ak_iabs(uint64_t x){if((int64_t)x==INT64_MIN)fail("overflow Int");return (int64_t)x<0?-x:x;} // of a library
+uint64_t ak_ipow(uint64_t x,uint64_t y){if((int64_t)y<0)language_error("expoente Int negativo; use Double");uint64_t r=1;while(y){if(y&1)r=ak_intop(r,x,2);y>>=1;if(y)x=ak_intop(x,x,2);}return r;}
 uint64_t ak_byte(uint64_t x){
  // The unsigned comparison also rejects every negative signed Int word.
- if(x>UINT8_MAX)fail("Byte fora do intervalo 0..255");
+ if(x>UINT8_MAX)language_error("Byte fora do intervalo 0..255");
  return x;
 }
 static uint64_t live_new(const unsigned char* type,size_t n,const char* error){
@@ -184,27 +274,18 @@ uint64_t ak_object_new(const unsigned char* type){
  size_t words=live_type(type,0);
  return live_new(type,sizeof(Live)+8*words+((words+7)&~(size_t)7),"limite de memoria de objetos excedido");
 }
-void ak_live_null(const char* field){
- char text[320];
- snprintf(text,sizeof text,tr("acesso a campo de LIVE STRUCT NULL: %.255s"),field);
- fail(text);}
-void ak_object_null(const char* attribute){
- char text[320];
- snprintf(text,sizeof text,tr("acesso a atributo de objeto NULL: %.255s"),attribute);
- fail(text);}
-void ak_method_null(const char* method){
- char text[320];
- snprintf(text,sizeof text,tr("chamada de metodo em objeto NULL: %.255s"),method);
- fail(text);}
+void ak_live_null(const char* field){language_error_of("acesso a campo de LIVE STRUCT NULL: %.255s",field);}
+void ak_object_null(const char* attribute){language_error_of("acesso a atributo de objeto NULL: %.255s",attribute);}
+void ak_method_null(const char* method){language_error_of("chamada de metodo em objeto NULL: %.255s",method);}
 // The generated code compares the index and calls this only with a bad one.
-void ak_index(void){fail("indice de array fora dos limites");}
+void ak_index(void){language_error("indice de array fora dos limites");}
 // Numeric array in the heap. The descriptor lives in the frame of its owner and
 // is copied to each function that receives the array: elements, rows, columns
 // (1 for one dimension) and, inside a numerical callback, one underflow mark
 // byte per element. Elements hold no references, so the collector only needs
 // the address found in the frames.
 void ak_array_new(int64_t rows,int64_t cols,uintptr_t low,uint64_t* a,uint64_t marked){
- if(rows<1||cols<1)fail("tamanho de array menor que 1");
+ if(rows<1||cols<1)language_error("tamanho de array menor que 1");
  unsigned kind=(marked&2)?((marked&1)?GC_MARKED_REFS:GC_REFS):GC_ARRAY;
  marked&=1;
  size_t width=marked?9:8;
@@ -217,23 +298,25 @@ void ak_array_new(int64_t rows,int64_t cols,uintptr_t low,uint64_t* a,uint64_t m
  a[0]=(uintptr_t)p;a[1]=(uint64_t)rows;a[2]=(uint64_t)cols;a[3]=marked?(uintptr_t)(p+n):0;
 }
 static uint64_t array_at(uint64_t i,uint64_t j,const uint64_t* a,const char* error){
- if(!a[0])fail("array nao inicializado"); // the declaration did not run
- if(i>=a[1]||j>=a[2])fail(error);
+ if(!a[0])language_error("array nao inicializado"); // the declaration did not run
+ if(i>=a[1]||j>=a[2])language_error(error);
  return a[0]+8*(i*a[2]+j);
 }
 uint64_t ak_array_at(uint64_t i,uint64_t j,const uint64_t* a){return array_at(i,j,a,"indice de array fora dos limites");}
 uint64_t ak_array_init(uint64_t i,uint64_t j,const uint64_t* a){return array_at(i,j,a,"inicializadores excedem tamanho do array");}
-uint64_t ak_array_len(const uint64_t* a){if(!a[0])fail("array nao inicializado");return a[1]*a[2];}
+uint64_t ak_array_len(const uint64_t* a){if(!a[0])language_error("array nao inicializado");return a[1]*a[2];}
+// Inside a library, whose errors always end the program.
+static uint64_t array_len(const uint64_t* a){if(!a[0])fail("array nao inicializado");return a[1]*a[2];}
 static const char* str(uint64_t p){return p?(const char*)(uintptr_t)p:"";}
-static char* str_alloc(size_t n){if(n>STR_LIMIT-str_bytes)fail("limite de memoria Str excedido");char*p=gc_alloc(n,GC_STR);str_bytes+=n;return p;}
+static char* str_alloc(size_t n){if(n>STR_LIMIT||n>ak_memory_limit-str_bytes)fail("limite de memoria Str excedido");char*p=gc_alloc(n,GC_STR);str_bytes+=n;return p;}
 static uint64_t str_copy(const char*s,size_t n){if(memchr(s,0,n))fail("FILE contem byte NUL; apenas texto");char*p=str_alloc(n+1);memcpy(p,s,n);p[n]=0;return (uintptr_t)p;}
 uint64_t ak_char(uint64_t x){
- if(!char_scalar(x))fail("Char fora do dominio Unicode");
+ if(!char_scalar(x))language_error("Char fora do dominio Unicode");
  return x;
 }
 
 uint64_t ak_char_str(uint64_t x){
- if(!x)fail("Char NUL nao representavel em Str");
+ if(!x)language_error("Char NUL nao representavel em Str");
  unsigned char buf[4];
  size_t n=char_encode(buf,(uint32_t)x);
  return str_copy((const char*)buf,n);
@@ -255,14 +338,14 @@ uint64_t ak_char_input(void){
   int c=fgetc(stdin);
   if(c==EOF){
    if(ferror(stdin))fail("erro de leitura em Scn Char");
-   fail(i?"UTF-8 truncado em Scn Char":"EOF em Scn Char");
+   language_error(i?"UTF-8 truncado em Scn Char":"EOF em Scn Char");
   }
   buf[i]=(unsigned char)c;
   int width=char_decode(buf,i+1,&cp);
-  if(width<0)fail("UTF-8 invalido em Scn Char");
+  if(width<0)language_error("UTF-8 invalido em Scn Char");
   if(width>0)return cp;
  }
- fail("UTF-8 invalido em Scn Char");
+ language_error("UTF-8 invalido em Scn Char");
  return 0;
 }
 
@@ -291,7 +374,7 @@ uint64_t ak_num_str(uint64_t x,uint64_t type){
 }
 // Whole text: sign, then the decimal digits of an akdLang literal. No spaces,
 // radix prefix, inf or nan, which strtod alone would accept.
-uint64_t ak_str_num(uint64_t x,uint64_t type){
+static uint64_t str_num(uint64_t x,uint64_t type,void (*error)(const char*)){
  const char *s=str(x),*p=s;
  size_t digits=0;
  if(*p=='+'||*p=='-')p++;
@@ -304,21 +387,22 @@ uint64_t ak_str_num(uint64_t x,uint64_t type){
    for(digits=0;*p>='0'&&*p<='9';p++)digits++;
   }
  }
- if(!digits||*p)fail(type?"texto decimal invalido":"texto Int invalido");
+ if(!digits||*p)error(type?"texto decimal invalido":"texto Int invalido");
  errno=0;
  uint64_t value;
  if(type)value=bits(type==1?(double)strtof(s,NULL):strtod(s,NULL));
  else value=(uint64_t)strtoll(s,NULL,10);
- if(errno)fail(type?"texto decimal fora do intervalo":"texto Int fora do intervalo");
+ if(errno)error(type?"texto decimal fora do intervalo":"texto Int fora do intervalo");
  return value;
 }
+uint64_t ak_str_num(uint64_t x,uint64_t type){return str_num(x,type,language_error);}
 uint64_t ak_enum_str(uint64_t ordinal,const char* names){
  while(ordinal--)names+=strlen(names)+1;
  return (uintptr_t)names;
 }
 uint64_t ak_assert(const char*s){fail(s);return 0;}
 uint64_t ak_text(const char*s,uint64_t n){if(fwrite(s,1,n,stdout)!=n)fail("erro de escrita");return 0;}
-uint64_t ak_input(uint64_t type){char s[256],*end;fflush(stdout);if(scanf("%255s",s)!=1)fail("entrada ausente");if(strlen(s)==255)fail("entrada muito longa");errno=0;if(type==0){long long x=strtoll(s,&end,10);if(errno||end==s||*end)fail("entrada Int invalida");return (uint64_t)x;}double x=type==1?(double)strtof(s,&end):strtod(s,&end);if(errno||end==s||*end||!isfinite(x))fail("entrada decimal invalida");return bits(x);}
+uint64_t ak_input(uint64_t type){char s[256],*end;fflush(stdout);if(scanf("%255s",s)!=1)language_error("entrada ausente");if(strlen(s)==255)language_error("entrada muito longa");errno=0;if(type==0){long long x=strtoll(s,&end,10);if(errno||end==s||*end)language_error("entrada Int invalida");return (uint64_t)x;}double x=type==1?(double)strtof(s,&end):strtod(s,&end);if(errno||end==s||*end||!isfinite(x))language_error("entrada decimal invalida");return bits(x);}
 typedef uint64_t (*FluxFn)(uint64_t);
 static unsigned flux_depth;
 static int flux_budget;
@@ -349,8 +433,13 @@ static uint64_t numerical_return(NumericalFlags saved,uint64_t result){
 // of a clear bit on entry and exit no write to the FP environment is needed.
 // Each invocation owns its return channel. A nested call suspends the
 // parent without merging hardware exceptions into that parent.
-typedef struct { unsigned char marked, protected, published; } SampleScope;
+typedef struct SampleScope { struct SampleScope*parent; unsigned char marked, protected, published, lost; } SampleScope;
 static _Thread_local SampleScope *sample_scope;
+// An underflow reached the current sample, although its flag may be clear: it
+// was isolated for a while, or came in a marked value, which the generated code
+// tells here when the program has a TRY. A nested sample starts without it, and
+// the one that waits keeps its own in the scope.
+unsigned char ak_lost;
 typedef struct { uint64_t value, marked; } TaggedResult;
 static _Thread_local unsigned char *flux_mark[NUMERICAL_DEPTH];
 
@@ -360,6 +449,7 @@ static _Thread_local unsigned char *flux_mark[NUMERICAL_DEPTH];
 typedef struct { int prior; fexcept_t saved; } OriginScope;
 static void origin_begin(OriginScope *s){
  s->prior=fetestexcept(FE_UNDERFLOW);
+ if(s->prior)ak_lost=1;
  if(s->prior && (fegetexceptflag(&s->saved,FE_UNDERFLOW) ||
                  feclearexcept(FE_UNDERFLOW)))
   fail("AKSOLVER: falha ao isolar underflow da operacao");
@@ -385,12 +475,15 @@ static uint64_t numerical_invoke(FluxFn fn,uint64_t arg,int*underflow,int solver
   if((underflow && fegetexceptflag(&saved,FE_UNDERFLOW)) || feclearexcept(FE_UNDERFLOW))
    fail("AKSOLVER/AKFLUX: falha ao isolar underflow");
  }
- SampleScope *parent=sample_scope, local={0,solver || (parent && parent->protected),0};
+ SampleScope *parent=sample_scope, local={parent,0,solver || (parent && parent->protected),0,0};
+ const unsigned char lost=ak_lost|(prior!=0);
+ if(parent)parent->lost=lost;
+ ak_lost=0;
  sample_scope=&local;
  uint64_t line=ak_line;
  uint64_t result=fn(arg);
  ak_line=line;
- sample_scope=parent;
+ sample_scope=parent;ak_lost=lost;
  *marked=local.marked;
  if(!underflow)return result;
  *underflow=fetestexcept(FE_UNDERFLOW);
@@ -412,6 +505,7 @@ static long double numerical_sample(FluxFn fn,double x,int solver,int *pending){
  double y=d(numerical_invoke(fn,bits(x),solver||dest?&underflow:NULL,solver,&marked));
  if(!isfinite(y))fail(solver?"AKSOLVER: amostra nao finita":"AKFLUX: amostra nao finita");
  if(marked || (y==0 && underflow)){
+  ak_lost=1; // a later sample may fail because of it
   if(pending && fpclassify(y)==FP_SUBNORMAL)*pending=1;
   else if(solver)fail("AKSOLVER: underflow na amostra");
   if(dest)*dest=1;
@@ -545,8 +639,10 @@ TaggedResult ak_flux_tagged(FluxFn fn,uint64_t left,uint64_t right,int64_t n,uns
  flux_mark[flux_depth-1]=sample_scope && sample_scope->protected?&mark:NULL;
  // Isolate the quadrature kernel too, including its final binary64 cast.
  // Each protected callback restores the flags it saw on entry.
- if(flux_mark[flux_depth-1] && (saved.active & FE_UNDERFLOW) && feclearexcept(FE_UNDERFLOW))
-  fail("AKFLUX: falha ao isolar underflow");
+ if(flux_mark[flux_depth-1] && (saved.active & FE_UNDERFLOW)){
+  ak_lost=1;
+  if(feclearexcept(FE_UNDERFLOW))fail("AKFLUX: falha ao isolar underflow");
+ }
  long double result=0;
  if(op==0){
   result=central_difference(fn,a,b,NULL);
@@ -585,7 +681,15 @@ uint64_t ak_flux(FluxFn fn,uint64_t left,uint64_t right,int64_t n,unsigned op){
 }
 
 uint64_t ak_math(uint64_t x,uint64_t y,uint64_t op){double a=d(x),b=d(y),v=0;switch(op){case 0:v=sqrt(a);break;case 1:v=sin(a);break;case 2:v=cos(a);break;case 3:v=tan(a);break;case 4:v=log(a);break;case 5:v=log10(a);break;case 6:v=exp(a);break;case 7:v=fabs(a);break;case 8:v=pow(a,b);break;case 9:v=floor(a);break;case 10:v=ceil(a);break;case 11:return isfinite(a)!=0;case 12:return isnan(a)!=0;default:fail("funcao matematica invalida");}return bits(v);}
-int main(void){const char* stress=getenv("AKDLANG_GC_STRESS");gc_stress=stress&&strcmp(stress,"1")==0;int64_t (*entry)(void)=(void*)ENTRY;int rc=(int)entry();gc_finish();return rc;}
+static void memory_setting(void){
+ const char*text=getenv("AKDLANG_MEMORY");
+ if(!text||!*text)return;
+ char*end;errno=0;
+ unsigned long long n=strtoull(text,&end,10);
+ if(!(*text>='0'&&*text<='9')||*end||errno||!n||n>1048576)fail("AKDLANG_MEMORY requer MiB entre 1 e 1048576");
+ ak_memory_limit=(size_t)n*MIB;
+}
+int main(void){memory_setting();const char* stress=getenv("AKDLANG_GC_STRESS");gc_stress=stress&&strcmp(stress,"1")==0;int64_t (*entry)(void)=(void*)ENTRY;int rc=(int)entry();gc_finish();return rc;}
 
 /* AKTRIX: binary64, mutable reference semantics, garbage-collected allocations. */
 
@@ -597,7 +701,7 @@ static Mat* mat_new(uint64_t r,uint64_t c){
 }
 static uint64_t mh(Mat*m){return (uintptr_t)m;}
 uint64_t ak_matnew(uint64_t r,uint64_t c){return mh(mat_new(r,c));}
-uint64_t ak_mataddr(uint64_t h,uint64_t i,uint64_t j){Mat*m=mat(h);if(i>=m->r||j>=m->c)fail("indice Matrix/Vector fora dos limites");return (uintptr_t)&m->v[i*m->c+j];}
+uint64_t ak_mataddr(uint64_t h,uint64_t i,uint64_t j){if(!h)language_error("Matrix/Vector nao inicializado");Mat*m=mat(h);if(i>=m->r||j>=m->c)language_error("indice Matrix/Vector fora dos limites");return (uintptr_t)&m->v[i*m->c+j];}
 // Sparse maps own no akdLang references. A GC sweep removes the map before
 // recycling the address. The payload and the private LU trailer are unchanged.
 typedef struct CellMarks {
@@ -638,7 +742,7 @@ static void mark_cell(Mat *a,size_t i,int flag){
   m->bytes=bytes;m->owner=a;m->next=maps;maps=m;
   mat_bytes+=bytes;gc_bytes+=bytes;gc_debt+=bytes;
   if(gc_peak<gc_bytes)gc_peak=gc_bytes;
-  if(gc_debt>=1024*1024 || gc_stress)ak_gc_pending=1;
+  gc_pace();
  }
  unsigned char mask=1u<<(i%8);
  if(flag)m->flags[i/8]|=mask;
@@ -946,7 +1050,7 @@ typedef struct { mpq_t q; } AkRat;
 static void object_release(void*p);
 static void gc_destroy(GcObject*o){
  void*p=(void*)o->base;
- switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_REFS:case GC_MARKED_REFS:case GC_ARRAY:array_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;case GC_OBJECT:object_release(p);break;default:fail("tipo GC invalido");}
+ switch(o->kind){case GC_STR:str_bytes-=o->size;break;case GC_LIVE:live_bytes-=o->size;break;case GC_REFS:case GC_MARKED_REFS:case GC_ARRAY:array_bytes-=o->size;break;case GC_LIST:list_free(p);array_bytes-=o->size;break;case GC_MAP:map_free(p);array_bytes-=o->size;break;case GC_LU:case GC_MAT:drop_marks(p);mat_bytes-=o->size;break;case GC_BIG:mpz_clear(((AkBig*)p)->z);adv_count--;break;case GC_RAT:mpq_clear(((AkRat*)p)->q);adv_count--;break;case GC_COMPLEX:adv_count--;break;case GC_OBJECT:object_release(p);break;default:fail("tipo GC invalido");}
  gc_bytes-=o->size;gc_freed++;free(p);
 }
 static void* adv_alloc(size_t n,unsigned kind){if(adv_count>=ADV_MAX)fail("limite de objetos AKMAG/AKCOMPLEX excedido");void*p=gc_alloc(n,kind);adv_count++;return p;}
@@ -1380,7 +1484,7 @@ static void system_sample(NewtonSystem*w,const long double*x,long double*f){
   double y=mg(result,i,0);
   if(!isfinite(y))fail("AKSOLVER: componente nao finita no callback");
   if(marked || flagged(marks(result),i) || (underflow && y==0)){
-   if(w->perturbation && fpclassify(y)==FP_SUBNORMAL)w->pending_loss=1;
+   if(w->perturbation && fpclassify(y)==FP_SUBNORMAL)w->pending_loss=ak_lost=1;
    else fail("AKSOLVER: possivel underflow no callback");
   }
   f[i]=y;
@@ -1431,6 +1535,62 @@ static long double system_norm(const long double*f,size_t n){
  long double norm=0;
  for(size_t i=0;i<n;i++)norm=fmaxl(norm,fabsl(f[i]));
  return norm;
+}
+
+/* TRY. The function of the program keeps a Catch in its frame and the innermost
+   one is in ak_catcher. An error of the language goes back to it with the stack
+   and the registers of that moment, so no C function in between returns. What
+   those functions changed is undone here: the methods in progress, the memory
+   that they borrowed and the List that they were sorting. */
+typedef struct Catch {
+ struct Catch*outer;
+ uint64_t resume,rsp,registers[6]; // written by the generated code and by ak_try
+ SampleScope*scope;
+ void*borrowed;
+ uint64_t depth;
+ int tracked,mark;
+} Catch;
+_Static_assert(sizeof(Catch)==13*8,"Catch");
+Catch*ak_catcher;
+static struct { const char*message,*code; uint64_t line; } caught;
+static void library_undo(const Catch*c);
+void ak_try_enter(Catch*c);
+__asm__(".text\n.globl ak_try\nak_try:\n mov %rbx,24(%rdi)\n mov %rbp,32(%rdi)\n mov %r12,40(%rdi)\n mov %r13,48(%rdi)\n mov %r14,56(%rdi)\n mov %r15,64(%rdi)\n jmp ak_try_enter\n"
+ ".globl ak_try_resume\nak_try_resume:\n mov 24(%rdi),%rbx\n mov 32(%rdi),%rbp\n mov 40(%rdi),%r12\n mov 48(%rdi),%r13\n mov 56(%rdi),%r14\n mov 64(%rdi),%r15\n mov 16(%rdi),%rsp\n jmp *8(%rdi)\n");
+_Noreturn void ak_try_resume(const Catch*c);
+static _Noreturn void go_back(const char*message,const char*code){
+ const Catch*c=ak_catcher;
+ ak_catcher=c->outer;
+ caught.message=message;caught.code=code;caught.line=ak_line;
+ while(flux_depth>c->depth){--flux_depth;flux_mark[flux_depth]=NULL;system_release(flux_depth);}
+ library_undo(c);
+ // The error may be a consequence of any loss on the way.
+ if(fetestexcept(FE_UNDERFLOW))ak_lost=1;
+ while(sample_scope!=c->scope){sample_scope=sample_scope->parent;if(sample_scope)ak_lost|=sample_scope->lost;}
+ ak_try_resume(c);
+}
+static _Noreturn void language_error(const char*s){
+ if(!ak_catcher)fail(s);
+ const CatalogMessage*m=catalog_find(runtime_messages,sizeof runtime_messages/sizeof*runtime_messages,s);
+ go_back(tr(s),m->id);
+}
+static _Noreturn void language_error_of(const char*s,const char*part){
+ char text[640];
+ snprintf(text,sizeof text,tr(s),part);
+ if(!ak_catcher)stop(text);
+ const CatalogMessage*m=catalog_find(runtime_messages,sizeof runtime_messages/sizeof*runtime_messages,s);
+ go_back(str(str_copy(text,strlen(text))),m->id);
+}
+// The text of the program is never translated and has no code.
+_Noreturn void ak_throw(uint64_t message){
+ if(!ak_catcher)stop(str(message));
+ go_back(str(message),"");
+}
+// Nothing is allocated between the error and this call, at the start of CATCH.
+void ak_caught(uint64_t*error){
+ // The error may exist only because of a loss that no mark would tell.
+ if(sample_scope && sample_scope->protected && ak_lost)ak_guard();
+ error[0]=(uintptr_t)caught.message;error[1]=caught.line;error[2]=(uintptr_t)caught.code;
 }
 
 uint64_t ak_newtonsystem(FluxFn fn,uint64_t xh,uint64_t tolerance,int64_t limit){

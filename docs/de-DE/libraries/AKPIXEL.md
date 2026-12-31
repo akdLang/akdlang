@@ -20,7 +20,7 @@ RGBA-Bilder mit 8 Bit pro Kanal, mit Ursprung in der linken oberen Ecke.
 
 `IMGLOAD` erkennt das Format anhand des Inhalts, `IMGSAVE` anhand der Erweiterung. Bei Fehlschlag geben sie `NULL` oder `FALSE` zurück, mit Begründung in `IMGERR`.
 
-**Grenzen.** 32.768 Pixel pro Seite und 67.108.864 Pixel pro Bild, innerhalb des gemeinsamen Limits von 256 MiB für Objekte. EXIF-Ausrichtung und Farbprofile werden ignoriert.
+**Grenzen.** 32.768 Pixel pro Seite und 67.108.864 Pixel pro Bild, innerhalb des gemeinsamen Limits von 4 GiB für Objekte. EXIF-Ausrichtung und Farbprofile werden ignoriert.
 
 [Ausführbares Beispiel](../../../examples/libraries/akpixel.akdl) · [Alle Bibliotheken](../libraries.md)
 

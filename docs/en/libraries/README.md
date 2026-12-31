@@ -19,7 +19,7 @@ The standard library consists of 31 libraries. Import each with `CALL_LIB NOME;`
 - **Failures dependent on the environment or data** (missing file, invalid JSON, database unavailable) return `NULL`, `FALSE`, -1 or empty text. The function ending in `ERR` reports the reason.
 - Angles are in radians.
 - `Csv`, `Database`, `DbResult`, `HttpResponse`, `Image`, `Json`, `Socket` and `StrList` are library types. A type name exists only in a file that imports its library.
-- These objects are released by the collector. Together, they have a 256 MiB limit. Close connections with `DBCLOSE` and `NETCLOSE` rather than relying on collection.
+- These objects are released by the collector. Together, they have a 4 GiB limit. Close connections with `DBCLOSE` and `NETCLOSE` rather than relying on collection.
 - A callback is the name of a program function or an FBACK parameter. See [classes and instance callbacks](../objects.md).
 - Matrix and Vector have up to 8,192 elements. This limit existed earlier and applies to AKFFT, AKSIGNAL, AKODE, `CSVVECTOR` and `IMGMATRIX`.
 

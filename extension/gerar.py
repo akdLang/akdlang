@@ -72,7 +72,7 @@ if (HERE/'icone.png').exists():
 
 script = (QA/'intellisense.js').read_text()
 listed = lambda name: re.findall(r"'([^']+)'", re.search(rf'const {name}=\[(.*?)\]', script)[1])
-types = sorted({'Void', *listed('types'), *(x['ret'] for x in json.loads((QA/'catalog.json').read_text()) if re.fullmatch(r'[A-Z][a-z]\w*', x['ret']))})
+types = sorted({'Void', 'Error', *listed('types'), *(x['ret'] for x in json.loads((QA/'catalog.json').read_text()) if re.fullmatch(r'[A-Z][a-z]\w*', x['ret']))})
 words = {w for x in listed('words') for w in x.replace('::', '').split()}
 constants = {'TRUE', 'FALSE', 'NULL', 'PI', 'E'}
 modules = {'CALL_LIB', 'IMPORT', 'IMPORT_LIB'}

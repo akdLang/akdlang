@@ -30,7 +30,7 @@ def register(case):
                       ('zero-linhas', '$VR_A[$VR_N][2]'), ('zero-colunas', '$VR_A[2][$VR_N]'), ('dois-negativos', '$VR_A[-2][-2]')]:
         check(373, 'erro-'+key, f'Int $VR_N=0; Psh >> "x";\nInt {decl};', 'x', 'case.akdl:3: tamanho de array menor que 1', 2)
     for key, decl in [('acima-do-limite', '$VR_A[8388609]'), ('maximo-int', '$VR_A[0x7FFFFFFFFFFFFFFF]'), ('produto-transborda', '$VR_A[4294967296][4294967296]'), ('colunas-enormes', '$VR_A[1][0x7FFFFFFFFFFFFFFF]')]:
-        check(373, 'erro-'+key, f'\nDouble {decl};', '', 'case.akdl:3: limite de memoria de arrays excedido', 2)
+        check(373, 'erro-'+key, f'\nDouble {decl}; // AKDLANG_MEMORY=64\n', '', 'case.akdl:3: limite de memoria de arrays excedido', 2)
     check(373, 'no-limite', 'Double $VR_A[8388608]; $VR_A[8388607]=2; Psh >> $VR_A[8388607];', '2')
     check(373, 'ramo-nao-executado', 'IF 0 :: Int $VR_A[2+1]; ::EIF\nPsh >> $VR_A[0];', '', 'case.akdl:3: array nao inicializado', 2)
 
@@ -98,7 +98,7 @@ def register(case):
     check(377, 'sobrevive-em-parametro', 'Int $VR_N=3; Int $VR_A[$VR_N][$VR_N]; Fcc_G($VR_A); Psh >> $VR_A[2][2];', '6', helper=lixo+'Void Fcc_G(Int $VR_X[][]) :: $VR_X[2][2]=6; Fcc_LIXO(); ::EFcc\n')
     check(377, 'laco-com-array-grande', 'Int $VR_I; FOR $VR_I=0; $VR_I<20; $VR_I++ :: Double $VR_A[2048][2560]; $VR_A[2047][2559]+=$VR_I; ::EFOR Psh >> $VR_A[2047][2559];', '19')
     check(377, 'funcao-libera', 'Int $VR_I; Int $VR_S; FOR $VR_I=0; $VR_I<20; $VR_I++ :: $VR_S+=Fcc_G(5000000); ::EFOR Psh >> $VR_S;', '20', helper='Int Fcc_G(Int $VR_N) :: Int $VR_X[$VR_N]; $VR_X[$VR_N-1]++; ret $VR_X[$VR_N-1]; ::EFcc\n')
-    check(377, 'limite-simultaneo', 'Double $VR_A[5000000];\nDouble $VR_B[5000000];', '', 'case.akdl:3: limite de memoria de arrays excedido', 2)
+    check(377, 'limite-simultaneo', 'Double $VR_A[5000000];\nDouble $VR_B[5000000]; // AKDLANG_MEMORY=64\n', '', 'case.akdl:3: limite de memoria de arrays excedido', 2)
     check(377, 'limite-separado-de-matrix', 'Double $VR_A[8388608]; Matrix $VT_M[90][90]; $VT_M[89][89]=3; Psh >> $VT_M[89][89];', '3')
     # A lost sample marks the element that holds it, and only what depends on it.
     libs = 'CALL_LIB AKMATH; CALL_LIB AKSOLVER; CALL_LIB AKFLUX;\n'

@@ -24,12 +24,12 @@ akdLang é uma linguagem de tipagem estática que oferece programação procedur
 |---|---|
 | Edição | Standard Edition (SE) |
 | Versão atual do código-fonte | `1.0.0-alpha.2` |
-| Fase de desenvolvimento | Testes beta após o congelamento de funcionalidades em 2026-12-24 |
+| Fase de desenvolvimento | Alpha: funcionalidades aprovadas da linguagem ainda entram antes da beta |
 | Último pacote publicado | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (pré-lançamento) |
 | Versão candidata | `1.0.0-alpha.2` (ainda não publicada; consulte a [instalação](docs/pt-BR/install.md)) |
 | Plataforma-alvo | Linux x86-64; pacote para Ubuntu 24.04 |
 
-A fase de testes beta não corresponde a um pacote beta publicado. A sequência de versões permanece `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Ainda não está pronta para produção.** Consulte as [limitações conhecidas](docs/pt-BR/limitations.md).
+A sequência de versões permanece `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Ainda não está pronta para produção.** Consulte as [limitações conhecidas](docs/pt-BR/limitations.md).
 
 ## Início rápido
 

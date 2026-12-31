@@ -100,7 +100,7 @@ $$
 
 - **Domínio e unidades:** Converte graus em radianos; qualquer ângulo finito.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -126,7 +126,7 @@ $$
 
 - **Domínio e unidades:** Converte radianos em graus; qualquer ângulo finito. O programa utiliza uma aproximação de pi em Double.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -152,7 +152,7 @@ $$
 
 - **Domínio e unidades:** Retorna um ângulo equivalente no intervalo de −π (inclusive) a π (exclusive), em radianos.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -178,7 +178,7 @@ $$
 
 - **Domínio e unidades:** Raio r ≥ 0; área do disco.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -204,7 +204,7 @@ $$
 
 - **Domínio e unidades:** Raio r ≥ 0; comprimento da circunferência.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -230,7 +230,7 @@ $$
 
 - **Domínio e unidades:** Raio r ≥ 0 e ângulo θ entre 0 e 2π inclusive, em radianos.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -256,7 +256,7 @@ $$
 
 - **Domínio e unidades:** Semieixos a e b ≥ 0.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -282,7 +282,7 @@ $$
 
 - **Domínio e unidades:** Bases paralelas a e b e altura perpendicular h, todas não negativas.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -308,7 +308,7 @@ $$
 
 - **Domínio e unidades:** Lados a, b e c não negativos que satisfazem as desigualdades triangulares, admitindo igualdade. A implementação usa a reformulação de Kahan da fórmula de Heron; um triângulo degenerado tem área zero.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -334,7 +334,7 @@ $$
 
 - **Domínio e unidades:** Raio r ≥ 0; área total da superfície esférica.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -360,7 +360,7 @@ $$
 
 - **Domínio e unidades:** Raio r ≥ 0; volume interno.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -386,7 +386,7 @@ $$
 
 - **Domínio e unidades:** Raio r e altura h ≥ 0; inclui as duas bases circulares.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -412,7 +412,7 @@ $$
 
 - **Domínio e unidades:** Raio r e altura h ≥ 0.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -438,7 +438,7 @@ $$
 
 - **Domínio e unidades:** Raio r e altura perpendicular h ≥ 0; área total incluindo a base. A geratriz é √(r²+h²).
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -464,7 +464,7 @@ $$
 
 - **Domínio e unidades:** Raio r e altura perpendicular h ≥ 0.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -490,7 +490,7 @@ $$
 
 - **Domínio e unidades:** Paralelepípedo retângulo com arestas a, b e c ≥ 0; todas as seis faces.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -516,7 +516,7 @@ $$
 
 - **Domínio e unidades:** Paralelepípedo retângulo com arestas a, b e c ≥ 0.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -542,7 +542,7 @@ $$
 
 - **Domínio e unidades:** Área da base B e altura perpendicular h ≥ 0; B já está em unidades quadradas.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -568,7 +568,7 @@ $$
 
 - **Domínio e unidades:** Raio maior R e raio do tubo r, com 0 ≤ r ≤ R.
 
-Saída esperada:
+Exemplo e saída esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;

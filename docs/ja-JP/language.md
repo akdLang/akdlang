@@ -20,6 +20,8 @@ akdLang は手続き型の、コンパイルされる静的型付け言語です
 | `Byte` | 0 から 255 |
 | `Char` | `'ç'` など、1 つの Unicode 文字 |
 | `Str`、`String` | UTF-8 テキスト。両方の表記が同じ型を表し、同じ型変換をサポートする |
+| `List<型>` | 同じ型の要素を持ち、必要に応じて伸びるリスト。[リスト](#リスト)を参照 |
+| `Map<キー, 値>` | キーごとに 1 つの値を持つマップ。[マップ](#マップ)を参照 |
 | `Vector`、`Matrix` | `Double` 型の要素を最大 8192 個保持する |
 | `File`、`Complex`、`BigInt`、`BigRat` など | ライブラリによって生成される |
 
@@ -195,6 +197,126 @@ Int Fcc_MAIN() ::
 
 `Int $VR_A[10];` と `Double $VR_T[3][4];` は、添字 0 から始まる 1 次元または 2 次元の数値配列です。サイズには `Int` の式を使用できます。配列の範囲外の添字を指定すると、プログラムは停止します。
 
+## リスト
+
+`List<型>` は 1 つの型の要素を保持し、必要に応じて伸びます。型には `Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`CLASS`、インターフェース、`LIVE STRUCT` を指定できます。値のない宣言は空のリストを作成します。
+
+| 書き方 | 動作 |
+|---|---|
+| `$VR_L[i]` | 0 から始まる要素。範囲外のインデックスではプログラムが停止する |
+| `$VR_L.Fcc_ADD(x)` | 末尾に追加する |
+| `$VR_L.Fcc_INSERT(i, x)` | 位置 `i` の前に挿入する。`i` にはリストの長さも指定できる |
+| `$VR_L.Fcc_REMOVE(i)` | 要素を取り除いて返す |
+| `$VR_L.Fcc_CLEAR()` | リストを空にする |
+| `$VR_L.Fcc_LEN()` | 要素数 |
+| `$VR_L.Fcc_FIND(x)` | `x` と等しい最初の要素の位置。なければ -1 |
+| `$VR_L.Fcc_SORT()` | 数値、`Byte`、`Char`、`Str` を昇順に並べ替える |
+| `$VR_L.Fcc_SORT(Fcc_F)` | 関数 `Int(型, 型)` で並べ替える。最初の引数が先なら負、どちらでもよければ 0 |
+| `$VR_L.Fcc_COPY()` | 同じ要素を持つ別のリスト |
+
+```akdlang
+CLASS Aluno ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Double $VR_NOTA;
+    PUBLIC Aluno(Str $VR_N, Double $VR_X) ::
+        this.$VR_NOME = $VR_N;
+        this.$VR_NOTA = $VR_X;
+    ::EFcc
+::ECLASS
+
+Int Fcc_NOTA(Aluno $VR_A, Aluno $VR_B) ::
+    IF $VR_A.$VR_NOTA > $VR_B.$VR_NOTA :: ret -1; ::EIF
+    IF $VR_A.$VR_NOTA < $VR_B.$VR_NOTA :: ret 1; ::EIF
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    List<Str> $VR_L;
+    $VR_L.Fcc_ADD("Caio");
+    $VR_L.Fcc_ADD("Ana");
+    $VR_L.Fcc_INSERT(0, "Bia");
+    $VR_L.Fcc_SORT();
+    $VR_L[2] = $VR_L[2] + "!";
+    Psh >> $VR_L[0] >> " " >> $VR_L[2] >> " " >> $VR_L.Fcc_FIND("Bia") \L;
+
+    List<Aluno> $VR_T;
+    $VR_T.Fcc_ADD(NEW Aluno("Ana", 7.5));
+    $VR_T.Fcc_ADD(NEW Aluno("Bia", 9.0));
+    $VR_T.Fcc_SORT(Fcc_NOTA);
+    Psh >> $VR_T[0].$VR_NOME >> " " >> $VR_T.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+Ana Caio! 1
+Bia 2
+```
+
+代入ではオブジェクトと同様にリストが共有されます。`Fcc_COPY` は別のリストを作成しますが、中のオブジェクトは共有されたままです。
+
+並べ替えは安定です。等しい要素は元の順序を保ちます。`Str` は言語のアルファベットではなく Unicode のコード順に従い、`NaN` は最後になります。`Fcc_SORT` の実行中、比較関数は同じリストを使用できません。
+
+リストは変数、引数、戻り値、`CLASS` の属性、`STRUCT` のフィールドにできます。リスト同士の比較、リスト全体の出力はできず、別のリスト、`STRUCT`、`Matrix`、ライブラリのオブジェクトを要素にすることもできません。`REF` はリストを受け付けますが、要素は受け付けません。
+
+`List` は `<` の前でのみ言語の単語になります。すでにこの名前の型を持つプログラムも引き続きコンパイルできます。
+
+## マップ
+
+`Map<キー, 値>` はキーごとに 1 つの値を保持します。キーには `Str`、`Int`、`Char`、`Byte`、`Bool`、`ENUM` を使用できます。値には[リスト](#リスト)の要素と同じ型を使用できます。値なしで宣言すると空のマップが作成されます。
+
+| 使い方 | 効果 |
+|---|---|
+| `$VR_M[k]` | キーの値。キーがない場合はプログラムが停止します。`+=` と `++` も同様です |
+| `$VR_M[k] = x` | 値を置き換えます。キーがなければ追加します |
+| `$VR_M.Fcc_HAS(k)` | キーが存在するかどうか |
+| `$VR_M.Fcc_REMOVE(k)` | キーを取り除き、その値を返します。キーがない場合はプログラムが停止します |
+| `$VR_M.Fcc_CLEAR()` | マップを空にします |
+| `$VR_M.Fcc_LEN()` | キーの数 |
+| `$VR_M.Fcc_KEYS()` | キーの `List` |
+| `$VR_M.Fcc_COPY()` | 同じキーと値を持つ別のマップ |
+
+```akdlang
+Int Fcc_MAIN() ::
+    Map<Str, Int> $VR_M;
+    $VR_M["caneta"] = 10;
+    $VR_M["lapis"] = 4;
+    $VR_M["caneta"] -= 1;
+    IF $VR_M.Fcc_HAS("lapis") :: $VR_M["lapis"]++; ::EIF
+
+    FOREACH Str $VR_K IN $VR_M ::
+        Psh >> $VR_K >> ": " >> $VR_M[$VR_K] \L;
+    ::EFOREACH
+
+    List<Str> $VR_L = $VR_M.Fcc_KEYS();
+    $VR_L.Fcc_ADD("borracha");
+    $VR_L.Fcc_SORT();
+    FOREACH Str $VR_N IN $VR_L ::
+        Psh >> $VR_N >> " ";
+    ::EFOREACH
+    Psh >> $VR_L.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+caneta: 9
+lapis: 5
+borracha caneta lapis 3
+```
+
+キーは挿入した順に並びます。値を置き換えても順序は変わりません。取り除いたキーを再び挿入すると末尾に移ります。
+
+リストと同じく、代入ではマップが共有されます。`REF` はマップを受け付けますが、要素は受け付けません。マップは変数、パラメータ、戻り値、`CLASS` の属性、`STRUCT` のフィールドに使用できます。マップの比較と全体の出力はできず、リストや他のマップを値にすることもできません。
+
+## FOREACH による反復
+
+`FOREACH 型 $VR_X IN コレクション :: ... ::EFOREACH` は、`List` の各要素または `Map` の各キーを順に処理します。コレクションは 1 回だけ評価されます。`BREAK` と `CONTINUE` は他のループと同じように動作します。
+
+変数には要素のコピーが代入と同じ変換を経て入り、関数全体で有効です。同じ型の別の `FOREACH` は、最初の `FOREACH` の内側でなければ同じ名前を再利用できます。
+
+ループ中にコレクションの要素を追加または削除すると、次の反復でプログラムが停止します。値の置き換えは可能です。反復しながらキーを取り除くには `FOREACH Str $VR_K IN $VR_M.Fcc_KEYS()` を使用してください。
+
+`FOREACH` は配列を受け付けません。`Map`、`FOREACH`、`IN` は予約語ではないため、これらの名前をすでに使っているプログラムも引き続きコンパイルできます。
+
 ## 構造体
 
 `STRUCT` の変数は値です。代入するとコピーされます。`LIVE STRUCT` の変数は参照です。代入すると同じオブジェクトを共有します。変数の宣言によってオブジェクトが生成されます。参照先がない状態で開始するには `= NULL` と記述します。
@@ -259,7 +381,7 @@ Bia
 - **生成。** オブジェクトは `NEW Person()` でのみ生成されます。`LIVE STRUCT` とは異なり、`Person $VR_P;` は `NULL` から開始します。属性にはその型の既定値が設定され、参照を保持する属性は `NULL` で初期化されます。
 - **参照。** 代入、引数、`ret` はオブジェクトを共有します。`==` と `!=` は属性ではなくオブジェクトの同一性を比較します。
 - **`NULL`。** `NULL` の属性の読み書きを行うと、プログラムは終了コード 2 と該当行を示して停止します。
-- **メモリ。** プログラムから到達できなくなったオブジェクトは、循環参照を含めて回収されます。オブジェクトと `LIVE STRUCT` のインスタンスは 64 MiB の上限を共有します。
+- **メモリ。** プログラムから到達できなくなったオブジェクトは、循環参照を含めて回収されます。オブジェクトと `LIVE STRUCT` のインスタンスは 1 GiB の上限を共有します。
 
 クラスにはメソッド（クラス内部に記述する関数）と、クラスと同じ名前で戻り値の型を持たないコンストラクターも記述できます。通常のメソッドとコンストラクターのオーバーロードは引数の個数で区別します。同じ個数で引数の型だけが異なるオーバーロードはできません。
 
@@ -386,6 +508,56 @@ square, a shape: 16
 - **コンストラクター。** 基底クラスのコンストラクターから仮想メソッドを呼び出すと、実際のオブジェクトの実装が実行されます。この時点では派生クラスの属性にはまだ既定値が入っています。
 
 `CLASS`、`EXTENDS`、`PUBLIC`、`PROTECTED`、`PRIVATE`、`NEW`、`SUPER`、`::ECLASS` は大文字で記述します。属性には `Int`、`Float`、`Double`、`Bool`、`Byte`、`Char`、`Str`、`ENUM`、`STRUCT`、`LIVE STRUCT`、クラス（後に宣言されるクラスを含む）に加え、`Vector`、`Matrix`、`Complex`、`BigInt`、`BigRat` などの科学計算用の型も使用できます。クラス型とインターフェース型の配列は 1 次元または 2 次元のローカル変数とパラメータで使用できますが、フィールドには使用できません。`CLASS`、`ECLASS`、`PUBLIC`、`NEW` は予約語です。仕様の詳細（原文）は [POO-01](../POO-01.md)、[POO-02](../POO-02.md)、[POO-03](../POO-03.md)、[POO-04](../POO-04.md)、[POO-05](../POO-05.md)、[POO-06](../POO-06.md)、[POO-07](../POO-07.md)、[POO-08](../POO-08.md)、[POO-09](../POO-09.md)、[POO-10](../POO-10.md)、[POO-11](../POO-11.md)、[POO-12](../POO-12.md)、[POO-13](../POO-13.md)、[POO-15-18](../POO-15-18.md) にあります。
+
+## エラー処理
+
+`TRY` はブロックを実行します。エラーが発生すると、ブロックの残りは実行されず、プログラムは `CATCH` に進みます。エラーがなければ `CATCH` は実行されません。
+
+```akdlang
+Int Fcc_SACAR(Int $VR_SALDO, Int $VR_VALOR) ::
+    IF $VR_VALOR > $VR_SALDO :: THROW "saldo insuficiente"; ::EIF
+    ret $VR_SALDO - $VR_VALOR;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "12x";
+    TRY ::
+        Int $VR_N = Int($VR_TEXTO);
+        Psh >> 100 / $VR_N \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_LINE >> " " >> $VR_E.$VR_CODE \L;
+    ::ECATCH
+
+    TRY ::
+        Psh >> Fcc_SACAR(50, 80) \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_MESSAGE \L;
+    ::ECATCH
+    ret 0;
+::EFcc
+```
+```output
+9 R039
+saldo insuficiente
+```
+
+| フィールド | 内容 |
+|---|---|
+| `$VR_E.$VR_MESSAGE` | 実行中のプログラムの言語で書かれたメッセージ |
+| `$VR_E.$VR_LINE` | エラーが発生したソースの行 |
+| `$VR_E.$VR_CODE` | [メッセージ](errors.md)の識別子。7 言語で共通。`THROW` では空 |
+
+`THROW` はプログラムのテキストからエラーを作成します。`TRY` の外でエラーまたは `THROW` が発生すると、プログラムは終了コード 2 で終了します。
+
+`TRY` は言語のエラーを捕捉します。対象は、`Int` のゼロ除算、`Int` のオーバーフロー、配列・`List`・`Matrix`・`Vector` の範囲外の添字、`Map` にないキー、`FOREACH` 中のコレクションの変更、無効な変換または `Scn` 入力、`NULL` の使用、無効な配列サイズです。ブロック内で呼び出した関数のエラーも対象で、AKSOLVER、AKFLUX、AKOPT、AKODE、AKSIGNAL、AKQUALY、`Fcc_SORT` を経由した場合も同様です。
+
+**次のものは `TRY` の中でもプログラムを終了させます：** ライブラリのエラー（AKMATH、AKTRIX、AKFILE、AKDB など）、メモリ不足、メモリの上限、`ASSERT`、AKSOLVER が保護する関数でのアンダーフロー。
+
+ブロックがすでに変更した内容はそのまま残り、開いたファイルは開いたままです。`ret`、`BREAK`、`CONTINUE` で `TRY` と `CATCH` から抜けられます。`TRY` は入れ子にでき、`CATCH` の中のエラーは外側の `TRY` に渡されます。
+
+`Error` が型になるのは `CATCH` の後だけです。同じ関数の 2 つの `CATCH` は、一方が他方の中になければ同じ変数名を使えます。`TRY`、`CATCH`、`THROW`、`Error` をすでに名前として使っているプログラムも、そのままコンパイルできます。
 
 ## チェック
 

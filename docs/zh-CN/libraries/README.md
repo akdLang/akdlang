@@ -19,7 +19,7 @@
 - **依赖环境或数据的故障**（文件不存在、JSON 无效、数据库不可用）会返回 `NULL`、`FALSE`、-1 或空字符串。以 `ERR` 结尾的函数会提供故障原因。
 - 角度以弧度为单位。
 - `Csv`, `Database`, `DbResult`, `HttpResponse`, `Image`, `Json`, `Socket` 和 `StrList` 均为库类型。类型名称仅在导入相应库的文件中可用。
-- 这些对象由垃圾回收器释放，共享 256 MiB 的内存上限。请使用 `DBCLOSE` 和 `NETCLOSE` 关闭连接，而不要依赖垃圾回收。
+- 这些对象由垃圾回收器释放，共享 4 GiB 的内存上限。请使用 `DBCLOSE` 和 `NETCLOSE` 关闭连接，而不要依赖垃圾回收。
 - 回调可以是程序中的函数名称或 FBACK 参数。参见[类和实例回调](../objects.md)。
 - Matrix 和 Vector 最多包含 8,192 个元素。这一既有上限同样适用于 AKFFT、AKSIGNAL、AKODE、`CSVVECTOR` 和 `IMGMATRIX`。
 

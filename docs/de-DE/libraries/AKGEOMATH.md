@@ -98,7 +98,7 @@ $$
 
 - **Wertebereich und Einheiten:** Wandelt Grad in Bogenmaß um; jeder endliche Winkel ist zulässig.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -124,7 +124,7 @@ $$
 
 - **Wertebereich und Einheiten:** Wandelt Bogenmaß in Grad um; jeder endliche Winkel ist zulässig. Das Programm nutzt eine Double-Näherung für Pi.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -150,7 +150,7 @@ $$
 
 - **Wertebereich und Einheiten:** Gibt einen äquivalenten Winkel im Intervall von −π einschließlich bis π ausschließlich zurück, im Bogenmaß.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -176,7 +176,7 @@ $$
 
 - **Wertebereich und Einheiten:** Radius r ≥ 0; Flächeninhalt der Kreisscheibe.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -202,7 +202,7 @@ $$
 
 - **Wertebereich und Einheiten:** Radius r ≥ 0; Kreisumfang.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -228,7 +228,7 @@ $$
 
 - **Wertebereich und Einheiten:** Radius r ≥ 0 und Winkel θ im Bogenmaß zwischen 0 und 2π einschließlich.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -254,7 +254,7 @@ $$
 
 - **Wertebereich und Einheiten:** Halbachsen a und b ≥ 0.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -280,7 +280,7 @@ $$
 
 - **Wertebereich und Einheiten:** Parallele Grundseiten a und b und senkrechte Höhe h, jeweils nicht negativ.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -306,7 +306,7 @@ $$
 
 - **Wertebereich und Einheiten:** Nicht negative Seiten a, b und c, die die Dreiecksungleichungen erfüllen; Gleichheit ist zulässig. Die Implementierung verwendet Kahans Umformung der heronschen Formel; ein entartetes Dreieck hat den Flächeninhalt null.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -332,7 +332,7 @@ $$
 
 - **Wertebereich und Einheiten:** Radius r ≥ 0; gesamte Kugeloberfläche.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -358,7 +358,7 @@ $$
 
 - **Wertebereich und Einheiten:** Radius r ≥ 0; eingeschlossenes Volumen.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -384,7 +384,7 @@ $$
 
 - **Wertebereich und Einheiten:** Radius r und Höhe h ≥ 0; beide Kreisgrundflächen sind enthalten.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -410,7 +410,7 @@ $$
 
 - **Wertebereich und Einheiten:** Radius r und Höhe h ≥ 0.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -436,7 +436,7 @@ $$
 
 - **Wertebereich und Einheiten:** Radius r und senkrechte Höhe h ≥ 0; gesamte Oberfläche einschließlich Grundfläche. Die Mantellinie beträgt √(r²+h²).
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -462,7 +462,7 @@ $$
 
 - **Wertebereich und Einheiten:** Radius r und senkrechte Höhe h ≥ 0.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -488,7 +488,7 @@ $$
 
 - **Wertebereich und Einheiten:** Quader mit Kantenlängen a, b und c ≥ 0; alle sechs Flächen.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -514,7 +514,7 @@ $$
 
 - **Wertebereich und Einheiten:** Quader mit Kantenlängen a, b und c ≥ 0.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -540,7 +540,7 @@ $$
 
 - **Wertebereich und Einheiten:** Grundfläche B und senkrechte Höhe h ≥ 0; B ist bereits in Quadrateinheiten angegeben.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -566,7 +566,7 @@ $$
 
 - **Wertebereich und Einheiten:** Hauptradius R und Rohrradius r mit 0 ≤ r ≤ R.
 
-Erwartete Ausgabe:
+Beispiel und erwartete Ausgabe:
 
 ```akdlang
 CALL_LIB AKGEOMATH;

@@ -20,6 +20,8 @@ Los comentarios son `// to the end of the line` y `/* in a block */`. Los bloque
 | `Byte` | De 0 a 255 |
 | `Char` | Un carácter Unicode, como `'ç'` |
 | `Str`, `String` | Texto UTF-8. Ambas grafías designan el mismo tipo y admiten las mismas conversiones. |
+| `List<Tipo>` | Lista que crece, con elementos del mismo tipo. Véase [Listas](#listas) |
+| `Map<Clave, Valor>` | Mapa: un valor para cada clave. Véase [Mapas](#mapas) |
 | `Vector`, `Matrix` | Elementos `Double`, hasta 8192 |
 | `File`, `Complex`, `BigInt`, `BigRat` y otros | Creados por las bibliotecas |
 
@@ -197,6 +199,126 @@ Int Fcc_MAIN() ::
 
 `Int $VR_A[10];` y `Double $VR_T[3][4];` almacenan números en una o dos dimensiones, comenzando en 0. El tamaño puede ser una expresión `Int`. Un índice fuera del array detiene el programa.
 
+## Listas
+
+`List<Tipo>` guarda elementos de un mismo tipo y crece según el uso. El tipo puede ser `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, un `ENUM`, una `CLASS`, una interfaz o una `LIVE STRUCT`. La declaración sin valor crea una lista vacía.
+
+| Uso | Efecto |
+|---|---|
+| `$VR_L[i]` | El elemento, desde 0. Un índice fuera de la lista detiene el programa |
+| `$VR_L.Fcc_ADD(x)` | Añade al final |
+| `$VR_L.Fcc_INSERT(i, x)` | Inserta antes de la posición `i`. `i` puede ser el tamaño de la lista |
+| `$VR_L.Fcc_REMOVE(i)` | Quita el elemento y lo devuelve |
+| `$VR_L.Fcc_CLEAR()` | Vacía la lista |
+| `$VR_L.Fcc_LEN()` | Cantidad de elementos |
+| `$VR_L.Fcc_FIND(x)` | Posición del primer elemento igual a `x`, o -1 |
+| `$VR_L.Fcc_SORT()` | Ordena números, `Byte`, `Char` y `Str` en orden ascendente |
+| `$VR_L.Fcc_SORT(Fcc_F)` | Ordena con una función `Int(Tipo, Tipo)`: negativo si el primer argumento va antes, 0 si da igual |
+| `$VR_L.Fcc_COPY()` | Otra lista con los mismos elementos |
+
+```akdlang
+CLASS Aluno ::
+    PUBLIC Str $VR_NOME;
+    PUBLIC Double $VR_NOTA;
+    PUBLIC Aluno(Str $VR_N, Double $VR_X) ::
+        this.$VR_NOME = $VR_N;
+        this.$VR_NOTA = $VR_X;
+    ::EFcc
+::ECLASS
+
+Int Fcc_NOTA(Aluno $VR_A, Aluno $VR_B) ::
+    IF $VR_A.$VR_NOTA > $VR_B.$VR_NOTA :: ret -1; ::EIF
+    IF $VR_A.$VR_NOTA < $VR_B.$VR_NOTA :: ret 1; ::EIF
+    ret 0;
+::EFcc
+
+Int Fcc_MAIN() ::
+    List<Str> $VR_L;
+    $VR_L.Fcc_ADD("Caio");
+    $VR_L.Fcc_ADD("Ana");
+    $VR_L.Fcc_INSERT(0, "Bia");
+    $VR_L.Fcc_SORT();
+    $VR_L[2] = $VR_L[2] + "!";
+    Psh >> $VR_L[0] >> " " >> $VR_L[2] >> " " >> $VR_L.Fcc_FIND("Bia") \L;
+
+    List<Aluno> $VR_T;
+    $VR_T.Fcc_ADD(NEW Aluno("Ana", 7.5));
+    $VR_T.Fcc_ADD(NEW Aluno("Bia", 9.0));
+    $VR_T.Fcc_SORT(Fcc_NOTA);
+    Psh >> $VR_T[0].$VR_NOME >> " " >> $VR_T.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+Ana Caio! 1
+Bia 2
+```
+
+Una asignación comparte la lista, como en los objetos. `Fcc_COPY` crea otra; los objetos que contiene siguen compartidos.
+
+La ordenación es estable: los elementos iguales conservan su orden anterior. `Str` sigue los códigos Unicode, no el alfabeto del idioma, y `NaN` queda al final. Durante `Fcc_SORT`, la función de comparación no puede usar la misma lista.
+
+Una lista puede ser variable, parámetro, valor de retorno, atributo de `CLASS` y campo de `STRUCT`. Las listas no se pueden comparar, imprimir enteras ni contener otras listas, `STRUCT`, `Matrix` u objetos de las bibliotecas. `REF` acepta la lista, pero no un elemento.
+
+`List` solo es una palabra del lenguaje antes de `<`. Un programa que ya tiene un tipo con ese nombre sigue compilando.
+
+## Mapas
+
+`Map<Clave, Valor>` guarda un valor para cada clave. La clave puede ser `Str`, `Int`, `Char`, `Byte`, `Bool` o un `ENUM`. El valor acepta los mismos tipos que los elementos de una [lista](#listas). La declaración sin valor crea un mapa vacío.
+
+| Uso | Efecto |
+|---|---|
+| `$VR_M[k]` | El valor de la clave. Una clave ausente detiene el programa, también en `+=` y `++` |
+| `$VR_M[k] = x` | Cambia el valor o, si la clave no existe, la añade |
+| `$VR_M.Fcc_HAS(k)` | Si la clave existe |
+| `$VR_M.Fcc_REMOVE(k)` | Quita la clave y devuelve su valor. Una clave ausente detiene el programa |
+| `$VR_M.Fcc_CLEAR()` | Vacía el mapa |
+| `$VR_M.Fcc_LEN()` | Cantidad de claves |
+| `$VR_M.Fcc_KEYS()` | `List` con las claves |
+| `$VR_M.Fcc_COPY()` | Otro mapa con las mismas claves y valores |
+
+```akdlang
+Int Fcc_MAIN() ::
+    Map<Str, Int> $VR_M;
+    $VR_M["caneta"] = 10;
+    $VR_M["lapis"] = 4;
+    $VR_M["caneta"] -= 1;
+    IF $VR_M.Fcc_HAS("lapis") :: $VR_M["lapis"]++; ::EIF
+
+    FOREACH Str $VR_K IN $VR_M ::
+        Psh >> $VR_K >> ": " >> $VR_M[$VR_K] \L;
+    ::EFOREACH
+
+    List<Str> $VR_L = $VR_M.Fcc_KEYS();
+    $VR_L.Fcc_ADD("borracha");
+    $VR_L.Fcc_SORT();
+    FOREACH Str $VR_N IN $VR_L ::
+        Psh >> $VR_N >> " ";
+    ::EFOREACH
+    Psh >> $VR_L.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+caneta: 9
+lapis: 5
+borracha caneta lapis 3
+```
+
+Las claves quedan en el orden en que se insertaron. Cambiar un valor no altera el orden; quitar una clave e insertarla de nuevo la lleva al final.
+
+Como en las listas, una asignación comparte el mapa, `REF` acepta el mapa, pero no un elemento, y un mapa puede ser variable, parámetro, retorno, atributo de `CLASS` y campo de `STRUCT`. Los mapas no se pueden comparar, imprimir enteros ni contener listas u otros mapas.
+
+## Recorrer con FOREACH
+
+`FOREACH Tipo $VR_X IN coleccion :: ... ::EFOREACH` pasa por cada elemento de una `List` o por cada clave de un `Map`, en orden. La colección se calcula una vez. `BREAK` y `CONTINUE` funcionan como en los demás bucles.
+
+La variable recibe una copia del elemento, con las conversiones de una asignación, y vale en toda la función. Otro `FOREACH` con el mismo tipo puede reutilizar el nombre, si no está dentro del primero.
+
+Añadir o quitar elementos de la colección durante el bucle detiene el programa en la vuelta siguiente. Cambiar valores está permitido. Para quitar claves mientras se recorren, use `FOREACH Str $VR_K IN $VR_M.Fcc_KEYS()`.
+
+`FOREACH` no acepta arrays. `Map`, `FOREACH` e `IN` no son palabras reservadas: un programa que ya usa esos nombres sigue compilando.
+
 ## Estructuras
 
 Una variable de un `STRUCT` es un valor: una asignación lo copia. Una variable de un `LIVE STRUCT` es una referencia: una asignación comparte el mismo objeto. Al declarar la variable se crea el objeto; para empezar sin ninguno, escriba `= NULL`.
@@ -261,7 +383,7 @@ Bia
 - **Creación.** Solo `NEW Person()` crea un objeto. `Person $VR_P;` empieza como `NULL`, a diferencia de un `LIVE STRUCT`. Los atributos empiezan con el valor predeterminado de su tipo, y los que contienen referencias comienzan como `NULL`.
 - **Referencias.** Una asignación, un argumento y `ret` comparten el objeto. `==` y `!=` comparan la identidad, no los atributos.
 - **`NULL`.** Leer o escribir un atributo de `NULL` detiene el programa con el código de salida 2 y la línea.
-- **Memoria.** Se recolecta un objeto al que el programa ya no puede acceder, incluidos los ciclos. Los objetos y las instancias de `LIVE STRUCT` comparten un límite de 64 MiB.
+- **Memoria.** Se recolecta un objeto al que el programa ya no puede acceder, incluidos los ciclos. Los objetos y las instancias de `LIVE STRUCT` comparten un límite de 1 GiB.
 
 Una clase también puede tener métodos, que son funciones escritas dentro de ella, y constructores, que tienen el nombre de la clase y ningún tipo de retorno:
 
@@ -388,6 +510,56 @@ square, a shape: 16
 - **Constructores.** Un método virtual llamado en el constructor de la base ya ejecuta la versión del objeto. Los atributos de la clase derivada conservan allí sus valores predeterminados.
 
 Escriba `CLASS`, `EXTENDS`, `PUBLIC`, `NEW`, `SUPER` y `::ECLASS` en mayúsculas. Los atributos y métodos requieren un modificador explícito (`PUBLIC`, `PROTECTED` o `PRIVATE`); los constructores requieren `PUBLIC`. Un atributo admite los tipos de los campos de `STRUCT`: `Int`, `Float`, `Double`, `Bool`, `Byte`, `Char`, `Str`, `ENUM`, `STRUCT`, `LIVE STRUCT` o una clase, incluso una declarada más adelante; también admite `Vector`, `Matrix`, `Complex`, `BigInt` y `BigRat`. Un atributo no tiene un valor inicial y no es un array. Se permite la sobrecarga de métodos comunes y constructores por número de argumentos, no por tipo con el mismo número. `CLASS`, `ECLASS`, `PUBLIC` y `NEW` son palabras reservadas. Consulte los contratos originales de [POO-01](../POO-01.md), [POO-02](../POO-02.md), [POO-03](../POO-03.md), [POO-04](../POO-04.md), [POO-05](../POO-05.md), [POO-06](../POO-06.md), [POO-07](../POO-07.md), [POO-08](../POO-08.md), [POO-09](../POO-09.md), [POO-10](../POO-10.md), [POO-11](../POO-11.md), [POO-12](../POO-12.md), [POO-13](../POO-13.md) y [POO-15–18](../POO-15-18.md).
+
+## Tratamiento de errores
+
+`TRY` ejecuta un bloque. Si ocurre un error, el resto del bloque no se ejecuta y el programa continúa en `CATCH`. Sin error, `CATCH` se omite.
+
+```akdlang
+Int Fcc_SACAR(Int $VR_SALDO, Int $VR_VALOR) ::
+    IF $VR_VALOR > $VR_SALDO :: THROW "saldo insuficiente"; ::EIF
+    ret $VR_SALDO - $VR_VALOR;
+::EFcc
+
+Int Fcc_MAIN() ::
+    Str $VR_TEXTO = "12x";
+    TRY ::
+        Int $VR_N = Int($VR_TEXTO);
+        Psh >> 100 / $VR_N \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_LINE >> " " >> $VR_E.$VR_CODE \L;
+    ::ECATCH
+
+    TRY ::
+        Psh >> Fcc_SACAR(50, 80) \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_MESSAGE \L;
+    ::ECATCH
+    ret 0;
+::EFcc
+```
+```output
+9 R039
+saldo insuficiente
+```
+
+| Campo | Contenido |
+|---|---|
+| `$VR_E.$VR_MESSAGE` | El mensaje, en el idioma del programa en ejecución |
+| `$VR_E.$VR_LINE` | La línea del código fuente donde ocurrió el error |
+| `$VR_E.$VR_CODE` | El identificador del [mensaje](errors.md), igual en los siete idiomas. Vacío en `THROW` |
+
+`THROW` crea un error con un texto del programa. Fuera de `TRY`, un error o un `THROW` termina el programa con el código de salida 2.
+
+`TRY` captura los errores del lenguaje: división de `Int` por cero, desbordamiento de `Int`, índice fuera de un array, `List`, `Matrix` o `Vector`, clave ausente en `Map`, colección modificada durante `FOREACH`, conversión o entrada de `Scn` no válida, uso de `NULL` y tamaño de array no válido. El error también puede venir de una función llamada en el bloque, incluso a través de AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY o `Fcc_SORT`.
+
+**Todavía terminan el programa, incluso dentro de `TRY`:** los errores de las bibliotecas (como AKMATH, AKTRIX, AKFILE y AKDB), la falta de memoria, los límites de memoria, `ASSERT` y el underflow en una función protegida por AKSOLVER.
+
+Lo que el bloque ya cambió permanece cambiado, y los archivos abiertos siguen abiertos. `ret`, `BREAK` y `CONTINUE` pueden salir de `TRY` y de `CATCH`. Un `TRY` puede estar dentro de otro, y un error dentro de `CATCH` pasa al `TRY` exterior.
+
+`Error` solo es un tipo después de `CATCH`. Dos `CATCH` de la misma función pueden usar el mismo nombre de variable, si uno no está dentro del otro. Un programa que ya usa `TRY`, `CATCH`, `THROW` o `Error` como nombre sigue compilando.
 
 ## Comprobaciones
 

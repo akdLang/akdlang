@@ -1,6 +1,6 @@
 # akdLang · CORE-003-11 · Contrato aprovado de Bool
 
-**Aprovado pelo responsável, incluindo os complementos. Primeira entrega incremental.** A proposta descreve a linguagem-alvo. A [especificação atual](specification/TYPE_SYSTEM.md) continua descrevendo 267554f. Os exemplos com Bool são candidatos a testes futuros.
+**Aprovado pelo responsável, incluindo os complementos. Primeira entrega incremental.** A proposta descreve a linguagem-alvo. A especificação atual continua descrevendo 267554f. Os exemplos com Bool são candidatos a testes futuros.
 
 ## 1. Contrato apresentado pelo responsável
 

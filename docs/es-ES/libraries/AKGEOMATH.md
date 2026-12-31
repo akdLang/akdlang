@@ -100,7 +100,7 @@ $$
 
 - **Dominio y unidades:** Convierte grados en radianes; cualquier ángulo finito.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -126,7 +126,7 @@ $$
 
 - **Dominio y unidades:** Convierte radianes en grados; cualquier ángulo finito. El programa utiliza una aproximación de pi en Double.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -152,7 +152,7 @@ $$
 
 - **Dominio y unidades:** Devuelve un ángulo equivalente en el intervalo de −π (incluido) a π (excluido), en radianes.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -178,7 +178,7 @@ $$
 
 - **Dominio y unidades:** Radio r ≥ 0; área del disco.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -204,7 +204,7 @@ $$
 
 - **Dominio y unidades:** Radio r ≥ 0; longitud de la circunferencia.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -230,7 +230,7 @@ $$
 
 - **Dominio y unidades:** Radio r ≥ 0 y ángulo θ entre 0 y 2π, ambos incluidos, en radianes.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -256,7 +256,7 @@ $$
 
 - **Dominio y unidades:** Semiejes a y b ≥ 0.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -282,7 +282,7 @@ $$
 
 - **Dominio y unidades:** Bases paralelas a y b y altura perpendicular h, todas no negativas.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -308,7 +308,7 @@ $$
 
 - **Dominio y unidades:** Lados a, b y c no negativos que cumplen las desigualdades triangulares; se admite la igualdad. La implementación usa la reformulación de Kahan de la fórmula de Herón; un triángulo degenerado tiene área cero.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -334,7 +334,7 @@ $$
 
 - **Dominio y unidades:** Radio r ≥ 0; área total de la superficie esférica.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -360,7 +360,7 @@ $$
 
 - **Dominio y unidades:** Radio r ≥ 0; volumen encerrado.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -386,7 +386,7 @@ $$
 
 - **Dominio y unidades:** Radio r y altura h ≥ 0; incluye ambas bases circulares.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -412,7 +412,7 @@ $$
 
 - **Dominio y unidades:** Radio r y altura h ≥ 0.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -438,7 +438,7 @@ $$
 
 - **Dominio y unidades:** Radio r y altura perpendicular h ≥ 0; superficie total incluida la base. La generatriz es √(r²+h²).
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -464,7 +464,7 @@ $$
 
 - **Dominio y unidades:** Radio r y altura perpendicular h ≥ 0.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -490,7 +490,7 @@ $$
 
 - **Dominio y unidades:** Ortoedro de aristas a, b y c ≥ 0; comprende las seis caras.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -516,7 +516,7 @@ $$
 
 - **Dominio y unidades:** Ortoedro de aristas a, b y c ≥ 0.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -542,7 +542,7 @@ $$
 
 - **Dominio y unidades:** Área de la base B y altura perpendicular h ≥ 0; B ya se expresa en unidades cuadradas.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;
@@ -568,7 +568,7 @@ $$
 
 - **Dominio y unidades:** Radio mayor R y radio del tubo r, con 0 ≤ r ≤ R.
 
-Salida esperada:
+Ejemplo y salida esperada:
 
 ```akdlang
 CALL_LIB AKGEOMATH;

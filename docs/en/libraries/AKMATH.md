@@ -540,8 +540,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{isfinite}(x)=\mathbf1_{\mathbb R}(x) \\
-\operatorname{isfinite}(1)=1 
+\mathrm{isfinite}(x)=\mathbf1_{\mathbb R}(x) \\
+\mathrm{isfinite}(1)=1 
 \end{gathered}
 $$
 
@@ -566,8 +566,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{isnan}(x)=\mathbf1_{\{\mathrm{NaN}\}}(x) \\
-\operatorname{isnan}(1)=0 
+\mathrm{isnan}(x)=\mathbf1_{\{\mathrm{NaN}\}}(x) \\
+\mathrm{isnan}(1)=0 
 \end{gathered}
 $$
 
@@ -592,7 +592,7 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-q_d(x)=10^{-d}\operatorname{round}_{\mathrm{even}}(10^d x) \\
+q_d(x)=10^{-d}\mathrm{round}_{\mathrm{even}}(10^d x) \\
  q_2(2.375)=2.38 
 \end{gathered}
 $$
@@ -701,7 +701,7 @@ Int Fcc_MAIN() ::
 $$
 \begin{gathered}
 \theta=\arg(x+iy) \\
- \operatorname{atan2}(1,-1)=3\pi/4 
+ \mathrm{atan2}(1,-1)=3\pi/4 
 \end{gathered}
 $$
 
@@ -889,8 +889,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{sgn}(x)=\begin{cases}-1&x<0\\0&x=0\\1&x>0\end{cases} \\
- \operatorname{sgn}(-3)=-1 
+\mathrm{sgn}(x)=\begin{cases}-1&x<0\\0&x=0\\1&x>0\end{cases} \\
+ \mathrm{sgn}(-3)=-1 
 \end{gathered}
 $$
 
@@ -915,8 +915,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{trunc}(x)=\operatorname{sgn}(x)\lfloor|x|\rfloor \\
- \operatorname{trunc}(-2.75)=-2 
+\mathrm{trunc}(x)=\mathrm{sgn}(x)\lfloor|x|\rfloor \\
+ \mathrm{trunc}(-2.75)=-2 
 \end{gathered}
 $$
 
@@ -942,7 +942,7 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-f(x)=x-\operatorname{trunc}(x) \\
+f(x)=x-\mathrm{trunc}(x) \\
  -2.75-(-2)=-0.75 
 \end{gathered}
 $$
@@ -996,8 +996,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{isinf}(x)=(x=+\infty)\lor(x=-\infty) \\
-\operatorname{isinf}(1)=\mathrm{false} 
+\mathrm{isinf}(x)=(x=+\infty)\lor(x=-\infty) \\
+\mathrm{isinf}(1)=\mathrm{false} 
 \end{gathered}
 $$
 
@@ -1107,8 +1107,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{arsinh}x=\ln(x+\sqrt{x^2+1}) \\
-\operatorname{arsinh}1=\ln(1+\sqrt2) 
+\mathrm{arsinh}\,x=\ln(x+\sqrt{x^2+1}) \\
+\mathrm{arsinh}1=\ln(1+\sqrt2) 
 \end{gathered}
 $$
 
@@ -1134,8 +1134,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{arcosh}x=\ln(x+\sqrt{x^2-1}) \\
-\operatorname{arcosh}2=\ln(2+\sqrt3) 
+\mathrm{arcosh}\,x=\ln(x+\sqrt{x^2-1}) \\
+\mathrm{arcosh}2=\ln(2+\sqrt3) 
 \end{gathered}
 $$
 
@@ -1161,8 +1161,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{artanh}x=\frac12\ln\frac{1+x}{1-x} \\
-\operatorname{artanh}(1/2)=\frac{\ln3}2 
+\mathrm{artanh}\,x=\frac12\ln\frac{1+x}{1-x} \\
+\mathrm{artanh}(1/2)=\frac{\ln3}2 
 \end{gathered}
 $$
 
@@ -1305,8 +1305,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)},\ ab\ne0 \\
-\operatorname{lcm}(18,24)=72 
+\mathrm{lcm}(a,b)=\frac{|ab|}{\gcd(a,b)},\ ab\ne0 \\
+\mathrm{lcm}(18,24)=72 
 \end{gathered}
 $$
 
@@ -2018,8 +2018,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^x e^{-t^2}\,dt \\
-\operatorname{erf}(1)\approx0.842701 
+\mathrm{erf}(x)=\frac2{\sqrt\pi}\int_0^x e^{-t^2}\,dt \\
+\mathrm{erf}(1)\approx0.842701 
 \end{gathered}
 $$
 
@@ -2045,8 +2045,8 @@ Int Fcc_MAIN() ::
 
 $$
 \begin{gathered}
-\operatorname{erfc}(x)=1-\operatorname{erf}(x) \\
-\operatorname{erfc}(1)\approx0.157299 
+\mathrm{erfc}(x)=1-\mathrm{erf}(x) \\
+\mathrm{erfc}(1)\approx0.157299 
 \end{gathered}
 $$
 
