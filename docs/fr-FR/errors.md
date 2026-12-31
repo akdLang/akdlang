@@ -41,6 +41,7 @@ L’extension regroupe les erreurs de compilation sous ces codes.
 | AKD318 | Sémantique | Déclarez les membres de CLASS avec PUBLIC, PRIVATE ou PROTECTED. Le constructeur exige PUBLIC. Pour un accès externe, utilisez une méthode publique. |
 | AKD319 | Sémantique | Écrivez List&lt;Type>, avec un type d’élément accepté. Lisez ou remplacez un élément à la fois ; REF accepte la liste, pas l’élément. Fcc_SORT d’objets, d’ENUM et de Bool reçoit le nom d’une fonction Int(Type, Type). |
 | AKD320 | Syntaxe | Fermez TRY avec ::ETRY, puis écrivez CATCH Error $VR_NOM :: ... ::ECATCH. Utilisez THROW avec un texte Str pour créer une erreur. |
+| AKD321 | Sémantique | Écrivez Map&lt;Clé, Valeur>, avec une clé Str, Int, Char, Byte, Bool ou ENUM, et parcourez List ou Map avec FOREACH Type $VR_NOM IN collection :: ... ::EFOREACH. Pour une Map, FOREACH donne les clés. REF accepte la map, pas l’élément. |
 | AKD900 | Éditeur | Le compilateur n’a pas pu être exécuté. |
 
 ## Compilateur
@@ -358,8 +359,8 @@ Code de sortie 1. `{0}` est remplacé par un nom de votre programme. L’identif
 | C311 | {0} exige une méthode publique pour {1} |
 | C312 | signature incompatible avec {0} |
 | C315 | imbrication au-delà de la limite de {0} niveaux |
-| C316 | REF n’accepte pas un élément de List |
-| C317 | un élément de List n’est pas accepté ici ; utilisez une variable |
+| C316 | REF n’accepte pas un élément de {0} |
+| C317 | un élément de {0} n’est pas accepté ici ; utilisez une variable |
 | C318 | Psh n’affiche pas une List : {0} |
 | C319 | List exige Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS ou LIVE STRUCT, reçu {0} |
 | C320 | indice en trop pour {0} |
@@ -367,6 +368,12 @@ Code de sortie 1. `{0}` est remplacé par un nom de votre programme. L’identif
 | C322 | List exige le type de ses éléments : List&lt;Int> |
 | C323 | TRY exige CATCH Error $VR_NOM :: après ::ETRY |
 | C324 | CATCH une seule fois, après ::ETRY |
+| C325 | Map exige une clé Str, Int, Char, Byte, Bool ou ENUM, reçu {0} |
+| C326 | Map exige une valeur Int, Float, Double, Bool, Byte, Char, Str, ENUM, CLASS ou LIVE STRUCT, reçu {0} |
+| C327 | Map exige les types de la clé et de la valeur : Map&lt;Str, Int> |
+| C328 | Psh n’affiche pas une Map : {0} |
+| C329 | FOREACH exige une List ou une Map, reçu {0} |
+| C330 | FOREACH exige Type $VR_NOM IN collection |
 
 ## Programme en cours d’exécution et bibliothèques
 
@@ -898,3 +905,7 @@ Code de sortie 2 lorsque le message arrête le programme. Les autres sont renvoy
 | R522 | une List ne peut pas être utilisée pendant Fcc_SORT |
 | R523 | indice de List hors limites |
 | R524 | limite de mémoire de List dépassée |
+| R525 | Map non initialisé |
+| R526 | clé absente de Map : %.255s |
+| R527 | limite de mémoire de Map dépassée |
+| R528 | collection modifiée pendant FOREACH |

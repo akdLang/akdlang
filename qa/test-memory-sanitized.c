@@ -518,6 +518,64 @@ int main(void){
  gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
  puts("PASS GEN542 list items order and bytes");
  }
+ // A Map: the hash, the entries seen by the collector and the bytes of each map.
+ {
+ // The same function in CPython with PYTHONHASHSEED=0: hash(b"a") and so on.
+ static const struct { const char*text; uint64_t hash; } known[]={{"a",0x407448d2b89b1813},{"abcdefg",0x6db12aae9070f506},{"abcdefgh",0x3f7b849c0b8e35ea},{"abcdefghi",0xf89b34a3d11eb6e5},{"ação 😀 e mais texto",0xc9af77a5f1fc0f05}};
+ for(size_t i=0;i<5;i++)assert(sip_hash((const uint64_t[2]){0},known[i].text,strlen(known[i].text))==known[i].hash);
+ static uint64_t frame[8];
+ const uintptr_t low=(uintptr_t)frame;
+ ak_stack_top=(uintptr_t)(frame+8);
+ // Key and value are references only here.
+ const uint64_t m=frame[0]=ak_map_new(LIST_STR,LIST_STR,low);
+ for(int i=0;i<1000;i++){
+  char text[8];snprintf(text,sizeof text,"k%d",i);frame[1]=str_copy(text,strlen(text));
+  text[0]='v';ak_map_put(m,frame[1],str_copy(text,strlen(text)),low);
+ }
+ frame[1]=0;
+ COLLECT_FROM(low);assert(gc_count==2001 && ak_map_len(m)==1000);
+ const Map*x=(const Map*)(uintptr_t)m;
+ assert(array_bytes==sizeof(Map)+MAP_BYTES*1024 && x->cap==1024);
+ // What was removed is released, and the copy has no place for it.
+ for(int i=0;i<990;i++){char text[8];snprintf(text,sizeof text,"k%d",i);assert(!strcmp(str(ak_map_remove(m,(uintptr_t)text))+1,text+1));}
+ COLLECT_FROM(low);assert(gc_count==21);
+ const uint64_t c=frame[1]=ak_map_copy(m,low);
+ assert(((const Map*)(uintptr_t)c)->cap==16 && ak_map_len(c)==10 && ak_map_has(c,(uintptr_t)"k990") && !ak_map_has(c,(uintptr_t)"k989"));
+ const uint64_t keys=frame[2]=ak_map_keys(m,low);
+ assert(ak_list_len(keys)==10 && !strcmp(str(((List*)(uintptr_t)keys)->items[9]),"k999"));
+ frame[3]=m;frame[4]=frame[5]=0;
+ for(int i=990;i<1000;i++){char text[8];snprintf(text,sizeof text,"k%d",i);assert(ak_map_each(frame+3) && !strcmp(str(frame[6]),text));}
+ assert(!ak_map_each(frame+3) && !ak_map_each(frame+3));
+ frame[3]=frame[4]=frame[5]=frame[6]=0;
+ ak_map_clear(m);ak_map_clear(m);
+ COLLECT_FROM(low);assert(gc_count==23 && array_bytes==2*sizeof(Map)+MAP_BYTES*16+sizeof(List)+8*((List*)(uintptr_t)keys)->cap);
+ frame[1]=0;
+ COLLECT_FROM(low);assert(gc_count==12); // the keys, still in the List
+ frame[2]=0;
+ COLLECT_FROM(low);assert(gc_count==1 && array_bytes==sizeof(Map));
+ // Only the key, only the value, and none.
+ for(int i=0;i<4;i++){
+  const uint64_t n=frame[0]=ak_map_new(i&1?LIST_STR:0,i&2?LIST_STR:0,low);
+  frame[1]=str_copy("key",3);ak_map_put(n,frame[1],str_copy("value",5),low);frame[1]=0;
+  COLLECT_FROM(low);assert(gc_count==1u+(i&1)+(i>>1));
+ }
+ // Removing as much as it inserts keeps the size. The order is that of insertion.
+ const uint64_t q=frame[0]=ak_map_new(0,0,low);
+ for(uint64_t i=0;i<100000;i++){ak_map_put(q,i,i*3,low);if(i>=20)assert(ak_map_remove(q,i-20)==(i-20)*3);}
+ assert(ak_map_len(q)==20 && ((Map*)(uintptr_t)q)->cap==32);
+ // Growing near the limit first releases what nobody uses.
+ const uint64_t limit=ak_memory_limit;
+ ak_memory_limit=1<<20;
+ for(int i=0;i<9;i++){
+  const uint64_t n=frame[0]=ak_map_new(0,0,low);
+  for(uint64_t k=0;((Map*)(uintptr_t)n)->cap<=ARRAY_LIMIT/MAP_BYTES/4;k++)ak_map_put(n,k,1,low);
+ }
+ frame[0]=0;
+ for(size_t i=0;i<=ARRAY_LIMIT/sizeof(Map);i++)ak_map_new(0,0,low);
+ ak_memory_limit=limit;
+ gc_finish();assert(!gc_bytes && !array_bytes && gc_allocated==gc_freed);
+ puts("PASS GEN558 map hash entries order and bytes");
+ }
  // An error that TRY catches gives back what the interrupted functions had.
  {
  static uint64_t frame[2];

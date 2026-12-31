@@ -41,6 +41,7 @@
 | AKD318 | 意味 | CLASS のメンバーには PUBLIC、PRIVATE、PROTECTED を指定します。コンストラクタには PUBLIC が必要です。外部からは公開メソッドを使用します。 |
 | AKD319 | 意味 | 使用できる要素の型を指定して List&lt;型> と書いてください。要素の読み書きは 1 つずつ行います。REF はリストを受け付けますが、要素は受け付けません。オブジェクト、ENUM、Bool の Fcc_SORT には関数 Int(型, 型) の名前を渡します。 |
 | AKD320 | 構文 | TRY を ::ETRY で閉じ、続けて CATCH Error $VR_NAME :: ... ::ECATCH と書いてください。エラーを作成するには Str のテキストを付けて THROW を使います。 |
+| AKD321 | 意味 | キーに Str、Int、Char、Byte、Bool、ENUM のいずれかを指定して Map&lt;キー, 値> と書き、List や Map は FOREACH 型 $VR_NAME IN コレクション :: ... ::EFOREACH で順に処理してください。Map では FOREACH はキーを返します。REF はマップを受け付けますが、要素は受け付けません。 |
 | AKD900 | エディター | コンパイラを実行できませんでした。 |
 
 ## コンパイラ
@@ -358,8 +359,8 @@
 | C311 | {0} には {1} の公開メソッドが必要です |
 | C312 | {0} と互換性のないシグネチャ |
 | C315 | ネストが上限の {0} 段を超えています |
-| C316 | REF は List の要素を受け付けません |
-| C317 | ここでは List の要素を使用できません。変数を使用してください |
+| C316 | REF は {0} の要素を受け付けません |
+| C317 | ここでは {0} の要素を使用できません。変数を使用してください |
 | C318 | Psh は List を出力しません: {0} |
 | C319 | List には Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS、LIVE STRUCT のいずれかが必要ですが、{0} を受け取りました |
 | C320 | {0} に余分なインデックスがあります |
@@ -367,6 +368,12 @@
 | C322 | List には要素の型が必要です: List&lt;Int> |
 | C323 | TRY には ::ETRY の後に CATCH Error $VR_NAME :: が必要です |
 | C324 | CATCH は ::ETRY の後に 1 回だけ使用できます |
+| C325 | Map のキーには Str、Int、Char、Byte、Bool、ENUM のいずれかが必要ですが、{0} が指定されました |
+| C326 | Map の値には Int、Float、Double、Bool、Byte、Char、Str、ENUM、CLASS、LIVE STRUCT のいずれかが必要ですが、{0} が指定されました |
+| C327 | Map にはキーと値の型が必要です: Map&lt;Str, Int> |
+| C328 | Psh は Map を出力しません: {0} |
+| C329 | FOREACH には List または Map が必要ですが、{0} が指定されました |
+| C330 | FOREACH には 型 $VR_NAME IN コレクション が必要です |
 
 ## 実行中のプログラムとライブラリ
 
@@ -898,3 +905,7 @@
 | R522 | Fcc_SORT の実行中は List を使用できません |
 | R523 | List のインデックスが範囲外です |
 | R524 | List のメモリ上限を超えました |
+| R525 | Map が初期化されていません |
+| R526 | Map にキーがありません: %.255s |
+| R527 | Map のメモリ上限を超えました |
+| R528 | FOREACH の実行中にコレクションが変更されました |

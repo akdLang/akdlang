@@ -289,3 +289,17 @@ PASS: TRY CATCH field
 PASS: TRY delimiter
 PASS: TRY symbols and native debug stop at CATCH
 PASS akdLang try
+PASS: MAP valid
+PASS: MAP without types
+PASS: MAP key type
+PASS: MAP value type
+PASS: MAP printed
+PASS: MAP unknown method
+PASS: MAP extra index
+PASS: MAP item by REF
+PASS: MAP key value
+PASS: FOREACH type
+PASS: FOREACH without type
+PASS: FOREACH delimiter
+PASS: MAP and FOREACH symbols and native debug preview
+PASS akdLang foreach

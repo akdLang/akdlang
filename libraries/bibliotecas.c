@@ -206,6 +206,7 @@ static uint64_t finite_bits(double x,const char*lib){if(!isfinite(x))failf("resu
 static uint64_t finite_out(Mat*m,const char*lib){for(size_t i=0;i<m->r*m->c;i++)if(!isfinite(d(m->v[i])))failf("resultado %s nao finito",lib);return mh(m);}
 
 #include "lista.c"
+#include "mapa.c"
 #include "akstr.c"
 #include "akconvert.c"
 #include "akformat.c"

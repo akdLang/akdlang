@@ -21,6 +21,7 @@ Comments are `// to the end of the line` and `/* in a block */`. Blocks of comme
 | `Char` | One Unicode character, such as `'ç'` |
 | `Str`, `String` | UTF-8 text. Both spellings denote the same type and support the same conversions. |
 | `List<Type>` | A list that grows, with items of one type. See [Lists](#lists) |
+| `Map<Key, Value>` | A map: one value for each key. See [Maps](#maps) |
 | `Vector`, `Matrix` | `Double` elements, up to 8192 |
 | `File`, `Complex`, `BigInt`, `BigRat` and others | Created by the libraries |
 
@@ -269,6 +270,63 @@ A list can be a variable, a parameter, a return value, a `CLASS` attribute and a
 
 `List` is a word of the language only before `<`. A program that already has a type with this name still compiles.
 
+## Maps
+
+`Map<Key, Value>` holds one value for each key. The key can be `Str`, `Int`, `Char`, `Byte`, `Bool` or an `ENUM`. The value takes the same types as the items of a [list](#lists). A declaration without a value creates an empty map.
+
+| Use | Effect |
+|---|---|
+| `$VR_M[k]` | The value of the key. A missing key stops the program, also in `+=` and `++` |
+| `$VR_M[k] = x` | Replaces the value or, if the key does not exist, adds the key |
+| `$VR_M.Fcc_HAS(k)` | Whether the key exists |
+| `$VR_M.Fcc_REMOVE(k)` | Removes the key and returns its value. A missing key stops the program |
+| `$VR_M.Fcc_CLEAR()` | Empties the map |
+| `$VR_M.Fcc_LEN()` | Number of keys |
+| `$VR_M.Fcc_KEYS()` | A `List` with the keys |
+| `$VR_M.Fcc_COPY()` | Another map with the same keys and values |
+
+```akdlang
+Int Fcc_MAIN() ::
+    Map<Str, Int> $VR_M;
+    $VR_M["caneta"] = 10;
+    $VR_M["lapis"] = 4;
+    $VR_M["caneta"] -= 1;
+    IF $VR_M.Fcc_HAS("lapis") :: $VR_M["lapis"]++; ::EIF
+
+    FOREACH Str $VR_K IN $VR_M ::
+        Psh >> $VR_K >> ": " >> $VR_M[$VR_K] \L;
+    ::EFOREACH
+
+    List<Str> $VR_L = $VR_M.Fcc_KEYS();
+    $VR_L.Fcc_ADD("borracha");
+    $VR_L.Fcc_SORT();
+    FOREACH Str $VR_N IN $VR_L ::
+        Psh >> $VR_N >> " ";
+    ::EFOREACH
+    Psh >> $VR_L.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+caneta: 9
+lapis: 5
+borracha caneta lapis 3
+```
+
+The keys stay in the order of insertion. Replacing a value does not change the order; removing a key and inserting it again moves it to the end.
+
+As with lists, an assignment shares the map, `REF` accepts the map but not an item, and a map can be a variable, a parameter, a return value, a `CLASS` attribute and a `STRUCT` field. Maps cannot be compared, printed whole, or hold lists or other maps.
+
+## Going through items with FOREACH
+
+`FOREACH Type $VR_X IN collection :: ... ::EFOREACH` goes through each item of a `List`, or each key of a `Map`, in order. The collection is evaluated once. `BREAK` and `CONTINUE` work as in the other loops.
+
+The variable receives a copy of the item, with the conversions of an assignment, and is valid in the whole function. Another `FOREACH` with the same type can reuse the name, if it is not inside the first one.
+
+Adding or removing items of the collection during the loop stops the program at the next step. Replacing values is allowed. To remove keys while going through them, use `FOREACH Str $VR_K IN $VR_M.Fcc_KEYS()`.
+
+`FOREACH` does not accept arrays. `Map`, `FOREACH` and `IN` are not reserved: a program that already uses these names still compiles.
+
 ## Structures
 
 A variable of a `STRUCT` is a value: an assignment copies it. A variable of a `LIVE STRUCT` is a reference: an assignment shares the same object. Declaring the variable creates the object; to start with none, write `= NULL`.
@@ -503,7 +561,7 @@ saldo insuficiente
 
 `THROW` creates an error with a text of the program. Outside `TRY`, an error or a `THROW` ends the program with exit code 2.
 
-`TRY` catches the errors of the language: `Int` division by zero, `Int` overflow, an index out of an array, `List`, `Matrix` or `Vector`, an invalid conversion or `Scn` input, use of `NULL` and an invalid array size. The error can also come from a function called in the block, even through AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY or `Fcc_SORT`.
+`TRY` catches the errors of the language: `Int` division by zero, `Int` overflow, an index out of an array, `List`, `Matrix` or `Vector`, a key missing from a `Map`, a collection changed during `FOREACH`, an invalid conversion or `Scn` input, use of `NULL` and an invalid array size. The error can also come from a function called in the block, even through AKSOLVER, AKFLUX, AKOPT, AKODE, AKSIGNAL, AKQUALY or `Fcc_SORT`.
 
 **These still end the program, even inside `TRY`:** errors of the libraries (such as AKMATH, AKTRIX, AKFILE and AKDB), lack of memory, memory limits, `ASSERT` and underflow in a function protected by AKSOLVER.
 

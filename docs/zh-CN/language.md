@@ -21,6 +21,7 @@ akdLang 是支持过程式编程的编译型静态类型语言，区分大小写
 | `Char` | 一个 Unicode 字符，例如 `'ç'` |
 | `Str`、`String` | UTF-8 文本。两种写法表示同一类型，且支持同样的转换 |
 | `List<类型>` | 可增长的列表，元素类型相同。参见[列表](#列表) |
+| `Map<键, 值>` | 映射：每个键对应一个值。参见[映射](#映射) |
 | `Vector`、`Matrix` | `Double` 元素，最多 8192 个 |
 | `File`、`Complex`、`BigInt`、`BigRat` 等 | 由库创建 |
 
@@ -258,6 +259,63 @@ Bia 2
 
 `List` 仅在 `<` 之前才是语言的单词。已经有同名类型的程序仍可编译。
 
+## 映射
+
+`Map<键, 值>` 为每个键保存一个值。键可以是 `Str`、`Int`、`Char`、`Byte`、`Bool` 或 `ENUM`。值可使用与[列表](#列表)元素相同的类型。不带值的声明会创建空映射。
+
+| 用法 | 作用 |
+|---|---|
+| `$VR_M[k]` | 键对应的值。键不存在时程序停止，`+=` 和 `++` 也是如此 |
+| `$VR_M[k] = x` | 替换值；如果键不存在，则添加该键 |
+| `$VR_M.Fcc_HAS(k)` | 键是否存在 |
+| `$VR_M.Fcc_REMOVE(k)` | 移除键并返回其值。键不存在时程序停止 |
+| `$VR_M.Fcc_CLEAR()` | 清空映射 |
+| `$VR_M.Fcc_LEN()` | 键的数量 |
+| `$VR_M.Fcc_KEYS()` | 包含所有键的 `List` |
+| `$VR_M.Fcc_COPY()` | 具有相同键和值的另一个映射 |
+
+```akdlang
+Int Fcc_MAIN() ::
+    Map<Str, Int> $VR_M;
+    $VR_M["caneta"] = 10;
+    $VR_M["lapis"] = 4;
+    $VR_M["caneta"] -= 1;
+    IF $VR_M.Fcc_HAS("lapis") :: $VR_M["lapis"]++; ::EIF
+
+    FOREACH Str $VR_K IN $VR_M ::
+        Psh >> $VR_K >> ": " >> $VR_M[$VR_K] \L;
+    ::EFOREACH
+
+    List<Str> $VR_L = $VR_M.Fcc_KEYS();
+    $VR_L.Fcc_ADD("borracha");
+    $VR_L.Fcc_SORT();
+    FOREACH Str $VR_N IN $VR_L ::
+        Psh >> $VR_N >> " ";
+    ::EFOREACH
+    Psh >> $VR_L.Fcc_LEN() \L;
+    ret 0;
+::EFcc
+```
+```output
+caneta: 9
+lapis: 5
+borracha caneta lapis 3
+```
+
+键按插入顺序排列。替换值不会改变顺序；移除键后再次插入，该键会移到末尾。
+
+与列表一样，赋值会共享映射；`REF` 接受映射，但不接受元素；映射可以是变量、参数、返回值、`CLASS` 属性和 `STRUCT` 字段。映射不能比较，不能整体输出，也不能包含列表或其他映射。
+
+## 使用 FOREACH 遍历
+
+`FOREACH 类型 $VR_X IN 集合 :: ... ::EFOREACH` 按顺序遍历 `List` 的每个元素或 `Map` 的每个键。集合只计算一次。`BREAK` 和 `CONTINUE` 的行为与其他循环相同。
+
+变量接收元素的副本，并进行与赋值相同的转换，在整个函数内有效。类型相同的另一个 `FOREACH` 只要不在第一个的内部，就可以重用该名称。
+
+循环期间向集合添加或移除元素会使程序在下一次迭代时停止。允许替换值。要在遍历时移除键，请使用 `FOREACH Str $VR_K IN $VR_M.Fcc_KEYS()`。
+
+`FOREACH` 不接受数组。`Map`、`FOREACH` 和 `IN` 不是保留字：已经使用这些名称的程序仍可编译。
+
 ## 结构
 
 `STRUCT` 变量具有值语义：赋值对其进行复制。`LIVE STRUCT` 变量具有引用语义：赋值会共享同一个对象。声明变量时创建对象；若要初始值为空，请写 `= NULL`。
@@ -492,7 +550,7 @@ saldo insuficiente
 
 `THROW` 用程序中的文本创建错误。在 `TRY` 之外，错误或 `THROW` 会以退出码 2 结束程序。
 
-`TRY` 捕获语言本身的错误：`Int` 除以零、`Int` 溢出、数组、`List`、`Matrix` 或 `Vector` 的索引越界、无效的转换或 `Scn` 输入、使用 `NULL` 以及无效的数组大小。错误也可以来自代码块中调用的函数，即使经由 AKSOLVER、AKFLUX、AKOPT、AKODE、AKSIGNAL、AKQUALY 或 `Fcc_SORT` 调用。
+`TRY` 捕获语言本身的错误：`Int` 除以零、`Int` 溢出、数组、`List`、`Matrix` 或 `Vector` 的索引越界、`Map` 中不存在的键、`FOREACH` 期间更改集合、无效的转换或 `Scn` 输入、使用 `NULL` 以及无效的数组大小。错误也可以来自代码块中调用的函数，即使经由 AKSOLVER、AKFLUX、AKOPT、AKODE、AKSIGNAL、AKQUALY 或 `Fcc_SORT` 调用。
 
 **以下情况即使在 `TRY` 中仍会结束程序：** 库的错误（如 AKMATH、AKTRIX、AKFILE 和 AKDB）、内存不足、内存限制、`ASSERT`，以及受 AKSOLVER 保护的函数中的下溢。
 

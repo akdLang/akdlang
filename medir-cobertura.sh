@@ -166,6 +166,20 @@ for shown in 'X\t20\t<nulo>' 'I\t20\t[2] {4, 3}' 'T\t20\t[2] {4, 3}' 'I\t20\t[2]
  grep -Fxq "$(printf 'VAR\t$VR_%b' "$shown")" qa-results/coverage/list-debug.events
 done
 grep -Fxq 'VAR	$VR_S	20	[2] {"a\"b\x0a", "01234567890123456789012345678901234567890123456789012345678901234567890123456789..."}' qa-results/coverage/list-debug.events
+# A Map shows its first keys and values, in the order of insertion.
+cat > "$tmp/map-debug.akdl" <<'EOF'
+Int Fcc_MAIN() ::
+ IF 0 :: Map<Str, Int> $VR_X; ::EIF
+ Map<Str, Int> $VR_S; $VR_S["b"] = 3; $VR_S["a"] = 4; $VR_S.Fcc_REMOVE("b");
+ Map<Int, Double> $VR_D; WHILE $VR_D.Fcc_LEN() < 9 :: $VR_D[$VR_D.Fcc_LEN()] = 0.5; ::EWHILE
+ ret 0;
+::EFcc
+EOF
+"$tmp/akdlangc-cov" --debug "$tmp/map-debug.akdl" -o "$tmp/map-debug" > qa-results/coverage/map-debug.log
+yes go | head -50 | "$tmp/map-debug" 3<&0 4>qa-results/coverage/map-debug.events
+for shown in 'X\t21\t<nulo>' 'S\t21\t[1] {"a": 4}' 'D\t21\t[9] {0: 0.5, 1: 0.5, 2: 0.5, 3: 0.5, 4: 0.5, 5: 0.5, 6: 0.5, 7: 0.5, ...}'; do
+ grep -Fxq "$(printf 'VAR\t$VR_%b' "$shown")" qa-results/coverage/map-debug.events
+done
 # The debugger stops at CATCH, with the error.
 cat > "$tmp/try-debug.akdl" <<'EOF'
 Int Fcc_X() :: ret Int("x"); ::EFcc

@@ -11103,3 +11103,208 @@
 | [CT-11098](scenarios/CEN-553.md#ct-11098) | CEN-553 | editor | `TRY delimiter` |
 | [CT-11099](scenarios/CEN-553.md#ct-11099) | CEN-553 | editor | `TRY symbols and native debug stop at CATCH` |
 | [CT-11100](scenarios/CEN-553.md#ct-11100) | CEN-553 | editor | `akdLang try` |
+| [CT-11101](scenarios/CEN-554.md#ct-11101) | CEN-554 | ampliada | `vazio` |
+| [CT-11102](scenarios/CEN-554.md#ct-11102) | CEN-554 | ampliada | `ordem-de-insercao` |
+| [CT-11103](scenarios/CEN-554.md#ct-11103) | CEN-554 | ampliada | `troca-mantem-o-lugar` |
+| [CT-11104](scenarios/CEN-554.md#ct-11104) | CEN-554 | ampliada | `volta-no-fim` |
+| [CT-11105](scenarios/CEN-554.md#ct-11105) | CEN-554 | ampliada | `tem` |
+| [CT-11106](scenarios/CEN-554.md#ct-11106) | CEN-554 | ampliada | `limpa-e-reusa` |
+| [CT-11107](scenarios/CEN-554.md#ct-11107) | CEN-554 | ampliada | `compartilha-e-copia` |
+| [CT-11108](scenarios/CEN-554.md#ct-11108) | CEN-554 | ampliada | `copia-sem-as-removidas` |
+| [CT-11109](scenarios/CEN-554.md#ct-11109) | CEN-554 | ampliada | `chaves` |
+| [CT-11110](scenarios/CEN-554.md#ct-11110) | CEN-554 | ampliada | `atribuicoes` |
+| [CT-11111](scenarios/CEN-554.md#ct-11111) | CEN-554 | ampliada | `chave-uma-vez` |
+| [CT-11112](scenarios/CEN-554.md#ct-11112) | CEN-554 | ampliada | `chave-calculada` |
+| [CT-11113](scenarios/CEN-554.md#ct-11113) | CEN-554 | ampliada | `chave-vazia-e-unicode` |
+| [CT-11114](scenarios/CEN-554.md#ct-11114) | CEN-554 | ampliada | `valor-muda-o-mapa` |
+| [CT-11115](scenarios/CEN-554.md#ct-11115) | CEN-554 | ampliada | `valor-remove-a-chave` |
+| [CT-11116](scenarios/CEN-554.md#ct-11116) | CEN-554 | ampliada | `laco-recria` |
+| [CT-11117](scenarios/CEN-554.md#ct-11117) | CEN-554 | ampliada | `leitura-do-terminal` |
+| [CT-11118](scenarios/CEN-554.md#ct-11118) | CEN-554 | ampliada | `conta-palavras` |
+| [CT-11119](scenarios/CEN-554.md#ct-11119) | CEN-554 | ampliada | `rebate-remocoes` |
+| [CT-11120](scenarios/CEN-555.md#ct-11120) | CEN-555 | ampliada | `int` |
+| [CT-11121](scenarios/CEN-555.md#ct-11121) | CEN-555 | ampliada | `char-byte-bool` |
+| [CT-11122](scenarios/CEN-555.md#ct-11122) | CEN-555 | ampliada | `enum` |
+| [CT-11123](scenarios/CEN-555.md#ct-11123) | CEN-555 | ampliada | `double-float` |
+| [CT-11124](scenarios/CEN-555.md#ct-11124) | CEN-555 | ampliada | `objetos` |
+| [CT-11125](scenarios/CEN-555.md#ct-11125) | CEN-555 | ampliada | `live-struct` |
+| [CT-11126](scenarios/CEN-555.md#ct-11126) | CEN-555 | ampliada | `interface` |
+| [CT-11127](scenarios/CEN-555.md#ct-11127) | CEN-555 | ampliada | `retorno-parametro-e-ref` |
+| [CT-11128](scenarios/CEN-555.md#ct-11128) | CEN-555 | ampliada | `membro-static` |
+| [CT-11129](scenarios/CEN-555.md#ct-11129) | CEN-555 | ampliada | `campos` |
+| [CT-11130](scenarios/CEN-555.md#ct-11130) | CEN-555 | ampliada | `sobrecarga-e-interface` |
+| [CT-11131](scenarios/CEN-555.md#ct-11131) | CEN-555 | ampliada | `definition-e-fback` |
+| [CT-11132](scenarios/CEN-555.md#ct-11132) | CEN-555 | ampliada | `classe-posterior` |
+| [CT-11133](scenarios/CEN-555.md#ct-11133) | CEN-555 | ampliada | `modulo` |
+| [CT-11134](scenarios/CEN-555.md#ct-11134) | CEN-555 | ampliada | `nome-de-class` |
+| [CT-11135](scenarios/CEN-555.md#ct-11135) | CEN-555 | ampliada | `nome-de-enum` |
+| [CT-11136](scenarios/CEN-555.md#ct-11136) | CEN-555 | ampliada | `nome-de-namespace` |
+| [CT-11137](scenarios/CEN-556.md#ct-11137) | CEN-556 | ampliada | `itens` |
+| [CT-11138](scenarios/CEN-556.md#ct-11138) | CEN-556 | ampliada | `vazias` |
+| [CT-11139](scenarios/CEN-556.md#ct-11139) | CEN-556 | ampliada | `mesma-variavel-em-seguida` |
+| [CT-11140](scenarios/CEN-556.md#ct-11140) | CEN-556 | ampliada | `aninhado` |
+| [CT-11141](scenarios/CEN-556.md#ct-11141) | CEN-556 | ampliada | `break-e-continue` |
+| [CT-11142](scenarios/CEN-556.md#ct-11142) | CEN-556 | ampliada | `ret-no-meio` |
+| [CT-11143](scenarios/CEN-556.md#ct-11143) | CEN-556 | ampliada | `converte-como-atribuicao` |
+| [CT-11144](scenarios/CEN-556.md#ct-11144) | CEN-556 | ampliada | `colecao-uma-vez` |
+| [CT-11145](scenarios/CEN-556.md#ct-11145) | CEN-556 | ampliada | `variavel-e-copia` |
+| [CT-11146](scenarios/CEN-556.md#ct-11146) | CEN-556 | ampliada | `troca-a-variavel-da-colecao` |
+| [CT-11147](scenarios/CEN-556.md#ct-11147) | CEN-556 | ampliada | `troca-itens-e-ordena` |
+| [CT-11148](scenarios/CEN-556.md#ct-11148) | CEN-556 | ampliada | `troca-valores` |
+| [CT-11149](scenarios/CEN-556.md#ct-11149) | CEN-556 | ampliada | `pula-removidas` |
+| [CT-11150](scenarios/CEN-556.md#ct-11150) | CEN-556 | ampliada | `muda-e-sai` |
+| [CT-11151](scenarios/CEN-556.md#ct-11151) | CEN-556 | ampliada | `remove-pelas-chaves` |
+| [CT-11152](scenarios/CEN-556.md#ct-11152) | CEN-556 | ampliada | `objetos` |
+| [CT-11153](scenarios/CEN-556.md#ct-11153) | CEN-556 | ampliada | `atributo-e-static` |
+| [CT-11154](scenarios/CEN-556.md#ct-11154) | CEN-556 | ampliada | `recursivo` |
+| [CT-11155](scenarios/CEN-556.md#ct-11155) | CEN-556 | ampliada | `try-dentro-e-fora` |
+| [CT-11156](scenarios/CEN-556.md#ct-11156) | CEN-556 | ampliada | `captura-a-mudanca` |
+| [CT-11157](scenarios/CEN-556.md#ct-11157) | CEN-556 | ampliada | `captura-a-chave` |
+| [CT-11158](scenarios/CEN-556.md#ct-11158) | CEN-556 | ampliada | `item-sem-perda-anterior` |
+| [CT-11159](scenarios/CEN-556.md#ct-11159) | CEN-556 | ampliada | `em-callback` |
+| [CT-11160](scenarios/CEN-557.md#ct-11160) | CEN-557 | ampliada | `ausente-le` |
+| [CT-11161](scenarios/CEN-557.md#ct-11161) | CEN-557 | ampliada | `ausente-soma` |
+| [CT-11162](scenarios/CEN-557.md#ct-11162) | CEN-557 | ampliada | `ausente-incrementa` |
+| [CT-11163](scenarios/CEN-557.md#ct-11163) | CEN-557 | ampliada | `ausente-remove` |
+| [CT-11164](scenarios/CEN-557.md#ct-11164) | CEN-557 | ampliada | `ausente-depois-de-remover` |
+| [CT-11165](scenarios/CEN-557.md#ct-11165) | CEN-557 | ampliada | `valor-remove-a-lida` |
+| [CT-11166](scenarios/CEN-557.md#ct-11166) | CEN-557 | ampliada | `ausente-int` |
+| [CT-11167](scenarios/CEN-557.md#ct-11167) | CEN-557 | ampliada | `ausente-char` |
+| [CT-11168](scenarios/CEN-557.md#ct-11168) | CEN-557 | ampliada | `ausente-byte` |
+| [CT-11169](scenarios/CEN-557.md#ct-11169) | CEN-557 | ampliada | `ausente-bool` |
+| [CT-11170](scenarios/CEN-557.md#ct-11170) | CEN-557 | ampliada | `ausente-enum` |
+| [CT-11171](scenarios/CEN-557.md#ct-11171) | CEN-557 | ampliada | `ausente-longa-255` |
+| [CT-11172](scenarios/CEN-557.md#ct-11172) | CEN-557 | ampliada | `ausente-longa-256` |
+| [CT-11173](scenarios/CEN-557.md#ct-11173) | CEN-557 | ampliada | `ausente-longa-dois-bytes` |
+| [CT-11174](scenarios/CEN-557.md#ct-11174) | CEN-557 | ampliada | `ausente-longa-quatro-bytes` |
+| [CT-11175](scenarios/CEN-557.md#ct-11175) | CEN-557 | ampliada | `nao-criado-len` |
+| [CT-11176](scenarios/CEN-557.md#ct-11176) | CEN-557 | ampliada | `nao-criado-le` |
+| [CT-11177](scenarios/CEN-557.md#ct-11177) | CEN-557 | ampliada | `nao-criado-grava` |
+| [CT-11178](scenarios/CEN-557.md#ct-11178) | CEN-557 | ampliada | `nao-criado-tem` |
+| [CT-11179](scenarios/CEN-557.md#ct-11179) | CEN-557 | ampliada | `nao-criado-remove` |
+| [CT-11180](scenarios/CEN-557.md#ct-11180) | CEN-557 | ampliada | `nao-criado-clear` |
+| [CT-11181](scenarios/CEN-557.md#ct-11181) | CEN-557 | ampliada | `nao-criado-keys` |
+| [CT-11182](scenarios/CEN-557.md#ct-11182) | CEN-557 | ampliada | `nao-criado-copy` |
+| [CT-11183](scenarios/CEN-557.md#ct-11183) | CEN-557 | ampliada | `nao-criado-foreach` |
+| [CT-11184](scenarios/CEN-557.md#ct-11184) | CEN-557 | ampliada | `foreach-lista-nao-criada` |
+| [CT-11185](scenarios/CEN-557.md#ct-11185) | CEN-557 | ampliada | `muda-lista-add` |
+| [CT-11186](scenarios/CEN-557.md#ct-11186) | CEN-557 | ampliada | `muda-lista-insert` |
+| [CT-11187](scenarios/CEN-557.md#ct-11187) | CEN-557 | ampliada | `muda-lista-remove` |
+| [CT-11188](scenarios/CEN-557.md#ct-11188) | CEN-557 | ampliada | `muda-lista-clear` |
+| [CT-11189](scenarios/CEN-557.md#ct-11189) | CEN-557 | ampliada | `muda-lista-mesmo-tamanho` |
+| [CT-11190](scenarios/CEN-557.md#ct-11190) | CEN-557 | ampliada | `muda-mapa-novo` |
+| [CT-11191](scenarios/CEN-557.md#ct-11191) | CEN-557 | ampliada | `muda-mapa-remove` |
+| [CT-11192](scenarios/CEN-557.md#ct-11192) | CEN-557 | ampliada | `muda-mapa-clear` |
+| [CT-11193](scenarios/CEN-557.md#ct-11193) | CEN-557 | ampliada | `muda-mapa-mesmo-tamanho` |
+| [CT-11194](scenarios/CEN-557.md#ct-11194) | CEN-557 | ampliada | `muda-no-ultimo` |
+| [CT-11195](scenarios/CEN-557.md#ct-11195) | CEN-557 | ampliada | `foreach-na-ordenacao` |
+| [CT-11196](scenarios/CEN-557.md#ct-11196) | CEN-557 | ampliada | `underflow-gravacao` |
+| [CT-11197](scenarios/CEN-557.md#ct-11197) | CEN-557 | ampliada | `underflow-soma` |
+| [CT-11198](scenarios/CEN-557.md#ct-11198) | CEN-557 | ampliada | `underflow-chave` |
+| [CT-11199](scenarios/CEN-557.md#ct-11199) | CEN-557 | ampliada | `underflow-tem` |
+| [CT-11200](scenarios/CEN-557.md#ct-11200) | CEN-557 | ampliada | `sem-tipos` |
+| [CT-11201](scenarios/CEN-557.md#ct-11201) | CEN-557 | ampliada | `so-a-chave` |
+| [CT-11202](scenarios/CEN-557.md#ct-11202) | CEN-557 | ampliada | `chave-double` |
+| [CT-11203](scenarios/CEN-557.md#ct-11203) | CEN-557 | ampliada | `chave-float` |
+| [CT-11204](scenarios/CEN-557.md#ct-11204) | CEN-557 | ampliada | `chave-lista` |
+| [CT-11205](scenarios/CEN-557.md#ct-11205) | CEN-557 | ampliada | `chave-mapa` |
+| [CT-11206](scenarios/CEN-557.md#ct-11206) | CEN-557 | ampliada | `chave-classe` |
+| [CT-11207](scenarios/CEN-557.md#ct-11207) | CEN-557 | ampliada | `chave-struct` |
+| [CT-11208](scenarios/CEN-557.md#ct-11208) | CEN-557 | ampliada | `valor-matrix` |
+| [CT-11209](scenarios/CEN-557.md#ct-11209) | CEN-557 | ampliada | `valor-lista` |
+| [CT-11210](scenarios/CEN-557.md#ct-11210) | CEN-557 | ampliada | `valor-mapa` |
+| [CT-11211](scenarios/CEN-557.md#ct-11211) | CEN-557 | ampliada | `valor-struct` |
+| [CT-11212](scenarios/CEN-557.md#ct-11212) | CEN-557 | ampliada | `lista-de-mapas` |
+| [CT-11213](scenarios/CEN-557.md#ct-11213) | CEN-557 | ampliada | `desconhecido` |
+| [CT-11214](scenarios/CEN-557.md#ct-11214) | CEN-557 | ampliada | `sem-fechar` |
+| [CT-11215](scenarios/CEN-557.md#ct-11215) | CEN-557 | ampliada | `sem-virgula` |
+| [CT-11216](scenarios/CEN-557.md#ct-11216) | CEN-557 | ampliada | `chave-tipo` |
+| [CT-11217](scenarios/CEN-557.md#ct-11217) | CEN-557 | ampliada | `valor-tipo` |
+| [CT-11218](scenarios/CEN-557.md#ct-11218) | CEN-557 | ampliada | `tem-tipo` |
+| [CT-11219](scenarios/CEN-557.md#ct-11219) | CEN-557 | ampliada | `remove-tipo` |
+| [CT-11220](scenarios/CEN-557.md#ct-11220) | CEN-557 | ampliada | `outro-mapa` |
+| [CT-11221](scenarios/CEN-557.md#ct-11221) | CEN-557 | ampliada | `null` |
+| [CT-11222](scenarios/CEN-557.md#ct-11222) | CEN-557 | ampliada | `psh` |
+| [CT-11223](scenarios/CEN-557.md#ct-11223) | CEN-557 | ampliada | `igualdade` |
+| [CT-11224](scenarios/CEN-557.md#ct-11224) | CEN-557 | ampliada | `metodo` |
+| [CT-11225](scenarios/CEN-557.md#ct-11225) | CEN-557 | ampliada | `sort` |
+| [CT-11226](scenarios/CEN-557.md#ct-11226) | CEN-557 | ampliada | `indice-a-mais` |
+| [CT-11227](scenarios/CEN-557.md#ct-11227) | CEN-557 | ampliada | `ref-item` |
+| [CT-11228](scenarios/CEN-557.md#ct-11228) | CEN-557 | ampliada | `argumentos` |
+| [CT-11229](scenarios/CEN-557.md#ct-11229) | CEN-557 | ampliada | `falta-argumento` |
+| [CT-11230](scenarios/CEN-557.md#ct-11230) | CEN-557 | ampliada | `void` |
+| [CT-11231](scenarios/CEN-557.md#ct-11231) | CEN-557 | ampliada | `for-composto` |
+| [CT-11232](scenarios/CEN-557.md#ct-11232) | CEN-557 | ampliada | `so-o-item` |
+| [CT-11233](scenarios/CEN-557.md#ct-11233) | CEN-557 | ampliada | `new` |
+| [CT-11234](scenarios/CEN-557.md#ct-11234) | CEN-557 | ampliada | `foreach-tipo` |
+| [CT-11235](scenarios/CEN-557.md#ct-11235) | CEN-557 | ampliada | `foreach-sem-tipo` |
+| [CT-11236](scenarios/CEN-557.md#ct-11236) | CEN-557 | ampliada | `foreach-sem-in` |
+| [CT-11237](scenarios/CEN-557.md#ct-11237) | CEN-557 | ampliada | `foreach-vector` |
+| [CT-11238](scenarios/CEN-557.md#ct-11238) | CEN-557 | ampliada | `foreach-int` |
+| [CT-11239](scenarios/CEN-557.md#ct-11239) | CEN-557 | ampliada | `foreach-array` |
+| [CT-11240](scenarios/CEN-557.md#ct-11240) | CEN-557 | ampliada | `foreach-array-dinamico` |
+| [CT-11241](scenarios/CEN-557.md#ct-11241) | CEN-557 | ampliada | `foreach-fechamento` |
+| [CT-11242](scenarios/CEN-557.md#ct-11242) | CEN-557 | ampliada | `foreach-repetida` |
+| [CT-11243](scenarios/CEN-557.md#ct-11243) | CEN-557 | ampliada | `foreach-aninhada-igual` |
+| [CT-11244](scenarios/CEN-557.md#ct-11244) | CEN-557 | ampliada | `foreach-outro-tipo` |
+| [CT-11245](scenarios/CEN-557.md#ct-11245) | CEN-557 | ampliada | `foreach-depois-declarada` |
+| [CT-11246](scenarios/CEN-557.md#ct-11246) | CEN-557 | ampliada | `foreach-tipo-desconhecido` |
+| [CT-11247](scenarios/CEN-557.md#ct-11247) | CEN-557 | ampliada | `foreach-dois-erros` |
+| [CT-11248](scenarios/CEN-557.md#ct-11248) | CEN-557 | ampliada | `texto-composto` |
+| [CT-11249](scenarios/CEN-557.md#ct-11249) | CEN-557 | ampliada | `texto-incremento` |
+| [CT-11250](scenarios/CEN-557.md#ct-11250) | CEN-557 | ampliada | `texto-scn` |
+| [CT-11251](scenarios/CEN-557.md#ct-11251) | CEN-557 | ampliada | `readline` |
+| [CT-11252](scenarios/CEN-557.md#ct-11252) | CEN-557 | ampliada | `foreach-nao-garante-ret` |
+| [CT-11253](scenarios/CEN-557.md#ct-11253) | CEN-557 | sanitizers | `IDIOMAS chave ausente em Map (7 verificacoes)` |
+| [CT-11254](scenarios/CEN-558.md#ct-11254) | CEN-558 | ampliada | `so-no-mapa` |
+| [CT-11255](scenarios/CEN-558.md#ct-11255) | CEN-558 | ampliada | `so-a-chave-e-texto` |
+| [CT-11256](scenarios/CEN-558.md#ct-11256) | CEN-558 | ampliada | `so-o-valor-e-texto` |
+| [CT-11257](scenarios/CEN-558.md#ct-11257) | CEN-558 | ampliada | `colecao-so-no-foreach` |
+| [CT-11258](scenarios/CEN-558.md#ct-11258) | CEN-558 | ampliada | `mapas-abandonados` |
+| [CT-11259](scenarios/CEN-558.md#ct-11259) | CEN-558 | ampliada | `limite` |
+| [CT-11260](scenarios/CEN-558.md#ct-11260) | CEN-558 | ampliada | `limite-na-copia` |
+| [CT-11261](scenarios/CEN-558.md#ct-11261) | CEN-558 | ampliada | `coleta-dentro-de-keys` |
+| [CT-11262](scenarios/CEN-558.md#ct-11262) | CEN-558 | ampliada | `coleta-dentro-de-copy` |
+| [CT-11263](scenarios/CEN-558.md#ct-11263) | CEN-558 | ampliada | `limite-reusa-lugar` |
+| [CT-11264](scenarios/CEN-558.md#ct-11264) | CEN-558 | ampliada | `limite-sem-lugar` |
+| [CT-11265](scenarios/CEN-558.md#ct-11265) | CEN-558 | ampliada | `copia-justa` |
+| [CT-11266](scenarios/CEN-558.md#ct-11266) | CEN-558 | ampliada | `laco-solta-a-colecao` |
+| [CT-11267](scenarios/CEN-558.md#ct-11267) | CEN-558 | ampliada | `laco-solta-o-item` |
+| [CT-11268](scenarios/CEN-558.md#ct-11268) | CEN-558 | ampliada | `remover-devolve-lugar` |
+| [CT-11269](scenarios/CEN-558.md#ct-11269) | CEN-558 | ampliada | `laco-de-foreach-nao-acumula` |
+| [CT-11270](scenarios/CEN-558.md#ct-11270) | CEN-558 | sanitizers | `GEN558 map hash entries order and bytes` |
+| [CT-11271](scenarios/CEN-558.md#ct-11271) | CEN-558 | sanitizers | `FALHAS mapas (6 verificacoes)` |
+| [CT-11272](scenarios/CEN-559.md#ct-11272) | CEN-559 | ampliada | `Str-0` |
+| [CT-11273](scenarios/CEN-559.md#ct-11273) | CEN-559 | ampliada | `Str-1` |
+| [CT-11274](scenarios/CEN-559.md#ct-11274) | CEN-559 | ampliada | `Str-2` |
+| [CT-11275](scenarios/CEN-559.md#ct-11275) | CEN-559 | ampliada | `Str-3` |
+| [CT-11276](scenarios/CEN-559.md#ct-11276) | CEN-559 | ampliada | `Str-4` |
+| [CT-11277](scenarios/CEN-559.md#ct-11277) | CEN-559 | ampliada | `Int-0` |
+| [CT-11278](scenarios/CEN-559.md#ct-11278) | CEN-559 | ampliada | `Int-1` |
+| [CT-11279](scenarios/CEN-559.md#ct-11279) | CEN-559 | ampliada | `Int-2` |
+| [CT-11280](scenarios/CEN-559.md#ct-11280) | CEN-559 | ampliada | `Int-3` |
+| [CT-11281](scenarios/CEN-559.md#ct-11281) | CEN-559 | ampliada | `Int-4` |
+| [CT-11282](scenarios/CEN-559.md#ct-11282) | CEN-559 | ampliada | `Char-0` |
+| [CT-11283](scenarios/CEN-559.md#ct-11283) | CEN-559 | ampliada | `Char-1` |
+| [CT-11284](scenarios/CEN-559.md#ct-11284) | CEN-559 | ampliada | `Char-2` |
+| [CT-11285](scenarios/CEN-559.md#ct-11285) | CEN-559 | ampliada | `Char-3` |
+| [CT-11286](scenarios/CEN-559.md#ct-11286) | CEN-559 | ampliada | `Char-4` |
+| [CT-11287](scenarios/CEN-559.md#ct-11287) | CEN-559 | ampliada | `E-0` |
+| [CT-11288](scenarios/CEN-559.md#ct-11288) | CEN-559 | ampliada | `E-1` |
+| [CT-11289](scenarios/CEN-559.md#ct-11289) | CEN-559 | ampliada | `E-2` |
+| [CT-11290](scenarios/CEN-559.md#ct-11290) | CEN-559 | ampliada | `E-3` |
+| [CT-11291](scenarios/CEN-559.md#ct-11291) | CEN-559 | ampliada | `E-4` |
+| [CT-11292](scenarios/CEN-560.md#ct-11292) | CEN-560 | editor | `MAP valid` |
+| [CT-11293](scenarios/CEN-560.md#ct-11293) | CEN-560 | editor | `MAP without types` |
+| [CT-11294](scenarios/CEN-560.md#ct-11294) | CEN-560 | editor | `MAP key type` |
+| [CT-11295](scenarios/CEN-560.md#ct-11295) | CEN-560 | editor | `MAP value type` |
+| [CT-11296](scenarios/CEN-560.md#ct-11296) | CEN-560 | editor | `MAP printed` |
+| [CT-11297](scenarios/CEN-560.md#ct-11297) | CEN-560 | editor | `MAP unknown method` |
+| [CT-11298](scenarios/CEN-560.md#ct-11298) | CEN-560 | editor | `MAP extra index` |
+| [CT-11299](scenarios/CEN-560.md#ct-11299) | CEN-560 | editor | `MAP item by REF` |
+| [CT-11300](scenarios/CEN-560.md#ct-11300) | CEN-560 | editor | `MAP key value` |
+| [CT-11301](scenarios/CEN-560.md#ct-11301) | CEN-560 | editor | `FOREACH type` |
+| [CT-11302](scenarios/CEN-560.md#ct-11302) | CEN-560 | editor | `FOREACH without type` |
+| [CT-11303](scenarios/CEN-560.md#ct-11303) | CEN-560 | editor | `FOREACH delimiter` |
+| [CT-11304](scenarios/CEN-560.md#ct-11304) | CEN-560 | editor | `MAP and FOREACH symbols and native debug preview` |
+| [CT-11305](scenarios/CEN-560.md#ct-11305) | CEN-560 | editor | `akdLang foreach` |

@@ -19,7 +19,7 @@ Aprovado em 2026-12-30 na [proposta de coleções e erros](PROPOSTA-COLECOES-E-E
 
 ### O que é capturado
 
-Divisão e resto de `Int` por zero, overflow de `Int`, expoente `Int` negativo, conversões entre tipos, entrada de `Scn`, índice e tamanho de array, índice de `List`, `Matrix` e `Vector`, valor não inicializado desses tipos, uso da lista durante `Fcc_SORT` e acesso por `NULL`.
+Divisão e resto de `Int` por zero, overflow de `Int`, expoente `Int` negativo, conversões entre tipos, entrada de `Scn`, índice e tamanho de array, índice de `List`, `Matrix` e `Vector`, valor não inicializado desses tipos, chave ausente em `Map`, uso da lista durante `Fcc_SORT`, coleção alterada durante `FOREACH` e acesso por `NULL`.
 
 ### O que ainda encerra o programa
 

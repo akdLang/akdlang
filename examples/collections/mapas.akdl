@@ -1,0 +1,26 @@
+Int Fcc_MAIN() ::
+    Map<Str, Int> $VR_ESTOQUE;
+    $VR_ESTOQUE["caneta"] = 10;
+    $VR_ESTOQUE["lapis"] = 4;
+    $VR_ESTOQUE["caneta"] -= 1;
+    IF $VR_ESTOQUE.Fcc_HAS("borracha") ::
+        Psh >> "nunca aparece" \L;
+    ::EIF
+    FOREACH Str $VR_ITEM IN $VR_ESTOQUE ::
+        Psh >> $VR_ITEM >> ": " >> $VR_ESTOQUE[$VR_ITEM] \L;
+    ::EFOREACH
+    List<Str> $VR_NOMES = $VR_ESTOQUE.Fcc_KEYS();
+    $VR_NOMES.Fcc_ADD("borracha");
+    $VR_NOMES.Fcc_SORT();
+    FOREACH Str $VR_NOME IN $VR_NOMES ::
+        Psh >> $VR_NOME >> " ";
+    ::EFOREACH
+    Psh >> $VR_NOMES.Fcc_LEN() \L;
+    TRY ::
+        Psh >> $VR_ESTOQUE["borracha"] \L;
+    ::ETRY
+    CATCH Error $VR_E ::
+        Psh >> $VR_E.$VR_MESSAGE \L;
+    ::ECATCH
+    ret 0;
+::EFcc

@@ -13,6 +13,8 @@ uint64_t ak_interplin(uint64_t,uint64_t,uint64_t),ak_lagrange(uint64_t,uint64_t,
 Tagged ak_mat_tagged(uint64_t,uint64_t,uint64_t),ak_sci_tagged(uint64_t,uint64_t,uint64_t,uint64_t),ak_interplin_tagged(uint64_t,uint64_t,uint64_t),ak_lagrange_tagged(uint64_t,uint64_t,uint64_t);
 uint64_t ak_list_new(uint64_t,uintptr_t),ak_list_len(uint64_t),ak_list_copy(uint64_t,uintptr_t);
 void ak_list_add(uint64_t,uint64_t,uintptr_t),ak_list_sort(uint64_t,uint64_t,uint64_t);
+uint64_t ak_map_new(uint64_t,uint64_t,uintptr_t),ak_map_copy(uint64_t,uintptr_t),ak_map_keys(uint64_t,uintptr_t);
+void ak_map_put(uint64_t,uint64_t,uint64_t,uintptr_t);
 uint64_t ak_live_new(const unsigned char*);void ak_live_null(const char*);
 uint64_t ak_object_new(const unsigned char*);void ak_object_null(const char*),ak_method_null(const char*);
 void ak_array_new(int64_t,int64_t,uintptr_t,uint64_t*,uint64_t);
@@ -75,6 +77,18 @@ static void lists(void){
  STOPS("limite de memoria de List excedido",LIST();for(;;)ak_list_add(l,1,(uintptr_t)roots));
 #undef LIST
  done("listas");
+}
+// A Map builds a new block before it releases the old one.
+static void maps(void){
+#define MAP() uint64_t m=ak_map_new(0,0,(uintptr_t)roots);roots[0]=m;ak_map_put(m,1,2,(uintptr_t)roots)
+ STOPS("memoria insuficiente",uint64_t m=ak_map_new(0,0,(uintptr_t)roots);roots[0]=m;fault(calloc,1,ENOMEM);ak_map_put(m,1,2,(uintptr_t)roots));
+ STOPS("memoria insuficiente",MAP();fault(calloc,1,ENOMEM);for(uint64_t i=2;;i++)ak_map_put(m,i,2,(uintptr_t)roots));
+ STOPS("memoria insuficiente",MAP();fault(calloc,2,ENOMEM);ak_map_copy(m,(uintptr_t)roots));
+ STOPS("memoria insuficiente",MAP();fault(realloc,1,ENOMEM);ak_map_keys(m,(uintptr_t)roots));
+ STOPS("limite de memoria de Map excedido",MAP();ak_memory_limit=230;ak_map_new(0,0,(uintptr_t)roots));
+ STOPS("limite de memoria de Map excedido",MAP();for(uint64_t i=2;;i++)ak_map_put(m,i,2,(uintptr_t)roots));
+#undef MAP
+ done("mapas");
 }
 // Objects of a CLASS share the limit of LIVE STRUCT. The descriptor is the same.
 static void objects(void){
@@ -478,6 +492,6 @@ static void json_items(void){
  done("array Json de 2^31 itens");
 }
 int __wrap_main(void){
- memory();lists();objects();methods();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();json_items();
+ memory();lists();maps();objects();methods();marks();ending();foreign();debugger();files();numbers();exact();callbacks();systems();algebra();json_items();
  return failures!=0;
 }
