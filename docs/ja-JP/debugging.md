@@ -2,10 +2,10 @@
 
 [🇺🇸 English](../en/debugging.md) · [🇧🇷 Português (Brasil)](../pt-BR/debugging.md) · [🇪🇸 Español](../es-ES/debugging.md) · [🇫🇷 Français](../fr-FR/debugging.md) · [🇩🇪 Deutsch](../de-DE/debugging.md) · [🇯🇵 日本語](../ja-JP/debugging.md) · [🇨🇳 简体中文](../zh-CN/debugging.md)
 
-コンパイラに対応する VSIX をインストールしてください。alpha.2 のリリース候補では、[インストールガイド](install.md) に従って Debian パッケージと一緒に入手できます。`extension/empacotar.sh` からビルドすることもできます。
+コンパイラに対応する VSIX をインストールしてください。beta.1 のリリース候補では、[インストールガイド](install.md) に従って Debian パッケージと一緒に入手できます。`extension/empacotar.sh` からビルドすることもできます。
 
 ```bash
-code --install-extension akdlang-0.9.102.vsix
+code --install-extension akdlang-0.9.201.vsix
 ```
 
 alpha.1 の拡張機能（`0.9.101`）は古いバージョンです。コンパイラのアップグレード後は対応する VSIX を再インストールし、VS Code で **Developer: Reload Window** を実行してください。

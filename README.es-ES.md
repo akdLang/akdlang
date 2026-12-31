@@ -23,10 +23,10 @@ akdLang es un lenguaje de tipado estático que admite programación procedural y
 | Elemento | Estado |
 |---|---|
 | Edición | Standard Edition (SE) |
-| Versión actual del código fuente | `1.0.0-alpha.2` |
-| Fase de desarrollo | Alpha: las funcionalidades aprobadas del lenguaje aún se incorporan antes de la beta |
+| Versión actual del código fuente | `1.0.0-beta.1` |
+| Fase de desarrollo | Beta: conjunto de funcionalidades congelado; solo correcciones, pruebas, documentación y empaquetado |
 | Último paquete publicado | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (versión preliminar) |
-| Versión candidata | `1.0.0-alpha.2` (aún no publicada; consulte la [instalación](docs/es-ES/install.md)) |
+| Versión candidata | `1.0.0-beta.1` (aún no publicada; consulte la [instalación](docs/es-ES/install.md)) |
 | Plataforma de destino | Linux x86-64; paquete para Ubuntu 24.04 |
 
 La secuencia de versiones sigue siendo `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Aún no está listo para producción.** Consulte las [limitaciones conocidas](docs/es-ES/limitations.md).
@@ -35,7 +35,7 @@ La secuencia de versiones sigue siendo `1.0.0-alpha.1` → `1.0.0-alpha.2` → `
 
 El comando oficial es `akdlang`. El ejecutable del compilador `akdlangc` sigue disponible para las integraciones de compilación existentes. Solo se admiten archivos fuente `.akdl`.
 
-En una máquina limpia, utilice la [guía de instalación](docs/es-ES/install.md) para instalar el paquete Debian probado, verificar su suma de comprobación y seleccionar el idioma de los mensajes. Tras una ejecución satisfactoria de la integración continua de la versión candidata, descargue el paquete desde el artefacto correspondiente; alpha.2 aún no es una versión publicada.
+En una máquina limpia, utilice la [guía de instalación](docs/es-ES/install.md) para instalar el paquete Debian probado, verificar su suma de comprobación y seleccionar el idioma de los mensajes. Tras una ejecución satisfactoria de la integración continua de la versión candidata, descargue el paquete desde el artefacto correspondiente; beta.1 aún no es una versión publicada.
 
 Para compilar el compilador a partir del código fuente (se requiere acceso al repositorio):
 

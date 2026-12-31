@@ -1,0 +1,85 @@
+name: Linux portability (experimental)
+on:
+  pull_request:
+    branches: [develop, main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+    paths:
+      - 'versao.h'
+      - 'runtime.c'
+      - 'runtime_native.c'
+      - 'akdlangc.cpp'
+      - 'compiler/**'
+      - 'libraries/**'
+      - 'build.sh'
+      - 'qa/linux-portability.sh'
+      - '.github/workflows/linux-portability.yml'
+permissions:
+  contents: read
+concurrency:
+  group: linux-portability-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  portability:
+    name: Experimental Linux compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Build one candidate compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libgmp-dev python3
+          ./build.sh
+          sha256sum akdlangc
+      - name: Check the same compiler in isolated distributions
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/portability"
+          mkdir -p "$evidence"
+          sha256sum akdlangc > "$evidence/compiler.sha256"
+          status=0
+          check_distribution() {
+            local name="$1" image="$2" tier="$3" setup="${4:-}"
+            local log="$evidence/$name-$tier.log"
+            if (
+              set -e
+              docker pull "$image" &&
+              docker image inspect "$image" --format '{{json .RepoDigests}}' &&
+              docker run --rm -v "$PWD:/src:ro" -e TIER="$tier" -e SETUP="$setup" "$image" sh -c '
+                set -eu
+                if [ -n "$SETUP" ]; then sh -c "$SETUP"; fi
+                sh /src/qa/linux-portability.sh /src "$TIER"
+              '
+            ) > "$log" 2>&1; then
+              printf '%s %s PASS\n' "$name" "$tier" | tee -a "$evidence/summary.txt"
+            else
+              printf '%s %s FAIL\n' "$name" "$tier" | tee -a "$evidence/summary.txt"
+              tail -n 30 "$log"
+              status=1
+            fi
+          }
+          check_distribution ubuntu-24.04 ubuntu:24.04 core
+          check_distribution ubuntu-22.04 ubuntu:22.04 core
+          check_distribution debian-12 debian:12 core
+          check_distribution debian-13 debian:13 core
+          check_distribution fedora-43 fedora:43 core
+          check_distribution rocky-9 rockylinux:9 core
+          check_distribution opensuse-leap-16 opensuse/leap:16.0 core
+          check_distribution arch archlinux:base core
+          check_distribution alpine-3.23 alpine:3.23 core
+          check_distribution ubuntu-24.04 ubuntu:24.04 native 'apt-get update && apt-get install -y libsqlite3-0 libpcre2-8-0'
+          check_distribution debian-13 debian:13 native 'apt-get update && apt-get install -y libsqlite3-0 libpcre2-8-0'
+          check_distribution fedora-43 fedora:43 native 'dnf install -y sqlite-libs pcre2'
+          check_distribution arch archlinux:base native 'pacman -Sy --noconfirm sqlite pcre2'
+          exit "$status"
+      - name: Keep evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: linux-portability-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portability/
+          if-no-files-found: error
+          retention-days: 90

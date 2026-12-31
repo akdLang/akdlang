@@ -20,10 +20,10 @@
 | `akdlang config reset language` | 恢复安装时选择的语言 |
 | `akdlang --lang pt-BR …` | 只在本次命令中使用指定语言 |
 
-对于 alpha.2 候选软件包或从当前源代码全新构建的版本，`akdlang --version` 输出：
+对于 beta.1 候选软件包或从当前源代码全新构建的版本，`akdlang --version` 输出：
 
 ```text
-akdLang SE 1.0.0-alpha.2
+akdLang SE 1.0.0-beta.1
 Standard Edition
 Academic Knowledge Development Language
 Target: x86_64-linux

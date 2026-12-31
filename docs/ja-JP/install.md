@@ -6,17 +6,17 @@ akdLang Standard Edition は Linux x86-64 向けのネイティブコンパイ�
 
 ## バージョンを選択する
 
-- **SE 1.0.0-alpha.2 リリース候補：** 対応する PR の成功した [GitHub Actions](https://github.com/akdLang/akdlang/actions) 実行から release-candidate アーティファクトを入手するか、後述の手順に従ってソースからパッケージをビルドしてください。正式に公開されたリリースではなく、プレリリース候補です。
+- **SE 1.0.0-beta.1 リリース候補：** 対応する PR の成功した [GitHub Actions](https://github.com/akdLang/akdlang/actions) 実行から release-candidate アーティファクトを入手するか、後述の手順に従ってソースからパッケージをビルドしてください。正式に公開されたリリースではなく、プレリリース候補です。
 - **以前に公開されたバージョン：** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1)（SV）。パッケージと拡張機能のバージョンが異なります。2 つのバージョンを混在させないでください。
 
 リポジトリは非公開です。ファイルをダウンロードするにはアクセス権限が必要です。PPA はまだ公開されていません。
 
-## alpha.2 リリース候補をインストールする
+## beta.1 リリース候補をインストールする
 
 release-candidate アーカイブを展開するか、次のリリースファイルを同じフォルダーに置いてください。
 
-- `akdlang_1.0.0-alpha.2_amd64.deb`
-- `akdlang-0.9.102.vsix`（任意の VS Code 拡張機能）
+- `akdlang_1.0.0-beta.1_amd64.deb`
+- `akdlang-0.9.201.vsix`（任意の VS Code 拡張機能）
 - `SHA256SUMS`（両ファイルのチェックサム）
 
 マニフェストを検証する際は両ファイルをフォルダーに置いてください。そのフォルダーでターミナルを開きます。
@@ -25,15 +25,15 @@ release-candidate アーカイブを展開するか、次のリリースファ�
 uname -m
 sha256sum -c SHA256SUMS
 sudo apt update
-sudo apt install ./akdlang_1.0.0-alpha.2_amd64.deb
+sudo apt install ./akdlang_1.0.0-beta.1_amd64.deb
 ```
 
-アーキテクチャーが `x86_64` であり、両方のチェックサムが OK であることを確認してからインストールします。ローカルでパッケージをビルドした場合は `dist/` の下にあるファイル名（`-alpha.2` ではなく `~alpha.2`）を使用し、生成されたマニフェストを検証してください。
+アーキテクチャーが `x86_64` であり、両方のチェックサムが OK であることを確認してからインストールします。ローカルでパッケージをビルドした場合は `dist/` の下にあるファイル名（`-beta.1` ではなく `~beta.1`）を使用し、生成されたマニフェストを検証してください。
 
 インストーラーは英語で診断メッセージの言語を尋ねます。既定では英語が選択されています。無人インストールでも英語が使用されます。
 
 ```bash
-sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0-alpha.2_amd64.deb
+sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0-beta.1_amd64.deb
 ```
 
 7 つの選択肢はそれぞれの言語の名称で表示されます。選択した言語は akdLang の診断メッセージのみを変更し、オペレーティングシステムの言語は変更しません。周囲のパッケージマネージャーのインターフェースはシステムのロケールに従います。
@@ -48,10 +48,10 @@ akdlang config get language
 dpkg-query -W akdlang
 ```
 
-両コマンドとも `/usr/bin/` の中にあるはずです。alpha.2 のバージョン表示は以下のとおりです。
+両コマンドとも `/usr/bin/` の中にあるはずです。beta.1 のバージョン表示は以下のとおりです。
 
 ```text
-akdLang SE 1.0.0-alpha.2
+akdLang SE 1.0.0-beta.1
 Standard Edition
 Academic Knowledge Development Language
 Target: x86_64-linux
@@ -100,7 +100,7 @@ akdlang config get language
 VS Code がインストールされている場合は、対応する拡張機能を使用します。
 
 ```bash
-code --install-extension akdlang-0.9.102.vsix
+code --install-extension akdlang-0.9.201.vsix
 ```
 
 [デバッグとエディターの設定](debugging.md) も参照してください。
@@ -139,14 +139,14 @@ cd akdlang
 sudo apt install debhelper po-debconf fakeroot
 ./empacotar.sh
 (cd dist && sha256sum -c SHA256SUMS)
-sudo apt install ./dist/akdlang_1.0.0~alpha.2_amd64.deb
+sudo apt install ./dist/akdlang_1.0.0~beta.1_amd64.deb
 ```
 
-Docker を使用できる環境で Ubuntu のクリーンインストールを自動テストするには、`sh qa/test-pacote.sh dist/akdlang_1.0.0~alpha.2_amd64.deb` を実行します。[リリース手順（ポルトガル語）](../PUBLICACAO.md) を参照してください。
+Docker を使用できる環境で Ubuntu のクリーンインストールを自動テストするには、`sh qa/test-pacote.sh dist/akdlang_1.0.0~beta.1_amd64.deb` を実行します。[リリース手順（ポルトガル語）](../PUBLICACAO.md) を参照してください。
 
 ## 更新と削除
 
-以前の alpha 版からアップグレードするには、`sudo apt install ./akdlang_1.0.0-alpha.2_amd64.deb` で新しいローカルパッケージをインストールしてください。更新しても選択済みの言語は保持されます。
+以前の alpha 版からアップグレードするには、`sudo apt install ./akdlang_1.0.0-beta.1_amd64.deb` で新しいローカルパッケージをインストールしてください。更新しても選択済みの言語は保持されます。
 
 ```bash
 sudo apt remove akdlang

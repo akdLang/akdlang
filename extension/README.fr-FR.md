@@ -4,7 +4,7 @@
 
 Coloration syntaxique, extraits de code, complétion, aide à la signature, documentation au survol, accès aux définitions, diagnostics en temps réel avec corrections rapides et débogage avec points d’arrêt, exécution pas à pas et variables locales pour les fichiers `.akdl`.
 
-Installez le VSIX correspondant à la version du compilateur (alpha.2 utilise l’extension 0.9.102). Consultez la [documentation officielle d’installation](../docs/fr-FR/install.md).
+Installez le VSIX correspondant à la version du compilateur (beta.1 utilise l’extension 0.9.201). Consultez la [documentation officielle d’installation](../docs/fr-FR/install.md).
 
 Le compilateur akdLang `akdlangc` est nécessaire sous Linux x86-64. Installez le paquet `akdlang` ou indiquez son chemin dans le paramètre `akdlang.compilerPath`.
 

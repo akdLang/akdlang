@@ -20,10 +20,10 @@
 | `akdlang config reset language` | インストール時の言語に戻す |
 | `akdlang --lang pt-BR …` | このコマンドの実行時だけ指定言語を使用する |
 
-alpha.2 のリリース候補パッケージ、または現在のソースを新たにビルドした場合、`akdlang --version` は次のように表示します。
+beta.1 のリリース候補パッケージ、または現在のソースを新たにビルドした場合、`akdlang --version` は次のように表示します。
 
 ```text
-akdLang SE 1.0.0-alpha.2
+akdLang SE 1.0.0-beta.1
 Standard Edition
 Academic Knowledge Development Language
 Target: x86_64-linux

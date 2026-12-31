@@ -4,7 +4,7 @@
 
 Syntax highlighting, snippets, completion, signature help, hover documentation, go to definition, live diagnostics with quick fixes, and debugging with breakpoints, stepping and local variables, for `.akdl` files.
 
-Install the VSIX matching the compiler release (alpha.2 uses extension 0.9.102). See the [official repository and installation documentation](https://github.com/akdLang/akdlang/blob/main/docs/en/install.md).
+Install the VSIX matching the compiler release (beta.1 uses extension 0.9.201). See the [official repository and installation documentation](https://github.com/akdLang/akdlang/blob/main/docs/en/install.md).
 
 It needs the akdLang compiler, `akdlangc`, on Linux x86-64. Install the package `akdlang`, or give its path in the setting `akdlang.compilerPath`.
 

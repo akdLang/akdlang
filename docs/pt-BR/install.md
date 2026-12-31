@@ -6,17 +6,17 @@ akdLang Standard Edition é um compilador nativo para Linux x86-64. O pacote Deb
 
 ## Escolha sua versão
 
-- **Candidata SE 1.0.0-alpha.2:** use o artefato de pré-lançamento de uma execução bem-sucedida do [GitHub Actions](https://github.com/akdLang/akdlang/actions) para o PR correspondente ou gere o pacote a partir do código-fonte, conforme indicado abaixo. Trata-se de uma versão candidata de pré-lançamento, não de uma versão oficial publicada.
+- **Candidata SE 1.0.0-beta.1:** use o artefato de pré-lançamento de uma execução bem-sucedida do [GitHub Actions](https://github.com/akdLang/akdlang/actions) para o PR correspondente ou gere o pacote a partir do código-fonte, conforme indicado abaixo. Trata-se de uma versão candidata de pré-lançamento, não de uma versão oficial publicada.
 - **Versão anterior publicada:** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Seu pacote e extensão têm números de versão diferentes. Não misture as duas versões.
 
 O repositório é privado: você precisa de acesso para baixar os arquivos. Nenhum PPA foi publicado.
 
-## Instale a candidata alpha.2
+## Instale a candidata beta.1
 
 Extraia o arquivo compactado da versão candidata ou coloque os arquivos equivalentes de distribuição em uma única pasta:
 
-- `akdlang_1.0.0-alpha.2_amd64.deb`
-- `akdlang-0.9.102.vsix` (extensão opcional do VS Code)
+- `akdlang_1.0.0-beta.1_amd64.deb`
+- `akdlang-0.9.201.vsix` (extensão opcional do VS Code)
 - `SHA256SUMS` (somas de verificação dos dois arquivos)
 
 Mantenha ambos os arquivos na pasta durante a verificação do manifesto. Abra um terminal nela:
@@ -25,15 +25,15 @@ Mantenha ambos os arquivos na pasta durante a verificação do manifesto. Abra u
 uname -m
 sha256sum -c SHA256SUMS
 sudo apt update
-sudo apt install ./akdlang_1.0.0-alpha.2_amd64.deb
+sudo apt install ./akdlang_1.0.0-beta.1_amd64.deb
 ```
 
-A arquitetura deve ser `x86_64` e ambas as somas de verificação devem retornar OK antes de instalar. Se você gerou o pacote localmente, use o nome do arquivo em `dist/` (com `~alpha.2` em vez de `-alpha.2`) e verifique o manifesto gerado.
+A arquitetura deve ser `x86_64` e ambas as somas de verificação devem retornar OK antes de instalar. Se você gerou o pacote localmente, use o nome do arquivo em `dist/` (com `~beta.1` em vez de `-beta.1`) e verifique o manifesto gerado.
 
 O instalador solicita em inglês o idioma dos diagnósticos; o inglês é selecionado por padrão. Uma instalação não interativa também usa inglês:
 
 ```bash
-sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0-alpha.2_amd64.deb
+sudo DEBIAN_FRONTEND=noninteractive apt install -y ./akdlang_1.0.0-beta.1_amd64.deb
 ```
 
 As sete opções mantêm seus nomes nativos. O idioma selecionado controla os diagnósticos da akdLang, não o sistema operacional. A interface do gerenciador de pacotes segue a configuração regional do sistema.
@@ -48,10 +48,10 @@ akdlang config get language
 dpkg-query -W akdlang
 ```
 
-Ambos os comandos devem apontar para `/usr/bin/`. A versão alpha.2 é:
+Ambos os comandos devem apontar para `/usr/bin/`. A versão beta.1 é:
 
 ```text
-akdLang SE 1.0.0-alpha.2
+akdLang SE 1.0.0-beta.1
 Standard Edition
 Academic Knowledge Development Language
 Target: x86_64-linux
@@ -100,7 +100,7 @@ akdlang config get language
 No VS Code (se instalado), use a extensão correspondente:
 
 ```bash
-code --install-extension akdlang-0.9.102.vsix
+code --install-extension akdlang-0.9.201.vsix
 ```
 
 Consulte [depuração e configuração do editor](debugging.md).
@@ -139,14 +139,14 @@ Para gerar e instalar o próprio pacote Debian:
 sudo apt install debhelper po-debconf fakeroot
 ./empacotar.sh
 (cd dist && sha256sum -c SHA256SUMS)
-sudo apt install ./dist/akdlang_1.0.0~alpha.2_amd64.deb
+sudo apt install ./dist/akdlang_1.0.0~beta.1_amd64.deb
 ```
 
-Para testes automatizados em Ubuntu limpo com Docker disponível, execute `sh qa/test-pacote.sh dist/akdlang_1.0.0~alpha.2_amd64.deb`. Consulte o [procedimento de publicação](../PUBLICACAO.md).
+Para testes automatizados em Ubuntu limpo com Docker disponível, execute `sh qa/test-pacote.sh dist/akdlang_1.0.0~beta.1_amd64.deb`. Consulte o [procedimento de publicação](../PUBLICACAO.md).
 
 ## Atualização e remoção
 
-Instale o pacote local mais recente com `sudo apt install ./akdlang_1.0.0-alpha.2_amd64.deb` para atualizar uma versão alpha anterior. A atualização preserva o idioma escolhido.
+Instale o pacote local mais recente com `sudo apt install ./akdlang_1.0.0-beta.1_amd64.deb` para atualizar uma versão alpha anterior. A atualização preserva o idioma escolhido.
 
 ```bash
 sudo apt remove akdlang
