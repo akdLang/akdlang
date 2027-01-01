@@ -19,7 +19,7 @@ As ferramentas de build e de teste (GCC, Python, Node.js e servidores de banco) 
 
 1. **Programas dos usuários levam glibc e GMP dentro.** Quem distribuir um programa fechado feito em akdLang precisa cumprir a LGPL, inclusive permitir a religação com outra versão dessas bibliotecas. O [manual](en/licensing.md) avisa.
 2. **Os programas também levam o runtime da akdLang.** A exceção dispensa quem distribui o programa de incluir a licença e os avisos da akdLang. O texto é o do LLVM, sem mudanças, com o identificador SPDX `Apache-2.0 WITH LLVM-exception`. O segundo parágrafo dela também permite combinar a akdLang com código GPL 2. A exceção não alcança a glibc nem a GMP.
-3. **`licenses/` descreve pacotes do Debian**, mas o binário atual é construído no Ubuntu 24.04. O pacote `.deb` precisa citar as versões realmente usadas no build.
+3. **O pacote beta.1 foi construído no Ubuntu 24.04**, e o campo `Built-Using` identifica as versões exatas de glibc e GMP. Consulte o [guia de fontes e religação](../licenses/GMP-BUILD.txt). Antes da distribuição pública do binário, confira e disponibilize o código-fonte correspondente, os avisos e as licenças exatas. A documentação por si só não comprova o cumprimento dessas condições.
 
 ## Opções avaliadas
 
@@ -35,7 +35,7 @@ As ferramentas de build e de teste (GCC, Python, Node.js e servidores de banco) 
 
 ## Decisões do responsável
 
-- [x] Licença do código, da documentação e dos exemplos: Apache 2.0.
+- [x] Licença do código, da documentação e dos exemplos: Apache 2.0 com a exceção do LLVM.
 - [x] Titular do copyright: Thiago Alan, 2026.
 - [ ] Confirmar se há instituição com direitos ou regras sobre o projeto. Não há registro disso no repositório.
 - [x] Programas compilados dispensados do aviso, pela exceção do LLVM.

@@ -1,8 +1,8 @@
-# akdLang SE 1.0.0-beta.1 — candidate aux tests d’acceptation bêta
+# akdLang SE 1.0.0-beta.1 — version bêta pour les tests d’acceptation
 
 [🇺🇸 English](RELEASE-1.0.0-beta.1.md) · [🇧🇷 Português (Brasil)](RELEASE-1.0.0-beta.1.pt-BR.md) · [🇪🇸 Español](RELEASE-1.0.0-beta.1.es-ES.md) · [🇫🇷 Français](RELEASE-1.0.0-beta.1.fr-FR.md) · [🇩🇪 Deutsch](RELEASE-1.0.0-beta.1.de-DE.md) · [🇯🇵 日本語](RELEASE-1.0.0-beta.1.ja-JP.md) · [🇨🇳 简体中文](RELEASE-1.0.0-beta.1.zh-CN.md)
 
-**État:** Candidate bêta non publiée, destinée aux tests. Dernière version publiée : alpha.1. La plateforme de paquet prise en charge reste Ubuntu 24.04 LTS sous Linux x86-64 ; les autres distributions restent expérimentales tant qu’elles ne sont pas vérifiées.
+**État :** Publiée le 31 décembre 2026 sous forme de [préversion](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) pour les tests d’acceptation de la bêta. La plateforme de paquet prise en charge reste Ubuntu 24.04 LTS sous Linux x86-64 ; les autres distributions restent expérimentales.
 
 ## Gel des fonctionnalités
 
@@ -14,6 +14,6 @@ Le Quality Gate complet doit être validé sans régression, notamment les tests
 
 ## Artefacts et publication
 
-Les artefacts candidats attendus sont `akdlang_1.0.0-beta.1_amd64.deb`, `akdlang-0.9.201.vsix`, `SHA256SUMS` et `SOURCE_COMMIT`. Vérifiez le manifeste, la version et la révision des sources. Le responsable doit approuver la révision finale de main avant de créer une étiquette ou de publier ; aucun PPA, aucune signature et aucune version publique ne sont annoncés.
+La version comprend `akdlang_1.0.0-beta.1_amd64.deb`, `akdlang-0.9.201.vsix`, `SHA256SUMS`, `SOURCE_COMMIT` et `RELEASE_PROVENANCE.md`. Vérifiez le manifeste, la version et la révision des sources. Il ne s’agit pas d’une version stable ; aucun PPA ni aucune signature numérique ne sont annoncés.
 
 [Guide d’installation](fr-FR/install.md) · [Limites connues](fr-FR/limitations.md)

@@ -11,7 +11,7 @@
 [类与实例方法回调](objects.md)
 
 - [安装](install.md)：经过测试的候选软件包、从源代码构建及全新机器验证
-- [Beta.1 候选版本发布说明](../RELEASE-1.0.0-beta.1.zh-CN.md)
+- [beta.1 发布说明](../RELEASE-1.0.0-beta.1.zh-CN.md)
 - [Alpha.2 候选版本发布说明](../RELEASE-1.0.0-alpha.2.zh-CN.md)
 - [入门](first-steps.md)：第一个程序、函数、向量和矩阵
 - [语言参考](language.md)：类型、运算符、控制流、模块、结构和内存

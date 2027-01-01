@@ -7,7 +7,7 @@
 
 [ドキュメント](docs/ja-JP/README.md) · [クイックスタート](#クイックスタート) · [ライブラリ](docs/ja-JP/libraries.md) · [アプリケーション](applications/README.ja-JP.md) · [品質（原文）](QA.md)
 
-[エコシステムのロードマップ](docs/ECOSYSTEM.ja-JP.md)
+[エコシステムのロードマップ](docs/ECOSYSTEM.ja-JP.md) · [セキュリティポリシー](SECURITY.ja-JP.md)
 
 ## 概要
 
@@ -25,8 +25,8 @@ akdLang は、科学技術計算、工学、教育を目的として設計され
 | エディション | Standard Edition (SE) |
 | 現在のソースバージョン | `1.0.0-beta.1` |
 | 開発段階 | ベータ：機能を凍結し、修正、テスト、ドキュメント、パッケージングのみを行います。 |
-| 最新の公開済みパッケージ | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (プレリリース) |
-| リリース候補 | `1.0.0-beta.1` (未公開。[インストール](docs/ja-JP/install.md)を参照) |
+| 最新のプレリリース | [v1.0.0-beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) |
+| ベータ版の受け入れテスト | テスト用に公開済み。[インストールガイド](docs/ja-JP/install.md)を参照 |
 | 対象プラットフォーム | Linux x86-64、Ubuntu 24.04 向けパッケージ |
 
 リリース順序は `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0` のままです。**まだ本番環境での使用には適していません。** [既知の制限事項](docs/ja-JP/limitations.md)を参照してください。
@@ -35,7 +35,7 @@ akdLang は、科学技術計算、工学、教育を目的として設計され
 
 公式コマンドは `akdlang` です。既存のビルド統合向けに、コンパイラのバイナリ `akdlangc` も引き続き使用できます。対応するソースファイルは拡張子 `.akdl` のみです。
 
-クリーンな環境では、[インストールガイド](docs/ja-JP/install.md)に従って、テスト済みの Debian パッケージをインストールし、チェックサムを検証してメッセージの言語を選択してください。リリース候補の CI が成功した後、その成果物からパッケージをダウンロードできます。beta.1 はまだ公開済みリリースではありません。
+クリーンな環境では、[インストールガイド](docs/ja-JP/install.md)に従って、テスト済みの Debian パッケージをインストールし、チェックサムを検証してメッセージの言語を選択してください。パッケージは [beta.1 プレリリース](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) からダウンロードします。
 
 ソースコードからコンパイラをビルドする場合は、次の手順を実行します（リポジトリへのアクセスが必要です）。
 

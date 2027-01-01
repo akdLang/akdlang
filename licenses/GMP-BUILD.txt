@@ -1,1 +1,73 @@
-AKMAG uses GNU MP (GMP) 6.3.0, Debian package libgmp-dev 2:6.3.0+dfsg-3 (unmodified, statically linked). GMP is available under GPL-2-or-later or LGPL-3-or-later; see the accompanying copyright and licenses. The upstream project is https://gmplib.org/. The corresponding Debian source package is gmp version 2:6.3.0+dfsg-3; it can be obtained from Debian source repositories (apt-get source gmp=2:6.3.0+dfsg-3 with deb-src enabled) or https://snapshot.debian.org/package/gmp/6.3.0%2Bdfsg-3/ . The source of Akade's entire runtime and compiler and the build script are included. To rebuild or relink with a modified compatible GMP, install/build that GMP development library and run ./build.sh using its include/library paths (edit build.sh or use compiler search paths). Recompile the .akd program to embed the replacement runtime. No restriction on replacing GMP or debugging modifications to it is intended by this distribution. A copy of the GMP source archive is not bundled here.
+Static dependency source and relinking information
+==================================================
+
+akdLang uses GNU MP (GMP) in both embedded runtimes, and statically links
+the GNU C Library (glibc) in the compiler and the static runtime. The
+native-library runtime uses dynamic glibc and static GMP. The LLVM
+exception to the Apache licence of akdLang does not cover these components.
+
+Published beta.1 Ubuntu 24.04 amd64 package
+-------------------------------------------
+Source versions recorded in the Built-Using field of the published
+akdlang_1.0.0-beta.1_amd64.deb:
+
+  glibc  2.39-0ubuntu8.12
+  gmp    2:6.3.0+dfsg-2ubuntu6.1
+
+This supersedes the earlier Debian-specific reference (GMP
+2:6.3.0+dfsg-3) for this particular binary. Other builds may use different
+versions: inspect each package with dpkg-deb -f PACKAGE.deb Built-Using.
+The release source revision is recorded by SOURCE_COMMIT at
+https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1.
+
+Upstream projects and licence texts:
+  https://gmplib.org/
+  https://www.gnu.org/software/libc/
+  https://www.gnu.org/licenses/lgpl-3.0.html
+  https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+
+Obtain exact corresponding Ubuntu source
+---------------------------------------
+On a disposable Ubuntu 24.04 build environment, enable source (deb-src)
+entries for the same Ubuntu archive pockets used by the binary build.
+Then use:
+
+  sudo apt-get update
+  apt-get source --download-only glibc=2.39-0ubuntu8.12
+  apt-get source --download-only gmp=2:6.3.0+dfsg-2ubuntu6.1
+
+If a version has been superseded, use the Ubuntu Snapshot Service:
+https://snapshot.ubuntu.com/
+Choose a snapshot from the beta.1 build date, verify that it contains
+the exact versions above, and retrieve the .dsc and all source archives.
+Do not substitute a newer version or an upstream tarball without the
+Ubuntu packaging patches for the corresponding source. Verify the
+signed archive metadata and the checksums recorded by the .dsc files.
+
+Before making binary distribution public, the maintainer must verify
+the complete corresponding sources and make them available to recipients
+alongside the binary or through a compliant equivalent distribution
+mechanism. Retain the exact upstream and packaging copyright notices
+and licences. Do not claim the source bundle is attached until verified.
+GMP is available under LGPL-3-or-later or GPL-2-or-later; glibc is
+predominantly LGPL-2.1-or-later; see the component notices and licence
+texts for individual files.
+
+Relinking
+---------
+Use the akdLang source at the release's SOURCE_COMMIT (including
+runtime.c, runtime_native.c, akdlangc.cpp, embutir-runtime.py and build.sh).
+Build compatible modified GMP/glibc in an isolated build environment.
+Use their headers and library search paths with the toolchain, preserving
+the runtime's required non-PIE/static layout. Run ./build.sh and use the
+rebuilt compiler to compile the original .akdl program, producing a new
+executable with the replacement runtime. Verify the selected library
+versions and run the Quality Gate before redistribution.
+
+A distributor must provide the corresponding source and application
+source or other relinkable material sufficient for the applicable LGPL
+terms; a combined executable alone is not a relinkable input. Do not
+restrict debugging modifications to the LGPL libraries. The user's
+program can retain its chosen licence subject to the applicable
+third-party licence obligations. This file is technical guidance, not
+a legal opinion or proof that a particular distribution complies.

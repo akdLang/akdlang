@@ -6,14 +6,14 @@ akdLang Standard Edition ist ein nativer Compiler für Linux x86-64. Das Debian-
 
 ## Auswahl der Version
 
-- **SE 1.0.0-beta.1-Kandidat:** Verwenden Sie das Artefakt `release-candidate` aus einem erfolgreichen [GitHub-Actions](https://github.com/akdLang/akdlang/actions)-Lauf für den betreffenden PR, oder erstellen Sie unten das Paket aus dem Quellcode. Es handelt sich um einen Vorabversionskandidaten, nicht um eine offiziell veröffentlichte Version.
+- **SE 1.0.0-beta.1:** Laden Sie das Paket aus der [veröffentlichten Vorabversion](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) herunter oder erstellen Sie es wie unten beschrieben aus dem Quellcode. Es handelt sich um eine Beta-Version für Tests, nicht um eine stabile Version.
 - **Ältere veröffentlichte Version:** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Ihr Paket und ihre Erweiterung haben andere Versionsnummern. Mischen Sie die beiden Versionen nicht.
 
-Das Repository ist privat: Zum Herunterladen der Dateien benötigen Sie Zugriff. Es wurde noch kein PPA veröffentlicht.
+Ist das Repository privat, benötigen Sie zum Herunterladen der Dateien Zugriff. Es wurde noch kein PPA veröffentlicht.
 
-## Installation des beta.1-Kandidaten
+## Installation von beta.1
 
-Entpacken Sie das Archiv `release-candidate` oder legen Sie die entsprechenden Release-Dateien in einem Ordner ab:
+Laden Sie die folgenden Release-Dateien in einen gemeinsamen Ordner herunter:
 
 - `akdlang_1.0.0-beta.1_amd64.deb`
 - `akdlang-0.9.201.vsix` (optionale VS-Code-Erweiterung)
@@ -120,7 +120,7 @@ SQLite wird mit dem Paket ausgeliefert. Die Bibliotheken für HTTP, Bilder, Kryp
 
 ## Erstellen aus dem Quellcode
 
-Authentifizieren Sie sich unter Ubuntu 24.04 bei Bedarf bei GitHub, um Zugriff auf das private Repository zu erhalten.
+Authentifizieren Sie sich unter Ubuntu 24.04 bei GitHub, falls der Zugriff auf das Repository dies erfordert.
 
 ```bash
 sudo apt update

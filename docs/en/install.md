@@ -6,14 +6,14 @@ akdLang Standard Edition is a native compiler for Linux x86-64. The Debian packa
 
 ## Choose your version
 
-- **SE 1.0.0-beta.1 candidate:** use the release-candidate artifact from a successful [GitHub Actions](https://github.com/akdLang/akdlang/actions) run for the corresponding PR, or build the package from source below. This is a pre-release candidate, not an official published release.
+- **SE 1.0.0-beta.1:** download the package from the [published pre-release](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) or build it from source as described below. This is a beta for testing, not a stable release.
 - **Older published version:** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Its package and extension have different version numbers. Do not mix the two versions.
 
-The repository is private: you need access to download the files. No PPA has been published.
+If the repository is private, you need access to download the files. No PPA has been published.
 
-## Install the beta.1 candidate
+## Install beta.1
 
-Extract the release-candidate archive, or put the equivalent release assets in one folder:
+Download the following release assets into one folder:
 
 - `akdlang_1.0.0-beta.1_amd64.deb`
 - `akdlang-0.9.201.vsix` (optional VS Code extension)
@@ -120,7 +120,7 @@ SQLite comes with the package. The libraries for HTTP, images, cryptography and 
 
 ## Build from source
 
-On Ubuntu 24.04, authenticate with GitHub for access to the private repository if necessary.
+On Ubuntu 24.04, authenticate with GitHub if the repository requires access.
 
 ```bash
 sudo apt update

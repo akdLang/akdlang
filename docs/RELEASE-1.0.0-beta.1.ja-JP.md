@@ -1,8 +1,8 @@
-# akdLang SE 1.0.0-beta.1 — ベータ版受け入れテスト候補
+# akdLang SE 1.0.0-beta.1 — ベータ版受け入れテスト用リリース
 
 [🇺🇸 English](RELEASE-1.0.0-beta.1.md) · [🇧🇷 Português (Brasil)](RELEASE-1.0.0-beta.1.pt-BR.md) · [🇪🇸 Español](RELEASE-1.0.0-beta.1.es-ES.md) · [🇫🇷 Français](RELEASE-1.0.0-beta.1.fr-FR.md) · [🇩🇪 Deutsch](RELEASE-1.0.0-beta.1.de-DE.md) · [🇯🇵 日本語](RELEASE-1.0.0-beta.1.ja-JP.md) · [🇨🇳 简体中文](RELEASE-1.0.0-beta.1.zh-CN.md)
 
-**状態:** テスト用の未公開ベータ候補です。最新の公開済みバージョンは alpha.1 です。サポート対象のパッケージ環境は Linux x86-64 の Ubuntu 24.04 LTS のままです。他のディストリビューションは検証されるまで実験的な対象です。
+**状態：** 2026 年 12 月 31 日に、ベータ版受け入れテスト用の [プレリリース](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) として公開されました。サポート対象は Linux x86-64 の Ubuntu 24.04 LTS のままです。他のディストリビューションは引き続き実験的な対象です。
 
 ## 機能の凍結
 
@@ -14,6 +14,6 @@
 
 ## 成果物と公開
 
-想定する候補成果物は `akdlang_1.0.0-beta.1_amd64.deb`、`akdlang-0.9.201.vsix`、`SHA256SUMS`、`SOURCE_COMMIT` です。マニフェスト、バージョン、ソースリビジョンを確認してください。タグ作成や公開の前に、責任者が最終的なmainのリビジョンを承認する必要があります。PPA、署名、公開済みリリースの存在は主張しません。
+リリースには `akdlang_1.0.0-beta.1_amd64.deb`、`akdlang-0.9.201.vsix`、`SHA256SUMS`、`SOURCE_COMMIT`、`RELEASE_PROVENANCE.md` が含まれています。マニフェスト、バージョン、ソースリビジョンを確認してください。安定版ではなく、PPA やデジタル署名の存在を示すものではありません。
 
 [インストールガイド](ja-JP/install.md) · [既知の制限事項](ja-JP/limitations.md)

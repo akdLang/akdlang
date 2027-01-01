@@ -106,6 +106,28 @@ for locale, filename in zip(LOCALES, root_pages):
                                capture_output=True, text=True)
             check(f'{locale} project landing program',
                   (p.returncode, p.stdout) == (0, '1.414214\n'), p.stderr)
+# Keep the published beta status and vulnerability-reporting links in sync.
+beta_release = 'https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1'
+security_pages = ('SECURITY.md',) + tuple(f'SECURITY.{locale}.md' for locale in LOCALES[1:])
+security_selector = ' · '.join(f'[{label}]({filename})'
+                               for filename, label in zip(security_pages, LANGUAGE_LABELS))
+for locale, root_filename, security_filename in zip(LOCALES, root_pages, security_pages):
+    root_text = (ROOT/root_filename).read_text()
+    release_filename = 'RELEASE-1.0.0-beta.1.md' if locale == 'en' else f'RELEASE-1.0.0-beta.1.{locale}.md'
+    beta_pages = (root_text, (ROOT/'docs'/locale/'install.md').read_text(),
+                  (ROOT/'docs'/locale/'limitations.md').read_text(),
+                  (ROOT/'docs'/release_filename).read_text())
+    check(f'{locale} published beta release links', all(beta_release in page for page in beta_pages))
+    security = ROOT/security_filename
+    check(f'{locale} security reporting navigation',
+          f']({security_filename})' in root_text and security.is_file()
+          and security_selector in security.read_text().splitlines()
+          and 'https://github.com/akdLang/akdlang/security/advisories/new' in security.read_text()
+          and 'https://github.com/akdLang/akdlang/issues/new' in security.read_text())
+    check(f'{locale} static dependency source guidance',
+          '](../../licenses/GMP-BUILD.txt)' in (ROOT/'docs'/locale/'licensing.md').read_text()
+          and (ROOT/'licenses/GMP-BUILD.txt').is_file())
+
 # Public project example and application pages have locale-specific editions.
 shared_selector = ' · '.join(f'[{label}]({filename})'
                              for filename, label in zip(root_pages, LANGUAGE_LABELS))

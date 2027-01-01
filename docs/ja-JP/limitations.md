@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-最新の公開済みバージョンは alpha.1 です。beta.1 は未公開の受け入れテスト候補です。本番環境では使用しないでください。
+最新の公開済みプレリリースは [beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) です。本番環境では使用しないでください。
 
 **ソースファイル**
 
@@ -46,4 +46,4 @@
 
 - [デバッガーの制限事項](debugging.md#制限事項) を参照してください。
 - 翻訳は [母語話者によるレビューが未実施](languages.md#翻訳の状態) です。
-- パッケージはリポジトリにアクセスできる方向けです。PPA はまだなく、ファイルに署名はされていません。
+- リポジトリが非公開の場合は、パッケージのダウンロードにアクセス権限が必要です。PPA はまだなく、ファイルにデジタル署名はありません。

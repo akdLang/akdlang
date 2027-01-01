@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-最新已发布版本为 alpha.1；beta.1 是尚未发布的验收候选版本。请勿用于生产环境。
+最新已发布的预发行版为 [beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1)。请勿用于生产环境。
 
 **源文件**
 
@@ -46,4 +46,4 @@
 
 - 参阅[调试器限制](debugging.md#限制)。
 - 译文[尚未由母语使用者审校](languages.md#翻译状态)。
-- 仅具有仓库访问权限的人可以获取软件包。尚无 PPA，且文件未签名。
+- 如果仓库是私有的，下载软件包需要访问权限。目前尚无 PPA，文件也没有数字签名。

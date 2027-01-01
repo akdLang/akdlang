@@ -11,7 +11,7 @@ Linux x86-64 向けの **Academic Knowledge Development Language (SE)** です�
 [クラスとインスタンスコールバック](objects.md)
 
 - [インストール](install.md)：テスト済みリリース候補パッケージ、ソースからのビルド、クリーンな環境での検証
-- [Beta.1 リリース候補のリリースノート](../RELEASE-1.0.0-beta.1.ja-JP.md)
+- [beta.1 リリースノート](../RELEASE-1.0.0-beta.1.ja-JP.md)
 - [Alpha.2 リリース候補のリリースノート](../RELEASE-1.0.0-alpha.2.ja-JP.md)
 - [はじめの一歩](first-steps.md)：最初のプログラム、関数、ベクトルと行列
 - [言語リファレンス](language.md)：型、演算子、制御フロー、モジュール、構造体とメモリ

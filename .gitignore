@@ -3,3 +3,13 @@ dist/
 
 /qa-results/coverage/
 /.build/
+
+# Local configuration and credentials (commit only documented templates).
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx

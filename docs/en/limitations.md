@@ -2,7 +2,7 @@
 
 [🇺🇸 English](../en/limitations.md) · [🇧🇷 Português (Brasil)](../pt-BR/limitations.md) · [🇪🇸 Español](../es-ES/limitations.md) · [🇫🇷 Français](../fr-FR/limitations.md) · [🇩🇪 Deutsch](../de-DE/limitations.md) · [🇯🇵 日本語](../ja-JP/limitations.md) · [🇨🇳 简体中文](../zh-CN/limitations.md)
 
-The latest published release is alpha.1; beta.1 is an unpublished acceptance candidate. Do not use it in production.
+The latest published pre-release is [beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1). Do not use it in production.
 
 **Source files**
 
@@ -46,4 +46,4 @@ The latest published release is alpha.1; beta.1 is an unpublished acceptance can
 
 - See the [limits of the debugger](debugging.md#limits).
 - The translations have [not been reviewed by native speakers](languages.md#state-of-the-translations).
-- The packages are only for people with access to the repository. There is no PPA yet, and the files are not signed.
+- If the repository is private, access is required to download packages. There is no PPA yet, and the files are not digitally signed.

@@ -1,8 +1,8 @@
-# akdLang SE 1.0.0-beta.1 — Beta 验收候选版本
+# akdLang SE 1.0.0-beta.1 — Beta 验收测试版本
 
 [🇺🇸 English](RELEASE-1.0.0-beta.1.md) · [🇧🇷 Português (Brasil)](RELEASE-1.0.0-beta.1.pt-BR.md) · [🇪🇸 Español](RELEASE-1.0.0-beta.1.es-ES.md) · [🇫🇷 Français](RELEASE-1.0.0-beta.1.fr-FR.md) · [🇩🇪 Deutsch](RELEASE-1.0.0-beta.1.de-DE.md) · [🇯🇵 日本語](RELEASE-1.0.0-beta.1.ja-JP.md) · [🇨🇳 简体中文](RELEASE-1.0.0-beta.1.zh-CN.md)
 
-**状态:** 尚未发布的 Beta 测试候选版本。最新已发布版本为 alpha.1。受支持的软件包目标平台仍为 Linux x86-64 上的 Ubuntu 24.04 LTS；其他发行版在完成验证之前均为实验性目标。
+**状态：** 已于 2026 年 12 月 31 日发布为用于 Beta 验收测试的[预发行版](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1)。受支持的软件包目标平台仍为 Linux x86-64 上的 Ubuntu 24.04 LTS；其他发行版仍处于实验阶段。
 
 ## 功能冻结
 
@@ -14,6 +14,6 @@
 
 ## 构建产物与发布
 
-预期候选构建产物为 `akdlang_1.0.0-beta.1_amd64.deb`、`akdlang-0.9.201.vsix`、`SHA256SUMS` 和 `SOURCE_COMMIT`。核对清单、版本和源代码修订版本。创建标签或发布前，项目负责人必须批准 main 的最终修订版本；不声称已有 PPA、签名或公开发布版本。
+发布版本包含 `akdlang_1.0.0-beta.1_amd64.deb`、`akdlang-0.9.201.vsix`、`SHA256SUMS`、`SOURCE_COMMIT` 和 `RELEASE_PROVENANCE.md`。核对清单、版本和源代码修订版本。这不是稳定版本，也不代表已有 PPA 或数字签名。
 
 [安装指南](zh-CN/install.md) · [已知限制](zh-CN/limitations.md)

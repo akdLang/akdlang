@@ -1,0 +1,130 @@
+[
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/tests/scenarios/CEN-443.md",
+    "Commit": "",
+    "StartLine": 112,
+    "reason": "OpenSSL HKDF function identifier; not a credential",
+    "line_sha256": "7af2fc12ddc7a5b22b79958f3825f1ea7303d14689d8b7544b2a86e8787bf509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/libraries/rede.py",
+    "Commit": "",
+    "StartLine": 141,
+    "reason": "RFC 4231 HMAC test fixture (expected digest)",
+    "line_sha256": "2d6f30337e296d5a22c8215b350106d7202938483807184e961a2ac76f1fb98f"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/libraries/rede.py",
+    "Commit": "",
+    "StartLine": 152,
+    "reason": "Deterministic AES-GCM test vector; not a deployed key",
+    "line_sha256": "e078e5910d8c1eae850eafb8303d2612c5ea0fe4b56ddc15bffc5af2afae5b94"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/test-falhas-nativas.c",
+    "Commit": "",
+    "StartLine": 119,
+    "reason": "OpenSSL HKDF function identifier; not a credential",
+    "line_sha256": "7af2fc12ddc7a5b22b79958f3825f1ea7303d14689d8b7544b2a86e8787bf509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/testes/cenarios/CEN-443.md",
+    "Commit": "aecfcf7a09dbfb8f471e81f4a43439f3050b1c57",
+    "StartLine": 112,
+    "reason": "OpenSSL HKDF function identifier; not a credential",
+    "line_sha256": "7af2fc12ddc7a5b22b79958f3825f1ea7303d14689d8b7544b2a86e8787bf509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/bibliotecas/rede.py",
+    "Commit": "aecfcf7a09dbfb8f471e81f4a43439f3050b1c57",
+    "StartLine": 141,
+    "reason": "RFC 4231 HMAC test fixture (expected digest)",
+    "line_sha256": "2d6f30337e296d5a22c8215b350106d7202938483807184e961a2ac76f1fb98f"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/bibliotecas/rede.py",
+    "Commit": "aecfcf7a09dbfb8f471e81f4a43439f3050b1c57",
+    "StartLine": 152,
+    "reason": "Deterministic AES-GCM test vector; not a deployed key",
+    "line_sha256": "e078e5910d8c1eae850eafb8303d2612c5ea0fe4b56ddc15bffc5af2afae5b94"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/test-falhas-nativas.c",
+    "Commit": "aecfcf7a09dbfb8f471e81f4a43439f3050b1c57",
+    "StartLine": 119,
+    "reason": "OpenSSL HKDF function identifier; not a credential",
+    "line_sha256": "7af2fc12ddc7a5b22b79958f3825f1ea7303d14689d8b7544b2a86e8787bf509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/testes/cenarios/CEN-443.md",
+    "Commit": "d6d5afe6118007528c441d6b374503145cb62ae3",
+    "StartLine": 112,
+    "reason": "OpenSSL HKDF function identifier; not a credential",
+    "line_sha256": "7af2fc12ddc7a5b22b79958f3825f1ea7303d14689d8b7544b2a86e8787bf509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/test-falhas-nativas.c",
+    "Commit": "d6d5afe6118007528c441d6b374503145cb62ae3",
+    "StartLine": 119,
+    "reason": "OpenSSL HKDF function identifier; not a credential",
+    "line_sha256": "7af2fc12ddc7a5b22b79958f3825f1ea7303d14689d8b7544b2a86e8787bf509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "docs/testes/cenarios/CEN-443.md",
+    "Commit": "44fbb2d4b10d41d04493d340d76a17269e630aea",
+    "StartLine": 112,
+    "reason": "OpenSSL HKDF function identifier; not a credential",
+    "line_sha256": "7af2fc12ddc7a5b22b79958f3825f1ea7303d14689d8b7544b2a86e8787bf509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/test-falhas-nativas.c",
+    "Commit": "1842ba09c41a8e286db70e93f40341746a1027ba",
+    "StartLine": 119,
+    "reason": "OpenSSL HKDF function identifier; not a credential",
+    "line_sha256": "7af2fc12ddc7a5b22b79958f3825f1ea7303d14689d8b7544b2a86e8787bf509"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/bibliotecas/rede.py",
+    "Commit": "8390ac72b1c6442573b806aec4f5f6bcffc88b5d",
+    "StartLine": 141,
+    "reason": "RFC 4231 HMAC test fixture (expected digest)",
+    "line_sha256": "2d6f30337e296d5a22c8215b350106d7202938483807184e961a2ac76f1fb98f"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/bibliotecas/rede.py",
+    "Commit": "8390ac72b1c6442573b806aec4f5f6bcffc88b5d",
+    "StartLine": 152,
+    "reason": "Deterministic AES-GCM test vector; not a deployed key",
+    "line_sha256": "e078e5910d8c1eae850eafb8303d2612c5ea0fe4b56ddc15bffc5af2afae5b94"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/bibliotecas/rede.py",
+    "Commit": "1be0aa3f0f8d1b2de588bdb50f2dc0e8cd04382b",
+    "StartLine": 141,
+    "reason": "RFC 4231 HMAC test fixture (expected digest)",
+    "line_sha256": "2d6f30337e296d5a22c8215b350106d7202938483807184e961a2ac76f1fb98f"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "File": "qa/bibliotecas/rede.py",
+    "Commit": "1be0aa3f0f8d1b2de588bdb50f2dc0e8cd04382b",
+    "StartLine": 152,
+    "reason": "Deterministic AES-GCM test vector; not a deployed key",
+    "line_sha256": "e078e5910d8c1eae850eafb8303d2612c5ea0fe4b56ddc15bffc5af2afae5b94"
+  }
+]
