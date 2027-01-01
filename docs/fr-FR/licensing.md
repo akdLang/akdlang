@@ -11,10 +11,12 @@ Le code que vous écrivez vous appartient, sous la licence de votre choix. L’e
 | Élément inclus dans l’exécutable | Licence | Obligations |
 |---|---|---|
 | Environnement d’exécution d’akdLang | Apache 2.0 avec exception LLVM | Aucune. L’exception couvre les éléments que le compilateur place dans votre programme |
-| GNU C Library | LGPL 2.1 ou ultérieure | Inclure la notice et la licence, et permettre à la personne d’utiliser une autre version de la bibliothèque |
-| Bibliothèque GNU MP | LGPL 3 ou ultérieure, ou GPL 2 ou ultérieure | Idem |
+| GNU C Library | LGPL 2.1 ou ultérieure | Inclure les notices et la licence ; fournir le code source correspondant et un moyen de refaire l’édition de liens avec une bibliothèque modifiée, conformément à la LGPL |
+| Bibliothèque GNU MP | LGPL 3 ou ultérieure, ou GPL 2 ou ultérieure | Les mêmes exigences s’appliquent selon les termes de la LGPL choisie |
 | Environnement d’exécution GCC | GPL 3 avec exception d’exécution | Aucune |
 
 Un programme dont vous êtes le seul utilisateur n’est soumis à aucune de ces obligations. Les textes sont disponibles dans [licenses](../../licenses).
 
 Les bibliothèques pour les bases de données, HTTP, les images, la cryptographie et les expressions régulières ne sont pas incluses dans l’exécutable. Celui-ci les charge depuis le système.
+
+Pour l’édition de liens statique, consultez le [guide des sources et de la réédition de liens des dépendances](../../licenses/GMP-BUILD.txt). L’exception LLVM s’applique au code incorporé d’akdLang, pas aux bibliothèques tierces. Les distributeurs d’applications compilées doivent évaluer les conditions de licence applicables à leur propre distribution.

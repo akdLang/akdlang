@@ -6,14 +6,14 @@ akdLang Standard Edition est un compilateur natif pour Linux x86-64. Le paquet D
 
 ## Choisir votre version
 
-- **Candidat SE 1.0.0-beta.1 :** utilisez l’artefact `release-candidate` d’une exécution réussie de [GitHub Actions](https://github.com/akdLang/akdlang/actions) pour la PR correspondante, ou construisez le paquet à partir des sources comme indiqué ci-dessous. Il s’agit d’une version candidate préliminaire, et non d’une version officiellement publiée.
+- **SE 1.0.0-beta.1 :** téléchargez le paquet depuis la [préversion publiée](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) ou construisez-le à partir des sources comme indiqué ci-dessous. Il s’agit d’une bêta destinée aux tests, et non d’une version stable.
 - **Ancienne version publiée :** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Son paquet et son extension ont des numéros de version différents. Ne mélangez pas les deux versions.
 
-Le dépôt est privé : vous devez y avoir accès pour télécharger les fichiers. Aucun PPA n’a été publié.
+Si le dépôt est privé, vous devez y avoir accès pour télécharger les fichiers. Aucun PPA n’a été publié.
 
-## Installer le candidat beta.1
+## Installer beta.1
 
-Extrayez l’archive candidate ou placez les fichiers équivalents de la version dans un même dossier :
+Téléchargez les fichiers suivants de la version dans un même dossier :
 
 - `akdlang_1.0.0-beta.1_amd64.deb`
 - `akdlang-0.9.201.vsix` (extension VS Code facultative)
@@ -120,7 +120,7 @@ SQLite est fourni avec le paquet. Les bibliothèques pour HTTP, les images, la c
 
 ## Construire à partir des sources
 
-Sur Ubuntu 24.04, authentifiez-vous auprès de GitHub pour accéder au dépôt privé si nécessaire.
+Sous Ubuntu 24.04, authentifiez-vous auprès de GitHub si l’accès au dépôt l’exige.
 
 ```bash
 sudo apt update

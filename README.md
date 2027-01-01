@@ -7,7 +7,7 @@
 
 [Documentation](docs/en/README.md) · [Quick start](#quick-start) · [Libraries](docs/en/libraries.md) · [Applications](applications/README.md) · [Quality](QA.md)
 
-[Ecosystem roadmap](docs/ECOSYSTEM.md)
+[Ecosystem roadmap](docs/ECOSYSTEM.md) · [Security policy](SECURITY.md)
 
 ## About
 
@@ -25,8 +25,8 @@ akdLang is a statically typed language supporting procedural and object-oriented
 | Edition | Standard Edition (SE) |
 | Current source version | `1.0.0-beta.1` |
 | Development phase | Beta: feature set frozen; fixes, tests, documentation and packaging only |
-| Latest published package | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (pre-release) |
-| Release candidate | `1.0.0-beta.1` (not yet published; see [installation](docs/en/install.md)) |
+| Latest published pre-release | [v1.0.0-beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) |
+| Beta acceptance | Published for testing; see the [installation guide](docs/en/install.md) |
 | Target | Linux x86-64; Ubuntu 24.04 package |
 
 The release sequence remains `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Not production-ready.** See [known limitations](docs/en/limitations.md).
@@ -35,7 +35,7 @@ The release sequence remains `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta
 
 The official command is `akdlang`. The `akdlangc` compiler binary remains available for existing build integrations. Only `.akdl` source files are supported.
 
-For a clean machine, use the [installation guide](docs/en/install.md) to install the tested Debian package, verify its checksum and select your message language. After a successful candidate CI run, download the package from its artifact; beta.1 is not a published release yet.
+For a clean machine, use the [installation guide](docs/en/install.md) to install the tested Debian package, verify its checksum and select your message language. Download the package from the [beta.1 release](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1).
 
 To build the compiler from source instead (repository access required):
 

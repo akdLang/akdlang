@@ -7,7 +7,7 @@
 
 [文档](docs/zh-CN/README.md) · [快速入门](#快速入门) · [库](docs/zh-CN/libraries.md) · [应用程序](applications/README.zh-CN.md) · [质量（原文）](QA.md)
 
-[生态系统路线图](docs/ECOSYSTEM.zh-CN.md)
+[生态系统路线图](docs/ECOSYSTEM.zh-CN.md) · [安全政策](SECURITY.zh-CN.md)
 
 ## 关于
 
@@ -25,8 +25,8 @@ akdLang 是一种静态类型编程语言，支持过程式编程和面向对象
 | 版本类型 | Standard Edition (SE) |
 | 当前源代码版本 | `1.0.0-beta.1` |
 | 开发阶段 | Beta：功能范围已冻结，仅进行修复、测试、文档和打包工作。 |
-| 最新发布的软件包 | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (预发行版) |
-| 候选版本 | `1.0.0-beta.1` (尚未发布；参见[安装](docs/zh-CN/install.md)) |
+| 最新已发布的预发行版 | [v1.0.0-beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) |
+| Beta 验收测试 | 已发布供测试；参阅[安装指南](docs/zh-CN/install.md) |
 | 目标平台 | Linux x86-64；Ubuntu 24.04 软件包 |
 
 发布顺序仍为 `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`。**尚不适合生产环境。** 请参阅[已知限制](docs/zh-CN/limitations.md)。
@@ -35,7 +35,7 @@ akdLang 是一种静态类型编程语言，支持过程式编程和面向对象
 
 官方命令为 `akdlang`。编译器二进制文件 `akdlangc` 仍可用于现有构建集成。仅支持 `.akdl` 源文件。
 
-在全新机器上，请按照[安装指南](docs/zh-CN/install.md)安装经过测试的 Debian 软件包、验证校验和并选择消息语言。候选版本的 CI 成功运行后，可从对应的构建产物下载软件包；beta.1 尚未正式发布。
+在全新机器上，请按照[安装指南](docs/zh-CN/install.md)安装经过测试的 Debian 软件包、验证校验和并选择消息语言。请从 [beta.1 预发行版](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1)下载软件包。
 
 若要改为从源代码构建编译器（需要仓库访问权限），请执行：
 

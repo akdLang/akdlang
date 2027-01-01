@@ -11,7 +11,7 @@ O inglês é a referência. O manual do usuário, as referências da API e dos d
 [Classes e callbacks de instância](objects.md)
 
 - [Instalação](install.md): pacote candidato testado, compilação a partir do código-fonte e verificação em máquina limpa
-- [Notas de lançamento da candidata beta.1](../RELEASE-1.0.0-beta.1.pt-BR.md)
+- [Notas de lançamento da beta.1](../RELEASE-1.0.0-beta.1.pt-BR.md)
 - [Notas de lançamento da candidata alpha.2](../RELEASE-1.0.0-alpha.2.pt-BR.md)
 - [Primeiros passos](first-steps.md): seu primeiro programa, funções, vetores e matrizes
 - [Referência da linguagem](language.md): tipos, operadores, fluxo de controle, módulos, estruturas e memória

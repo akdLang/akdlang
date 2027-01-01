@@ -7,7 +7,7 @@
 
 [Documentation](docs/fr-FR/README.md) · [Démarrage rapide](#démarrage-rapide) · [Bibliothèques](docs/fr-FR/libraries.md) · [Applications](applications/README.fr-FR.md) · [Qualité (original)](QA.md)
 
-[Feuille de route de l’écosystème](docs/ECOSYSTEM.fr-FR.md)
+[Feuille de route de l’écosystème](docs/ECOSYSTEM.fr-FR.md) · [Politique de sécurité](SECURITY.fr-FR.md)
 
 ## À propos
 
@@ -25,8 +25,8 @@ akdLang est un langage à typage statique qui prend en charge la programmation p
 | Édition | Standard Edition (SE) |
 | Version actuelle du code source | `1.0.0-beta.1` |
 | Phase de développement | Bêta : fonctionnalités gelées ; uniquement corrections, tests, documentation et empaquetage |
-| Dernier paquet publié | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (préversion) |
-| Version candidate | `1.0.0-beta.1` (pas encore publiée ; voir l’[installation](docs/fr-FR/install.md)) |
+| Dernière préversion publiée | [v1.0.0-beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) |
+| Tests d’acceptation de la bêta | Publiée pour les tests ; voir le [guide d’installation](docs/fr-FR/install.md) |
 | Plateforme cible | Linux x86-64 ; paquet pour Ubuntu 24.04 |
 
 La séquence des versions reste `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Pas encore prêt pour la production.** Consultez les [limites connues](docs/fr-FR/limitations.md).
@@ -35,7 +35,7 @@ La séquence des versions reste `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-b
 
 La commande officielle est `akdlang`. Le binaire du compilateur `akdlangc` reste disponible pour les intégrations de compilation existantes. Seuls les fichiers sources `.akdl` sont pris en charge.
 
-Sur une machine vierge, suivez le [guide d’installation](docs/fr-FR/install.md) pour installer le paquet Debian testé, vérifier sa somme de contrôle et sélectionner la langue des messages. Après une exécution réussie de l’intégration continue de la version candidate, téléchargez le paquet depuis l’artefact correspondant ; beta.1 n’est pas encore une version publiée.
+Sur une machine vierge, suivez le [guide d’installation](docs/fr-FR/install.md) pour installer le paquet Debian testé, vérifier sa somme de contrôle et sélectionner la langue des messages. Téléchargez le paquet depuis la [préversion beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1).
 
 Pour compiler le compilateur à partir des sources (accès au dépôt nécessaire) :
 

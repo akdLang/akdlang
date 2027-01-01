@@ -6,14 +6,14 @@ akdLang 标准版是面向 Linux x86-64 的本机编译器。Debian 软件包已
 
 ## 选择版本
 
-- **SE 1.0.0-beta.1 候选版本：** 从对应 PR 的成功 [GitHub Actions](https://github.com/akdLang/akdlang/actions) 运行记录中获取 release-candidate 构建产物，或者按照下方步骤从源代码构建软件包。这是预发布候选版本，并非正式发布版本。
+- **SE 1.0.0-beta.1：** 从[已发布的预发行版](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1)下载软件包，或按照下方步骤从源代码构建。这是用于测试的 Beta 版本，并非稳定版本。
 - **较早的已发布版本：** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1)（SV）。它的软件包和扩展使用不同的版本号。不要混用两个版本。
 
-仓库是私有的：您需要有访问权限才能下载文件。尚未发布 PPA。
+如果仓库是私有的，下载文件需要访问权限。尚未发布 PPA。
 
-## 安装 beta.1 候选版本
+## 安装 beta.1
 
-解压 release-candidate 压缩包，或者将对应的发布文件放在同一个文件夹内：
+请将以下发布文件下载到同一个文件夹内：
 
 - `akdlang_1.0.0-beta.1_amd64.deb`
 - `akdlang-0.9.201.vsix`（可选的 VS Code 扩展）
@@ -120,7 +120,7 @@ SQLite 随软件包一同安装。HTTP、图像、密码学和正则表达式库
 
 ## 从源代码构建
 
-在 Ubuntu 24.04 上，如有需要，请对 GitHub 进行身份验证，以访问私有仓库。
+在 Ubuntu 24.04 上，如果访问仓库需要身份验证，请登录 GitHub。
 
 ```bash
 sudo apt update
