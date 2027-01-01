@@ -7,6 +7,8 @@ on:
       - '.github/workflows/public-release-audit.yml'
       - 'licenses/**'
       - 'SECURITY*.md'
+      - 'qa/review-secret-scan.py'
+      - 'qa/security-reviewed-findings.json'
 permissions:
   contents: read
 
@@ -52,23 +54,10 @@ jobs:
               overall=1
               continue
             fi
-            python3 - "$raw" "$RUNNER_TEMP/secret-summary/$mode.json" "$rc" "$mode" <<'PY'
-          import json, pathlib, sys
-          src, dest, rc, mode = sys.argv[1:]
-          p = pathlib.Path(src)
-          if not p.exists() and rc != "0":
-              raise SystemExit("Missing report for findings")
-          rows = json.loads(p.read_text()) if p.exists() else []
-          if not isinstance(rows, list):
-              raise SystemExit("Unexpected scanner report")
-          if rc == "17" and not rows:
-              raise SystemExit("Scanner flagged findings without report entries")
-          safe = [{k: r.get(k) for k in ("RuleID", "File", "Commit", "StartLine")} for r in rows]
-          pathlib.Path(dest).write_text(json.dumps(safe, indent=2) + "\n")
-          print(f"{mode}: {len(safe)} candidates (values suppressed; review required if nonzero)")
-          PY
+            if ! python3 qa/review-secret-scan.py "$raw" "$RUNNER_TEMP/secret-summary/$mode.json" "$rc" "$mode"; then
+              overall=1
+            fi
             rm -f "$raw" "$RUNNER_TEMP/gitleaks-$mode.log"
-            if [ "$rc" -eq 17 ]; then overall=1; fi
           done
           exit "$overall"
       - name: Preserve metadata-only findings
@@ -117,7 +106,7 @@ jobs:
             rm -f ./*.dsc ./*.tar.*
             printf '%s\n' \
               'Types: deb-src' \
-              'URIs: https://snapshot.ubuntu.com/ubuntu/20261231T000000Z/' \
+              'URIs: https://snapshot.ubuntu.com/ubuntu/20261129T000000Z/' \
               'Suites: noble noble-updates noble-security' \
               'Components: main' \
               'Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg' \
