@@ -6,14 +6,14 @@ akdLang Standard Edition é um compilador nativo para Linux x86-64. O pacote Deb
 
 ## Escolha sua versão
 
-- **Candidata SE 1.0.0-beta.1:** use o artefato de pré-lançamento de uma execução bem-sucedida do [GitHub Actions](https://github.com/akdLang/akdlang/actions) para o PR correspondente ou gere o pacote a partir do código-fonte, conforme indicado abaixo. Trata-se de uma versão candidata de pré-lançamento, não de uma versão oficial publicada.
+- **SE 1.0.0-beta.1:** baixe o pacote no [pré-lançamento publicado](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) ou gere-o a partir do código-fonte, como descrito abaixo. Esta é uma beta para testes, não uma versão estável.
 - **Versão anterior publicada:** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Seu pacote e extensão têm números de versão diferentes. Não misture as duas versões.
 
-O repositório é privado: você precisa de acesso para baixar os arquivos. Nenhum PPA foi publicado.
+Se o repositório estiver privado, você precisa de acesso para baixar os arquivos. Nenhum PPA foi publicado.
 
-## Instale a candidata beta.1
+## Instale a beta.1
 
-Extraia o arquivo compactado da versão candidata ou coloque os arquivos equivalentes de distribuição em uma única pasta:
+Baixe os seguintes arquivos da versão em uma única pasta:
 
 - `akdlang_1.0.0-beta.1_amd64.deb`
 - `akdlang-0.9.201.vsix` (extensão opcional do VS Code)
@@ -120,7 +120,7 @@ O SQLite acompanha o pacote. As bibliotecas para HTTP, imagens, criptografia e e
 
 ## Compile a partir do código-fonte
 
-No Ubuntu 24.04, autentique-se no GitHub para acessar o repositório privado, se necessário.
+No Ubuntu 24.04, autentique-se no GitHub se o repositório exigir acesso.
 
 ```bash
 sudo apt update

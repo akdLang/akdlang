@@ -11,7 +11,7 @@ L’anglais est la langue de référence. Le manuel d’utilisation, les référ
 [Classes et rappels de méthode d’instance](objects.md)
 
 - [Installation](install.md) : paquet candidat testé, compilation des sources et vérification sur une machine vierge
-- [Notes de version du candidat bêta.1](../RELEASE-1.0.0-beta.1.fr-FR.md)
+- [Notes de version beta.1](../RELEASE-1.0.0-beta.1.fr-FR.md)
 - [Notes de version du candidat alpha.2](../RELEASE-1.0.0-alpha.2.fr-FR.md)
 - [Premiers pas](first-steps.md) : votre premier programme, fonctions, vecteurs et matrices
 - [Référence du langage](language.md) : types, opérateurs, flux de contrôle, modules, structures et mémoire

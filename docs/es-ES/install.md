@@ -6,14 +6,14 @@ akdLang Standard Edition es un compilador nativo para Linux x86-64. El paquete D
 
 ## Elija su versión
 
-- **Candidato SE 1.0.0-beta.1:** utilice el artefacto release-candidate de una ejecución correcta de [GitHub Actions](https://github.com/akdLang/akdlang/actions) para el PR correspondiente, o compile el paquete desde el código fuente siguiendo las instrucciones de abajo. Se trata de una versión preliminar candidata, no de una versión oficial publicada.
+- **SE 1.0.0-beta.1:** descargue el paquete de la [versión preliminar publicada](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) o compílelo a partir del código fuente como se describe abajo. Es una beta para pruebas, no una versión estable.
 - **Versión anterior publicada:** [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (SV). Su paquete y su extensión tienen otros números de versión. No mezcle las dos versiones.
 
-El repositorio es privado: necesita acceso para descargar los archivos. No se ha publicado ningún PPA.
+Si el repositorio es privado, necesita acceso para descargar los archivos. No se ha publicado ningún PPA.
 
-## Instalar el candidato beta.1
+## Instalar beta.1
 
-Extraiga el archivo release-candidate o coloque los archivos de la versión equivalentes en una carpeta:
+Descargue los siguientes archivos de la versión en una misma carpeta:
 
 - `akdlang_1.0.0-beta.1_amd64.deb`
 - `akdlang-0.9.201.vsix` (extensión opcional de VS Code)
@@ -120,7 +120,7 @@ SQLite viene con el paquete. Las bibliotecas de HTTP, imágenes, criptografía y
 
 ## Compilar desde el código fuente
 
-En Ubuntu 24.04, autentíquese con GitHub si es necesario acceder al repositorio privado.
+En Ubuntu 24.04, autentíquese en GitHub si el repositorio requiere acceso.
 
 ```bash
 sudo apt update

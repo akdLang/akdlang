@@ -7,7 +7,7 @@
 
 [Documentação](docs/pt-BR/README.md) · [Início rápido](#início-rápido) · [Bibliotecas](docs/pt-BR/libraries.md) · [Aplicações](applications/README.pt-BR.md) · [Qualidade (original)](QA.md)
 
-[Roteiro do ecossistema](docs/ECOSYSTEM.pt-BR.md)
+[Roteiro do ecossistema](docs/ECOSYSTEM.pt-BR.md) · [Política de segurança](SECURITY.pt-BR.md)
 
 ## Sobre
 
@@ -25,8 +25,8 @@ akdLang é uma linguagem de tipagem estática que oferece programação procedur
 | Edição | Standard Edition (SE) |
 | Versão atual do código-fonte | `1.0.0-beta.1` |
 | Fase de desenvolvimento | Beta: funcionalidades congeladas; apenas correções, testes, documentação e empacotamento |
-| Último pacote publicado | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (pré-lançamento) |
-| Versão candidata | `1.0.0-beta.1` (ainda não publicada; consulte a [instalação](docs/pt-BR/install.md)) |
+| Último pré-lançamento publicado | [v1.0.0-beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) |
+| Homologação da beta | Publicada para testes; consulte o [guia de instalação](docs/pt-BR/install.md) |
 | Plataforma-alvo | Linux x86-64; pacote para Ubuntu 24.04 |
 
 A sequência de versões permanece `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Ainda não está pronta para produção.** Consulte as [limitações conhecidas](docs/pt-BR/limitations.md).
@@ -35,7 +35,7 @@ A sequência de versões permanece `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.
 
 O comando oficial é `akdlang`. O binário do compilador `akdlangc` continua disponível para integrações de compilação existentes. Apenas arquivos-fonte `.akdl` são aceitos.
 
-Em uma máquina limpa, use o [guia de instalação](docs/pt-BR/install.md) para instalar o pacote Debian testado, verificar sua soma de verificação e selecionar o idioma das mensagens. Após uma execução bem-sucedida do CI da candidata, baixe o pacote a partir do artefato correspondente; a beta.1 ainda não é uma versão publicada.
+Em uma máquina limpa, use o [guia de instalação](docs/pt-BR/install.md) para instalar o pacote Debian testado, verificar sua soma de verificação e selecionar o idioma das mensagens. Baixe o pacote no [pré-lançamento beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1).
 
 Para compilar o compilador a partir do código-fonte (é necessário acesso ao repositório):
 

@@ -7,7 +7,7 @@
 
 [Dokumentation](docs/de-DE/README.md) · [Schnellstart](#schnellstart) · [Bibliotheken](docs/de-DE/libraries.md) · [Anwendungen](applications/README.de-DE.md) · [Qualität (Original)](QA.md)
 
-[Entwicklungsplan des Ökosystems](docs/ECOSYSTEM.de-DE.md)
+[Entwicklungsplan des Ökosystems](docs/ECOSYSTEM.de-DE.md) · [Sicherheitsrichtlinie](SECURITY.de-DE.md)
 
 ## Über das Projekt
 
@@ -25,8 +25,8 @@ akdLang ist eine statisch typisierte Sprache, die prozedurale und objektorientie
 | Edition | Standard Edition (SE) |
 | Aktuelle Quellcodeversion | `1.0.0-beta.1` |
 | Entwicklungsphase | Beta: Funktionsumfang eingefroren; nur Korrekturen, Tests, Dokumentation und Paketierung |
-| Zuletzt veröffentlichtes Paket | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1) (Vorabversion) |
-| Release-Kandidat | `1.0.0-beta.1` (noch nicht veröffentlicht; siehe [Installation](docs/de-DE/install.md)) |
+| Zuletzt veröffentlichte Vorabversion | [v1.0.0-beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) |
+| Beta-Abnahmetests | Für Tests veröffentlicht; siehe [Installationsanleitung](docs/de-DE/install.md) |
 | Zielplattform | Linux x86-64; Paket für Ubuntu 24.04 |
 
 Die Versionsfolge bleibt `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` → `1.0.0-rc.1` → `1.0.0`. **Noch nicht für den Produktiveinsatz geeignet.** Siehe [bekannte Einschränkungen](docs/de-DE/limitations.md).
@@ -35,7 +35,7 @@ Die Versionsfolge bleibt `1.0.0-alpha.1` → `1.0.0-alpha.2` → `1.0.0-beta.1` 
 
 Der offizielle Befehl lautet `akdlang`. Die Compiler-Binärdatei `akdlangc` steht für bestehende Build-Integrationen weiterhin zur Verfügung. Es werden nur `.akdl`-Quelldateien unterstützt.
 
-Verwenden Sie auf einem frisch eingerichteten System die [Installationsanleitung](docs/de-DE/install.md), um das getestete Debian-Paket zu installieren, seine Prüfsumme zu überprüfen und die Sprache der Meldungen auszuwählen. Laden Sie nach einem erfolgreichen CI-Lauf des Release-Kandidaten das Paket aus dessen Artefakt herunter; beta.1 ist noch keine veröffentlichte Version.
+Verwenden Sie auf einem frisch eingerichteten System die [Installationsanleitung](docs/de-DE/install.md), um das getestete Debian-Paket zu installieren, seine Prüfsumme zu überprüfen und die Sprache der Meldungen auszuwählen. Laden Sie das Paket aus der [Vorabversion beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1) herunter.
 
 So erstellen Sie den Compiler alternativ aus dem Quellcode (Zugriff auf das Repository erforderlich):
 

@@ -2,8 +2,8 @@
 
 | Canal | Situação |
 |---|---|
-| GitHub Releases | [v1.0.0-alpha.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-alpha.1), publicada pelo responsável em 2026-12-24 como pré-lançamento. O repositório é privado, e só quem tem acesso a ele consegue baixar |
-| Candidata beta.1 | Em homologação; notas em [RELEASE-1.0.0-beta.1.md](RELEASE-1.0.0-beta.1.md). Ainda sem tag publicada. |
+| GitHub Releases | [v1.0.0-beta.1](https://github.com/akdLang/akdlang/releases/tag/v1.0.0-beta.1), publicada pelo responsável em 2026-12-31 como pré-lançamento. Se o repositório estiver privado, somente quem tem acesso poderá baixar os arquivos. |
+| beta.1 | Publicada, em homologação; notas em [RELEASE-1.0.0-beta.1.md](RELEASE-1.0.0-beta.1.md). |
 | Candidata alpha.2 | Histórico de homologação: [RELEASE-1.0.0-alpha.2.md](RELEASE-1.0.0-alpha.2.md); não publicada. |
 | PPA | **Não publicado.** Os passos estão prontos |
 
@@ -66,6 +66,8 @@ Uma versão enviada não pode ser substituída. Para corrigir, aumente a versão
 O job de pacote constrói o `.deb`, testa em contêineres Ubuntu 24.04 limpos e empacota a extensão correspondente. Na execução aprovada, baixe o artefato `release-candidate-<sha>-<tentativa>` em [Actions](https://github.com/akdLang/akdlang/actions). Ele contém o `.deb`, o `.vsix`, `SHA256SUMS` e `SOURCE_COMMIT` (revisão de integração testada). Confira o manifesto antes de instalar em uma máquina limpa. O artefato não é uma publicação oficial nem uma assinatura digital.
 
 ## GitHub Releases
+
+A beta.1 já foi publicada. Não altere a tag nem substitua os binários validados para corrigir documentação. A disponibilização pública exige também as verificações descritas no [guia de fontes e religação](../licenses/GMP-BUILD.txt).
 
 Depois do Quality Gate, da revisão e da homologação em máquina limpa pelo responsável, gere os artefatos a partir da revisão final da `main` e valide novamente seu pacote. Crie a tag no commit da `main`, marque como *pre-release* até a `1.0.0` e anexe o `.deb`, o `.vsix` e `SHA256SUMS`. Não publique os artefatos de uma revisão diferente da tag. Troque o `~` por `-` no nome do `.deb`, porque o GitHub não aceita `~`, e gere o `SHA256SUMS` depois disso. Quando houver uma chave, assine o `SHA256SUMS` com `gpg --clearsign`.
 

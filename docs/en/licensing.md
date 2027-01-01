@@ -11,10 +11,12 @@ The code that you write is yours, under the licence that you choose. The executa
 | Part inside the executable | Licence | What to do |
 |---|---|---|
 | Runtime of akdLang | Apache 2.0 with the LLVM exception | Nothing. The exception covers the parts that the compiler puts in your program |
-| GNU C Library | LGPL 2.1 or later | Include the notice and the licence, and let the person use another version of the library |
-| GNU MP library | LGPL 3 or later, or GPL 2 or later | The same |
+| GNU C Library | LGPL 2.1 or later | Include the notices and licence; provide the corresponding source and a way to relink against a modified library, as required by the LGPL |
+| GNU MP library | LGPL 3 or later, or GPL 2 or later | The same requirements apply under the selected LGPL terms |
 | GCC runtime | GPL 3 with the runtime exception | Nothing |
 
 A program that you only use yourself has none of these obligations. The texts are in [licenses](../../licenses).
 
 The libraries for databases, HTTP, images, cryptography and regular expressions are not inside the executable. It loads them from the system.
+
+For static linking, see the [dependency source and relinking guide](../../licenses/GMP-BUILD.txt). The LLVM exception applies to akdLang's embedded code, not to third-party libraries. Distributors of compiled applications must assess the applicable licence conditions for their own distribution.
