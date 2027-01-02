@@ -8,7 +8,7 @@ La beta actual, 1.0.0-beta.1, está destinada únicamente a pruebas y no ofrece 
 
 ## Notificación de vulnerabilidades
 
-Utilice la [notificación privada de vulnerabilidades de GitHub](https://github.com/akdLang/akdlang/security/advisories/new) cuando esté habilitada. Si el formulario no está disponible, [abra una incidencia](https://github.com/akdLang/akdlang/issues/new) solicitando un medio de contacto privado sin revelar detalles de la vulnerabilidad. No publique credenciales, datos sensibles ni detalles de explotación en incidencias o pull requests públicas.
+Notifique las vulnerabilidades de forma privada por correo electrónico a [security@akdlang.org](mailto:security@akdlang.org) o utilice la [notificación privada de vulnerabilidades de GitHub](https://github.com/akdLang/akdlang/security/advisories/new) cuando esté disponible. No publique credenciales, datos sensibles ni detalles de explotación en incidencias o pull requests públicas.
 
 Incluya la versión y la plataforma afectadas, un ejemplo mínimo reproducible con datos no sensibles, el comportamiento esperado y observado y el posible impacto. Pruebe únicamente sistemas propios o para los que tenga autorización.
 
