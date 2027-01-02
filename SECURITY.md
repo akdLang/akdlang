@@ -8,7 +8,7 @@ The current beta, 1.0.0-beta.1, is intended for testing only and does not carry 
 
 ## Reporting a vulnerability
 
-Use [GitHub private vulnerability reporting](https://github.com/akdLang/akdlang/security/advisories/new) once it is enabled. If the form is unavailable, [open an issue](https://github.com/akdLang/akdlang/issues/new) asking for a private contact method without disclosing any vulnerability details. Do not post credentials, sensitive data or exploit details in public issues or pull requests.
+Report vulnerabilities privately by email to [security@akdlang.org](mailto:security@akdlang.org), or use [GitHub private vulnerability reporting](https://github.com/akdLang/akdlang/security/advisories/new) when it is available. Do not post credentials, sensitive data or exploit details in public issues or pull requests.
 
 Include the affected version and platform, a minimal reproducible example using non-sensitive data, the expected and actual behavior, and the potential impact. Test only systems that you own or are authorized to test.
 
