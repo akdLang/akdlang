@@ -8,7 +8,7 @@
 
 ## 脆弱性の報告
 
-有効になっている場合は、[GitHub の非公開脆弱性報告](https://github.com/akdLang/akdlang/security/advisories/new) を使用してください。フォームを利用できない場合は、脆弱性の詳細を開示せず、[Issue を作成](https://github.com/akdLang/akdlang/issues/new) して非公開の連絡方法を問い合わせてください。公開 Issue やプルリクエストに認証情報、機密データ、脆弱性の悪用に関する詳細を投稿しないでください。
+脆弱性は [security@akdlang.org](mailto:security@akdlang.org) へのメールで非公開に報告するか、利用可能な場合は [GitHub の非公開脆弱性報告](https://github.com/akdLang/akdlang/security/advisories/new) を使用してください。公開 Issue やプルリクエストに認証情報、機密データ、脆弱性の悪用に関する詳細を投稿しないでください。
 
 影響を受けるバージョンとプラットフォーム、機密情報を含まない最小限の再現例、期待される動作と実際の動作、想定される影響を記載してください。テストは自身が所有するシステム、または明示的な許可を得たシステムに限ってください。
 
