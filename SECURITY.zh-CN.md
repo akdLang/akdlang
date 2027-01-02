@@ -8,7 +8,7 @@
 
 ## 漏洞报告
 
-启用后，请使用 [GitHub 私密漏洞报告](https://github.com/akdLang/akdlang/security/advisories/new)。如果表单不可用，请[创建 Issue](https://github.com/akdLang/akdlang/issues/new) 请求私密联系方式，但不要披露漏洞详情。不要在公开的 Issue 或 Pull Request 中发布凭据、敏感数据或漏洞利用细节。
+请通过电子邮件 [security@akdlang.org](mailto:security@akdlang.org) 私下报告漏洞，或在可用时使用 [GitHub 私密漏洞报告](https://github.com/akdLang/akdlang/security/advisories/new)。不要在公开的 Issue 或 Pull Request 中发布凭据、敏感数据或漏洞利用细节。
 
 请提供受影响的版本和平台、使用非敏感数据的最小可复现示例、预期行为与实际行为，以及潜在影响。仅对您拥有或获准测试的系统开展测试。
 
