@@ -8,7 +8,7 @@ Die aktuelle Beta-Version 1.0.0-beta.1 ist ausschließlich für Tests bestimmt u
 
 ## Meldung einer Sicherheitslücke
 
-Nutzen Sie die [private Meldung von Sicherheitslücken bei GitHub](https://github.com/akdLang/akdlang/security/advisories/new), sobald sie aktiviert ist. Falls das Formular nicht verfügbar ist, [erstellen Sie ein Issue](https://github.com/akdLang/akdlang/issues/new), um nach einem privaten Kontaktweg zu fragen, ohne Einzelheiten zur Sicherheitslücke offenzulegen. Veröffentlichen Sie keine Zugangsdaten, sensiblen Daten oder Details zur Ausnutzung in öffentlichen Issues oder Pull Requests.
+Melden Sie Sicherheitslücken vertraulich per E-Mail an [security@akdlang.org](mailto:security@akdlang.org) oder nutzen Sie die [private Meldung von Sicherheitslücken bei GitHub](https://github.com/akdLang/akdlang/security/advisories/new), sofern sie verfügbar ist. Veröffentlichen Sie keine Zugangsdaten, sensiblen Daten oder Details zur Ausnutzung in öffentlichen Issues oder Pull Requests.
 
 Geben Sie die betroffene Version und Plattform, ein minimales reproduzierbares Beispiel mit nicht sensiblen Daten, das erwartete und beobachtete Verhalten sowie die möglichen Auswirkungen an. Testen Sie ausschließlich eigene Systeme oder solche, für die Sie eine Testgenehmigung haben.
 
