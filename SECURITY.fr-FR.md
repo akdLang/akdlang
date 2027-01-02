@@ -8,7 +8,7 @@ La bêta actuelle, 1.0.0-beta.1, est destinée uniquement aux tests et n’offre
 
 ## Signalement d’une vulnérabilité
 
-Utilisez le [signalement privé de vulnérabilités de GitHub](https://github.com/akdLang/akdlang/security/advisories/new) lorsqu’il est activé. Si le formulaire n’est pas disponible, [ouvrez un ticket](https://github.com/akdLang/akdlang/issues/new) pour demander un moyen de contact privé, sans dévoiler les détails de la vulnérabilité. Ne publiez pas d’identifiants secrets, de données sensibles ni de détails d’exploitation dans des tickets ou pull requests publics.
+Signalez les vulnérabilités en privé par courriel à [security@akdlang.org](mailto:security@akdlang.org) ou utilisez le [signalement privé de vulnérabilités de GitHub](https://github.com/akdLang/akdlang/security/advisories/new) lorsqu’il est disponible. Ne publiez pas d’identifiants secrets, de données sensibles ni de détails d’exploitation dans des tickets ou pull requests publics.
 
 Indiquez la version et la plateforme concernées, un exemple minimal reproductible utilisant des données non sensibles, le comportement attendu et observé, ainsi que l’impact potentiel. Ne testez que les systèmes que vous possédez ou pour lesquels vous êtes autorisé à effectuer des tests.
 
